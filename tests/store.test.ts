@@ -1,0 +1,72 @@
+import 'fake-indexeddb/auto';
+import { describe, expect, it } from 'vitest';
+import { createGameStore } from '@/ui/store/gameStore';
+import { createSimService } from '@/worker/simService';
+import { SaveStore } from '@/save/saveStore';
+import { UltrasDb } from '@/save/db';
+import { DataValidationError } from '@/data/loader';
+import { realData } from './helpers';
+
+describe('game store (zustand) over the sim service', () => {
+  it('new game, continue, command, error key', async () => {
+    const service = createSimService({
+      loadData: realData,
+      store: new SaveStore(new UltrasDb('store-test')),
+    });
+    const store = createGameStore(() => service);
+    const { actions } = store.getState();
+
+    await actions.continueGame();
+    expect(store.getState().errorKey).toBe('error.noGame');
+
+    await actions.newGame(4);
+    expect(store.getState().snapshot?.date).toBe('2026-07-01');
+
+    await actions.continueGame();
+    expect(store.getState().lastContinue?.stoppedBy).toEqual(['importantMessage']);
+    expect(store.getState().busy).toBe(false);
+
+    const res = await actions.dispatch({ type: 'markMessageRead', messageId: 'missing' });
+    expect(res.ok).toBe(false);
+    expect(store.getState().errorKey).toBe('error.command.messageNotFound');
+  });
+});
+
+describe('game store: saves and data errors', () => {
+  it('lists, deletes, exports and imports saves; maps data validation errors', async () => {
+    const service = createSimService({
+      loadData: realData,
+      store: new SaveStore(new UltrasDb('store-test-saves')),
+    });
+    const store = createGameStore(() => service);
+    const { actions } = store.getState();
+    await actions.newGame(9);
+    const slot = await actions.save(undefined, 'uno');
+    expect(slot?.name).toBe('uno');
+    expect((await actions.listSaves()).map((s) => s.name)).toContain('uno');
+
+    const bytes = await actions.exportSave();
+    expect(bytes).not.toBeNull();
+    await actions.continueGame();
+    const advanced = store.getState().snapshot?.date;
+    expect(await actions.importSave(bytes as Uint8Array)).toBe(true);
+    expect(store.getState().snapshot?.date).not.toBe(advanced);
+
+    expect(await actions.importSave(new Uint8Array([1, 2, 3]))).toBe(false);
+    expect(store.getState().errorKey).toBe('error.save.invalid');
+
+    expect(await actions.deleteSave(slot?.id ?? '')).toBe(true);
+    expect((await actions.listSaves()).map((s) => s.name)).not.toContain('uno');
+
+    const broken = createGameStore(() =>
+      createSimService({
+        loadData: () => {
+          throw new DataValidationError(['balance/time.json: bad']);
+        },
+        store: new SaveStore(new UltrasDb('store-test-broken')),
+      }),
+    );
+    await broken.getState().actions.newGame(1);
+    expect(broken.getState().errorKey).toBe('error.data');
+  });
+});

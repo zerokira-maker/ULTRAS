@@ -1,0 +1,200 @@
+{
+  "app": {
+    "title": "ULTRAS",
+    "newGame": "New game",
+    "continue": "Continue",
+    "loading": "Loading…",
+    "treasury": "Treasury: {amount}",
+    "unread": "Unread messages: {count}"
+  },
+  "inbox": {
+    "monthlyReport": {
+      "title": "Treasury report {month}/{year}",
+      "body": "Month closed: the treasury holds €{treasury}."
+    },
+    "title": "Inbox",
+    "empty": "No messages.",
+    "select": "Select a message.",
+    "markRead": "Mark as read",
+    "unreadLabel": "Unread",
+    "readLabel": "Read",
+    "important": "Important",
+    "kind": {
+      "info": "Information",
+      "news": "News",
+      "decision": "Decision"
+    }
+  },
+  "interrupt": {
+    "importantMessage": "Important message",
+    "decision": "Decision required",
+    "matchday": "Matchday",
+    "deadline": "Deadline"
+  },
+  "stop": {
+    "maxDays": "Day limit reached"
+  },
+  "settings": {
+    "autosave": {
+      "off": "Off",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "title": "Settings",
+    "interface": "Interface",
+    "game": "Game",
+    "language": "Language",
+    "languageName": {
+      "it": "Italiano",
+      "en": "English"
+    },
+    "textSize": "Text size",
+    "textSizeOption": {
+      "normal": "Normal",
+      "large": "Large",
+      "xlarge": "Extra large"
+    },
+    "matchSpeed": "Match speed",
+    "matchSpeedOption": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
+    },
+    "interrupts": "Continue stops for",
+    "autosaveLabel": "Autosave",
+    "controls": "Controls"
+  },
+  "league": {
+    "pool": "Group {label}"
+  },
+  "error": {
+    "noGame": "No game in progress.",
+    "generic": "Something went wrong.",
+    "command": {
+      "invalid": "Invalid command.",
+      "messageNotFound": "Message not found."
+    },
+    "save": {
+      "invalid": "The save is invalid or corrupted.",
+      "notFound": "Save not found.",
+      "versionTooNew": "The save comes from a newer version of the game.",
+      "migrationMissing": "This save cannot be upgraded."
+    },
+    "data": "The game data is not valid: the game cannot start.",
+    "retry": "Retry",
+    "file": "Unable to read the file."
+  },
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close",
+    "on": "On",
+    "off": "Off",
+    "back": "Back",
+    "dismiss": "Dismiss"
+  },
+  "nav": {
+    "label": "Navigation",
+    "home": "Home",
+    "inbox": "Inbox",
+    "settings": "Settings",
+    "saves": "Saves"
+  },
+  "start": {
+    "subtitle": "Terrace management",
+    "load": "Load game",
+    "settings": "Settings",
+    "newGameTitle": "New game",
+    "seed": "Seed",
+    "seedHint": "Same seed and same choices give the same result.",
+    "seedInvalid": "The seed must be an integer between 0 and 4294967295.",
+    "randomSeed": "Generate new seed",
+    "begin": "Start",
+    "seedPadHint": "Controller: A to edit the seed, B to leave the field."
+  },
+  "home": {
+    "title": "Overview",
+    "lastStop": "Last stop",
+    "noStop": "No stops yet.",
+    "daysAdvanced": "Days advanced: {count}",
+    "recentMessages": "Latest messages",
+    "noMessages": "No messages.",
+    "upcoming": "Upcoming",
+    "noUpcoming": "Nothing on the agenda.",
+    "season": "Season {season}",
+    "openInbox": "Open inbox"
+  },
+  "agenda": {
+    "match": "Match",
+    "deadline": "Deadline"
+  },
+  "controls": {
+    "action": "Action",
+    "keyboard": "Keyboard",
+    "gamepad": "Controller",
+    "move": {
+      "label": "Move",
+      "keyboard": "Arrow keys",
+      "gamepad": "D-pad or left stick"
+    },
+    "confirm": {
+      "label": "Confirm",
+      "keyboard": "Enter",
+      "gamepad": "A"
+    },
+    "back": {
+      "label": "Back",
+      "keyboard": "Esc or Backspace",
+      "gamepad": "B"
+    },
+    "tabs": {
+      "label": "Change section",
+      "keyboard": "Arrow keys on the sidebar",
+      "gamepad": "LB / RB"
+    },
+    "continue": {
+      "label": "Continue",
+      "keyboard": "C or Space (when not on a button)",
+      "gamepad": "Start"
+    },
+    "inbox": {
+      "label": "Open inbox",
+      "keyboard": "I",
+      "gamepad": "—"
+    }
+  },
+  "saves": {
+    "title": "Saves",
+    "empty": "No saves.",
+    "saveNew": "Save to a new slot",
+    "defaultName": "Season {season} · {date}",
+    "autosave": "Autosave",
+    "meta": "{date} · season {season}",
+    "savedAt": "Saved on {time}",
+    "load": "Load",
+    "overwrite": "Overwrite",
+    "delete": "Delete",
+    "export": "Export file",
+    "import": "Import file",
+    "saved": "Game saved.",
+    "loaded": "Game loaded.",
+    "deleted": "Save deleted.",
+    "exported": "File exported.",
+    "imported": "File imported.",
+    "confirmLoadTitle": "Load this save?",
+    "confirmLoadBody": "The current game will be replaced. Unsaved progress will be lost.",
+    "confirmOverwriteTitle": "Overwrite this slot?",
+    "confirmOverwriteBody": "Slot \"{name}\" will be replaced by the current game.",
+    "confirmDeleteTitle": "Delete this save?",
+    "confirmDeleteBody": "Slot \"{name}\" will be permanently deleted.",
+    "confirmImportTitle": "Import this file?",
+    "confirmImportBody": "The current game will be replaced by the content of the file."
+  },
+  "rotate": {
+    "title": "Rotate your device",
+    "hint": "ULTRAS is played in landscape."
+  },
+  "warning": {
+    "autosaveFailed": "Autosave failed. Save manually from the Saves screen."
+  }
+}

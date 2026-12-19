@@ -1,0 +1,35 @@
+/** UI navigation state: current screen, start-menu view and open dialogs. */
+import { createStore, useStore } from 'zustand';
+
+export const SCREENS = ['home', 'inbox', 'settings', 'saves'] as const;
+export type Screen = (typeof SCREENS)[number];
+export type StartView = 'menu' | 'new' | 'load' | 'settings';
+
+export interface UiState {
+  screen: Screen;
+  startView: StartView;
+  /** Number of open dialogs (shortcuts such as Continue are paused while > 0). */
+  modalCount: number;
+  setScreen(screen: Screen): void;
+  /** Moves to the previous/next section; wraps around. */
+  cycleScreen(step: 1 | -1): void;
+  setStartView(view: StartView): void;
+  addModal(delta: 1 | -1): void;
+}
+
+export const uiStore = createStore<UiState>()((set, get) => ({
+  screen: 'home',
+  startView: 'menu',
+  modalCount: 0,
+  setScreen: (screen) => set({ screen }),
+  cycleScreen(step) {
+    const i = SCREENS.indexOf(get().screen);
+    set({ screen: SCREENS[(i + step + SCREENS.length) % SCREENS.length] as Screen });
+  },
+  setStartView: (startView) => set({ startView }),
+  addModal: (delta) => set((s) => ({ modalCount: Math.max(0, s.modalCount + delta) })),
+}));
+
+export function useUiStore<T>(selector: (state: UiState) => T): T {
+  return useStore(uiStore, selector);
+}

@@ -1,0 +1,61 @@
+/**
+ * Contract between the engine and the simulation systems (src/sim/*).
+ *
+ * A system is a stateless object with optional hooks. All state lives in the
+ * World; hooks mutate it in place through ctx.world. Hooks run in the order of
+ * SYSTEM_ORDER (src/core/systemOrder.ts), never call each other directly, and
+ * communicate through world state or the event bus.
+ */
+import type { EventBus } from './eventBus';
+import type { GameDate } from './date';
+import type { InterruptReason } from './interrupts';
+import type { Rng } from './rng';
+import type { InboxMessage, World } from './world';
+import type { GameData } from '@/data/loader';
+
+/** Events emitted on ctx.bus. Add new events here with their payload type. */
+export interface SimEvents {
+  'day:start': { date: GameDate };
+  'day:end': { date: GameDate };
+  'month:end': { date: GameDate };
+  'season:end': { season: number };
+  'inbox:added': { message: InboxMessage };
+}
+
+/** Long-lived context shared by all systems of one engine instance. */
+export interface SimContext {
+  readonly world: World;
+  readonly data: GameData;
+  /** Main simulation RNG. Fork it (ctx.rng.fork()) for long isolated consumers. */
+  readonly rng: Rng;
+  readonly bus: EventBus<SimEvents>;
+  /** Shortcut for world.date (the day being processed). */
+  readonly date: GameDate;
+  /** Asks Continue to stop. Whether it stops depends on world.settings.interrupts. */
+  interrupt(reason: InterruptReason, refId?: string): void;
+}
+
+/**
+ * Hook timing for a day D (see scheduler.ts):
+ *   onDayStart(D)            when the game arrives on D (the protagonist sees D)
+ *   -- Continue pressed --
+ *   onMatchday(D)            if the followed club plays on D (agenda 'match')
+ *   onDayEnd(D)
+ *   onWeekEnd(D)             if D is the last day of the week (balance time.weekEndsOn)
+ *   onMonthEnd(D)            if D is the last day of the month
+ *   onSeasonEnd(D)           if D is the last day of the season
+ *   then the date moves to D+1 and onDayStart(D+1) runs.
+ */
+export interface SimSystem {
+  readonly id: string;
+  /** Called once per engine instance (new game or load). Subscribe to bus events here. */
+  init?(ctx: SimContext): void;
+  onDayStart?(ctx: SimContext): void;
+  onMatchday?(ctx: SimContext): void;
+  onDayEnd?(ctx: SimContext): void;
+  onWeekEnd?(ctx: SimContext): void;
+  onMonthEnd?(ctx: SimContext): void;
+  onSeasonEnd?(ctx: SimContext): void;
+}
+
+export type SystemHook = Exclude<keyof SimSystem, 'id' | 'init'>;

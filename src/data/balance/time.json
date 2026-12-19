@@ -1,0 +1,17 @@
+{
+  "startDate": "2026-07-01",
+  "seasonStart": { "month": 7, "day": 1 },
+  "weekEndsOn": 0,
+  "continue": {
+    "maxDays": 31,
+    "defaultInterrupts": {
+      "importantMessage": true,
+      "decision": true,
+      "matchday": true,
+      "deadline": true
+    }
+  },
+  "autosave": {
+    "defaultFrequency": "monthly"
+  }
+}

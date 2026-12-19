@@ -1,0 +1,77 @@
+:root {
+  --bg: #111318;
+  --bg-panel: #1a1d24;
+  --bg-raised: #242833;
+  --border: #323847;
+  --text: #e8e8ea;
+  --text-dim: #a3a8b5;
+  --accent: #7f9ccf; /* replaced by the club colour once a club is chosen (M1) */
+  --accent-text: #0d1016;
+  --danger: #d9534f;
+  --focus: #f0c040;
+  --radius: 4px;
+  --target: 2.75rem; /* 44px at 16px base */
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow: hidden;
+}
+
+#root {
+  height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0;
+}
+
+/* Rotate notice: landscape only on touch devices */
+.rotate {
+  display: none;
+}
+
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 1000px) {
+  .rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--bg);
+    text-align: center;
+    padding: 1.5rem;
+  }
+}

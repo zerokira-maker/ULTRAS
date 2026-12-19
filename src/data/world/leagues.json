@@ -1,0 +1,18 @@
+{
+  "leagues": [
+    { "id": "serie-ah", "name": "Serie AH", "tier": 1, "teamCount": 20, "pools": [] },
+    { "id": "serie-bh", "name": "Serie BH", "tier": 2, "teamCount": 20, "pools": [] },
+    {
+      "id": "serie-ch",
+      "name": "Serie CH",
+      "tier": 3,
+      "teamCount": 60,
+      "pools": [
+        { "id": "serie-ch-a", "label": "A", "teamCount": 20 },
+        { "id": "serie-ch-b", "label": "B", "teamCount": 20 },
+        { "id": "serie-ch-c", "label": "C", "teamCount": 20 }
+      ]
+    }
+  ],
+  "cup": { "id": "coppa-nazionale", "name": "Coppa Nazionale" }
+}

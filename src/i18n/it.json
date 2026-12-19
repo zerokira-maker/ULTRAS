@@ -1,0 +1,200 @@
+{
+  "app": {
+    "title": "ULTRAS",
+    "newGame": "Nuova partita",
+    "continue": "Continua",
+    "loading": "Caricamento…",
+    "treasury": "Cassa: {amount}",
+    "unread": "Messaggi non letti: {count}"
+  },
+  "inbox": {
+    "monthlyReport": {
+      "title": "Resoconto di cassa {month}/{year}",
+      "body": "Chiusura del mese: in cassa ci sono {treasury} €."
+    },
+    "title": "Inbox",
+    "empty": "Nessun messaggio.",
+    "select": "Seleziona un messaggio.",
+    "markRead": "Segna come letto",
+    "unreadLabel": "Non letto",
+    "readLabel": "Letto",
+    "important": "Importante",
+    "kind": {
+      "info": "Informazione",
+      "news": "Notizia",
+      "decision": "Decisione"
+    }
+  },
+  "interrupt": {
+    "importantMessage": "Messaggio importante",
+    "decision": "Decisione da prendere",
+    "matchday": "Giorno di partita",
+    "deadline": "Scadenza"
+  },
+  "stop": {
+    "maxDays": "Limite di giorni raggiunto"
+  },
+  "settings": {
+    "autosave": {
+      "off": "Disattivato",
+      "weekly": "Settimanale",
+      "monthly": "Mensile"
+    },
+    "title": "Impostazioni",
+    "interface": "Interfaccia",
+    "game": "Partita",
+    "language": "Lingua",
+    "languageName": {
+      "it": "Italiano",
+      "en": "English"
+    },
+    "textSize": "Dimensione del testo",
+    "textSizeOption": {
+      "normal": "Normale",
+      "large": "Grande",
+      "xlarge": "Molto grande"
+    },
+    "matchSpeed": "Velocità della partita",
+    "matchSpeedOption": {
+      "slow": "Lenta",
+      "normal": "Normale",
+      "fast": "Veloce"
+    },
+    "interrupts": "Il Continua si ferma per",
+    "autosaveLabel": "Salvataggio automatico",
+    "controls": "Controlli"
+  },
+  "league": {
+    "pool": "Girone {label}"
+  },
+  "error": {
+    "noGame": "Nessuna partita in corso.",
+    "generic": "Si è verificato un errore.",
+    "command": {
+      "invalid": "Comando non valido.",
+      "messageNotFound": "Messaggio non trovato."
+    },
+    "save": {
+      "invalid": "Il salvataggio non è valido o è danneggiato.",
+      "notFound": "Salvataggio non trovato.",
+      "versionTooNew": "Il salvataggio proviene da una versione più recente del gioco.",
+      "migrationMissing": "Impossibile aggiornare questo salvataggio."
+    },
+    "data": "I dati di gioco non sono validi: impossibile avviare la partita.",
+    "retry": "Riprova",
+    "file": "Impossibile leggere il file."
+  },
+  "common": {
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "on": "Attivo",
+    "off": "Disattivo",
+    "back": "Indietro",
+    "dismiss": "Nascondi"
+  },
+  "nav": {
+    "label": "Navigazione",
+    "home": "Home",
+    "inbox": "Inbox",
+    "settings": "Impostazioni",
+    "saves": "Salvataggi"
+  },
+  "start": {
+    "subtitle": "Gestionale della curva",
+    "load": "Carica partita",
+    "settings": "Impostazioni",
+    "newGameTitle": "Nuova partita",
+    "seed": "Seed",
+    "seedHint": "Stesso seed e stesse scelte danno lo stesso risultato.",
+    "seedInvalid": "Il seed deve essere un numero intero tra 0 e 4294967295.",
+    "randomSeed": "Genera nuovo seed",
+    "begin": "Inizia",
+    "seedPadHint": "Controller: A per modificare il seed, B per uscire dal campo."
+  },
+  "home": {
+    "title": "Riepilogo",
+    "lastStop": "Ultima interruzione",
+    "noStop": "Nessuna interruzione finora.",
+    "daysAdvanced": "Giorni avanzati: {count}",
+    "recentMessages": "Ultimi messaggi",
+    "noMessages": "Nessun messaggio.",
+    "upcoming": "Prossimi appuntamenti",
+    "noUpcoming": "Nessun appuntamento in agenda.",
+    "season": "Stagione {season}",
+    "openInbox": "Apri inbox"
+  },
+  "agenda": {
+    "match": "Partita",
+    "deadline": "Scadenza"
+  },
+  "controls": {
+    "action": "Azione",
+    "keyboard": "Tastiera",
+    "gamepad": "Controller",
+    "move": {
+      "label": "Muoversi",
+      "keyboard": "Frecce",
+      "gamepad": "Croce o levetta sinistra"
+    },
+    "confirm": {
+      "label": "Confermare",
+      "keyboard": "Invio",
+      "gamepad": "A"
+    },
+    "back": {
+      "label": "Indietro",
+      "keyboard": "Esc o Backspace",
+      "gamepad": "B"
+    },
+    "tabs": {
+      "label": "Cambiare sezione",
+      "keyboard": "Frecce sulla barra laterale",
+      "gamepad": "LB / RB"
+    },
+    "continue": {
+      "label": "Continua",
+      "keyboard": "C o Spazio (fuori dai pulsanti)",
+      "gamepad": "Start"
+    },
+    "inbox": {
+      "label": "Apri inbox",
+      "keyboard": "I",
+      "gamepad": "—"
+    }
+  },
+  "saves": {
+    "title": "Salvataggi",
+    "empty": "Nessun salvataggio.",
+    "saveNew": "Salva in un nuovo slot",
+    "defaultName": "Stagione {season} · {date}",
+    "autosave": "Automatico",
+    "meta": "{date} · stagione {season}",
+    "savedAt": "Salvato il {time}",
+    "load": "Carica",
+    "overwrite": "Sovrascrivi",
+    "delete": "Elimina",
+    "export": "Esporta file",
+    "import": "Importa file",
+    "saved": "Salvataggio completato.",
+    "loaded": "Partita caricata.",
+    "deleted": "Salvataggio eliminato.",
+    "exported": "File esportato.",
+    "imported": "File importato.",
+    "confirmLoadTitle": "Caricare il salvataggio?",
+    "confirmLoadBody": "La partita in corso verrà sostituita. I progressi non salvati andranno persi.",
+    "confirmOverwriteTitle": "Sovrascrivere lo slot?",
+    "confirmOverwriteBody": "Lo slot \"{name}\" verrà sostituito dalla partita in corso.",
+    "confirmDeleteTitle": "Eliminare il salvataggio?",
+    "confirmDeleteBody": "Lo slot \"{name}\" verrà eliminato definitivamente.",
+    "confirmImportTitle": "Importare il file?",
+    "confirmImportBody": "La partita in corso verrà sostituita dal contenuto del file."
+  },
+  "rotate": {
+    "title": "Ruota il dispositivo",
+    "hint": "ULTRAS si gioca in orizzontale."
+  },
+  "warning": {
+    "autosaveFailed": "Salvataggio automatico non riuscito. Salva manualmente dalla schermata Salvataggi."
+  }
+}

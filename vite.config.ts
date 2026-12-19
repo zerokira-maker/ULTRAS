@@ -1,0 +1,40 @@
+/// <reference types="vitest/config" />
+import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+
+// Minimal PWA setup. Icons, offline strategy and install polish are phase M9b.
+export default defineConfig({
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      manifest: {
+        name: 'ULTRAS',
+        short_name: 'ULTRAS',
+        display: 'fullscreen',
+        orientation: 'landscape',
+        background_color: '#111318',
+        theme_color: '#111318',
+        icons: [],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,json}'],
+      },
+    }),
+  ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  worker: {
+    format: 'es',
+  },
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+  },
+});

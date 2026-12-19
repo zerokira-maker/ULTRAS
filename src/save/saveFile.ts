@@ -1,0 +1,76 @@
+/**
+ * Save file envelope + parsing pipeline used by every load path
+ * (IndexedDB slots, autosave, file import): format check -> migrate -> validate.
+ */
+import { z } from 'zod';
+import type { World } from '@/core/world';
+import { INTERRUPT_REASONS } from '@/core/interrupts';
+import { gameDateSchema } from '@/data/schemas/common';
+import { autosaveFrequencySchema } from '@/data/schemas/balance';
+import { MIGRATIONS, migrateWorld, type RawWorld, type SaveMigration } from './migrations';
+import { CURRENT_SAVE_VERSION, SAVE_FORMAT } from './version';
+
+export interface SaveFile {
+  format: typeof SAVE_FORMAT;
+  version: number;
+  world: World;
+}
+
+export class SaveFormatError extends Error {
+  constructor(
+    public readonly errorKey: string,
+    message: string,
+  ) {
+    super(message);
+    this.name = 'SaveFormatError';
+  }
+}
+
+const envelopeSchema = z.object({
+  format: z.literal(SAVE_FORMAT),
+  version: z.number().int().min(0),
+  world: z.record(z.string(), z.unknown()),
+});
+
+const uint32 = z.number().int().min(0).max(0xffffffff);
+
+/**
+ * Structural check of the engine fields after migration. Loose: unknown fields
+ * are kept. Domain phases may add checks for their own top-level fields.
+ */
+const worldCoreSchema = z.looseObject({
+  seed: uint32,
+  rngState: z.tuple([uint32, uint32, uint32, uint32]),
+  date: gameDateSchema,
+  season: z.number().int(),
+  nextId: z.number().int().min(1),
+  treasury: z.number(),
+  inbox: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
+  agenda: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
+  settings: z.looseObject({
+    interrupts: z.record(z.enum(INTERRUPT_REASONS), z.boolean()),
+    autosave: autosaveFrequencySchema,
+  }),
+});
+
+export function createSaveFile(world: World): SaveFile {
+  return { format: SAVE_FORMAT, version: CURRENT_SAVE_VERSION, world };
+}
+
+/** Accepts any parsed JSON / stored object; returns a current-version save. Throws SaveFormatError/SaveVersionError. */
+export function parseSaveFile(
+  input: unknown,
+  migrations: readonly SaveMigration[] = MIGRATIONS,
+  target: number = CURRENT_SAVE_VERSION,
+): SaveFile {
+  const envelope = envelopeSchema.safeParse(input);
+  if (!envelope.success) {
+    throw new SaveFormatError('error.save.invalid', `Not an ULTRAS save: ${envelope.error.message}`);
+  }
+  const migrated = migrateWorld(envelope.data.world as RawWorld, envelope.data.version, migrations, target);
+  const check = worldCoreSchema.safeParse(migrated);
+  if (!check.success) {
+    throw new SaveFormatError('error.save.invalid', `Corrupted save: ${check.error.message}`);
+  }
+  return { format: SAVE_FORMAT, version: target, world: migrated as unknown as World };
+}

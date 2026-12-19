@@ -1,0 +1,70 @@
+/**
+ * Commands: the only way the UI changes the World. Each command is a zod schema
+ * in the discriminated union below plus a handler in COMMAND_HANDLERS.
+ *
+ * To add a command (any phase):
+ * 1. define its schema (in the sim module that owns it, or here) and add it to commandSchema
+ * 2. add a handler with the same `type` key to COMMAND_HANDLERS (TypeScript enforces it)
+ * 3. return { ok: false, errorKey } with an i18n key for rejections
+ * Handlers must be deterministic: use ctx.rng, never Math.random or the wall clock.
+ */
+import { z } from 'zod';
+import { INTERRUPT_REASONS } from './interrupts';
+import type { SimContext } from './system';
+import { autosaveFrequencySchema } from '@/data/schemas/balance';
+
+export const markMessageReadSchema = z.object({
+  type: z.literal('markMessageRead'),
+  messageId: z.string().min(1),
+});
+
+export const updateSettingsSchema = z.object({
+  type: z.literal('updateSettings'),
+  settings: z.object({
+    interrupts: z.partialRecord(z.enum(INTERRUPT_REASONS), z.boolean()).optional(),
+    autosave: autosaveFrequencySchema.optional(),
+  }),
+});
+
+export const commandSchema = z.discriminatedUnion('type', [markMessageReadSchema, updateSettingsSchema]);
+
+export type Command = z.infer<typeof commandSchema>;
+export type CommandType = Command['type'];
+
+export type CommandResult = { ok: true } | { ok: false; errorKey: string; details?: string };
+
+type CommandHandlers = {
+  [K in CommandType]: (ctx: SimContext, cmd: Extract<Command, { type: K }>) => CommandResult;
+};
+
+export const COMMAND_HANDLERS: CommandHandlers = {
+  markMessageRead(ctx, cmd) {
+    const message = ctx.world.inbox.find((m) => m.id === cmd.messageId);
+    if (!message) return { ok: false, errorKey: 'error.command.messageNotFound' };
+    message.read = true;
+    return { ok: true };
+  },
+  updateSettings(ctx, cmd) {
+    const { settings } = ctx.world;
+    const { interrupts, autosave } = cmd.settings;
+    if (interrupts) {
+      for (const reason of INTERRUPT_REASONS) {
+        const value = interrupts[reason];
+        if (value !== undefined) settings.interrupts[reason] = value;
+      }
+    }
+    if (autosave) settings.autosave = autosave;
+    return { ok: true };
+  },
+};
+
+/** Validates an untrusted command and runs it. */
+export function executeCommand(ctx: SimContext, input: unknown): CommandResult {
+  const parsed = commandSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, errorKey: 'error.command.invalid', details: parsed.error.message };
+  }
+  const cmd = parsed.data;
+  const handler = COMMAND_HANDLERS[cmd.type] as (ctx: SimContext, cmd: Command) => CommandResult;
+  return handler(ctx, cmd);
+}

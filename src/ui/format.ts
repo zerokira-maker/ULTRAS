@@ -1,0 +1,48 @@
+/** Localized formatting (Intl). Game dates are 'YYYY-MM-DD' strings; they are shown in UTC to avoid time-zone drift. */
+import type { Language } from '@/i18n';
+
+function dateFromGame(date: string): Date {
+  const [y, m, d] = date.split('-').map(Number);
+  return new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1));
+}
+
+export function formatDate(date: string, language: Language, withWeekday = true): string {
+  return new Intl.DateTimeFormat(language, {
+    timeZone: 'UTC',
+    weekday: withWeekday ? 'long' : undefined,
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(dateFromGame(date));
+}
+
+export function formatShortDate(date: string, language: Language): string {
+  return new Intl.DateTimeFormat(language, { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(
+    dateFromGame(date),
+  );
+}
+
+/** Month name, month in 1-12. */
+export function formatMonth(month: number, language: Language): string {
+  return new Intl.DateTimeFormat(language, { timeZone: 'UTC', month: 'long' }).format(
+    new Date(Date.UTC(2000, month - 1, 1)),
+  );
+}
+
+export function formatCurrency(amount: number, language: Language): string {
+  return new Intl.NumberFormat(language, {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+/** Real-world timestamp (ms), for save slots. */
+export function formatTimestamp(ms: number, language: Language): string {
+  return new Intl.DateTimeFormat(language, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(ms));
+}
+
+/** "2026/27" */
+export function formatSeason(season: number): string {
+  return `${season}/${String((season + 1) % 100).padStart(2, '0')}`;
+}

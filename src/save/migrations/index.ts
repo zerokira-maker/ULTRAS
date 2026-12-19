@@ -1,0 +1,36 @@
+import { CURRENT_SAVE_VERSION } from '../version';
+import type { RawWorld, SaveMigration } from './types';
+
+export type { RawWorld, SaveMigration } from './types';
+
+/** Registered migrations, one per version step (from -> from + 1). Keep sorted. */
+export const MIGRATIONS: readonly SaveMigration[] = [];
+
+export class SaveVersionError extends Error {
+  constructor(
+    public readonly errorKey: 'error.save.versionTooNew' | 'error.save.migrationMissing',
+    message: string,
+  ) {
+    super(message);
+    this.name = 'SaveVersionError';
+  }
+}
+
+/** Applies migrations in sequence from `version` up to `target`. */
+export function migrateWorld(
+  world: RawWorld,
+  version: number,
+  migrations: readonly SaveMigration[] = MIGRATIONS,
+  target: number = CURRENT_SAVE_VERSION,
+): RawWorld {
+  if (version > target) {
+    throw new SaveVersionError('error.save.versionTooNew', `Save version ${version} > supported ${target}`);
+  }
+  let current = world;
+  for (let v = version; v < target; v++) {
+    const step = migrations.find((m) => m.from === v);
+    if (!step) throw new SaveVersionError('error.save.migrationMissing', `No migration from v${v}`);
+    current = step.migrate(current);
+  }
+  return current;
+}
