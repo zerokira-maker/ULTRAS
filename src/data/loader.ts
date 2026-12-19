@@ -1,6 +1,14 @@
 import type { z } from 'zod';
 import { balanceSchema, type Balance } from './schemas/balance';
-import { leaguesFileSchema, type LeaguesFile } from './schemas/world';
+import { cupSize } from './schemas/footballBalance';
+import {
+  clubsFileSchema,
+  leaguesFileSchema,
+  namesFileSchema,
+  type ClubsFile,
+  type LeaguesFile,
+  type NamePool,
+} from './schemas/world';
 
 /**
  * Validated static game data, built once at startup (in the worker) and passed
@@ -10,6 +18,11 @@ export interface GameData {
   balance: Balance;
   world: {
     leagues: LeaguesFile;
+    clubs: ClubsFile;
+  };
+  names: {
+    it: NamePool[];
+    foreign: NamePool[];
   };
 }
 
@@ -17,6 +30,7 @@ export interface GameData {
 export interface RawGameData {
   balance: Record<keyof Balance, unknown>;
   world: Record<keyof GameData['world'], unknown>;
+  names: Record<keyof GameData['names'], unknown>;
 }
 
 export class DataValidationError extends Error {
@@ -36,6 +50,68 @@ function check<S extends z.ZodType>(file: string, schema: S, value: unknown, iss
   return res.data as z.infer<S>;
 }
 
+/** Checks that span several files. Runs only when every file parsed. */
+function crossValidate(data: GameData, issues: string[]): void {
+  const { leagues } = data.world.leagues;
+  const { clubs } = data.world.clubs;
+  const football = data.balance.football;
+
+  // Clubs per league / pool match the league sizes.
+  const leagueOfId = new Map<string, string>();
+  for (const l of leagues) {
+    leagueOfId.set(l.id, l.id);
+    for (const p of l.pools) leagueOfId.set(p.id, l.id);
+  }
+  const perLeague = new Map<string, number>();
+  const perPool = new Map<string, number>();
+  for (const c of clubs) {
+    const leagueId = leagueOfId.get(c.startLeagueId);
+    if (!leagueId) {
+      issues.push(`world/clubs.json: ${c.id}: unknown startLeagueId ${c.startLeagueId}`);
+      continue;
+    }
+    perLeague.set(leagueId, (perLeague.get(leagueId) ?? 0) + 1);
+    if (leagueId !== c.startLeagueId) perPool.set(c.startLeagueId, (perPool.get(c.startLeagueId) ?? 0) + 1);
+  }
+  for (const l of leagues) {
+    const n = perLeague.get(l.id) ?? 0;
+    if (n !== l.teamCount) issues.push(`world/clubs.json: ${l.id} has ${n} clubs, expected ${l.teamCount}`);
+    // Pool assignment is optional (league id = pools computed by geography); if used, it must be complete.
+    const usesPools = l.pools.some((p) => perPool.has(p.id));
+    if (usesPools) {
+      for (const p of l.pools) {
+        const np = perPool.get(p.id) ?? 0;
+        if (np !== p.teamCount)
+          issues.push(`world/clubs.json: pool ${p.id} has ${np} clubs, expected ${p.teamCount}`);
+      }
+    }
+  }
+
+  // Tier-indexed balance arrays cover every tier.
+  const tiers = leagues.length;
+  if (football.seasonEvolution.tierTargetStrength.length < tiers) {
+    issues.push(`balance/football.json: seasonEvolution.tierTargetStrength needs ${tiers} values`);
+  }
+  if (football.squad.foreignShareByTier.length < tiers) {
+    issues.push(`balance/football.json: squad.foreignShareByTier needs ${tiers} values`);
+  }
+  for (let t = 1; t <= tiers; t++) {
+    if (!football.calendar.leagueWindows.some((w) => w.tiers.includes(t))) {
+      issues.push(`balance/football.json: calendar.leagueWindows has no window for tier ${t}`);
+    }
+  }
+  if (cupSize(football.cup) > clubs.length) {
+    issues.push(
+      `balance/football.json: cup needs ${cupSize(football.cup)} clubs, only ${clubs.length} exist`,
+    );
+  }
+
+  // Names: one Italian pool, unique nationality codes.
+  const codes = [...data.names.it, ...data.names.foreign].map((p) => p.nationality);
+  if (new Set(codes).size !== codes.length) issues.push('names: duplicate nationality code');
+  if (!data.names.it.some((p) => p.nationality === 'IT')) issues.push('names/it.json: missing IT pool');
+}
+
 /** Validates every file and reports all problems at once. Throws DataValidationError. */
 export function loadGameData(raw: RawGameData): GameData {
   const issues: string[] = [];
@@ -44,8 +120,15 @@ export function loadGameData(raw: RawGameData): GameData {
     time: check('balance/time.json', balanceShape.time, raw.balance.time, issues),
     economy: check('balance/economy.json', balanceShape.economy, raw.balance.economy, issues),
     inbox: check('balance/inbox.json', balanceShape.inbox, raw.balance.inbox, issues),
+    football: check('balance/football.json', balanceShape.football, raw.balance.football, issues),
   } satisfies Balance;
   const leagues = check('world/leagues.json', leaguesFileSchema, raw.world.leagues, issues);
+  const clubs = check('world/clubs.json', clubsFileSchema, raw.world.clubs, issues);
+  const it = check('names/it.json', namesFileSchema, raw.names.it, issues);
+  const foreign = check('names/foreign.json', namesFileSchema, raw.names.foreign, issues);
   if (issues.length > 0) throw new DataValidationError(issues);
-  return { balance, world: { leagues } };
+  const data: GameData = { balance, world: { leagues, clubs }, names: { it, foreign } };
+  crossValidate(data, issues);
+  if (issues.length > 0) throw new DataValidationError(issues);
+  return data;
 }

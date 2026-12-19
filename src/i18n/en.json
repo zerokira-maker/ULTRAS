@@ -23,6 +23,35 @@
       "info": "Information",
       "news": "News",
       "decision": "Decision"
+    },
+    "football": {
+      "coachSacked": {
+        "title": "{club} sack {oldCoach}",
+        "body": "The club has relieved {oldCoach} of his duties. {newCoach} takes over."
+      },
+      "seasonEnd": {
+        "title": "End of season {season}: {club}",
+        "body": "{club} finish the {season} season in {league} in position {pos} with {points} points."
+      },
+      "title": {
+        "title": "{club} are {league} champions",
+        "body": "{club} win the {league} title in {season}. The curva celebrates."
+      },
+      "promoted": {
+        "title": "{club} promoted to {league}",
+        "body": {
+          "direct": "{club} win direct promotion to {league} at the end of the {season} season.",
+          "playoff": "{club} win the playoff and go up to {league} at the end of the {season} season."
+        }
+      },
+      "relegated": {
+        "title": "{club} relegated to {league}",
+        "body": "{club} are relegated to {league} at the end of the {season} season. A fresh start one level down."
+      },
+      "cupWon": {
+        "title": "{club} win the {cup}",
+        "body": "{club} lift the {cup} {season}."
+      }
     }
   },
   "interrupt": {
@@ -82,7 +111,13 @@
     },
     "data": "The game data is not valid: the game cannot start.",
     "retry": "Retry",
-    "file": "Unable to read the file."
+    "file": "Unable to read the file.",
+    "football": {
+      "unknownTable": "Table not found.",
+      "unknownRound": "Matchday not found.",
+      "unknownClub": "Club not found.",
+      "unknownSeason": "Season not found."
+    }
   },
   "common": {
     "confirm": "Confirm",
@@ -98,7 +133,13 @@
     "home": "Home",
     "inbox": "Inbox",
     "settings": "Settings",
-    "saves": "Saves"
+    "saves": "Saves",
+    "standings": "Standings",
+    "results": "Results",
+    "fixtures": "Fixtures",
+    "cup": "Cup",
+    "honours": "Honours",
+    "club": "Club"
   },
   "start": {
     "subtitle": "Terrace management",
@@ -110,7 +151,15 @@
     "seedInvalid": "The seed must be an integer between 0 and 4294967295.",
     "randomSeed": "Generate new seed",
     "begin": "Start",
-    "seedPadHint": "Controller: A to edit the seed, B to leave the field."
+    "seedPadHint": "Controller: A to edit the seed, B to leave the field.",
+    "chooseClub": "Choose your club",
+    "searchClub": "Search club or city",
+    "leagueFilter": "League",
+    "allLeagues": "All",
+    "selectedClub": "Selected club: {club} ({league})",
+    "noClubSelected": "Choose a club to begin. You will not be able to change it.",
+    "noResults": "No club found.",
+    "strength": "strength {value}"
   },
   "home": {
     "title": "Overview",
@@ -126,7 +175,9 @@
   },
   "agenda": {
     "match": "Match",
-    "deadline": "Deadline"
+    "deadline": "Deadline",
+    "fixture": "{competition}: {home} – {away} ({kickoff})",
+    "playoffFixture": "{competition} playoff: {home} – {away} ({kickoff})"
   },
   "controls": {
     "action": "Action",
@@ -196,5 +247,198 @@
   },
   "warning": {
     "autosaveFailed": "Autosave failed. Save manually from the Saves screen."
+  },
+  "football": {
+    "round": {
+      "matchday": "Matchday {n}"
+    },
+    "cupRound": {
+      "round1": "First round",
+      "round2": "Second round",
+      "round3": "Third round",
+      "last16": "Round of 16",
+      "qf": "Quarter-finals",
+      "sf": "Semi-finals",
+      "final": "Final"
+    },
+    "knockout": {
+      "final": "Final",
+      "semiFinal": "Semi-finals",
+      "quarterFinal": "Quarter-finals",
+      "round": "Round {n}"
+    },
+    "objective": {
+      "title": "Title",
+      "europe": "European places",
+      "promotion": "Automatic promotion",
+      "playoff": "Playoffs",
+      "midTable": "Mid-table",
+      "survival": "Avoid relegation"
+    },
+    "zone": {
+      "promotion": "Promotion",
+      "playoff": "Playoffs",
+      "relegation": "Relegation"
+    },
+    "position": {
+      "GK": "Goalkeeper",
+      "DF": "Defender",
+      "MF": "Midfielder",
+      "FW": "Forward"
+    },
+    "form": {
+      "W": "W",
+      "D": "D",
+      "L": "L"
+    },
+    "pens": "pens {home}-{away}",
+    "aet": "a.e.t.",
+    "evening": "Evening",
+    "league": "League",
+    "pool": "Pool"
+  },
+  "club": {
+    "open": "Open club page: {club}",
+    "followed": "Followed club",
+    "showFollowed": "Followed club",
+    "overview": "Overview",
+    "objective": "Season objective",
+    "strength": "Strength",
+    "region": "Region",
+    "position": "Position",
+    "president": "President",
+    "coach": "Coach",
+    "wealth": "Financial means",
+    "quality": "Quality",
+    "age": "{age} years old",
+    "character": {
+      "ambition": "Ambition",
+      "patience": "Patience",
+      "temper": "Temper",
+      "integrity": "Integrity"
+    },
+    "footballers": "Key footballers",
+    "column": {
+      "position": "Position",
+      "name": "Name",
+      "age": "Age",
+      "rating": "Rating",
+      "apps": "Apps",
+      "goals": "Goals"
+    },
+    "lastMatches": "Last matches",
+    "nextMatches": "Next matches",
+    "honours": "Honours",
+    "history": "History",
+    "none": "None.",
+    "leagueTitle": "{league} champions {season}",
+    "cupTitle": "Cup winners {season}",
+    "positionValue": "{pos} · {points} pts"
+  },
+  "standings": {
+    "title": "Standings",
+    "currentSeason": "Current season",
+    "pastSeason": "Past season",
+    "olderSeason": "Previous season",
+    "newerSeason": "Next season",
+    "empty": "No data available.",
+    "sortBy": "Sort by {column}",
+    "column": {
+      "pos": {
+        "short": "Pos",
+        "long": "Position"
+      },
+      "club": {
+        "short": "Club",
+        "long": "Club"
+      },
+      "played": {
+        "short": "P",
+        "long": "Played"
+      },
+      "won": {
+        "short": "W",
+        "long": "Won"
+      },
+      "drawn": {
+        "short": "D",
+        "long": "Drawn"
+      },
+      "lost": {
+        "short": "L",
+        "long": "Lost"
+      },
+      "gf": {
+        "short": "GF",
+        "long": "Goals for"
+      },
+      "ga": {
+        "short": "GA",
+        "long": "Goals against"
+      },
+      "gd": {
+        "short": "GD",
+        "long": "Goal difference"
+      },
+      "points": {
+        "short": "Pts",
+        "long": "Points"
+      },
+      "form": {
+        "short": "Form",
+        "long": "Form"
+      }
+    }
+  },
+  "results": {
+    "title": "Results",
+    "previous": "Previous matchday",
+    "next": "Next matchday",
+    "latest": "Latest played matchday",
+    "of": "of {total}"
+  },
+  "fixtures": {
+    "title": "Fixtures",
+    "filter": "Filter",
+    "filterOption": {
+      "all": "All",
+      "played": "Played",
+      "upcoming": "Upcoming"
+    },
+    "column": {
+      "date": "Date",
+      "competition": "Competition",
+      "opponent": "Opponent",
+      "venue": "Venue",
+      "result": "Result",
+      "outcome": "Outcome"
+    },
+    "neutral": "Neutral",
+    "home": "Home",
+    "away": "Away",
+    "empty": "No matches."
+  },
+  "cup": {
+    "title": "Cup",
+    "competition": "Competition",
+    "playoffOf": "{league} playoff",
+    "playoffTitle": "Playoff",
+    "notDrawn": "Round not drawn yet.",
+    "byes": "Direct qualifiers",
+    "winner": "Winner",
+    "seeds": "Seeds",
+    "promoted": "Promoted",
+    "playoffNotStarted": "The playoff has not started yet."
+  },
+  "honours": {
+    "title": "Honours",
+    "empty": "No completed season yet.",
+    "season": "Season",
+    "champions": "Champions",
+    "promoted": "Promoted",
+    "relegated": "Relegated",
+    "cup": "Cup",
+    "winner": "Winner",
+    "runnerUp": "Runner-up"
   }
 }

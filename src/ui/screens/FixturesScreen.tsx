@@ -1,0 +1,90 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useGameStore } from '../store/gameStore';
+import { useSimQuery } from '../sim/useSimQuery';
+import { formatShortDate } from '../format';
+import { ClubLink, QueryView, Tabs, roundText, scoreText } from './football/common';
+import { outcomeFor } from './football/logic';
+import { useLanguage } from './shared';
+import styles from './screens.module.css';
+import fstyles from './football/football.module.css';
+
+type Filter = 'all' | 'played' | 'upcoming';
+
+export function FixturesScreen() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const snapshot = useGameStore((s) => s.snapshot);
+  const date = snapshot?.date;
+  const followedId = snapshot?.followedClub.id ?? '';
+  const [filter, setFilter] = useState<Filter>('all');
+  const fixtures = useSimQuery((c) => c.getClubFixtures(), [date]);
+  const list = (fixtures.data ?? []).filter((m) =>
+    filter === 'all' ? true : filter === 'played' ? m.result !== null : m.result === null,
+  );
+
+  return (
+    <section className={styles.screen} aria-labelledby="fixtures-title">
+      <h1 id="fixtures-title">{t('fixtures.title')}</h1>
+      <Tabs
+        label={t('fixtures.filter')}
+        value={filter}
+        onChange={setFilter}
+        options={(['all', 'played', 'upcoming'] as const).map((f) => ({
+          value: f,
+          label: t(`fixtures.filterOption.${f}`),
+        }))}
+      />
+      <QueryView loading={fixtures.loading} errorKey={fixtures.errorKey} hasData={fixtures.data !== null}>
+        <div className={fstyles.tableWrap}>
+          <table className={fstyles.dense} data-testid="fixtures-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('fixtures.column.date')}</th>
+                <th scope="col" className={fstyles.left}>
+                  {t('fixtures.column.competition')}
+                </th>
+                <th scope="col" className={fstyles.left}>
+                  {t('fixtures.column.opponent')}
+                </th>
+                <th scope="col">{t('fixtures.column.venue')}</th>
+                <th scope="col">{t('fixtures.column.result')}</th>
+                <th scope="col">{t('fixtures.column.outcome')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((m) => {
+                const home = m.home.id === followedId;
+                const opponent = home ? m.away : m.home;
+                const outcome = m.result ? outcomeFor(followedId, m.home.id, m.result) : null;
+                return (
+                  <tr key={m.id}>
+                    <td>{formatShortDate(m.date, language)}</td>
+                    <td className={fstyles.left}>
+                      {m.competition.shortName} · {roundText(t, m.round)}
+                    </td>
+                    <td className={fstyles.left}>
+                      <ClubLink club={opponent} />
+                    </td>
+                    <td>
+                      {m.neutral ? t('fixtures.neutral') : home ? t('fixtures.home') : t('fixtures.away')}
+                    </td>
+                    <td>{scoreText(t, m)}</td>
+                    <td>
+                      {outcome && (
+                        <span className={`${fstyles.chip} ${fstyles[`chip${outcome}`]}`}>
+                          {t(`football.form.${outcome}`)}
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {list.length === 0 && <p className={styles.dim}>{t('fixtures.empty')}</p>}
+      </QueryView>
+    </section>
+  );
+}

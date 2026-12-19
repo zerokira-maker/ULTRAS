@@ -1,0 +1,131 @@
+{
+  "points": { "win": 3, "draw": 1, "loss": 0 },
+  "attributeScale": { "min": 1, "max": 20 },
+  "tiebreakers": ["headToHeadPoints", "headToHeadGoalDifference", "goalDifference", "goalsFor"],
+  "match": {
+    "baseGoals": 1.25,
+    "strengthFactor": 2.6,
+    "strengthNoise": 4,
+    "coachEffectPerPoint": 0.4,
+    "maxGoals": 9,
+    "homeAdvantage": { "base": 0.22, "supportReduction": 0.1, "cap": 0.4 },
+    "extraTimeFactor": 0.33,
+    "penalties": { "kicks": 5, "scoreProbability": 0.76 }
+  },
+  "squad": {
+    "keyFootballers": { "min": 5, "max": 6 },
+    "positions": ["FW", "MF", "DF", "GK", "FW", "MF", "DF"],
+    "keyRatingBonus": 6,
+    "ratingRange": { "min": 1, "max": 99 },
+    "ratingSpread": 5,
+    "age": { "min": 18, "max": 35, "mean": 26, "stdev": 4 },
+    "development": { "peakAge": 27, "declineAge": 30, "growthPerYear": 1, "declinePerYear": 2, "noise": 2.5 },
+    "retirement": { "fromAge": 33, "chancePerYear": 0.2, "maxAge": 38 },
+    "departureChance": 0.15,
+    "foreignShareByTier": [0.45, 0.3, 0.12],
+    "goalWeights": { "GK": 0, "DF": 0.6, "MF": 1.6, "FW": 4 },
+    "keyScorerShare": 0.55
+  },
+  "staff": {
+    "presidentAge": { "min": 40, "max": 80 },
+    "coachAge": { "min": 35, "max": 70 },
+    "coachForeignShare": 0.15,
+    "character": { "mean": 10.5, "stdev": 3.5 },
+    "coachQualityPerStrength": 0.2,
+    "coachQualityNoise": 2
+  },
+  "objectives": { "titleMaxRank": 2, "europeMaxRank": 6, "survivalFromBottom": 6 },
+  "coachSacking": {
+    "seasonEnd": { "base": 0.05, "perPositionGap": 0.05, "gapThreshold": 1, "max": 0.85 },
+    "midSeason": { "minRoundsPlayed": 8, "perPositionGap": 0.012, "gapThreshold": 4, "max": 0.15 },
+    "patienceNeutral": 10
+  },
+  "seasonEvolution": {
+    "tierTargetStrength": [72, 56, 42],
+    "regression": 0.2,
+    "noise": 3.5,
+    "footballerInfluence": 0.3,
+    "promotedBoost": 2,
+    "relegatedPenalty": -3,
+    "min": 10,
+    "max": 97
+  },
+  "poolGeography": {
+    "areaOrder": { "Nord": 0, "Centro": 1, "Sud": 2, "Isole": 2 },
+    "latOrigin": 47,
+    "lonWeight": 0.4
+  },
+  "calendar": {
+    "weekendDay": 0,
+    "midweekDay": 3,
+    "leagueWindows": [
+      { "tiers": [1, 2], "start": { "month": 8, "day": 22 }, "end": { "month": 5, "day": 31 } },
+      { "tiers": [3], "start": { "month": 8, "day": 29 }, "end": { "month": 4, "day": 30 } }
+    ],
+    "breaks": [
+      { "tiers": [1, 2, 3], "from": { "month": 12, "day": 26 }, "to": { "month": 1, "day": 4 } },
+      { "tiers": [1, 2], "from": { "month": 9, "day": 2 }, "to": { "month": 9, "day": 8 } },
+      { "tiers": [1, 2], "from": { "month": 10, "day": 7 }, "to": { "month": 10, "day": 13 } },
+      { "tiers": [1, 2], "from": { "month": 11, "day": 11 }, "to": { "month": 11, "day": 17 } },
+      { "tiers": [1, 2], "from": { "month": 3, "day": 24 }, "to": { "month": 3, "day": 30 } }
+    ],
+    "kickoffs": {
+      "weekend": [
+        { "time": "12:30", "weight": 1 },
+        { "time": "15:00", "weight": 4 },
+        { "time": "18:00", "weight": 3 },
+        { "time": "20:45", "weight": 2 }
+      ],
+      "midweek": [
+        { "time": "18:30", "weight": 1 },
+        { "time": "20:45", "weight": 3 }
+      ],
+      "eveningFrom": "19:00"
+    },
+    "playoffs": { "startOffsetDays": 4, "daysBetweenRounds": 4 },
+    "closeCatchUpDays": 366
+  },
+  "cup": {
+    "homeTeam": "higherRanked",
+    "rounds": [
+      {
+        "key": "round1",
+        "newEntrants": 48,
+        "date": { "month": 8, "day": 12 },
+        "weekday": 6,
+        "kickoff": "20:45"
+      },
+      {
+        "key": "round2",
+        "newEntrants": 8,
+        "date": { "month": 9, "day": 22 },
+        "weekday": 3,
+        "kickoff": "20:45"
+      },
+      {
+        "key": "round3",
+        "newEntrants": 0,
+        "date": { "month": 10, "day": 27 },
+        "weekday": 3,
+        "kickoff": "20:45"
+      },
+      {
+        "key": "last16",
+        "newEntrants": 8,
+        "date": { "month": 1, "day": 12 },
+        "weekday": 3,
+        "kickoff": "21:00"
+      },
+      { "key": "qf", "newEntrants": 0, "date": { "month": 2, "day": 2 }, "weekday": 3, "kickoff": "21:00" },
+      { "key": "sf", "newEntrants": 0, "date": { "month": 3, "day": 2 }, "weekday": 3, "kickoff": "21:00" },
+      {
+        "key": "final",
+        "newEntrants": 0,
+        "date": { "month": 5, "day": 11 },
+        "weekday": 3,
+        "kickoff": "21:00",
+        "neutralVenue": true
+      }
+    ]
+  }
+}

@@ -8,15 +8,27 @@ import { FocusRegion } from '../components/FocusRegion';
 import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from '../screens/shared';
 import { HomeScreen } from '../screens/HomeScreen';
+import { ClubScreen } from '../screens/ClubScreen';
+import { CupScreen } from '../screens/CupScreen';
+import { FixturesScreen } from '../screens/FixturesScreen';
+import { HonoursScreen } from '../screens/HonoursScreen';
 import { InboxScreen } from '../screens/InboxScreen';
+import { ResultsScreen } from '../screens/ResultsScreen';
 import { SavesScreen } from '../screens/SavesScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { StandingsScreen } from '../screens/StandingsScreen';
 import { AutosaveWarning, ErrorBanner } from './ErrorBanner';
 import styles from './shell.module.css';
 
 const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   home: HomeScreen,
   inbox: InboxScreen,
+  standings: StandingsScreen,
+  results: ResultsScreen,
+  fixtures: FixturesScreen,
+  cup: CupScreen,
+  honours: HonoursScreen,
+  club: ClubScreen,
   settings: SettingsScreen,
   saves: SavesScreen,
 };

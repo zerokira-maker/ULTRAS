@@ -51,6 +51,17 @@ const worldCoreSchema = z.looseObject({
     interrupts: z.record(z.enum(INTERRUPT_REASONS), z.boolean()),
     autosave: autosaveFrequencySchema,
   }),
+  // v2 (M1): football world.
+  followedClubId: z.string().min(1),
+  clubs: z.record(z.string(), z.looseObject({ id: z.string(), leagueId: z.string(), strength: z.number() })),
+  footballers: z.record(z.string(), z.looseObject({ id: z.string(), clubId: z.string() })),
+  football: z.looseObject({
+    season: z.number().int(),
+    leagues: z.array(z.looseObject({ leagueId: z.string(), tables: z.array(z.unknown()) })),
+    cup: z.looseObject({ rounds: z.array(z.unknown()) }),
+    playoffs: z.array(z.unknown()),
+    history: z.array(z.unknown()),
+  }),
 });
 
 export function createSaveFile(world: World): SaveFile {

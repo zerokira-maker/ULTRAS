@@ -1,18 +1,54 @@
 {
   "leagues": [
-    { "id": "serie-ah", "name": "Serie AH", "tier": 1, "teamCount": 20, "pools": [] },
-    { "id": "serie-bh", "name": "Serie BH", "tier": 2, "teamCount": 20, "pools": [] },
+    {
+      "id": "serie-ah",
+      "name": "Serie AH",
+      "shortName": "AH",
+      "tier": 1,
+      "teamCount": 20,
+      "pools": [],
+      "rules": {
+        "promotion": { "directPerPool": 0, "playoff": null },
+        "relegation": { "direct": 3 },
+        "regroupPoolsByArea": false
+      }
+    },
+    {
+      "id": "serie-bh",
+      "name": "Serie BH",
+      "shortName": "BH",
+      "tier": 2,
+      "teamCount": 20,
+      "pools": [],
+      "rules": {
+        "promotion": {
+          "directPerPool": 2,
+          "playoff": { "fromPosition": 3, "toPosition": 8, "winners": 1, "drawRule": "higherSeed" }
+        },
+        "relegation": { "direct": 4 },
+        "regroupPoolsByArea": false
+      }
+    },
     {
       "id": "serie-ch",
       "name": "Serie CH",
+      "shortName": "CH",
       "tier": 3,
       "teamCount": 60,
       "pools": [
         { "id": "serie-ch-a", "label": "A", "teamCount": 20 },
         { "id": "serie-ch-b", "label": "B", "teamCount": 20 },
         { "id": "serie-ch-c", "label": "C", "teamCount": 20 }
-      ]
+      ],
+      "rules": {
+        "promotion": {
+          "directPerPool": 1,
+          "playoff": { "fromPosition": 2, "toPosition": 5, "winners": 1, "drawRule": "higherSeed" }
+        },
+        "relegation": { "direct": 0 },
+        "regroupPoolsByArea": true
+      }
     }
   ],
-  "cup": { "id": "coppa-nazionale", "name": "Coppa Nazionale" }
+  "cup": { "id": "coppa-nazionale", "name": "Coppa Nazionale", "shortName": "CN" }
 }

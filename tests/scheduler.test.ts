@@ -44,6 +44,7 @@ describe('scheduler', () => {
   it('fires matchday, week, month and season end hooks on the right days', () => {
     const data = realData();
     const world = createWorld(1, data);
+    world.agenda = []; // drop the followed club's fixtures: only the test entry matters here
     addAgendaEntry(world, { date: '2026-07-03', kind: 'match', labelKey: 'interrupt.matchday', params: {} });
     const log: string[] = [];
     const engine = GameEngine.fromWorld(world, data, { systems: [recorder('A', log)] });

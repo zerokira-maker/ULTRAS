@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from './store/gameStore';
 import { TEXT_SCALE_FACTOR, usePrefs } from './prefs';
 import { uiStore } from './uiStore';
+import { accentFor, applyAccent } from './accent';
 import { setBackFallback } from './input/back';
 import { useInput } from './input/useInput';
 import { FocusButton } from './components/FocusButton';
@@ -35,12 +36,17 @@ export function App() {
   const errorKey = useGameStore((s) => s.errorKey);
   const language = usePrefs((s) => s.language);
   const textScale = usePrefs((s) => s.textScale);
+  const accentColor = useGameStore((s) => s.snapshot?.followedClub.colors[0] ?? null);
 
   useInput();
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${16 * TEXT_SCALE_FACTOR[textScale]}px`;
   }, [textScale]);
+
+  useEffect(() => {
+    applyAccent(accentFor(accentColor));
+  }, [accentColor]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -51,7 +57,8 @@ export function App() {
     setBackFallback(() => {
       const ui = uiStore.getState();
       if (hasGame) {
-        if (ui.screen !== 'home') ui.setScreen('home');
+        if (ui.screen === 'club' && ui.clubId !== null) ui.setScreen(ui.returnScreen);
+        else if (ui.screen !== 'home') ui.setScreen('home');
       } else if (ui.startView !== 'menu') {
         ui.setStartView('menu');
       }

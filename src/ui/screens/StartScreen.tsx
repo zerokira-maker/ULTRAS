@@ -6,6 +6,7 @@ import { FocusButton } from '../components/FocusButton';
 import { FocusInput } from '../components/FocusInput';
 import { FocusRegion } from '../components/FocusRegion';
 import { parseSeed, randomSeed } from '../seed';
+import { ClubPicker } from './football/ClubPicker';
 import { SavesScreen } from './SavesScreen';
 import { SettingsScreen } from './SettingsScreen';
 import styles from './screens.module.css';
@@ -26,11 +27,12 @@ function NewGameForm() {
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
   const [seedText, setSeedText] = useState(() => String(randomSeed()));
+  const [clubId, setClubId] = useState<string | null>(null);
   const seed = parseSeed(seedText);
 
   const begin = async () => {
-    if (seed === null) return;
-    await actions.newGame(seed);
+    if (seed === null || clubId === null) return;
+    await actions.newGame(seed, { followedClubId: clubId });
     if (gameStore.getState().snapshot) {
       uiStore.getState().setScreen('home');
       uiStore.getState().setStartView('menu');
@@ -38,7 +40,7 @@ function NewGameForm() {
   };
 
   return (
-    <div className={styles.center}>
+    <div className={`${styles.center} ${styles.newGame}`}>
       <h1>{t('start.newGameTitle')}</h1>
       <div className={styles.formRow}>
         <label htmlFor="seed-input">{t('start.seed')}</label>
@@ -59,19 +61,21 @@ function NewGameForm() {
           {t('start.randomSeed')}
         </FocusButton>
       </div>
-      <div className={styles.actions}>
-        <FocusButton focusKey="start-back" onPress={() => uiStore.getState().setStartView('menu')}>
-          {t('common.back')}
-        </FocusButton>
-        <FocusButton
-          focusKey="start-begin"
-          variant="primary"
-          disabled={seed === null || busy}
-          onPress={() => void begin()}
-        >
-          {t('start.begin')}
-        </FocusButton>
-      </div>
+      <ClubPicker selectedId={clubId} onSelect={(c) => setClubId(c.id)}>
+        <div className={styles.actions}>
+          <FocusButton focusKey="start-back" onPress={() => uiStore.getState().setStartView('menu')}>
+            {t('common.back')}
+          </FocusButton>
+          <FocusButton
+            focusKey="start-begin"
+            variant="primary"
+            disabled={seed === null || clubId === null || busy}
+            onPress={() => void begin()}
+          >
+            {t('start.begin')}
+          </FocusButton>
+        </div>
+      </ClubPicker>
     </div>
   );
 }

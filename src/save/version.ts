@@ -3,6 +3,6 @@
  * saves do not satisfy, and add the matching migration in ./migrations.
  * (Unrelated to the Dexie/IndexedDB schema version in db.ts.)
  */
-export const CURRENT_SAVE_VERSION = 1;
+export const CURRENT_SAVE_VERSION = 2;
 
 export const SAVE_FORMAT = 'ultras-save';

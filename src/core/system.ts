@@ -20,6 +20,11 @@ export interface SimEvents {
   'month:end': { date: GameDate };
   'season:end': { season: number };
   'inbox:added': { message: InboxMessage };
+  /** A match of any competition was played (sim/football). */
+  'football:matchPlayed': { matchId: string; kind: 'league' | 'cup' | 'playoff'; competitionId: string };
+  'football:coachSacked': { clubId: string; oldCoachId: string; newCoachId: string };
+  /** Fired after the archive of `season` and the setup of the next one. */
+  'football:seasonClosed': { season: number };
 }
 
 /** Long-lived context shared by all systems of one engine instance. */

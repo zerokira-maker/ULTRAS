@@ -10,6 +10,7 @@ import { createStore, useStore } from 'zustand';
 import type { StopReason, RaisedInterrupt } from '@/core/interrupts';
 import type { CommandResult } from '@/core/commands';
 import type { Snapshot } from '@/core/snapshot';
+import type { NewGameSetup } from '@/core/world';
 import type { SimWorkerApi } from '@/worker/simService';
 import type { SaveSlotMeta } from '@/save/db';
 import { getSimClient } from '../sim/simClient';
@@ -21,7 +22,8 @@ export interface LastContinue {
 }
 
 export interface GameActions {
-  newGame(seed: number): Promise<void>;
+  /** setup.followedClubId comes from the club choice (worker listClubs()). */
+  newGame(seed: number, setup?: NewGameSetup): Promise<void>;
   continueGame(): Promise<void>;
   /** Sends a Command (see src/core/commands.ts). */
   dispatch(command: unknown): Promise<CommandResult>;
@@ -83,9 +85,9 @@ export function createGameStore(getClient: () => SimWorkerApi) {
       errorKey: null,
       autosaveFailed: false,
       actions: {
-        async newGame(seed) {
-          lastAttempt = () => get().actions.newGame(seed);
-          const snapshot = await run((c) => c.newGame(seed));
+        async newGame(seed, setup) {
+          lastAttempt = () => get().actions.newGame(seed, setup);
+          const snapshot = await run((c) => c.newGame(seed, setup));
           if (snapshot) set({ snapshot, lastContinue: null, autosaveFailed: false });
         },
         async continueGame() {

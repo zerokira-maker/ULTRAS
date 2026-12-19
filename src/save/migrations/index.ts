@@ -1,10 +1,11 @@
 import { CURRENT_SAVE_VERSION } from '../version';
 import type { RawWorld, SaveMigration } from './types';
+import { v1ToV2 } from './v1-to-v2';
 
 export type { RawWorld, SaveMigration } from './types';
 
 /** Registered migrations, one per version step (from -> from + 1). Keep sorted. */
-export const MIGRATIONS: readonly SaveMigration[] = [];
+export const MIGRATIONS: readonly SaveMigration[] = [v1ToV2];
 
 export class SaveVersionError extends Error {
   constructor(

@@ -10,6 +10,8 @@ import { isMatchday } from './agenda';
 import { weekday, type GameDate, type Weekday } from './date';
 import { isPendingDecision } from './inbox';
 import type { AgendaEntry, GameSettings, InboxMessage, World } from './world';
+import type { GameData } from '@/data/loader';
+import { clubRef, type ClubRef } from '@/sim/football/views';
 
 const AGENDA_PREVIEW = 10;
 
@@ -30,9 +32,11 @@ export interface Snapshot {
     hasImportantUnread: boolean;
   };
   settings: GameSettings;
+  /** The protagonist's club (UI accent color = colors[0], sez. 26). */
+  followedClub: ClubRef;
 }
 
-export function buildSnapshot(world: World): Snapshot {
+export function buildSnapshot(world: World, data: GameData): Snapshot {
   const inbox = world.inbox
     .slice()
     .reverse()
@@ -55,5 +59,6 @@ export function buildSnapshot(world: World): Snapshot {
       interrupts: { ...world.settings.interrupts },
       autosave: world.settings.autosave,
     },
+    followedClub: clubRef(data, world.followedClubId),
   };
 }

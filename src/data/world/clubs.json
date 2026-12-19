@@ -1,0 +1,1506 @@
+{
+ "clubs": [
+  {
+   "id": "atalanda",
+   "name": "SS Atalanda",
+   "city": "Bergamo",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.7,
+   "lon": 9.67,
+   "colors": [
+    "#1E71B8",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 82,
+   "nickname": "I Nerazzurri della Bergamasca"
+  },
+  {
+   "id": "bolognia",
+   "name": "US Bolognia",
+   "city": "Bologna",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.49,
+   "lon": 11.34,
+   "colors": [
+    "#A21C26",
+    "#1B3A6B"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 76
+  },
+  {
+   "id": "calliari",
+   "name": "FC Calliari",
+   "city": "Cagliari",
+   "region": "Sardegna",
+   "area": "Isole",
+   "lat": 39.22,
+   "lon": 9.12,
+   "colors": [
+    "#B01C2E",
+    "#0B2A5B"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 66
+  },
+  {
+   "id": "comasca",
+   "name": "SC Comasca",
+   "city": "Como",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.81,
+   "lon": 9.09,
+   "colors": [
+    "#0A5CA8",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 65
+  },
+  {
+   "id": "cremonenze",
+   "name": "FC Cremonenze",
+   "city": "Cremona",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.13,
+   "lon": 10.02,
+   "colors": [
+    "#B8202B",
+    "#8C8C8C"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 61
+  },
+  {
+   "id": "fiorentia",
+   "name": "Fiorentia Calcio",
+   "city": "Firenze",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.77,
+   "lon": 11.25,
+   "colors": [
+    "#5B2C83",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 74,
+   "nickname": "I Viola"
+  },
+  {
+   "id": "genuense",
+   "name": "AC Genuense",
+   "city": "Genova",
+   "region": "Liguria",
+   "area": "Nord",
+   "lat": 44.41,
+   "lon": 8.93,
+   "colors": [
+    "#B2182B",
+    "#0B2A5B"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 68
+  },
+  {
+   "id": "ellas-verona",
+   "name": "SS Ellas Verona",
+   "city": "Verona",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.44,
+   "lon": 10.99,
+   "colors": [
+    "#FFD400",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 63
+  },
+  {
+   "id": "intra-milano",
+   "name": "AC Intra Milano",
+   "city": "Milano",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.46,
+   "lon": 9.19,
+   "colors": [
+    "#0A1E5C",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 94
+  },
+  {
+   "id": "iuventas",
+   "name": "US Iuventas",
+   "city": "Torino",
+   "region": "Piemonte",
+   "area": "Nord",
+   "lat": 45.07,
+   "lon": 7.69,
+   "colors": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 93
+  },
+  {
+   "id": "lazium",
+   "name": "AC Lazium",
+   "city": "Roma",
+   "region": "Lazio",
+   "area": "Centro",
+   "lat": 41.9,
+   "lon": 12.5,
+   "colors": [
+    "#8FD1F0",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 80
+  },
+  {
+   "id": "leccese",
+   "name": "FC Leccese",
+   "city": "Lecce",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 40.35,
+   "lon": 18.17,
+   "colors": [
+    "#F2C400",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 62
+  },
+  {
+   "id": "milano-rossonera",
+   "name": "FC Milano Rossonera",
+   "city": "Milano",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.46,
+   "lon": 9.19,
+   "colors": [
+    "#C8102E",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 90
+  },
+  {
+   "id": "neapolis",
+   "name": "AC Neapolis",
+   "city": "Napoli",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.85,
+   "lon": 14.27,
+   "colors": [
+    "#1E90D6",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 88
+  },
+  {
+   "id": "parmense",
+   "name": "US Parmense",
+   "city": "Parma",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.8,
+   "lon": 10.33,
+   "colors": [
+    "#FFD400",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 61
+  },
+  {
+   "id": "pisana",
+   "name": "Pisana Calcio",
+   "city": "Pisa",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.72,
+   "lon": 10.4,
+   "colors": [
+    "#000000",
+    "#1E6BB8"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 60
+  },
+  {
+   "id": "romula",
+   "name": "SC Romula",
+   "city": "Roma",
+   "region": "Lazio",
+   "area": "Centro",
+   "lat": 41.89,
+   "lon": 12.49,
+   "colors": [
+    "#8B1A2B",
+    "#F2A900"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 85
+  },
+  {
+   "id": "sassolo",
+   "name": "AC Sassolo",
+   "city": "Sassuolo",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.55,
+   "lon": 10.78,
+   "colors": [
+    "#00A651",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 61
+  },
+  {
+   "id": "taurino",
+   "name": "SS Taurino",
+   "city": "Torino",
+   "region": "Piemonte",
+   "area": "Nord",
+   "lat": 45.06,
+   "lon": 7.66,
+   "colors": [
+    "#8B1D2C",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 70
+  },
+  {
+   "id": "udinesa",
+   "name": "AS Udinesa",
+   "city": "Udine",
+   "region": "Friuli-Venezia Giulia",
+   "area": "Nord",
+   "lat": 46.06,
+   "lon": 13.23,
+   "colors": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ah",
+   "strength": 66
+  },
+  {
+   "id": "avellina",
+   "name": "US Avellina",
+   "city": "Avellino",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.91,
+   "lon": 14.79,
+   "colors": [
+    "#00693E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 55
+  },
+  {
+   "id": "barri",
+   "name": "SC Barri",
+   "city": "Bari",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 41.12,
+   "lon": 16.87,
+   "colors": [
+    "#E4002B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 62
+  },
+  {
+   "id": "catanzara",
+   "name": "AC Catanzara",
+   "city": "Catanzaro",
+   "region": "Calabria",
+   "area": "Sud",
+   "lat": 38.91,
+   "lon": 16.59,
+   "colors": [
+    "#F2C400",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 56
+  },
+  {
+   "id": "cesenate",
+   "name": "US Cesenate",
+   "city": "Cesena",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.14,
+   "lon": 12.24,
+   "colors": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 54
+  },
+  {
+   "id": "virtus-entellia",
+   "name": "Virtus Entellia",
+   "city": "Chiavari",
+   "region": "Liguria",
+   "area": "Nord",
+   "lat": 44.32,
+   "lon": 9.32,
+   "colors": [
+    "#1E6BB8",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 47
+  },
+  {
+   "id": "empolia",
+   "name": "FC Empolia",
+   "city": "Empoli",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.72,
+   "lon": 10.95,
+   "colors": [
+    "#0B5FA5",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 58
+  },
+  {
+   "id": "frusinate",
+   "name": "SS Frusinate",
+   "city": "Frosinone",
+   "region": "Lazio",
+   "area": "Centro",
+   "lat": 41.64,
+   "lon": 13.34,
+   "colors": [
+    "#FFD400",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 56
+  },
+  {
+   "id": "iuve-stabiae",
+   "name": "Iuve Stabiae",
+   "city": "Castellammare di Stabia",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.7,
+   "lon": 14.49,
+   "colors": [
+    "#F2C400",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 50
+  },
+  {
+   "id": "mantovana",
+   "name": "AC Mantovana",
+   "city": "Mantova",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.16,
+   "lon": 10.79,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 48
+  },
+  {
+   "id": "modenese",
+   "name": "US Modenese",
+   "city": "Modena",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.65,
+   "lon": 10.93,
+   "colors": [
+    "#F2C400",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 57
+  },
+  {
+   "id": "monzese",
+   "name": "SC Monzese",
+   "city": "Monza",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.58,
+   "lon": 9.27,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 63
+  },
+  {
+   "id": "patavium",
+   "name": "Patavium Calcio",
+   "city": "Padova",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.41,
+   "lon": 11.88,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 53
+  },
+  {
+   "id": "panormo",
+   "name": "FC Panormo",
+   "city": "Palermo",
+   "region": "Sicilia",
+   "area": "Isole",
+   "lat": 38.12,
+   "lon": 13.36,
+   "colors": [
+    "#F4A6C0",
+    "#000000"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 67
+  },
+  {
+   "id": "pescarese",
+   "name": "AC Pescarese",
+   "city": "Pescara",
+   "region": "Abruzzo",
+   "area": "Sud",
+   "lat": 42.46,
+   "lon": 14.21,
+   "colors": [
+    "#8FD1F0",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 55
+  },
+  {
+   "id": "reggiano",
+   "name": "SS Reggiano",
+   "city": "Reggio nell'Emilia",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.7,
+   "lon": 10.63,
+   "colors": [
+    "#8B1A2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 50
+  },
+  {
+   "id": "sampdorina",
+   "name": "US Sampdorina",
+   "city": "Genova",
+   "region": "Liguria",
+   "area": "Nord",
+   "lat": 44.42,
+   "lon": 8.95,
+   "colors": [
+    "#0B5FA5",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 63
+  },
+  {
+   "id": "spetia",
+   "name": "AS Spetia",
+   "city": "La Spezia",
+   "region": "Liguria",
+   "area": "Nord",
+   "lat": 44.1,
+   "lon": 9.82,
+   "colors": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 52
+  },
+  {
+   "id": "alpenland-bolzano",
+   "name": "Alpenland Bolzano",
+   "city": "Bolzano",
+   "region": "Trentino-Alto Adige",
+   "area": "Nord",
+   "lat": 46.5,
+   "lon": 11.35,
+   "colors": [
+    "#FFFFFF",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 46
+  },
+  {
+   "id": "venetia",
+   "name": "AC Venetia",
+   "city": "Venezia",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.44,
+   "lon": 12.33,
+   "colors": [
+    "#000000",
+    "#F26B21"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 62
+  },
+  {
+   "id": "carrarina",
+   "name": "US Carrarina",
+   "city": "Carrara",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 44.08,
+   "lon": 10.1,
+   "colors": [
+    "#F2C400",
+    "#1E6BB8"
+   ],
+   "startLeagueId": "serie-bh",
+   "strength": 45
+  },
+  {
+   "id": "citadella",
+   "name": "AC Citadella",
+   "city": "Cittadella",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.65,
+   "lon": 11.78,
+   "colors": [
+    "#7B1E2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 53
+  },
+  {
+   "id": "tridentina",
+   "name": "US Tridentina",
+   "city": "Trento",
+   "region": "Trentino-Alto Adige",
+   "area": "Nord",
+   "lat": 46.07,
+   "lon": 11.12,
+   "colors": [
+    "#F2C400",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 42
+  },
+  {
+   "id": "lecchese",
+   "name": "FC Lecchese",
+   "city": "Lecco",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.86,
+   "lon": 9.4,
+   "colors": [
+    "#4FA3E0",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 40
+  },
+  {
+   "id": "novarese",
+   "name": "SS Novarese",
+   "city": "Novara",
+   "region": "Piemonte",
+   "area": "Nord",
+   "lat": 45.45,
+   "lon": 8.62,
+   "colors": [
+    "#4FA3E0",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 47
+  },
+  {
+   "id": "lumezzana",
+   "name": "SC Lumezzana",
+   "city": "Lumezzane",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.83,
+   "lon": 10.26,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 37
+  },
+  {
+   "id": "clodia-chioggia",
+   "name": "Clodia Chioggia",
+   "city": "Chioggia",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.22,
+   "lon": 12.28,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 33
+  },
+  {
+   "id": "vicentia",
+   "name": "AC Vicentia",
+   "city": "Vicenza",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.55,
+   "lon": 11.55,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 55
+  },
+  {
+   "id": "renatese",
+   "name": "US Renatese",
+   "city": "Meda",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.66,
+   "lon": 9.15,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 39
+  },
+  {
+   "id": "pro-vercellese",
+   "name": "FC Pro Vercellese",
+   "city": "Vercelli",
+   "region": "Piemonte",
+   "area": "Nord",
+   "lat": 45.32,
+   "lon": 8.42,
+   "colors": [
+    "#FFFFFF",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 36
+  },
+  {
+   "id": "pro-patriae",
+   "name": "SS Pro Patriae",
+   "city": "Busto Arsizio",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.61,
+   "lon": 8.85,
+   "colors": [
+    "#0B3D91",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 38
+  },
+  {
+   "id": "pergolese",
+   "name": "Pergolese Calcio",
+   "city": "Crema",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.36,
+   "lon": 9.68,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 34
+  },
+  {
+   "id": "alcyone-milano",
+   "name": "SC Alcyone Milano",
+   "city": "Milano",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.5,
+   "lon": 9.17,
+   "colors": [
+    "#FFFFFF",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 35
+  },
+  {
+   "id": "virtus-veronese",
+   "name": "Virtus Veronese",
+   "city": "Verona",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.42,
+   "lon": 10.97,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 37
+  },
+  {
+   "id": "arzignana",
+   "name": "US Arzignana",
+   "city": "Arzignano",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 45.52,
+   "lon": 11.34,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 36
+  },
+  {
+   "id": "feralpina-salo",
+   "name": "FC Feralpina Salò",
+   "city": "Salò",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.61,
+   "lon": 10.52,
+   "colors": [
+    "#00A651",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 45
+  },
+  {
+   "id": "albinoleffa",
+   "name": "AC Albinoleffa",
+   "city": "Albino",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.77,
+   "lon": 9.8,
+   "colors": [
+    "#4FA3E0",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 38
+  },
+  {
+   "id": "giana-erminia",
+   "name": "SS Giana Erminia",
+   "city": "Gorgonzola",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.54,
+   "lon": 9.4,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 32
+  },
+  {
+   "id": "triestinia",
+   "name": "US Triestinia",
+   "city": "Trieste",
+   "region": "Friuli-Venezia Giulia",
+   "area": "Nord",
+   "lat": 45.65,
+   "lon": 13.78,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 44
+  },
+  {
+   "id": "dolomiti-bellunese",
+   "name": "FC Dolomiti Bellunese",
+   "city": "Belluno",
+   "region": "Veneto",
+   "area": "Nord",
+   "lat": 46.14,
+   "lon": 12.22,
+   "colors": [
+    "#4FA3E0",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 35
+  },
+  {
+   "id": "brixiano",
+   "name": "Brixiano Calcio",
+   "city": "Brescia",
+   "region": "Lombardia",
+   "area": "Nord",
+   "lat": 45.54,
+   "lon": 10.22,
+   "colors": [
+    "#0B3D91",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-a",
+   "strength": 52
+  },
+  {
+   "id": "ascolana",
+   "name": "SS Ascolana",
+   "city": "Ascoli Piceno",
+   "region": "Marche",
+   "area": "Centro",
+   "lat": 42.85,
+   "lon": 13.58,
+   "colors": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 48
+  },
+  {
+   "id": "aretina",
+   "name": "FC Aretina",
+   "city": "Arezzo",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.46,
+   "lon": 11.88,
+   "colors": [
+    "#8B1A2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 47
+  },
+  {
+   "id": "eugubina",
+   "name": "US Eugubina",
+   "city": "Gubbio",
+   "region": "Umbria",
+   "area": "Centro",
+   "lat": 43.35,
+   "lon": 12.58,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 36
+  },
+  {
+   "id": "perusia",
+   "name": "AC Perusia",
+   "city": "Perugia",
+   "region": "Umbria",
+   "area": "Centro",
+   "lat": 43.11,
+   "lon": 12.39,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 54
+  },
+  {
+   "id": "pontederese",
+   "name": "SC Pontederese",
+   "city": "Pontedera",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.66,
+   "lon": 10.63,
+   "colors": [
+    "#8B1A2B",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 33
+  },
+  {
+   "id": "livornese",
+   "name": "SS Livornese",
+   "city": "Livorno",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.55,
+   "lon": 10.31,
+   "colors": [
+    "#8B1A2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 50
+  },
+  {
+   "id": "pianigiana",
+   "name": "Pianigiana Calcio",
+   "city": "Piancastagnaio",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 42.83,
+   "lon": 11.68,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 31
+  },
+  {
+   "id": "vis-pisauro",
+   "name": "Vis Pisauro",
+   "city": "Pesaro",
+   "region": "Marche",
+   "area": "Centro",
+   "lat": 43.91,
+   "lon": 12.91,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 34
+  },
+  {
+   "id": "ternina",
+   "name": "AC Ternina",
+   "city": "Terni",
+   "region": "Umbria",
+   "area": "Centro",
+   "lat": 42.56,
+   "lon": 12.64,
+   "colors": [
+    "#C8102E",
+    "#00A651"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 49
+  },
+  {
+   "id": "carpense",
+   "name": "FC Carpense",
+   "city": "Carpi",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.78,
+   "lon": 10.88,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 37
+  },
+  {
+   "id": "forlivese",
+   "name": "US Forlivese",
+   "city": "Forlì",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.22,
+   "lon": 12.04,
+   "colors": [
+    "#FFFFFF",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 35
+  },
+  {
+   "id": "arimino",
+   "name": "SS Arimino",
+   "city": "Rimini",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.06,
+   "lon": 12.57,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 43
+  },
+  {
+   "id": "ravennate",
+   "name": "AC Ravennate",
+   "city": "Ravenna",
+   "region": "Emilia-Romagna",
+   "area": "Nord",
+   "lat": 44.42,
+   "lon": 12.2,
+   "colors": [
+    "#F2C400",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 44
+  },
+  {
+   "id": "sanbenedettina",
+   "name": "FC Sanbenedettina",
+   "city": "San Benedetto del Tronto",
+   "region": "Marche",
+   "area": "Centro",
+   "lat": 42.95,
+   "lon": 13.88,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 38
+  },
+  {
+   "id": "pinetana",
+   "name": "US Pinetana",
+   "city": "Pineto",
+   "region": "Abruzzo",
+   "area": "Sud",
+   "lat": 42.62,
+   "lon": 14.06,
+   "colors": [
+    "#4FA3E0",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 32
+  },
+  {
+   "id": "guidonia-montecelia",
+   "name": "SC Guidonia Montecelia",
+   "city": "Guidonia Montecelio",
+   "region": "Lazio",
+   "area": "Centro",
+   "lat": 41.99,
+   "lon": 12.73,
+   "colors": [
+    "#0B3D91",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 34
+  },
+  {
+   "id": "lucchesa",
+   "name": "AC Lucchesa",
+   "city": "Lucca",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.84,
+   "lon": 10.5,
+   "colors": [
+    "#C8102E",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 41
+  },
+  {
+   "id": "pistoiana",
+   "name": "SS Pistoiana",
+   "city": "Pistoia",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.93,
+   "lon": 10.92,
+   "colors": [
+    "#8B1A2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 40
+  },
+  {
+   "id": "senese",
+   "name": "US Senese",
+   "city": "Siena",
+   "region": "Toscana",
+   "area": "Centro",
+   "lat": 43.32,
+   "lon": 11.33,
+   "colors": [
+    "#000000",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 45
+  },
+  {
+   "id": "anconitana",
+   "name": "FC Anconitana",
+   "city": "Ancona",
+   "region": "Marche",
+   "area": "Centro",
+   "lat": 43.62,
+   "lon": 13.52,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-b",
+   "strength": 42
+  },
+  {
+   "id": "beneventana",
+   "name": "SC Beneventana",
+   "city": "Benevento",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 41.13,
+   "lon": 14.78,
+   "colors": [
+    "#F2C400",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 53
+  },
+  {
+   "id": "salerna",
+   "name": "US Salerna",
+   "city": "Salerno",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.68,
+   "lon": 14.77,
+   "colors": [
+    "#8B1A2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 55
+  },
+  {
+   "id": "casertina",
+   "name": "AC Casertina",
+   "city": "Caserta",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 41.07,
+   "lon": 14.33,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 36
+  },
+  {
+   "id": "cosentina",
+   "name": "SS Cosentina",
+   "city": "Cosenza",
+   "region": "Calabria",
+   "area": "Sud",
+   "lat": 39.3,
+   "lon": 16.25,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 42
+  },
+  {
+   "id": "crotoniate",
+   "name": "FC Crotoniate",
+   "city": "Crotone",
+   "region": "Calabria",
+   "area": "Sud",
+   "lat": 39.08,
+   "lon": 17.12,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 43
+  },
+  {
+   "id": "foggiana",
+   "name": "US Foggiana",
+   "city": "Foggia",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 41.46,
+   "lon": 15.55,
+   "colors": [
+    "#000000",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 46
+  },
+  {
+   "id": "giulianese",
+   "name": "AC Giulianese",
+   "city": "Giugliano in Campania",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.93,
+   "lon": 14.2,
+   "colors": [
+    "#FFFFFF",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 32
+  },
+  {
+   "id": "tarantina",
+   "name": "SC Tarantina",
+   "city": "Taranto",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 40.47,
+   "lon": 17.24,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 40
+  },
+  {
+   "id": "monopolitana",
+   "name": "FC Monopolitana",
+   "city": "Monopoli",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 40.95,
+   "lon": 17.3,
+   "colors": [
+    "#00A651",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 34
+  },
+  {
+   "id": "altamurana",
+   "name": "US Altamurana",
+   "city": "Altamura",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 40.83,
+   "lon": 16.55,
+   "colors": [
+    "#C8102E",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 33
+  },
+  {
+   "id": "cavense",
+   "name": "SS Cavense",
+   "city": "Cava de' Tirreni",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.7,
+   "lon": 14.7,
+   "colors": [
+    "#0B3D91",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 31
+  },
+  {
+   "id": "catana",
+   "name": "AC Catana",
+   "city": "Catania",
+   "region": "Sicilia",
+   "area": "Isole",
+   "lat": 37.5,
+   "lon": 15.09,
+   "colors": [
+    "#C8102E",
+    "#4FA3E0"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 54
+  },
+  {
+   "id": "drepana",
+   "name": "FC Drepana",
+   "city": "Trapani",
+   "region": "Sicilia",
+   "area": "Isole",
+   "lat": 38.02,
+   "lon": 12.51,
+   "colors": [
+    "#8B1A2B",
+    "#FFFFFF"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 41
+  },
+  {
+   "id": "messana",
+   "name": "US Messana",
+   "city": "Messina",
+   "region": "Sicilia",
+   "area": "Isole",
+   "lat": 38.19,
+   "lon": 15.55,
+   "colors": [
+    "#F2C400",
+    "#C8102E"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 40
+  },
+  {
+   "id": "picernese",
+   "name": "SC Picernese",
+   "city": "Picerno",
+   "region": "Basilicata",
+   "area": "Sud",
+   "lat": 40.64,
+   "lon": 15.63,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 30
+  },
+  {
+   "id": "potentina",
+   "name": "AC Potentina",
+   "city": "Potenza",
+   "region": "Basilicata",
+   "area": "Sud",
+   "lat": 40.64,
+   "lon": 15.8,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 37
+  },
+  {
+   "id": "surrentina",
+   "name": "FC Surrentina",
+   "city": "Sorrento",
+   "region": "Campania",
+   "area": "Sud",
+   "lat": 40.63,
+   "lon": 14.38,
+   "colors": [
+    "#C8102E",
+    "#000000"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 35
+  },
+  {
+   "id": "cerignolana",
+   "name": "SS Cerignolana",
+   "city": "Cerignola",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 41.26,
+   "lon": 15.9,
+   "colors": [
+    "#C8102E",
+    "#8C8C8C"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 44
+  },
+  {
+   "id": "casaranese",
+   "name": "US Casaranese",
+   "city": "Casarano",
+   "region": "Puglia",
+   "area": "Sud",
+   "lat": 40.0,
+   "lon": 18.16,
+   "colors": [
+    "#C8102E",
+    "#4FA3E0"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 32
+  },
+  {
+   "id": "turres",
+   "name": "AC Turres",
+   "city": "Sassari",
+   "region": "Sardegna",
+   "area": "Isole",
+   "lat": 40.73,
+   "lon": 8.56,
+   "colors": [
+    "#C8102E",
+    "#0B3D91"
+   ],
+   "startLeagueId": "serie-ch-c",
+   "strength": 39
+  }
+ ]
+}

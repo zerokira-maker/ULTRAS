@@ -60,6 +60,7 @@ describe('migrations', () => {
   it('runs the example migration up to a target version', () => {
     const world = GameEngine.newGame(1, realData()).exportWorld();
     const raw = JSON.parse(JSON.stringify(createSaveFile(world)));
+    raw.version = 1; // pretend it is an older save so the example step runs
     const file = parseSaveFile(raw, [exampleMigration], 2);
     expect(file.version).toBe(2);
     expect((file.world.settings as unknown as Record<string, unknown>).exampleFlag).toBe(false);

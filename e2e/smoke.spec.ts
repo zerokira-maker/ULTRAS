@@ -7,6 +7,7 @@ test('new game, continue, save, reload, load', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Nuova partita' })).toBeVisible();
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByLabel('Seed').fill('12345');
+  await page.getByTestId('club-list').getByRole('radio').first().click();
   await page.getByRole('button', { name: 'Inizia' }).click();
 
   const date = page.getByTestId('game-date');
@@ -21,12 +22,16 @@ test('new game, continue, save, reload, load', async ({ page }) => {
   await page.getByRole('button', { name: 'Salvataggi' }).click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
   await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
-  await expect(page.getByTestId('save-slot').filter({ hasText: 'Stagione 2026/27', hasNotText: 'Automatico' })).toHaveCount(1);
+  await expect(
+    page.getByTestId('save-slot').filter({ hasText: 'Stagione 2026/27', hasNotText: 'Automatico' }),
+  ).toHaveCount(1);
 
   // Reload the page: back at the start menu, then load the slot
   await page.reload();
   await page.getByRole('button', { name: 'Carica partita' }).click();
-  const slot = page.getByTestId('save-slot').filter({ hasText: 'Stagione 2026/27', hasNotText: 'Automatico' });
+  const slot = page
+    .getByTestId('save-slot')
+    .filter({ hasText: 'Stagione 2026/27', hasNotText: 'Automatico' });
   await expect(slot).toHaveCount(1);
   await slot.getByRole('button', { name: 'Carica' }).click();
   await expect(page.getByTestId('game-date')).toHaveText('sabato 1 agosto 2026');
@@ -36,6 +41,7 @@ test('keyboard shortcuts: I opens inbox, Escape goes back, C continues', async (
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByLabel('Seed').fill('7');
+  await page.getByTestId('club-list').getByRole('radio').first().click();
   await page.getByRole('button', { name: 'Inizia' }).click();
   await expect(page.getByTestId('game-date')).toHaveText('mercoledì 1 luglio 2026');
 
@@ -51,6 +57,7 @@ test('keyboard shortcuts: I opens inbox, Escape goes back, C continues', async (
 test('inbox: mark as read; settings: language and interrupt toggle', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
+  await page.getByTestId('club-list').getByRole('radio').first().click();
   await page.getByRole('button', { name: 'Inizia' }).click();
   await page.getByRole('button', { name: 'Continua' }).click();
   await expect(page.getByTestId('game-date')).toHaveText('sabato 1 agosto 2026');
@@ -70,6 +77,7 @@ test('inbox: mark as read; settings: language and interrupt toggle', async ({ pa
 test('spatial navigation with arrows and Enter, dialog focus trap', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
+  await page.getByTestId('club-list').getByRole('radio').first().click();
   await page.getByRole('button', { name: 'Inizia' }).click();
   await expect(page.getByTestId('game-date')).toBeVisible();
 
@@ -77,7 +85,8 @@ test('spatial navigation with arrows and Enter, dialog focus trap', async ({ pag
   await expect(page.getByRole('button', { name: 'Apri inbox' })).toBeFocused();
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('[role=navigation] button:focus')).toHaveCount(1);
-  while ((await page.locator('[role=navigation] button:focus').innerText()).trim() !== 'Home') await page.keyboard.press('ArrowUp');
+  while ((await page.locator('[role=navigation] button:focus').innerText()).trim() !== 'Home')
+    await page.keyboard.press('ArrowUp');
   await page.keyboard.press('ArrowDown');
   await expect(page.locator('[role=navigation] button:focus')).toContainText('Inbox');
   await page.keyboard.press('Enter');
@@ -96,4 +105,25 @@ test('spatial navigation with arrows and Enter, dialog focus trap', async ({ pag
   }
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
+});
+
+test('club choice is mandatory; standings, results and club page open', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Nuova partita' }).click();
+  await expect(page.getByRole('button', { name: 'Inizia' })).toBeDisabled();
+  await page.getByTestId('club-list').getByRole('radio').first().click();
+  await expect(page.getByRole('button', { name: 'Inizia' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  await expect(page.getByTestId('game-date')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Classifiche' }).click();
+  await expect(page.getByTestId('standings-table').locator('tbody tr')).toHaveCount(20);
+  await expect(page.getByTestId('standings-table').locator('tr[data-followed]')).toHaveCount(1);
+
+  await page.getByRole('button', { name: 'Risultati' }).click();
+  await expect(page.getByTestId('round-label')).toContainText('giornata');
+
+  await page.getByRole('button', { name: 'Classifiche' }).click();
+  await page.getByTestId('standings-table').locator('tbody tr').first().getByRole('button').click();
+  await expect(page.getByTestId('footballers-table')).toBeVisible();
 });

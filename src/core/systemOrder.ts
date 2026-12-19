@@ -12,5 +12,6 @@
  */
 import type { SimSystem } from './system';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
+import { footballSystem } from '@/sim/football/system';
 
-export const SYSTEM_ORDER: readonly SimSystem[] = [monthlyReportSystem];
+export const SYSTEM_ORDER: readonly SimSystem[] = [footballSystem, monthlyReportSystem];

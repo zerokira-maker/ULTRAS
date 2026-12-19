@@ -1,7 +1,18 @@
 /** UI navigation state: current screen, start-menu view and open dialogs. */
 import { createStore, useStore } from 'zustand';
 
-export const SCREENS = ['home', 'inbox', 'settings', 'saves'] as const;
+export const SCREENS = [
+  'home',
+  'inbox',
+  'standings',
+  'results',
+  'fixtures',
+  'cup',
+  'honours',
+  'club',
+  'settings',
+  'saves',
+] as const;
 export type Screen = (typeof SCREENS)[number];
 export type StartView = 'menu' | 'new' | 'load' | 'settings';
 
@@ -10,7 +21,13 @@ export interface UiState {
   startView: StartView;
   /** Number of open dialogs (shortcuts such as Continue are paused while > 0). */
   modalCount: number;
+  /** Club shown by the club screen; null = the followed club. */
+  clubId: string | null;
+  /** Screen the club screen returns to with Back. */
+  returnScreen: Screen;
   setScreen(screen: Screen): void;
+  /** Opens the club screen on a given club (from a table row). */
+  openClub(clubId: string): void;
   /** Moves to the previous/next section; wraps around. */
   cycleScreen(step: 1 | -1): void;
   setStartView(view: StartView): void;
@@ -21,10 +38,16 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   screen: 'home',
   startView: 'menu',
   modalCount: 0,
-  setScreen: (screen) => set({ screen }),
+  clubId: null,
+  returnScreen: 'home',
+  setScreen: (screen) => set({ screen, clubId: null }),
+  openClub: (clubId) => {
+    const { screen, returnScreen } = get();
+    set({ screen: 'club', clubId, returnScreen: screen === 'club' ? returnScreen : screen });
+  },
   cycleScreen(step) {
     const i = SCREENS.indexOf(get().screen);
-    set({ screen: SCREENS[(i + step + SCREENS.length) % SCREENS.length] as Screen });
+    set({ screen: SCREENS[(i + step + SCREENS.length) % SCREENS.length] as Screen, clubId: null });
   },
   setStartView: (startView) => set({ startView }),
   addModal: (delta) => set((s) => ({ modalCount: Math.max(0, s.modalCount + delta) })),

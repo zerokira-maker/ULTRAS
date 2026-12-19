@@ -3,7 +3,8 @@
  * (no classes, no functions, no Map/Set), mutated in place by the systems and
  * saved as-is. Keep it that way: the save system clones and hashes it.
  *
- * M0 contains only the engine fields. Later phases add the domain state from
+ * M0: engine fields. M1: football (followedClubId, clubs, footballers, football;
+ * types in sim/football/types.ts). Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
  * a default in createWorld(), and a save migration (src/save/migrations) that
@@ -14,6 +15,8 @@ import { addDays, parseDate, type GameDate } from './date';
 import type { InterruptSettings } from './interrupts';
 import type { AutosaveFrequency } from '@/data/schemas/balance';
 import type { GameData } from '@/data/loader';
+import type { ClubState, Footballer, FootballState } from '@/sim/football/types';
+import { emptyFootballState, generateFootballWorld } from '@/sim/football/worldgen';
 
 export type ID = string;
 
@@ -75,10 +78,24 @@ export interface World {
   /** Upcoming entries, past ones are pruned daily. */
   agenda: AgendaEntry[];
   settings: GameSettings;
+  /** The protagonist's club, chosen at new game (sez. 1: never changes). */
+  followedClubId: ID;
+  /** Dynamic club state; static club data stays in data.world.clubs (sim/football/defs.ts). */
+  clubs: Record<ID, ClubState>;
+  /** Key footballers of every club (generated people). */
+  footballers: Record<ID, Footballer>;
+  /** Current season competitions and the archive of past final tables. */
+  football: FootballState;
+}
+
+/** Choices made on the new game screen. M2 adds the protagonist (name, age, job, ideology...). */
+export interface NewGameSetup {
+  /** Club of the protagonist. Default: first top-tier club of clubs.json. */
+  followedClubId?: ID;
 }
 
 /** Deterministic id: `${prefix}-${n}`. Never use random or time-based ids in the simulation. */
-export function newId(world: World, prefix: string): ID {
+export function newId(world: Pick<World, 'nextId'>, prefix: string): ID {
   const id = `${prefix}-${world.nextId}`;
   world.nextId += 1;
   return id;
@@ -97,10 +114,10 @@ export function isSeasonEnd(date: GameDate, seasonStart: { month: number; day: n
   return next.month === seasonStart.month && next.day === seasonStart.day;
 }
 
-export function createWorld(seed: number, data: GameData): World {
+export function createWorld(seed: number, data: GameData, setup: NewGameSetup = {}): World {
   const { time, economy } = data.balance;
   const normalized = normalizeSeed(seed);
-  return {
+  const world: World = {
     seed: normalized,
     rngState: Rng.fromSeed(normalized).getState(),
     date: time.startDate,
@@ -113,5 +130,11 @@ export function createWorld(seed: number, data: GameData): World {
       interrupts: { ...time.continue.defaultInterrupts },
       autosave: time.autosave.defaultFrequency,
     },
+    followedClubId: '',
+    clubs: {},
+    footballers: {},
+    football: emptyFootballState(0),
   };
+  generateFootballWorld(world, data, setup.followedClubId);
+  return world;
 }

@@ -14,7 +14,7 @@ import { advanceDay, initSystems, startDay, type DayEndReport } from './schedule
 import { buildSnapshot, type Snapshot } from './snapshot';
 import type { SimContext, SimEvents, SimSystem } from './system';
 import { SYSTEM_ORDER } from './systemOrder';
-import { createWorld, type World } from './world';
+import { createWorld, type NewGameSetup, type World } from './world';
 import type { GameData } from '@/data/loader';
 
 export interface EngineOptions {
@@ -67,8 +67,8 @@ export class GameEngine {
   }
 
   /** New world at balance time.startDate; runs onDayStart for the first day. */
-  static newGame(seed: number, data: GameData, options: EngineOptions = {}): GameEngine {
-    const engine = new GameEngine(createWorld(seed, data), data, options.systems ?? SYSTEM_ORDER);
+  static newGame(seed: number, data: GameData, options: EngineOptions = {}, setup: NewGameSetup = {}): GameEngine {
+    const engine = new GameEngine(createWorld(seed, data, setup), data, options.systems ?? SYSTEM_ORDER);
     startDay(engine.systems, engine.ctx);
     engine.syncRng();
     return engine;
@@ -137,7 +137,7 @@ export class GameEngine {
   }
 
   getSnapshot(): Snapshot {
-    return buildSnapshot(this.worldRef);
+    return buildSnapshot(this.worldRef, this.data);
   }
 
   /** Deep copy of the full state, ready to be saved. */

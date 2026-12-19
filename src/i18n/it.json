@@ -23,6 +23,35 @@
       "info": "Informazione",
       "news": "Notizia",
       "decision": "Decisione"
+    },
+    "football": {
+      "coachSacked": {
+        "title": "{club}: esonerato {oldCoach}",
+        "body": "La società ha sollevato {oldCoach} dall'incarico. Al suo posto arriva {newCoach}."
+      },
+      "seasonEnd": {
+        "title": "Fine stagione {season}: {club}",
+        "body": "{club} chiude la stagione {season} in {league} al {pos}º posto con {points} punti."
+      },
+      "title": {
+        "title": "{club} campione di {league}",
+        "body": "{club} vince il campionato di {league} {season}. La curva festeggia il titolo."
+      },
+      "promoted": {
+        "title": "{club} promosso in {league}",
+        "body": {
+          "direct": "{club} conquista la promozione diretta in {league} al termine della stagione {season}.",
+          "playoff": "{club} vince i playoff e sale in {league} al termine della stagione {season}."
+        }
+      },
+      "relegated": {
+        "title": "{club} retrocede in {league}",
+        "body": "{club} retrocede in {league} al termine della stagione {season}. Si riparte da una categoria più bassa."
+      },
+      "cupWon": {
+        "title": "{club} vince la {cup}",
+        "body": "{club} si aggiudica la {cup} {season}."
+      }
     }
   },
   "interrupt": {
@@ -82,7 +111,13 @@
     },
     "data": "I dati di gioco non sono validi: impossibile avviare la partita.",
     "retry": "Riprova",
-    "file": "Impossibile leggere il file."
+    "file": "Impossibile leggere il file.",
+    "football": {
+      "unknownTable": "Classifica non trovata.",
+      "unknownRound": "Giornata non trovata.",
+      "unknownClub": "Squadra non trovata.",
+      "unknownSeason": "Stagione non trovata."
+    }
   },
   "common": {
     "confirm": "Conferma",
@@ -98,7 +133,13 @@
     "home": "Home",
     "inbox": "Inbox",
     "settings": "Impostazioni",
-    "saves": "Salvataggi"
+    "saves": "Salvataggi",
+    "standings": "Classifiche",
+    "results": "Risultati",
+    "fixtures": "Calendario",
+    "cup": "Coppa",
+    "honours": "Albo d'oro",
+    "club": "Scheda club"
   },
   "start": {
     "subtitle": "Gestionale della curva",
@@ -110,7 +151,15 @@
     "seedInvalid": "Il seed deve essere un numero intero tra 0 e 4294967295.",
     "randomSeed": "Genera nuovo seed",
     "begin": "Inizia",
-    "seedPadHint": "Controller: A per modificare il seed, B per uscire dal campo."
+    "seedPadHint": "Controller: A per modificare il seed, B per uscire dal campo.",
+    "chooseClub": "Scegli la tua squadra",
+    "searchClub": "Cerca squadra o città",
+    "leagueFilter": "Serie",
+    "allLeagues": "Tutte",
+    "selectedClub": "Squadra scelta: {club} ({league})",
+    "noClubSelected": "Scegli una squadra per iniziare. Non potrai cambiarla.",
+    "noResults": "Nessuna squadra trovata.",
+    "strength": "forza {value}"
   },
   "home": {
     "title": "Riepilogo",
@@ -126,7 +175,9 @@
   },
   "agenda": {
     "match": "Partita",
-    "deadline": "Scadenza"
+    "deadline": "Scadenza",
+    "fixture": "{competition}: {home} – {away} ({kickoff})",
+    "playoffFixture": "Playoff {competition}: {home} – {away} ({kickoff})"
   },
   "controls": {
     "action": "Azione",
@@ -196,5 +247,198 @@
   },
   "warning": {
     "autosaveFailed": "Salvataggio automatico non riuscito. Salva manualmente dalla schermata Salvataggi."
+  },
+  "football": {
+    "round": {
+      "matchday": "{n}ª giornata"
+    },
+    "cupRound": {
+      "round1": "Primo turno",
+      "round2": "Secondo turno",
+      "round3": "Terzo turno",
+      "last16": "Ottavi di finale",
+      "qf": "Quarti di finale",
+      "sf": "Semifinali",
+      "final": "Finale"
+    },
+    "knockout": {
+      "final": "Finale",
+      "semiFinal": "Semifinali",
+      "quarterFinal": "Quarti di finale",
+      "round": "Turno {n}"
+    },
+    "objective": {
+      "title": "Scudetto",
+      "europe": "Coppe europee",
+      "promotion": "Promozione diretta",
+      "playoff": "Playoff",
+      "midTable": "Metà classifica",
+      "survival": "Salvezza"
+    },
+    "zone": {
+      "promotion": "Promozione",
+      "playoff": "Playoff",
+      "relegation": "Retrocessione"
+    },
+    "position": {
+      "GK": "Portiere",
+      "DF": "Difensore",
+      "MF": "Centrocampista",
+      "FW": "Attaccante"
+    },
+    "form": {
+      "W": "V",
+      "D": "N",
+      "L": "P"
+    },
+    "pens": "rig. {home}-{away}",
+    "aet": "d.t.s.",
+    "evening": "Serale",
+    "league": "Serie",
+    "pool": "Girone"
+  },
+  "club": {
+    "open": "Apri la scheda: {club}",
+    "followed": "Squadra seguita",
+    "showFollowed": "Squadra seguita",
+    "overview": "Panoramica",
+    "objective": "Obiettivo stagionale",
+    "strength": "Forza",
+    "region": "Regione",
+    "position": "Posizione",
+    "president": "Presidente",
+    "coach": "Allenatore",
+    "wealth": "Disponibilità economica",
+    "quality": "Qualità",
+    "age": "{age} anni",
+    "character": {
+      "ambition": "Ambizione",
+      "patience": "Pazienza",
+      "temper": "Temperamento",
+      "integrity": "Integrità"
+    },
+    "footballers": "Calciatori chiave",
+    "column": {
+      "position": "Ruolo",
+      "name": "Nome",
+      "age": "Età",
+      "rating": "Valore",
+      "apps": "Presenze",
+      "goals": "Gol"
+    },
+    "lastMatches": "Ultime partite",
+    "nextMatches": "Prossime partite",
+    "honours": "Trofei",
+    "history": "Storico",
+    "none": "Nessuno.",
+    "leagueTitle": "Campione {league} {season}",
+    "cupTitle": "Vincitore di coppa {season}",
+    "positionValue": "{pos}º · {points} pt"
+  },
+  "standings": {
+    "title": "Classifiche",
+    "currentSeason": "Stagione in corso",
+    "pastSeason": "Stagione passata",
+    "olderSeason": "Stagione precedente",
+    "newerSeason": "Stagione successiva",
+    "empty": "Nessun dato disponibile.",
+    "sortBy": "Ordina per {column}",
+    "column": {
+      "pos": {
+        "short": "Pos",
+        "long": "Posizione"
+      },
+      "club": {
+        "short": "Squadra",
+        "long": "Squadra"
+      },
+      "played": {
+        "short": "G",
+        "long": "Giocate"
+      },
+      "won": {
+        "short": "V",
+        "long": "Vittorie"
+      },
+      "drawn": {
+        "short": "N",
+        "long": "Pareggi"
+      },
+      "lost": {
+        "short": "P",
+        "long": "Sconfitte"
+      },
+      "gf": {
+        "short": "GF",
+        "long": "Gol fatti"
+      },
+      "ga": {
+        "short": "GS",
+        "long": "Gol subiti"
+      },
+      "gd": {
+        "short": "DR",
+        "long": "Differenza reti"
+      },
+      "points": {
+        "short": "Pt",
+        "long": "Punti"
+      },
+      "form": {
+        "short": "Forma",
+        "long": "Forma"
+      }
+    }
+  },
+  "results": {
+    "title": "Risultati",
+    "previous": "Giornata precedente",
+    "next": "Giornata successiva",
+    "latest": "Ultima giornata giocata",
+    "of": "su {total}"
+  },
+  "fixtures": {
+    "title": "Calendario",
+    "filter": "Filtro",
+    "filterOption": {
+      "all": "Tutte",
+      "played": "Giocate",
+      "upcoming": "Da giocare"
+    },
+    "column": {
+      "date": "Data",
+      "competition": "Competizione",
+      "opponent": "Avversario",
+      "venue": "Campo",
+      "result": "Risultato",
+      "outcome": "Esito"
+    },
+    "neutral": "Neutro",
+    "home": "Casa",
+    "away": "Trasferta",
+    "empty": "Nessuna partita."
+  },
+  "cup": {
+    "title": "Coppa",
+    "competition": "Competizione",
+    "playoffOf": "Playoff {league}",
+    "playoffTitle": "Playoff",
+    "notDrawn": "Turno non ancora sorteggiato.",
+    "byes": "Qualificate direttamente",
+    "winner": "Vincitrice",
+    "seeds": "Teste di serie",
+    "promoted": "Promossa",
+    "playoffNotStarted": "I playoff non sono ancora iniziati."
+  },
+  "honours": {
+    "title": "Albo d'oro",
+    "empty": "Nessuna stagione completata.",
+    "season": "Stagione",
+    "champions": "Campione",
+    "promoted": "Promosse",
+    "relegated": "Retrocesse",
+    "cup": "Coppa",
+    "winner": "Vincitrice",
+    "runnerUp": "Finalista"
   }
 }

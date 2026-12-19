@@ -17,6 +17,21 @@ import type { SaveSlotMeta } from '@/save/db';
 import { exportSaveFile, importSaveFile } from '@/save/exportImport';
 import { createSaveFile } from '@/save/saveFile';
 import type { SaveStore } from '@/save/saveStore';
+import type { NewGameSetup, World } from '@/core/world';
+import { hasClub } from '@/sim/football/defs';
+import * as football from '@/sim/football/queries';
+import type {
+  ClubDetailView,
+  ClubListItem,
+  CompetitionIndexView,
+  CupView,
+  HonoursView,
+  MatchView,
+  PastSeasonView,
+  PlayoffView,
+  RoundView,
+  StandingsView,
+} from '@/sim/football/views';
 
 export class SimServiceError extends Error {
   constructor(errorKey: string) {
@@ -53,7 +68,8 @@ export interface WorkerContinueResult extends ContinueResult {
 
 /** All methods are async so the Comlink remote and the direct service share this type. */
 export interface SimWorkerApi {
-  newGame(seed: number): Promise<Snapshot>;
+  /** `setup.followedClubId` from listClubs(); rejects with error.football.unknownClub. */
+  newGame(seed: number, setup?: NewGameSetup): Promise<Snapshot>;
   continue(): Promise<WorkerContinueResult>;
   /** `command` is validated with zod inside the engine (Command type in core/commands.ts). */
   dispatch(command: unknown): Promise<DispatchResult>;
@@ -67,6 +83,22 @@ export interface SimWorkerApi {
   exportSave(): Promise<Uint8Array>;
   /** Accepts gzip or plain JSON; replaces the current game. */
   importSave(bytes: Uint8Array): Promise<Snapshot>;
+
+  /* Football queries (M1). View model types: src/sim/football/views.ts. */
+  /** Works without a game (new game club choice: start-of-game leagues). */
+  listClubs(): Promise<ClubListItem[]>;
+  getCompetitions(): Promise<CompetitionIndexView>;
+  /** tableId: league id (single table) or pool id. */
+  getStandings(tableId: string): Promise<StandingsView>;
+  /** Default round: latest dated today or earlier. */
+  getRound(tableId: string, round?: number): Promise<RoundView>;
+  /** Default club: the followed club. */
+  getClubFixtures(clubId?: string): Promise<MatchView[]>;
+  getCup(): Promise<CupView>;
+  getPlayoff(leagueId: string): Promise<PlayoffView | null>;
+  getHonours(): Promise<HonoursView>;
+  getPastSeason(season: number): Promise<PastSeasonView>;
+  getClub(clubId: string): Promise<ClubDetailView>;
 }
 
 export interface SimServiceDeps {
@@ -86,9 +118,25 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     return engine;
   };
 
+  /** Runs a read-only query on the current world; errors with errorKey become SimServiceError. */
+  const query = <T>(fn: (world: World, data: GameData) => T): T => {
+    const current = requireEngine();
+    try {
+      return fn(current.world as World, current.data);
+    } catch (err) {
+      const key = (err as { errorKey?: unknown }).errorKey;
+      if (typeof key === 'string') throw new SimServiceError(key);
+      throw err;
+    }
+  };
+
   return {
-    async newGame(seed) {
-      engine = GameEngine.newGame(seed, deps.loadData());
+    async newGame(seed, setup = {}) {
+      const data = deps.loadData();
+      if (setup.followedClubId !== undefined && !hasClub(data, setup.followedClubId)) {
+        throw new SimServiceError('error.football.unknownClub');
+      }
+      engine = GameEngine.newGame(seed, data, {}, setup);
       return engine.getSnapshot();
     },
 
@@ -143,6 +191,37 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
       const file = await withErrorKey(() => importSaveFile(bytes));
       engine = GameEngine.fromWorld(file.world, deps.loadData());
       return engine.getSnapshot();
+    },
+
+    async listClubs() {
+      return football.listClubs(engine ? (engine.world as World) : null, deps.loadData());
+    },
+    async getCompetitions() {
+      return query((w, d) => football.getCompetitionIndex(w, d));
+    },
+    async getStandings(tableId) {
+      return query((w, d) => football.getStandings(w, d, tableId));
+    },
+    async getRound(tableId, round) {
+      return query((w, d) => football.getRound(w, d, tableId, round));
+    },
+    async getClubFixtures(clubId) {
+      return query((w, d) => football.getClubFixtures(w, d, clubId));
+    },
+    async getCup() {
+      return query((w, d) => football.getCup(w, d));
+    },
+    async getPlayoff(leagueId) {
+      return query((w, d) => football.getPlayoff(w, d, leagueId));
+    },
+    async getHonours() {
+      return query((w, d) => football.getHonours(w, d));
+    },
+    async getPastSeason(season) {
+      return query((w, d) => football.getPastSeason(w, d, season));
+    },
+    async getClub(clubId) {
+      return query((w, d) => football.getClub(w, d, clubId));
     },
   };
 }

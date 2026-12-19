@@ -1,0 +1,244 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { NpcView } from '@/sim/football/views';
+import { useGameStore } from '../store/gameStore';
+import { uiStore, useUiStore } from '../uiStore';
+import { useSimQuery } from '../sim/useSimQuery';
+import { FocusButton } from '../components/FocusButton';
+import { formatSeason, formatShortDate } from '../format';
+import { useLanguage } from './shared';
+import { QueryView, Swatch, roundText, scoreText } from './football/common';
+import { nextSort, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
+import styles from './screens.module.css';
+import fstyles from './football/football.module.css';
+
+function Person({ role, npc, extra }: { role: string; npc: NpcView; extra: [string, number][] }) {
+  const { t } = useTranslation();
+  return (
+    <div className={styles.panel}>
+      <h2>{role}</h2>
+      <p>
+        <strong>
+          {npc.firstName} {npc.lastName}
+        </strong>{' '}
+        <span className={styles.dim}>
+          {npc.nationality} · {t('club.age', { age: npc.age })}
+        </span>
+      </p>
+      <dl className={fstyles.kv}>
+        {extra.map(([label, value]) => (
+          <div key={label} style={{ display: 'contents' }}>
+            <dt>{t(label)}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+        {(['ambition', 'patience', 'temper', 'integrity'] as const).map((k) => (
+          <div key={k} style={{ display: 'contents' }}>
+            <dt>{t(`club.character.${k}`)}</dt>
+            <dd>{npc.character[k]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+export function ClubScreen() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const snapshot = useGameStore((s) => s.snapshot);
+  const clubId = useUiStore((s) => s.clubId) ?? snapshot?.followedClub.id ?? '';
+  const detail = useSimQuery((c) => c.getClub(clubId), [snapshot?.date, clubId]);
+  const [sort, setSort] = useState<SortState<FootballerSortKey>>({ key: 'position', dir: 'asc' });
+  const d = detail.data;
+  const footballers = useMemo(() => (d ? sortFootballers(d.footballers, sort) : []), [d, sort]);
+  const isOther = useUiStore((s) => s.clubId) !== null;
+
+  const sortHeader = (key: FootballerSortKey, label: string, dir: 'asc' | 'desc' = 'desc', left = false) => (
+    <th
+      scope="col"
+      className={left ? fstyles.left : undefined}
+      aria-sort={sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+    >
+      <FocusButton className={fstyles.sortButton} onPress={() => setSort((s) => nextSort(s, key, dir))}>
+        {label}
+      </FocusButton>
+    </th>
+  );
+
+  return (
+    <section className={styles.screen} aria-labelledby="club-title">
+      <QueryView loading={detail.loading} errorKey={detail.errorKey} hasData={d !== null}>
+        {d && (
+          <>
+            <div className={styles.header}>
+              <Swatch club={d.club} />
+              <h1 id="club-title">{d.club.name}</h1>
+              <span className={styles.dim}>
+                {d.club.city} · {d.club.leagueName}
+                {d.club.poolLabel ? ` ${t('league.pool', { label: d.club.poolLabel })}` : ''}
+              </span>
+              {d.followed && <span className={styles.notice}>{t('club.followed')}</span>}
+              {isOther && (
+                <>
+                  <FocusButton onPress={() => uiStore.getState().setScreen(uiStore.getState().returnScreen)}>
+                    {t('common.back')}
+                  </FocusButton>
+                  <FocusButton onPress={() => uiStore.getState().setScreen('club')}>
+                    {t('club.showFollowed')}
+                  </FocusButton>
+                </>
+              )}
+            </div>
+            <div className={fstyles.statGrid}>
+              <div className={styles.panel}>
+                <h2>{t('club.overview')}</h2>
+                <dl className={fstyles.kv}>
+                  <dt>{t('club.objective')}</dt>
+                  <dd>{t(d.objectiveKey)}</dd>
+                  <dt>{t('club.strength')}</dt>
+                  <dd>{d.club.strength}</dd>
+                  <dt>{t('club.region')}</dt>
+                  <dd>{d.club.region}</dd>
+                  {d.standing && (
+                    <>
+                      <dt>{t('club.position')}</dt>
+                      <dd>
+                        {d.standing.pos}º · {d.standing.points} {t('standings.column.points.short')}
+                      </dd>
+                    </>
+                  )}
+                </dl>
+              </div>
+              <Person
+                role={t('club.president')}
+                npc={d.president}
+                extra={[['club.wealth', d.president.wealth]]}
+              />
+              <Person role={t('club.coach')} npc={d.coach} extra={[['club.quality', d.coach.quality]]} />
+            </div>
+
+            <div className={styles.panel}>
+              <h2>{t('club.footballers')}</h2>
+              <div className={fstyles.tableWrap}>
+                <table className={fstyles.dense} data-testid="footballers-table">
+                  <thead>
+                    <tr>
+                      {sortHeader('position', t('club.column.position'), 'asc')}
+                      {sortHeader('name', t('club.column.name'), 'asc', true)}
+                      {sortHeader('age', t('club.column.age'), 'asc')}
+                      {sortHeader('rating', t('club.column.rating'))}
+                      {sortHeader('apps', t('club.column.apps'))}
+                      {sortHeader('goals', t('club.column.goals'))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {footballers.map((f) => (
+                      <tr key={f.id}>
+                        <td>{t(`football.position.${f.position}`)}</td>
+                        <td className={fstyles.left}>
+                          {f.firstName} {f.lastName} <span className={styles.dim}>({f.nationality})</span>
+                        </td>
+                        <td>{f.age}</td>
+                        <td>{f.rating}</td>
+                        <td>{f.apps}</td>
+                        <td>{f.goals}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className={fstyles.statGrid}>
+              <div className={styles.panel}>
+                <h2>{t('club.lastMatches')}</h2>
+                {d.lastMatches.length === 0 ? (
+                  <p className={styles.dim}>{t('club.none')}</p>
+                ) : (
+                  <ul className={styles.list}>
+                    {d.lastMatches.map((m) => (
+                      <li key={m.id}>
+                        {m.home.name} {scoreText(t, m)} {m.away.name}{' '}
+                        <span className={styles.dim}>({roundText(t, m.round)})</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className={styles.panel}>
+                <h2>{t('club.nextMatches')}</h2>
+                {d.nextMatches.length === 0 ? (
+                  <p className={styles.dim}>{t('club.none')}</p>
+                ) : (
+                  <ul className={styles.list}>
+                    {d.nextMatches.map((m) => (
+                      <li key={m.id}>
+                        {m.home.name} – {m.away.name}{' '}
+                        <span className={styles.dim}>
+                          ({formatShortDate(m.date, language)}, {roundText(t, m.round)})
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <div className={styles.panel}>
+                <h2>{t('club.honours')}</h2>
+                {d.honours.leagueTitles.length === 0 && d.honours.cups.length === 0 ? (
+                  <p className={styles.dim}>{t('club.none')}</p>
+                ) : (
+                  <ul className={styles.list}>
+                    {d.honours.leagueTitles.map((h) => (
+                      <li key={`${h.season}-${h.leagueId}`}>
+                        {t('club.leagueTitle', { league: h.leagueName, season: formatSeason(h.season) })}
+                      </li>
+                    ))}
+                    {d.honours.cups.map((s) => (
+                      <li key={`cup-${s}`}>{t('club.cupTitle', { season: formatSeason(s) })}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+
+            <div className={styles.panel}>
+              <h2>{t('club.history')}</h2>
+              {d.history.length === 0 ? (
+                <p className={styles.dim}>{t('club.none')}</p>
+              ) : (
+                <div className={fstyles.tableWrap}>
+                  <table className={fstyles.dense}>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('honours.season')}</th>
+                        <th scope="col" className={fstyles.left}>
+                          {t('football.league')}
+                        </th>
+                        <th scope="col">{t('standings.column.pos.short')}</th>
+                        <th scope="col">{t('standings.column.points.short')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {d.history.map((h) => (
+                        <tr key={`${h.season}-${h.leagueId}`}>
+                          <td>{formatSeason(h.season)}</td>
+                          <td className={fstyles.left}>
+                            {h.leagueName}
+                            {h.poolLabel ? ` · ${t('league.pool', { label: h.poolLabel })}` : ''}
+                          </td>
+                          <td>{h.pos}</td>
+                          <td>{h.points}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </QueryView>
+    </section>
+  );
+}
