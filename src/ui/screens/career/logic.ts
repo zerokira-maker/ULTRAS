@@ -1,0 +1,134 @@
+/** Pure UI logic of the M2 screens (new game form, attribute colours, role lists). Tested in tests/careerUi.test.ts. */
+import type { NewGameSetup } from '@/core/world';
+import careerBalance from '@/data/balance/career.json';
+import { ATTRIBUTE_GROUPS, IDEOLOGY_AXES, type Gender, type IdeologyAxis } from '@/data/schemas/people';
+import type { RoleOptionView } from '@/sim/career/views';
+
+export { ATTRIBUTE_GROUPS, IDEOLOGY_AXES };
+
+export type AttrTone = 'poor' | 'low' | 'mid' | 'good' | 'high';
+
+/** Colour band of a 1-20 attribute (sez. 26: colour-coded grid). */
+export function attrTone(value: number): AttrTone {
+  if (value <= 5) return 'poor';
+  if (value <= 9) return 'low';
+  if (value <= 13) return 'mid';
+  if (value <= 16) return 'good';
+  return 'high';
+}
+
+/** Attribute colours must never be the only cue: the number is always printed. */
+export const ATTR_TONES: readonly AttrTone[] = ['poor', 'low', 'mid', 'good', 'high'];
+
+/* ------------------------------------------------------------ new game form */
+
+type OccupationConfig = { ageRange: { min: number; max: number } };
+const OCCUPATIONS = careerBalance.occupations as Record<string, OccupationConfig>;
+const PROTAGONIST = careerBalance.protagonist;
+
+export const AGE_RANGE = { ...PROTAGONIST.age };
+export const DEFAULT_AGE = PROTAGONIST.defaultAge;
+export const DEFAULT_OCCUPATION = PROTAGONIST.defaultOccupation;
+/** Intensity (0-100) of the three levels offered when the axis is not apolitical. */
+export const INTENSITY_LEVELS = { low: 20, medium: 50, high: 80 } as const;
+export type IntensityLevel = keyof typeof INTENSITY_LEVELS;
+export const APOLITICAL_INTENSITY = PROTAGONIST.defaultIdeology.intensity;
+
+export const occupationIds = (): string[] => Object.keys(OCCUPATIONS);
+
+export function occupationFitsAge(occupation: string, age: number): boolean {
+  const cfg = OCCUPATIONS[occupation];
+  return cfg !== undefined && age >= cfg.ageRange.min && age <= cfg.ageRange.max;
+}
+
+export interface NewGameForm {
+  clubId: string | null;
+  firstName: string;
+  lastName: string;
+  gender: Gender;
+  ageText: string;
+  occupation: string;
+  city: string;
+  neighbourhood: string;
+  axis: IdeologyAxis;
+  intensity: IntensityLevel;
+}
+
+export function defaultForm(): NewGameForm {
+  return {
+    clubId: null,
+    firstName: '',
+    lastName: '',
+    gender: 'm',
+    ageText: String(DEFAULT_AGE),
+    occupation: DEFAULT_OCCUPATION,
+    city: '',
+    neighbourhood: '',
+    axis: 'apolitical',
+    intensity: 'medium',
+  };
+}
+
+export function parseAge(text: string): number | null {
+  const trimmed = text.trim();
+  if (!/^\d{1,3}$/.test(trimmed)) return null;
+  const n = Number(trimmed);
+  return n >= AGE_RANGE.min && n <= AGE_RANGE.max ? n : null;
+}
+
+/** i18n error key of the character step, or null when valid (same keys as the worker's rejections). */
+export function characterError(form: NewGameForm): string | null {
+  const age = parseAge(form.ageText);
+  if (age === null) return 'error.career.invalidAge';
+  if (!occupationFitsAge(form.occupation, age)) return 'error.career.occupationAge';
+  return null;
+}
+
+/** Builds the worker setup: empty text fields stay undefined so the engine generates / defaults them. */
+export function buildSetup(form: NewGameForm): NewGameSetup {
+  const age = parseAge(form.ageText) ?? DEFAULT_AGE;
+  const city = form.city.trim();
+  const neighbourhood = form.neighbourhood.trim();
+  const protagonist: NonNullable<NewGameSetup['protagonist']> = {
+    gender: form.gender,
+    age,
+    occupation: form.occupation,
+    ideology: {
+      axis: form.axis,
+      intensity: form.axis === 'apolitical' ? APOLITICAL_INTENSITY : INTENSITY_LEVELS[form.intensity],
+    },
+  };
+  if (form.firstName.trim()) protagonist.firstName = form.firstName.trim();
+  if (form.lastName.trim()) protagonist.lastName = form.lastName.trim();
+  if (city || neighbourhood) {
+    protagonist.residence = {
+      ...(city ? { city } : {}),
+      ...(neighbourhood ? { neighbourhood } : {}),
+    };
+  }
+  return { ...(form.clubId ? { followedClubId: form.clubId } : {}), protagonist };
+}
+
+/* -------------------------------------------------------------- role options */
+
+/** Roles worth showing: held, applied, or applicable (not blocked by 'notApplicable'/'unknownRole'). */
+export function visibleRoles(roles: readonly RoleOptionView[], showAll: boolean): RoleOptionView[] {
+  return roles.filter(
+    (r) => showAll || r.held || r.applied || !r.blockers.some((b) => b === 'notApplicable' || b === 'unknownRole'),
+  );
+}
+
+export function canApply(role: RoleOptionView): boolean {
+  return role.blockers.length === 0 && !role.applied && !role.held;
+}
+
+/** Groups roles by level, keeping the order given. */
+export function groupRolesByLevel(roles: readonly RoleOptionView[]): Array<{ level: number; roles: RoleOptionView[] }> {
+  const out: Array<{ level: number; roles: RoleOptionView[] }> = [];
+  for (const r of roles) {
+    const last = out[out.length - 1];
+    if (last && last.level === r.level) last.roles.push(r);
+    else out.push({ level: r.level, roles: [r] });
+  }
+  return out;
+}

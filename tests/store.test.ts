@@ -23,7 +23,10 @@ describe('game store (zustand) over the sim service', () => {
     expect(store.getState().snapshot?.date).toBe('2026-07-01');
 
     await actions.continueGame();
-    expect(store.getState().lastContinue?.stoppedBy).toEqual(['importantMessage']);
+    // Stopped by something (monthly report, an event...), not by the safety cap.
+    expect(store.getState().lastContinue?.stoppedBy.length).toBeGreaterThan(0);
+    expect(store.getState().lastContinue?.stoppedBy).not.toContain('maxDays');
+    expect(store.getState().snapshot?.date).not.toBe('2026-07-01');
     expect(store.getState().busy).toBe(false);
 
     const res = await actions.dispatch({ type: 'markMessageRead', messageId: 'missing' });

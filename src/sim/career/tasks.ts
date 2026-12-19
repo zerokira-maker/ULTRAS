@@ -1,0 +1,271 @@
+/**
+ * Tasks (compiti, sez. 9.1). Definitions: src/data/tasks/*.json (schemas/tasks.ts).
+ *
+ *   assignment   career onDayStart: chance balance career.tasks.assignChancePerDay
+ *                while active < maxActive; weighted draw among eligible tasks.
+ *                Also by the 'task' effect of events (force).
+ *                -> ActiveTask + agenda 'deadline' on dueOn + inbox kind 'task' (refId = task id)
+ *   approach     command chooseTaskApproach (pays approach.cost), until the due date
+ *   resolution   career onDayEnd of dueOn: rollCheck(approach.check) -> success/failure
+ *                effects + outcome message + practice xp; no approach -> ignored
+ *   decline      command declineTask: balance career.tasks.declinePenalty
+ * Effects scope: actor 'supervisor' = who assigned the task.
+ */
+import { addDays, diffDays } from '@/core/date';
+import { addAgendaEntry } from '@/core/agenda';
+import type { CommandResult } from '@/core/commands';
+import { pushMessage } from '@/core/inbox';
+import type { SimContext } from '@/core/system';
+import { resolveText } from '@/core/text';
+import { newId, type TextParams } from '@/core/world';
+import type { GameData } from '@/data/loader';
+import type { Effect } from '@/data/schemas/events';
+import type { AttributeKey } from '@/data/schemas/people';
+import type { TaskDef } from '@/data/schemas/tasks';
+import { taskTextKeys } from '@/data/contentRefs';
+import { paramsOfKeys } from '@/data/textCatalog';
+import { affiliatedGroup, buildParams, missingParams } from '@/sim/events/context';
+import { rollCheck } from '@/sim/events/checks';
+import { conditionsHold } from '@/sim/events/conditions';
+import { applyEffects } from '@/sim/events/effects';
+import type { EffectScope } from '@/sim/events/types';
+import { bestContact, groupLeaderId, supervisorFor } from '@/sim/group/queries';
+import { practice } from '@/sim/members/growth';
+import { getProtagonist } from '@/sim/members/people';
+import type { Protagonist } from '@/sim/members/types';
+import { holdsOrImplies, memberLevel, primaryRole } from './roles';
+import type { ActiveTask, TaskOutcome } from './types';
+
+const cache = new WeakMap<GameData, Map<string, TaskDef>>();
+
+export function taskDef(data: GameData, id: string): TaskDef | null {
+  let idx = cache.get(data);
+  if (!idx) {
+    idx = new Map(data.tasks.map((t) => [t.id, t]));
+    cache.set(data, idx);
+  }
+  return idx.get(id) ?? null;
+}
+
+const needsCache = new WeakMap<TaskDef, string[]>();
+
+/** Params used by the task's texts ({due} is always provided at assignment). */
+function taskNeeds(data: GameData, def: TaskDef): string[] {
+  let needs = needsCache.get(def);
+  if (!needs) {
+    needs = paramsOfKeys(data.text, taskTextKeys(def)).filter((n) => n !== 'due');
+    needsCache.set(def, needs);
+  }
+  return needs;
+}
+
+export function approachTextKey(def: TaskDef, approachId: string): string {
+  return def.approaches.find((a) => a.id === approachId)?.textKey ?? `task.${def.id}.approach.${approachId}`;
+}
+
+/** Who assigns `def` to the protagonist now (null if nobody fits). */
+function assignerFor(ctx: SimContext, def: TaskDef, p: Protagonist): string | null {
+  const group = affiliatedGroup(ctx.world);
+  if (!group) return null;
+  switch (def.assigner) {
+    case 'leader': {
+      const id = groupLeaderId(group);
+      return id === p.id ? null : id;
+    }
+    case 'contact':
+      return bestContact(ctx.world, group, p.id);
+    case 'supervisor':
+      return supervisorFor(ctx.data, group, memberLevel(ctx.data, p) >= 1 ? primaryRole(p) : null, [p.id]);
+  }
+}
+
+function scopeFor(
+  ctx: SimContext,
+  taskId: string,
+  assignedBy: string | null,
+  extra: TextParams = {},
+): EffectScope {
+  const actors: Record<string, string> = assignedBy ? { supervisor: assignedBy } : {};
+  return { actors, params: { ...buildParams(ctx, actors), ...extra }, taskId };
+}
+
+function isEligible(ctx: SimContext, def: TaskDef, p: Protagonist): boolean {
+  const level = memberLevel(ctx.data, p);
+  if (level < def.minLevel || level > def.maxLevel) return false;
+  if (def.roles.length > 0 && !def.roles.some((r) => holdsOrImplies(ctx.data, p, r))) return false;
+  if (p.career.tasks.some((t) => t.taskId === def.id)) return false;
+  const last = p.career.taskLastAssigned[def.id];
+  if (last && (!def.repeatable || diffDays(last, ctx.world.date) < def.cooldownDays)) return false;
+  return true;
+}
+
+/**
+ * Assigns a task. Without `force` it must be eligible and a slot free.
+ * `inherited.supervisor` (from an event) overrides the assigner.
+ */
+export function assignTask(
+  ctx: SimContext,
+  taskId: string,
+  opts: { force?: boolean; inherited?: Record<string, string> } = {},
+): ActiveTask | null {
+  const { world, data } = ctx;
+  const def = taskDef(data, taskId);
+  if (!def) return null;
+  const p = getProtagonist(world);
+  if (
+    !opts.force &&
+    (!isEligible(ctx, def, p) || p.career.tasks.length >= data.balance.career.tasks.maxActive)
+  )
+    return null;
+  const inheritedSup = opts.inherited?.supervisor;
+  const assignedBy = inheritedSup && world.members[inheritedSup] ? inheritedSup : assignerFor(ctx, def, p);
+  const dueOn = addDays(world.date, ctx.rng.int(def.durationDays.min, def.durationDays.max));
+  const id = newId(world, 'task');
+  const scope = scopeFor(ctx, def.id, assignedBy, { due: dueOn });
+  const titleKey = resolveText(ctx, def.titleKey ?? `task.${def.id}.title`);
+  const agenda = addAgendaEntry(world, {
+    date: dueOn,
+    kind: 'deadline',
+    labelKey: titleKey,
+    params: scope.params,
+    refId: id,
+  });
+  const msg = pushMessage(ctx, {
+    kind: 'task',
+    titleKey,
+    bodyKey: resolveText(ctx, def.bodyKey ?? `task.${def.id}.body`),
+    params: scope.params,
+    important: def.important,
+    refId: id,
+  });
+  const task: ActiveTask = {
+    id,
+    taskId: def.id,
+    assignedBy,
+    assignedOn: world.date,
+    dueOn,
+    approachId: null,
+    agendaId: agenda.id,
+    messageId: msg.id,
+  };
+  p.career.tasks.push(task);
+  p.career.taskLastAssigned[def.id] = world.date;
+  return task;
+}
+
+/** Daily random assignment (career onDayStart). */
+export function maybeAssignTask(ctx: SimContext): void {
+  const { world, data } = ctx;
+  const cfg = data.balance.career.tasks;
+  const p = getProtagonist(world);
+  if (p.career.tasks.length >= cfg.maxActive || !ctx.rng.chance(cfg.assignChancePerDay)) return;
+  const candidates = data.tasks.filter((def) => {
+    if (!isEligible(ctx, def, p)) return false;
+    const assigner = assignerFor(ctx, def, p);
+    const scope = scopeFor(ctx, def.id, assigner);
+    // Never assign a task whose texts would show a raw {param} (e.g. no assigner, no match).
+    return (
+      conditionsHold(ctx, def.conditions, scope) &&
+      missingParams(taskNeeds(data, def), scope.params).length === 0
+    );
+  });
+  if (candidates.length === 0) return;
+  assignTask(ctx, ctx.rng.weighted(candidates, (t) => t.weight).id);
+}
+
+export function chooseTaskApproach(ctx: SimContext, taskId: string, approachId: string): CommandResult {
+  const p = getProtagonist(ctx.world);
+  const task = p.career.tasks.find((t) => t.id === taskId);
+  if (!task) return { ok: false, errorKey: 'error.career.unknownTask' };
+  if (task.approachId !== null) return { ok: false, errorKey: 'error.career.approachChosen' };
+  const def = taskDef(ctx.data, task.taskId);
+  const approach = def?.approaches.find((a) => a.id === approachId);
+  if (!def || !approach) return { ok: false, errorKey: 'error.career.unknownApproach' };
+  if (!conditionsHold(ctx, approach.requires, scopeFor(ctx, def.id, task.assignedBy)))
+    return { ok: false, errorKey: 'error.career.approachUnavailable' };
+  if (p.personalMoney < approach.cost) return { ok: false, errorKey: 'error.career.money' };
+  p.personalMoney -= approach.cost;
+  task.approachId = approachId;
+  return { ok: true };
+}
+
+function closeTask(ctx: SimContext, task: ActiveTask, outcome: TaskOutcome): void {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  p.career.tasks = p.career.tasks.filter((t) => t.id !== task.id);
+  world.agenda = world.agenda.filter((e) => e.id !== task.agendaId);
+  p.career.taskHistory.push({
+    id: task.id,
+    taskId: task.taskId,
+    dueOn: task.dueOn,
+    approachId: task.approachId,
+    outcome,
+  });
+  const limit = data.balance.career.tasks.historyLimit;
+  if (p.career.taskHistory.length > limit)
+    p.career.taskHistory.splice(0, p.career.taskHistory.length - limit);
+  if (outcome === 'success') p.career.taskStats.completed += 1;
+  else p.career.taskStats.failed += 1;
+  ctx.bus.emit('career:taskClosed', { taskId: task.taskId, outcome });
+}
+
+function penaltyEffects(penalty: { respect: number; relation: number }): Effect[] {
+  return [
+    { type: 'stat', key: 'respect', delta: penalty.respect },
+    { type: 'relation', actor: 'supervisor', delta: penalty.relation },
+  ];
+}
+
+export function declineTask(ctx: SimContext, taskId: string): CommandResult {
+  const p = getProtagonist(ctx.world);
+  const task = p.career.tasks.find((t) => t.id === taskId);
+  if (!task) return { ok: false, errorKey: 'error.career.unknownTask' };
+  const scope = scopeFor(ctx, task.taskId, task.assignedBy);
+  closeTask(ctx, task, 'declined');
+  applyEffects(ctx, penaltyEffects(ctx.data.balance.career.tasks.declinePenalty), scope);
+  return { ok: true };
+}
+
+function outcomeMessage(ctx: SimContext, baseKey: string, params: TextParams): void {
+  pushMessage(ctx, {
+    kind: 'info',
+    titleKey: resolveText(ctx, `${baseKey}.title`),
+    bodyKey: resolveText(ctx, `${baseKey}.body`),
+    params,
+  });
+}
+
+/** Resolves the tasks due today or earlier (career onDayEnd). */
+export function resolveDueTasks(ctx: SimContext): void {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  const due = p.career.tasks.filter((t) => t.dueOn <= world.date);
+  for (const task of due) {
+    const def = taskDef(data, task.taskId);
+    const scope = scopeFor(ctx, task.taskId, task.assignedBy);
+    const approach = def?.approaches.find((a) => a.id === task.approachId);
+    if (!def || !approach) {
+      closeTask(ctx, task, 'ignored');
+      if (def?.ignoredKey) outcomeMessage(ctx, def.ignoredKey, scope.params);
+      else
+        pushMessage(ctx, {
+          kind: 'info',
+          titleKey: 'task.common.ignored.title',
+          bodyKey: 'task.common.ignored.body',
+          params: scope.params,
+        });
+      applyEffects(ctx, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), scope);
+      continue;
+    }
+    const { success } = rollCheck(ctx, p, approach.check);
+    for (const [key, xp] of Object.entries(approach.practice))
+      practice(data, p, key as AttributeKey, xp ?? 0);
+    closeTask(ctx, task, success ? 'success' : 'failure');
+    outcomeMessage(
+      ctx,
+      success ? (def.successKey ?? `task.${def.id}.success`) : (def.failureKey ?? `task.${def.id}.failure`),
+      scope.params,
+    );
+    applyEffects(ctx, success ? approach.success : approach.failure, scope);
+  }
+}

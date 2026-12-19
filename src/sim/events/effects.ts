@@ -1,0 +1,159 @@
+/**
+ * Effect execution (schemas/events.ts Effect), shared by events and tasks.
+ * `scope` gives the bound actors and the text params of the source.
+ * RNG draws happen in effect order (random, check, chained events...).
+ */
+import { addDays } from '@/core/date';
+import { pushMessage } from '@/core/inbox';
+import type { SimContext } from '@/core/system';
+import { resolveText } from '@/core/text';
+import { newId } from '@/core/world';
+import type { Effect } from '@/data/schemas/events';
+import { grantProtagonistRole } from '@/sim/career/promotion';
+import { assignTask } from '@/sim/career/tasks';
+import { clamp, round1 } from '@/sim/football/math';
+import { shiftIdeology } from '@/sim/ideology/shift';
+import { pushNews } from '@/sim/media/news';
+import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
+import { getProtagonist } from '@/sim/members/people';
+import { changeRelation } from '@/sim/members/relations';
+import type { Member } from '@/sim/members/types';
+import { rollCheck } from './checks';
+import { fireChainedEvent } from './engine';
+import type { EffectScope } from './types';
+
+/** Max nesting of chained events fired in the same step (protects against content loops). */
+export const MAX_CHAIN_DEPTH = 5;
+
+function target(ctx: SimContext, scope: EffectScope, name?: string): Member | null {
+  if (!name || name === 'protagonist') return getProtagonist(ctx.world);
+  const id = scope.actors[name];
+  return id ? (ctx.world.members[id] ?? null) : null;
+}
+
+/** Schedules effects to run on date + days (onDayStart of the events system). */
+export function scheduleEffects(ctx: SimContext, days: number, effects: Effect[], scope: EffectScope): void {
+  const list = ctx.world.events.scheduled;
+  const entry = {
+    id: newId(ctx.world, 'sch'),
+    runOn: addDays(ctx.world.date, days),
+    effects: structuredClone(effects),
+    scope: structuredClone(scope),
+  };
+  const i = list.findIndex((s) => s.runOn > entry.runOn);
+  if (i < 0) list.push(entry);
+  else list.splice(i, 0, entry);
+}
+
+export function applyEffects(
+  ctx: SimContext,
+  effects: readonly Effect[],
+  scope: EffectScope,
+  depth = 0,
+): void {
+  for (const e of effects) applyEffect(ctx, e, scope, depth);
+}
+
+export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, depth = 0): void {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  switch (e.type) {
+    case 'attribute': {
+      const m = target(ctx, scope, e.target);
+      if (m) writeAttribute(m, e.key, readAttribute(m, e.key) + e.delta);
+      return;
+    }
+    case 'stat': {
+      const m = target(ctx, scope, e.target);
+      if (!m) return;
+      if (e.key === 'partnerSatisfaction' || e.key === 'familyPressure') {
+        if (m.id === p.id) p.personalLife[e.key] = round1(clamp(p.personalLife[e.key] + e.delta, 0, 100));
+      } else if (e.key === 'jobStanding') {
+        if (m.id === p.id) p.job.standing = round1(clamp(p.job.standing + e.delta, 0, 100));
+      } else {
+        m.status[e.key] = round1(clamp(m.status[e.key] + e.delta, 0, 100));
+      }
+      return;
+    }
+    case 'money':
+      p.personalMoney = round1(p.personalMoney + e.delta);
+      return;
+    case 'treasury':
+      world.treasury += e.delta;
+      return;
+    case 'relation': {
+      const id = scope.actors[e.actor];
+      if (id) changeRelation(world, p.id, id, e.delta);
+      return;
+    }
+    case 'flag':
+      if (e.op === 'clear') delete world.flags[e.key];
+      else if (e.op === 'set') world.flags[e.key] = e.value ?? 1;
+      else world.flags[e.key] = (world.flags[e.key] ?? 0) + (e.value ?? 1);
+      return;
+    case 'news': {
+      const item = pushNews(ctx, {
+        key: e.key,
+        params: scope.params,
+        scope: e.scope ?? 'local',
+        important: e.important ?? false,
+      });
+      if (e.toInbox) {
+        pushMessage(ctx, {
+          kind: 'news',
+          titleKey: item.titleKey,
+          bodyKey: item.bodyKey,
+          params: scope.params,
+          important: item.important,
+        });
+      }
+      return;
+    }
+    case 'message':
+      pushMessage(ctx, {
+        kind: e.kind ?? 'info',
+        titleKey: resolveText(ctx, `${e.key}.title`),
+        bodyKey: resolveText(ctx, `${e.key}.body`),
+        params: scope.params,
+        important: e.important ?? false,
+      });
+      return;
+    case 'chain':
+      if (e.delayDays && e.delayDays > 0)
+        scheduleEffects(ctx, e.delayDays, [{ type: 'chain', eventId: e.eventId }], scope);
+      else if (depth < MAX_CHAIN_DEPTH) fireChainedEvent(ctx, e.eventId, scope, depth + 1);
+      return;
+    case 'delay':
+      scheduleEffects(ctx, e.days, e.effects, scope);
+      return;
+    case 'random': {
+      const outcome = ctx.rng.weighted(e.outcomes, (o) => o.weight);
+      applyEffects(ctx, outcome.effects, scope, depth);
+      return;
+    }
+    case 'check': {
+      const m = target(ctx, scope, e.target);
+      if (!m) return;
+      const { success } = rollCheck(ctx, m, e);
+      applyEffects(ctx, success ? e.success : e.failure, scope, depth);
+      return;
+    }
+    case 'injury': {
+      const until = addDays(world.date, e.days);
+      if (p.status.injuryUntil === null || p.status.injuryUntil < until) p.status.injuryUntil = until;
+      return;
+    }
+    case 'task':
+      assignTask(ctx, e.taskId, { force: true, inherited: scope.actors });
+      return;
+    case 'role':
+      grantProtagonistRole(ctx, e.role);
+      return;
+    case 'practice':
+      practice(data, p, e.key, e.amount);
+      return;
+    case 'ideology':
+      shiftIdeology(data, p, e.shift ?? 0, e.intensity ?? 0);
+      return;
+  }
+}

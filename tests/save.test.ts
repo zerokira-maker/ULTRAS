@@ -24,6 +24,7 @@ describe('SaveStore (IndexedDB)', () => {
     const engine = GameEngine.newGame(5, realData());
     engine.continue();
     const hash = engine.stateHash();
+    const firstDate = engine.world.date;
 
     await store.save('a', engine.exportWorld(), { name: 'First' });
     engine.continue();
@@ -31,7 +32,7 @@ describe('SaveStore (IndexedDB)', () => {
 
     const list = await store.list();
     expect(list.map((s) => s.id)).toEqual(['b', 'a']);
-    expect(list[1]).toMatchObject({ name: 'First', gameDate: '2026-08-01', version: CURRENT_SAVE_VERSION });
+    expect(list[1]).toMatchObject({ name: 'First', gameDate: firstDate, version: CURRENT_SAVE_VERSION });
 
     const loaded = GameEngine.fromWorld(await store.load('a'), realData());
     expect(loaded.stateHash()).toBe(hash);
@@ -48,7 +49,8 @@ describe('SaveStore (IndexedDB)', () => {
     engine.continue();
     await store.save('x', engine.exportWorld());
     expect(await store.list()).toHaveLength(1);
-    expect((await store.load('x')).date).toBe('2026-08-01');
+    expect((await store.load('x')).date).toBe(engine.world.date);
+    expect(engine.world.date > '2026-07-01').toBe(true);
   });
 });
 
@@ -111,7 +113,8 @@ describe('sim service (worker logic)', () => {
     expect(await service.getSnapshot()).toBeNull();
 
     await service.newGame(9);
-    const res = await service.continue();
+    let res = await service.continue();
+    while (res.snapshot.date < '2026-08-01') res = await service.continue(); // first month closed
     expect(res.autosaveDue).toBe(true);
     expect((await store.list()).map((s) => s.id)).toContain(AUTOSAVE_SLOT_ID);
 
@@ -131,7 +134,7 @@ describe('sim service (worker logic)', () => {
     await expect(service.load('missing')).rejects.toThrow('error.save.notFound');
     const d = await service.dispatch({ type: 'markMessageRead', messageId: imported.inbox[0]?.id });
     expect(d.result.ok).toBe(true);
-    expect(d.snapshot.unreadCount).toBe(0);
+    expect(d.snapshot.unreadCount).toBe(imported.unreadCount - 1);
 
     await service.deleteSave('slot-1');
     expect((await service.listSaves()).map((s) => s.id)).toEqual([AUTOSAVE_SLOT_ID]);

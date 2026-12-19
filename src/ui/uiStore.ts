@@ -4,6 +4,10 @@ import { createStore, useStore } from 'zustand';
 export const SCREENS = [
   'home',
   'inbox',
+  'profile',
+  'career',
+  'group',
+  'news',
   'standings',
   'results',
   'fixtures',
@@ -25,7 +29,11 @@ export interface UiState {
   clubId: string | null;
   /** Screen the club screen returns to with Back. */
   returnScreen: Screen;
+  /** Inbox message to open next (set from Home), consumed by the inbox screen. */
+  openMessageId: string | null;
   setScreen(screen: Screen): void;
+  /** Opens the inbox on a given message. */
+  openMessage(messageId: string): void;
   /** Opens the club screen on a given club (from a table row). */
   openClub(clubId: string): void;
   /** Moves to the previous/next section; wraps around. */
@@ -40,7 +48,9 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   modalCount: 0,
   clubId: null,
   returnScreen: 'home',
+  openMessageId: null,
   setScreen: (screen) => set({ screen, clubId: null }),
+  openMessage: (messageId) => set({ screen: 'inbox', clubId: null, openMessageId: messageId }),
   openClub: (clubId) => {
     const { screen, returnScreen } = get();
     set({ screen: 'club', clubId, returnScreen: screen === 'club' ? returnScreen : screen });

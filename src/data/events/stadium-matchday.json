@@ -1,0 +1,1135 @@
+{
+  "events": [
+    {
+      "id": "gate-search",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["composure", "discipline"],
+              "difficulty": 8,
+              "success": [
+                {
+                  "type": "practice",
+                  "key": "composure",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gate-search.outcome.calmOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.gate-search.outcome.calmSlow"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "protest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["composure", "communication"],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gate-search.outcome.protestOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gate-search.outcome.protestBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "otherGate",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "pace",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gate-search.outcome.otherGate"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "calm"
+    },
+    {
+      "id": "wrong-sector-ticket",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 50,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "swap",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "check",
+              "attributes": ["sociability", "negotiation"],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "sociability",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.wrong-sector-ticket.outcome.swapOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.wrong-sector-ticket.outcome.swapFail"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.wrong-sector-ticket.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "beg",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["charisma", "negotiation"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "message",
+                  "key": "event.wrong-sector-ticket.outcome.begOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.wrong-sector-ticket.outcome.begFail"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buyNew",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.wrong-sector-ticket.outcome.buyNew"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "chant-out-of-time",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "max": 0
+        },
+        {
+          "type": "role",
+          "roles": ["curva-fan", "sympathizer"]
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["voice", "chantKnowledge", "courage"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "voice",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.chant-out-of-time.outcome.goOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.chant-out-of-time.outcome.goBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.chant-out-of-time.outcome.wait"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.chant-out-of-time.outcome.ask"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "whistles-after-loss",
+      "phase": "evening",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 25,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 0
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "stamina",
+              "amount": 3
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.whistles-after-loss.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "whistle",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.whistles-after-loss.outcome.whistle"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.whistles-after-loss.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "away-ticket-queue",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "level",
+          "max": 1
+        },
+        {
+          "type": "month",
+          "months": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5]
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact",
+          "minRelation": 5
+        }
+      },
+      "choices": [
+        {
+          "id": "queue",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "check",
+              "attributes": ["determination", "fitness"],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "determination",
+                  "amount": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.away-ticket-queue.outcome.queueOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.away-ticket-queue.outcome.queueFail"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "friend",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 2
+            },
+            {
+              "type": "flag",
+              "key": "owes-friend-ticket",
+              "op": "set"
+            },
+            {
+              "type": "message",
+              "key": "event.away-ticket-queue.outcome.friend"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.away-ticket-queue.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "taken-spot",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "role",
+          "roles": ["curva-fan", "sympathizer", "season-ticket-holder"]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "composure"],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.taken-spot.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.taken-spot.outcome.askFail"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "insist",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["aggression", "courage", "physique"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.taken-spot.outcome.insistOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -6
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.taken-spot.outcome.insistBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "move",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.taken-spot.outcome.move"
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "sociability"],
+              "difficulty": 8,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.taken-spot.outcome.shareOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.taken-spot.outcome.shareBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "move"
+    },
+    {
+      "id": "lost-child",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "help",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.lost-child.outcome.help"
+            }
+          ]
+        },
+        {
+          "id": "steward",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.lost-child.outcome.steward"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "steward"
+    },
+    {
+      "id": "steward-warning",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "comply",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.steward-warning.outcome.comply"
+            }
+          ]
+        },
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.steward-warning.outcome.argueOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 4
+                },
+                {
+                  "type": "chain",
+                  "eventId": "steward-report",
+                  "delayDays": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.steward-warning.outcome.argueBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "chain",
+                      "eventId": "steward-report",
+                      "delayDays": 2
+                    }
+                  ]
+                },
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "comply"
+    },
+    {
+      "id": "steward-report",
+      "phase": "chain",
+      "weight": 8,
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.steward-report.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "contest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.steward-report.outcome.contestOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.steward-report.outcome.contestFail"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "accept"
+    },
+    {
+      "id": "crowded-exit",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.crowded-exit.outcome.wait"
+            }
+          ]
+        },
+        {
+          "id": "sideStreet",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["composure", "discretion"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.crowded-exit.outcome.sideOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.crowded-exit.outcome.sideBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "complain",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.crowded-exit.outcome.complain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "fall-after-goal",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 100,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 0
+        }
+      ],
+      "choices": [
+        {
+          "id": "hospital",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "injury",
+              "days": 2
+            },
+            {
+              "type": "message",
+              "key": "event.fall-after-goal.outcome.hospital"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "practice",
+                      "key": "stamina",
+                      "amount": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.fall-after-goal.outcome.tough"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "injury",
+                      "days": 6
+                    },
+                    {
+                      "type": "stat",
+                      "key": "condition",
+                      "delta": -10
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.fall-after-goal.outcome.ignoreBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "hospital"
+    }
+  ]
+}

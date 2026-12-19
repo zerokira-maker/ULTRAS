@@ -1,6 +1,8 @@
 /**
  * Commands: the only way the UI changes the World. Each command is a zod schema
  * in the discriminated union below plus a handler in COMMAND_HANDLERS.
+ * Domain commands live in their sim module and are spread in here
+ * (sim/career/commands.ts, sim/events/commands.ts).
  *
  * To add a command (any phase):
  * 1. define its schema (in the sim module that owns it, or here) and add it to commandSchema
@@ -12,6 +14,8 @@ import { z } from 'zod';
 import { INTERRUPT_REASONS } from './interrupts';
 import type { SimContext } from './system';
 import { autosaveFrequencySchema } from '@/data/schemas/balance';
+import { CAREER_COMMAND_HANDLERS, CAREER_COMMAND_SCHEMAS } from '@/sim/career/commands';
+import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/commands';
 
 export const markMessageReadSchema = z.object({
   type: z.literal('markMessageRead'),
@@ -26,7 +30,12 @@ export const updateSettingsSchema = z.object({
   }),
 });
 
-export const commandSchema = z.discriminatedUnion('type', [markMessageReadSchema, updateSettingsSchema]);
+export const commandSchema = z.discriminatedUnion('type', [
+  markMessageReadSchema,
+  updateSettingsSchema,
+  ...CAREER_COMMAND_SCHEMAS,
+  ...EVENT_COMMAND_SCHEMAS,
+]);
 
 export type Command = z.infer<typeof commandSchema>;
 export type CommandType = Command['type'];
@@ -56,6 +65,8 @@ export const COMMAND_HANDLERS: CommandHandlers = {
     if (autosave) settings.autosave = autosave;
     return { ok: true };
   },
+  ...CAREER_COMMAND_HANDLERS,
+  ...EVENT_COMMAND_HANDLERS,
 };
 
 /** Validates an untrusted command and runs it. */

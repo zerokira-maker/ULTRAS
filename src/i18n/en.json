@@ -22,7 +22,8 @@
     "kind": {
       "info": "Information",
       "news": "News",
-      "decision": "Decision"
+      "decision": "Decision",
+      "task": "Task"
     },
     "football": {
       "coachSacked": {
@@ -51,6 +52,38 @@
       "cupWon": {
         "title": "{club} win the {cup}",
         "body": "{club} lift the {cup} {season}."
+      }
+    },
+    "career": {
+      "absence": {
+        "title": "Absence",
+        "body": {
+          "study": "The match clashed with your classes and you skipped them. Standing: {standing}.",
+          "work": "You skipped your shift for the match. They noticed at work. Standing: {standing}."
+        }
+      },
+      "fired": {
+        "title": "You lost your job",
+        "body": "Too many absences. Your employer let you go."
+      },
+      "applicationRejected": {
+        "title": "Application rejected",
+        "body": {
+          "requirements": "Your application as $t(role.{roleId}.name) was not considered: you do not meet the requirements.",
+          "score": "Not this time: the $t(role.{roleId}.name) role is not for you yet.",
+          "outscored": "The $t(role.{roleId}.name) role went to {rival}."
+        }
+      },
+      "roleGranted": {
+        "title": "New role",
+        "body": "From today you are $t(role.{roleId}.name) of {group}."
+      },
+      "missedMatch": {
+        "title": "Match missed",
+        "body": {
+          "unavailable": "You were in no condition to go to the stadium.",
+          "money": "You did not have the {cost} € for the ticket."
+        }
       }
     }
   },
@@ -117,6 +150,50 @@
       "unknownRound": "Matchday not found.",
       "unknownClub": "Club not found.",
       "unknownSeason": "Season not found."
+    },
+    "career": {
+      "unknownRole": "Unknown role.",
+      "notApplicable": "This role cannot be applied for.",
+      "noGroup": "You do not frequent any group.",
+      "alreadyHeld": "You already hold this role.",
+      "requiresRole": "Another role is needed first.",
+      "respect": "You do not have enough respect yet.",
+      "daysInGroup": "You have not been in the group long enough.",
+      "window": "Applications for this role are closed at this time of year.",
+      "money": "You do not have enough money.",
+      "pending": "You already applied for this role.",
+      "cooldown": "You were turned down recently: wait before trying again.",
+      "noVacancy": "There are no free places for this role.",
+      "seasonTicketClosed": "The season ticket campaign is closed.",
+      "seasonTicketOwned": "You already have a season ticket.",
+      "unknownPosition": "Invalid position.",
+      "unknownMatch": "Match not found.",
+      "matchPlayed": "The match has already been played.",
+      "noHub": "The group has no headquarters.",
+      "hubVisited": "You already went to the headquarters today.",
+      "noApplication": "No application to withdraw.",
+      "unknownTask": "Task not found.",
+      "approachChosen": "You already chose how to handle this task.",
+      "unknownApproach": "Invalid approach.",
+      "approachUnavailable": "This approach is not available.",
+      "invalidSetup": "Invalid character data.",
+      "invalidAge": "Invalid age.",
+      "unknownOccupation": "Invalid occupation.",
+      "occupationAge": "Occupation not compatible with the age.",
+      "slotsFull": "You already hold a primary and a secondary role: give one up first.",
+      "cannotResign": "You cannot give up this role."
+    },
+    "events": {
+      "decisionNotFound": "Decision not found.",
+      "alreadyResolved": "You already decided.",
+      "unknownChoice": "Invalid choice.",
+      "choiceUnavailable": "This choice is not available."
+    },
+    "members": {
+      "unknown": "Person not found."
+    },
+    "group": {
+      "unknown": "Group not found."
     }
   },
   "common": {
@@ -139,7 +216,11 @@
     "fixtures": "Fixtures",
     "cup": "Cup",
     "honours": "Honours",
-    "club": "Club"
+    "club": "Club",
+    "profile": "Profile",
+    "career": "Career",
+    "group": "Group",
+    "news": "News"
   },
   "start": {
     "subtitle": "Terrace management",
@@ -440,5 +521,3348 @@
     "cup": "Cup",
     "winner": "Winner",
     "runnerUp": "Runner-up"
+  },
+  "role": {
+    "occasional-fan": {
+      "name": "Occasional fan",
+      "description": "Vai allo stadio quando capita: una partita sì, tre no. Nessuno ti conosce e nessuno ti deve niente. È il punto da cui parte chiunque."
+    },
+    "season-ticket-holder": {
+      "name": "Season ticket holder",
+      "description": "Hai l'abbonamento e ci sei a ogni partita in casa. La passione si misura in presenze, e le tue cominciano a vedersi anche da chi sta in curva."
+    },
+    "curva-fan": {
+      "name": "Curva regular",
+      "description": "Stai in curva, canti, conosci i cori. Non hai una tessera, ma la voce è la tua carta d'ingresso: chi ti sta accanto ti riconosce."
+    },
+    "sympathizer": {
+      "name": "Sympathizer",
+      "description": "Frequenti la sede e conosci le persone del gruppo. Non sei dentro, ma non sei più un estraneo: fiducia e lealtà si guadagnano così, un passaggio alla volta."
+    },
+    "card-holder": {
+      "name": "Card holder",
+      "description": "Hai la tessera del gruppo. Sei un membro a tutti gli effetti: ricevi compiti dai responsabili e rispondi del tuo comportamento in curva e fuori."
+    },
+    "active-member": {
+      "name": "Active member",
+      "description": "Ci sei sempre: partite, sede, trasferte, lavori. Il gruppo sa di poter contare su di te e comincia a considerarti per ruoli più impegnativi."
+    },
+    "flag-waver": {
+      "name": "Flag waver",
+      "description": "Sei tra quelli che portano le bandiere in curva. Servono braccia, fiato e tempi giusti: una sbandierata riuscita si vede da tutto lo stadio."
+    },
+    "drummer": {
+      "name": "Drummer",
+      "description": "Il ritmo della curva passa da te. Tieni il tempo per novanta minuti e il tamburo è più pesante di quanto sembri: senza di te, i cori si spengono."
+    },
+    "banner-keeper": {
+      "name": "Banner crew",
+      "description": "Monti, custodisci e riporti a casa gli striscioni. Arrivi prima di tutti e te ne vai per ultimo. Un telo perso o rovinato lo paghi tu, in rispetto."
+    },
+    "banner-painter": {
+      "name": "Banner painter",
+      "description": "Dipingi striscioni e pezze per il gruppo. Mano ferma, occhio per le proporzioni e pazienza per le notti sopra un telo: il tuo lavoro finisce davanti a tutto lo stadio."
+    },
+    "materials-keeper": {
+      "name": "Materials keeper",
+      "description": "Tieni il magazzino in ordine: aste, bandiere, vernici, teloni. Sai sempre cosa c'è e dove sta. Quando manca qualcosa, la prima domanda è per te."
+    },
+    "propaganda": {
+      "name": "Propaganda",
+      "description": "Volantini, adesivi, manifesti: porti il nome del gruppo in giro per la città. Serve faccia tosta con prudenza: farsi notare senza farsi segnare."
+    },
+    "photographer": {
+      "name": "Photographer / videomaker",
+      "description": "Documenti il tifo con foto e video. Il tuo archivio è la memoria del gruppo e una parte della sua immagine: cosa si vede, e cosa no, lo decidi tu."
+    },
+    "social-media-manager": {
+      "name": "Social media manager"
+    },
+    "merchandising": {
+      "name": "Merchandising"
+    },
+    "tickets-officer": {
+      "name": "Tickets and cards"
+    },
+    "trip-organizer": {
+      "name": "Away trips organizer"
+    },
+    "hq-manager": {
+      "name": "Headquarters manager"
+    },
+    "security-team": {
+      "name": "Security team"
+    },
+    "choreo-officer": {
+      "name": "Choreography crew"
+    },
+    "sector-chant-leader": {
+      "name": "Sector chant leader"
+    },
+    "pezza-keeper": {
+      "name": "Keeper of the banner"
+    },
+    "treasurer": {
+      "name": "Treasurer"
+    },
+    "choreo-head": {
+      "name": "Head of choreographies"
+    },
+    "recruitment-head": {
+      "name": "Head of recruitment"
+    },
+    "external-relations-head": {
+      "name": "Head of external relations"
+    },
+    "institutional-relations-head": {
+      "name": "Head of institutional relations"
+    },
+    "legal-head": {
+      "name": "Head of legal affairs"
+    },
+    "section-head": {
+      "name": "Section leader"
+    },
+    "communications-head": {
+      "name": "Head of communications"
+    },
+    "board-member": {
+      "name": "Board member"
+    },
+    "chief-chant-leader": {
+      "name": "Chief chant leader"
+    },
+    "vice-leader": {
+      "name": "Deputy leader"
+    },
+    "group-leader": {
+      "name": "Group leader"
+    },
+    "curva-spokesperson": {
+      "name": "Curva spokesperson"
+    },
+    "capo-ultras": {
+      "name": "Capo ultras"
+    }
+  },
+  "attribute": {
+    "voice": "Voice",
+    "stamina": "Stamina",
+    "rhythm": "Rhythm",
+    "flagWaving": "Flag waving",
+    "craft": "Craft",
+    "creativity": "Creativity",
+    "chantKnowledge": "Chant knowledge",
+    "passion": "Passion",
+    "loyalty": "Loyalty",
+    "courage": "Courage",
+    "discipline": "Discipline",
+    "determination": "Determination",
+    "composure": "Composure",
+    "aggression": "Aggression",
+    "temperament": "Temperament",
+    "leadership": "Leadership",
+    "charisma": "Charisma",
+    "ambition": "Ambition",
+    "physique": "Physique",
+    "pace": "Pace",
+    "fitness": "Fitness",
+    "organization": "Organization",
+    "negotiation": "Negotiation",
+    "communication": "Communication",
+    "sociability": "Sociability",
+    "contacts": "Contacts",
+    "moneyManagement": "Money management",
+    "technology": "Technology",
+    "discretion": "Discretion",
+    "honesty": "Honesty",
+    "reliability": "Reliability",
+    "informantRisk": "Cooperation with police",
+    "consistency": "Consistency",
+    "pressureResistance": "Pressure resistance"
+  },
+  "career": {
+    "stand": {
+      "other-sector": "Another stand",
+      "curva-side": "Side of the curva",
+      "curva-core": "Heart of the curva"
+    },
+    "occupation": {
+      "student": "Student",
+      "worker": "Employee",
+      "shift-worker": "Shift worker",
+      "self-employed": "Self-employed",
+      "unemployed": "Unemployed"
+    }
+  },
+  "ideology": {
+    "axis": {
+      "far_left": "Far left",
+      "left": "Left",
+      "apolitical": "Apolitical",
+      "right": "Right",
+      "far_right": "Far right"
+    }
+  },
+  "risk": {
+    "low": "Low risk",
+    "medium": "Medium risk",
+    "high": "High risk"
+  },
+  "task": {
+    "common": {
+      "ignored": {
+        "title": "Task not done",
+        "body": "The task was not done. {supervisor} did not take it well."
+      }
+    },
+    "carry-drum": {
+      "title": "The drum",
+      "body": "{supervisor} asks you to bring the drum to the stadium by {due}.",
+      "approach": {
+        "careful": "Calmly, no risks",
+        "rush": "In a hurry, at the last minute"
+      },
+      "success": {
+        "title": "Drum delivered",
+        "body": "The drum reached the curva in time. {supervisor} appreciated it."
+      },
+      "failure": {
+        "title": "Drum late",
+        "body": "The drum arrived late. {supervisor} said nothing, but noticed."
+      }
+    },
+    "hand-out-flyers": {
+      "title": "Flyers",
+      "body": "{supervisor} gives you a pile of flyers to hand out by {due}.",
+      "approach": {
+        "neighbourhood": "Around the neighbourhood, door to door",
+        "stadium": "Outside the stadium"
+      },
+      "success": {
+        "title": "Flyers handed out",
+        "body": "Every flyer is gone. {supervisor} is satisfied."
+      },
+      "failure": {
+        "title": "Flyers left over",
+        "body": "Half the pile came back. {supervisor} expected more."
+      }
+    },
+    "save-the-spot": {
+      "approach": {
+        "early": "Arrivi due ore prima",
+        "friends": "Chiedi a due amici di venire con te"
+      },
+      "title": "Tenere un posto",
+      "body": {
+        "v1": "{supervisor} ti chiede di arrivare presto allo stadio per tenere un tratto di gradone al gruppo. Entro il {due}.",
+        "v2": "Domenica serve gente ai cancelli all'apertura: {supervisor} vuole qualcuno che occupi il tratto di gradone prima degli altri. Scadenza: {due}."
+      },
+      "success": {
+        "title": "Posto tenuto",
+        "body": {
+          "v1": "Il tratto di gradone era pieno di sciarpe quando è arrivato il gruppo. {supervisor} ti ha fatto un cenno.",
+          "v2": "Il posto è rimasto libero fino all'arrivo degli altri. Nessun commento, che per {supervisor} vale come un grazie."
+        }
+      },
+      "failure": {
+        "title": "Posto perso",
+        "body": {
+          "v1": "Quando sei arrivato, qualcuno aveva già occupato un pezzo di gradone. {supervisor} ha dovuto arrangiarsi.",
+          "v2": "Il tratto era già mezzo occupato da altri. Non è colpa tua, ma non è nemmeno merito."
+        }
+      }
+    },
+    "bag-of-flags": {
+      "approach": {
+        "careful": "La porti con cura, dritto allo stadio",
+        "bus": "La porti in autobus con un amico"
+      },
+      "title": "La sacca delle bandiere",
+      "body": {
+        "v1": "{supervisor} ti affida la sacca con le bandiere piccole da portare allo stadio entro il {due}: «Che non si perdano.»",
+        "v2": "Da portare in curva: una sacca di bandiere e un'asta smontata. Te la consegna {supervisor} e la vuole in settore entro il {due}."
+      },
+      "success": {
+        "title": "Sacca consegnata",
+        "body": {
+          "v1": "La sacca arriva intera e puntuale. {supervisor} la conta e annuisce.",
+          "v2": "In curva il materiale c'è tutto. Qualcuno ti ringrazia, qualcuno non fa nemmeno caso: va bene così."
+        }
+      },
+      "failure": {
+        "title": "Sacca in ritardo",
+        "body": {
+          "v1": "La sacca arriva quando il gruppo si è già sistemato. {supervisor} dice poco, e si capisce lo stesso.",
+          "v2": "Un pezzo d'asta è rimasto a casa. In curva ci si arrangia, ma {supervisor} se lo ricorda."
+        }
+      }
+    },
+    "paint-hub-sign": {
+      "approach": {
+        "steady": "Con calma, lettera per lettera",
+        "quick": "In una sera, a occhio"
+      },
+      "title": "Insegna per la sede",
+      "body": {
+        "v1": "{supervisor} cerca qualcuno che sistemi la scritta sulla porta della sede, scrostata dall'umidità. Da consegnare entro il {due}.",
+        "v2": "L'insegna della sede è da rifare: {supervisor} ti passa il pennello. Hai tempo fino al {due}."
+      },
+      "success": {
+        "title": "Scritta rifatta",
+        "body": {
+          "v1": "La porta ora ha un'insegna come si deve. Passando, qualcuno si ferma a guardare.",
+          "v2": "Le lettere sono dritte e il colore tiene. {supervisor} la guarda a lungo senza dire niente."
+        }
+      },
+      "failure": {
+        "title": "Scritta storta",
+        "body": {
+          "v1": "Le lettere vanno su e giù, e la vernice cola. {supervisor} la copre con un telo, in attesa di rifarla.",
+          "v2": "Il lavoro è venuto male. La porta resta com'era e la vernice è sprecata."
+        }
+      }
+    },
+    "raffle-tickets": {
+      "approach": {
+        "friends": "Cerchi tra amici e parenti",
+        "stadium": "Davanti allo stadio, prima della partita"
+      },
+      "title": "Biglietti della lotteria",
+      "body": {
+        "v1": "{supervisor} ti consegna un blocchetto di biglietti per la lotteria del gruppo. Da vendere entro il {due}, un euro l'uno.",
+        "v2": "C'è da finanziare le prossime trasferte e {supervisor} ti affida venti biglietti di una lotteria. Vanno collocati entro il {due}."
+      },
+      "success": {
+        "title": "Biglietti venduti",
+        "body": {
+          "v1": "Il blocchetto torna vuoto e la cassa del gruppo ringrazia. {supervisor} conta i soldi due volte.",
+          "v2": "Venti biglietti, venti euro. Nulla di grande, ma il gruppo si regge anche su queste cose."
+        }
+      },
+      "failure": {
+        "title": "Biglietti avanzati",
+        "body": {
+          "v1": "Metà blocchetto è tornato indietro. {supervisor} dice che ci sta, ma lo scrive.",
+          "v2": "La vendita è andata male e una parte dei biglietti è ancora in tasca. Il gruppo ne ricava poco."
+        }
+      }
+    },
+    "learn-a-chant": {
+      "approach": {
+        "repeat": "Lo ripeti da solo, a casa",
+        "hub": "Vai a provarlo in sede con gli altri (5 €)"
+      },
+      "title": "Un coro da imparare",
+      "body": {
+        "v1": "Per domenica {supervisor} vuole che tu sappia un coro nuovo: parole e ritmo. Basta saperlo bene, non serve urlarlo. Entro il {due}.",
+        "v2": "In sede hanno cominciato a provare un coro che la curva non conosce. {supervisor} ti chiede di impararlo prima di domenica ({due})."
+      },
+      "success": {
+        "title": "Coro imparato",
+        "body": {
+          "v1": "Domenica il coro viene fuori giusto e tu ci sei dentro. {supervisor} ti guarda, poi canta più forte.",
+          "v2": "La prima volta ti viene bene. La seconda anche meglio: sei tra quelli che lo sanno."
+        }
+      },
+      "failure": {
+        "title": "Coro sbagliato",
+        "body": {
+          "v1": "Sbagli il ritornello e ti fermi al verso successivo. {supervisor} non ti guarda, il che è peggio.",
+          "v2": "Ti perdi a metà e la curva riparte senza di te. Imparerai alla prossima."
+        }
+      }
+    },
+    "renewal-reminder": {
+      "approach": {
+        "call": "Telefoni a tutti uno per uno",
+        "hub": "Li aspetti in sede una sera",
+        "personal": "Li incontri di persona (5 €)"
+      },
+      "title": "Rinnovo tessere",
+      "body": {
+        "v1": "{supervisor} ti passa l'elenco dei tesserati che non hanno ancora rinnovato. Il compito è sentirli tutti entro il {due}.",
+        "v2": "Servono i rinnovi delle tessere. {supervisor} ti dà una lista di nomi e ti dice di farti sentire. Scadenza: {due}."
+      },
+      "success": {
+        "title": "Rinnovi raccolti",
+        "body": {
+          "v1": "La lista è quasi tutta barrata. {supervisor} la ripone in un cassetto con un'aria soddisfatta.",
+          "v2": "Chi ha risposto ha rinnovato. {supervisor} registra i soldi e ti ringrazia a modo suo."
+        }
+      },
+      "failure": {
+        "title": "Pochi rinnovi",
+        "body": {
+          "v1": "Pochi hanno risposto e meno ancora hanno pagato. {supervisor} chiede cosa non ha funzionato.",
+          "v2": "Molti numeri risultano spenti o sbagliati. Il rinnovo è a metà."
+        }
+      }
+    },
+    "welcome-newcomers": {
+      "approach": {
+        "explain": "Spieghi le regole con calma",
+        "together": "Li porti con te in curva"
+      },
+      "title": "Accogliere i nuovi",
+      "body": {
+        "v1": "{supervisor} vuole che accompagni due nuovi tesserati nei loro primi giorni: dove stare, come comportarsi, chi evitare. Entro il {due}.",
+        "v2": "Sono arrivati tre ragazzi nuovi in sede e {supervisor} ti chiede di farli ambientare entro il {due}. «Senza fare il maestro.»"
+      },
+      "success": {
+        "title": "Nuovi ambientati",
+        "body": {
+          "v1": "Alla seconda settimana i ragazzi sanno già dove mettersi. Uno di loro ti saluta per nome.",
+          "v2": "Si sono inseriti senza problemi. {supervisor} ti dice che è andata meglio di come ricordava."
+        }
+      },
+      "failure": {
+        "title": "Nuovi in difficoltà",
+        "body": {
+          "v1": "Uno dei ragazzi se n'è andato dopo due settimane. {supervisor} ti chiede come mai, e non sai rispondere.",
+          "v2": "Si sono sentiti persi e si vede. {supervisor} dice che bisogna rifarlo meglio."
+        }
+      }
+    },
+    "inventory-check": {
+      "approach": {
+        "full": "Conti tutto, un pezzo alla volta",
+        "quick": "Fai una stima e la verifichi a campione"
+      },
+      "title": "Inventario del magazzino",
+      "body": {
+        "v1": "{supervisor} vuole sapere cosa c'è davvero in magazzino: bandiere, teli, aste, vernici. Un elenco preciso, entro il {due}.",
+        "v2": "Il magazzino è un caos e {supervisor} ti chiede di contare tutto. Consegna dell'elenco entro il {due}."
+      },
+      "success": {
+        "title": "Inventario completo",
+        "body": {
+          "v1": "L'elenco è preciso e leggibile. Per la prima volta si sa esattamente cosa c'è.",
+          "v2": "Hai trovato anche due aste che davano per perse. {supervisor} le ha già messe in uso."
+        }
+      },
+      "failure": {
+        "title": "Elenco sbagliato",
+        "body": {
+          "v1": "Nell'elenco mancano pezzi che c'erano, e ce ne sono altri che non risultano. {supervisor} dovrà rifare i conti.",
+          "v2": "Il conto non torna e il magazzino è in disordine come prima. {supervisor} lo nota subito."
+        }
+      }
+    },
+    "print-shop-pickup": {
+      "approach": {
+        "bus": "Con i mezzi pubblici (4 €)",
+        "negotiate": "Provi a strappare uno sconto"
+      },
+      "title": "Ritiro dalla tipografia",
+      "body": {
+        "v1": "{supervisor} ti manda in tipografia a ritirare i teli stampati per la prossima partita. Paghi alla consegna. Entro il {due}.",
+        "v2": "In tipografia sono pronti gli adesivi e i teli ordinati. Tocca a te andare a ritirarli, con i soldi della cassa, prima del {due}."
+      },
+      "success": {
+        "title": "Materiale ritirato",
+        "body": {
+          "v1": "I teli sono arrivati integri e puntuali. {supervisor} controlla la merce e firma la ricevuta.",
+          "v2": "Hai ritirato tutto e anche con qualcosa in più: il tipografo ha lasciato un campione omaggio."
+        }
+      },
+      "failure": {
+        "title": "Consegna incompleta",
+        "body": {
+          "v1": "Metà dell'ordine non era pronta e il resto è arrivato con un giorno di ritardo. {supervisor} non è soddisfatto.",
+          "v2": "Il tipografo ha sbagliato e tu non l'hai notato in tempo. Ora c'è da rifare l'ordine."
+        }
+      }
+    },
+    "repaint-old-banner": {
+      "approach": {
+        "slow": "Lavori nelle serate libere, senza fretta (12 €)",
+        "creative": "Lo ridisegni in parte (15 €)"
+      },
+      "title": "Ripassare lo striscione",
+      "body": {
+        "v1": "Lo striscione di settore ha perso colore e le lettere si leggono male. {supervisor} ti chiede di ripassarlo entro il {due}.",
+        "v2": "Una striscia di vernice nuova per lo striscione vecchio: {supervisor} vuole che tu lo faccia con cura prima del {due}."
+      },
+      "success": {
+        "title": "Striscione riportato a nuovo",
+        "body": {
+          "v1": "Il colore è tornato vivo e le lettere si leggono da lontano. Dal gradone in alto si vede bene.",
+          "v2": "Il restauro ha dato nuova vita allo striscione. {supervisor} lo guarda sotto la luce e annuisce."
+        }
+      },
+      "failure": {
+        "title": "Vernice sprecata",
+        "body": {
+          "v1": "Il rosso ha preso un tono sbagliato e le lettere sono macchiate. {supervisor} deve rifare in parte il lavoro.",
+          "v2": "La vernice ha colato e il risultato è peggio di prima. Un lavoro da dimenticare."
+        }
+      }
+    },
+    "derby-banner-letters": {
+      "approach": {
+        "team": "Lavori con altri due, a turni (8 €)",
+        "alone": "Fai tutto da solo, di notte (8 €)"
+      },
+      "title": "Lettere per il derby",
+      "body": {
+        "v1": "Per la partita importante serve un telo con una scritta grande e leggibile. {supervisor} ti affida le lettere, che vanno dipinte entro il {due}.",
+        "v2": "Il telo per la partita è bianco, con il bozzetto a matita. A {supervisor} serve pronto per il {due}, e non è un lavoro che si fa in fretta."
+      },
+      "success": {
+        "title": "Telo pronto",
+        "body": {
+          "v1": "Il telo è finito la sera prima della gara: lettere dritte, colori puliti. {supervisor} lo ripiega con cura.",
+          "v2": "La scritta è leggibile anche da lontano. Qualcuno in sede dice che è venuta meglio del bozzetto."
+        }
+      },
+      "failure": {
+        "title": "Telo non finito",
+        "body": {
+          "v1": "Mancano due lettere e il telo viene esposto a metà. {supervisor} non ti guarda in faccia.",
+          "v2": "Il lavoro non è pronto e si va con un telo vecchio. La curva non lo ha notato, il gruppo sì."
+        }
+      }
+    },
+    "new-drum-skin": {
+      "approach": {
+        "self": "Lo fai da solo (10 €)",
+        "expert": "Ti fai aiutare da chi ci ha già messo mano (5 €)"
+      },
+      "title": "Pelle nuova per il tamburo",
+      "body": {
+        "v1": "La pelle del tamburo grande si è incrinata. {supervisor} ti chiede di montarne una nuova e accordare tutto entro il {due}.",
+        "v2": "Il tamburo suona piatto: {supervisor} vuole la pelle cambiata prima della prossima partita ({due}). Servono mani e orecchio."
+      },
+      "success": {
+        "title": "Tamburo a posto",
+        "body": {
+          "v1": "Suona pieno, con un bel suono secco. Domenica il ritmo è più sicuro.",
+          "v2": "Il tamburo ha un suono nuovo: più profondo e più duro. {supervisor} lo prova e fa un cenno."
+        }
+      },
+      "failure": {
+        "title": "Suono storto",
+        "body": {
+          "v1": "La pelle è troppo tesa e il tamburo suona stridulo. Bisogna ricominciare.",
+          "v2": "Hai sbagliato la tensione: il tamburo non regge il colpo forte. {supervisor} deve rimettere mano."
+        }
+      }
+    },
+    "teach-the-beat": {
+      "approach": {
+        "patient": "Ripeti con pazienza, battuta per battuta",
+        "live": "Li metti in curva e impari suonando"
+      },
+      "title": "Insegnare il ritmo",
+      "body": {
+        "v1": "Due ragazzi nuovi vogliono imparare a suonare in curva. {supervisor} ti incarica di insegnare loro i ritmi base entro il {due}.",
+        "v2": "Serve un altro paio di bacchette in curva. {supervisor} vuole che insegni il giro principale a un nuovo entro il {due}."
+      },
+      "success": {
+        "title": "Nuovi ritmi",
+        "body": {
+          "v1": "I due ragazzi tengono il tempo. In curva si sente la differenza, quasi subito.",
+          "v2": "Il giro viene appreso in poche sedute. {supervisor} dice che ora basta lasciarli suonare."
+        }
+      },
+      "failure": {
+        "title": "Tempo perso",
+        "body": {
+          "v1": "I ragazzi non tengono il tempo e si scoraggiano. {supervisor} chiede cosa non ha funzionato.",
+          "v2": "La lezione si trasforma in una gara di rumore. Nessuno ha imparato niente."
+        }
+      }
+    },
+    "mend-the-flags": {
+      "approach": {
+        "sew": "Cuci a mano, una per una",
+        "shop": "Le porti da una sarta del quartiere (20 €)"
+      },
+      "title": "Bandiere da rammendare",
+      "body": {
+        "v1": "Quattro bandiere hanno gli orli rovinati e una ha un lungo strappo. {supervisor} le vuole pronte entro il {due}.",
+        "v2": "Dopo mesi di uso le bandiere sono da sistemare. {supervisor} ti lascia ago, filo e una scatola di tela. Entro il {due}."
+      },
+      "success": {
+        "title": "Bandiere rimesse in sesto",
+        "body": {
+          "v1": "Le cuciture tengono e il colore non si nota. Sono pronte per essere sventolate.",
+          "v2": "Un lavoro pulito, senza fronzoli: le bandiere sembrano nuove."
+        }
+      },
+      "failure": {
+        "title": "Rammendo fatto male",
+        "body": {
+          "v1": "Le toppe si vedono e due bandiere si strappano al primo uso. {supervisor} deve ricominciare.",
+          "v2": "Il filo cede e la cucitura si apre. {supervisor} guarda l'asta e non dice niente."
+        }
+      }
+    },
+    "wave-in-sync": {
+      "approach": {
+        "rehearse": "Organizzi tre prove",
+        "lead": "Guidi il gruppo con i tempi del tamburo"
+      },
+      "title": "Sventolare insieme",
+      "body": {
+        "v1": "Per la coreografia con le bandiere serve che i movimenti siano in sincrono. {supervisor} ti chiede di provarli con gli altri entro il {due}.",
+        "v2": "Prove di sbandierata in cortile: {supervisor} vuole che tu coordini il gruppo bandiere entro il {due}."
+      },
+      "success": {
+        "title": "Movimenti sincroni",
+        "body": {
+          "v1": "Alla terza prova i movimenti sono uniti, e dalla distanza sembrano un'onda sola.",
+          "v2": "Il gruppo bandiere si muove all'unisono. {supervisor} ammette che il colpo d'occhio è buono."
+        }
+      },
+      "failure": {
+        "title": "Movimenti sfasati",
+        "body": {
+          "v1": "Ognuno va per conto suo e le aste si toccano. {supervisor} dice di rifare tutto.",
+          "v2": "Le prove finiscono in confusione. In curva il tutto si risolverà in una grande agitazione di stoffa."
+        }
+      }
+    },
+    "hang-the-banners": {
+      "approach": {
+        "early": "Arrivi molto presto con una squadra",
+        "tight": "Calcoli i tempi al minuto"
+      },
+      "title": "Appendere gli striscioni",
+      "body": {
+        "v1": "Prima che aprano i cancelli, tutti gli striscioni devono essere appesi alla balaustra. {supervisor} conta su di te. Entro il {due}.",
+        "v2": "Domenica gli striscioni vanno montati presto, prima che il settore si riempia. {supervisor} ti affida la squadra di montaggio per il {due}."
+      },
+      "success": {
+        "title": "Striscioni al loro posto",
+        "body": {
+          "v1": "Quando i cancelli aprono gli striscioni sono appesi, dritti e in ordine.",
+          "v2": "Tutto montato prima dell'apertura. Nessuno ci pensa, e va bene così."
+        }
+      },
+      "failure": {
+        "title": "Striscione storto",
+        "body": {
+          "v1": "Uno striscione è finito sotto un altro e l'ordine è saltato. Gli steward intervengono.",
+          "v2": "Montaggio in affanno: due teli vengono tolti dagli steward perché fuori posto. {supervisor} la prende male."
+        }
+      }
+    },
+    "dry-the-banners": {
+      "approach": {
+        "hang": "Li stendi in sede uno per uno",
+        "laundry": "Usi un locale con le stufe (10 €)"
+      },
+      "title": "Teli bagnati",
+      "body": {
+        "v1": "Dopo la partita sotto la pioggia, gli striscioni sono fradici. {supervisor} chiede di asciugarli e riporli senza rovinarli. Entro il {due}.",
+        "v2": "Una domenica di pioggia ha inzuppato i teli. {supervisor} vuole che nessuno ammuffisca nel magazzino: li devi sistemare entro il {due}."
+      },
+      "success": {
+        "title": "Teli asciutti",
+        "body": {
+          "v1": "I teli sono asciutti e piegati. Nessuna macchia di muffa, nessuna sbavatura.",
+          "v2": "In magazzino tutto torna in ordine. {supervisor} controlla due teli a campione e va via soddisfatto."
+        }
+      },
+      "failure": {
+        "title": "Teli rovinati",
+        "body": {
+          "v1": "Un telo ha preso la muffa e un altro si è screpolato. {supervisor} lo ritira con la smorfia di chi sa già il costo.",
+          "v2": "Metà dei colori sono colati. {supervisor} ti ricorda che gli striscioni non si lavano come i panni."
+        }
+      }
+    },
+    "match-gallery": {
+      "approach": {
+        "curva": "Scatti dalla curva, in mezzo alla gente",
+        "angle": "Cerchi un punto dall'alto"
+      },
+      "title": "Foto della partita",
+      "body": {
+        "v1": "{supervisor} chiede una raccolta di foto della prossima partita per il profilo del gruppo: curva, striscioni, il prima e il dopo. Entro il {due}.",
+        "v2": "Per l'archivio del gruppo servono scatti della curva. {supervisor} ti incarica di fotografare la partita e di consegnare una selezione entro il {due}."
+      },
+      "success": {
+        "title": "Raccolta consegnata",
+        "body": {
+          "v1": "Una cinquantina di scatti buoni, tre eccezionali. {supervisor} ne sceglie una dozzina per l'archivio.",
+          "v2": "Le foto restituiscono il clima della giornata. Qualcuno in sede ne chiede copie."
+        }
+      },
+      "failure": {
+        "title": "Foto da buttare",
+        "body": {
+          "v1": "Le foto sono mosse o troppo scure. {supervisor} salva due scatti e gli altri finiscono nel cestino.",
+          "v2": "Hai la memoria piena di sciarpe e teste di spalle. Nulla da archiviare."
+        }
+      }
+    },
+    "season-video": {
+      "approach": {
+        "clean": "Montaggio semplice e pulito",
+        "bold": "Un montaggio più ambizioso"
+      },
+      "title": "Video di fine stagione",
+      "body": {
+        "v1": "Per la festa di fine stagione {supervisor} chiede un breve video con il meglio dell'anno: cori, striscioni, trasferte. Consegna entro il {due}.",
+        "v2": "Serve un montaggio di pochi minuti con i momenti dell'anno. {supervisor} ti lascia le cartelle con i filmati: pronto per il {due}."
+      },
+      "success": {
+        "title": "Video riuscito",
+        "body": {
+          "v1": "Alla proiezione in sede la stanza resta zitta per un minuto, poi parte l'applauso.",
+          "v2": "Un video semplice e ben fatto: il gruppo lo guarda due volte."
+        }
+      },
+      "failure": {
+        "title": "Video sbagliato",
+        "body": {
+          "v1": "Il montaggio ha tempi sbagliati e un paio di inquadrature che nessuno vuole vedere. {supervisor} chiede di rifarlo.",
+          "v2": "Il file non si apre sul proiettore della sede. Ci vorrà un'altra serata."
+        }
+      }
+    },
+    "stickers-round": {
+      "approach": {
+        "friendly": "Solo locali che li accettano",
+        "wide": "Anche per strada, in giri larghi"
+      },
+      "title": "Adesivi in città",
+      "body": {
+        "v1": "{supervisor} ti affida un pacco di adesivi del gruppo: vanno distribuiti nei locali amici e dove si può, senza fare danni. Entro il {due}.",
+        "v2": "Servono adesivi in giro per il quartiere, senza finire nei guai. {supervisor} ti dà il pacco: scadenza {due}."
+      },
+      "success": {
+        "title": "Adesivi distribuiti",
+        "body": {
+          "v1": "In una settimana gli adesivi sono dappertutto. In sede qualcuno ne trova uno anche sulla propria macchina.",
+          "v2": "Il quartiere ha preso il segno del gruppo senza che nessuno protestasse."
+        }
+      },
+      "failure": {
+        "title": "Richiamo dei vigili",
+        "body": {
+          "v1": "Un vigile ti ha fermato per una domanda di troppo. Gli adesivi sono finiti in tasca, i guai in sede.",
+          "v2": "Un negoziante si è lamentato con la polizia locale. {supervisor} deve scusarsi al posto tuo."
+        }
+      }
+    },
+    "matchday-posters": {
+      "approach": {
+        "chosen": "Scegli i posti uno per uno",
+        "many": "Ne attacchi più che puoi"
+      },
+      "title": "Manifesti per la partita",
+      "body": {
+        "v1": "Prima del prossimo turno in casa servono i manifesti nei punti giusti: bar, lavanderia, fermate. {supervisor} li consegna a te entro il {due}.",
+        "v2": "Dieci manifesti per la partita, da attaccare dove si può. {supervisor} conta su di te per {due}."
+      },
+      "success": {
+        "title": "Manifesti in giro",
+        "body": {
+          "v1": "Il giorno della partita, per strada, i manifesti sono ancora al loro posto. Nessuno li ha staccati.",
+          "v2": "Hai coperto bene il quartiere. {supervisor} lo nota passando in macchina."
+        }
+      },
+      "failure": {
+        "title": "Manifesti staccati",
+        "body": {
+          "v1": "Metà dei manifesti è stata strappata nel giro di un giorno. Qualcuno non apprezza.",
+          "v2": "Troppi manifesti nei punti sbagliati: un negoziante li ha tolti e ha chiamato i vigili."
+        }
+      }
+    }
+  },
+  "event": {
+    "curva-welcome": {
+      "title": "A new season",
+      "body": {
+        "v1": "The fixtures are out. Another season starts for {club}, and maybe something more for you.",
+        "v1_f": "The fixtures are out. Another season starts for {club}, and this time maybe something more for you.",
+        "v2": "The whole city talks about the training camp and the transfer market. In the curva someone has already started preparing the material."
+      }
+    },
+    "scarf-seller": {
+      "title": "Scarves outside the stadium",
+      "body": "Outside the stadium a stall sells {group} scarves.",
+      "choice": {
+        "buy": "Buy one (15 €)",
+        "skip": "Walk on"
+      }
+    },
+    "hub-old-timer": {
+      "title": "At the headquarters",
+      "body": "{elder} talks about away trips of twenty years ago and what the curva was like back then.",
+      "choice": {
+        "listen": "Listen quietly",
+        "argue": "Have your say",
+        "leave": "Say goodbye and leave"
+      },
+      "outcome": {
+        "argueWon": {
+          "title": "They listened",
+          "body": "{elder} looked at you for a long time, then nodded."
+        },
+        "argueLost": {
+          "title": "Out of place",
+          "body": "{elder} shut you up in front of everyone."
+        }
+      }
+    },
+    "away-trip-offer": {
+      "title": "A seat in the car",
+      "body": "{friend} has a free seat in the car for the next away match.",
+      "choice": {
+        "join": "Count me in (40 €)",
+        "decline": "Not this time"
+      }
+    },
+    "away-trip-offer-followup": {
+      "title": "Back from the away match",
+      "body": "You got home late at night.",
+      "outcome": {
+        "good": {
+          "title": "An away day to remember",
+          "body": "In the away end someone started to recognise you."
+        },
+        "bad": {
+          "title": "A bad night",
+          "body": "One shove too many on the way out: a few days of rest."
+        }
+      }
+    },
+    "gate-search": {
+      "choice": {
+        "calm": "Apri lo zaino e aspetta",
+        "protest": "Fai notare che è un controllo inutile",
+        "otherGate": "Cambia varco"
+      },
+      "title": "Controllo all'ingresso",
+      "body": {
+        "v1": "All'ingresso del settore uno steward ti ferma e vuole vedere cosa hai nello zaino. Dietro di te la fila si allunga e qualcuno comincia a sbuffare.",
+        "v2": "Ai tornelli c'è un controllo più lento del solito. Tocca a te: lo steward indica lo zaino e aspetta."
+      },
+      "outcome": {
+        "calmOk": {
+          "title": "Controllo superato",
+          "body": {
+            "v1": "Lo steward guarda dentro, richiude e ti fa cenno di passare. Entri con il coro già avviato.",
+            "v2": "Due minuti di fila e via. Salendo i gradoni senti già il tamburo."
+          }
+        },
+        "calmSlow": {
+          "title": "Ingresso in ritardo",
+          "body": "Il controllo si trascina e entri dopo il fischio d'inizio. Ti sei perso i primi cori."
+        },
+        "protestOk": {
+          "title": "Rispettato, a modo tuo",
+          "body": "Lo steward alza le spalle e ti lascia passare. Qualcuno in fila ti fa un cenno: ha detto quello che pensavano in tanti."
+        },
+        "protestBad": {
+          "title": "Segnalato",
+          "body": "Lo steward annota qualcosa e chiama un collega. Passi, ma sai di essere stato notato."
+        },
+        "otherGate": {
+          "title": "Un altro varco",
+          "body": "Il giro è lungo e sali a partita iniziata, ma senza storie."
+        }
+      }
+    },
+    "wrong-sector-ticket": {
+      "choice": {
+        "swap": "Cerca qualcuno disposto a scambiare (10 €)",
+        "stay": "Resta dov'è il posto",
+        "beg": "Chiedi all'addetto di farti passare",
+        "buyNew": "Compra un nuovo biglietto (25 €)"
+      },
+      "title": "Biglietto in un altro settore",
+      "body": "Il tagliando che hai in mano ti porta in tribuna, non in curva. Da lì il tamburo si sente appena.",
+      "outcome": {
+        "swapOk": {
+          "title": "Posto in curva",
+          "body": "Uno dei ragazzi del secondo anello accetta lo scambio. Alla fine eri dove volevi essere."
+        },
+        "swapFail": {
+          "title": "Scambio saltato",
+          "body": "Nessuno vuole lasciare il posto. I dieci euro finiscono in una birra, per consolarti."
+        },
+        "stay": {
+          "title": "Dall'altra parte",
+          "body": "Guardi la partita da lontano. Il coro lo senti a ondate, mai in tempo."
+        },
+        "begOk": {
+          "title": "Passaggio concesso",
+          "body": "L'addetto controlla il biglietto, sospira e ti indica la scala. «Una volta sola.»"
+        },
+        "begFail": {
+          "title": "Niente da fare",
+          "body": "L'addetto non ne vuole sapere e ti ricorda che il regolamento vale per tutti."
+        },
+        "buyNew": {
+          "title": "Il biglietto giusto",
+          "body": "Alla cassa ti guardano con una faccia a metà tra la pietà e la fretta. Ma entri dove vuoi stare."
+        }
+      }
+    },
+    "chant-out-of-time": {
+      "choice": {
+        "go": "Insisti e tira dietro gli altri",
+        "wait": "Aspetta che lo attacchi qualcun altro",
+        "ask": "Chiedi a chi ti sta vicino la parola giusta"
+      },
+      "title": "Un coro partito male",
+      "body": {
+        "v1": "Nel silenzio dopo un'azione ti viene d'istinto di attaccare un coro. Nessuno ti segue, per due secondi sei solo.",
+        "v2": "A metà ripresa la curva si spegne e tu provi a ripartire da solo con un coro che ricordi a metà."
+      },
+      "outcome": {
+        "goOk": {
+          "title": "La curva ti segue",
+          "body": "Al secondo ritornello hai metà settore dietro. Qualcuno ti batte una mano sulla spalla."
+        },
+        "goBad": {
+          "title": "Fuori tempo",
+          "body": "Il coro muore dopo due versi. Intorno a te qualcuno ride, non con cattiveria."
+        },
+        "wait": {
+          "title": "Meglio ascoltare",
+          "body": "Poco dopo il coro parte da chi lo conosce davvero. Lo impari com'è."
+        },
+        "ask": {
+          "title": "Una dritta",
+          "body": "Chi ti sta accanto te lo ripete due volte, a bassa voce. La terza lo canti tu."
+        }
+      }
+    },
+    "whistles-after-loss": {
+      "choice": {
+        "stay": "Resta e canta fino all'ultimo",
+        "whistle": "Fischia con gli altri",
+        "leave": "Esci subito"
+      },
+      "title": "Fischi a fine partita",
+      "body": {
+        "v1": "Triplice fischio, sconfitta. La curva è divisa: chi fischia la squadra, chi canta lo stesso, chi se ne va con la sciarpa in tasca.",
+        "v2": "{opponent} esce dal campo vincitore e lo stadio si svuota in fretta. In curva c'è chi insiste con il coro e chi scende i gradoni senza guardarsi indietro."
+      },
+      "outcome": {
+        "stay": {
+          "title": "Fino alla fine",
+          "body": "Resti con chi non se ne va. Gli applausi alla squadra sono di cortesia, quelli tra voi sono sinceri."
+        },
+        "whistle": {
+          "title": "Fischi",
+          "body": "Fischi anche tu. A fine serata non sei sicuro che sia servito a qualcosa."
+        },
+        "leave": {
+          "title": "Via prima degli altri",
+          "body": "Esci mentre ancora si canta. Ti accorgi di essere stato notato, da chi resta."
+        }
+      }
+    },
+    "away-ticket-queue": {
+      "choice": {
+        "queue": "Metti la sveglia e vai in fila (25 €)",
+        "friend": "Chiedi a un amico di prendere anche il tuo (25 €)",
+        "skip": "Questa volta rinunci"
+      },
+      "title": "Fila per il biglietto della trasferta",
+      "body": {
+        "v1": "La prevendita per il settore ospiti apre alle sette. Alle cinque c'è già una fila lunga che si lamenta del freddo.",
+        "v2": "Per la prossima trasferta i tagliandi sono pochi e vanno via in fretta. Chi vuole andare deve presentarsi all'alba."
+      },
+      "outcome": {
+        "queueOk": {
+          "title": "Biglietto preso",
+          "body": "Alle otto hai in mano il tagliando, le dita gelate e un posto nel pullman dei ragazzi."
+        },
+        "queueFail": {
+          "title": "Finiti",
+          "body": "Sei a due persone dalla cassa quando finiscono i biglietti. Resti lì un po', poi vai a lavorare."
+        },
+        "friend": {
+          "title": "Ci pensa {friend}",
+          "body": "{friend} ti manda una foto del biglietto prima di pranzo: «Tu mi offri la prossima.»"
+        },
+        "skip": {
+          "title": "Resti a casa",
+          "body": "La partita fuori la guarderai da casa. Il gruppo sull'app era già pieno di foto."
+        }
+      }
+    },
+    "taken-spot": {
+      "choice": {
+        "ask": "Chiedi con garbo di spostarsi",
+        "insist": "Fatti spazio e basta",
+        "move": "Ti sistemi più in alto",
+        "share": "Proponi di dividere lo spazio"
+      },
+      "title": "Qualcuno al tuo posto",
+      "body": {
+        "v1": "Salendo in curva trovi {mate} esattamente dove sei sempre stato tu. Intorno nessuno dice niente.",
+        "v2": "Il tuo punto sul gradone è occupato da {mate}, con un paio di amici. Fanno finta di non vederti."
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Posto restituito",
+          "body": "{mate} si sposta senza discutere e ti fa spazio. Un chiarimento di due parole, finita lì."
+        },
+        "askFail": {
+          "title": "Risposta secca",
+          "body": "{mate} ti dice che il posto non è di nessuno. Resti dietro, con un po' di rabbia."
+        },
+        "insistOk": {
+          "title": "Preso il posto",
+          "body": "{mate} ti guarda in faccia e cede. Resta una tensione che non passerà in fretta."
+        },
+        "insistBad": {
+          "title": "Brutta scena",
+          "body": "Voce alzata, spintoni, un anziano che interviene. Alla fine non hai né il posto né il rispetto di chi ha visto."
+        },
+        "move": {
+          "title": "Qualche gradino più su",
+          "body": "Da lì il tamburo si sente un po' peggio, ma la serata si salva."
+        },
+        "shareOk": {
+          "title": "Un posto in due",
+          "body": "{mate} si sposta di mezzo passo senza dire niente. Si canta spalla a spalla, stretti ma senza problemi."
+        },
+        "shareBad": {
+          "title": "Spazio stretto",
+          "body": "Ti sistemi a fatica e senti il gomito di {mate} per tutta la partita. Nessuno dei due ne parla."
+        }
+      }
+    },
+    "lost-child": {
+      "choice": {
+        "help": "Fermati e accompagnalo all'uscita",
+        "steward": "Chiama uno steward e prosegui"
+      },
+      "title": "Un bambino smarrito",
+      "body": {
+        "v1": "Nel deflusso senti piangere un bambino con una sciarpa più lunga di lui. Intorno gli adulti tirano dritto.",
+        "v2": "In mezzo alla calca c'è un bambino con la sciarpa del {club} che cerca i genitori. Nessuno si ferma."
+      },
+      "outcome": {
+        "help": {
+          "title": "Ritrovati",
+          "body": "Il padre arriva di corsa dopo pochi minuti. Ti stringe la mano senza trovare le parole."
+        },
+        "steward": {
+          "title": "Affidato",
+          "body": "Lo steward prende in consegna il bambino. Ti rimane il dubbio di aver potuto fare di più."
+        }
+      }
+    },
+    "steward-warning": {
+      "choice": {
+        "comply": "Rimetti tutto a posto subito",
+        "argue": "Discuti con lui",
+        "ignore": "Fai finta di non aver sentito"
+      },
+      "title": "Richiamo dello steward",
+      "body": {
+        "v1": "Uno steward ti avvicina e ti avverte che l'asta della bandiera di chi ti sta accanto non passerà il prossimo controllo.",
+        "v2": "A metà primo tempo uno steward chiede di mettere via le aste: «Lo dico una volta sola.»"
+      },
+      "outcome": {
+        "comply": {
+          "title": "Tutto in regola",
+          "body": "Lo steward annuisce. {friend} ti lancia uno sguardo che vale un grazie."
+        },
+        "argueOk": {
+          "title": "Si chiude lì",
+          "body": "Lo steward ascolta, poi lascia correre. Hai evitato un problema a te e agli altri."
+        },
+        "argueBad": {
+          "title": "Segnato sul registro",
+          "body": "Lo steward prende nota e parla via radio. Per oggi finisce lì, ma il tuo nome ora c'è."
+        }
+      }
+    },
+    "steward-report": {
+      "choice": {
+        "accept": "Rispondi di aver capito",
+        "contest": "Contesta per iscritto"
+      },
+      "title": "Segnalazione",
+      "body": {
+        "v1": "Via mail ti arriva una comunicazione del club: il tuo nome compare in una segnalazione dello stadio. Per ora solo un richiamo scritto.",
+        "v2": "Il club ti scrive per ricordarti il regolamento d'uso dello stadio. Nel messaggio c'è il riferimento a una tua condotta al settore."
+      },
+      "outcome": {
+        "accept": {
+          "title": "Pratica chiusa",
+          "body": "Rispondi con due righe e la segnalazione resta archiviata. Un richiamo, nient'altro."
+        },
+        "contestOk": {
+          "title": "Ritirata",
+          "body": "La società riconosce che il richiamo era eccessivo e lo ritira. La questione si chiude."
+        },
+        "contestFail": {
+          "title": "Respinta",
+          "body": "La risposta è formale e secca: la segnalazione resta. Meglio non finirci di nuovo."
+        }
+      }
+    },
+    "crowded-exit": {
+      "choice": {
+        "wait": "Aspetta con gli altri",
+        "sideStreet": "Prova un giro più largo",
+        "complain": "Fai rumore insieme a chi protesta"
+      },
+      "title": "Deflusso bloccato",
+      "body": {
+        "v1": "Il deflusso dalla curva è fermo: cordone di polizia sul piazzale e nessuno che spieghi quanto durerà.",
+        "v2": "All'uscita il piazzale è chiuso a metà. Si aspetta, fra sbuffi e battute, che la tifoseria ospite lasci la zona."
+      },
+      "outcome": {
+        "wait": {
+          "title": "Ore perse",
+          "body": "Si esce quaranta minuti dopo. Chi ha l'autobus lo ha già perso."
+        },
+        "sideOk": {
+          "title": "Strada libera",
+          "body": "Il giro è lungo ma tranquillo. Dopo dieci minuti sei già fuori dalla zona."
+        },
+        "sideBad": {
+          "title": "Fermato",
+          "body": "Una pattuglia ti chiede i documenti e il motivo per cui giri lì. Dopo qualche domanda ti lasciano andare."
+        },
+        "complain": {
+          "title": "Cori verso il cordone",
+          "body": "Per qualche minuto il piazzale è un'unica voce. Poi arriva l'ordine di sciogliersi."
+        }
+      }
+    },
+    "fall-after-goal": {
+      "choice": {
+        "hospital": "Fatti vedere al punto di soccorso",
+        "ignore": "Rialzati e vai avanti"
+      },
+      "title": "Caduta dopo il gol",
+      "body": {
+        "v1": "Al gol la curva si riversa in avanti. Ti ritrovi a terra tra i gradoni con qualcuno che ti passa sopra.",
+        "v2": "L'esultanza è un'onda: perdi l'equilibrio e cadi contro la balaustra, mentre sopra di te si canta ancora."
+      },
+      "outcome": {
+        "hospital": {
+          "title": "Ginocchio ammaccato",
+          "body": "Niente di grave, ma ti consigliano due giorni di riposo."
+        },
+        "tough": {
+          "title": "Niente di che",
+          "body": "Ti rialzi tra le pacche sulle spalle. Il livido lo scoprirai domani."
+        },
+        "ignoreBad": {
+          "title": "Peggio del previsto",
+          "body": "Il dolore arriva a freddo. Il medico del pronto soccorso ti ferma per qualche giorno."
+        }
+      }
+    },
+    "hub-new-face": {
+      "choice": {
+        "vouch": "Vai a presentarti e fatti dire chi è",
+        "shrug": "Dici che non ne sai niente"
+      },
+      "title": "Chi è quello?",
+      "body": {
+        "v1": "In sede c'è un ragazzo che non hai mai visto. {mate} ti chiede se per caso lo conosci: non vuole sorprese.",
+        "v2": "Un tipo sconosciuto sta seduto in fondo con una birra da un'ora. {mate} ti si avvicina e abbassa la voce: «Sai chi è?»"
+      },
+      "outcome": {
+        "vouchOk": {
+          "title": "Un amico di un amico",
+          "body": "Il ragazzo è il cugino di un tesserato, passato a vedere dove si sta. {mate} ti ringrazia per averlo sciolto."
+        },
+        "vouchBad": {
+          "title": "Figuraccia",
+          "body": "Il ragazzo se la prende per le domande e se ne va. {mate} ti guarda male: non si fa così con chi entra."
+        },
+        "shrug": {
+          "title": "Niente da dire",
+          "body": "{mate} annuisce e se ne va a cercare qualcun altro."
+        }
+      }
+    },
+    "hub-chores": {
+      "choice": {
+        "help": "Prendi la scopa e dai una mano",
+        "later": "Dici che devi scappare"
+      },
+      "title": "Sedie da impilare",
+      "body": {
+        "v1": "Finita la riunione la sede è un disastro di bicchieri e sedie. Nessuno si muove, tutti aspettano.",
+        "v2": "Dopo la serata in sede restano mozziconi, tavoli da spostare e un pavimento appiccicoso. {elder} ti guarda con la scopa in mano."
+      },
+      "outcome": {
+        "help": {
+          "title": "Mani in più",
+          "body": "In mezz'ora la sede è in ordine. {elder} non dice niente, ma ti lascia l'ultima birra."
+        },
+        "later": {
+          "title": "Una scusa",
+          "body": "Esci mentre gli altri si guardano. Qualcuno se ne ricorderà."
+        }
+      }
+    },
+    "lend-twenty": {
+      "choice": {
+        "lend": "Presta i venti euro",
+        "half": "Presta dieci",
+        "refuse": "Dici di non averli"
+      },
+      "title": "Venti euro",
+      "body": {
+        "v1": "{mate} ti prende da parte: ha dimenticato il portafoglio e serve una ventina di euro per il biglietto di domenica. «Te li rendo.»",
+        "v2": "Alla fine della serata {mate} ti chiede venti euro in prestito, con l'aria di chi lo fa controvoglia."
+      },
+      "outcome": {
+        "repaid": {
+          "title": "Soldi restituiti",
+          "body": "{mate} ti passa le banconote in un colpo: «Sono uno che rende.»"
+        },
+        "neverRepaid": {
+          "title": "Dei venti euro nessuna traccia",
+          "body": "Sono passate settimane e {mate} cambia argomento ogni volta. Non è questione di soldi."
+        },
+        "repaidHalf": {
+          "title": "Dieci tornati",
+          "body": "{mate} rende i dieci euro con un cenno del capo."
+        },
+        "refuse": {
+          "title": "Meglio così",
+          "body": "Non fa storie, ma la prossima volta chiederà a qualcun altro."
+        }
+      }
+    },
+    "elder-banner-story": {
+      "choice": {
+        "listen": "Ascolta senza interrompere",
+        "ask": "Fai domande su chi c'era",
+        "check": "Guarda l'ora e saluta"
+      },
+      "title": "La storia della pezza",
+      "body": {
+        "v1": "{elder} ti fa avvicinare alla bacheca con la foto del primo striscione e ti racconta chi l'ha dipinto e dove è stato per la prima volta.",
+        "v2": "Davanti alla foto ingiallita della prima trasferta, {elder} racconta una storia che i più giovani conoscono a metà."
+      },
+      "outcome": {
+        "listen": {
+          "title": "Qualcosa di più della tua storia",
+          "body": "Quando se ne va, ti saluta con il tono di chi ha deciso qualcosa su di te."
+        },
+        "askOk": {
+          "title": "Nomi e date",
+          "body": "Le tue domande gli piacciono: ti dà anche un nome da ricordare, di uno che non c'è più."
+        },
+        "askBad": {
+          "title": "Domande a vuoto",
+          "body": "Chiedi cose che si sanno già e il racconto si spegne prima del finale."
+        },
+        "leave": {
+          "title": "Una mancanza",
+          "body": "Se ne accorge, come tutti. Non dice niente, che è peggio."
+        }
+      }
+    },
+    "two-sides": {
+      "choice": {
+        "sideA": "Dai ragione a {a}",
+        "sideB": "Dai ragione a {b}",
+        "mediate": "Prova a metterli d'accordo"
+      },
+      "title": "Dalla parte di chi",
+      "body": {
+        "v1": "{a} e {b} discutono in sede su chi doveva portare le sciarpe in trasferta. Entrambi ti guardano: aspettano il tuo parere.",
+        "v2": "{a} e {b} litigano per una questione di turni di materiale. Il resto della sala tace e ti sposta lo sguardo addosso."
+      },
+      "outcome": {
+        "sideA": {
+          "title": "Parte presa",
+          "body": "{a} ti ringrazia con un cenno, {b} esce dalla sede senza salutare."
+        },
+        "sideB": {
+          "title": "Parte presa",
+          "body": "{b} annuisce, {a} ti volta le spalle. La questione resta aperta, adesso c'è anche il tuo nome dentro."
+        },
+        "mediateOk": {
+          "title": "Pace fatta",
+          "body": "Dopo dieci minuti bevono dallo stesso bicchiere. Qualcuno ti guarda in modo diverso."
+        },
+        "mediateBad": {
+          "title": "Peggio di prima",
+          "body": "Entrambi si sentono presi in giro e per una volta litigano insieme contro di te."
+        }
+      }
+    },
+    "supervisor-praise": {
+      "choice": {
+        "thanks": "Ringrazia e basta",
+        "ask": "Chiedi se c'è altro da fare"
+      },
+      "title": "Una parola dal responsabile",
+      "body": {
+        "v1": "{supervisor} ti ferma in sede e ti dice che l'ultimo lavoro è stato fatto bene. Lo dice in fretta, come se pesasse.",
+        "v2": "{supervisor}: «Quella cosa che hai fatto. Va bene così.» Non aggiunge altro."
+      },
+      "outcome": {
+        "thanks": {
+          "title": "Detto e fatto",
+          "body": "{supervisor} annuisce e passa a parlare d'altro."
+        },
+        "askOk": {
+          "title": "Un impegno in più",
+          "body": "{supervisor} ti guarda un secondo, poi ti fa il nome di chi cercare. Hai fatto colpo."
+        },
+        "askBad": {
+          "title": "Non è il momento",
+          "body": "{supervisor} ha altro per la testa e ti liquida con un «vediamo»."
+        }
+      }
+    },
+    "supervisor-reproach": {
+      "choice": {
+        "apologize": "Chiedi scusa senza giri di parole",
+        "excuse": "Racconti dell'orario di lavoro",
+        "blame": "Dai la colpa a chi non ti ha avvisato"
+      },
+      "title": "Ritardo alla riunione",
+      "body": {
+        "v1": "Sei arrivato quando la riunione era già iniziata. {supervisor} non ti guarda e lascia finire il punto, poi ti chiama a parte.",
+        "v2": "{supervisor} ti aspetta fuori dalla sede alla fine della riunione: «Hai visto che ore erano?»"
+      },
+      "outcome": {
+        "apologize": {
+          "title": "Detto una volta",
+          "body": "{supervisor} accetta le scuse e ti ricorda che si può avvisare. Finisce lì."
+        },
+        "excuseOk": {
+          "title": "Si capisce",
+          "body": "{supervisor} sa cosa vuol dire un turno lungo. Ti perdona, per stavolta."
+        },
+        "excuseBad": {
+          "title": "Scusa debole",
+          "body": "{supervisor} sembra aver già sentito la storia. Il tono si fa più duro."
+        },
+        "blameOk": {
+          "title": "Una verità comoda",
+          "body": "Per caso è andata così: chi doveva avvisarti non l'ha fatto. Sei salvo."
+        },
+        "blameBad": {
+          "title": "Peggio così",
+          "body": "{supervisor} non ama chi scarica sugli altri e lo dice davanti a testimoni."
+        }
+      }
+    },
+    "assembly-back-row": {
+      "choice": {
+        "speak": "Prendi la parola",
+        "listen": "Resta in silenzio e ascolta",
+        "whisper": "Dillo a chi ti sta vicino"
+      },
+      "title": "Assemblea",
+      "body": {
+        "v1": "In sede si discute della trasferta più lontana della stagione. Tu sei in fondo alla sala, con la possibilità di dire la tua o di tacere.",
+        "v2": "Riunione allargata: si decide come muoversi per la prossima partita fuori. Si parla sopra, si parla piano e qualcuno ti guarda."
+      },
+      "outcome": {
+        "speakOk": {
+          "title": "Ti hanno ascoltato",
+          "body": "Quando finisci, il tono della sala è cambiato. Qualcuno annuisce, qualcuno prende appunti."
+        },
+        "speakBad": {
+          "title": "Parola fuori luogo",
+          "body": "Qualcuno ti interrompe a metà frase. La riunione riprende come se non fossi mai intervenuto."
+        },
+        "listen": {
+          "title": "Hai capito come funziona",
+          "body": "Alla fine hai le idee più chiare su chi pesa e chi no."
+        },
+        "whisper": {
+          "title": "Detto a mezza voce",
+          "body": "{mate} riporta la tua idea a voce alta come se fosse sua. Ma la strada è quella."
+        }
+      }
+    },
+    "loose-talk": {
+      "choice": {
+        "spread": "Ripetilo a chi conosci",
+        "elder": "Parlane con {elder}",
+        "ignore": "Non dire niente",
+        "ask": "Chiedi a {mate} se sa qualcosa"
+      },
+      "title": "Si dice in giro",
+      "body": {
+        "v1": "In sede gira la voce che qualcuno parli troppo fuori da qui. Nessun nome, solo occhiate.",
+        "v2": "{mate} ti dice a bassa voce che qualcuno del giro sarebbe stato visto parlare con la questura. Non ne è sicuro e nemmeno tu."
+      },
+      "outcome": {
+        "spreadOk": {
+          "title": "Voce che gira",
+          "body": "In un paio di giorni la voce è ovunque. Qualcuno ti ringrazia, qualcuno ti evita."
+        },
+        "spreadBad": {
+          "title": "Chiacchiera costosa",
+          "body": "Il nome che circola è sbagliato e chi lo porta ti cerca. {mate} dice di non saperne niente."
+        },
+        "elder": {
+          "title": "Detto a chi di dovere",
+          "body": "{elder} ti ringrazia con poche parole. «Adesso lascia fare a noi.» Non senti altro."
+        },
+        "ignore": {
+          "title": "Una voce come tante",
+          "body": "Per un po' osservi senza dire niente. Alcune voci finiscono da sole."
+        },
+        "askOk": {
+          "title": "Una risposta franca",
+          "body": "{mate} ti guarda un attimo di troppo, poi parla. Non sai se è tutto, ma è più di quanto girasse in sede."
+        },
+        "askBad": {
+          "title": "Domanda fuori posto",
+          "body": "{mate} se la prende: sembra che tu lo sospetti. La conversazione finisce lì, e non bene."
+        }
+      }
+    },
+    "welcome-dinner": {
+      "choice": {
+        "join": "Rimani a cena (12 €)",
+        "short": "Un brindisi e vai",
+        "home": "Torni a casa"
+      },
+      "title": "Cena dopo la partita",
+      "body": {
+        "v1": "Il gruppo organizza una cena al ritrovo dopo la partita. Dodici euro, pasta e birra, chi c'è c'è.",
+        "v2": "In sede si cena insieme per festeggiare il risultato. {mate} passa con il bicchiere in mano a chiedere quanti siete."
+      },
+      "outcome": {
+        "join": {
+          "title": "Serata lunga",
+          "body": {
+            "v1": "Si va avanti a parlare fino a tardi. Torni a casa con la voce roca e dei nomi in più nella testa.",
+            "v2": "Si ride, si canta a bassa voce, qualcuno suona il tamburo sul tavolo. Una serata che ricorderai."
+          }
+        },
+        "short": {
+          "title": "Un brindisi",
+          "body": "Il tempo di un bicchiere e saluti tutti. Ti hanno visto, è già qualcosa."
+        },
+        "home": {
+          "title": "A casa",
+          "body": "Il giorno dopo ti raccontano della cena. Chi non c'era, non c'era."
+        }
+      }
+    },
+    "saturday-shift": {
+      "choice": {
+        "accept": "Accetta il turno",
+        "refuse": "Rifiuta",
+        "swap": "Proponi uno scambio di turno"
+      },
+      "title": "Turno di sabato",
+      "body": {
+        "v1": "Il responsabile ti chiede di coprire il turno di sabato: manca gente e il cliente non può aspettare. Sabato è anche giorno di partita.",
+        "v2": "In azienda serve qualcuno per il turno di sabato pomeriggio. Ti guardano tutti, tu guardi il calendario."
+      },
+      "outcome": {
+        "accept": {
+          "title": "Turno coperto",
+          "body": {
+            "v1": "Lavori fino alle sei. La partita la senti alla radio nel furgone e non ti consola.",
+            "v2": "Il responsabile ringrazia con una pacca. Un sabato in meno per la curva, una busta paga in più."
+          }
+        },
+        "refuse": {
+          "title": "Rifiuto messo a verbale",
+          "body": "Il responsabile non fa commenti, ma da lunedì ti ricorda i turni senza sorridere."
+        },
+        "swapOk": {
+          "title": "Scambio accettato",
+          "body": "Un collega prende il tuo turno in cambio del suo di domenica. Va bene a tutti."
+        },
+        "swapBad": {
+          "title": "Nessuno ci sta",
+          "body": "La proposta cade nel vuoto e il capo la prende come un rifiuto con delle parole in più."
+        }
+      }
+    },
+    "exam-week": {
+      "choice": {
+        "study": "Resta a studiare",
+        "both": "Studi la mattina e vai alla partita",
+        "match": "Vai alla partita, si vedrà"
+      },
+      "title": "Settimana di esami",
+      "body": {
+        "v1": "Hai un esame in settimana e i libri sono ancora chiusi. La partita è tra due giorni.",
+        "v2": "Tra qualche giorno l'esame e un libro da finire. Fuori, la città parla solo della partita."
+      },
+      "outcome": {
+        "study": {
+          "title": "Libro finito",
+          "body": "Passi la sera con le cuffie e i fogli sparsi. Il risultato lo scopri dai messaggi del gruppo."
+        },
+        "bothOk": {
+          "title": "Tutto a posto",
+          "body": "Una mattina di studio e un pomeriggio in curva. Sulla via del ritorno ripassi a voce bassa."
+        },
+        "bothBad": {
+          "title": "Ripasso a metà",
+          "body": "Torni stanco e il giorno dopo si vede. Dovrai recuperare."
+        },
+        "match": {
+          "title": "Una scelta",
+          "body": "Ti godi la partita e il giorno dopo ti ricordi dell'esame. Non è un bel risveglio."
+        }
+      }
+    },
+    "partner-sunday": {
+      "choice": {
+        "stay": "Resta a casa",
+        "both": "Pranzo e poi la partita",
+        "match": "Vai e prometti di recuperare"
+      },
+      "title": "Una domenica insieme",
+      "body": {
+        "v1": "Il tuo partner ti ricorda che è da settimane che non passate una domenica insieme.",
+        "v2": "Sul tavolo c'è un invito a pranzo dai suoi per domenica. Domenica c'è anche la partita."
+      },
+      "outcome": {
+        "stay": {
+          "title": "Una domenica a casa",
+          "body": "Passate il pomeriggio insieme. Alla sera il telefono si accende di notifiche che non leggi."
+        },
+        "bothOk": {
+          "title": "Ce l'hai fatta",
+          "body": "Esci in anticipo dal pranzo con un sorriso. Entri allo stadio con il fiato corto."
+        },
+        "bothBad": {
+          "title": "Mezza giornata",
+          "body": "Lasci il pranzo a metà e la conversazione in sospeso. Lo stadio non ti basta per cancellarla."
+        },
+        "match": {
+          "title": "La solita storia",
+          "body": "Alla sera la risposta è un silenzio freddo. Non è la prima volta."
+        }
+      }
+    },
+    "mother-worries": {
+      "choice": {
+        "reassure": "Rassicurala con calma",
+        "argue": "Rispondi che non sono affari suoi",
+        "dodge": "Cambia discorso",
+        "visit": "Vai a trovarla e ne parli a voce"
+      },
+      "title": "Telefonata di tua madre",
+      "body": {
+        "v1": "Tua madre ti chiama dopo aver visto al telegiornale un servizio sugli scontri allo stadio. «Dimmi che non c'entri niente.»",
+        "v2": "Mamma ti telefona la sera tardi: ha letto di una questione allo stadio e vuole sentirti. La voce è più ferma del solito."
+      },
+      "outcome": {
+        "reassure": {
+          "title": "Una buona telefonata",
+          "body": "Parlate per venti minuti, quasi solo di altro. Alla fine ti dice di mangiare qualcosa."
+        },
+        "argue": {
+          "title": "Parole di troppo",
+          "body": "Riattacchi con il cuore in gola. Il giorno dopo non ti chiama e ti pesa."
+        },
+        "dodge": {
+          "title": "Un discorso rimandato",
+          "body": "Lei sa che non hai risposto. Lo sai anche tu."
+        },
+        "visit": {
+          "title": "A casa, a tavola",
+          "body": "Passi la serata da lei. Non cambia nulla di quel che farai domenica, ma lei ha bisogno di guardarti in faccia."
+        }
+      }
+    },
+    "father-old-scarf": {
+      "choice": {
+        "match": "Portalo con te alla prossima partita",
+        "keep": "Prendi la sciarpa e basta",
+        "later": "«Magari un'altra volta»"
+      },
+      "title": "La sciarpa di tuo padre",
+      "body": {
+        "v1": "Tuo padre tira fuori da un cassetto una sciarpa del {club} vecchia di trent'anni. «Io andavo in curva anche a quei tempi.»",
+        "v2": "In soffitta, tra le scatole, spunta una sciarpa che era di tuo padre. Lo trovi seduto lì a guardarla."
+      },
+      "outcome": {
+        "match": {
+          "title": "In due allo stadio",
+          "body": "Siete seduti uno accanto all'altro. Lui sa ancora il testo del primo coro, e ti guarda quando lo senti cantare."
+        },
+        "keep": {
+          "title": "Un ricordo",
+          "body": "Tieni la sciarpa nello zaino per le partite importanti."
+        },
+        "later": {
+          "title": "Resta nel cassetto",
+          "body": "Lui la ripone e non ne parla più. Passano mesi prima che ti torni in mente."
+        }
+      }
+    },
+    "colleague-rival-fan": {
+      "choice": {
+        "laugh": "Rispondi sul tono",
+        "snap": "Replichi secco",
+        "silence": "Fai finta di niente"
+      },
+      "title": "Il collega tifa per l'altra squadra",
+      "body": {
+        "v1": "In ufficio un collega ti prende in giro dopo il risultato: tifa {opponent} e non perde occasione per ricordartelo.",
+        "v2": "Alla macchinetta del caffè un collega con la sciarpa dell'altra squadra ti chiede che faccia hai oggi."
+      },
+      "outcome": {
+        "laugh": {
+          "title": "Una battuta di troppo",
+          "body": "La risata è sincera e la cosa finisce lì. Il caffè lo pagate a metà."
+        },
+        "snapOk": {
+          "title": "Detta la tua",
+          "body": "Il collega capisce di aver forzato e cambia argomento. Per oggi basta."
+        },
+        "snapBad": {
+          "title": "Alzato il tono",
+          "body": "Se ne accorge anche il capo reparto. Un richiamo in privato non è mai una buona notizia."
+        },
+        "silence": {
+          "title": "Meglio zitti",
+          "body": "Bevi il caffè e vai alla scrivania. Il tono scherzoso ti rimane in testa."
+        }
+      }
+    },
+    "overtime-offer": {
+      "choice": {
+        "take": "Accetta lo straordinario",
+        "decline": "Declina"
+      },
+      "title": "Straordinario pagato bene",
+      "body": {
+        "v1": "Il capo ti propone due serate di straordinario pagato bene. Una cade proprio il giorno in cui in sede si prepara il materiale.",
+        "v2": "Si aprono ore di straordinario con la paga maggiorata. In sede, intanto, serve gente per preparare il materiale."
+      },
+      "outcome": {
+        "take": {
+          "title": "Busta più pesante",
+          "body": "Le due serate passano in fretta. Ti restano novanta euro in più e una sede che non hai visto."
+        },
+        "decline": {
+          "title": "Una sera libera",
+          "body": "Il capo ne prende nota con un cenno. Un'altra volta chiamerà qualcun altro."
+        }
+      }
+    },
+    "boss-talk-absences": {
+      "choice": {
+        "honest": "Spiega che è una passione",
+        "promise": "Prometti di sistemare gli orari",
+        "deny": "Sostieni che è una coincidenza",
+        "offer": "Offri di recuperare le ore nel weekend"
+      },
+      "title": "Colloquio sulle assenze",
+      "body": {
+        "v1": "Il responsabile ti convoca a fine turno: ha notato che i giorni di permesso coincidono con le partite. Non è un'accusa, ma ci va vicino.",
+        "v2": "In ufficio ti chiedono un chiarimento sulle ultime assenze. Il tono è formale e il tavolo è pulito, di chi ha già preparato la conversazione."
+      },
+      "outcome": {
+        "honestOk": {
+          "title": "Capito",
+          "body": "Il responsabile ascolta, annuisce, poi dice che l'importante è non lasciare scoperto il lavoro."
+        },
+        "honestBad": {
+          "title": "Passione che costa",
+          "body": "Il responsabile non è convinto. «Si può avere una passione e un lavoro, ma non sempre in contemporanea.»"
+        },
+        "promise": {
+          "title": "Una promessa",
+          "body": "Il colloquio si chiude con una stretta di mano. Dovrai ricordarti di cosa hai promesso."
+        },
+        "denyOk": {
+          "title": "Si lascia correre",
+          "body": "Il responsabile finge di crederti. Per ora vai avanti."
+        },
+        "denyBad": {
+          "title": "Smentito dai fatti",
+          "body": "Ha già i fogli delle presenze davanti. L'incontro finisce in fretta e male."
+        },
+        "offer": {
+          "title": "Ore da recuperare",
+          "body": "Il responsabile annuisce senza sorridere. Il weekend successivo sei al lavoro mentre la sede si prepara alla partita."
+        }
+      }
+    },
+    "sleepless-away": {
+      "choice": {
+        "go": "Vai al lavoro senza dormire",
+        "sick": "Chiami e dici di stare male"
+      },
+      "title": "Rientro all'alba",
+      "body": {
+        "v1": "Il pullman ti scarica alle cinque e il turno comincia alle sette. In tasca hai la sciarpa e una stanchezza che non ricordavi.",
+        "v2": "Dopo la trasferta sei a casa alle quattro e mezza di notte. Tra due ore ti aspettano al lavoro."
+      },
+      "outcome": {
+        "goOk": {
+          "title": "Una giornata lunga",
+          "body": "Tieni duro con il caffè e la testa bassa. A sera ti addormenti sul divano."
+        },
+        "goBad": {
+          "title": "Crollo",
+          "body": "Verso mezzogiorno ti si chiudono gli occhi. Un collega se ne accorge e lo dice al capo."
+        },
+        "sickOk": {
+          "title": "Una bugia che regge",
+          "body": "Il responsabile non fa domande. Dormi fino al pomeriggio."
+        },
+        "sickBad": {
+          "title": "Scoperto",
+          "body": "Un collega ti ha visto in foto alla stazione. Ora la bugia è una cosa da spiegare."
+        }
+      }
+    },
+    "partner-meets-curva": {
+      "choice": {
+        "bring": "Portalo alla cena",
+        "later": "Rimanda ancora"
+      },
+      "title": "Il partner conosce il gruppo",
+      "body": {
+        "v1": "Il tuo partner vuole conoscere le persone con cui passi i fine settimana. Una cena in sede sarebbe l'occasione.",
+        "v2": "Ti viene proposto di portare qualcuno alla cena del gruppo. A casa ti chiedono da mesi di fare entrare gli altri nella tua vita."
+      },
+      "outcome": {
+        "bringOk": {
+          "title": "Una serata riuscita",
+          "body": "A fine serata ti dice che sono meno strani di come li descrivi. Per ora basta."
+        },
+        "bringBad": {
+          "title": "Serata storta",
+          "body": "Una battuta fuori posto, un silenzio, una scusa per andare. In macchina non parlate."
+        },
+        "later": {
+          "title": "Un'altra volta",
+          "body": "La risposta è un'alzata di spalle, che dice tutto."
+        }
+      }
+    },
+    "ticket-price-hike": {
+      "choice": {
+        "sign": "Firma la protesta del gruppo",
+        "boycott": "Salta la prossima partita in casa",
+        "accept": "Paga e basta",
+        "letter": "Scrivi alla società a nome tuo"
+      },
+      "title": "Biglietti più cari",
+      "body": {
+        "v1": "Il {club} annuncia l'aumento dei prezzi dei biglietti per la curva. In sede se ne discute e il tono sale.",
+        "v2": "La società ritocca i prezzi dei settori popolari. Sui social del gruppo gira già una bozza di comunicato."
+      },
+      "outcome": {
+        "sign": {
+          "title": "Una firma in più",
+          "body": "Il foglio gira fra i gradoni. In fondo il tuo nome sta in mezzo a quelli di chi c'è da più tempo."
+        },
+        "boycott": {
+          "title": "Una domenica vuota",
+          "body": "Fuori dallo stadio c'è meno gente del solito. In sede ti ringraziano e ti chiedono se tieni duro."
+        },
+        "accept": {
+          "title": "Si paga",
+          "body": "Otto euro in più: non è la cifra, è il principio, ripete qualcuno."
+        },
+        "letterOk": {
+          "title": "Una lettera in ordine",
+          "body": "Il tono è fermo, senza una parola fuori posto. Se ne parla in sede, e qualcuno la inoltra."
+        },
+        "letterBad": {
+          "title": "Risposta di rito",
+          "body": "Ricevi tre righe di cortesia dall'ufficio del club. Nessuno ne parlerà più."
+        }
+      }
+    },
+    "unofficial-scarves": {
+      "choice": {
+        "buy": "Compra due sciarpe (20 €)",
+        "official": "Compra quella ufficiale (35 €)",
+        "skip": "Non compri niente"
+      },
+      "title": "Sciarpe a prezzo basso",
+      "body": {
+        "v1": "Un conoscente ha un borsone di sciarpe a metà prezzo. Non hanno etichetta del club e il tessuto è leggero.",
+        "v2": "Fuori dallo stadio una bancarella vende magliette del {club} a un terzo del prezzo ufficiale. Qualcuno nota che i colori sono leggermente diversi."
+      },
+      "outcome": {
+        "buyOk": {
+          "title": "Un buon affare",
+          "body": "Le sciarpe reggono: ne regali una a chi ti sta accanto."
+        },
+        "buyBad": {
+          "title": "Colore sbagliato",
+          "body": "Alla prima pioggia la tinta lascia l'azzurro sulle mani. Qualcuno sorride, non troppo."
+        },
+        "official": {
+          "title": "Ufficiale",
+          "body": "Spendi di più ma la porti con tranquillità. Quando la indossi, non ci pensi più."
+        },
+        "skip": {
+          "title": "Meglio niente",
+          "body": "Non sei sicuro che sia una buona idea. Passi oltre."
+        }
+      }
+    },
+    "banner-collection": {
+      "choice": {
+        "give20": "Metti venti euro",
+        "give5": "Metti cinque euro",
+        "none": "Passi senza mettere niente",
+        "work": "Offri il tuo tempo al posto dei soldi"
+      },
+      "title": "Raccolta per lo striscione",
+      "body": {
+        "v1": "In sede si fa il giro con il cappello per pagare la tela del nuovo striscione. Chi può, mette qualcosa.",
+        "v2": "{elder} passa tra i presenti con una scatola di latta: servono i soldi per i teli e la vernice."
+      },
+      "outcome": {
+        "give": {
+          "title": "Una bella mano",
+          "body": "{elder} annota e ringrazia. In sede si nota chi mette sul tavolo e chi no."
+        },
+        "give5": {
+          "title": "Cinque euro",
+          "body": "Tutto serve. Nessuno commenta, ma lo vedono."
+        },
+        "none": {
+          "title": "Nessuno dice niente",
+          "body": "Nessuno ti dice niente ed è questo che pesa. {elder} ti guarda un secondo più del necessario."
+        },
+        "work": {
+          "title": "Mani invece di soldi",
+          "body": "Passi due sere a tagliare e cucire la tela. Alla fine hai le dita doloranti e un nome in più nella lista dei presenti."
+        }
+      }
+    },
+    "club-new-sponsor": {
+      "choice": {
+        "indifferent": "Non ti interessa",
+        "comment": "Dici la tua in sede",
+        "joke": "Fai una battuta"
+      },
+      "title": "Nuovo sponsor",
+      "body": {
+        "v1": "Il {club} presenta il nuovo sponsor di maglia. In curva se ne parla poco ma a lungo: il marchio non piace a tutti.",
+        "v2": "Il club annuncia l'accordo con un nuovo sponsor. Qualcuno nella tua curva legge il comunicato a voce alta, con ironia."
+      },
+      "outcome": {
+        "indifferent": {
+          "title": "Una notizia in più",
+          "body": "Alla fine è una maglia come le altre. Per te non cambia niente."
+        },
+        "commentOk": {
+          "title": "Detto bene",
+          "body": "La tua opinione trova ascolto. Qualcuno prima tace, poi ammette di pensarla come te."
+        },
+        "commentBad": {
+          "title": "Fuori misura",
+          "body": "Sei uscito dal seminato e a qualcuno è sembrato un attacco. Un momento di gelo, poi si cambia argomento."
+        },
+        "joke": {
+          "title": "Si ride",
+          "body": "La battuta gira in sede per una settimana, e qualcuno la ripete come sua."
+        }
+      }
+    },
+    "coach-under-fire": {
+      "choice": {
+        "protest": "Sostieni la contestazione",
+        "support": "Proponi di sostenere la squadra comunque",
+        "silent": "Stai fuori dalla discussione"
+      },
+      "title": "Allenatore sotto accusa",
+      "body": {
+        "v1": "Dopo una serie di risultati negativi, in curva si parla solo dell'allenatore. Si discute di cori, di striscioni, di silenzio.",
+        "v2": "Tre partite senza vittoria e il mormorio si fa rumore. In sede c'è chi vuole contestare e chi chiede calma."
+      },
+      "outcome": {
+        "protestWin": {
+          "title": "La curva si fa sentire",
+          "body": "La contestazione arriva ai giornali. In sede si brinda a una cosa che non si sa ancora se è servita."
+        },
+        "protestLose": {
+          "title": "Nessun effetto",
+          "body": "Il mister resta e la contestazione sembra un muro contro cui nessuno ha spinto. Resta il malumore."
+        },
+        "supportOk": {
+          "title": "Si ricomincia da qui",
+          "body": "Nella riunione prevale la tua linea. Per domenica si prepara un coro dall'inizio alla fine."
+        },
+        "supportBad": {
+          "title": "Nessuno ascolta",
+          "body": "La discussione prosegue come se non avessi parlato. Il tono resta quello di prima."
+        },
+        "silent": {
+          "title": "Fuori dal giro",
+          "body": "Ascolti e basta. Qualcuno nota che non hai preso posizione."
+        }
+      }
+    },
+    "ticket-tout": {
+      "choice": {
+        "buy": "Compra il biglietto (45 €)",
+        "refuse": "Rifiuta"
+      },
+      "title": "Il bagarino",
+      "body": {
+        "v1": "Davanti ai cancelli un tizio sussurra «ne ho due, in curva». Il prezzo è il doppio del dovuto e il tagliando ha un aspetto un po' sospetto.",
+        "v2": "All'uscita della metro un uomo ti sventola un biglietto per il settore: una proposta già sentita altre volte."
+      },
+      "outcome": {
+        "buyOk": {
+          "title": "Biglietto valido",
+          "body": "Il tagliando passa il tornello al primo colpo. Peccato per i soldi."
+        },
+        "buyBad": {
+          "title": "Biglietto falso",
+          "body": "Il tornello lampeggia rosso, lo steward scuote la testa. Ti restano 45 euro in meno e una storia da non raccontare."
+        },
+        "refuse": {
+          "title": "Niente affari",
+          "body": "Cerchi un'altra strada per entrare. Alla peggio, la partita la guardi dal bar."
+        }
+      }
+    },
+    "found-wallet": {
+      "choice": {
+        "return": "Riportalo allo steward",
+        "keep": "Tieni i soldi"
+      },
+      "title": "Un portafoglio per terra",
+      "body": {
+        "v1": "Sotto una panchina fuori dallo stadio c'è un portafoglio con quaranta euro e una tessera del club. Intorno non c'è nessuno.",
+        "v2": "Nel deflusso scivola un portafoglio dalla tasca di uno sconosciuto. Lo raccogli prima che qualcuno se ne accorga."
+      },
+      "outcome": {
+        "return": {
+          "title": "Restituito",
+          "body": "Lo steward lo prende con un'espressione sorpresa, e ti chiede il nome. Rispondi e vai."
+        },
+        "keepOk": {
+          "title": "Quaranta euro in più",
+          "body": "Nessuno ti ha visto. Il peso nella tasca è un'altra cosa."
+        },
+        "keepSeen": {
+          "title": "Visto da qualcuno",
+          "body": "Un abbonato che era dietro di te non dice niente, ma in curva se ne parlerà."
+        }
+      }
+    },
+    "fare-dodger": {
+      "choice": {
+        "pay": "Paga la multa (50 €)",
+        "argue": "Prova a spiegare l'errore"
+      },
+      "title": "Controllo sul treno",
+      "body": {
+        "v1": "Il controllore sale a metà viaggio e tu hai in mano un biglietto che non vale per quella tratta. Il vagone è pieno di sciarpe.",
+        "v2": "Sul regionale per la trasferta il controllore chiede i biglietti. Il tuo c'è ma è sbagliato."
+      },
+      "outcome": {
+        "pay": {
+          "title": "Multa pagata",
+          "body": "Il controllore stacca la ricevuta, tu paghi senza discutere. Il resto del viaggio è silenzioso."
+        },
+        "argueOk": {
+          "title": "Tutto chiarito",
+          "body": "Il controllore ha un attimo di pazienza, e ti fa pagare solo la differenza."
+        },
+        "argueFail": {
+          "title": "Niente sconti",
+          "body": "Spieghi, ma la risposta è un modulo da firmare."
+        }
+      }
+    },
+    "footballer-at-hub": {
+      "choice": {
+        "chat": "Parla con lui, senza esagerare",
+        "favour": "Chiedigli di incitare la curva dal campo",
+        "distance": "Lo lasci stare"
+      },
+      "title": "Un calciatore in sede",
+      "body": {
+        "v1": "Un calciatore della rosa passa dalla sede per salutare, con due palloni firmati sotto il braccio. La stanza si ferma.",
+        "v2": "Per una mezz'ora in sede c'è un giocatore del {club}. Si ferma, beve qualcosa, firma qualche sciarpa."
+      },
+      "outcome": {
+        "chatOk": {
+          "title": "Due chiacchiere",
+          "body": "Sorride, parla di tutto tranne che di calcio. Se ne va con una sciarpa al collo e il nome di qualcuno da ricordare."
+        },
+        "chatBad": {
+          "title": "Imbarazzo",
+          "body": "Gli dici un paio di frasi e ti manca l'aria. Lui sorride gentile e passa oltre."
+        },
+        "favourOk": {
+          "title": "Detto in spogliatoio",
+          "body": "Il sabato dopo, a fine partita, saluta la curva con un applauso lungo. In sede ti guardano."
+        },
+        "favourBad": {
+          "title": "Fuori luogo",
+          "body": "Chiedere cose del genere a un giocatore non è mai la mossa giusta. Il sorriso gli si ferma a metà."
+        },
+        "distance": {
+          "title": "Una foto sulla bacheca",
+          "body": "La foto finisce in bacheca. Di te non c'è traccia, ma ti sta bene."
+        }
+      }
+    },
+    "tessera-letter": {
+      "choice": {
+        "read": "Leggila per intero",
+        "skim": "Dai un'occhiata e basta",
+        "ignore": "Non apri nemmeno la mail"
+      },
+      "title": "Lettera del club",
+      "body": {
+        "v1": "Il {club} manda una circolare ai tesserati: nuovi regolamenti d'ingresso, nuovi orari, nuove regole per le coreografie. Una paginetta fitta.",
+        "v2": "Arriva via mail l'ennesimo regolamento d'uso del settore. Per leggerlo con calma servono dieci minuti. Quasi nessuno li usa."
+      },
+      "outcome": {
+        "read": {
+          "title": "Regole chiare",
+          "body": "Scopri due divieti che nessuno conosceva. Ora li sai tu."
+        },
+        "skim": {
+          "title": "Una scorsa",
+          "body": "Hai capito il giusto. Non tutto, ma abbastanza per un po'."
+        },
+        "ignoreOk": {
+          "title": "Nessun problema",
+          "body": "Non succede niente, per ora."
+        },
+        "ignoreBad": {
+          "title": "Sorpresa all'ingresso",
+          "body": "Allo stadio ti ritirano un oggetto vietato dal nuovo regolamento e ti segnano il nome."
+        }
+      }
+    },
+    "heavy-rain": {
+      "choice": {
+        "go": "Vai allo stadio comunque",
+        "stay": "Resta a casa"
+      },
+      "title": "Pioggia battente",
+      "body": {
+        "v1": "Dal pomeriggio piove a dirotto e il settore è mezzo vuoto. Chi arriva lo fa con il cappuccio calato e il bavero alzato.",
+        "v2": "Un temporale ha allagato mezzo piazzale. Allo stadio si va comunque, ma l'umore è quello di chi ha scelto di bagnarsi."
+      },
+      "outcome": {
+        "goOk": {
+          "title": "In curva sotto la pioggia",
+          "body": "Siete in pochi e cantate più forte. Chi c'era se lo ricorderà."
+        },
+        "goBad": {
+          "title": "Fradicio",
+          "body": "Il giorno dopo hai la gola in fiamme e una tosse che non passa. Vale la pena? Non sempre."
+        },
+        "stay": {
+          "title": "Dal divano",
+          "body": "Guardi la partita da casa, con il rumore della pioggia sui vetri. Nessun rimpianto, quasi."
+        }
+      }
+    },
+    "freezing-midweek": {
+      "choice": {
+        "go": "Vai, imbacuccato",
+        "late": "Arrivi solo al secondo tempo",
+        "skip": "Salti la partita"
+      },
+      "title": "Infrasettimanale al gelo",
+      "body": {
+        "v1": "Partita di mercoledì sera, tre gradi e vento. Sul gradone la birra gela nel bicchiere.",
+        "v2": "Serata glaciale e partita in notturna. I più accorti si portano due strati di maglia e una sciarpa lunga."
+      },
+      "outcome": {
+        "goOk": {
+          "title": "Presenza meritata",
+          "body": "Hai le dita insensibili ma sei lì. Chi c'è con te lo sa."
+        },
+        "goBad": {
+          "title": "Un malanno",
+          "body": "Ti ammali il giorno dopo. Dovrai riposare qualche giorno."
+        },
+        "late": {
+          "title": "Un tempo solo",
+          "body": "Arrivi che si sta già scaldando il coro. Non è la stessa cosa."
+        },
+        "skip": {
+          "title": "Una serata in meno",
+          "body": "Nessuno ti dirà niente, ma chi c'è sempre se lo segna."
+        }
+      }
+    },
+    "heat-faint": {
+      "choice": {
+        "help": "Aiuta e dai la tua acqua",
+        "steward": "Chiama gli addetti al soccorso",
+        "ignore": "Resti dove sei",
+        "water": "Scendi a prendere acqua per tutti (6 €)"
+      },
+      "title": "Caldo in curva",
+      "body": {
+        "v1": "Il sole batte sul settore e l'acqua finisce presto. Poco più in basso qualcuno si siede a terra, pallido.",
+        "v2": "Prima partita di agosto, trentacinque gradi. La curva è un forno e una ragazza accanto a te vacilla."
+      },
+      "outcome": {
+        "helpOk": {
+          "title": "Si riprende",
+          "body": "Alla fine si rialza e ti ringrazia con la voce che non c'è. Qualcuno nota il gesto."
+        },
+        "helpBad": {
+          "title": "Aiuto maldestro",
+          "body": "Fai quello che puoi, ma arrivano comunque i soccorsi a rimettere ordine. Resti con un'ansia che non passa."
+        },
+        "steward": {
+          "title": "Arrivano i soccorsi",
+          "body": "In pochi minuti c'è un barellino e un'ambulanza. Se la cava."
+        },
+        "ignore": {
+          "title": "Distolto lo sguardo",
+          "body": "Sei rimasto fermo, e te lo ricordi. Capita, non è bello."
+        },
+        "water": {
+          "title": "Bottiglie in giro",
+          "body": "Torni con le bottiglie in mano e le passi di fila. Nessuno dice grazie, ma lo vedono tutti."
+        }
+      }
+    },
+    "rival-graffiti": {
+      "choice": {
+        "clean": "Ripassa il muro con gli altri",
+        "answer": "Proponi di rispondere nello stesso modo",
+        "police": "Segnala alla polizia locale"
+      },
+      "title": "Muro imbrattato",
+      "body": {
+        "v1": "Sul muro vicino alla sede è comparsa una scritta di tifosi di {opponent}. In sede i ragazzi parlano a voce bassa.",
+        "v2": "Nel quartiere qualcuno ha firmato un muro con i colori di {opponent}. La notizia è arrivata in sede prima di mattina."
+      },
+      "outcome": {
+        "clean": {
+          "title": "Muro pulito",
+          "body": "In mezz'ora il segno non c'è più, a differenza del malumore. {mate} ti ringrazia in disparte."
+        },
+        "answerOk": {
+          "title": "Risposta data",
+          "body": "Va tutto liscio. La questione però non è chiusa: lo si capirà alla prossima partita con {opponent}."
+        },
+        "answerBad": {
+          "title": "Un guaio in più",
+          "body": "Qualcuno vi ha visti. Un paio di giorni dopo la questura chiede spiegazioni nel quartiere."
+        },
+        "police": {
+          "title": "Denuncia presentata",
+          "body": "Qualcuno storce il naso: certe cose tra tifosi si sbrigano in famiglia."
+        }
+      }
+    },
+    "rival-at-the-bar": {
+      "choice": {
+        "banter": "Rispondi a tono, ridendo",
+        "leave": "Finisci la birra ed esci",
+        "report": "Avvisa in sede che sono in giro"
+      },
+      "title": "Il tifoso dell'altra squadra",
+      "body": {
+        "v1": "Al bar di fronte alla stazione un gruppetto di tifosi di {opponent} brinda a voce alta. Ti accorgi che ti hanno riconosciuto dalla sciarpa.",
+        "v2": "In un locale del centro si discute della prossima partita, e uno al tavolo accanto porta i colori di {opponent}. Ti lancia un'occhiata, poi un sorriso."
+      },
+      "outcome": {
+        "banterOk": {
+          "title": "Rispetto dall'altra parte",
+          "body": "Un brindisi, due battute, nessuna sciarpa tolta. Quando esci ti dicono «ci vediamo allo stadio»."
+        },
+        "banterBad": {
+          "title": "Il tono sale",
+          "body": "Una frase di troppo e il barista si mette in mezzo. Esci prima che peggiori."
+        },
+        "leave": {
+          "title": "Una serata senza storie",
+          "body": "Torni a casa ripensando a quello che avresti potuto dire. Meglio così."
+        },
+        "report": {
+          "title": "Passata la voce",
+          "body": "In sede ti ringraziano, poi qualcuno esce a vedere. Tu ti fermi lì."
+        }
+      }
+    },
+    "derby-week": {
+      "choice": {
+        "prepare": "Offriti per i preparativi",
+        "quiet": "Resta defilato e pensa solo a esserci",
+        "rumours": "Ascolta tutte le voci in giro"
+      },
+      "title": "Settimana di derby",
+      "body": {
+        "v1": "La partita è vicina e l'aria si fa pesante. In sede si preparano i gruppi, in città si moltiplicano i discorsi.",
+        "v2": "Mancano pochi giorni a {opponent}. Il quartiere sembra un'altra città: più voci, più sguardi, più pattuglie in giro."
+      },
+      "outcome": {
+        "prepare": {
+          "title": "Mani in più",
+          "body": "Aiuti a sistemare il materiale per il giorno. Alla sera sei stanco e contento."
+        },
+        "quiet": {
+          "title": "Sotto traccia",
+          "body": "Non fai rumore. Per qualcuno è prudenza, per altri è un buon modo di sparire."
+        },
+        "rumoursOk": {
+          "title": "Nulla di nuovo",
+          "body": "Hai sentito molto, capito poco. Una serata come tante, solo più tesa."
+        },
+        "rumoursBad": {
+          "title": "Voci scomode",
+          "body": "Sapere certe cose è un peso e qualcuno ti nota mentre ascolti."
+        }
+      }
+    },
+    "friendly-visit": {
+      "choice": {
+        "host": "Dai una mano all'accoglienza",
+        "pass": "Salutali e basta"
+      },
+      "title": "Ospiti dal gruppo amico",
+      "body": {
+        "v1": "Un gruppo di tifosi amici arriva in città per la partita e passa dalla sede. Vanno accolti come si deve.",
+        "v2": "Dal gruppo gemellato è arrivata una delegazione e in sede si prepara tavola. Serve una mano in più a servire e a parlare."
+      },
+      "outcome": {
+        "host": {
+          "title": "Ospitalità",
+          "body": "Vi dividete i compiti. A fine serata nessuno vuole andare a casa."
+        },
+        "pass": {
+          "title": "Il giusto",
+          "body": "Non è il tuo giorno per queste cose. Ti vedono comunque e va bene così."
+        }
+      }
+    },
+    "police-checkpoint": {
+      "choice": {
+        "calm": "Collabora con calma",
+        "joke": "Provi a sdrammatizzare",
+        "silent": "Rispondi a monosillabi"
+      },
+      "title": "Posto di blocco",
+      "body": {
+        "v1": "Sulla strada per lo stadio, una pattuglia ferma le macchine con le sciarpe. Tocca a te accostare.",
+        "v2": "Poco prima dello stadio, un posto di blocco della polizia con le torce accese. Tutti i veicoli vengono fermati e controllati."
+      },
+      "outcome": {
+        "calmOk": {
+          "title": "Controllo rapido",
+          "body": "Un'occhiata ai documenti, due domande, via. Tutto in regola."
+        },
+        "calmBad": {
+          "title": "Controllo lungo",
+          "body": "La pattuglia insiste sui tuoi documenti e ti annota. Resti fermo e non ti riesce di capire perché."
+        },
+        "jokeOk": {
+          "title": "Sorriso reciproco",
+          "body": "L'agente ride appena, ti lascia andare con un cenno."
+        },
+        "jokeBad": {
+          "title": "Battuta mal recepita",
+          "body": "Non gli piace il tono. Ti trattengono dieci minuti e ti chiedono dove andate, con chi, per fare cosa."
+        },
+        "silent": {
+          "title": "Silenzio",
+          "body": "Non dici niente e loro non cercano nulla. Ma si segnano il numero di targa."
+        }
+      }
+    },
+    "online-taunt": {
+      "choice": {
+        "reply": "Rispondi con una battuta",
+        "ignore": "Non rispondere",
+        "share": "Gira lo screenshot in sede"
+      },
+      "title": "Sfottò sui social",
+      "body": {
+        "v1": "Sui social, dopo il risultato, i tifosi di {opponent} riempiono la pagina del club di commenti. Qualcuno tagga anche te.",
+        "v2": "Un tuo vecchio compagno di scuola, ora tifoso di {opponent}, ti scrive un messaggio con una faccina e una frase che ti fa salire il sangue."
+      },
+      "outcome": {
+        "replyOk": {
+          "title": "Colpo per colpo",
+          "body": "La risposta fa il giro in poche ore. Quel che resta è un sorriso stanco."
+        },
+        "replyBad": {
+          "title": "Il thread peggiora",
+          "body": "La risposta scatena una gara di insulti. Dopo mezz'ora cancelli tutto, ma qualcuno ha già fatto lo screenshot."
+        },
+        "ignore": {
+          "title": "Silenzio",
+          "body": "Spegni il telefono e vai a letto. Alla mattina è già tutto passato."
+        },
+        "share": {
+          "title": "Passato in sede",
+          "body": "{mate} ride, qualcuno si arrabbia. Per qualche ora la sede ha un nemico comune."
+        }
+      }
+    },
+    "transport-strike": {
+      "choice": {
+        "car": "Dividi un'auto con altri (30 €)",
+        "bus": "Prendi il bus del gruppo (20 €)",
+        "skip": "Rinunci alla trasferta",
+        "wait": "Aspetta il servizio ridotto e parti in ritardo"
+      },
+      "title": "Sciopero dei mezzi",
+      "body": {
+        "v1": "Sciopero dei treni nel giorno della trasferta. Il gruppo discute se partire lo stesso, e come.",
+        "v2": "Il sito delle ferrovie annuncia uno sciopero per domenica. Per la trasferta servono alternative, e in fretta."
+      },
+      "outcome": {
+        "carOk": {
+          "title": "In viaggio",
+          "body": "Quattro in un'auto e una playlist dei cori. Si arriva con l'inizio del primo tempo."
+        },
+        "carBad": {
+          "title": "Auto in panne",
+          "body": "A metà strada l'auto fa un rumore sospetto. Si arriva solo a partita finita."
+        },
+        "bus": {
+          "title": "Bus riempito",
+          "body": "Il bus è pieno ma organizzato. Si canta quasi tutto il viaggio."
+        },
+        "skip": {
+          "title": "Una trasferta in meno",
+          "body": "La partita la segui a distanza, con il telefono in mano. Pesa più del previsto."
+        },
+        "waitOk": {
+          "title": "Arrivati per il fischio",
+          "body": "Il treno parte con ore di ritardo ma parte. Entri a partita iniziata, con la sciarpa al collo e il fiato corto."
+        },
+        "waitBad": {
+          "title": "Fermo in stazione",
+          "body": "Il treno viene soppresso all'ultimo. Resti sul binario con altri tre, a guardare il tabellone vuoto."
+        }
+      }
+    },
+    "unlocked-hq": {
+      "choice": {
+        "admit": "Ammetti che è stato un errore tuo",
+        "return": "Torna subito a chiudere",
+        "hide": "Non dici niente"
+      },
+      "title": "Sede lasciata aperta",
+      "body": {
+        "v1": "Tornando verso casa ti ricordi di aver lasciato la porta della sede socchiusa. Sono passate due ore.",
+        "v2": "Alla mattina {elder} ti chiama: la porta della sede era aperta e dentro è passato qualcuno. Tu eri l'ultimo ad andar via."
+      },
+      "outcome": {
+        "admit": {
+          "title": "Rischio chiuso",
+          "body": "{elder} ti ascolta, ti dice che l'ammissione conta più dell'errore. Poi ti passa le chiavi per l'ultima volta."
+        },
+        "returnOk": {
+          "title": "Tutto a posto",
+          "body": "Arrivi e trovi la porta com'era. Chiudi due volte e vai a casa."
+        },
+        "returnBad": {
+          "title": "Corsa a vuoto",
+          "body": "Fai il giro di corsa e non cambia niente: è tutto in ordine, ti serve solo a capire quanto eri stanco."
+        },
+        "hideOk": {
+          "title": "Nessun danno",
+          "body": "Niente di sparito, niente di rotto. La prossima volta controllerai tre volte."
+        },
+        "hideBad": {
+          "title": "Spariti i teli",
+          "body": "Mancano dei teli e due bandiere. {elder} chiede chi era l'ultimo. Non serve rispondere."
+        }
+      }
+    },
+    "drunk-after-win": {
+      "choice": {
+        "quit": "Vai a casa prima che sia tardi",
+        "stay": "Resta fino alla chiusura",
+        "speech": "Fai un discorso al gruppo"
+      },
+      "title": "Dopo la vittoria",
+      "body": {
+        "v1": "Dopo una vittoria che nessuno si aspettava, in sede si brinda fino a tardi. Hai bevuto più di quanto volevi, e l'umore ti spinge a dire cose.",
+        "v2": "Serata lunga dopo la partita. A mezzanotte la sede è un coro a metà e tu parli senza pesare più le parole."
+      },
+      "outcome": {
+        "quit": {
+          "title": "Una sera giusta",
+          "body": "Esci mentre gli altri insistono. Domani sarai l'unico lucido."
+        },
+        "stayOk": {
+          "title": "Una serata da ricordare",
+          "body": "Si finisce all'alba, sul gradino della sede, con una sigaretta in due e un coro a mezza voce."
+        },
+        "speechOk": {
+          "title": "Discorso riuscito",
+          "body": "Per qualche minuto tutta la sala ti segue. Poi qualcuno applaude, poi tutti."
+        },
+        "speechBad": {
+          "title": "Parole sbagliate",
+          "body": "Dici una cosa che non va detta e la sala si spegne. Sei fuori di un paio di frasi."
+        }
+      }
+    },
+    "drunk-apology": {
+      "choice": {
+        "apologize": "Chiedi scusa di persona",
+        "minimize": "Dici che si è esagerato in tanti",
+        "avoid": "Non rispondi"
+      },
+      "title": "Il giorno dopo",
+      "body": {
+        "v1": "Il giorno dopo ti arriva un messaggio di {elder}: «Passa in sede. Dobbiamo parlare di ieri.»",
+        "v2": "{elder} ti chiama a metà mattina. La voce non è arrabbiata, è peggio: è stanca."
+      },
+      "outcome": {
+        "apologize": {
+          "title": "Scuse accettate",
+          "body": "{elder} ascolta senza interromperti. Alla fine ti dice solo di ricordartelo."
+        },
+        "minimizeOk": {
+          "title": "Una mezza assoluzione",
+          "body": "{elder} ti guarda a lungo. «Capita» dice. Non aggiunge altro."
+        },
+        "minimizeBad": {
+          "title": "Peggiori le cose",
+          "body": "{elder} ti ricorda chi ha parlato e chi ha ascoltato. Esci con la faccia di chi ha capito."
+        },
+        "avoid": {
+          "title": "Silenzio",
+          "body": "Non ti presenti. In sede nessuno nomina quella sera, ma tutti sanno."
+        }
+      }
+    },
+    "damaged-flag": {
+      "choice": {
+        "admit": "Dì subito cos'è successo",
+        "repair": "Ripara a tue spese (25 €)",
+        "hide": "Rimetti tutto in magazzino"
+      },
+      "title": "Bandiera rovinata",
+      "body": {
+        "v1": "Una delle bandiere del gruppo ti si è strappata in mano: un lembo di tela penzola dall'asta. Ti guardano in due.",
+        "v2": "Rimettendo a posto il materiale noti che la bandiera che avevi portato ha uno strappo. Nessuno l'ha ancora vista."
+      },
+      "outcome": {
+        "admit": {
+          "title": "Detto con onestà",
+          "body": "{elder} fa una smorfia, poi scuote la testa. «L'importante è che non l'hai nascosta.»"
+        },
+        "repairOk": {
+          "title": "Rammendo riuscito",
+          "body": "La cucitura regge e non si vede. Quando il materiale viene ritirato nessuno nota niente."
+        },
+        "repairBad": {
+          "title": "Toppa visibile",
+          "body": "La riparazione si vede da lontano e il lavoro sembra più brutto dello strappo. Ci sarà da spiegare."
+        },
+        "hide": {
+          "title": "Meglio non pensarci",
+          "body": "Rimetti la bandiera tra le altre. Ti resta un brutto presentimento."
+        }
+      }
+    },
+    "flag-found": {
+      "choice": {
+        "confess": "Ammetti che eri tu",
+        "deny": "Fai finta di niente"
+      },
+      "title": "Bandiera strappata",
+      "body": {
+        "v1": "In magazzino hanno ritrovato la bandiera strappata e qualcuno ha cominciato a chiedere chi l'avesse usata per ultimo.",
+        "v2": "Preparando la partita, {elder} tira fuori la bandiera con lo strappo. Guarda te, poi gli altri."
+      },
+      "outcome": {
+        "confess": {
+          "title": "Dopo, ma ammesso",
+          "body": "Hai ammesso con tutto il ritardo del caso. {elder} non gradisce, ma lo nota."
+        },
+        "denyOk": {
+          "title": "Nessuno sa",
+          "body": "Il sospetto cade su un altro e non lo difendi. Ti resta il peso di averlo lasciato correre."
+        },
+        "denyBad": {
+          "title": "Scoperto",
+          "body": "Quando il nome esce, è il tuo. Nessuno ti parla per due giorni."
+        }
+      }
+    },
+    "minute-of-silence": {
+      "choice": {
+        "shush": "Zittisci chi rompe il silenzio",
+        "silent": "Resta in silenzio e basta",
+        "join": "Ti unisci agli altri"
+      },
+      "title": "Minuto di silenzio",
+      "body": {
+        "v1": "Prima della partita lo speaker annuncia un minuto di silenzio per un vecchio dirigente del {club}. In curva una voce parte lo stesso, fuori tempo.",
+        "v2": "Un lutto nella famiglia del {club}: minuto di silenzio dentro lo stadio. A pochi metri da te qualcuno ride."
+      },
+      "outcome": {
+        "shushOk": {
+          "title": "Rispetto restituito",
+          "body": "Il silenzio torna e dura il tempo giusto. {mate} ti ringrazia con un cenno."
+        },
+        "shushBad": {
+          "title": "Peggio",
+          "body": "Il tuo richiamo scatena più rumore. Vi dividono due steward, nessuno ne esce bene."
+        },
+        "silent": {
+          "title": "Il tempo giusto",
+          "body": "Il minuto passa. Poi il tamburo ricomincia, adagio."
+        },
+        "join": {
+          "title": "Un gesto sbagliato",
+          "body": "Ti accorgi troppo tardi che la gente intorno ti guarda con disprezzo. La cosa verrà ricordata."
+        }
+      }
+    },
+    "credit-stolen": {
+      "choice": {
+        "speak": "Parla subito, davanti a tutti",
+        "private": "Parla in privato con {mate}",
+        "let": "Lascia stare"
+      },
+      "title": "Il merito di un altro",
+      "body": {
+        "v1": "Un lavoro che avevi fatto in sede viene mostrato al direttivo come opera di {mate}. Il nome sulla targhetta non è il tuo.",
+        "v2": "Al momento dei complimenti per lo striscione, {mate} accetta tutto. Tu sei a due metri, e nessuno dice niente."
+      },
+      "outcome": {
+        "speakOk": {
+          "title": "Il merito è tuo",
+          "body": "Parli a voce ferma e tutti ti sentono. {mate} abbassa lo sguardo, il direttivo prende nota."
+        },
+        "speakBad": {
+          "title": "Parole contro parole",
+          "body": "Senza prove la discussione si trasforma in un «tu dici questo, io dico quello». Esci con meno di quel che avevi."
+        },
+        "privateOk": {
+          "title": "Chiarito tra voi",
+          "body": "{mate} ammette l'errore e promette di correggerlo con il direttivo. Per ora, basta."
+        },
+        "privateBad": {
+          "title": "Non ammetterà",
+          "body": "{mate} nega con un sorriso che dice il contrario. Hai parlato, non hai ottenuto niente."
+        },
+        "let": {
+          "title": "Lasciato correre",
+          "body": "Alla fine il lavoro c'è e questo conta. Il resto, lo ricorderai senza dirlo."
+        }
+      }
+    },
+    "promise-to-bring": {
+      "choice": {
+        "work": "Mettiti subito al lavoro (15 €)",
+        "delegate": "Passa il compito a qualcun altro",
+        "forget": "Lascia correre"
+      },
+      "title": "Una promessa",
+      "body": {
+        "v1": "In sede prometti a {mate} di portare le bandiere nuove entro sabato. Lo dici d'impulso e senza guardare i giorni.",
+        "v2": "«Ci penso io» dici a {mate}, davanti a tutti. Solo dopo ti rendi conto di quanto serve davvero."
+      },
+      "outcome": {
+        "work": {
+          "title": "Fatto in tempo",
+          "body": "Le bandiere arrivano il venerdì sera. {mate} le conta una per una e sorride."
+        },
+        "delegateOk": {
+          "title": "Passato di mano",
+          "body": "Chi lo prende in carico fa un lavoro anche migliore. Nessuno sa chi ha fatto cosa."
+        },
+        "delegateBad": {
+          "title": "Si capisce",
+          "body": "Chi ti ha sostituito lo racconta in sede. Poco elegante."
+        }
+      }
+    },
+    "promise-called-in": {
+      "choice": {
+        "apologize": "Ammetti il ritardo",
+        "rush": "Promettila per domani mattina (20 €)",
+        "blame": "Dai la colpa al tempo"
+      },
+      "title": "La promessa non mantenuta",
+      "body": {
+        "v1": "{mate} ti ferma in sede: la scadenza è passata e le bandiere non ci sono. Non alza il tono, ma è più freddo di prima.",
+        "v2": "Sabato è domani e il materiale che avevi promesso non c'è. {mate} ti aspetta sulla porta."
+      },
+      "outcome": {
+        "apologize": {
+          "title": "Ammesso",
+          "body": "{mate} annuisce a denti stretti. «La prossima volta dillo prima.»"
+        },
+        "rushOk": {
+          "title": "Recuperato",
+          "body": "Le bandiere arrivano la mattina dopo, in ritardo ma in tempo. {mate} accetta con una stretta di mano."
+        },
+        "rushBad": {
+          "title": "Peggio ancora",
+          "body": "Ti presenti con la metà del materiale e una scusa. {mate} lo registra e non dice niente."
+        },
+        "blame": {
+          "title": "Scusa che pesa",
+          "body": "Nessuno ci crede. {mate} te lo fa notare davanti agli altri."
+        }
+      }
+    },
+    "sunday-fan-rumour": {
+      "choice": {
+        "answer": "Rispondi a tono",
+        "prove": "Fai vedere con i fatti che non è vero",
+        "swallow": "Incassi senza dire niente"
+      },
+      "title": "Tifoso della domenica",
+      "body": {
+        "v1": "In sede qualcuno dice, senza guardarti, che certa gente si vede solo quando si vince. Non fa il tuo nome ma lo capisci.",
+        "v2": "«Quelli che ci sono solo con il sole» dice {mate} ad alta voce, a nessuno in particolare. Qualcuno ride."
+      },
+      "outcome": {
+        "answerOk": {
+          "title": "Hai risposto",
+          "body": "Il silenzio dopo la tua risposta dura due secondi. Poi {mate} alza il bicchiere e passa oltre."
+        },
+        "answerBad": {
+          "title": "Detto male",
+          "body": "Parli e le parole non escono come dovrebbero. Sei sembrato uno che si difende."
+        },
+        "prove": {
+          "title": "Con i fatti",
+          "body": "Non dici niente. Da domenica sei in curva a ogni partita, con il maltempo e senza."
+        },
+        "swallow": {
+          "title": "Mandato giù",
+          "body": "Torni a casa con la frase in testa. Qualcosa di vero c'è, ed è questo che brucia."
+        }
+      }
+    },
+    "msg-matchday-reminder": {
+      "title": "Oggi si gioca",
+      "body": {
+        "v1": "Oggi c'è {club} in casa contro {opponent}. Il ritrovo in zona stadio è fissato per un'ora e mezza prima del fischio.",
+        "v2": "Partita oggi: {club}-{opponent}. Chi va in curva si trova all'ingresso del settore, come sempre."
+      }
+    },
+    "msg-away-reminder": {
+      "title": "Trasferta oggi",
+      "body": {
+        "v1": "Oggi {club} gioca fuori, contro {opponent}. Chi parte dal ritrovo deve essere pronto entro la mattina.",
+        "v2": "Trasferta contro {opponent}. Il gruppo parte presto: chi non è sul mezzo all'ora stabilita resta a terra."
+      }
+    },
+    "msg-hub-opening": {
+      "title": "Sede aperta",
+      "body": {
+        "v1": "{mate} ti scrive: stasera la sede è aperta, c'è da sistemare il materiale per domenica. «Se passi, bene.»",
+        "v2": "Messaggio di {mate}: sede aperta dalle otto, si mangia qualcosa. Chi c'è c'è."
+      }
+    },
+    "msg-group-chat-photos": {
+      "title": "Foto della trasferta",
+      "body": {
+        "v1": "Nella chat del gruppo girano le foto dell'ultima trasferta. Nella terza, sullo sfondo, ci sei anche tu.",
+        "v2": "{mate} ha caricato le foto della trasferta. Ti trovi in due scatti, con la sciarpa storta."
+      }
+    },
+    "msg-supervisor-note": {
+      "title": "Un promemoria",
+      "body": {
+        "v1": "{supervisor}: «Ricordati che sabato serve gente per il materiale. Se non puoi, dillo adesso.»",
+        "v2": "{supervisor} ti scrive due righe: il materiale va controllato prima della prossima partita e conta anche su di te."
+      }
+    },
+    "msg-group-assembly": {
+      "title": "Assemblea in sede",
+      "body": {
+        "v1": "Venerdì sera assemblea in sede. Ordine del giorno: trasferte, coreografie, cassa. Chi vuole parlare, parla.",
+        "v2": "Il gruppo convoca l'assemblea. Ci sono cose da decidere e non tutte semplici."
+      }
+    },
+    "msg-membership-open": {
+      "title": "Tesseramenti aperti",
+      "body": {
+        "v1": "Il gruppo ha aperto i tesseramenti per la nuova stagione. Servono un documento e trenta euro: dettagli in sede.",
+        "v2": "Da questa settimana si può ritirare la tessera del gruppo. Per entrare serve farsi conoscere, per restare serve esserci."
+      }
+    },
+    "msg-season-ticket-reminder": {
+      "title": "Abbonamenti",
+      "body": {
+        "v1": "La campagna abbonamenti è partita e i posti in curva vanno via in fretta. Chi vuole il suo, deve muoversi.",
+        "v2": "Il club ricorda che la prelazione sugli abbonamenti scade a fine mese. Poi si va a sorteggio."
+      }
+    },
+    "msg-transfer-rumour": {
+      "title": "Mercato",
+      "body": {
+        "v1": "In sede non si parla d'altro che del mercato. Chi arriva, chi parte, chi resta: ognuno ha la sua versione.",
+        "v2": "Radiomercato dice che il {club} è vicino a un acquisto importante. Nessuna conferma ufficiale."
+      }
+    },
+    "msg-friend-invitation": {
+      "title": "Una birra dopo la partita",
+      "body": {
+        "v1": "{friend} ti scrive: dopo la partita ci si trova al solito posto, con gli altri. «Se riesci, passa.»",
+        "v2": "Messaggio di {friend}: c'è un tavolo prenotato per dopo la gara, se vuoi aggiungerti."
+      }
+    },
+    "msg-newsletter-club": {
+      "title": "Dal {club}",
+      "body": {
+        "v1": "Il club informa i tesserati: aperto lo store per la nuova maglia, sconti per gli abbonati fino a domenica.",
+        "v2": "Newsletter del {club}: orari di apertura dei botteghini e novità sul regolamento d'uso dello stadio."
+      }
+    },
+    "msg-group-news-weekly": {
+      "title": "Notizie dal gruppo",
+      "body": {
+        "v1": "Il bollettino interno del {group}: i numeri della stagione, il prossimo appuntamento in sede, un ringraziamento a chi ha lavorato sui materiali.",
+        "v2": "Riepilogo settimanale del gruppo: chi ha fatto cosa, cosa manca, chi cerca una mano."
+      }
+    },
+    "msg-old-member-greeting": {
+      "title": "Un saluto",
+      "body": {
+        "v1": "{elder} ti ferma e ti dice che è contento di vederti sempre più spesso. Poi aggiunge: «Non mollare, che ne servono.»",
+        "v2": "{elder} si ricorda di te e ti saluta chiamandoti per nome. Basta questo per fare la tua giornata."
+      }
+    },
+    "msg-sector-rules": {
+      "title": "Regole del settore",
+      "body": {
+        "v1": "Un messaggio ricorda le regole del settore: niente aste, niente oggetti fuori lista, aperture e chiusure puntuali.",
+        "v2": "Il servizio d'ordine del gruppo ricorda come comportarsi all'ingresso per evitare ritardi e segnalazioni."
+      }
+    },
+    "msg-cold-weather-tip": {
+      "title": "Freddo",
+      "body": {
+        "v1": "Messaggio dal gruppo: per le partite serali portatevi due strati e qualcosa di caldo. Sul gradone fa più freddo di quanto sembri.",
+        "v2": "Qualcuno in sede ha preparato un thermos di tè per le partite serali. Avviso a chi sale: vestitevi."
+      }
+    },
+    "msg-summer-pause": {
+      "title": "Pausa estiva",
+      "body": {
+        "v1": "Il campionato è fermo. In sede si parla di vacanze, di materiale da sistemare e di quello che ci sarà in autunno.",
+        "v2": "Mesi senza partite: in curva è il momento di preparare coreografie e cori nuovi."
+      }
+    },
+    "msg-midweek-tip": {
+      "title": "Infrasettimanale",
+      "body": {
+        "v1": "Si gioca di mercoledì sera. Chi lavora deve chiedere il permesso: meglio farlo prima del solito.",
+        "v2": "Partita infrasettimanale in arrivo. In sede si sta organizzando il ritrovo."
+      }
+    },
+    "msg-after-win": {
+      "title": "Dopo la vittoria",
+      "body": {
+        "v1": "Il {club} ha vinto e la curva è di buonumore. In sede si stappa qualcosa e si ripercorrono i momenti migliori.",
+        "v2": "Tre punti e un'ora di coro dopo la fine. La settimana comincia bene."
+      }
+    },
+    "msg-after-loss": {
+      "title": "Dopo la sconfitta",
+      "body": {
+        "v1": "Il {club} ha perso e la sede è piena di facce lunghe. Nessuno ha voglia di parlare, tutti di dire la loro.",
+        "v2": "Una sconfitta che pesa. In curva c'è chi invoca un cambio, chi chiede di non mollare."
+      }
+    },
+    "msg-after-draw": {
+      "title": "Un pareggio",
+      "body": {
+        "v1": "Un pareggio che lascia l'amaro in bocca. In sede c'è chi lo considera un punto guadagnato e chi due persi.",
+        "v2": "Il {club} non va oltre il pari. Si discute di quello che si poteva fare, e di chi."
+      }
+    },
+    "msg-material-low": {
+      "title": "Materiale in esaurimento",
+      "body": {
+        "v1": "Da sistemare in sede: le bandiere sono rovinate, la vernice finisce, il tamburo ha una pelle da cambiare. Si fa il giro con il cappello.",
+        "v2": "{mate} segnala che il magazzino è mezzo vuoto. Prima o poi qualcosa va comprato."
+      }
+    },
+    "msg-family-lunch": {
+      "title": "Pranzo in famiglia",
+      "body": {
+        "v1": "Ti ricordano che domenica c'è il pranzo con i parenti. L'orario si sovrappone, come sempre, a quello della partita.",
+        "v2": "In famiglia si organizza un pranzo importante. Nessuno ha detto di non venire, ma lo hanno pensato in tutti."
+      }
+    },
+    "msg-work-deadline": {
+      "title": "Scadenza al lavoro",
+      "body": {
+        "v1": "Al lavoro si avvicina una scadenza e il responsabile chiede disponibilità nei fine settimana. Non è una richiesta facile da ignorare.",
+        "v2": "Il responsabile ti avvisa: nelle prossime settimane si lavora di più. Sarebbe meglio saperlo prima."
+      }
+    },
+    "msg-exam-deadline": {
+      "title": "Iscrizione esami",
+      "body": {
+        "v1": "Si aprono le iscrizioni agli esami della sessione. Chi non si segna entro la scadenza salta il turno.",
+        "v2": "Una mail dall'università: sessione d'esami alle porte e calendario da rispettare."
+      }
+    },
+    "msg-weather-alert": {
+      "title": "Allerta meteo",
+      "body": {
+        "v1": "Per domani è prevista allerta meteo. L'organizzazione della partita non cambia, ma in curva si consiglia di muoversi in anticipo.",
+        "v2": "Previsioni brutte per il fine settimana: pioggia e vento. In sede si discute di cosa lasciare a casa."
+      }
+    },
+    "msg-police-notice": {
+      "title": "Disposizioni per la gara",
+      "body": {
+        "v1": "La questura ha emesso le disposizioni per la partita: percorsi, orari, aree di raduno. I dettagli sono stati affissi in sede.",
+        "v2": "Per la prossima gara sono previsti controlli più rigidi e un percorso obbligato per i tifosi ospiti. Chi va in trasferta si regoli di conseguenza."
+      }
+    },
+    "msg-coach-statement": {
+      "title": "Dichiarazioni del mister",
+      "body": {
+        "v1": "Il mister ha detto in conferenza stampa che la squadra ha bisogno del pubblico. In sede qualcuno ha riso, qualcuno ha preso appunti.",
+        "v2": "Dopo il pari il tecnico ringrazia la curva «per il calore». In sede si discute se sia una cortesia o una richiesta."
+      }
+    },
+    "msg-friend-in-trouble": {
+      "title": "Un amico ha bisogno",
+      "body": {
+        "v1": "{friend} ti scrive di avere un problema e di aver bisogno di parlarne di persona. Non entra nei dettagli.",
+        "v2": "Un messaggio breve di {friend}: «Hai mezz'ora questa settimana?» Poi niente."
+      }
+    },
+    "msg-neighbourhood-notice": {
+      "title": "Nel quartiere",
+      "body": {
+        "v1": "Nel quartiere si organizza una festa e il gruppo è invitato ad aiutare con la logistica. Un'occasione per farsi conoscere.",
+        "v2": "La parrocchia chiede una mano per un torneo giovanile e in sede si è aperta una lista di volontari."
+      }
+    },
+    "msg-protagonist-anniversary": {
+      "title": "Un anno in curva",
+      "body": {
+        "v1": "È passato un anno da quando hai iniziato ad andare in curva sul serio. Alcuni volti sono cambiati, altri no.",
+        "v2": "Ricordi cos'era il {group} per te un anno fa? Meno di adesso, forse."
+      }
+    }
+  },
+  "newGame": {
+    "next": "Next",
+    "steps": "Steps",
+    "step": {
+      "club": "Club",
+      "character": "Character",
+      "orientation": "Orientation"
+    },
+    "characterHint": "Leave first and last name empty to have them generated.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "gender": "Gender",
+    "genderOption": {
+      "m": "Male",
+      "f": "Female"
+    },
+    "age": "Age ({min}-{max})",
+    "occupation": "Work or study",
+    "occupationUnfit": "(not suited to this age)",
+    "city": "City of residence",
+    "cityHint": "Empty: the club's city. Another city means living away from the club's city.",
+    "neighbourhood": "Neighbourhood",
+    "orientationTitle": "Political orientation",
+    "orientationExplain": "In the game, orientation is a mechanic: it affects relations with members, alliances between fanbases and career chances in highly politicised groups. No choice is favoured.",
+    "orientation": "Orientation",
+    "intensity": "How much it matters to you",
+    "intensityOption": {
+      "low": "A little",
+      "medium": "Fairly",
+      "high": "A lot"
+    },
+    "orientationLater": "It may change slowly over time, through events and the people you spend time with."
+  },
+  "profile": {
+    "title": "Profile",
+    "hiddenValue": "Unknown",
+    "ageLine": "{age} years old",
+    "noGroup": "No group",
+    "career": "Career",
+    "mainRole": "Main role",
+    "secondRole": "Secondary role",
+    "level": "Level",
+    "respect": "Respect",
+    "joinedOn": "In the group since",
+    "attendance": "Attendance",
+    "attendanceValue": "{home} home, {away} away",
+    "tasks": "Tasks",
+    "tasksValue": "{done} done, {failed} failed",
+    "orientation": "Orientation",
+    "condition": "Condition",
+    "morale": "Morale",
+    "fitness": "Physical condition",
+    "availability": "Availability",
+    "injury": "Injury",
+    "injuredUntil": "Until {date}",
+    "fit": "None",
+    "job": "Work and money",
+    "occupation": "Occupation",
+    "salary": "Monthly salary",
+    "standing": "Performance",
+    "money": "Personal money",
+    "residence": "Residence",
+    "privateLife": "Private life",
+    "partner": "Status",
+    "partnerState": {
+      "none": "Single",
+      "partner": "In a relationship",
+      "married": "Married"
+    },
+    "partnerSatisfaction": "Partner's tolerance",
+    "familyPressure": "Family pressure",
+    "children": "Children",
+    "legal": "Legal status",
+    "daspo": "DASPO",
+    "daspoUntil": "Until {date}",
+    "none": "None",
+    "heat": "Law enforcement attention",
+    "cases": "Proceedings",
+    "group": {
+      "support": "Support",
+      "mental": "Mental",
+      "physical": "Physical",
+      "social": "Organisational and social",
+      "hidden": "Hidden"
+    },
+    "hiddenHint": "Revealed over time, through relationships and observation."
+  },
+  "careerScreen": {
+    "title": "Career",
+    "held": "Current role",
+    "applied": "Application pending",
+    "chance": "Chances: {chance}",
+    "chanceLevel": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high"
+    },
+    "resign": "Resign",
+    "withdraw": "Withdraw application",
+    "apply": "Apply",
+    "resignFor": "Resign from {role}",
+    "withdrawFor": "Withdraw application for {role}",
+    "applyFor": "Apply for {role}",
+    "seasonTicket": "Season ticket",
+    "ticketOwned": "You hold the {season} season ticket.",
+    "ticketOpen": "Campaign open: {price}.",
+    "ticketClosed": "Season ticket campaign closed.",
+    "buyTicket": "Buy season ticket",
+    "standPosition": "Place in the stand",
+    "hub": "Clubhouse",
+    "hubCost": "Dropping by the clubhouse costs {cost}.",
+    "visitHub": "Visit the clubhouse",
+    "matches": "Upcoming matches",
+    "roles": "Roles",
+    "showAll": "Show all",
+    "levelLabel": "Level {level}"
+  },
+  "homeExt": {
+    "noMatches": "No matches scheduled.",
+    "vsHome": "vs {opponent} (home)",
+    "vsAway": "vs {opponent} (away)",
+    "matchInfo": "Cost {cost} · {slot} · no clash with work or study in {availability}% of cases",
+    "slot": {
+      "weekend": "weekend",
+      "midweekEvening": "midweek evening",
+      "midweekDay": "midweek daytime"
+    },
+    "toggleAttend": "Attendance at the match against {opponent}",
+    "attending": "Going",
+    "skipping": "Not going",
+    "pendingDecisions": "Decisions to make",
+    "noDecisions": "No pending decisions.",
+    "upcomingMatches": "Upcoming matches",
+    "openTasks": "Open tasks",
+    "noTasks": "No open tasks.",
+    "due": "by {date}",
+    "latestNews": "Latest news",
+    "allNews": "All news",
+    "personalMoney": "Personal money: {amount}"
+  },
+  "inboxExt": {
+    "autoResolved": "You did not decide in time. Outcome: {choice}",
+    "resolved": "You chose: {choice}",
+    "resolvedNoChoice": "Decision closed.",
+    "expires": "Decide by {date}",
+    "unavailable": "Not available",
+    "taskOutcome": {
+      "success": "Task done.",
+      "failure": "Task failed.",
+      "ignored": "Task not done.",
+      "declined": "Task declined."
+    },
+    "taskClosed": "Task closed.",
+    "assignedBy": "Assigned by {name}",
+    "dueOn": "Due {date}",
+    "approachChosen": "You chose: {approach}",
+    "successChance": "Chance of success: {chance}",
+    "cost": "cost {cost}",
+    "decline": "Decline the task"
+  },
+  "newsScreen": {
+    "title": "News",
+    "empty": "No news.",
+    "scope": {
+      "local": "Local",
+      "national": "National"
+    }
+  },
+  "groupScreen": {
+    "title": "Group",
+    "relation": "Relation with you",
+    "founded": "Founded",
+    "leader": "Leader",
+    "membersCount": "Members",
+    "respect": "Respect in the curva",
+    "cohesion": "Cohesion",
+    "hq": "Clubhouse",
+    "hqYes": "Yes",
+    "hqNo": "None",
+    "you": "{name} (you)"
+  },
+  "news": {
+    "win-home": {
+      "title": {
+        "v1": "{club}, tre punti davanti al proprio pubblico",
+        "v2": "Vittoria al fischio finale: il {club} supera {opponent}"
+      },
+      "body": {
+        "v1": "Il {club} batte {opponent} e consolida il proprio cammino. Cori fino a tarda sera sotto la curva, secondo La Voce dello Stadio.",
+        "v2": "Una gara tirata che il {club} porta a casa con merito. L'Eco del Gradone parla di una curva \"sempre sul pezzo\"."
+      }
+    },
+    "win-away": {
+      "title": {
+        "v1": "Colpo in trasferta: il {club} passa a {opponent}",
+        "v2": "{club} vince fuori casa: trasferta da ricordare"
+      },
+      "body": {
+        "v1": "Il {club} espugna il campo di {opponent}. Presenti nel settore ospiti centinaia di tifosi arrivati da {city}, scrive il Corriere della Provincia.",
+        "v2": "Una vittoria che vale tre punti e un viaggio di ritorno cantato. Gli ospiti sono stati accompagnati fino ai pullman senza problemi."
+      }
+    },
+    "loss-home": {
+      "title": {
+        "v1": "{club}, sconfitta interna con {opponent}",
+        "v2": "Serata storta: il {club} cade in casa"
+      },
+      "body": {
+        "v1": "Il {club} non trova la via del gol e cede a {opponent}. Al triplice fischio qualche fischio e un lungo applauso dalla curva, riferisce Radio Quartiere.",
+        "v2": "Si rialzerà? In casa {club} la sconfitta con {opponent} apre la settimana con più interrogativi che certezze. Fischi dalle tribune, sostegno dalla curva."
+      }
+    },
+    "loss-away": {
+      "title": {
+        "v1": "{club} battuto a {opponent}",
+        "v2": "Trasferta amara per il {club}"
+      },
+      "body": {
+        "v1": "Una trasferta da dimenticare per il {club}, che esce sconfitto da {opponent}. La tifoseria ospite ha comunque sostenuto la squadra fino all'ultimo minuto.",
+        "v2": "Il {club} perde fuori casa. Secondo Tele Provincia, il viaggio di ritorno è stato silenzioso."
+      }
+    },
+    "draw": {
+      "title": {
+        "v1": "Un punto a testa tra {club} e {opponent}",
+        "v2": "{club}, pareggio senza reti d'emozioni"
+      },
+      "body": {
+        "v1": "{club} e {opponent} si dividono la posta. Una gara equilibrata, con più occasioni mancate che costruite, secondo il Cronista Sportivo.",
+        "v2": "Un pareggio che non soddisfa nessuno. Il {club} conserva la posizione, ma il pubblico si aspettava di più."
+      }
+    },
+    "crowd-full": {
+      "title": {
+        "v1": "Stadio quasi esaurito per {club}-{opponent}",
+        "v2": "Pubblico delle grandi occasioni a {city}"
+      },
+      "body": {
+        "v1": "Settore popolare pieno già un'ora prima dell'inizio. I responsabili dell'ordine pubblico parlano di afflusso regolare.",
+        "v2": "La Voce dello Stadio segnala una presenza record in curva e una buona atmosfera. Nessuna criticità all'esterno."
+      }
+    },
+    "derby-week": {
+      "title": {
+        "v1": "Vigilia di {club}-{opponent}: città in fermento",
+        "v2": "{city} aspetta {opponent}: dispositivo rafforzato"
+      },
+      "body": {
+        "v1": "A pochi giorni dalla sfida la questura prepara un piano di controllo. Si attendono migliaia di tifosi.",
+        "v2": "Strade presidiate, orari scaglionati e viabilità modificata: così la città si prepara alla sfida con {opponent}."
+      }
+    },
+    "group-banner": {
+      "title": {
+        "v1": "Striscione del {group}: il messaggio alla società",
+        "v2": "Nuovo striscione in curva, il {group} prende posizione"
+      },
+      "body": {
+        "v1": "Durante la partita il {group} ha esposto uno striscione rivolto alla dirigenza del {club}. Il testo, sobrio, chiedeva chiarezza sul mercato.",
+        "v2": "Un messaggio breve e senza toni accesi: il {group} ha affidato a uno striscione le proprie richieste alla società. La dirigenza non ha commentato."
+      }
+    },
+    "group-charity": {
+      "title": {
+        "v1": "Raccolta di beneficenza del {group}",
+        "v2": "Il {group} in campo per una causa sociale"
+      },
+      "body": {
+        "v1": "Il {group} ha organizzato una raccolta fondi per un reparto pediatrico locale. In pochi giorni sono stati raccolti centinaia di euro.",
+        "v2": "Un banchetto fuori dalla sede, una colletta tra i gradoni e un assegno consegnato in ospedale. Il {group} racconta così la propria solidarietà."
+      }
+    },
+    "group-choreo": {
+      "title": {
+        "v1": "Coreografia in curva: applausi per il {group}",
+        "v2": "Colpo d'occhio dalla curva del {club}"
+      },
+      "body": {
+        "v1": "Cartoncini e bandiere hanno colorato il settore prima del fischio. Il {group} dice di aver lavorato per settimane.",
+        "v2": "Una scenografia curata, accolta da un lungo applauso. Anche gli ospiti hanno riconosciuto l'impegno, secondo L'Eco del Gradone."
+      }
+    },
+    "security-meeting": {
+      "title": {
+        "v1": "Tavolo sulla sicurezza in prefettura",
+        "v2": "Stadio, vertice in prefettura sulle misure di sicurezza"
+      },
+      "body": {
+        "v1": "In prefettura si riuniscono questura, società e rappresentanti del tifo per fare il punto sull'ordine pubblico. Si parla di prevenzione.",
+        "v2": "Al tavolo si ragiona su prescrizioni per le gare a rischio e sull'organizzazione degli ingressi. Il clima è definito collaborativo."
+      }
+    },
+    "police-controls": {
+      "title": {
+        "v1": "Controlli attorno allo stadio",
+        "v2": "Pattuglie in più nei dintorni dello stadio"
+      },
+      "body": {
+        "v1": "Più agenti sul piazzale e lungo i percorsi di afflusso. La questura parla di misure preventive e collaborazione con il club.",
+        "v2": "Controlli a campione e presidi lungo i varchi. Per i tifosi, qualche minuto in più di attesa all'ingresso."
+      }
+    },
+    "weather-rain": {
+      "title": {
+        "v1": "Allerta pioggia nel weekend",
+        "v2": "Maltempo: partita a rischio disagi"
+      },
+      "body": {
+        "v1": "Una perturbazione attraversa la regione. Possibili ritardi nel traffico verso lo stadio e in tribuna è consigliato portare un ombrello.",
+        "v2": "Il meteo non dà tregua e il campo potrebbe presentarsi pesante. Gli addetti stanno già lavorando sul manto."
+      }
+    },
+    "weather-heat": {
+      "title": {
+        "v1": "Caldo africano, stadio in allerta",
+        "v2": "Ondata di caldo: misure per il pubblico"
+      },
+      "body": {
+        "v1": "Con le temperature in salita il club mette a disposizione punti d'acqua e personale sanitario aggiuntivo.",
+        "v2": "Il caldo mette alla prova i settori scoperti. In curva si consigliano cappelli, acqua e pause all'ombra."
+      }
+    },
+    "season-ticket-campaign": {
+      "title": {
+        "v1": "Campagna abbonamenti: l'obiettivo del {club}",
+        "v2": "Abbonamenti, il {club} lancia l'offerta"
+      },
+      "body": {
+        "v1": "Il club lancia la nuova campagna con tariffe agevolate per giovani e famiglie. Il settore popolare conserva prezzi contenuti.",
+        "v2": "Si apre la stagione degli abbonamenti. Il {club} punta ad aumentare i tesserati rispetto all'anno scorso."
+      }
+    },
+    "coach-pressure": {
+      "title": {
+        "v1": "Allenatore del {club} sotto pressione",
+        "v2": "Il mister difende la squadra dopo i risultati"
+      },
+      "body": {
+        "v1": "Tre gare senza vittoria e il tecnico finisce nel mirino. In società si ribadisce la fiducia, almeno per ora.",
+        "v2": "Il tecnico, in conferenza, chiede tempo. Dalla curva arrivano segnali contrastanti, tra pazienza e malumore."
+      }
+    },
+    "club-finance": {
+      "title": {
+        "v1": "Conti del {club}: bilancio in equilibrio",
+        "v2": "La società presenta i numeri della stagione"
+      },
+      "body": {
+        "v1": "Il presidente rassicura sul bilancio. Previsti investimenti sul settore giovanile e sulla manutenzione dello stadio.",
+        "v2": "Nella relazione finanziaria emerge un quadro stabile. Restano da sciogliere alcuni nodi legati agli impianti."
+      }
+    },
+    "stadium-works": {
+      "title": {
+        "v1": "Lavori allo stadio: settori chiusi in estate",
+        "v2": "Manutenzione al {club}: cantieri aperti nel weekend"
+      },
+      "body": {
+        "v1": "Si interviene su gradinate e impianti d'uscita. Il club promette di riaprire tutto prima dell'inizio della stagione.",
+        "v2": "Alcuni settori rimangono chiusi per il rifacimento delle seggiole e delle uscite di sicurezza. Il club invita alla pazienza."
+      }
+    },
+    "transport-strike": {
+      "title": {
+        "v1": "Sciopero dei trasporti: disagi per i tifosi",
+        "v2": "Treni a rischio nel weekend"
+      },
+      "body": {
+        "v1": "Uno sciopero dei mezzi pubblici rischia di complicare gli spostamenti dei tifosi. I gruppi organizzati studiano alternative.",
+        "v2": "Il servizio ferroviario sarà ridotto nel fine settimana. Per i viaggi di trasferta si consiglia di programmare con anticipo."
+      }
+    },
+    "sector-fine": {
+      "title": {
+        "v1": "Multa al club per i fatti della curva",
+        "v2": "Il giudice sportivo sanziona il {club}"
+      },
+      "body": {
+        "v1": "Il giudice sportivo infligge un'ammenda al {club} per comportamenti dei propri sostenitori. Nel provvedimento si cita il lancio di fumogeni.",
+        "v2": "Una sanzione pecuniaria colpisce la società per episodi avvenuti in curva. Il club si dice pronto a collaborare con i gruppi organizzati."
+      }
+    },
+    "discriminatory-fine": {
+      "title": {
+        "v1": "Sanzione per cori offensivi: il club paga",
+        "v2": "Cori vietati, scatta la multa"
+      },
+      "body": {
+        "v1": "Il giudice sportivo ha multato il {club} per cori ritenuti offensivi provenienti da una parte dello stadio. La società annuncia misure di identificazione.",
+        "v2": "Un provvedimento disciplinare riguarda alcune espressioni di tifosi durante la gara. Il club condanna l'episodio."
+      }
+    },
+    "day-after": {
+      "title": {
+        "v1": "Il giorno dopo {club}-{opponent}: se ne parla in città",
+        "v2": "{city} si risveglia con un verdetto"
+      },
+      "body": {
+        "v1": "Ai bar si discute di quel che è successo, nel bene e nel male. La città vive il giorno dopo con la consueta rivalità.",
+        "v2": "Il verdetto del campo accende le chiacchiere. Qualcuno festeggia, qualcuno si limita a tacere."
+      }
+    },
+    "fans-protest": {
+      "title": {
+        "v1": "Contestazione dalla curva: striscioni contro la dirigenza",
+        "v2": "Silenzio in curva per i primi minuti"
+      },
+      "body": {
+        "v1": "I gruppi organizzati hanno scelto di non cantare nel primo quarto d'ora per protestare con la società. Poi il tifo è ripartito.",
+        "v2": "Nessun coro per venti minuti: una forma di protesta civile secondo i gruppi, un segnale preoccupante per la dirigenza."
+      }
+    },
+    "young-fan-story": {
+      "title": {
+        "v1": "Il tifoso più giovane: ha sette anni e un abbonamento",
+        "v2": "Una famiglia, tre generazioni in curva"
+      },
+      "body": {
+        "v1": "Una storia di passione tramandata: nonno, padre e figlio seguono il {club} da posti vicini. Per il piccolo è la prima stagione.",
+        "v2": "Tre generazioni sullo stesso gradone, con la stessa sciarpa lavata mille volte. Il quotidiano locale racconta una tradizione di famiglia."
+      }
+    },
+    "twin-fans-visit": {
+      "title": {
+        "v1": "Gemellaggio: ospiti in città",
+        "v2": "Tifosi amici in visita a {city}"
+      },
+      "body": {
+        "v1": "Una delegazione di tifosi di un gruppo gemellato è stata accolta a {city}. Pranzo, saluti e un giro per la città.",
+        "v2": "Un incontro tra gruppi legati da un'amicizia pluriennale. Secondo Radio Quartiere, l'atmosfera è stata cordiale."
+      }
+    },
+    "injury-key-player": {
+      "title": {
+        "v1": "Infortunio per una pedina chiave del {club}",
+        "v2": "Stop per un titolare: tempi di recupero da valutare"
+      },
+      "body": {
+        "v1": "Il club ha comunicato lo stop di un giocatore importante. I tempi di recupero saranno chiari dopo gli esami.",
+        "v2": "Un infortunio muscolare toglie una pedina fondamentale al tecnico del {club}. Si valuta il possibile sostituto."
+      }
+    },
+    "youth-prospect": {
+      "title": {
+        "v1": "Dal vivaio: una promessa tra i convocati",
+        "v2": "Il {club} lancia un giovane del settore giovanile"
+      },
+      "body": {
+        "v1": "Un ragazzo del vivaio entra nel giro della prima squadra. In curva c'è curiosità, e qualche striscione di incoraggiamento.",
+        "v2": "La società crede nei giovani: un classe duemila si prende la sua occasione e la curva lo accoglie con un applauso."
+      }
+    },
+    "city-festival": {
+      "title": {
+        "v1": "Festa di quartiere con la curva ospite d'onore",
+        "v2": "La curva incontra il quartiere"
+      },
+      "body": {
+        "v1": "I gruppi di tifosi partecipano a una giornata di festa nel quartiere vicino allo stadio. Musica, cibo e partitelle per i più piccoli.",
+        "v2": "Un pomeriggio tra bancarelle e bandiere: la curva apre la sede al quartiere e i residenti rispondono con curiosità."
+      }
+    },
+    "national-measures": {
+      "title": {
+        "v1": "Misure nazionali per la sicurezza negli stadi",
+        "v2": "Si discute di nuovi criteri per le trasferte"
+      },
+      "body": {
+        "v1": "A livello nazionale si apre un confronto su ingressi, prevendite e gestione dei settori ospiti. Le associazioni dei tifosi chiedono ascolto.",
+        "v2": "Gli organi competenti valutano nuove regole sull'accesso agli stadi. Il dibattito si accende tra chi vuole più controlli e chi più dialogo."
+      }
+    },
+    "national-ticketing": {
+      "title": {
+        "v1": "Biglietti e tessere, il punto sui regolamenti",
+        "v2": "Nuove regole per la vendita dei tagliandi"
+      },
+      "body": {
+        "v1": "La federazione ricorda gli obblighi di identificazione per i biglietti dei settori ospiti. Le società sono invitate ad adeguarsi.",
+        "v2": "Ritocchi alle norme sulla vendita dei biglietti. Per i tifosi in trasferta, più pratiche da sbrigare."
+      }
+    },
+    "fans-solidarity": {
+      "title": {
+        "v1": "Solidarietà tra tifoserie dopo un lutto",
+        "v2": "Tifo unito per un momento di cordoglio"
+      },
+      "body": {
+        "v1": "Dopo la scomparsa di un tifoso storico, anche le tifoserie rivali hanno osservato il silenzio. Un gesto raro, che non è passato inosservato.",
+        "v2": "Cori sospesi e sciarpe alzate: lo stadio saluta in silenzio una persona che per decenni ha seguito la squadra."
+      }
+    },
+    "club-president": {
+      "title": {
+        "v1": "Il presidente del {club}: «Si lavora per la stagione»",
+        "v2": "La società conferma gli obiettivi stagionali"
+      },
+      "body": {
+        "v1": "In una conferenza stampa il presidente fissa i traguardi e promette investimenti. La curva ascolta con scetticismo e attenzione.",
+        "v2": "Il numero uno del {club} parla di programmazione e sostenibilità. Non mancano le domande sul rapporto con la tifoseria."
+      }
+    }
   }
 }

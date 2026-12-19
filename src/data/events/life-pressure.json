@@ -1,0 +1,969 @@
+{
+  "events": [
+    {
+      "id": "saturday-shift",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "occupation",
+          "kinds": ["worker", "shift-worker"]
+        },
+        {
+          "type": "weekday",
+          "days": [3, 4, 5]
+        },
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": 60
+            },
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.saturday-shift.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.saturday-shift.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "swap",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "communication"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.saturday-shift.outcome.swapOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.saturday-shift.outcome.swapBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "accept"
+    },
+    {
+      "id": "exam-week",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "occupation",
+          "kinds": ["student"]
+        },
+        {
+          "type": "month",
+          "months": [1, 2, 6, 7, 9]
+        },
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "study",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.exam-week.outcome.study"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["discipline", "determination"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "determination",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.exam-week.outcome.bothOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.exam-week.outcome.bothBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "match",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.exam-week.outcome.match"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "study"
+    },
+    {
+      "id": "partner-sunday",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "stat",
+          "key": "partnerSatisfaction",
+          "max": 65
+        },
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "weekday",
+          "days": [0, 6]
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.partner-sunday.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["organization", "communication"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-sunday.outcome.bothOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-sunday.outcome.bothBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "match",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.partner-sunday.outcome.match"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "mother-worries",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 50,
+      "conditions": [
+        {
+          "type": "stat",
+          "key": "familyPressure",
+          "min": 25
+        },
+        {
+          "type": "level",
+          "min": 0
+        }
+      ],
+      "choices": [
+        {
+          "id": "reassure",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "familyPressure",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.mother-worries.outcome.reassure"
+            }
+          ]
+        },
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "familyPressure",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.mother-worries.outcome.argue"
+            }
+          ]
+        },
+        {
+          "id": "dodge",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "familyPressure",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.mother-worries.outcome.dodge"
+            }
+          ]
+        },
+        {
+          "id": "visit",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "familyPressure",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mother-worries.outcome.visit"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "dodge"
+    },
+    {
+      "id": "father-old-scarf",
+      "weight": 3,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "max": 1
+        },
+        {
+          "type": "stat",
+          "key": "age",
+          "max": 35
+        }
+      ],
+      "choices": [
+        {
+          "id": "match",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "familyPressure",
+              "delta": -10
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5
+            },
+            {
+              "type": "practice",
+              "key": "passion",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.father-old-scarf.outcome.match"
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.father-old-scarf.outcome.keep"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.father-old-scarf.outcome.later"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "later"
+    },
+    {
+      "id": "colleague-rival-fan",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["loss", "draw"],
+          "withinDays": 1
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "occupation",
+            "kinds": ["unemployed"]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "laugh",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.colleague-rival-fan.outcome.laugh"
+            }
+          ]
+        },
+        {
+          "id": "snap",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["temperament", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.colleague-rival-fan.outcome.snapOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.colleague-rival-fan.outcome.snapBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.colleague-rival-fan.outcome.silence"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silence"
+    },
+    {
+      "id": "overtime-offer",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "occupation",
+          "kinds": ["worker", "shift-worker", "self-employed"]
+        },
+        {
+          "type": "weekday",
+          "days": [0, 1, 2, 3, 4]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "take",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": 90
+            },
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.overtime-offer.outcome.take"
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.overtime-offer.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline"
+    },
+    {
+      "id": "boss-talk-absences",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 70,
+      "conditions": [
+        {
+          "type": "stat",
+          "key": "jobStanding",
+          "max": 45
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "occupation",
+            "kinds": ["unemployed", "student"]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "honest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "composure"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.boss-talk-absences.outcome.honestOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.boss-talk-absences.outcome.honestBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "promise",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.boss-talk-absences.outcome.promise"
+            }
+          ]
+        },
+        {
+          "id": "deny",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "jobStanding",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.boss-talk-absences.outcome.denyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "jobStanding",
+                      "delta": -8
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.boss-talk-absences.outcome.denyBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.boss-talk-absences.outcome.offer"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "promise"
+    },
+    {
+      "id": "sleepless-away",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "occupation",
+          "kinds": ["worker", "shift-worker", "self-employed", "student"]
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["fitness", "determination"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "fitness",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.sleepless-away.outcome.goOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -5
+                },
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -10
+                },
+                {
+                  "type": "message",
+                  "key": "event.sleepless-away.outcome.goBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sick",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sleepless-away.outcome.sickOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "jobStanding",
+                      "delta": -8
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sleepless-away.outcome.sickBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "go"
+    },
+    {
+      "id": "partner-meets-curva",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "stat",
+          "key": "partnerSatisfaction",
+          "max": 75
+        },
+        {
+          "type": "role",
+          "roles": ["sympathizer", "card-holder", "active-member"]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "bring",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["sociability", "composure"],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": 8
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-meets-curva.outcome.bringOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": -4
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-meets-curva.outcome.bringBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.partner-meets-curva.outcome.later"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "later"
+    }
+  ]
+}

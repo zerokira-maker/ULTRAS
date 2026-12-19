@@ -1,0 +1,398 @@
+{
+  "roles": [
+    {
+      "id": "occasional-fan",
+      "order": 1,
+      "level": 0,
+      "base": true,
+      "auto": true,
+      "keyAttributes": ["passion"]
+    },
+    {
+      "id": "season-ticket-holder",
+      "order": 2,
+      "level": 0,
+      "base": true,
+      "auto": true,
+      "keyAttributes": ["passion"]
+    },
+    {
+      "id": "curva-fan",
+      "order": 3,
+      "level": 0,
+      "base": true,
+      "auto": true,
+      "keyAttributes": ["voice", "passion"]
+    },
+    {
+      "id": "sympathizer",
+      "order": 4,
+      "level": 0,
+      "base": true,
+      "auto": true,
+      "keyAttributes": ["sociability", "loyalty"]
+    },
+
+    {
+      "id": "card-holder",
+      "order": 5,
+      "level": 1,
+      "base": true,
+      "keyAttributes": ["loyalty", "passion"],
+      "supervisors": ["recruitment-head", "vice-leader"],
+      "requires": { "anyRole": ["sympathizer"] },
+      "fee": 30,
+      "applicationMonths": [7, 8, 9, 10]
+    },
+    {
+      "id": "active-member",
+      "order": 6,
+      "level": 1,
+      "base": true,
+      "keyAttributes": ["determination", "passion"],
+      "supervisors": ["vice-leader"],
+      "requires": { "anyRole": ["card-holder"], "minDaysInGroup": 30 }
+    },
+    {
+      "id": "flag-waver",
+      "order": 7,
+      "level": 1,
+      "keyAttributes": ["flagWaving", "stamina"],
+      "supervisors": ["choreo-head", "choreo-officer", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 2, "perMembers": 15 }
+    },
+    {
+      "id": "drummer",
+      "order": 8,
+      "level": 1,
+      "keyAttributes": ["rhythm", "stamina"],
+      "supervisors": ["chief-chant-leader", "sector-chant-leader", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 1, "perMembers": 30 }
+    },
+    {
+      "id": "banner-keeper",
+      "order": 9,
+      "level": 1,
+      "keyAttributes": ["reliability", "physique"],
+      "supervisors": ["pezza-keeper", "materials-keeper", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 2, "perMembers": 25 }
+    },
+    {
+      "id": "banner-painter",
+      "order": 10,
+      "level": 1,
+      "keyAttributes": ["craft", "creativity"],
+      "supervisors": ["choreo-head", "choreo-officer", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 1, "perMembers": 25 }
+    },
+    {
+      "id": "materials-keeper",
+      "order": 11,
+      "level": 1,
+      "keyAttributes": ["organization", "reliability"],
+      "supervisors": ["hq-manager", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 1, "perMembers": 40 }
+    },
+    {
+      "id": "propaganda",
+      "order": 12,
+      "level": 1,
+      "keyAttributes": ["sociability", "discretion"],
+      "supervisors": ["communications-head", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 2, "perMembers": 25 }
+    },
+    {
+      "id": "photographer",
+      "order": 13,
+      "level": 1,
+      "keyAttributes": ["creativity", "technology"],
+      "supervisors": ["communications-head", "social-media-manager", "vice-leader"],
+      "requires": { "anyRole": ["card-holder", "active-member"], "minRespect": 8 },
+      "capacity": { "base": 1, "perMembers": 40 }
+    },
+
+    {
+      "id": "social-media-manager",
+      "order": 14,
+      "level": 2,
+      "keyAttributes": ["communication", "technology"],
+      "supervisors": ["communications-head", "vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "photographer", "propaganda"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "merchandising",
+      "order": 15,
+      "level": 2,
+      "keyAttributes": ["moneyManagement", "creativity"],
+      "supervisors": ["treasurer", "vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "materials-keeper", "propaganda", "banner-painter"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": 60 }
+    },
+    {
+      "id": "tickets-officer",
+      "order": 16,
+      "level": 2,
+      "keyAttributes": ["organization", "contacts"],
+      "supervisors": ["treasurer", "vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "materials-keeper", "propaganda"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": 60 }
+    },
+    {
+      "id": "trip-organizer",
+      "order": 17,
+      "level": 2,
+      "keyAttributes": ["organization", "negotiation"],
+      "supervisors": ["vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "materials-keeper", "banner-keeper"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": 60 }
+    },
+    {
+      "id": "hq-manager",
+      "order": 18,
+      "level": 2,
+      "keyAttributes": ["organization", "sociability"],
+      "supervisors": ["vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "materials-keeper"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "security-team",
+      "order": 19,
+      "level": 2,
+      "keyAttributes": ["physique", "discipline", "composure"],
+      "supervisors": ["vice-leader"],
+      "requires": { "anyRole": ["active-member", "banner-keeper"], "minRespect": 25, "minDaysInGroup": 180 },
+      "capacity": { "base": 2, "perMembers": 20 }
+    },
+    {
+      "id": "choreo-officer",
+      "order": 20,
+      "level": 2,
+      "keyAttributes": ["craft", "organization"],
+      "supervisors": ["choreo-head", "vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "banner-painter", "flag-waver"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": 40 }
+    },
+    {
+      "id": "sector-chant-leader",
+      "order": 21,
+      "level": 2,
+      "keyAttributes": ["voice", "charisma"],
+      "supervisors": ["chief-chant-leader", "vice-leader"],
+      "requires": {
+        "anyRole": ["active-member", "drummer", "flag-waver"],
+        "minRespect": 25,
+        "minDaysInGroup": 180
+      },
+      "capacity": { "base": 1, "perMembers": 50 }
+    },
+
+    {
+      "id": "pezza-keeper",
+      "order": 22,
+      "level": 3,
+      "keyAttributes": ["loyalty", "courage", "reliability"],
+      "supervisors": ["vice-leader", "group-leader"],
+      "requires": {
+        "anyRole": ["security-team", "trip-organizer", "banner-keeper"],
+        "minRespect": 40,
+        "minDaysInGroup": 365
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "treasurer",
+      "order": 23,
+      "level": 3,
+      "keyAttributes": ["moneyManagement", "honesty"],
+      "supervisors": ["group-leader"],
+      "requires": {
+        "anyRole": ["merchandising", "tickets-officer"],
+        "minRespect": 40,
+        "minDaysInGroup": 365
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "choreo-head",
+      "order": 24,
+      "level": 3,
+      "keyAttributes": ["creativity", "leadership"],
+      "supervisors": ["vice-leader", "group-leader"],
+      "requires": { "anyRole": ["choreo-officer"], "minRespect": 40, "minDaysInGroup": 365 },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "recruitment-head",
+      "order": 25,
+      "level": 3,
+      "keyAttributes": ["charisma", "sociability"],
+      "supervisors": ["vice-leader", "group-leader"],
+      "requires": {
+        "anyRole": ["hq-manager", "tickets-officer", "social-media-manager"],
+        "minRespect": 40,
+        "minDaysInGroup": 365
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "external-relations-head",
+      "order": 26,
+      "level": 3,
+      "keyAttributes": ["negotiation", "contacts"],
+      "supervisors": ["group-leader"],
+      "requires": { "anyRole": ["trip-organizer", "security-team"], "minRespect": 40, "minDaysInGroup": 365 },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "institutional-relations-head",
+      "order": 27,
+      "level": 3,
+      "keyAttributes": ["negotiation", "communication", "composure"],
+      "supervisors": ["group-leader"],
+      "requires": {
+        "anyRole": ["tickets-officer", "trip-organizer", "hq-manager"],
+        "minRespect": 40,
+        "minDaysInGroup": 365
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "legal-head",
+      "order": 28,
+      "level": 3,
+      "keyAttributes": ["organization", "contacts"],
+      "supervisors": ["group-leader"],
+      "requires": { "anyRole": ["tickets-officer", "hq-manager"], "minRespect": 40, "minDaysInGroup": 365 },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "section-head",
+      "order": 29,
+      "level": 3,
+      "keyAttributes": ["leadership", "organization"],
+      "supervisors": ["vice-leader", "group-leader"],
+      "requires": {
+        "anyRole": ["hq-manager", "trip-organizer", "security-team"],
+        "minRespect": 40,
+        "minDaysInGroup": 365
+      },
+      "capacity": { "base": 0, "perMembers": 40 }
+    },
+    {
+      "id": "communications-head",
+      "order": 30,
+      "level": 3,
+      "keyAttributes": ["communication", "discretion"],
+      "supervisors": ["group-leader"],
+      "requires": { "anyRole": ["social-media-manager"], "minRespect": 40, "minDaysInGroup": 365 },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+
+    {
+      "id": "board-member",
+      "order": 31,
+      "level": 4,
+      "keyAttributes": ["leadership", "discipline"],
+      "supervisors": ["group-leader"],
+      "requires": {
+        "anyRole": [
+          "pezza-keeper",
+          "treasurer",
+          "choreo-head",
+          "recruitment-head",
+          "external-relations-head",
+          "institutional-relations-head",
+          "legal-head",
+          "section-head",
+          "communications-head"
+        ],
+        "minRespect": 55,
+        "minDaysInGroup": 730
+      },
+      "capacity": { "base": 3, "perMembers": 25 }
+    },
+    {
+      "id": "chief-chant-leader",
+      "order": 32,
+      "level": 4,
+      "keyAttributes": ["voice", "charisma", "leadership"],
+      "supervisors": ["group-leader"],
+      "requires": {
+        "anyRole": ["sector-chant-leader", "board-member"],
+        "minRespect": 55,
+        "minDaysInGroup": 730
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "vice-leader",
+      "order": 33,
+      "level": 4,
+      "keyAttributes": ["leadership", "organization"],
+      "supervisors": ["group-leader"],
+      "requires": { "anyRole": ["board-member"], "minRespect": 60, "minDaysInGroup": 730 },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+
+    {
+      "id": "group-leader",
+      "order": 34,
+      "level": 5,
+      "keyAttributes": ["leadership", "charisma"],
+      "requires": {
+        "anyRole": ["vice-leader", "board-member", "chief-chant-leader"],
+        "minRespect": 70,
+        "minDaysInGroup": 1095
+      },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "curva-spokesperson",
+      "order": 35,
+      "level": 5,
+      "keyAttributes": ["negotiation", "charisma"],
+      "requires": { "anyRole": ["group-leader"], "minRespect": 80 },
+      "capacity": { "base": 1, "perMembers": null }
+    },
+    {
+      "id": "capo-ultras",
+      "order": 36,
+      "level": 5,
+      "keyAttributes": ["leadership", "charisma", "negotiation", "courage"],
+      "requires": { "anyRole": ["group-leader", "curva-spokesperson"], "minRespect": 90 },
+      "capacity": { "base": 1, "perMembers": null }
+    }
+  ]
+}

@@ -1,0 +1,1028 @@
+{
+  "events": [
+    {
+      "id": "ticket-price-hike",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "level",
+          "max": 1
+        },
+        {
+          "type": "month",
+          "months": [8, 9, 10, 11, 1, 2]
+        }
+      ],
+      "choices": [
+        {
+          "id": "sign",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 3
+            },
+            {
+              "type": "flag",
+              "key": "signed-ticket-protest",
+              "op": "set"
+            },
+            {
+              "type": "message",
+              "key": "event.ticket-price-hike.outcome.sign"
+            }
+          ]
+        },
+        {
+          "id": "boycott",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.ticket-price-hike.outcome.boycott"
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -8
+            },
+            {
+              "type": "message",
+              "key": "event.ticket-price-hike.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "letter",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "composure"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ticket-price-hike.outcome.letterOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.ticket-price-hike.outcome.letterBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "accept"
+    },
+    {
+      "id": "unofficial-scarves",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "buy",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.unofficial-scarves.outcome.buyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.unofficial-scarves.outcome.buyBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "official",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 35
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -35
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "passion",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.unofficial-scarves.outcome.official"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.unofficial-scarves.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "banner-collection",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "level",
+          "max": 2
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "give20",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "treasury",
+              "delta": 20
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.banner-collection.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "give5",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 5
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -5
+            },
+            {
+              "type": "treasury",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.banner-collection.outcome.give5"
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.banner-collection.outcome.none"
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.banner-collection.outcome.work"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "give5"
+    },
+    {
+      "id": "club-new-sponsor",
+      "weight": 4,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 9]
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "indifferent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.club-new-sponsor.outcome.indifferent"
+            }
+          ]
+        },
+        {
+          "id": "comment",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "charisma"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-new-sponsor.outcome.commentOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-new-sponsor.outcome.commentBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "joke",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.club-new-sponsor.outcome.joke"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "indifferent"
+    },
+    {
+      "id": "coach-under-fire",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 7
+        },
+        {
+          "type": "level",
+          "max": 2
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "choices": [
+        {
+          "id": "protest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.coach-under-fire.outcome.protestWin"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.coach-under-fire.outcome.protestLose"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["charisma", "communication"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "charisma",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.coach-under-fire.outcome.supportOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.coach-under-fire.outcome.supportBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.coach-under-fire.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "ticket-tout",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "seasonTicket",
+          "value": false
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "buy",
+          "riskHint": "high",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -45
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ticket-tout.outcome.buyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -4
+                    },
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ticket-tout.outcome.buyBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.ticket-tout.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "found-wallet",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "return",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "attribute",
+              "key": "honesty",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.found-wallet.outcome.return"
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "money",
+              "delta": 40
+            },
+            {
+              "type": "attribute",
+              "key": "honesty",
+              "delta": -1
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.found-wallet.outcome.keepSeen"
+                    }
+                  ]
+                },
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.found-wallet.outcome.keepOk"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "return"
+    },
+    {
+      "id": "fare-dodger",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 50
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -50
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.fare-dodger.outcome.pay"
+            }
+          ]
+        },
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "communication"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "message",
+                  "key": "event.fare-dodger.outcome.argueOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "money",
+                  "delta": -50
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.fare-dodger.outcome.argueFail"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "pay"
+    },
+    {
+      "id": "footballer-at-hub",
+      "phase": "evening",
+      "weight": 3,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "month",
+          "months": [8, 9, 12, 1, 5]
+        }
+      ],
+      "choices": [
+        {
+          "id": "chat",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["sociability", "composure"],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 5
+                },
+                {
+                  "type": "practice",
+                  "key": "sociability",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.footballer-at-hub.outcome.chatOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.footballer-at-hub.outcome.chatBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "favour",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.footballer-at-hub.outcome.favourOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.footballer-at-hub.outcome.favourBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "distance",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.footballer-at-hub.outcome.distance"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "distance"
+    },
+    {
+      "id": "tessera-letter",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 0
+        },
+        {
+          "type": "month",
+          "months": [8, 9, 10, 1]
+        }
+      ],
+      "choices": [
+        {
+          "id": "read",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.tessera-letter.outcome.read"
+            }
+          ]
+        },
+        {
+          "id": "skim",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.tessera-letter.outcome.skim"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.tessera-letter.outcome.ignoreBad"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.tessera-letter.outcome.ignoreOk"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skim"
+    }
+  ]
+}

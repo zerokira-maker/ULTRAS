@@ -1,0 +1,767 @@
+{
+  "events": [
+    {
+      "id": "news-win-home",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.win-home",
+          "scope": "local",
+          "toInbox": true
+        }
+      ]
+    },
+    {
+      "id": "news-win-away",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.win-away",
+          "scope": "local",
+          "toInbox": true
+        }
+      ]
+    },
+    {
+      "id": "news-loss-home",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.loss-home",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-loss-away",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.loss-away",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-draw",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["draw"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.draw",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-crowd-full",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win", "draw"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.crowd-full",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-derby-week",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "month",
+          "months": [9, 10, 11, 2, 3, 4]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.derby-week",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-group-banner",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.group-banner",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-group-charity",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [12, 1, 3, 4, 5]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.group-charity",
+          "scope": "local",
+          "toInbox": true
+        }
+      ]
+    },
+    {
+      "id": "news-group-choreo",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win", "draw"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.group-choreo",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-security-meeting",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [8, 9, 1, 2]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.security-meeting",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-police-controls",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.police-controls",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-rain",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [10, 11, 12, 1, 2, 3]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-rain",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-heat",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 9]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-heat",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-season-ticket-campaign",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [6, 7]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.season-ticket-campaign",
+          "scope": "local",
+          "toInbox": true
+        }
+      ]
+    },
+    {
+      "id": "news-coach-pressure",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 7
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.coach-pressure",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-club-finance",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [6, 7, 12]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.club-finance",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-stadium-works",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [6, 7, 8]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.stadium-works",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-transport-strike",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.transport-strike",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-sector-fine",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 25
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.sector-fine",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-discriminatory-fine",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 35
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.discriminatory-fine",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-day-after",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win", "loss"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.day-after",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-fans-protest",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 7
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.fans-protest",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-young-fan-story",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [9, 10, 3, 4]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.young-fan-story",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-twin-fans-visit",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "max": 2
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.twin-fans-visit",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-injury-key-player",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["loss", "draw"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.injury-key-player",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-youth-prospect",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.youth-prospect",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-city-festival",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [5, 6, 9, 10]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.city-festival",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-national-measures",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [1, 2, 9, 10]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.national-measures",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-national-ticketing",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 1]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.national-ticketing",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-fans-solidarity",
+      "phase": "evening",
+      "weight": 1,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "month",
+          "months": [2, 3, 11]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.fans-solidarity",
+          "scope": "national",
+          "important": true
+        }
+      ]
+    },
+    {
+      "id": "news-club-president",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 1]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.club-president",
+          "scope": "local"
+        }
+      ]
+    }
+  ]
+}

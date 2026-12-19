@@ -1,0 +1,148 @@
+/**
+ * Followed-club matchdays from the protagonist's side (career onDayEnd, after
+ * football has played the match): attend or not, ticket, work/study clash,
+ * curva effects (respect, relations, heat, practice), morale by result,
+ * career.lastMatch. M4a/M4b replace the "attend" part with the full matchday
+ * (plan, live chronicle); M5 adds away trips (transport, events).
+ */
+import { agendaOn } from '@/core/agenda';
+import { pushMessage } from '@/core/inbox';
+import type { SimContext } from '@/core/system';
+import type { World } from '@/core/world';
+import type { GameData } from '@/data/loader';
+import type { AttributeKey } from '@/data/schemas/people';
+import { affiliatedGroup } from '@/sim/events/context';
+import { clubDef } from '@/sim/football/defs';
+import { clamp, round1 } from '@/sim/football/math';
+import { findMatch, tierOfClub, type MatchLocation } from '@/sim/football/state';
+import type { Match } from '@/sim/football/types';
+import { practice } from '@/sim/members/growth';
+import { getProtagonist, isInjured } from '@/sim/members/people';
+import { changeRelation } from '@/sim/members/relations';
+import type { Protagonist } from '@/sim/members/types';
+import { matchSlot, rollAbsence } from './job';
+import { refreshLadder } from './level0';
+import type { LastMatch } from './types';
+
+/** Great-circle distance in km between two clubs' cities. */
+export function clubDistanceKm(data: GameData, a: string, b: string): number {
+  const ca = clubDef(data, a);
+  const cb = clubDef(data, b);
+  const rad = Math.PI / 180;
+  const dLat = (cb.lat - ca.lat) * rad;
+  const dLon = (cb.lon - ca.lon) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(ca.lat * rad) * Math.cos(cb.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+export function isHomeMatch(world: World, m: Match): boolean {
+  return m.home === world.followedClubId && !m.neutral;
+}
+
+/** Ticket (+ travel for away matches) cost for the protagonist. 0 with a valid season ticket at home. */
+export function matchCost(world: World, data: GameData, p: Protagonist, m: Match): number {
+  const cfg = data.balance.career.matchTicket;
+  if (isHomeMatch(world, m)) {
+    if (p.career.seasonTicketSeason === world.season) return 0;
+    const tier = tierOfClub(world, data, world.followedClubId);
+    return cfg.homePriceByTier[tier - 1] ?? cfg.homePriceByTier[cfg.homePriceByTier.length - 1] ?? 0;
+  }
+  const other = m.home === world.followedClubId ? m.away : m.home;
+  return Math.round(cfg.awayBase + cfg.awayPerKm * clubDistanceKm(data, world.followedClubId, other));
+}
+
+/** Planned attendance: explicit plan, otherwise home matches for season ticket holders. */
+export function plansToAttend(world: World, p: Protagonist, m: Match): boolean {
+  const planned = p.career.matchPlan[m.id];
+  if (planned !== undefined) return planned;
+  return isHomeMatch(world, m) && p.career.seasonTicketSeason === world.season;
+}
+
+export function matchOutcome(world: World, m: Match): LastMatch['outcome'] | null {
+  const r = m.result;
+  if (!r) return null;
+  if (r.winnerId !== null) return r.winnerId === world.followedClubId ? 'win' : 'loss';
+  const home = m.home === world.followedClubId;
+  const diff = home ? r.home - r.away : r.away - r.home;
+  return diff > 0 ? 'win' : diff < 0 ? 'loss' : 'draw';
+}
+
+/** Today's played match of the followed club, if any. */
+export function todaysFollowedMatch(ctx: SimContext): MatchLocation | null {
+  for (const e of agendaOn(ctx.world, ctx.world.date)) {
+    if (e.kind !== 'match' || !e.refId) continue;
+    const loc = findMatch(ctx.world, e.refId);
+    if (loc?.match.result) return loc;
+  }
+  return null;
+}
+
+export function processFollowedMatch(ctx: SimContext): void {
+  const { world, data } = ctx;
+  const loc = todaysFollowedMatch(ctx);
+  if (!loc) return;
+  const m = loc.match;
+  const outcome = matchOutcome(world, m);
+  if (!outcome) return;
+  const p = getProtagonist(world);
+  const cfg = data.balance.career;
+  const home = isHomeMatch(world, m);
+  let attended = false;
+
+  if (plansToAttend(world, p, m)) {
+    const cost = matchCost(world, data, p, m);
+    if (isInjured(p, world.date) || p.status.daspo) {
+      pushMessage(ctx, {
+        kind: 'info',
+        titleKey: 'inbox.career.missedMatch.title',
+        bodyKey: 'inbox.career.missedMatch.body.unavailable',
+        params: {},
+      });
+    } else if (p.personalMoney < cost) {
+      pushMessage(ctx, {
+        kind: 'info',
+        titleKey: 'inbox.career.missedMatch.title',
+        bodyKey: 'inbox.career.missedMatch.body.money',
+        params: { cost },
+      });
+    } else {
+      attended = true;
+      p.personalMoney -= cost;
+      rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff));
+      attend(ctx, p, home);
+    }
+  }
+  const moraleTable = attended ? cfg.attendance.morale : cfg.attendance.absentMorale;
+  p.status.morale = clamp(p.status.morale + moraleTable[outcome], 0, 100);
+  const opponentId = m.home === world.followedClubId ? m.away : m.home;
+  p.career.lastMatch = { matchId: m.id, date: m.date, home, opponentId, outcome, attended };
+  delete p.career.matchPlan[m.id];
+  refreshLadder(ctx);
+}
+
+function attend(ctx: SimContext, p: Protagonist, home: boolean): void {
+  const { world, data } = ctx;
+  const cfg = data.balance.career;
+  const pos = cfg.standPositions[p.career.standPosition] ?? cfg.standPositions[cfg.defaultStandPosition];
+  if (home) {
+    p.attendance.home += 1;
+    p.attendance.season.home += 1;
+  } else {
+    p.attendance.away += 1;
+    p.attendance.season.away += 1;
+  }
+  p.attendance.career += 1;
+  if (!pos) return;
+  if (pos.inCurva || !home) p.career.curvaMatchesSeason += 1;
+  const respect = pos.respect + (home ? 0 : cfg.attendance.awayRespectBonus);
+  p.status.respect = round1(clamp(p.status.respect + respect, 0, 100));
+  p.status.heat = round1(clamp(p.status.heat + pos.heat, 0, 100));
+  for (const [key, xp] of Object.entries(pos.practice)) practice(data, p, key as AttributeKey, xp ?? 0);
+  const group = affiliatedGroup(world);
+  if (group && pos.relation > 0) {
+    const others = group.memberIds.filter((id) => id !== p.id);
+    const n = ctx.rng.int(cfg.attendance.membersMet.min, cfg.attendance.membersMet.max);
+    for (const id of ctx.rng.shuffle(others).slice(0, n)) changeRelation(world, p.id, id, pos.relation);
+  }
+}

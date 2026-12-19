@@ -19,7 +19,9 @@ describe('sim service continue()', () => {
       store: new FailingAutosaveStore(new UltrasDb('sim-service-failing-autosave')),
     });
     await service.newGame(1);
-    const res = await service.continue();
+    // Events may stop earlier: continue until the first month is closed (autosave due).
+    let res = await service.continue();
+    while (res.snapshot.date < '2026-08-01') res = await service.continue();
     expect(res.autosaveDue).toBe(true);
     expect(res.autosaveFailed).toBe(true);
     expect(res.snapshot.date).toBe('2026-08-01');
@@ -32,7 +34,8 @@ describe('sim service continue()', () => {
       store: new SaveStore(new UltrasDb('sim-service-ok-autosave')),
     });
     await service.newGame(1);
-    const first = await service.continue();
+    let first = await service.continue();
+    while (first.snapshot.date < '2026-08-01') first = await service.continue();
     expect(first.autosaveDue).toBe(true);
     expect(first.autosaveFailed).toBe(false);
     await service.dispatch({ type: 'updateSettings', settings: { autosave: 'off' } });

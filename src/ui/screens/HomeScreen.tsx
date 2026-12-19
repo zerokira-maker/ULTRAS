@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
+import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { MatchPlanList } from './MatchPlanList';
 import { formatCurrency, formatDate, formatSeason, formatShortDate } from '../format';
 import { stopReasonLabel, useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -11,7 +13,10 @@ export function HomeScreen() {
   const language = useLanguage();
   const snapshot = useGameStore((s) => s.snapshot);
   const lastContinue = useGameStore((s) => s.lastContinue);
+  const tasks = useSimQuery((c) => c.getTasks(), [snapshot]);
+  const news = useSimQuery((c) => c.getNews(3), [snapshot]);
   if (!snapshot) return null;
+  const pending = snapshot.inbox.filter((m) => m.kind === 'decision' && m.resolved !== true);
   const recent = snapshot.inbox.slice(0, 5);
 
   return (
@@ -22,9 +27,73 @@ export function HomeScreen() {
       </div>
       <div className={styles.grid}>
         <div className={styles.panel}>
+          <h2>{t('homeExt.pendingDecisions')}</h2>
+          {pending.length === 0 ? (
+            <p className={styles.dim}>{t('homeExt.noDecisions')}</p>
+          ) : (
+            <ul className={styles.list} data-testid="pending-decisions">
+              {pending.map((m) => (
+                <li key={m.id}>
+                  <FocusButton variant="nav" onPress={() => uiStore.getState().openMessage(m.id)}>
+                    {t(m.titleKey, m.params)}
+                  </FocusButton>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className={styles.panel}>
+          <h2>{t('homeExt.upcomingMatches')}</h2>
+          <MatchPlanList limit={3} />
+        </div>
+        <div className={styles.panel}>
+          <h2>{t('homeExt.openTasks')}</h2>
+          {!tasks.data || tasks.data.active.length === 0 ? (
+            <p className={styles.dim}>{t('homeExt.noTasks')}</p>
+          ) : (
+            <ul className={styles.list} data-testid="open-tasks">
+              {tasks.data.active.map((task) => {
+                const message = snapshot.inbox.find((m) => m.refId === task.id && m.kind === 'task');
+                return (
+                  <li key={task.id}>
+                    <FocusButton
+                      variant="nav"
+                      disabled={!message}
+                      onPress={() => message && uiStore.getState().openMessage(message.id)}
+                    >
+                      {t(task.titleKey, task.params)} · {t('homeExt.due', { date: formatShortDate(task.dueOn, language) })}
+                    </FocusButton>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+        <div className={styles.panel}>
+          <h2>{t('homeExt.latestNews')}</h2>
+          {!news.data || news.data.length === 0 ? (
+            <p className={styles.dim}>{t('newsScreen.empty')}</p>
+          ) : (
+            <ul className={styles.list}>
+              {news.data.map((n) => (
+                <li key={n.id}>
+                  {formatShortDate(n.date, language)} · {t(n.titleKey, n.params)}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className={styles.actions}>
+            <FocusButton onPress={() => uiStore.getState().setScreen('news')}>{t('homeExt.allNews')}</FocusButton>
+          </div>
+        </div>
+        <div className={styles.panel}>
           <p className={styles.big}>{formatDate(snapshot.date, language)}</p>
           <p>{t('app.treasury', { amount: formatCurrency(snapshot.treasury, language) })}</p>
           <p>{t('app.unread', { count: snapshot.unreadCount })}</p>
+          <p>
+            {snapshot.protagonist.name} · {t(`role.${snapshot.protagonist.roleId ?? 'occasional-fan'}.name`)}
+          </p>
+          <p>{t('homeExt.personalMoney', { amount: formatCurrency(snapshot.protagonist.personalMoney, language) })}</p>
         </div>
         <div className={styles.panel}>
           <h2>{t('home.lastStop')}</h2>

@@ -1,0 +1,137 @@
+{
+  "protagonist": {
+    "defaultAge": 19,
+    "age": { "min": 16, "max": 50 },
+    "startingMoney": 300,
+    "startingRespect": 2,
+    "startingMorale": 60,
+    "startingCondition": 100,
+    "attributes": { "mean": 8, "stdev": 2.5 },
+    "hidden": { "mean": 11, "stdev": 3 },
+    "defaultOccupation": "student",
+    "defaultIdeology": { "axis": "apolitical", "intensity": 10 },
+    "personalLife": { "partnerSatisfaction": 60, "familyPressure": 20 }
+  },
+  "familyPressureAvailabilityFactor": 0.25,
+  "occupations": {
+    "student": {
+      "salary": { "min": 120, "max": 250 },
+      "monthlyExpenses": 40,
+      "availability": { "weekend": 95, "midweekEvening": 80, "midweekDay": 45 },
+      "startingStanding": 70,
+      "absencePenalty": 4,
+      "standingRecoveryPerMonth": 3,
+      "firedBelow": 0,
+      "afterFired": null,
+      "ageRange": { "min": 16, "max": 30 }
+    },
+    "worker": {
+      "salary": { "min": 1100, "max": 1600 },
+      "monthlyExpenses": 950,
+      "availability": { "weekend": 85, "midweekEvening": 70, "midweekDay": 10 },
+      "startingStanding": 65,
+      "absencePenalty": 12,
+      "standingRecoveryPerMonth": 4,
+      "firedBelow": 15,
+      "afterFired": "unemployed",
+      "ageRange": { "min": 18, "max": 50 }
+    },
+    "shift-worker": {
+      "salary": { "min": 1200, "max": 1700 },
+      "monthlyExpenses": 950,
+      "availability": { "weekend": 55, "midweekEvening": 55, "midweekDay": 45 },
+      "startingStanding": 65,
+      "absencePenalty": 14,
+      "standingRecoveryPerMonth": 4,
+      "firedBelow": 15,
+      "afterFired": "unemployed",
+      "ageRange": { "min": 18, "max": 50 }
+    },
+    "self-employed": {
+      "salary": { "min": 800, "max": 2200 },
+      "monthlyExpenses": 1050,
+      "availability": { "weekend": 80, "midweekEvening": 65, "midweekDay": 35 },
+      "startingStanding": 60,
+      "absencePenalty": 8,
+      "standingRecoveryPerMonth": 3,
+      "firedBelow": 0,
+      "afterFired": null,
+      "ageRange": { "min": 20, "max": 50 }
+    },
+    "unemployed": {
+      "salary": { "min": 0, "max": 0 },
+      "monthlyExpenses": 60,
+      "availability": { "weekend": 100, "midweekEvening": 100, "midweekDay": 100 },
+      "startingStanding": 50,
+      "absencePenalty": 0,
+      "standingRecoveryPerMonth": 0,
+      "firedBelow": 0,
+      "afterFired": null,
+      "ageRange": { "min": 16, "max": 50 }
+    }
+  },
+  "candidacy": {
+    "weights": { "respect": 0.3, "attributes": 0.35, "seniority": 0.1, "relation": 0.15, "attendance": 0.1 },
+    "seniorityCapYears": 10,
+    "attendanceCap": 19,
+    "thresholdByLevel": [0, 28, 45, 55, 65, 75],
+    "noise": 5,
+    "evaluationDelayDays": 3,
+    "reapplyCooldownDays": 30,
+    "maxApplicableLevel": 1
+  },
+  "level0": {
+    "curvaFanMinCurvaMatches": 3,
+    "sympathizerMinHubVisits": 4,
+    "sympathizerMinContactRelation": 15
+  },
+  "seasonTicket": { "priceByTier": [380, 220, 130], "months": [6, 7, 8] },
+  "matchTicket": { "homePriceByTier": [25, 18, 12], "awayBase": 15, "awayPerKm": 0.12 },
+  "standPositions": {
+    "other-sector": { "inCurva": false, "respect": 0, "relation": 0, "heat": 0, "practice": {} },
+    "curva-side": {
+      "inCurva": true,
+      "respect": 0.3,
+      "relation": 0.5,
+      "heat": 0,
+      "practice": { "voice": 3, "chantKnowledge": 4, "stamina": 2 }
+    },
+    "curva-core": {
+      "inCurva": true,
+      "respect": 0.6,
+      "relation": 1.5,
+      "heat": 0.3,
+      "practice": { "voice": 5, "chantKnowledge": 6, "stamina": 4, "passion": 2 }
+    }
+  },
+  "defaultStandPosition": "other-sector",
+  "attendance": {
+    "awayRespectBonus": 1,
+    "membersMet": { "min": 1, "max": 3 },
+    "morale": { "win": 6, "draw": 0, "loss": -6 },
+    "absentMorale": { "win": 2, "draw": 0, "loss": -2 }
+  },
+  "hub": {
+    "cost": 5,
+    "membersMet": { "min": 1, "max": 3 },
+    "relationGain": { "min": 1, "max": 3 },
+    "practice": { "sociability": 4, "chantKnowledge": 1 }
+  },
+  "tasks": {
+    "assignChancePerDay": 0.12,
+    "maxActive": 1,
+    "ignoredPenalty": { "respect": -3, "relation": -8 },
+    "declinePenalty": { "respect": -1, "relation": -4 },
+    "historyLimit": 20
+  },
+  "growth": {
+    "xpPerPoint": { "base": 40, "perPoint": 6 },
+    "ageFactors": [
+      { "maxAge": 21, "factor": 1.4 },
+      { "maxAge": 29, "factor": 1 },
+      { "maxAge": 39, "factor": 0.6 },
+      { "maxAge": 120, "factor": 0.3 }
+    ],
+    "dutyPracticePerWeek": 3
+  }
+}

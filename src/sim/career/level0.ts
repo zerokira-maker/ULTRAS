@@ -1,0 +1,127 @@
+/**
+ * Level 0 (sez. 9.1): the protagonist controls only himself. Actions (commands):
+ * season ticket, where to stand, which matches to attend, visits to the hub.
+ * The level 0 ladder is automatic (refreshLadder), never by candidacy:
+ *   occasional-fan -> season-ticket-holder (valid season ticket)
+ *   -> curva-fan (career.level0.curvaFanMinCurvaMatches matches in curva this season)
+ *   -> sympathizer (curva-fan + sympathizerMinHubVisits hub visits + relation with
+ *      the best contact >= sympathizerMinContactRelation)
+ * The ladder only raises the role (except an expired season ticket, at season end).
+ * From sympathizer the protagonist applies for card-holder (promotion.ts).
+ */
+import type { CommandResult } from '@/core/commands';
+import type { SimContext } from '@/core/system';
+import type { World } from '@/core/world';
+import type { GameData } from '@/data/loader';
+import { ROLE } from '@/data/schemas/content';
+import { affiliatedGroup } from '@/sim/events/context';
+import { findMatch, tierOfClub } from '@/sim/football/state';
+import { bestContact } from '@/sim/group/queries';
+import { practice } from '@/sim/members/growth';
+import { getProtagonist } from '@/sim/members/people';
+import { changeRelation, getRelation } from '@/sim/members/relations';
+import type { AttributeKey } from '@/data/schemas/people';
+import { grantProtagonistRole } from './promotion';
+import { memberLevel } from './roles';
+
+const LADDER = [ROLE.occasionalFan, ROLE.seasonTicketHolder, ROLE.curvaFan, ROLE.sympathizer] as const;
+
+function ladderRank(roles: string[]): number {
+  return roles.reduce((max, r) => Math.max(max, LADDER.indexOf(r as (typeof LADDER)[number])), 0);
+}
+
+/** Highest level 0 role the protagonist currently qualifies for. */
+export function ladderTarget(world: World, data: GameData): string {
+  const p = getProtagonist(world);
+  const cfg = data.balance.career.level0;
+  const curva = p.career.curvaMatchesSeason >= cfg.curvaFanMinCurvaMatches;
+  if (curva) {
+    const group = affiliatedGroup(world);
+    const contact = group ? bestContact(world, group, p.id) : null;
+    const rel = contact ? getRelation(world, p.id, contact) : -100;
+    if (p.career.hubVisits.career >= cfg.sympathizerMinHubVisits && rel >= cfg.sympathizerMinContactRelation)
+      return ROLE.sympathizer;
+    return ROLE.curvaFan;
+  }
+  return p.career.seasonTicketSeason === world.season ? ROLE.seasonTicketHolder : ROLE.occasionalFan;
+}
+
+/** Raises the level 0 role when earned. Returns true if it changed. */
+export function refreshLadder(ctx: SimContext): boolean {
+  const p = getProtagonist(ctx.world);
+  if (memberLevel(ctx.data, p) >= 1) return false;
+  const target = ladderTarget(ctx.world, ctx.data);
+  if (LADDER.indexOf(target as (typeof LADDER)[number]) <= ladderRank(p.roles)) return false;
+  return grantProtagonistRole(ctx, target, 'ladder');
+}
+
+/* ---------------------------------------------------------------- actions */
+
+/** Season covered by a ticket bought today: months before the season start buy the next one. */
+export function seasonTicketTarget(world: World, data: GameData): number {
+  const { seasonStart } = data.balance.time;
+  return Number(world.date.slice(5, 7)) < seasonStart.month ? world.season + 1 : world.season;
+}
+
+export function seasonTicketPrice(world: World, data: GameData): number {
+  const prices = data.balance.career.seasonTicket.priceByTier;
+  const tier = tierOfClub(world, data, world.followedClubId);
+  return prices[tier - 1] ?? prices[prices.length - 1] ?? 0;
+}
+
+export function buySeasonTicket(ctx: SimContext): CommandResult {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  const cfg = data.balance.career.seasonTicket;
+  if (!cfg.months.includes(Number(world.date.slice(5, 7))))
+    return { ok: false, errorKey: 'error.career.seasonTicketClosed' };
+  const target = seasonTicketTarget(world, data);
+  if (p.career.seasonTicketSeason === target)
+    return { ok: false, errorKey: 'error.career.seasonTicketOwned' };
+  const price = seasonTicketPrice(world, data);
+  if (p.personalMoney < price) return { ok: false, errorKey: 'error.career.money' };
+  p.personalMoney -= price;
+  p.career.seasonTicketSeason = target;
+  refreshLadder(ctx);
+  return { ok: true };
+}
+
+export function setStandPosition(ctx: SimContext, position: string): CommandResult {
+  if (!(position in ctx.data.balance.career.standPositions))
+    return { ok: false, errorKey: 'error.career.unknownPosition' };
+  getProtagonist(ctx.world).career.standPosition = position;
+  return { ok: true };
+}
+
+export function planMatch(ctx: SimContext, matchId: string, attend: boolean): CommandResult {
+  const { world } = ctx;
+  const loc = findMatch(world, matchId);
+  const m = loc?.match;
+  if (!m || (m.home !== world.followedClubId && m.away !== world.followedClubId))
+    return { ok: false, errorKey: 'error.career.unknownMatch' };
+  if (m.result !== null || m.date < world.date) return { ok: false, errorKey: 'error.career.matchPlayed' };
+  getProtagonist(world).career.matchPlan[matchId] = attend;
+  return { ok: true };
+}
+
+/** One visit per day: relation with 1-3 members met, sociability practice. */
+export function visitHub(ctx: SimContext): CommandResult {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  const cfg = data.balance.career.hub;
+  const group = affiliatedGroup(world);
+  if (!group || !group.hq) return { ok: false, errorKey: 'error.career.noHub' };
+  if (p.career.hubVisits.lastOn === world.date) return { ok: false, errorKey: 'error.career.hubVisited' };
+  if (p.personalMoney < cfg.cost) return { ok: false, errorKey: 'error.career.money' };
+  p.personalMoney -= cfg.cost;
+  p.career.hubVisits.season += 1;
+  p.career.hubVisits.career += 1;
+  p.career.hubVisits.lastOn = world.date;
+  const others = group.memberIds.filter((id) => id !== p.id);
+  const met = ctx.rng.shuffle(others).slice(0, ctx.rng.int(cfg.membersMet.min, cfg.membersMet.max));
+  for (const id of met)
+    changeRelation(world, p.id, id, ctx.rng.range(cfg.relationGain.min, cfg.relationGain.max));
+  for (const [key, xp] of Object.entries(cfg.practice)) practice(data, p, key as AttributeKey, xp ?? 0);
+  refreshLadder(ctx);
+  return { ok: true };
+}

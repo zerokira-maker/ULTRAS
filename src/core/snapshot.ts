@@ -12,6 +12,9 @@ import { isPendingDecision } from './inbox';
 import type { AgendaEntry, GameSettings, InboxMessage, World } from './world';
 import type { GameData } from '@/data/loader';
 import { clubRef, type ClubRef } from '@/sim/football/views';
+import { memberLevel } from '@/sim/career/roles';
+import type { Gender } from '@/data/schemas/people';
+import { getProtagonist } from '@/sim/members/people';
 
 const AGENDA_PREVIEW = 10;
 
@@ -34,6 +37,18 @@ export interface Snapshot {
   settings: GameSettings;
   /** The protagonist's club (UI accent color = colors[0], sez. 26). */
   followedClub: ClubRef;
+  /** Top bar summary. Full profile: worker getProtagonist(). */
+  protagonist: {
+    id: string;
+    name: string;
+    gender: Gender;
+    /** Primary role id (i18n role.<id>.name). */
+    roleId: string | null;
+    level: number;
+    personalMoney: number;
+    respect: number;
+    activeTasks: number;
+  };
 }
 
 export function buildSnapshot(world: World, data: GameData): Snapshot {
@@ -60,5 +75,20 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
       autosave: world.settings.autosave,
     },
     followedClub: clubRef(data, world.followedClubId),
+    protagonist: protagonistSummary(world, data),
+  };
+}
+
+function protagonistSummary(world: World, data: GameData): Snapshot['protagonist'] {
+  const p = getProtagonist(world);
+  return {
+    id: p.id,
+    name: `${p.firstName} ${p.lastName}`,
+    gender: p.gender,
+    roleId: p.roles[0] ?? null,
+    level: memberLevel(data, p),
+    personalMoney: p.personalMoney,
+    respect: Math.round(p.status.respect),
+    activeTasks: p.career.tasks.length,
   };
 }

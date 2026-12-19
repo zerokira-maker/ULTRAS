@@ -38,31 +38,48 @@ const uint32 = z.number().int().min(0).max(0xffffffff);
  * Structural check of the engine fields after migration. Loose: unknown fields
  * are kept. Domain phases may add checks for their own top-level fields.
  */
-const worldCoreSchema = z.looseObject({
-  seed: uint32,
-  rngState: z.tuple([uint32, uint32, uint32, uint32]),
-  date: gameDateSchema,
-  season: z.number().int(),
-  nextId: z.number().int().min(1),
-  treasury: z.number(),
-  inbox: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
-  agenda: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
-  settings: z.looseObject({
-    interrupts: z.record(z.enum(INTERRUPT_REASONS), z.boolean()),
-    autosave: autosaveFrequencySchema,
-  }),
-  // v2 (M1): football world.
-  followedClubId: z.string().min(1),
-  clubs: z.record(z.string(), z.looseObject({ id: z.string(), leagueId: z.string(), strength: z.number() })),
-  footballers: z.record(z.string(), z.looseObject({ id: z.string(), clubId: z.string() })),
-  football: z.looseObject({
+const worldCoreSchema = z
+  .looseObject({
+    seed: uint32,
+    rngState: z.tuple([uint32, uint32, uint32, uint32]),
+    date: gameDateSchema,
     season: z.number().int(),
-    leagues: z.array(z.looseObject({ leagueId: z.string(), tables: z.array(z.unknown()) })),
-    cup: z.looseObject({ rounds: z.array(z.unknown()) }),
-    playoffs: z.array(z.unknown()),
-    history: z.array(z.unknown()),
-  }),
-});
+    nextId: z.number().int().min(1),
+    treasury: z.number(),
+    inbox: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
+    agenda: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
+    settings: z.looseObject({
+      interrupts: z.record(z.enum(INTERRUPT_REASONS), z.boolean()),
+      autosave: autosaveFrequencySchema,
+    }),
+    // v2 (M1): football world.
+    followedClubId: z.string().min(1),
+    clubs: z.record(
+      z.string(),
+      z.looseObject({ id: z.string(), leagueId: z.string(), strength: z.number() }),
+    ),
+    footballers: z.record(z.string(), z.looseObject({ id: z.string(), clubId: z.string() })),
+    football: z.looseObject({
+      season: z.number().int(),
+      leagues: z.array(z.looseObject({ leagueId: z.string(), tables: z.array(z.unknown()) })),
+      cup: z.looseObject({ rounds: z.array(z.unknown()) }),
+      playoffs: z.array(z.unknown()),
+      history: z.array(z.unknown()),
+    }),
+    // v3 (M2): people, news, flags, events, text memory.
+    members: z.record(z.string(), z.looseObject({ id: z.string(), roles: z.array(z.string()) })),
+    protagonistId: z.string().min(1),
+    groups: z.record(z.string(), z.looseObject({ id: z.string(), memberIds: z.array(z.string()) })),
+    news: z.array(z.looseObject({ id: z.string(), date: gameDateSchema })),
+    flags: z.record(z.string(), z.number()),
+    events: z.looseObject({
+      history: z.record(z.string(), z.unknown()),
+      pending: z.array(z.unknown()),
+      scheduled: z.array(z.unknown()),
+    }),
+    textMemory: z.record(z.string(), z.array(z.number())),
+  })
+  .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' });
 
 export function createSaveFile(world: World): SaveFile {
   return { format: SAVE_FORMAT, version: CURRENT_SAVE_VERSION, world };

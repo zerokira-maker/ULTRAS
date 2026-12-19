@@ -217,6 +217,8 @@ export const namePoolSchema = z.object({
   weight: z.number().positive(),
   given: z.array(z.string().min(1)).min(10),
   family: z.array(z.string().min(1)).min(10),
+  /** Female given names (M2: members and protagonist). Pools without it fall back to the IT pool. */
+  givenFemale: z.array(z.string().min(1)).min(10).optional(),
 });
 
 export const namesFileSchema = z.array(namePoolSchema).min(1);

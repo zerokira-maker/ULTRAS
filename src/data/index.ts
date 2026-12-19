@@ -2,28 +2,52 @@ import timeBalance from './balance/time.json';
 import economyBalance from './balance/economy.json';
 import inboxBalance from './balance/inbox.json';
 import footballBalance from './balance/football.json';
+import careerBalance from './balance/career.json';
+import membersBalance from './balance/members.json';
+import eventsBalance from './balance/events.json';
+import textBalance from './balance/text.json';
+import ideologyBalance from './balance/ideology.json';
+import groups from './world/groups.json';
+import roles from './content/roles.json';
+import textIt from '@/i18n/it.json';
 import leagues from './world/leagues.json';
 import clubs from './world/clubs.json';
 import namesIt from './names/it.json';
 import namesForeign from './names/foreign.json';
 import { loadGameData, type GameData, type RawGameData } from './loader';
 
-/** Every JSON data file, unvalidated. Add new files here (and in loader.ts). */
+/** Content folders: every JSON file is picked up automatically (no code needed to add one). */
+const eventFiles = import.meta.glob('./events/*.json', { eager: true, import: 'default' });
+const taskFiles = import.meta.glob('./tasks/*.json', { eager: true, import: 'default' });
+
+/** Every JSON data file, unvalidated. Add new single files here (and in loader.ts). */
 export const rawGameData: RawGameData = {
   balance: {
     time: timeBalance,
     economy: economyBalance,
     inbox: inboxBalance,
     football: footballBalance,
+    career: careerBalance,
+    members: membersBalance,
+    events: eventsBalance,
+    text: textBalance,
+    ideology: ideologyBalance,
   },
   world: {
     leagues,
     clubs,
+    groups,
   },
   names: {
     it: namesIt,
     foreign: namesForeign,
   },
+  content: {
+    roles,
+  },
+  events: eventFiles,
+  tasks: taskFiles,
+  text: { it: textIt },
 };
 
 let cached: GameData | null = null;

@@ -2,6 +2,9 @@
  * i18next setup. Italian is the source language (sez. 26.1); English mirrors
  * the same keys (enforced by tests/i18n.test.ts).
  * Interpolation uses single braces, as in CLAUDE.md templates: "{member}".
+ * Simulation texts (core/text.ts): params.context = 'm' | 'f' selects key_f,
+ * params.count selects plurals, "{friend_g, gender(m: il tuo amico; f: la tua amica)}"
+ * agrees a secondary person (formatter below), "$t(role.{roleId}.name)" nests content names.
  */
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -17,6 +20,17 @@ export const resources = {
   en: { translation: en },
 } as const;
 
+/** `gender` formatter: picks the option named by the value ('m' / 'f'), default 'm'. */
+export function registerFormatters(instance: typeof i18next): void {
+  instance.services.formatter?.add(
+    'gender',
+    (value: unknown, _lng: string | undefined, options: Record<string, unknown>) => {
+      const pick = options[String(value)] ?? options.m ?? '';
+      return String(pick);
+    },
+  );
+}
+
 export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<typeof i18next> {
   await i18next.use(initReactI18next).init({
     resources,
@@ -25,6 +39,7 @@ export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<t
     interpolation: { prefix: '{', suffix: '}', escapeValue: false },
     returnNull: false,
   });
+  registerFormatters(i18next);
   return i18next;
 }
 

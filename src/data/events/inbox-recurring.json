@@ -1,0 +1,485 @@
+{
+  "events": [
+    {
+      "id": "msg-matchday-reminder",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ]
+    },
+    {
+      "id": "msg-away-reminder",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ]
+    },
+    {
+      "id": "msg-hub-opening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "weekday",
+          "days": [2, 3, 4]
+        },
+        {
+          "type": "level",
+          "min": 0
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact"
+        }
+      }
+    },
+    {
+      "id": "msg-group-chat-photos",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "stat",
+          "key": "attendanceSeason",
+          "min": 2
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      }
+    },
+    {
+      "id": "msg-supervisor-note",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "actors": {
+        "supervisor": {
+          "pick": "supervisor"
+        }
+      },
+      "subject": "supervisor"
+    },
+    {
+      "id": "msg-group-assembly",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "weekday",
+          "days": [3, 4]
+        },
+        {
+          "type": "level",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "id": "msg-membership-open",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 9]
+        },
+        {
+          "type": "level",
+          "max": 0
+        },
+        {
+          "type": "role",
+          "roles": ["sympathizer"]
+        }
+      ]
+    },
+    {
+      "id": "msg-season-ticket-reminder",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 100,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [6, 7, 8]
+        },
+        {
+          "type": "seasonTicket",
+          "value": false
+        }
+      ]
+    },
+    {
+      "id": "msg-transfer-rumour",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 1]
+        }
+      ]
+    },
+    {
+      "id": "msg-friend-invitation",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "max": 2
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact",
+          "minRelation": 10
+        }
+      }
+    },
+    {
+      "id": "msg-newsletter-club",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 9, 1, 2]
+        }
+      ]
+    },
+    {
+      "id": "msg-group-news-weekly",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [
+        {
+          "type": "weekday",
+          "days": [1]
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-old-member-greeting",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "stat",
+          "key": "hubVisitsSeason",
+          "min": 4
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder"
+    },
+    {
+      "id": "msg-sector-rules",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-cold-weather-tip",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [11, 12, 1, 2]
+        }
+      ]
+    },
+    {
+      "id": "msg-summer-pause",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [6, 7]
+        }
+      ]
+    },
+    {
+      "id": "msg-midweek-tip",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "weekday",
+          "days": [2, 3]
+        },
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "msg-after-win",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-after-loss",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-after-draw",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["draw"],
+          "withinDays": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-material-low",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "stat",
+          "key": "treasury",
+          "max": 600
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      }
+    },
+    {
+      "id": "msg-family-lunch",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "stat",
+          "key": "familyPressure",
+          "min": 20
+        },
+        {
+          "type": "weekday",
+          "days": [4, 5]
+        }
+      ]
+    },
+    {
+      "id": "msg-work-deadline",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "occupation",
+          "kinds": ["worker", "shift-worker", "self-employed"]
+        }
+      ]
+    },
+    {
+      "id": "msg-exam-deadline",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "occupation",
+          "kinds": ["student"]
+        },
+        {
+          "type": "month",
+          "months": [1, 5, 6, 9]
+        }
+      ]
+    },
+    {
+      "id": "msg-weather-alert",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [10, 11, 12, 1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "msg-police-notice",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "id": "msg-coach-statement",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["draw", "win"],
+          "withinDays": 2
+        }
+      ]
+    },
+    {
+      "id": "msg-friend-in-trouble",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "level",
+          "max": 2
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact",
+          "minRelation": 15
+        }
+      }
+    },
+    {
+      "id": "msg-neighbourhood-notice",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [5, 6, 9, 10]
+        },
+        {
+          "type": "level",
+          "min": 0
+        }
+      ]
+    },
+    {
+      "id": "msg-protagonist-anniversary",
+      "weight": 100,
+      "repeatable": true,
+      "cooldownDays": 3000,
+      "conditions": [
+        {
+          "type": "daysPlayed",
+          "min": 360,
+          "max": 380
+        }
+      ]
+    }
+  ]
+}

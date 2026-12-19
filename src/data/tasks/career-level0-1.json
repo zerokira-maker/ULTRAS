@@ -1,0 +1,1962 @@
+{
+  "tasks": [
+    {
+      "id": "save-the-spot",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "assigner": "contact",
+      "durationDays": {
+        "min": 2,
+        "max": 4
+      },
+      "cooldownDays": 45,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "approaches": [
+        {
+          "id": "early",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "determination",
+              "discipline"
+            ],
+            "difficulty": 8
+          },
+          "practice": {
+            "determination": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "friends",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability",
+              "negotiation"
+            ],
+            "difficulty": 10
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bag-of-flags",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "assigner": "contact",
+      "durationDays": {
+        "min": 2,
+        "max": 5
+      },
+      "cooldownDays": 40,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "approaches": [
+        {
+          "id": "careful",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "reliability",
+              "discipline"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "discipline": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "bus",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability",
+              "organization"
+            ],
+            "difficulty": 10
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paint-hub-sign",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "assigner": "contact",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "approaches": [
+        {
+          "id": "steady",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "craft",
+              "creativity"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "craft": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "quick",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "craft",
+              "determination"
+            ],
+            "difficulty": 11
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raffle-tickets",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "assigner": "contact",
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "approaches": [
+        {
+          "id": "friends",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "sociability",
+              "communication"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "sociability": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "treasury",
+              "delta": 20
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": 8
+            }
+          ]
+        },
+        {
+          "id": "stadium",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability",
+              "courage"
+            ],
+            "difficulty": 11
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "treasury",
+              "delta": 20
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "treasury",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learn-a-chant",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "assigner": "contact",
+      "durationDays": {
+        "min": 3,
+        "max": 5
+      },
+      "cooldownDays": 35,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "approaches": [
+        {
+          "id": "repeat",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "chantKnowledge",
+              "voice"
+            ],
+            "difficulty": 8
+          },
+          "practice": {
+            "chantKnowledge": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "hub",
+          "riskHint": "low",
+          "cost": 5,
+          "check": {
+            "attributes": [
+              "voice",
+              "sociability"
+            ],
+            "difficulty": 8
+          },
+          "practice": {
+            "voice": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "voice",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renewal-reminder",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 4,
+        "max": 7
+      },
+      "cooldownDays": 90,
+      "roles": [
+        "card-holder",
+        "active-member"
+      ],
+      "approaches": [
+        {
+          "id": "call",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "communication",
+              "sociability"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "treasury",
+              "delta": 30
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": 10
+            }
+          ]
+        },
+        {
+          "id": "hub",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "reliability"
+            ],
+            "difficulty": 9
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "treasury",
+              "delta": 20
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "treasury",
+              "delta": 5
+            }
+          ]
+        },
+        {
+          "id": "personal",
+          "riskHint": "medium",
+          "cost": 5,
+          "check": {
+            "attributes": [
+              "sociability",
+              "charisma"
+            ],
+            "difficulty": 11
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 40
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "welcome-newcomers",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 90,
+      "roles": [
+        "active-member"
+      ],
+      "approaches": [
+        {
+          "id": "explain",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "communication",
+              "reliability"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "together",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability",
+              "charisma"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory-check",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "materials-keeper"
+      ],
+      "approaches": [
+        {
+          "id": "full",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "reliability"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "quick",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "organization",
+              "discipline"
+            ],
+            "difficulty": 11
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "print-shop-pickup",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 2,
+        "max": 4
+      },
+      "cooldownDays": 45,
+      "roles": [
+        "materials-keeper",
+        "banner-keeper"
+      ],
+      "approaches": [
+        {
+          "id": "bus",
+          "riskHint": "low",
+          "cost": 4,
+          "check": {
+            "attributes": [
+              "organization",
+              "reliability"
+            ],
+            "difficulty": 8
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "negotiate",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "communication"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "negotiation": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 25
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "treasury",
+              "delta": -15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repaint-old-banner",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 5,
+        "max": 9
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "banner-painter"
+      ],
+      "approaches": [
+        {
+          "id": "slow",
+          "riskHint": "low",
+          "cost": 12,
+          "check": {
+            "attributes": [
+              "craft",
+              "reliability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "craft": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "creative",
+          "riskHint": "high",
+          "cost": 15,
+          "check": {
+            "attributes": [
+              "creativity",
+              "craft"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "creativity": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "derby-banner-letters",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 6,
+        "max": 10
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "banner-painter"
+      ],
+      "approaches": [
+        {
+          "id": "team",
+          "riskHint": "medium",
+          "cost": 8,
+          "check": {
+            "attributes": [
+              "craft",
+              "organization"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "alone",
+          "riskHint": "high",
+          "cost": 8,
+          "check": {
+            "attributes": [
+              "craft",
+              "determination",
+              "creativity"
+            ],
+            "difficulty": 12
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 4
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-drum-skin",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 70,
+      "roles": [
+        "drummer"
+      ],
+      "approaches": [
+        {
+          "id": "self",
+          "riskHint": "medium",
+          "cost": 10,
+          "check": {
+            "attributes": [
+              "craft",
+              "rhythm"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "craft": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "rhythm",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "expert",
+          "riskHint": "low",
+          "cost": 5,
+          "check": {
+            "attributes": [
+              "sociability",
+              "rhythm"
+            ],
+            "difficulty": 8
+          },
+          "practice": {
+            "rhythm": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teach-the-beat",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 4,
+        "max": 7
+      },
+      "cooldownDays": 70,
+      "roles": [
+        "drummer"
+      ],
+      "approaches": [
+        {
+          "id": "patient",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "rhythm",
+              "communication"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "rhythm",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "live",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "rhythm",
+              "courage",
+              "stamina"
+            ],
+            "difficulty": 12
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mend-the-flags",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "flag-waver"
+      ],
+      "approaches": [
+        {
+          "id": "sew",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "craft",
+              "reliability"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "craft": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "shop",
+          "riskHint": "low",
+          "cost": 20,
+          "check": {
+            "attributes": [
+              "negotiation",
+              "organization"
+            ],
+            "difficulty": 8
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wave-in-sync",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 4,
+        "max": 7
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "flag-waver"
+      ],
+      "approaches": [
+        {
+          "id": "rehearse",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "flagWaving",
+              "organization"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "flagWaving": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "flagWaving",
+              "amount": 4
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "lead",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "flagWaving",
+              "leadership",
+              "rhythm"
+            ],
+            "difficulty": 12
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hang-the-banners",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 2,
+        "max": 4
+      },
+      "cooldownDays": 40,
+      "roles": [
+        "banner-keeper"
+      ],
+      "approaches": [
+        {
+          "id": "early",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "reliability",
+              "physique"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "physique": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "tight",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "organization",
+              "pace"
+            ],
+            "difficulty": 12
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dry-the-banners",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 2,
+        "max": 4
+      },
+      "cooldownDays": 60,
+      "roles": [
+        "banner-keeper"
+      ],
+      "approaches": [
+        {
+          "id": "hang",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "reliability",
+              "organization"
+            ],
+            "difficulty": 8
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "laundry",
+          "riskHint": "low",
+          "cost": 10,
+          "check": {
+            "attributes": [
+              "organization",
+              "negotiation"
+            ],
+            "difficulty": 9
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "match-gallery",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 45,
+      "roles": [
+        "photographer"
+      ],
+      "approaches": [
+        {
+          "id": "curva",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "creativity",
+              "technology"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "technology": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "creativity",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "angle",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "creativity",
+              "courage"
+            ],
+            "difficulty": 12
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "season-video",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 6,
+        "max": 10
+      },
+      "cooldownDays": 120,
+      "roles": [
+        "photographer"
+      ],
+      "approaches": [
+        {
+          "id": "clean",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "technology",
+              "creativity"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "technology": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "bold",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "creativity",
+              "technology",
+              "determination"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "creativity": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stickers-round",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 45,
+      "roles": [
+        "propaganda"
+      ],
+      "approaches": [
+        {
+          "id": "friendly",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "sociability",
+              "discretion"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "sociability": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "wide",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "discretion",
+              "pace",
+              "courage"
+            ],
+            "difficulty": 12
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matchday-posters",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 3,
+        "max": 5
+      },
+      "cooldownDays": 40,
+      "roles": [
+        "propaganda"
+      ],
+      "approaches": [
+        {
+          "id": "chosen",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "discretion",
+              "organization"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "many",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability",
+              "pace"
+            ],
+            "difficulty": 10
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

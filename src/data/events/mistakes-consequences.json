@@ -1,0 +1,1093 @@
+{
+  "events": [
+    {
+      "id": "unlocked-hq",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "role",
+          "roles": ["sympathizer", "card-holder", "active-member"]
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "admit",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.unlocked-hq.outcome.admit"
+            }
+          ]
+        },
+        {
+          "id": "return",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["pace", "composure"],
+              "difficulty": 8,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.unlocked-hq.outcome.returnOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.unlocked-hq.outcome.returnBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hide",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.unlocked-hq.outcome.hideOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": -6
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.unlocked-hq.outcome.hideBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "admit"
+    },
+    {
+      "id": "drunk-after-win",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 1
+        },
+        {
+          "type": "role",
+          "roles": ["sympathizer", "card-holder", "active-member"]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "quit",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.drunk-after-win.outcome.quit"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "chain",
+                      "eventId": "drunk-apology",
+                      "delayDays": 1
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.drunk-after-win.outcome.stayOk"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "speech",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["charisma", "composure"],
+              "difficulty": 13,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.drunk-after-win.outcome.speechOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -3
+                },
+                {
+                  "type": "chain",
+                  "eventId": "drunk-apology",
+                  "delayDays": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.drunk-after-win.outcome.speechBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quit"
+    },
+    {
+      "id": "drunk-apology",
+      "phase": "chain",
+      "weight": 8,
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "apologize",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.drunk-apology.outcome.apologize"
+            }
+          ]
+        },
+        {
+          "id": "minimize",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.drunk-apology.outcome.minimizeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.drunk-apology.outcome.minimizeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "avoid",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.drunk-apology.outcome.avoid"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "apologize"
+    },
+    {
+      "id": "damaged-flag",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "role",
+          "roles": ["sympathizer", "card-holder", "active-member", "flag-waver"]
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "admit",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.damaged-flag.outcome.admit"
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "check",
+              "attributes": ["craft", "creativity"],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.damaged-flag.outcome.repairOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.damaged-flag.outcome.repairBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hide",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "chain",
+              "eventId": "flag-found",
+              "delayDays": 4
+            },
+            {
+              "type": "message",
+              "key": "event.damaged-flag.outcome.hide"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "admit"
+    },
+    {
+      "id": "flag-found",
+      "phase": "chain",
+      "weight": 8,
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "confess",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "courage",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.flag-found.outcome.confess"
+            }
+          ]
+        },
+        {
+          "id": "deny",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.flag-found.outcome.denyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": -8
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.flag-found.outcome.denyBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "confess"
+    },
+    {
+      "id": "minute-of-silence",
+      "weight": 3,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "month",
+          "months": [9, 10, 11, 2, 3, 4]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "shush",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["composure", "courage"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.minute-of-silence.outcome.shushOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.minute-of-silence.outcome.shushBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.minute-of-silence.outcome.silent"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.minute-of-silence.outcome.join"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "credit-stolen",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "type": "stat",
+          "key": "tasksCompleted",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "speak",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["courage", "communication"],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.credit-stolen.outcome.speakOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.credit-stolen.outcome.speakBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "private",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "composure"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.credit-stolen.outcome.privateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.credit-stolen.outcome.privateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "let",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -4
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.credit-stolen.outcome.let"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "let"
+    },
+    {
+      "id": "promise-to-bring",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "work",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.promise-to-bring.outcome.work"
+            }
+          ]
+        },
+        {
+          "id": "delegate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "sociability"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.promise-to-bring.outcome.delegateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.promise-to-bring.outcome.delegateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "forget",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "promise-pending",
+              "op": "set"
+            },
+            {
+              "type": "chain",
+              "eventId": "promise-called-in",
+              "delayDays": 5
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "forget"
+    },
+    {
+      "id": "promise-called-in",
+      "phase": "chain",
+      "weight": 8,
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "apologize",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.promise-called-in.outcome.apologize"
+            }
+          ]
+        },
+        {
+          "id": "rush",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "check",
+              "attributes": ["determination", "organization"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.promise-called-in.outcome.rushOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.promise-called-in.outcome.rushBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blame",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.promise-called-in.outcome.blame"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "apologize"
+    },
+    {
+      "id": "sunday-fan-rumour",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "stat",
+          "key": "attendanceSeason",
+          "max": 6
+        },
+        {
+          "type": "level",
+          "max": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "answer",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["courage", "communication"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.sunday-fan-rumour.outcome.answerOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.sunday-fan-rumour.outcome.answerBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prove",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "determination",
+              "amount": 4
+            },
+            {
+              "type": "flag",
+              "key": "proving-presence",
+              "op": "set"
+            },
+            {
+              "type": "message",
+              "key": "event.sunday-fan-rumour.outcome.prove"
+            }
+          ]
+        },
+        {
+          "id": "swallow",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.sunday-fan-rumour.outcome.swallow"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "swallow"
+    }
+  ]
+}

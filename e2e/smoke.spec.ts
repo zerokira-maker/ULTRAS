@@ -1,4 +1,30 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+/** Steps through the new game form: club (first one) -> character (defaults) -> orientation -> start. */
+async function finishCreation(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('button', { name: 'Inizia' }).click();
+}
+
+const FIRST_REPORT_DATE = 'sabato 1 agosto 2026';
+
+/**
+ * Presses Continue until the game date shows `target` (bounded). Events and tasks
+ * may stop Continue before the first monthly report: tests must not rely on the
+ * first stop date. `press` is how Continue is triggered (button or shortcut).
+ */
+async function continueUntilDate(page: Page, target: string, press?: () => Promise<void>): Promise<void> {
+  const date = page.getByTestId('game-date');
+  const button = page.getByRole('button', { name: 'Continua' });
+  for (let i = 0; i < 40 && (await date.innerText()).trim() !== target; i++) {
+    const before = (await date.innerText()).trim();
+    await (press ? press() : button.click());
+    await expect(date).not.toHaveText(before);
+    await expect(button).toBeEnabled();
+  }
+  await expect(date).toHaveText(target);
+}
 
 test('new game, continue, save, reload, load', async ({ page }) => {
   await page.goto('/');
@@ -8,14 +34,13 @@ test('new game, continue, save, reload, load', async ({ page }) => {
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByLabel('Seed').fill('12345');
   await page.getByTestId('club-list').getByRole('radio').first().click();
-  await page.getByRole('button', { name: 'Inizia' }).click();
+  await finishCreation(page);
 
   const date = page.getByTestId('game-date');
   await expect(date).toHaveText('mercoledì 1 luglio 2026');
 
-  // Continue until the first interruption
-  await page.getByRole('button', { name: 'Continua' }).click();
-  await expect(date).toHaveText('sabato 1 agosto 2026');
+  // Continue until the first monthly report (an important message)
+  await continueUntilDate(page, FIRST_REPORT_DATE);
   await expect(page.getByText('Messaggio importante')).toBeVisible();
 
   // Save to a new slot
@@ -34,7 +59,7 @@ test('new game, continue, save, reload, load', async ({ page }) => {
     .filter({ hasText: 'Stagione 2026/27', hasNotText: 'Automatico' });
   await expect(slot).toHaveCount(1);
   await slot.getByRole('button', { name: 'Carica' }).click();
-  await expect(page.getByTestId('game-date')).toHaveText('sabato 1 agosto 2026');
+  await expect(page.getByTestId('game-date')).toHaveText(FIRST_REPORT_DATE);
 });
 
 test('keyboard shortcuts: I opens inbox, Escape goes back, C continues', async ({ page }) => {
@@ -42,7 +67,7 @@ test('keyboard shortcuts: I opens inbox, Escape goes back, C continues', async (
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByLabel('Seed').fill('7');
   await page.getByTestId('club-list').getByRole('radio').first().click();
-  await page.getByRole('button', { name: 'Inizia' }).click();
+  await finishCreation(page);
   await expect(page.getByTestId('game-date')).toHaveText('mercoledì 1 luglio 2026');
 
   await page.keyboard.press('i');
@@ -51,18 +76,19 @@ test('keyboard shortcuts: I opens inbox, Escape goes back, C continues', async (
   await expect(page.getByRole('heading', { name: 'Riepilogo' })).toBeVisible();
 
   await page.keyboard.press('c');
-  await expect(page.getByTestId('game-date')).toHaveText('sabato 1 agosto 2026');
+  await expect(page.getByTestId('game-date')).not.toHaveText('mercoledì 1 luglio 2026');
 });
 
 test('inbox: mark as read; settings: language and interrupt toggle', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByTestId('club-list').getByRole('radio').first().click();
-  await page.getByRole('button', { name: 'Inizia' }).click();
-  await page.getByRole('button', { name: 'Continua' }).click();
-  await expect(page.getByTestId('game-date')).toHaveText('sabato 1 agosto 2026');
+  await finishCreation(page);
+  await continueUntilDate(page, FIRST_REPORT_DATE);
 
   await page.getByRole('button', { name: /^Inbox/ }).click();
+  // Other messages may be newer than the report: select it explicitly.
+  await page.getByRole('button', { name: /Resoconto di cassa 7\/2026/ }).click();
   await expect(page.getByRole('heading', { name: 'Resoconto di cassa 7/2026', level: 2 })).toBeVisible();
   await page.getByRole('button', { name: 'Segna come letto' }).click();
   await expect(page.getByRole('button', { name: 'Segna come letto' })).toBeDisabled();
@@ -78,12 +104,13 @@ test('spatial navigation with arrows and Enter, dialog focus trap', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByTestId('club-list').getByRole('radio').first().click();
-  await page.getByRole('button', { name: 'Inizia' }).click();
+  await finishCreation(page);
   await expect(page.getByTestId('game-date')).toBeVisible();
 
   // Initial focus is inside the content; go left to the sidebar, down to Inbox, Enter to open it.
-  await expect(page.getByRole('button', { name: 'Apri inbox' })).toBeFocused();
-  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('main button:focus')).toHaveCount(1);
+  for (let i = 0; i < 6 && (await page.locator('[role=navigation] button:focus').count()) === 0; i++)
+    await page.keyboard.press('ArrowLeft');
   await expect(page.locator('[role=navigation] button:focus')).toHaveCount(1);
   while ((await page.locator('[role=navigation] button:focus').innerText()).trim() !== 'Home')
     await page.keyboard.press('ArrowUp');
@@ -110,10 +137,10 @@ test('spatial navigation with arrows and Enter, dialog focus trap', async ({ pag
 test('club choice is mandatory; standings, results and club page open', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
-  await expect(page.getByRole('button', { name: 'Inizia' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Avanti' })).toBeDisabled();
   await page.getByTestId('club-list').getByRole('radio').first().click();
-  await expect(page.getByRole('button', { name: 'Inizia' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Inizia' }).click();
+  await expect(page.getByRole('button', { name: 'Avanti' })).toBeEnabled();
+  await finishCreation(page);
   await expect(page.getByTestId('game-date')).toBeVisible();
 
   await page.getByRole('button', { name: 'Classifiche' }).click();
@@ -126,4 +153,77 @@ test('club choice is mandatory; standings, results and club page open', async ({
   await page.getByRole('button', { name: 'Classifiche' }).click();
   await page.getByTestId('standings-table').locator('tbody tr').first().getByRole('button').click();
   await expect(page.getByTestId('footballers-table')).toBeVisible();
+});
+
+test('new game: character and orientation steps, profile, career and home panels', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Nuova partita' }).click();
+  await page.getByLabel('Seed').fill('2024');
+  await page.getByTestId('club-list').getByRole('radio').first().click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+
+  // Character step: an age incompatible with the default occupation is rejected before starting.
+  await page.getByLabel('Nome', { exact: true }).fill('Luca');
+  await page.getByLabel('Cognome').fill('Rossi');
+  await page.getByLabel(/^Età/).fill('45');
+  await expect(page.getByRole('alert')).toContainText('Occupazione non compatibile');
+  await expect(page.getByRole('button', { name: 'Avanti' })).toBeDisabled();
+  await page.getByLabel(/^Età/).fill('24');
+  await page.getByRole('radio', { name: /^Lavoratore dipendente/ }).click();
+  await page.getByLabel('Quartiere').fill('Centro');
+  await page.getByRole('button', { name: 'Avanti' }).click();
+
+  // Orientation step: explained as a mechanic; intensity only for non-apolitical choices.
+  await expect(page.getByText("l'orientamento è una meccanica")).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'Quanto conta per te' })).toHaveCount(0);
+  await page.getByRole('radio', { name: 'Sinistra', exact: true }).click();
+  await expect(page.getByRole('radiogroup', { name: 'Quanto conta per te' })).toBeVisible();
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  await expect(page.getByTestId('game-date')).toBeVisible();
+
+  // Home panels
+  await expect(page.getByRole('heading', { name: 'Prossime partite' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Compiti aperti' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Decisioni da prendere' })).toBeVisible();
+
+  // Profile
+  await page.getByRole('button', { name: 'Profilo' }).click();
+  await expect(page.getByRole('heading', { name: 'Luca Rossi', level: 1 })).toBeVisible();
+  await expect(page.getByText('Voce')).toBeVisible();
+  await expect(page.getByLabel('Sconosciuto').first()).toBeVisible();
+
+  // Career: level 0 actions and role list
+  await page.getByRole('button', { name: 'Carriera' }).click();
+  await expect(page.getByRole('heading', { name: 'Carriera', level: 1 })).toBeVisible();
+  await page.getByRole('radio', { name: 'Cuore della curva' }).click();
+  await expect(page.getByRole('radio', { name: 'Cuore della curva' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  await expect(page.getByTestId('role-row').first()).toBeVisible();
+
+  // News and group screens open
+  await page.getByRole('button', { name: 'Notizie' }).click();
+  await expect(page.getByRole('heading', { name: 'Notizie', level: 1 })).toBeVisible();
+  await page.getByRole('button', { name: 'Gruppo' }).click();
+  await expect(page.getByTestId('member-list')).toBeVisible();
+});
+
+test('a decision in the inbox can be answered', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Nuova partita' }).click();
+  await page.getByLabel('Seed').fill('2024');
+  await page.getByTestId('club-list').getByRole('radio').first().click();
+  await finishCreation(page);
+  await expect(page.getByTestId('game-date')).toBeVisible();
+
+  // Continue (staying on Home) until a decision is pending (bounded).
+  for (let i = 0; i < 80 && (await page.getByTestId('pending-decisions').count()) === 0; i++) {
+    await page.getByRole('button', { name: 'Continua' }).click();
+    await expect(page.getByRole('button', { name: 'Continua' })).toBeEnabled();
+  }
+  await page.getByTestId('pending-decisions').getByRole('button').first().click();
+  await expect(page.getByTestId('decision-choices')).toBeVisible();
+  await page.getByTestId('decision-choices').getByRole('button').first().click();
+  await expect(page.getByTestId('decision-resolved')).toBeVisible();
 });

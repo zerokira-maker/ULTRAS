@@ -7,6 +7,10 @@ import { FocusButton } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
 import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from '../screens/shared';
+import { CareerScreen } from '../screens/CareerScreen';
+import { GroupScreen } from '../screens/GroupScreen';
+import { NewsScreen } from '../screens/NewsScreen';
+import { ProfileScreen } from '../screens/ProfileScreen';
 import { HomeScreen } from '../screens/HomeScreen';
 import { ClubScreen } from '../screens/ClubScreen';
 import { CupScreen } from '../screens/CupScreen';
@@ -23,6 +27,10 @@ import styles from './shell.module.css';
 const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   home: HomeScreen,
   inbox: InboxScreen,
+  profile: ProfileScreen,
+  career: CareerScreen,
+  group: GroupScreen,
+  news: NewsScreen,
   standings: StandingsScreen,
   results: ResultsScreen,
   fixtures: FixturesScreen,

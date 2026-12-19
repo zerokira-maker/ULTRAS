@@ -1,5 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
+import { CURRENT_SAVE_VERSION } from '@/save/version';
 import { GameEngine } from '@/core/engine';
 import { Rng } from '@/core/rng';
 import { weekday } from '@/core/date';
@@ -366,7 +367,9 @@ describe('save migration v1 -> v2', () => {
     // The migrated save runs.
     const engine = GameEngine.fromWorld(w, data);
     engine.continue();
-    expect(JSON.parse(JSON.stringify(createSaveFile(engine.exportWorld()))).version).toBe(2);
+    expect(JSON.parse(JSON.stringify(createSaveFile(engine.exportWorld()))).version).toBe(
+      CURRENT_SAVE_VERSION,
+    );
   });
 });
 

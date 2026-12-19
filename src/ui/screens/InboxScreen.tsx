@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
+import { uiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
 import { formatDate, formatShortDate } from '../format';
+import { DecisionPanel, TaskPanel } from './InboxActions';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 
@@ -11,7 +13,12 @@ export function InboxScreen() {
   const language = useLanguage();
   const inbox = useGameStore((s) => s.snapshot?.inbox ?? []);
   const actions = useGameActions();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => uiStore.getState().openMessageId);
+
+  // Opened from Home on a specific message: consume the request.
+  useEffect(() => {
+    uiStore.setState({ openMessageId: null });
+  }, []);
 
   // Open on the newest unread message (or the newest one).
   useEffect(() => {
@@ -56,6 +63,8 @@ export function InboxScreen() {
                   {formatDate(selected.date, language)} · {t(`inbox.kind.${selected.kind}`)}
                 </p>
                 <p>{t(selected.bodyKey, selected.params)}</p>
+                {selected.kind === 'decision' && <DecisionPanel message={selected} />}
+                {selected.kind === 'task' && <TaskPanel message={selected} />}
                 <div className={styles.actions}>
                   <FocusButton
                     disabled={selected.read}

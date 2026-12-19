@@ -1,0 +1,104 @@
+.attrGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.attrValue {
+  min-width: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 700;
+  color: #111;
+}
+
+.poor { background: #c0504d; }
+.low { background: #d98b4a; }
+.mid { background: #d6c24a; }
+.good { background: #8cc152; }
+.high { background: #3fae6a; }
+.unknown { background: transparent; color: var(--text-dim); border: 1px dashed var(--border); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.stats dt {
+  color: var(--text-dim);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.steps {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-dim);
+}
+
+.stepCurrent {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.choice {
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+}
+
+.risk {
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+.roleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.roleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.pickerWide {
+  width: min(48rem, 94vw);
+}

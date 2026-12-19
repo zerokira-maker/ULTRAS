@@ -1,0 +1,367 @@
+import { z } from 'zod';
+import { idSchema } from './common';
+import {
+  anyAttributeKeySchema,
+  attributeKeySchema,
+  conditionStatKeySchema,
+  genderSchema,
+  IDEOLOGY_AXES,
+  riskHintSchema,
+  statKeySchema,
+  type AnyAttributeKey,
+  type AttributeKey,
+  type ConditionStatKey,
+  type Gender,
+  type IdeologyAxis,
+  type RiskHint,
+  type StatKey,
+} from './people';
+
+/**
+ * Data-driven events (sez. 24): src/data/events/*.json, each file `{ "events": [EventDef...] }`.
+ * Conditions and effects are shared with tasks (src/data/tasks/*.json, schemas/tasks.ts).
+ *
+ * TEXT KEYS (defaults, override with titleKey/bodyKey/textKey):
+ *   event.<id>.title / event.<id>.body          inbox message of the event
+ *   event.<id>.choice.<choiceId>                 label of a choice
+ * A "message" or "news" effect with key K uses K.title and K.body.
+ * Any key may be a variant group ({ "v1": "...", "v2": "..." }): the engine
+ * picks a variant with anti-repetition (core/text.ts). Gender of the subject
+ * goes to i18next `context` (key_f), counts to plurals (key_one / key_other).
+ *
+ * BOUND PARAMS available in every event text: {protagonist} {protagonistFirst}
+ * {club} {city} {group} {leader} {opponent}, plus one param per actor ({friend})
+ * with {friend_g} = 'm' | 'f' for the gender formatter:
+ *   "{friend_g, gender(m: il tuo amico; f: la tua amica)}".
+ * {opponent}: the opponent of the match just played if the event has a recentResult
+ * condition or the match was played today; otherwise of the next match (use
+ * hasNextMatch to require one). Chained events keep the parent's {opponent}.
+ * An event whose texts use a param that cannot be resolved now (no group, no
+ * match...) is not eligible: a raw {param} is never shown.
+ *
+ * QUIET START: in the first balance events.noEventsDays days of a career only
+ * events with "allowEarly": true fire from the daily passes (chains always do).
+ * Do not add daysPlayed conditions just to keep the first days free.
+ *
+ * EXAMPLE (see src/data/events/career-basics.json for working ones):
+ * { "id": "lost-scarf", "phase": "evening", "weight": 5,
+ *   "conditions": [{ "type": "matchday", "value": true }],
+ *   "actors": { "friend": { "pick": "contact" } },
+ *   "choices": [
+ *     { "id": "help", "riskHint": "low", "effects": [{ "type": "relation", "actor": "friend", "delta": 5 }] },
+ *     { "id": "ignore", "effects": [] } ] }
+ */
+
+/** Key in i18n (dots, letters, digits, dashes, underscores). */
+export const textKeySchema = z.string().regex(/^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/, 'Expected an i18n key');
+/** Flag names: lowercase words separated by '-', '_' or '.'. */
+export const flagKeySchema = z.string().regex(/^[a-z0-9]+([-_.][a-z0-9]+)*$/, 'Expected a flag key');
+/** Actor names are used as text params: camelCase identifiers. */
+export const actorNameSchema = z.string().regex(/^[a-z][A-Za-z0-9]*$/, 'Expected a camelCase actor name');
+/** 'protagonist' or an actor name declared in the event/task. */
+const targetSchema = actorNameSchema;
+
+export type MatchResultKind = 'win' | 'draw' | 'loss';
+export type EventPhase = 'morning' | 'evening' | 'chain';
+
+/* --------------------------------------------------------------- conditions */
+
+export type Condition =
+  | { type: 'month'; months: number[] }
+  | { type: 'weekday'; days: number[] }
+  | { type: 'dayOfMonth'; min?: number; max?: number }
+  /** Days since the career started. */
+  | { type: 'daysPlayed'; min?: number; max?: number }
+  /** Protagonist career level (0-5). */
+  | { type: 'level'; min?: number; max?: number }
+  /** has (default true): holds at least one of `roles`; false: holds none. */
+  | { type: 'role'; roles: string[]; has?: boolean }
+  /** Attribute of the protagonist (default) or of an actor. */
+  | { type: 'attribute'; key: AnyAttributeKey; min?: number; max?: number; target?: string }
+  /** Protagonist status or derived value. */
+  | { type: 'stat'; key: ConditionStatKey; min?: number; max?: number }
+  /** Relation protagonist <-> actor (-100..100). */
+  | { type: 'relation'; actor: string; min?: number; max?: number }
+  /** Followed club plays today (home: only home/away matches). */
+  | { type: 'matchday'; value: boolean; home?: boolean }
+  /**
+   * Last followed-club result is one of `results`, played within N days.
+   * Also makes {opponent} the opponent of that match.
+   */
+  | { type: 'recentResult'; results: MatchResultKind[]; withinDays: number }
+  /**
+   * The followed club has a match still to play (today's before kickoff, or later),
+   * optionally within N days (0 = today). Negate with `not` for "no match coming".
+   */
+  | { type: 'hasNextMatch'; withinDays?: number }
+  /** set: present (true) / absent (false); min/max on the numeric value. */
+  | { type: 'flag'; key: string; set?: boolean; min?: number; max?: number }
+  | { type: 'ideology'; axes?: IdeologyAxis[]; minIntensity?: number; maxIntensity?: number }
+  /** Occupation id from balance/career.json occupations. */
+  | { type: 'occupation'; kinds: string[] }
+  | { type: 'gender'; value: Gender }
+  /** fired: the event has (true) / has not (false) fired, optionally within N days. */
+  | { type: 'event'; id: string; fired: boolean; withinDays?: number }
+  | { type: 'seasonTicket'; value: boolean }
+  | { type: 'injured'; value: boolean }
+  /** The protagonist did this today: went to the match / visited the group's hub. */
+  | { type: 'activityToday'; activity: 'match' | 'hub' }
+  /** Extra random gate (consumes the engine RNG). Use sparingly: prefer weight. */
+  | { type: 'chance'; p: number }
+  | { type: 'any'; conditions: Condition[] }
+  | { type: 'not'; condition: Condition };
+
+const range = { min: z.number().optional(), max: z.number().optional() };
+
+export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
+  z.discriminatedUnion('type', [
+    z.object({ type: z.literal('month'), months: z.array(z.number().int().min(1).max(12)).min(1) }),
+    z.object({ type: z.literal('weekday'), days: z.array(z.number().int().min(0).max(6)).min(1) }),
+    z.object({ type: z.literal('dayOfMonth'), ...range }),
+    z.object({ type: z.literal('daysPlayed'), ...range }),
+    z.object({ type: z.literal('level'), ...range }),
+    z.object({ type: z.literal('role'), roles: z.array(idSchema).min(1), has: z.boolean().optional() }),
+    z.object({
+      type: z.literal('attribute'),
+      key: anyAttributeKeySchema,
+      ...range,
+      target: targetSchema.optional(),
+    }),
+    z.object({ type: z.literal('stat'), key: conditionStatKeySchema, ...range }),
+    z.object({ type: z.literal('relation'), actor: actorNameSchema, ...range }),
+    z.object({ type: z.literal('matchday'), value: z.boolean(), home: z.boolean().optional() }),
+    z.object({
+      type: z.literal('recentResult'),
+      results: z.array(z.enum(['win', 'draw', 'loss'])).min(1),
+      withinDays: z.number().int().min(0),
+    }),
+    z.object({ type: z.literal('hasNextMatch'), withinDays: z.number().int().min(0).optional() }),
+    z.object({ type: z.literal('flag'), key: flagKeySchema, set: z.boolean().optional(), ...range }),
+    z.object({
+      type: z.literal('ideology'),
+      axes: z.array(z.enum(IDEOLOGY_AXES)).optional(),
+      minIntensity: z.number().optional(),
+      maxIntensity: z.number().optional(),
+    }),
+    z.object({ type: z.literal('occupation'), kinds: z.array(idSchema).min(1) }),
+    z.object({ type: z.literal('gender'), value: genderSchema }),
+    z.object({
+      type: z.literal('event'),
+      id: idSchema,
+      fired: z.boolean(),
+      withinDays: z.number().int().min(0).optional(),
+    }),
+    z.object({ type: z.literal('seasonTicket'), value: z.boolean() }),
+    z.object({ type: z.literal('injured'), value: z.boolean() }),
+    z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub']) }),
+    z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
+    z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
+    z.object({ type: z.literal('not'), condition: conditionSchema }),
+  ]),
+);
+
+/* ------------------------------------------------------------------ effects */
+
+export interface AttributeCheck {
+  /** Averaged on the protagonist (or `target`). */
+  attributes: AnyAttributeKey[];
+  /** 1-20: the average needed for a 50% chance (formula in balance/events.json check). */
+  difficulty: number;
+  /** Added to the average (situational bonus/malus). */
+  modifier?: number;
+}
+
+export type Effect =
+  | { type: 'attribute'; key: AnyAttributeKey; delta: number; target?: string }
+  | { type: 'stat'; key: StatKey; delta: number; target?: string }
+  /** Protagonist's personal money (euro). */
+  | { type: 'money'; delta: number }
+  /** Group treasury (euro). */
+  | { type: 'treasury'; delta: number }
+  | { type: 'relation'; actor: string; delta: number }
+  | { type: 'flag'; key: string; op: 'set' | 'add' | 'clear'; value?: number }
+  /** News item (key.title / key.body). toInbox also sends it to the inbox as 'news'. */
+  | { type: 'news'; key: string; scope?: 'local' | 'national'; important?: boolean; toInbox?: boolean }
+  /** Inbox message (key.title / key.body). */
+  | { type: 'message'; key: string; kind?: 'info' | 'news'; important?: boolean }
+  /** Fires another event now (delayDays 0/omitted) or later. Actors are inherited by name. */
+  | { type: 'chain'; eventId: string; delayDays?: number }
+  /** Runs `effects` after `days` days (stored in the world, survives saves). */
+  | { type: 'delay'; days: number; effects: Effect[] }
+  /** Weighted outcomes, one is applied. */
+  | { type: 'random'; outcomes: { weight: number; effects: Effect[] }[] }
+  /** Attribute check: success or failure branch; practices the attributes involved. */
+  | ({ type: 'check'; success: Effect[]; failure: Effect[]; target?: string } & AttributeCheck)
+  | { type: 'injury'; days: number }
+  /** Assigns a task (src/data/tasks) to the protagonist. */
+  | { type: 'task'; taskId: string }
+  /** Gives the protagonist a role (bypasses candidacy). */
+  | { type: 'role'; role: string }
+  /** Implicit growth: experience points towards an attribute (sez. 10 "dinamica"). */
+  | { type: 'practice'; key: AttributeKey; amount: number }
+  /** Slow ideology change (sez. 14.1): shift < 0 towards left, > 0 towards right. */
+  | { type: 'ideology'; shift?: number; intensity?: number };
+
+const checkFields = {
+  attributes: z.array(anyAttributeKeySchema).min(1),
+  difficulty: z.number().min(1).max(20),
+  modifier: z.number().optional(),
+};
+
+export const attributeCheckSchema = z.object(checkFields);
+
+export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
+  z.discriminatedUnion('type', [
+    z.object({
+      type: z.literal('attribute'),
+      key: anyAttributeKeySchema,
+      delta: z.number().int(),
+      target: targetSchema.optional(),
+    }),
+    z.object({
+      type: z.literal('stat'),
+      key: statKeySchema,
+      delta: z.number(),
+      target: targetSchema.optional(),
+    }),
+    z.object({ type: z.literal('money'), delta: z.number() }),
+    z.object({ type: z.literal('treasury'), delta: z.number() }),
+    z.object({ type: z.literal('relation'), actor: actorNameSchema, delta: z.number() }),
+    z.object({
+      type: z.literal('flag'),
+      key: flagKeySchema,
+      op: z.enum(['set', 'add', 'clear']),
+      value: z.number().optional(),
+    }),
+    z.object({
+      type: z.literal('news'),
+      key: textKeySchema,
+      scope: z.enum(['local', 'national']).optional(),
+      important: z.boolean().optional(),
+      toInbox: z.boolean().optional(),
+    }),
+    z.object({
+      type: z.literal('message'),
+      key: textKeySchema,
+      kind: z.enum(['info', 'news']).optional(),
+      important: z.boolean().optional(),
+    }),
+    z.object({ type: z.literal('chain'), eventId: idSchema, delayDays: z.number().int().min(0).optional() }),
+    z.object({
+      type: z.literal('delay'),
+      days: z.number().int().min(1),
+      effects: z.array(effectSchema).min(1),
+    }),
+    z.object({
+      type: z.literal('random'),
+      outcomes: z.array(z.object({ weight: z.number().positive(), effects: z.array(effectSchema) })).min(1),
+    }),
+    z.object({
+      type: z.literal('check'),
+      ...checkFields,
+      target: targetSchema.optional(),
+      success: z.array(effectSchema),
+      failure: z.array(effectSchema),
+    }),
+    z.object({ type: z.literal('injury'), days: z.number().int().min(1) }),
+    z.object({ type: z.literal('task'), taskId: idSchema }),
+    z.object({ type: z.literal('role'), role: idSchema }),
+    z.object({ type: z.literal('practice'), key: attributeKeySchema, amount: z.number().positive() }),
+    z.object({ type: z.literal('ideology'), shift: z.number().optional(), intensity: z.number().optional() }),
+  ]),
+);
+
+/* ------------------------------------------------------------------- actors */
+
+/**
+ * How an actor (NPC) is chosen when the event fires:
+ *   groupMember  random member of the protagonist's (affiliated) group
+ *   leader       the group leader
+ *   supervisor   the protagonist's supervisor (roles.json supervisors, fallback leader)
+ *   boardMember  random member with a level >= 4 role
+ *   contact      the group member with the best relation with the protagonist
+ * Filters narrow the candidates; if none is left the event is not eligible.
+ */
+export const actorSelectorSchema = z.object({
+  pick: z.enum(['groupMember', 'leader', 'supervisor', 'boardMember', 'contact']),
+  roles: z.array(idSchema).optional(),
+  minRelation: z.number().optional(),
+  maxRelation: z.number().optional(),
+  minLevel: z.number().int().optional(),
+  maxLevel: z.number().int().optional(),
+});
+export type ActorSelector = z.infer<typeof actorSelectorSchema>;
+
+/* ------------------------------------------------------------------- events */
+
+export const choiceIdSchema = z.string().regex(/^[a-z][A-Za-z0-9-]*$/, 'Expected a choice id');
+
+export const eventChoiceSchema = z.object({
+  id: choiceIdSchema,
+  textKey: textKeySchema.optional(),
+  riskHint: riskHintSchema.optional(),
+  /** Choice shown but disabled when these fail (e.g. not enough money). */
+  requires: z.array(conditionSchema).default([]),
+  effects: z.array(effectSchema).default([]),
+});
+
+export const eventDefSchema = z
+  .object({
+    id: idSchema,
+    /** morning: onDayStart pass, evening: onDayEnd pass (after matches), chain: only via chain effects. */
+    phase: z.enum(['morning', 'evening', 'chain']).default('morning'),
+    /** Relative weight inside the random draw of its phase. */
+    weight: z.number().positive().default(10),
+    /** Multipliers applied to weight when all `when` conditions hold. */
+    weightMods: z
+      .array(z.object({ when: z.array(conditionSchema).min(1), factor: z.number().min(0) }))
+      .default([]),
+    /** Fires as soon as eligible, outside the daily pace (story beats, onboarding). */
+    forced: z.boolean().default(false),
+    /** May fire during the quiet start (balance events.noEventsDays): onboarding, intro beats. */
+    allowEarly: z.boolean().default(false),
+    /** false = fires at most once per career. */
+    repeatable: z.boolean().default(false),
+    /** Days before it can fire again (default balance events.defaultCooldownDays). */
+    cooldownDays: z.number().int().min(0).optional(),
+    conditions: z.array(conditionSchema).default([]),
+    actors: z.record(actorNameSchema, actorSelectorSchema).default({}),
+    /** Actor whose gender drives i18next `context`; default the protagonist. */
+    subject: actorNameSchema.optional(),
+    /** Inbox kind for events without choices. */
+    kind: z.enum(['info', 'news']).default('info'),
+    important: z.boolean().default(false),
+    /** No inbox message (effects only). Not allowed with choices. */
+    silent: z.boolean().default(false),
+    titleKey: textKeySchema.optional(),
+    bodyKey: textKeySchema.optional(),
+    /** Applied when the event fires (before any choice). */
+    effects: z.array(effectSchema).default([]),
+    /** Non-empty = decision (inbox kind 'decision', resolved by the resolveDecision command). */
+    choices: z.array(eventChoiceSchema).default([]),
+    /** Choice applied when the decision expires unanswered (default: last available choice). */
+    defaultChoice: choiceIdSchema.optional(),
+    /** Days to answer (default balance events.decisionExpiryDays). */
+    expiresInDays: z.number().int().min(1).optional(),
+  })
+  .superRefine((e, ctx) => {
+    const ids = new Set<string>();
+    e.choices.forEach((c, i) => {
+      if (ids.has(c.id))
+        ctx.addIssue({ code: 'custom', path: ['choices', i, 'id'], message: 'Duplicate choice id' });
+      ids.add(c.id);
+    });
+    if (e.defaultChoice && !ids.has(e.defaultChoice))
+      ctx.addIssue({ code: 'custom', path: ['defaultChoice'], message: 'Unknown choice' });
+    if (e.silent && e.choices.length > 0)
+      ctx.addIssue({ code: 'custom', path: ['silent'], message: 'A decision cannot be silent' });
+    if (e.subject && !(e.subject in e.actors))
+      ctx.addIssue({ code: 'custom', path: ['subject'], message: 'Subject must be a declared actor' });
+  });
+
+export const eventsFileSchema = z.object({ events: z.array(eventDefSchema) });
+
+export type EventChoice = z.infer<typeof eventChoiceSchema>;
+export type EventDef = z.infer<typeof eventDefSchema>;
+export type EventsFile = z.infer<typeof eventsFileSchema>;
+export type { RiskHint };

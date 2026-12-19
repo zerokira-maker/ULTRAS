@@ -13,6 +13,8 @@ export interface NewInboxMessage {
   params?: TextParams;
   /** Important messages raise the 'importantMessage' interrupt. */
   important?: boolean;
+  /** Domain object (decision id, task id). */
+  refId?: string;
 }
 
 export function pushMessage(ctx: SimContext, input: NewInboxMessage): InboxMessage {
@@ -28,6 +30,7 @@ export function pushMessage(ctx: SimContext, input: NewInboxMessage): InboxMessa
     read: false,
   };
   if (input.kind === 'decision') message.resolved = false;
+  if (input.refId !== undefined) message.refId = input.refId;
 
   world.inbox.push(message);
   pruneInbox(world, ctx.data.balance.inbox.maxMessages);

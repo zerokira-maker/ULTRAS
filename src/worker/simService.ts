@@ -19,6 +19,19 @@ import { createSaveFile } from '@/save/saveFile';
 import type { SaveStore } from '@/save/saveStore';
 import type { NewGameSetup, World } from '@/core/world';
 import { hasClub } from '@/sim/football/defs';
+import { validateProtagonistSetup } from '@/sim/career/setup';
+import * as career from '@/sim/career/views';
+import type {
+  CareerOptionsView,
+  GroupView,
+  MatchPlanView,
+  MemberView,
+  ProtagonistView,
+  TasksView,
+} from '@/sim/career/views';
+import { getDecision } from '@/sim/events/views';
+import type { DecisionView } from '@/sim/events/views';
+import type { NewsItem } from '@/sim/media/news';
 import * as football from '@/sim/football/queries';
 import type {
   ClubDetailView,
@@ -99,6 +112,27 @@ export interface SimWorkerApi {
   getHonours(): Promise<HonoursView>;
   getPastSeason(season: number): Promise<PastSeasonView>;
   getClub(clubId: string): Promise<ClubDetailView>;
+
+  /*
+   * Protagonist, career, group, events (M2). View models: src/sim/career/views.ts,
+   * src/sim/events/views.ts. Actions are commands via dispatch():
+   *   resolveDecision, buySeasonTicket, setStandPosition, planMatch, visitHub,
+   *   applyForRole, withdrawApplication, chooseTaskApproach, declineTask
+   * (schemas in src/sim/career/commands.ts and src/sim/events/commands.ts).
+   */
+  getProtagonist(): Promise<ProtagonistView>;
+  /** Roles (blockers, chance) and level 0 actions (season ticket, hub, stand position). */
+  getCareerOptions(): Promise<CareerOptionsView>;
+  /** Next followed-club matches with attend plan, cost and work/study availability. */
+  getMatchPlans(limit?: number): Promise<MatchPlanView[]>;
+  getTasks(): Promise<TasksView>;
+  /** Choices of a decision message (inbox kind 'decision'); null if not a decision. */
+  getDecision(messageId: string): Promise<DecisionView | null>;
+  /** Default: the protagonist's (affiliated) group. */
+  getGroup(groupId?: string): Promise<GroupView>;
+  getMember(memberId: string): Promise<MemberView>;
+  /** Newest first. */
+  getNews(limit?: number): Promise<NewsItem[]>;
 }
 
 export interface SimServiceDeps {
@@ -136,6 +170,8 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
       if (setup.followedClubId !== undefined && !hasClub(data, setup.followedClubId)) {
         throw new SimServiceError('error.football.unknownClub');
       }
+      const setupError = validateProtagonistSetup(data, setup.protagonist);
+      if (setupError) throw new SimServiceError(setupError);
       engine = GameEngine.newGame(seed, data, {}, setup);
       return engine.getSnapshot();
     },
@@ -222,6 +258,31 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getClub(clubId) {
       return query((w, d) => football.getClub(w, d, clubId));
+    },
+
+    async getProtagonist() {
+      return query((w, d) => career.getProtagonistView(w, d));
+    },
+    async getCareerOptions() {
+      return query((w, d) => career.getCareerOptions(w, d));
+    },
+    async getMatchPlans(limit) {
+      return query((w, d) => career.getMatchPlans(w, d, limit));
+    },
+    async getTasks() {
+      return query((w, d) => career.getTasksView(w, d));
+    },
+    async getDecision(messageId) {
+      return query((w, d) => getDecision(w, d, messageId));
+    },
+    async getGroup(groupId) {
+      return query((w, d) => career.getGroupView(w, d, groupId));
+    },
+    async getMember(memberId) {
+      return query((w, d) => career.getMemberView(w, d, memberId));
+    },
+    async getNews(limit) {
+      return query((w) => career.getNews(w, limit));
     },
   };
 }

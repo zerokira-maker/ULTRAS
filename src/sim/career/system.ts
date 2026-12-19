@@ -1,0 +1,68 @@
+/**
+ * Career system (sez. 9), levels 0-1. Runs after football and before events
+ * (systemOrder.ts).
+ *   onDayStart   random task assignment
+ *   onDayEnd     followed-club match (attendance, lastMatch), due tasks
+ *   onWeekEnd    role applications, weekly duty practice
+ *   onMonthEnd   salary and living costs, job standing, availability
+ *   onSeasonEnd  season counters, aging (+1 year), expired season ticket
+ */
+import type { SimContext, SimSystem } from '@/core/system';
+import { ATTRIBUTE_KEYS, type AttributeKey } from '@/data/schemas/people';
+import { ROLE } from '@/data/schemas/content';
+import { practice } from '@/sim/members/growth';
+import { getProtagonist } from '@/sim/members/people';
+import { processFollowedMatch } from './attendance';
+import { processMonthlyJob } from './job';
+import { evaluateApplications, grantProtagonistRole } from './promotion';
+import { memberLevel, primaryRole, roleDef } from './roles';
+import { maybeAssignTask, resolveDueTasks } from './tasks';
+
+/** Weekly xp to the visible key attributes of the primary role (level >= 1). */
+function dutyPractice(ctx: SimContext): void {
+  const p = getProtagonist(ctx.world);
+  const role = primaryRole(p);
+  if (!role || memberLevel(ctx.data, p) < 1) return;
+  const xp = ctx.data.balance.career.growth.dutyPracticePerWeek;
+  for (const key of roleDef(ctx.data, role).keyAttributes) {
+    if ((ATTRIBUTE_KEYS as readonly string[]).includes(key)) practice(ctx.data, p, key as AttributeKey, xp);
+  }
+}
+
+function seasonRollover(ctx: SimContext): void {
+  const { world } = ctx;
+  for (const m of Object.values(world.members)) {
+    m.age += 1;
+    m.attendance.season = { home: 0, away: 0 };
+    if (m.groupId) m.yearsInGroup += 1;
+  }
+  const p = getProtagonist(world);
+  p.career.curvaMatchesSeason = 0;
+  p.career.hubVisits.season = 0;
+  p.job.absences = 0;
+  // Season ticket for the new season (world.season + 1) bought in June keeps the role.
+  if (p.roles.includes(ROLE.seasonTicketHolder) && p.career.seasonTicketSeason !== world.season + 1) {
+    grantProtagonistRole(ctx, ROLE.occasionalFan, 'ladder');
+  }
+}
+
+export const careerSystem: SimSystem = {
+  id: 'career',
+  onDayStart(ctx) {
+    maybeAssignTask(ctx);
+  },
+  onDayEnd(ctx) {
+    processFollowedMatch(ctx);
+    resolveDueTasks(ctx);
+  },
+  onWeekEnd(ctx) {
+    evaluateApplications(ctx);
+    dutyPractice(ctx);
+  },
+  onMonthEnd(ctx) {
+    processMonthlyJob(ctx, getProtagonist(ctx.world));
+  },
+  onSeasonEnd(ctx) {
+    seasonRollover(ctx);
+  },
+};

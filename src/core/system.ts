@@ -25,6 +25,12 @@ export interface SimEvents {
   'football:coachSacked': { clubId: string; oldCoachId: string; newCoachId: string };
   /** Fired after the archive of `season` and the setup of the next one. */
   'football:seasonClosed': { season: number };
+  /** A decision event was answered (auto = expired, default choice). */
+  'events:decisionResolved': { eventId: string; choiceId: string; auto: boolean };
+  /** The protagonist got a role (candidacy, event, level 0 ladder). */
+  'career:roleGranted': { roleId: string; source: 'candidacy' | 'event' | 'ladder' };
+  /** A task reached its due date (or was declined). */
+  'career:taskClosed': { taskId: string; outcome: 'success' | 'failure' | 'ignored' | 'declined' };
 }
 
 /** Long-lived context shared by all systems of one engine instance. */

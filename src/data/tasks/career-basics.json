@@ -1,0 +1,73 @@
+{
+  "tasks": [
+    {
+      "id": "carry-drum",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "assigner": "contact",
+      "conditions": [{ "type": "role", "roles": ["curva-fan", "sympathizer"] }],
+      "durationDays": { "min": 3, "max": 6 },
+      "cooldownDays": 40,
+      "approaches": [
+        {
+          "id": "careful",
+          "riskHint": "low",
+          "check": { "attributes": ["physique", "fitness"], "difficulty": 9 },
+          "practice": { "fitness": 3 },
+          "success": [
+            { "type": "relation", "actor": "supervisor", "delta": 5 },
+            { "type": "stat", "key": "respect", "delta": 1 }
+          ],
+          "failure": [{ "type": "relation", "actor": "supervisor", "delta": -3 }]
+        },
+        {
+          "id": "rush",
+          "riskHint": "medium",
+          "check": { "attributes": ["pace"], "difficulty": 11 },
+          "success": [
+            { "type": "relation", "actor": "supervisor", "delta": 7 },
+            { "type": "stat", "key": "respect", "delta": 2 }
+          ],
+          "failure": [
+            { "type": "relation", "actor": "supervisor", "delta": -5 },
+            { "type": "stat", "key": "respect", "delta": -1 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand-out-flyers",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "assigner": "supervisor",
+      "durationDays": { "min": 4, "max": 7 },
+      "cooldownDays": 30,
+      "approaches": [
+        {
+          "id": "neighbourhood",
+          "riskHint": "low",
+          "check": { "attributes": ["sociability", "discretion"], "difficulty": 10 },
+          "success": [
+            { "type": "relation", "actor": "supervisor", "delta": 4 },
+            { "type": "stat", "key": "respect", "delta": 1 }
+          ],
+          "failure": [{ "type": "relation", "actor": "supervisor", "delta": -2 }]
+        },
+        {
+          "id": "stadium",
+          "riskHint": "medium",
+          "check": { "attributes": ["sociability"], "difficulty": 12 },
+          "success": [
+            { "type": "relation", "actor": "supervisor", "delta": 6 },
+            { "type": "stat", "key": "respect", "delta": 2 },
+            { "type": "stat", "key": "heat", "delta": 2 }
+          ],
+          "failure": [
+            { "type": "relation", "actor": "supervisor", "delta": -3 },
+            { "type": "stat", "key": "heat", "delta": 3 }
+          ]
+        }
+      ]
+    }
+  ]
+}

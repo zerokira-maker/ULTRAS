@@ -4,7 +4,9 @@
  * saved as-is. Keep it that way: the save system clones and hashes it.
  *
  * M0: engine fields. M1: football (followedClubId, clubs, footballers, football;
- * types in sim/football/types.ts). Later phases add the domain state from
+ * types in sim/football/types.ts). M2: people (members, protagonistId, groups;
+ * sim/members, sim/group), news, flags, events (sim/events), textMemory (core/text).
+ * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
  * a default in createWorld(), and a save migration (src/save/migrations) that
@@ -17,13 +19,20 @@ import type { AutosaveFrequency } from '@/data/schemas/balance';
 import type { GameData } from '@/data/loader';
 import type { ClubState, Footballer, FootballState } from '@/sim/football/types';
 import { emptyFootballState, generateFootballWorld } from '@/sim/football/worldgen';
+import type { Member } from '@/sim/members/types';
+import type { Group } from '@/sim/group/types';
+import type { NewsItem } from '@/sim/media/news';
+import { emptyEventsState, type EventsState } from '@/sim/events/types';
+import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
 
 export type ID = string;
 
 /** Interpolation values for i18n templates ({member}, {club}, {minute}...). */
 export type TextParams = Record<string, string | number>;
 
-export type InboxKind = 'info' | 'news' | 'decision';
+/** Labels: inbox.kind.<kind>. */
+export const INBOX_KINDS = ['info', 'news', 'decision', 'task'] as const;
+export type InboxKind = (typeof INBOX_KINDS)[number];
 
 export interface InboxMessage {
   id: ID;
@@ -35,8 +44,12 @@ export interface InboxMessage {
   params: TextParams;
   important: boolean;
   read: boolean;
-  /** Only for kind 'decision': false until the protagonist answers (choices arrive in M2). */
+  /** Only for kind 'decision': false until the protagonist answers (resolveDecision command). */
   resolved?: boolean;
+  /** Domain object: pending decision id (kind 'decision'), active task id (kind 'task'). */
+  refId?: ID;
+  /** Kind 'decision', once answered: the choice taken and its label key. */
+  resolution?: { choiceId: string; textKey: string; auto: boolean };
 }
 
 export type AgendaKind = 'match' | 'deadline';
@@ -86,12 +99,26 @@ export interface World {
   footballers: Record<ID, Footballer>;
   /** Current season competitions and the archive of past final tables. */
   football: FootballState;
+  /** Every member of every group and the protagonist (sim/members/types.ts). */
+  members: Record<ID, Member>;
+  protagonistId: ID;
+  groups: Record<ID, Group>;
+  /** Oldest first (sim/media/news.ts). */
+  news: NewsItem[];
+  /** Story flags set by events and systems (numeric; 1 = set). */
+  flags: Record<string, number>;
+  /** Event engine: history, pending decisions, scheduled effects (sim/events). */
+  events: EventsState;
+  /** Anti-repetition memory of text variants: base key -> last picked variant numbers. */
+  textMemory: Record<string, number[]>;
 }
 
-/** Choices made on the new game screen. M2 adds the protagonist (name, age, job, ideology...). */
+/** Choices made on the new game screen. Every field has a default (tests, old saves). */
 export interface NewGameSetup {
   /** Club of the protagonist. Default: first top-tier club of clubs.json. */
   followedClubId?: ID;
+  /** Name, gender, age, occupation, residence, ideology (sim/career/setup.ts). */
+  protagonist?: ProtagonistSetup;
 }
 
 /** Deterministic id: `${prefix}-${n}`. Never use random or time-based ids in the simulation. */
@@ -134,7 +161,15 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     clubs: {},
     footballers: {},
     football: emptyFootballState(0),
+    members: {},
+    protagonistId: '',
+    groups: {},
+    news: [],
+    flags: {},
+    events: emptyEventsState(),
+    textMemory: {},
   };
   generateFootballWorld(world, data, setup.followedClubId);
+  generatePeopleWorld(world, data, setup.protagonist);
   return world;
 }

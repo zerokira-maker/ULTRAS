@@ -1,0 +1,20 @@
+{
+  "pace": {
+    "morningChance": 0.22,
+    "eveningChance": 0.12,
+    "matchdayBonus": 0.25,
+    "maxRandomPerDay": 1,
+    "maxForcedPerPass": 2
+  },
+  "noEventsDays": 7,
+  "defaultCooldownDays": 30,
+  "maxPendingDecisions": 3,
+  "decisionExpiryDays": 7,
+  "check": {
+    "slope": 0.35,
+    "minChance": 0.05,
+    "maxChance": 0.95,
+    "practiceXp": 4,
+    "hintThresholds": { "medium": 0.4, "high": 0.7 }
+  }
+}

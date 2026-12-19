@@ -1,3 +1,11 @@
+import type { ContinueResult, GameEngine } from '@/core/engine';
+import { EventBus } from '@/core/eventBus';
+import type { RaisedInterrupt } from '@/core/interrupts';
+import { Rng } from '@/core/rng';
+import type { SimContext, SimEvents } from '@/core/system';
+import { createWorld, type NewGameSetup, type World } from '@/core/world';
+import { eventDefSchema, type EventDef } from '@/data/schemas/events';
+import { taskDefSchema, type TaskDef } from '@/data/schemas/tasks';
 import { getGameData, type GameData } from '@/data';
 import type { SimSystem } from '@/core/system';
 
@@ -23,3 +31,57 @@ export const rngNoiseSystem: SimSystem = {
     ctx.world.treasury += ctx.rng.int(-3, 5);
   },
 };
+
+export interface TestContext extends SimContext {
+  world: World;
+  interrupts: RaisedInterrupt[];
+  /** Moves the date forward without running systems. */
+  setDate(date: string): void;
+}
+
+/** A SimContext over a fresh world (no systems run), for unit tests of sim functions. */
+export function testContext(data: GameData = realData(), seed = 1, setup: NewGameSetup = {}): TestContext {
+  const world = createWorld(seed, data, setup);
+  const interrupts: RaisedInterrupt[] = [];
+  const ctx: TestContext = {
+    world,
+    data,
+    rng: Rng.fromSeed(seed),
+    bus: new EventBus<SimEvents>(),
+    get date() {
+      return world.date;
+    },
+    interrupt(reason, refId) {
+      interrupts.push(refId === undefined ? { reason } : { reason, refId });
+    },
+    interrupts,
+    setDate(date) {
+      world.date = date;
+    },
+  };
+  return ctx;
+}
+
+/**
+ * Real data with these events/tasks instead of the content ones (raw JSON, defaults applied).
+ * The quiet start (balance events.noEventsDays) is off, so test events fire from day 1.
+ */
+export function dataWithContent(events: unknown[], tasks: unknown[] = []): GameData {
+  return dataWith((d) => {
+    d.events = events.map((e) => eventDefSchema.parse(e)) as EventDef[];
+    d.tasks = tasks.map((t) => taskDefSchema.parse(t)) as TaskDef[];
+    d.balance.events.noEventsDays = 0;
+  });
+}
+
+/**
+ * Continues until the game date reaches `date` (stops raised by events, tasks or
+ * decisions on the way are passed through). Returns the last result. Content
+ * changes cannot break tests that need e.g. "the first monthly report".
+ */
+export function continueUntil(engine: GameEngine, date: string, maxStops = 100): ContinueResult {
+  let res = engine.continue();
+  for (let i = 1; res.snapshot.date < date && i < maxStops; i++) res = engine.continue();
+  if (res.snapshot.date < date) throw new Error(`continueUntil: ${date} not reached`);
+  return res;
+}

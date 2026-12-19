@@ -1,0 +1,31 @@
+{
+  "attributes": { "mean": 9, "stdev": 2.8, "roleKeyBonus": 3, "levelBonus": 0.7 },
+  "hidden": { "mean": 11, "stdev": 3.5 },
+  "ageByLevel": [
+    { "min": 16, "max": 40 },
+    { "min": 17, "max": 40 },
+    { "min": 20, "max": 45 },
+    { "min": 24, "max": 50 },
+    { "min": 27, "max": 55 },
+    { "min": 30, "max": 58 }
+  ],
+  "respectByLevel": [3, 15, 30, 45, 62, 80],
+  "respectNoise": 6,
+  "femaleShare": 0.08,
+  "startingRelation": { "mean": 0, "stdev": 6 },
+  "startingMorale": 60,
+  "minimalGroup": {
+    "composition": [
+      { "role": "group-leader", "count": 1 },
+      { "role": "vice-leader", "count": 1 },
+      { "role": "board-member", "count": 1 },
+      { "role": "chief-chant-leader", "count": 1 },
+      { "role": "materials-keeper", "count": 1 },
+      { "role": "active-member", "count": 1 },
+      { "role": "card-holder", "count": 2 }
+    ],
+    "stats": { "respect": 50, "reputation": 30, "publicImage": 40, "cohesion": 60, "heat": 20 },
+    "foundedYearsAgo": { "min": 5, "max": 40 },
+    "hasHq": true
+  }
+}

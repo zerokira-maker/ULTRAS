@@ -4,20 +4,22 @@ import { addAgendaEntry } from '@/core/agenda';
 import { pushMessage } from '@/core/inbox';
 import { createWorld } from '@/core/world';
 import type { SimSystem } from '@/core/system';
-import { dataWith, realData } from './helpers';
+import { INTERRUPT_REASONS } from '@/core/interrupts';
+import { continueUntil, dataWith, realData } from './helpers';
 
 describe('Continue and interrupts', () => {
   it('starts at the configured date and stops at the monthly report', () => {
     const engine = GameEngine.newGame(1, realData());
     expect(engine.world.date).toBe('2026-07-01');
     expect(engine.world.season).toBe(2026);
-    const res = engine.continue();
-    expect(res.stoppedBy).toEqual(['importantMessage']);
-    expect(res.daysAdvanced).toBe(31);
+    // Events or tasks may stop Continue earlier: the monthly report always stops it on 08-01.
+    const res = continueUntil(engine, '2026-08-01');
     expect(res.snapshot.date).toBe('2026-08-01');
-    expect(res.snapshot.inbox[0]?.titleKey).toBe('inbox.monthlyReport.title');
+    expect(res.stoppedBy).toContain('importantMessage');
+    const report = res.snapshot.inbox.find((m) => m.titleKey === 'inbox.monthlyReport.title');
+    expect(report).toBeDefined();
     expect(res.snapshot.flags.hasImportantUnread).toBe(true);
-    expect(res.interrupts[0]?.refId).toBe(res.snapshot.inbox[0]?.id);
+    expect(res.interrupts.map((i) => i.refId)).toContain(report?.id);
   });
 
   it('respects disabled interrupts and the maxDays cap', () => {
@@ -27,7 +29,7 @@ describe('Continue and interrupts', () => {
     const engine = GameEngine.newGame(1, data);
     const r = engine.dispatch({
       type: 'updateSettings',
-      settings: { interrupts: { importantMessage: false } },
+      settings: { interrupts: Object.fromEntries(INTERRUPT_REASONS.map((k) => [k, false])) },
     });
     expect(r.ok).toBe(true);
     const res = engine.continue();
@@ -46,7 +48,8 @@ describe('Continue and interrupts', () => {
       labelKey: 'interrupt.deadline',
       params: {},
     });
-    const engine = GameEngine.fromWorld(world, data);
+    // Scheduler only: no system may add its own interrupts (events, tasks) on the fake matchday.
+    const engine = GameEngine.fromWorld(world, data, { systems: [] });
 
     const first = engine.continue();
     expect(first.stoppedBy).toEqual(['matchday']);
@@ -111,12 +114,12 @@ describe('Continue and interrupts', () => {
     const { snapshot } = engine.continue();
     const id = snapshot.inbox[0]?.id ?? '';
     expect(engine.dispatch({ type: 'markMessageRead', messageId: id })).toEqual({ ok: true });
-    expect(engine.getSnapshot().unreadCount).toBe(0);
+    expect(engine.getSnapshot().unreadCount).toBe(snapshot.unreadCount - 1);
   });
 
   it('flags autosave when the configured boundary is crossed', () => {
     const engine = GameEngine.newGame(1, realData());
-    expect(engine.continue().autosaveDue).toBe(true); // monthly default, month closed
+    expect(continueUntil(engine, '2026-08-01').autosaveDue).toBe(true); // monthly default, month closed
     engine.dispatch({ type: 'updateSettings', settings: { autosave: 'off' } });
     expect(engine.continue().autosaveDue).toBe(false);
   });

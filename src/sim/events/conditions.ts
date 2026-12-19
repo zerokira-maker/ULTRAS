@@ -1,0 +1,113 @@
+/**
+ * Condition evaluation (schemas/events.ts Condition). All conditions refer to the
+ * protagonist unless they name an actor of the scope. Pure except 'chance'
+ * (one RNG draw), so evaluation order matters for determinism: always in array order.
+ */
+import { dayOfMonth, diffDays, month, weekday } from '@/core/date';
+import type { SimContext } from '@/core/system';
+import type { Condition } from '@/data/schemas/events';
+import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
+import { isMatchday } from '@/core/agenda';
+import { getProtagonist, isInjured } from '@/sim/members/people';
+import { getRelation } from '@/sim/members/relations';
+import { readAttribute } from '@/sim/members/growth';
+import { nextMatch, statValue, todaysMatch } from './context';
+import type { EffectScope } from './types';
+
+function inRange(v: number, min?: number, max?: number): boolean {
+  return (min === undefined || v >= min) && (max === undefined || v <= max);
+}
+
+export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectScope): boolean {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  switch (c.type) {
+    case 'month':
+      return c.months.includes(month(world.date));
+    case 'weekday':
+      return c.days.includes(weekday(world.date));
+    case 'dayOfMonth':
+      return inRange(dayOfMonth(world.date), c.min, c.max);
+    case 'daysPlayed':
+      return inRange(diffDays(p.career.startedOn, world.date), c.min, c.max);
+    case 'level':
+      return inRange(memberLevel(data, p), c.min, c.max);
+    case 'role': {
+      const holds = c.roles.some((r) => holdsOrImplies(data, p, r));
+      return c.has === false ? !holds : holds;
+    }
+    case 'attribute': {
+      const id = c.target && c.target !== 'protagonist' ? scope.actors[c.target] : p.id;
+      const m = id ? world.members[id] : undefined;
+      return m !== undefined && inRange(readAttribute(m, c.key), c.min, c.max);
+    }
+    case 'stat':
+      return inRange(statValue(world, data, c.key), c.min, c.max);
+    case 'relation': {
+      const id = scope.actors[c.actor];
+      return id !== undefined && inRange(getRelation(world, p.id, id), c.min, c.max);
+    }
+    case 'matchday': {
+      const today = isMatchday(world);
+      if (!today) return !c.value;
+      if (c.home === undefined) return c.value;
+      const match = todaysMatch(world, data);
+      return c.value === (match !== null && match.home === c.home);
+    }
+    case 'hasNextMatch': {
+      const next = nextMatch(world, data);
+      return next !== null && (c.withinDays === undefined || diffDays(world.date, next.date) <= c.withinDays);
+    }
+    case 'recentResult': {
+      const last = p.career.lastMatch;
+      return (
+        last !== null && c.results.includes(last.outcome) && diffDays(last.date, world.date) <= c.withinDays
+      );
+    }
+    case 'flag': {
+      const v = world.flags[c.key];
+      if (c.set !== undefined && (v !== undefined) !== c.set) return false;
+      if (c.min === undefined && c.max === undefined) return true;
+      return inRange(v ?? 0, c.min, c.max);
+    }
+    case 'ideology':
+      return (
+        (c.axes === undefined || c.axes.includes(p.ideology.axis)) &&
+        inRange(p.ideology.intensity, c.minIntensity, c.maxIntensity)
+      );
+    case 'occupation':
+      return c.kinds.includes(p.job.kind);
+    case 'gender':
+      return p.gender === c.value;
+    case 'event': {
+      const h = world.events.history[c.id];
+      const fired =
+        h !== undefined && (c.withinDays === undefined || diffDays(h.lastFired, world.date) <= c.withinDays);
+      return fired === c.fired;
+    }
+    case 'seasonTicket':
+      return (p.career.seasonTicketSeason === world.season) === c.value;
+    case 'injured':
+      return isInjured(p, world.date) === c.value;
+    case 'activityToday':
+      return c.activity === 'hub'
+        ? p.career.hubVisits.lastOn === world.date
+        : p.career.lastMatch?.date === world.date && p.career.lastMatch.attended;
+    case 'chance':
+      return ctx.rng.chance(c.p);
+    case 'any':
+      return c.conditions.some((sub) => evaluateCondition(ctx, sub, scope));
+    case 'not':
+      return !evaluateCondition(ctx, c.condition, scope);
+  }
+}
+
+/** AND of all conditions, short-circuit in array order. */
+export function conditionsHold(
+  ctx: SimContext,
+  conditions: readonly Condition[],
+  scope: EffectScope,
+): boolean {
+  for (const c of conditions) if (!evaluateCondition(ctx, c, scope)) return false;
+  return true;
+}

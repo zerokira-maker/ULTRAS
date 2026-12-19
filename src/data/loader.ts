@@ -1,6 +1,11 @@
 import type { z } from 'zod';
 import { balanceSchema, type Balance } from './schemas/balance';
 import { cupSize } from './schemas/footballBalance';
+import { groupsFileSchema, rolesFileSchema, type GroupsFile, type RolesFile } from './schemas/content';
+import { eventsFileSchema, type EventDef } from './schemas/events';
+import { tasksFileSchema, type TaskDef } from './schemas/tasks';
+import { buildTextCatalog, type TextCatalog } from './textCatalog';
+import { validateContentRefs } from './contentRefs';
 import {
   clubsFileSchema,
   leaguesFileSchema,
@@ -19,11 +24,21 @@ export interface GameData {
   world: {
     leagues: LeaguesFile;
     clubs: ClubsFile;
+    groups: GroupsFile;
   };
   names: {
     it: NamePool[];
     foreign: NamePool[];
   };
+  content: {
+    roles: RolesFile;
+  };
+  /** All events of src/data/events/*.json, in file then array order. */
+  events: EventDef[];
+  /** All tasks of src/data/tasks/*.json. */
+  tasks: TaskDef[];
+  /** Variant counts and known keys of the source language (src/data/textCatalog.ts). */
+  text: TextCatalog;
 }
 
 /** Unvalidated input, one entry per JSON file. */
@@ -31,6 +46,12 @@ export interface RawGameData {
   balance: Record<keyof Balance, unknown>;
   world: Record<keyof GameData['world'], unknown>;
   names: Record<keyof GameData['names'], unknown>;
+  content: Record<keyof GameData['content'], unknown>;
+  /** File path -> parsed JSON (one entry per file, any number of files). */
+  events: Record<string, unknown>;
+  tasks: Record<string, unknown>;
+  /** Source-language i18n tree (it.json). */
+  text: { it: unknown };
 }
 
 export class DataValidationError extends Error {
@@ -121,14 +142,37 @@ export function loadGameData(raw: RawGameData): GameData {
     economy: check('balance/economy.json', balanceShape.economy, raw.balance.economy, issues),
     inbox: check('balance/inbox.json', balanceShape.inbox, raw.balance.inbox, issues),
     football: check('balance/football.json', balanceShape.football, raw.balance.football, issues),
+    career: check('balance/career.json', balanceShape.career, raw.balance.career, issues),
+    members: check('balance/members.json', balanceShape.members, raw.balance.members, issues),
+    events: check('balance/events.json', balanceShape.events, raw.balance.events, issues),
+    text: check('balance/text.json', balanceShape.text, raw.balance.text, issues),
+    ideology: check('balance/ideology.json', balanceShape.ideology, raw.balance.ideology, issues),
   } satisfies Balance;
+  const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
+  const roles = check('content/roles.json', rolesFileSchema, raw.content.roles, issues);
+  const sortedFiles = (files: Record<string, unknown>) => Object.keys(files).sort();
+  const events = sortedFiles(raw.events).flatMap(
+    (file) => check(file, eventsFileSchema, raw.events[file], issues)?.events ?? [],
+  );
+  const tasks = sortedFiles(raw.tasks).flatMap(
+    (file) => check(file, tasksFileSchema, raw.tasks[file], issues)?.tasks ?? [],
+  );
   const leagues = check('world/leagues.json', leaguesFileSchema, raw.world.leagues, issues);
   const clubs = check('world/clubs.json', clubsFileSchema, raw.world.clubs, issues);
   const it = check('names/it.json', namesFileSchema, raw.names.it, issues);
   const foreign = check('names/foreign.json', namesFileSchema, raw.names.foreign, issues);
   if (issues.length > 0) throw new DataValidationError(issues);
-  const data: GameData = { balance, world: { leagues, clubs }, names: { it, foreign } };
+  const data: GameData = {
+    balance,
+    world: { leagues, clubs, groups },
+    names: { it, foreign },
+    content: { roles },
+    events,
+    tasks,
+    text: buildTextCatalog(raw.text.it),
+  };
   crossValidate(data, issues);
+  validateContentRefs(data, issues);
   if (issues.length > 0) throw new DataValidationError(issues);
   return data;
 }

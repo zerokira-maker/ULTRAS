@@ -1,0 +1,274 @@
+{
+  "events": [
+    {
+      "id": "curva-welcome",
+      "allowEarly": true,
+      "forced": true,
+      "conditions": [
+        {
+          "type": "daysPlayed",
+          "max": 3
+        },
+        {
+          "type": "level",
+          "max": 0
+        }
+      ],
+      "effects": [
+        {
+          "type": "flag",
+          "key": "intro-done",
+          "op": "set"
+        }
+      ]
+    },
+    {
+      "id": "scarf-seller",
+      "allowEarly": true,
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "buy",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "passion",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "effects": []
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "hub-old-timer",
+      "allowEarly": true,
+      "phase": "evening",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["charisma", "courage"],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.hub-old-timer.outcome.argueWon"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.hub-old-timer.outcome.argueLost"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "away-trip-offer",
+      "allowEarly": true,
+      "weight": 6,
+      "conditions": [
+        {
+          "type": "level",
+          "max": 0
+        },
+        {
+          "type": "role",
+          "roles": ["curva-fan", "sympathizer"]
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact",
+          "minRelation": 5
+        }
+      },
+      "choices": [
+        {
+          "id": "join",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -40
+            },
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 3
+            },
+            {
+              "type": "chain",
+              "eventId": "away-trip-offer-followup",
+              "delayDays": 2
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -2
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline"
+    },
+    {
+      "id": "away-trip-offer-followup",
+      "phase": "chain",
+      "actors": {
+        "friend": {
+          "pick": "contact"
+        }
+      },
+      "effects": [
+        {
+          "type": "random",
+          "outcomes": [
+            {
+              "weight": 3,
+              "effects": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.away-trip-offer-followup.outcome.good"
+                }
+              ]
+            },
+            {
+              "weight": 1,
+              "effects": [
+                {
+                  "type": "injury",
+                  "days": 5
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.away-trip-offer-followup.outcome.bad"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

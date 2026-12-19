@@ -2,6 +2,13 @@ import { z } from 'zod';
 import { INTERRUPT_REASONS } from '@/core/interrupts';
 import { gameDateSchema } from './common';
 import { footballBalanceSchema } from './footballBalance';
+import {
+  careerBalanceSchema,
+  eventsBalanceSchema,
+  ideologyBalanceSchema,
+  membersBalanceSchema,
+  textBalanceSchema,
+} from './peopleBalance';
 
 /**
  * One schema per file in src/data/balance/. To add a balance file:
@@ -55,6 +62,11 @@ export const balanceSchema = z.object({
   economy: economyBalanceSchema,
   inbox: inboxBalanceSchema,
   football: footballBalanceSchema,
+  career: careerBalanceSchema,
+  members: membersBalanceSchema,
+  events: eventsBalanceSchema,
+  text: textBalanceSchema,
+  ideology: ideologyBalanceSchema,
 });
 
 export type TimeBalance = z.infer<typeof timeBalanceSchema>;
@@ -62,3 +74,12 @@ export type EconomyBalance = z.infer<typeof economyBalanceSchema>;
 export type InboxBalance = z.infer<typeof inboxBalanceSchema>;
 export type Balance = z.infer<typeof balanceSchema>;
 export type { FootballBalance } from './footballBalance';
+export type {
+  CareerBalance,
+  EventsBalance,
+  IdeologyBalance,
+  MembersBalance,
+  Occupation,
+  StandPosition,
+  TextBalance,
+} from './peopleBalance';

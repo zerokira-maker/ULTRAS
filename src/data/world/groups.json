@@ -1,0 +1,11 @@
+{
+  "historic": [],
+  "namePatterns": [
+    "Ultras {city}",
+    "Brigate {city}",
+    "Commando {city}",
+    "Gruppo Curva {city}",
+    "Vecchia Guardia {city}",
+    "Fedelissimi {city}"
+  ]
+}
