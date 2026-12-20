@@ -19,19 +19,6 @@ export function normal(rng: Rng, mean = 0, sd = 1): number {
   return mean + sd * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
 
-/** Poisson draw (Knuth), capped at `max`. Fine for the small lambdas of football. */
-export function poisson(rng: Rng, lambda: number, max: number): number {
-  if (lambda <= 0) return 0;
-  const limit = Math.exp(-lambda);
-  let k = 0;
-  let p = rng.float();
-  while (p > limit && k < max) {
-    k += 1;
-    p *= rng.float();
-  }
-  return k;
-}
-
 /**
  * Deterministic "lot" (sorteggio) in [0, 1) that consumes no RNG state, so read
  * queries (standings) can break ties without mutating the World.

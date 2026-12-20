@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { formatCurrency, formatShortDate } from '../format';
+import { uiStore } from '../uiStore';
+import { startPlay, startSimulate } from './match/actions';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 
@@ -13,10 +16,18 @@ export function MatchPlanList({ limit }: { limit: number }) {
   const actions = useGameActions();
   const snapshot = useGameStore((s) => s.snapshot);
   const busy = useGameStore((s) => s.busy);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
+  const run = (action: typeof startPlay, matchId: string) =>
+    void action(actions, matchId).then((err) => {
+      setErrorKey(err);
+      if (!err) uiStore.getState().openMatch(matchId);
+    });
   const q = useSimQuery((c) => c.getMatchPlans(limit), [snapshot, limit]);
   if (!q.data) return <p className={styles.dim}>{q.errorKey ? t(q.errorKey) : t('app.loading')}</p>;
   if (q.data.length === 0) return <p className={styles.dim}>{t('homeExt.noMatches')}</p>;
   return (
+    <>
+    {errorKey && <p role="alert">{t(errorKey)}</p>}
     <ul className={styles.list} data-testid="match-plans">
       {q.data.map((m) => (
         <li key={m.matchId} className={styles.row}>
@@ -32,6 +43,23 @@ export function MatchPlanList({ limit }: { limit: number }) {
               })}
             </span>
           </span>
+          {m.date === snapshot?.date && (
+            <>
+              <FocusButton
+                variant="primary"
+                disabled={busy}
+                onPress={() => run(startPlay, m.matchId)}
+              >
+                {t('liveMatch.play')}
+              </FocusButton>
+              <FocusButton
+                disabled={busy}
+                onPress={() => run(startSimulate, m.matchId)}
+              >
+                {t('liveMatch.simulate')}
+              </FocusButton>
+            </>
+          )}
           <FocusButton
             disabled={busy}
             aria-pressed={m.attend}
@@ -44,5 +72,6 @@ export function MatchPlanList({ limit }: { limit: number }) {
         </li>
       ))}
     </ul>
+    </>
   );
 }

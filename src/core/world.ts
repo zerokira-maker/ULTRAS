@@ -6,6 +6,7 @@
  * M0: engine fields. M1: football (followedClubId, clubs, footballers, football;
  * types in sim/football/types.ts). M2: people (members, protagonistId, groups;
  * sim/members, sim/group), news, flags, events (sim/events), textMemory (core/text).
+ * M4a: liveMatch, matchReports (sim/football/liveTypes.ts).
  * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
@@ -18,6 +19,7 @@ import type { InterruptSettings } from './interrupts';
 import type { AutosaveFrequency } from '@/data/schemas/balance';
 import type { GameData } from '@/data/loader';
 import type { ClubState, Footballer, FootballState } from '@/sim/football/types';
+import type { LiveMatchState, MatchReport } from '@/sim/football/liveTypes';
 import { emptyFootballState, generateFootballWorld } from '@/sim/football/worldgen';
 import type { Member } from '@/sim/members/types';
 import type { Faction, Group } from '@/sim/group/types';
@@ -117,6 +119,10 @@ export interface World {
   events: EventsState;
   /** Anti-repetition memory of text variants: base key -> last picked variant numbers. */
   textMemory: Record<string, number[]>;
+  /** Followed-club match being played live ("Gioca"), null otherwise (sim/football/live.ts). */
+  liveMatch: LiveMatchState | null;
+  /** Last followed-club match reports (events, tabellino), newest last (sim/football/report.ts). */
+  matchReports: MatchReport[];
 }
 
 /** Choices made on the new game screen. Every field has a default (tests, old saves). */
@@ -176,6 +182,8 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     flags: {},
     events: emptyEventsState(),
     textMemory: {},
+    liveMatch: null,
+    matchReports: [],
   };
   generateFootballWorld(world, data, setup.followedClubId);
   generatePeopleWorld(world, data, setup.protagonist);

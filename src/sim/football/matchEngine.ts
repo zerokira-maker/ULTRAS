@@ -1,23 +1,22 @@
 /**
- * Result engine (M1): a Poisson model on expected goals.
+ * Match formulas shared by the event engine (liveEngine.ts):
  *
  *   diff      = (effHome - effAway) / 100
- *   lambdaH   = baseGoals * exp( strengthFactor * diff + homeAdv / 2)
- *   lambdaA   = baseGoals * exp(-strengthFactor * diff - homeAdv / 2)
+ *   goals90H  = baseGoals * exp( strengthFactor * diff + homeAdv / 2)
+ *   goals90A  = baseGoals * exp(-strengthFactor * diff - homeAdv / 2)
  *   eff       = strength + (coachQuality - 10) * coachEffectPerPoint + N(0, strengthNoise)
- *   homeAdv   = homeAdvantage(...)  (0 on neutral ground)
+ *   homeAdv   = homeAdvantage(live barometers)  (0 on neutral ground)
  *
- * M4a replaces the followed club's match with the event-based engine and feeds
- * the support index (IT) into homeAdvantage(); other matches keep this model.
+ * M1's Poisson draw was replaced in M4a by the minute-by-minute engine, which
+ * spreads these expected goals over the match.
  */
 import type { Rng } from '@/core/rng';
 import type { FootballBalance } from '@/data/schemas/footballBalance';
-import { clamp, normal, poisson } from './math';
-import type { MatchResult } from './types';
+import { clamp, normal } from './math';
 
 type MatchBalance = FootballBalance['match'];
 
-/** Support index (IT, 0-100) of the two curve for one match (sez. 16.4). */
+/** Support index (IT, 0-100) or live barometer of the two curve (sez. 16.4). */
 export interface SupportInput {
   home: number;
   away: number;
@@ -39,15 +38,6 @@ export interface MatchSide {
   coachQuality: number;
 }
 
-export interface MatchOptions {
-  neutral: boolean;
-  support: SupportInput | null;
-  /** Knockout: a draw goes to extra time and penalties, or to `drawWinner` if set. */
-  knockout: boolean;
-  /** 'home' | 'away': who goes through on a draw after 90' without extra time (playoff higherSeed rule). */
-  drawWinner?: 'home' | 'away';
-}
-
 /** Effective strength for one match (form of the day included). */
 export function effectiveStrength(cfg: MatchBalance, side: MatchSide, rng: Rng): number {
   return (
@@ -55,7 +45,7 @@ export function effectiveStrength(cfg: MatchBalance, side: MatchSide, rng: Rng):
   );
 }
 
-/** Expected goals for 90 minutes. Pure, exported for tests and M4a. */
+/** Expected goals for 90 minutes at the given home advantage. Pure. */
 export function expectedGoals(
   cfg: MatchBalance,
   effHome: number,
@@ -69,54 +59,46 @@ export function expectedGoals(
   };
 }
 
-/** Shoot-out: `kicks` each, then sudden death. Returns [home, away], never equal. */
-export function penaltyShootout(cfg: MatchBalance['penalties'], rng: Rng): [number, number] {
-  let h = 0;
-  let a = 0;
-  for (let i = 0; i < cfg.kicks; i++) {
-    if (rng.chance(cfg.scoreProbability)) h += 1;
-    if (rng.chance(cfg.scoreProbability)) a += 1;
-  }
-  // Sudden death (bounded for safety; the probability of reaching the cap is negligible).
-  for (let i = 0; h === a && i < 100; i++) {
-    if (rng.chance(cfg.scoreProbability)) h += 1;
-    if (rng.chance(cfg.scoreProbability)) a += 1;
-  }
-  if (h === a) h += 1;
-  return [h, a];
+export interface ShootoutTally {
+  taken: [number, number];
+  score: [number, number];
+  next: 'home' | 'away';
 }
 
-/** Simulates one match. `homeId`/`awayId` only fill winnerId for knockouts. */
-export function simulateMatch(
-  cfg: MatchBalance,
-  rng: Rng,
-  home: MatchSide,
-  away: MatchSide,
-  opts: MatchOptions,
-  ids: { home: string; away: string },
-): MatchResult {
-  const effH = effectiveStrength(cfg, home, rng);
-  const effA = effectiveStrength(cfg, away, rng);
-  const adv = opts.neutral ? 0 : homeAdvantage(cfg.homeAdvantage, opts.support);
-  const xg = expectedGoals(cfg, effH, effA, adv);
-  let h = poisson(rng, xg.home, cfg.maxGoals);
-  let a = poisson(rng, xg.away, cfg.maxGoals);
-  const result: MatchResult = { home: h, away: a, aet: false, pens: null, winnerId: null };
-  if (!opts.knockout) return result;
-
-  if (h === a && opts.drawWinner) {
-    result.winnerId = opts.drawWinner === 'home' ? ids.home : ids.away;
-    return result;
-  }
-  if (h === a) {
-    result.aet = true;
-    h += poisson(rng, xg.home * cfg.extraTimeFactor, cfg.maxGoals);
-    a += poisson(rng, xg.away * cfg.extraTimeFactor, cfg.maxGoals);
-    result.home = h;
-    result.away = a;
-    if (h === a) result.pens = penaltyShootout(cfg.penalties, rng);
-  }
-  const homeWins = h > a || (h === a && result.pens !== null && result.pens[0] > result.pens[1]);
-  result.winnerId = homeWins ? ids.home : ids.away;
-  return result;
+export function newShootout(): ShootoutTally {
+  return { taken: [0, 0], score: [0, 0], next: 'home' };
 }
+
+
+/**
+ * One shoot-out kick with uniform `u`: `kicks` each (stops as soon as one side
+ * cannot be caught), then sudden death in pairs. Mutates the tally.
+ */
+export function shootoutKick(
+  cfg: MatchBalance['penalties'],
+  so: ShootoutTally,
+  u: number,
+): { scored: boolean; decided: boolean } {
+  const i = so.next === 'home' ? 0 : 1;
+  const scored = u < cfg.scoreProbability;
+  so.taken[i] += 1;
+  if (scored) so.score[i] += 1;
+  so.next = so.next === 'home' ? 'away' : 'home';
+  const [th, ta] = so.taken;
+  const [h, a] = so.score;
+  let decided: boolean;
+  if (th <= cfg.kicks && ta <= cfg.kicks) {
+    decided =
+      h + (cfg.kicks - th) < a ||
+      a + (cfg.kicks - ta) < h ||
+      (th === cfg.kicks && ta === cfg.kicks && h !== a);
+  } else {
+    decided = th === ta && h !== a;
+    if (!decided && th === ta && th >= cfg.kicks + cfg.suddenDeathCap) {
+      so.score[0] += 1;
+      decided = true;
+    }
+  }
+  return { scored, decided };
+}
+

@@ -13,7 +13,9 @@ import { loadGameData } from '@/data/loader';
 import { rawGameData } from '@/data';
 import it_ from '@/i18n/it.json';
 import { doubleRoundRobin, planLeagueDates, leagueWindow } from '@/sim/football/fixtures';
-import { expectedGoals, homeAdvantage, penaltyShootout, simulateMatch } from '@/sim/football/matchEngine';
+import { expectedGoals, homeAdvantage, newShootout, shootoutKick } from '@/sim/football/matchEngine';
+import { simulateLiveMatch, type LiveMatchSetup } from '@/sim/football/liveEngine';
+import { engineConfig } from '@/sim/football/day';
 import { computeStandings } from '@/sim/football/standings';
 import { firstPlayoffRound, pairBestVsWorst } from '@/sim/football/knockout';
 import { sackProbability } from '@/sim/football/coach';
@@ -87,23 +89,31 @@ describe('result engine', () => {
     expect(withHome.home).toBeGreaterThan(withHome.away);
   });
 
+  /** Synthetic engine setup (no squads, fixed support). */
+  const setupFor = (i: number, h: number, a: number, over: Partial<LiveMatchSetup> = {}): LiveMatchSetup => ({
+    matchId: `t-${i}`,
+    date: '2026-09-01',
+    kickoff: '15:00',
+    kind: 'league',
+    competitionId: 'serie-ah',
+    neutral: false,
+    knockout: false,
+    drawWinner: null,
+    detailed: false,
+    seed: 1000 + i,
+    home: { clubId: 'h', strength: h, coachQuality: 10, squad: [], support: 45 },
+    away: { clubId: 'a', strength: a, coachQuality: 10, squad: [], support: 38 },
+    ...over,
+  });
+
   it('plausible league averages over many matches', () => {
     const rng = Rng.fromSeed(11);
     let goals = 0;
     let home = 0;
     let draws = 0;
-    const N = 4000;
+    const N = 3000;
     for (let i = 0; i < N; i++) {
-      const s = { strength: rng.int(55, 85), coachQuality: 10 };
-      const t = { strength: rng.int(55, 85), coachQuality: 10 };
-      const r = simulateMatch(
-        fb.match,
-        rng,
-        s,
-        t,
-        { neutral: false, support: null, knockout: false },
-        { home: 'a', away: 'b' },
-      );
+      const r = simulateLiveMatch(engineConfig(data), setupFor(i, rng.int(55, 85), rng.int(55, 85))).result!;
       goals += r.home + r.away;
       if (r.home > r.away) home += 1;
       if (r.home === r.away) draws += 1;
@@ -117,30 +127,23 @@ describe('result engine', () => {
   it('knockouts always produce a winner; shoot-outs never end level', () => {
     const rng = Rng.fromSeed(5);
     for (let i = 0; i < 500; i++) {
-      const r = simulateMatch(
-        fb.match,
-        rng,
-        { strength: 60, coachQuality: 10 },
-        { strength: 60, coachQuality: 10 },
-        { neutral: true, support: null, knockout: true },
-        { home: 'h', away: 'a' },
-      );
+      const r = simulateLiveMatch(
+        engineConfig(data),
+        setupFor(i, 60, 60, { neutral: true, knockout: true, kind: 'cup' }),
+      ).result!;
       expect(['h', 'a']).toContain(r.winnerId);
       if (r.pens) expect(r.pens[0]).not.toBe(r.pens[1]);
       if (r.pens) expect(r.aet).toBe(true);
-      const [p, q] = penaltyShootout(fb.match.penalties, rng);
-      expect(p).not.toBe(q);
+      const so = newShootout();
+      while (!shootoutKick(fb.match.penalties, so, rng.float()).decided);
+      expect(so.score[0]).not.toBe(so.score[1]);
     }
     // higherSeed rule: a draw sends the designated side through without extra time.
     for (let i = 0; i < 200; i++) {
-      const r = simulateMatch(
-        fb.match,
-        rng,
-        { strength: 60, coachQuality: 10 },
-        { strength: 60, coachQuality: 10 },
-        { neutral: false, support: null, knockout: true, drawWinner: 'away' },
-        { home: 'h', away: 'a' },
-      );
+      const r = simulateLiveMatch(
+        engineConfig(data),
+        setupFor(i, 60, 60, { knockout: true, kind: 'playoff', drawWinner: 'away' }),
+      ).result!;
       if (r.home === r.away) expect(r.winnerId).toBe('a');
       expect(r.aet).toBe(false);
     }

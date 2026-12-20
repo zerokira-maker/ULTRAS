@@ -3,11 +3,12 @@ import type { RawWorld, SaveMigration } from './types';
 import { v1ToV2 } from './v1-to-v2';
 import { v2ToV3 } from './v2-to-v3';
 import { v3ToV4 } from './v3-to-v4';
+import { v4ToV5 } from './v4-to-v5';
 
 export type { RawWorld, SaveMigration } from './types';
 
 /** Registered migrations, one per version step (from -> from + 1). Keep sorted. */
-export const MIGRATIONS: readonly SaveMigration[] = [v1ToV2, v2ToV3, v3ToV4];
+export const MIGRATIONS: readonly SaveMigration[] = [v1ToV2, v2ToV3, v3ToV4, v4ToV5];
 
 export class SaveVersionError extends Error {
   constructor(

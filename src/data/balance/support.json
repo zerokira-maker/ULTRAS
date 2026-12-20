@@ -1,0 +1,38 @@
+{
+  "weights": { "presence": 30, "vocal": 20, "coordination": 20, "choreography": 15, "morale": 15 },
+  "presence": {
+    "referenceByTier": [400, 280, 180],
+    "awayReferenceShare": 0.4,
+    "passionBase": 0.5,
+    "passionPerPoint": 0.025,
+    "baseTurnout": 0.6,
+    "aggregateTurnout": 0.38,
+    "awayBase": 0.4,
+    "awayDecayKm": 350,
+    "awayMin": 0.08,
+    "neutralTurnout": 0.45
+  },
+  "vocal": { "aggregateBase": 10, "aggregatePerRespect": 0.06 },
+  "coordination": {
+    "leaderRoles": ["chief-chant-leader", "sector-chant-leader", "group-leader"],
+    "drummerRoles": ["drummer"],
+    "leaderShare": 0.6,
+    "drummersNeeded": 2,
+    "noLeader": 0.2,
+    "aggregateBase": 0.45,
+    "aggregatePerRespect": 0.006
+  },
+  "morale": { "aggregate": 50 },
+  "live": {
+    "relaxPerMinute": 0.08,
+    "goalFor": 12,
+    "goalAgainst": -8,
+    "perGoalLead": 4,
+    "perGoalDeficit": -6,
+    "momentCap": 15,
+    "lateMinute": 75,
+    "lateCloseBoost": 5,
+    "energy": { "start": 100, "decayPerMinute": 0.5, "regenPerMinute": 0.15, "fatigueWeight": 0.15 },
+    "crowdEventDelta": 8
+  }
+}

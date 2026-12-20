@@ -43,7 +43,10 @@ function findTable(world: World, tableId: string): LeagueTable {
   return t;
 }
 
-function competitionRef(data: GameData, loc: Pick<MatchLocation, 'kind' | 'competitionId'>): CompetitionRef {
+export function competitionRef(
+  data: GameData,
+  loc: Pick<MatchLocation, 'kind' | 'competitionId'>,
+): CompetitionRef {
   if (loc.kind === 'cup') {
     const cup = data.world.leagues.cup;
     return { kind: 'cup', id: cup.id, name: cup.name, shortName: cup.shortName };

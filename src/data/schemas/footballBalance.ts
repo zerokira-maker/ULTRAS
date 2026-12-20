@@ -49,7 +49,10 @@ export const footballBalanceSchema = z.object({
     .refine((r) => r.max > r.min, { message: 'max <= min' }),
   /** Applied in order to clubs level on points; a seeded lot decides last (standings.ts). */
   tiebreakers: z.array(z.enum(TIEBREAKERS)),
-  /** matchEngine.ts: lambda = baseGoals * exp(strengthFactor * diff / 100 +- homeAdvantage / 2). */
+  /**
+   * matchEngine.ts: goal rate per 90' = baseGoals * exp(strengthFactor * diff / 100 +- homeAdvantage / 2),
+   * spread minute by minute by liveEngine.ts (block `liveMatch`).
+   */
   match: z.object({
     baseGoals: z.number().positive(),
     strengthFactor: z.number().min(0),
@@ -57,6 +60,7 @@ export const footballBalanceSchema = z.object({
     strengthNoise: z.number().min(0),
     /** Strength points per coach quality point above/below 10. */
     coachEffectPerPoint: z.number().min(0),
+    /** Goals per team cap (further goals become saved shots). */
     maxGoals: z.number().int().min(3),
     /** sez. 16.4: base * (0.5 + IT_home/100) - supportReduction * IT_away/100, capped. */
     homeAdvantage: z.object({
@@ -66,7 +70,86 @@ export const footballBalanceSchema = z.object({
     }),
     /** Extra time lambda = 90' lambda * extraTimeFactor. */
     extraTimeFactor: z.number().min(0).max(1),
-    penalties: z.object({ kicks: z.number().int().min(1), scoreProbability: prob }),
+    penalties: z.object({
+      kicks: z.number().int().min(1),
+      scoreProbability: prob,
+      /** Max sudden-death rounds; then the home side is awarded the shoot-out (never reached in practice). */
+      suddenDeathCap: z.number().int().min(1),
+    }),
+  }),
+  /**
+   * Event engine (liveEngine.ts), minute by minute. Goal rates come from `match`
+   * (expectedGoals per 90', homeAdvantage from the live barometers); this block
+   * turns them into shots, set pieces, fouls and cards. Per-match counts are
+   * converted to per-minute probabilities (count / 90).
+   *   r            = goal rate / base goal rate (team quality of the minute)
+   *   shots/min    = shots.perTeamPerMatch / 90 * r^shots.elasticity
+   *   P(goal|shot) = goal rate / shots per minute
+   */
+  liveMatch: z.object({
+    /** Added minutes, drawn at kickoff. */
+    stoppage: z.object({ firstHalf: rangeSchema, secondHalf: rangeSchema, extraTimeHalf: rangeSchema }),
+    shots: z.object({
+      perTeamPerMatch: z.number().positive(),
+      /** 0 = shot count independent of quality (all quality in conversion), 1 = conversion constant. */
+      elasticity: z.number().min(0).max(1),
+      /** Safety cap on P(goal | shot). */
+      maxConversion: prob,
+    }),
+    /** Relative weights of the non-goal outcomes of a shot. */
+    shotOutcome: z.object({
+      saved: z.number().min(0),
+      woodwork: z.number().min(0),
+      blocked: z.number().min(0),
+      off: z.number().min(0),
+    }),
+    /** Goal rate multipliers by score: trailing side pushes, leading side sits back (scaled by minute / 90). */
+    gameState: z.object({ trailingBoost: z.number().min(0), leadingDamp: z.number().min(0).max(1) }),
+    /** Goal rate * (1 + lateGoalSlope * (minute / 90 - 0.5)): more goals late on. */
+    lateGoalSlope: z.number().min(-1).max(1),
+    /** Home share of possession = 0.5 + perStrengthDiff * diff / 100 (+- trailingShift), clamped. */
+    possession: z.object({
+      perStrengthDiff: z.number().min(0),
+      trailingShift: z.number().min(0),
+      min: prob,
+      max: prob,
+    }),
+    /** Events per match (both teams), excluding shots and goals. */
+    /** At most one per minute: the counts must add up to <= 90. */
+    perMatch: z
+      .object({
+        fouls: z.number().min(0),
+        corners: z.number().min(0),
+        offsides: z.number().min(0),
+        attacks: z.number().min(0),
+        penalties: z.number().min(0),
+        /** Filler "possession" notes for the chronicle (no effect on the result). */
+        possessionNotes: z.number().min(0),
+      })
+      .refine((p) => Object.values(p).reduce((a, b) => a + b, 0) <= 90, { message: 'perMatch total > 90' }),
+    /** Foul side tilt: P(home commits) = 0.5 + foulTilt * (0.5 - home attacking share). */
+    foulTilt: z.number().min(0).max(1),
+    penaltyScore: prob,
+    /** Penalty miss outcomes (relative weights). */
+    penaltyMiss: z.object({ saved: z.number().min(0), woodwork: z.number().min(0), off: z.number().min(0) }),
+    /** Chance that a shot is preceded by a key pass event; key passes by key footballers become assists. */
+    keyPassBeforeShot: prob,
+    keyPasserShare: prob,
+    assistWeights: z.record(positionSchema, z.number().min(0)),
+    ownGoalShare: prob,
+    cards: z.object({
+      yellowPerFoul: prob,
+      redPerFoul: prob,
+      /** Share of cards shown to a key footballer (the rest: anonymous squad footballers). */
+      keyFootballerShare: prob,
+      weights: z.record(positionSchema, z.number().min(0)),
+    }),
+    /** Strength points lost per red card for the rest of the match. */
+    redCardStrengthPenalty: z.number().min(0),
+    /** Followed-club match reports kept in world.matchReports (newest last). */
+    keepReports: z.number().int().min(1),
+    /** Barometer trace sample interval (minutes) in detailed matches. */
+    traceEvery: z.number().int().min(1),
   }),
   squad: z.object({
     keyFootballers: rangeSchema,

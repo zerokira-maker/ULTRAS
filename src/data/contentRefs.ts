@@ -53,6 +53,9 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
 
   for (const id of REQUIRED_ROLE_IDS)
     if (!roleIds.has(id)) issues.push(`content/roles.json: missing role ${id}`);
+  const { coordination } = data.balance.support;
+  for (const id of [...coordination.leaderRoles, ...coordination.drummerRoles])
+    if (!roleIds.has(id)) issues.push(`balance/support.json: unknown role ${id}`);
   for (const e of data.events) {
     if (eventIds.has(e.id)) issues.push(`events: duplicate id ${e.id}`);
     eventIds.add(e.id);

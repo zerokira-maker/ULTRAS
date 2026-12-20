@@ -184,7 +184,15 @@
       "unknownTable": "Table not found.",
       "unknownRound": "Matchday not found.",
       "unknownClub": "Club not found.",
-      "unknownSeason": "Season not found."
+      "unknownSeason": "Season not found.",
+      "live": {
+        "notFound": "Match not found.",
+        "alreadyPlayed": "The match has already been played.",
+        "notFollowed": "You can only follow your own club's matches live.",
+        "notToday": "The match is not played today.",
+        "alreadyLive": "Another match is already in progress.",
+        "noLiveMatch": "No live match in progress."
+      }
     },
     "career": {
       "unknownRole": "Unknown role.",
@@ -266,6 +274,7 @@
     "standings": "Standings",
     "results": "Results",
     "fixtures": "Fixtures",
+    "match": "Match",
     "cup": "Cup",
     "honours": "Honours",
     "club": "Club",
@@ -5237,6 +5246,65 @@
     "showAll": "Show all",
     "levelLabel": "Level {level}"
   },
+  "liveMatch": {
+    "title": "Match",
+    "fallbackLine": "{minute}' · {club} - {opponent}, {score}.",
+    "noMatch": "Your team does not play today. Recent matches are listed below.",
+    "todayTitle": "Scheduled today",
+    "play": "Play",
+    "simulate": "Simulate",
+    "pause": "Pause",
+    "resume": "Resume",
+    "speed": "Speed",
+    "speedOption": { "1": "1×", "2": "2×", "4": "4×", "instant": "Instant" },
+    "simulateRest": "Simulate to the end",
+    "minute": "{minute}'",
+    "aet": "after extra time",
+    "pens": "penalties {home}-{away}",
+    "period": {
+      "pre": "Before kick-off",
+      "H1": "First half",
+      "HT": "Half-time",
+      "H2": "Second half",
+      "ETB": "Break before extra time",
+      "ET1": "Extra time, first half",
+      "ETHT": "Extra time half-time",
+      "ET2": "Extra time, second half",
+      "PENS": "Penalty shoot-out",
+      "FT": "Full time"
+    },
+    "chronicleTitle": "Chronicle",
+    "chronicleEmpty": "The match has not started yet.",
+    "barometerTitle": "Support barometer",
+    "yours": "your curva",
+    "support": "Pre-match support index: {home} - {away}",
+    "energy": "Curva energy: {value}",
+    "goalsTitle": "Scorers",
+    "noGoals": "No goals.",
+    "cardsTitle": "Cards",
+    "noCards": "No cards.",
+    "unnamed": "A footballer",
+    "penaltyTag": "(pen.)",
+    "ownGoalTag": "(o.g.)",
+    "card": { "yellow": "Yellow", "secondYellow": "Second yellow", "red": "Red" },
+    "statsTitle": "Statistics",
+    "stat": {
+      "possession": "Possession",
+      "shots": "Shots",
+      "onTarget": "On target",
+      "woodwork": "Woodwork",
+      "corners": "Corners",
+      "fouls": "Fouls",
+      "offsides": "Offsides",
+      "yellow": "Yellows",
+      "red": "Reds"
+    },
+    "reportsTitle": "Recent matches",
+    "reportsEmpty": "No matches recorded.",
+    "reportPlayed": "followed live",
+    "reportSimulated": "simulated",
+    "openReport": "Open"
+  },
   "homeExt": {
     "noMatches": "No matches scheduled.",
     "vsHome": "vs {opponent} (home)",
@@ -5503,6 +5571,653 @@
     "hqYes": "Yes",
     "hqNo": "None",
     "you": "{name} (you)"
+  },
+  "chronicle": {
+    "goal": {
+      "normal": {
+        "own": {
+          "v1": "Goal for {club}: {scorer} beats the keeper and the curva erupts.",
+          "v2": "{scorer} finishes it off. It is {score}.",
+          "v3": "{scorer} scores and the whole sector rises to its feet.",
+          "v4": "{scorer} makes no mistake from close range. {score}.",
+          "v5": "A sharp finish from {scorer}, the ball ends up in the back of the net.",
+          "v6": "Goal. {scorer} picks the right corner and the drums start up again."
+        },
+        "rival": {
+          "v1": "{scorer} scores: {opponent} take the goal and the curva absorbs it.",
+          "v2": "{scorer} scores for the opposition. It is {score}.",
+          "v3": "The defence is caught out and {scorer} punishes it, beating the keeper.",
+          "v4": "{scorer} scores. Silence falls over the curva.",
+          "v5": "{scorer} shoots from distance and the ball goes in. {score}.",
+          "v6": "{opponent} go through with {scorer}, and there had been no warning."
+        }
+      },
+      "penalty": {
+        "own": {
+          "v1": "{scorer} sends the keeper the wrong way from the spot. {score}.",
+          "v2": "{scorer} converts the penalty, ice cold.",
+          "v3": "From twelve yards {scorer} does not flinch: goal.",
+          "v4": "{scorer} hits it hard down the middle, the keeper already on the ground. {score}."
+        },
+        "rival": {
+          "v1": "{scorer} converts the penalty for {opponent}. {score}.",
+          "v2": "{scorer} is relentless from the spot. The curva falls silent.",
+          "v3": "Penalty scored: {scorer} sends the keeper the wrong way.",
+          "v4": "{scorer} picks the low corner and leaves no chance. {score}."
+        }
+      },
+      "ownGoal": {
+        "own": {
+          "v1": "Own goal by {scorer}: the ball ends up in the {opponent} net. {score}.",
+          "v2": "{scorer} diverts a harmless cross into his own net. A gift for {club}.",
+          "v3": "Bad luck for {scorer}, who wrong-foots his own keeper. {score}.",
+          "v4": "A misjudged clearance, a touch from {scorer} and the ball goes in. Own goal."
+        },
+        "rival": {
+          "v1": "Own goal by {scorer}: {club} hurt themselves. {score}.",
+          "v2": "{scorer} misjudges the touch and beats his own keeper. {opponent} get the goal.",
+          "v3": "Own goal by {scorer}, the curva is left frozen.",
+          "v4": "A fatal deflection from {scorer} on a shot that was going wide. Own goal."
+        }
+      },
+      "late": {
+        "own": {
+          "v1": "A late goal: {scorer} sets the curva off. {score}.",
+          "v2": "{scorer} finishes it just as time is running out.",
+          "v3": "{scorer} scores at the death, the curva sings without a break.",
+          "v4": "{scorer} finds the net in stoppage time. {score}."
+        },
+        "rival": {
+          "v1": "A late goal from {scorer} for {opponent}. The curva takes it. {score}.",
+          "v2": "{scorer} punishes a defence that is tiring.",
+          "v3": "{scorer} scores when there is no time left to answer.",
+          "v4": "In stoppage time {opponent} find the net through {scorer}. {score}."
+        }
+      },
+      "equalizer": {
+        "own": {
+          "v1": "{scorer} levels the score. {score}.",
+          "v2": "{club} put everything back in the balance through {scorer}.",
+          "v3": "Equaliser: {scorer}, and the curva sings at full voice again.",
+          "v4": "{scorer} brings the match back to level terms. {score}."
+        },
+        "rival": {
+          "v1": "{scorer} equalises for {opponent}. {score}.",
+          "v2": "{opponent} get back into the match through {scorer}.",
+          "v3": "{opponent} level it: {scorer} finds the net. There is nerves in the curva.",
+          "v4": "{scorer} restores parity. {score}."
+        }
+      },
+      "lead": {
+        "own": {
+          "v1": "{scorer} puts {club} ahead. {score}.",
+          "v2": "A lead: {scorer} puts it away and the sector sings.",
+          "v3": "{club} go in front thanks to {scorer}.",
+          "v4": "{scorer} scores the go-ahead goal. {score}."
+        },
+        "rival": {
+          "v1": "{scorer} puts {opponent} ahead. {score}.",
+          "v2": "{opponent} take the lead through {scorer}. The curva takes the blow.",
+          "v3": "{scorer} scores: {opponent} are ahead.",
+          "v4": "{scorer} scores the go-ahead goal. {score}."
+        }
+      }
+    },
+    "shot": {
+      "off": {
+        "own": {
+          "v1": "{footballer} shoots from distance, the ball sails over the bar.",
+          "v2": "A shot from {footballer}, narrowly wide.",
+          "v3": "{footballer} tries a left-footed effort, but the aim is off.",
+          "v4": "A wild effort from {footballer}: the ball ends up in the stands.",
+          "v5": "{footballer} gets free and shoots, but it goes behind the goal.",
+          "v6": "{footballer} sets himself on the edge of the box, but the shot ends up far from the target.",
+          "v7": "{footballer} shoots first time, the ball goes over the bar."
+        },
+        "rival": {
+          "v1": "{footballer} tries a shot from outside, the ball goes high.",
+          "v2": "An effort from {footballer} that goes behind the goal.",
+          "v3": "{footballer} strikes it poorly, no danger for the keeper.",
+          "v4": "A shot from {footballer} for {opponent}, a metre wide.",
+          "v5": "{footballer} misses the target with only the defence to beat.",
+          "v6": "{footballer} shoots from distance, the ball runs out for a goal kick.",
+          "v7": "A finish from {footballer} from a tight angle, well wide."
+        }
+      },
+      "blocked": {
+        "own": {
+          "v1": "{footballer} shoots but the opposing defence throws itself in the way.",
+          "v2": "{footballer}'s shot is blocked a couple of yards from goal.",
+          "v3": "{footballer} has a go, and a defender puts his body on the line.",
+          "v4": "{footballer}'s effort is stopped as soon as it is struck."
+        },
+        "rival": {
+          "v1": "{footballer} shoots but the defence closes ranks and blocks it.",
+          "v2": "{footballer}'s shot is blocked in the box.",
+          "v3": "A defender gets in the way of {footballer}'s shot.",
+          "v4": "{footballer} lets fly, but runs into a wall of legs."
+        }
+      },
+      "saved": {
+        "own": {
+          "v1": "{footballer} hits it hard, the keeper stretches and pushes it away.",
+          "v2": "A fine save from {footballer}'s shot.",
+          "v3": "{footballer} tries to catch the keeper out, but he is there.",
+          "v4": "{footballer}'s effort is gathered by the keeper on the ground.",
+          "v5": "The opposing keeper denies {footballer} with a reflex save.",
+          "v6": "{footballer} curls the shot, the keeper gets there with his fingertips.",
+          "v7": "An angled shot from {footballer}, the keeper stretches and turns it behind."
+        },
+        "rival": {
+          "v1": "{footballer} shoots from the edge of the box, the keeper parries at the second attempt.",
+          "v2": "A great intervention from our keeper to stop {footballer}.",
+          "v3": "{footballer} has the chance, but the keeper is alert.",
+          "v4": "{footballer}'s shot is held without difficulty.",
+          "v5": "A punched clearance from {footballer}'s effort.",
+          "v6": "Our keeper stretches to deny {footballer} with a dive.",
+          "v7": "{footballer} has room to shoot, but the keeper stays big and closes the angle."
+        }
+      },
+      "woodwork": {
+        "own": {
+          "v1": "{footballer} hits the post, the ball goes out by a whisker.",
+          "v2": "{footballer} hits the bar! The stadium holds its breath.",
+          "v3": "{footballer} hits the post squarely, desperately unlucky.",
+          "v4": "The woodwork saves the opposition from {footballer}'s shot."
+        },
+        "rival": {
+          "v1": "{footballer} hits the post: a scare for {club}.",
+          "v2": "{footballer} hits the bar, the ball comes back into play.",
+          "v3": "{footballer} hits the post, and the curva breathes again.",
+          "v4": "The woodwork saves us from {footballer}'s shot."
+        }
+      },
+      "penalty": {
+        "saved": {
+          "own": {
+            "v1": "{footballer} misses from twelve yards: the keeper saves.",
+            "v2": "Penalty saved! {footballer} puts his hands to his face.",
+            "v3": "The keeper reads the corner and stops {footballer}."
+          },
+          "rival": {
+            "v1": "Our keeper saves the penalty from {footballer}!",
+            "v2": "{footballer} takes the penalty, the keeper dives and pushes it out.",
+            "v3": "The keeper neutralises {footballer}'s effort, the curva goes wild."
+          }
+        },
+        "off": {
+          "own": {
+            "v1": "{footballer} puts the penalty wide: the ball sails over the bar.",
+            "v2": "{footballer} misses the penalty, the ball ends up in the stands.",
+            "v3": "{footballer} goes for the corner and misses it. Penalty missed."
+          },
+          "rival": {
+            "v1": "{footballer} misses the penalty: the ball goes wide.",
+            "v2": "{footballer} sends the penalty miles over. Whistles of joy from the curva.",
+            "v3": "{footballer} wobbles from the spot and sends it wide."
+          }
+        },
+        "woodwork": {
+          "own": {
+            "v1": "{footballer} hits the post with the penalty.",
+            "v2": "The bar denies {footballer} from the spot, and he cannot believe it.",
+            "v3": "The woodwork stops {footballer}'s penalty."
+          },
+          "rival": {
+            "v1": "{footballer} hits the post from the spot.",
+            "v2": "{footballer}'s penalty hits the bar: we got away with it.",
+            "v3": "The post turns away {footballer}'s penalty."
+          }
+        }
+      }
+    },
+    "card": {
+      "yellow": {
+        "own": {
+          "v1": "{footballer} is booked for a late challenge.",
+          "v2": "{footballer} is shown a yellow card for dissent.",
+          "v3": "The referee shows {footballer} a yellow card.",
+          "v4": "{footballer} goes in hard and is cautioned."
+        },
+        "rival": {
+          "v1": "{footballer} is booked for a foul on one of our midfielders.",
+          "v2": "Yellow card for {footballer} after a late tackle.",
+          "v3": "The referee cautions {footballer}. The curva applauds ironically.",
+          "v4": "{footballer} protests and goes into the book."
+        }
+      },
+      "secondYellow": {
+        "own": {
+          "v1": "A second yellow for {footballer}: {club} are down to ten.",
+          "v2": "{footballer} is booked a second time and sent off.",
+          "v3": "A double booking, and {footballer} leaves the pitch."
+        },
+        "rival": {
+          "v1": "A second yellow for {footballer}: {opponent} are down to ten.",
+          "v2": "{footballer} is sent off for a second booking.",
+          "v3": "Two yellows, and {footballer} heads for the dressing room amid the curva's chants."
+        }
+      },
+      "red": {
+        "own": {
+          "v1": "A straight red card for {footballer}. This looks bad.",
+          "v2": "{footballer} is sent off for a last-man foul.",
+          "v3": "Red for {footballer}: there are protests on the pitch and in the curva.",
+          "v4": "The referee has no doubt: {footballer} is off."
+        },
+        "rival": {
+          "v1": "A straight red for {footballer}: {opponent} are down to ten.",
+          "v2": "{footballer} is sent off for a reckless challenge.",
+          "v3": "Red card for {footballer}, the curva whistles him off.",
+          "v4": "The referee shows {footballer} a red card. The curva comes together."
+        }
+      }
+    },
+    "period": {
+      "start": {
+        "H1": {
+          "v1": "The whistle goes, the match begins.",
+          "v2": "We are off. The drums mark the first minutes.",
+          "v3": "Kick-off between {club} and {opponent}."
+        },
+        "H2": {
+          "v1": "The match restarts after the break.",
+          "v2": "The second half begins. The curva picks up where it left off.",
+          "v3": "The teams return to the pitch, the second half is under way."
+        },
+        "ET1": {
+          "v1": "The first period of extra time begins.",
+          "v2": "It goes to extra time, and legs are heavy.",
+          "v3": "First period of extra time: the curva finds more voice."
+        },
+        "ET2": {
+          "v1": "The second period of extra time begins.",
+          "v2": "The last fifteen minutes, with tension at its peak.",
+          "v3": "The second period of extra time gets under way."
+        },
+        "PENS": {
+          "v1": "It goes to penalties. The curva is on its feet.",
+          "v2": "A penalty shootout: nobody speaks in the sector.",
+          "v3": "Penalty kicks, and the spot will decide it."
+        }
+      },
+      "end": {
+        "H1": {
+          "v1": "End of the first half.",
+          "v2": "The referee sends everyone to the dressing rooms. Half-time.",
+          "v3": "Half-time: the drums stop and the curva catches its breath."
+        },
+        "H2": {
+          "v1": "End of regular time.",
+          "v2": "The final whistle after ninety minutes.",
+          "v3": "The ninety minutes are up."
+        },
+        "ET1": {
+          "v1": "End of the first period of extra time.",
+          "v2": "A short break between the two periods of extra time.",
+          "v3": "The first period of extra time ends."
+        },
+        "ET2": {
+          "v1": "Extra time is over.",
+          "v2": "The second period of extra time ends. Penalties will decide it, if needed.",
+          "v3": "Extra time has ended."
+        }
+      }
+    },
+    "stoppage": {
+      "v1": "The fourth official signals {minute} minutes of stoppage time.",
+      "v2": "{minute} minutes of stoppage time will be played.",
+      "v3": "Stoppage time: {minute} minutes. The curva pushes.",
+      "v4": "The board goes up: {minute} minutes still to play.",
+      "v5": "{minute} minutes of stoppage time, with everything still open."
+    },
+    "possession": {
+      "own": {
+        "v1": "{club} keep the ball and circulate it patiently.",
+        "v2": "Patient build-up from the team, no rush.",
+        "v3": "A long spell of possession, with the opponents chasing.",
+        "v4": "{club} control the tempo in midfield.",
+        "v5": "The ball is moved across the front line as the opposing defence tightens.",
+        "v6": "The team slows the pace and manages the ball.",
+        "v7": "{club} pass the ball along the halfway line, waiting for space.",
+        "v8": "A phase of control: the team do not force it and make the opposition run.",
+        "v9": "The ball goes from one side to the other, {club} look for the right opening."
+      },
+      "rival": {
+        "v1": "{opponent} take the ball and dictate play.",
+        "v2": "{opponent} work the ball around, {club} sit back.",
+        "v3": "A spell of probing, with {opponent} in possession.",
+        "v4": "Opposition passing in our half.",
+        "v5": "{opponent} stay calm and wait for space to open.",
+        "v6": "{club} chase, and {opponent} do not lose the ball.",
+        "v7": "{opponent} keep the ball away from our box and catch their breath.",
+        "v8": "{opponent} circulate the ball in the final third, {club} stay compact.",
+        "v9": "{club} lose the ball and {opponent} manage it calmly."
+      }
+    },
+    "attack": {
+      "own": {
+        "v1": "{club} push forward with purpose down the flank.",
+        "v2": "A cross from the left, the defence clears.",
+        "v3": "A sustained move in the box ends with a lucky deflection for the defence.",
+        "v4": "A quick counter, but the final pass is inaccurate.",
+        "v5": "The team pin their opponents back in their own half.",
+        "v6": "A long ball for the striker, the defender gets there first.",
+        "v7": "High pressing: the ball is won back in the opposition's final third.",
+        "v8": "A tight one-two on the edge of the box, but the shot never comes.",
+        "v9": "{club} gain ground with a long passing move in the final third.",
+        "v10": "A break in midfield and a run up the pitch, the defence is exposed for a moment.",
+        "v11": "A shot from the edge of the box sails high over the bar."
+      },
+      "rival": {
+        "v1": "{opponent} accelerate down the flank while {club} get into shape.",
+        "v2": "A cross from {opponent}, our defender heads it clear.",
+        "v3": "A counter from {opponent}, but we recover in time.",
+        "v4": "Danger in the box: a scrappy ball, then the defence clears.",
+        "v5": "{opponent} try the vertical ball, the pass is too long.",
+        "v6": "{opponent} press, and the curva raises the volume to back the defence.",
+        "v7": "An opposition move peters out behind the goal.",
+        "v8": "The keeper comes out well and beats the opposing striker to it.",
+        "v9": "{opponent} build with patience and look for the cross from the byline.",
+        "v10": "A ball over the top of the defensive line, our keeper rushes out and clears.",
+        "v11": "A shot from {opponent} on the edge of the box, turned behind by our defender."
+      }
+    },
+    "keyPass": {
+      "own": {
+        "v1": "A through ball from {footballer} opens up the defence.",
+        "v2": "{footballer} plays a perfect ball, but nobody gets onto it.",
+        "v3": "A vertical pass from {footballer} puts the opposition in trouble.",
+        "v4": "{footballer} lights up the move with a deep touch.",
+        "v5": "A precise cross from {footballer}, the header just brushes the net.",
+        "v6": "{footballer} opens the play with a precise ball out to the wing.",
+        "v7": "A first-time touch from {footballer}, the team break at speed."
+      },
+      "rival": {
+        "v1": "A through ball from {footballer}, a scare for {club}.",
+        "v2": "{footballer} finds the striker, and the defence survives at the last moment.",
+        "v3": "A long ball from {footballer} cuts our line in two.",
+        "v4": "{footballer} conjures a pass that puts a team-mate clear.",
+        "v5": "A flat cross from {footballer}, intercepted by the keeper.",
+        "v6": "{footballer} finds a team-mate between the lines, {club} recover position.",
+        "v7": "A ball in behind from {footballer}, our defence reads it well and steps in."
+      }
+    },
+    "corner": {
+      "own": {
+        "v1": "A corner for {club}.",
+        "v2": "A corner won, everyone into the box.",
+        "v3": "{footballer} goes to the flag. The ball stays in the crowd.",
+        "v4": "A short corner, then the cross runs out behind.",
+        "v5": "A high ball into the middle after the corner, and the defence clears.",
+        "v6": "{club} force a corner, the defence clears off the line.",
+        "v7": "A corner for {club}, {footballer} goes for the near post."
+      },
+      "rival": {
+        "v1": "A corner for {opponent}.",
+        "v2": "A corner for {opponent}, the defence sets up in a zone.",
+        "v3": "{footballer} takes it from the flag and our defence clears.",
+        "v4": "A dangerous corner for {opponent}, but the ball goes out.",
+        "v5": "A scramble in the box after the corner, the keeper holds on.",
+        "v6": "Our defence clears it, another corner for {opponent}.",
+        "v7": "A corner from {opponent}, {footballer} puts it to the near post and {club} clear."
+      }
+    },
+    "offside": {
+      "own": {
+        "v1": "{footballer} is offside, the flag goes up.",
+        "v2": "{footballer} goes too early and the assistant stops him.",
+        "v3": "{footballer} puts it in, but he was offside.",
+        "v4": "{footballer} is offside by a few centimetres."
+      },
+      "rival": {
+        "v1": "{footballer} is offside, our line holds.",
+        "v2": "{footballer} breaks too soon, the flag is raised.",
+        "v3": "The linesman stops the opposing forward {footballer}.",
+        "v4": "{footballer} is in an offside position, and play restarts with us."
+      }
+    },
+    "foul": {
+      "own": {
+        "v1": "A foul by {footballer}, the referee blows.",
+        "v2": "{footballer} arrives late, a free kick for the opposition.",
+        "v3": "A hard tackle from {footballer}, play is stopped.",
+        "v4": "{footballer} holds back his opponent, free kick.",
+        "v5": "A collision in midfield, a foul against {footballer}.",
+        "v6": "The referee whistles for a challenge by {footballer}. No card.",
+        "v7": "{footballer} goes in with too much zeal, the referee stops play.",
+        "v8": "A free kick against {footballer} for a contact in midfield."
+      },
+      "rival": {
+        "v1": "A foul by {footballer} on one of our midfielders.",
+        "v2": "{footballer} challenges late, a free kick for {club}.",
+        "v3": "A hard tackle from {footballer}, and our players ask for a yellow.",
+        "v4": "{footballer} pushes from behind and the referee stops play.",
+        "v5": "A stop-start spell, with {footballer} fouling in midfield.",
+        "v6": "Our players protest on the pitch over a challenge from {footballer}.",
+        "v7": "{footballer} stops the move by foul means, a free kick for {club}.",
+        "v8": "A tactical foul by {footballer} to break up the counter."
+      }
+    },
+    "penaltyAwarded": {
+      "own": {
+        "v1": "The referee points to the spot: a penalty for {club}.",
+        "v2": "A foul on {footballer} in the box, it is a penalty.",
+        "v3": "A penalty! The opposition protest and the curva holds its breath.",
+        "v4": "The referee has no doubt: a penalty in our favour."
+      },
+      "rival": {
+        "v1": "A penalty for {opponent}. The curva protests.",
+        "v2": "A foul in the box, and the referee points to the spot against us.",
+        "v3": "A touch in the box on {footballer}, a penalty for {opponent}.",
+        "v4": "The referee awards the penalty, and whistles rain down from the sector."
+      }
+    },
+    "shootoutKick": {
+      "scored": {
+        "own": {
+          "v1": "{footballer} scores from the spot. {score}.",
+          "v2": "{footballer} converts, utterly composed.",
+          "v3": "{footballer} sends the keeper the wrong way. The curva answers with a roar."
+        },
+        "rival": {
+          "v1": "{footballer} converts for {opponent}. {score}.",
+          "v2": "{footballer} scores, and the tie stays alive.",
+          "v3": "{footballer} does not miss. Silence in the sector."
+        }
+      },
+      "missed": {
+        "own": {
+          "v1": "{footballer} misses the penalty. The curva falls silent.",
+          "v2": "{footballer} fails to score, the keeper guessed right.",
+          "v3": "{footballer} shoots wide. A heavy blow."
+        },
+        "rival": {
+          "v1": "{footballer} misses from the spot! The sector erupts.",
+          "v2": "Saved or wide: {footballer} does not score.",
+          "v3": "{footballer} fails, and the curva finds its voice again."
+        }
+      }
+    },
+    "fullTime": {
+      "win": {
+        "v1": "It ends {score}: a win over {opponent}. The curva sings to the end.",
+        "v2": "The final whistle, {score}. Three heavy points against {opponent}.",
+        "v3": "{score} at full time. {club} beat {opponent} and salute the sector.",
+        "v4": "The match ends {score}. Applause from the curva for the players."
+      },
+      "draw": {
+        "v1": "It ends {score} against {opponent}. A draw that leaves more regrets than certainties.",
+        "v2": "The final whistle at {score}. Nobody wins, nobody is happy.",
+        "v3": "{score} with {opponent}: the spoils are shared.",
+        "v4": "A draw at {score}. The curva waits in silence before dispersing."
+      },
+      "loss": {
+        "v1": "It ends {score}: a defeat by {opponent}. The curva no longer sings.",
+        "v2": "The final whistle, {score}. A match to forget.",
+        "v3": "{score} at full time. {opponent} leave with the three points.",
+        "v4": "The match is lost at {score}. A few whistles, then the sector empties."
+      }
+    },
+    "crowd": {
+      "up": {
+        "own": {
+          "v1": "The curva comes alive: the chant starts from all over the sector.",
+          "v2": "The noise rises from the stands, and {club} feel the support.",
+          "v3": "The drums quicken and the curva pulls the main stands along.",
+          "v4": "The whole stadium now follows the curva."
+        },
+        "rival": {
+          "v1": "The {opponent} fans raise their voices and try to answer the curva.",
+          "v2": "A tight chant comes from the {opponent} fans.",
+          "v3": "The {opponent} fans make themselves heard: flags and drums on the move.",
+          "v4": "The {opponent} supporters push their side on insistently."
+        }
+      },
+      "down": {
+        "own": {
+          "v1": "The curva loses intensity, a few chants die half-sung.",
+          "v2": "The support gets patchier and the drums slow down.",
+          "v3": "Fatigue in the sector: voices drop.",
+          "v4": "The backing fades, and the match weighs on the stands too."
+        },
+        "rival": {
+          "v1": "The {opponent} fans go quiet, only a few isolated chants remain.",
+          "v2": "The {opponent} fans lose their voice and the curva drowns them out.",
+          "v3": "Less noise from the {opponent} fans after the last move.",
+          "v4": "The opposing support drops, the {opponent} drums are almost still."
+        }
+      }
+    },
+    "curva": {
+      "ownChant": {
+        "v1": "The curva strikes up a long chant, backed by the drums.",
+        "v2": "The lanciacori starts it off and the sector answers as one.",
+        "v3": "One of the group's old chants starts up, sung by everyone.",
+        "v4": "Clapping in time, then the chant gathers pace.",
+        "v5": "The drums set the pace and the curva follows without hesitation.",
+        "v6": "Scarves held high and voices in unison for {club}.",
+        "v7": "The chant is born in the middle of the curva and spreads to the sides.",
+        "v8": "A long run of chants without pause, and the lanciacori gives no room to breathe.",
+        "v9": "Chants for the team, the sector singing on its feet.",
+        "v10": "The lanciacori raises the megaphone and the curva answers together.",
+        "v11": "A simple refrain starts again, and everyone claps.",
+        "v12": "The chant runs across the curva from one side to the other.",
+        "v13": "A slow chant, sung in a low voice.",
+        "v14": "The singing fills the stadium and covers the opposing noise.",
+        "v15": "Big flags and drums: the curva lifts the tempo.",
+        "v16": "The curva lifts its voice and the chant covers everything else.",
+        "v17": "The group sings its own chant and the rest of the sector joins in.",
+        "v18": "Full voices and tight drums, the chant does not stop.",
+        "v19": "The lanciacori switches chant and the curva follows at once.",
+        "v20": "For a few minutes the curva sings without looking at the pitch."
+      },
+      "rivalChant": {
+        "v1": "A chant from the {opponent} fans carries all the way to our curva.",
+        "v2": "The {opponent} fans answer with a long, tight chant.",
+        "v3": "The other curva sings for its own, some answer from ours.",
+        "v4": "Opposing drums at full volume, the curva raises its voice to cover them.",
+        "v5": "The {opponent} supporters strike up a chant, and the answer is immediate.",
+        "v6": "Back and forth between our curva and the {opponent} fans.",
+        "v7": "An opposing chant lasts longer than expected, then fades.",
+        "v8": "The {opponent} fans clap in time, the curva drowns them out.",
+        "v9": "A chant starts in the other curva to challenge ours.",
+        "v10": "The {opponent} fans sing without a pause for several minutes.",
+        "v11": "No reply from the curva to an opposing chant, only hostile silence.",
+        "v12": "Opposing flags in the air, our curva answers with its drums.",
+        "v13": "The {opponent} fans try to start a chant, but it stays isolated.",
+        "v14": "The opposing chant can be heard clearly in the quiet moments.",
+        "v15": "The {opponent} fans keep their voices up.",
+        "v16": "A long opposing chant, then the curva takes up its own again."
+      },
+      "whistles": {
+        "v1": "Whistles from the curva, the sector is uneasy.",
+        "v2": "The curva whistles, the discontent is audible.",
+        "v3": "A few whistles start from the middle of the sector.",
+        "v4": "Whistles aimed at the referee.",
+        "v5": "The public is split, but the curva does not spare its whistles.",
+        "v6": "The whistles drown out the chants for a few seconds.",
+        "v7": "Whistles for the opposition every time they touch the ball.",
+        "v8": "A few sharp, isolated whistles fall from the curva.",
+        "v9": "The curva whistles, the sector stays tense.",
+        "v10": "A wave of whistles runs through the sector.",
+        "v11": "Scattered whistles, the sector is not convinced.",
+        "v12": "The whistles grow for a few seconds, then die down.",
+        "v13": "Long whistles, then the curva goes back to chanting.",
+        "v14": "The curva whistles, then starts singing again."
+      },
+      "silence": {
+        "v1": "The curva stops singing and stands in silence.",
+        "v2": "Silence in the sector: no chants, no drums.",
+        "v3": "The protest takes the form of silence: for a few minutes the curva is quiet.",
+        "v4": "The drums stop dead and the stadium notices the void.",
+        "v5": "No chanting, for now.",
+        "v6": "The lanciacori lowers the megaphone and the curva follows in silence.",
+        "v7": "The scarves hang still and the curva is silent.",
+        "v8": "A minute of silence imposed by the group, without explanation.",
+        "v9": "The curva turns its back on the pitch, with no sound from the sector.",
+        "v10": "Only the noise from the pitch can be heard, the curva does not answer.",
+        "v11": "Not a sound comes from the sector for several minutes.",
+        "v12": "The curva's silence weighs more than whistles."
+      },
+      "steward": {
+        "v1": "The stewards move up to the edge of the sector.",
+        "v2": "The stewards step in over the beginnings of a crush.",
+        "v3": "The stewards ask for a banner to be lowered.",
+        "v4": "A stewards' check at the entrance to the sector.",
+        "v5": "The stewards ask a group of fans to return to their places.",
+        "v6": "A stronger stewards' presence beneath the curva.",
+        "v7": "A negotiation between the stewards' supervisor and the lanciacori.",
+        "v8": "The stewards move a barrier, and the curva protests.",
+        "v9": "The stewards speak with a few lads near the railing.",
+        "v10": "The stewards escort out someone who has been taken ill.",
+        "v11": "A brief moment of confusion at the sector entrance, and the stewards step in.",
+        "v12": "The stewards filter the flow of fans towards the stairs."
+      },
+      "tension": {
+        "v1": "Tension between our curva and the {opponent} fans, heavy words are exchanged.",
+        "v2": "Objects fly from the curva onto the pitch and the referee looks at the fourth official.",
+        "v3": "A tense atmosphere in the sector, and the lanciacori asks for calm.",
+        "v4": "Nerves are rising in the stands.",
+        "v5": "Pushing in the sector, with the older members of the group stepping in.",
+        "v6": "Taunts back and forth between the curva and the {opponent} fans, the police watch.",
+        "v7": "A section breaks away from the rest of the curva in protest.",
+        "v8": "The police move a few officers closer to the sector.",
+        "v9": "The curva is restless: someone asks to leave the stadium.",
+        "v10": "A heated argument between two group members, who are separated by team-mates.",
+        "v11": "A rain of whistles and a smoke bomb lit near the sector.",
+        "v12": "Insults fly between the curva and the stand.",
+        "v13": "The tension is palpable, and the head of the group checks his watch.",
+        "v14": "The lanciacori cannot hold the curva, and someone challenges him.",
+        "v15": "Objects thrown from the curva force a stoppage.",
+        "v16": "A warning sign for the stewards: the curva moves toward the railing."
+      },
+      "cold": {
+        "v1": "The cold bites, and gloved hands struggle to clap in time.",
+        "v2": "In this cold the voices break early.",
+        "v3": "Scarves pulled up to noses, and the chants come out hoarser.",
+        "v4": "The frost is felt in the curva, and the drums drop a beat or two.",
+        "v5": "The cold empties the upper rows of the sector.",
+        "v6": "Breath condenses above the curva as the chant starts again.",
+        "v7": "They struggle to keep the colours high, with the wind cutting through the curva.",
+        "v8": "A cold day, the curva sings through clenched teeth.",
+        "v9": "The cold slows even the drums.",
+        "v10": "The frost takes the weaker voices."
+      },
+      "rain": {
+        "v1": "Rain beats down on the sector, but the chant does not stop.",
+        "v2": "Driving rain: soaked flags, drums covered with tarpaulins.",
+        "v3": "The rain discourages those up high and the curva huddles under the roof.",
+        "v4": "In the rain the chants lose rhythm but not voice.",
+        "v5": "The water makes the steps slippery, and the stewards urge caution.",
+        "v6": "Heavy rain empties the higher rows.",
+        "v7": "The flags droop in the rain and the curva sings louder.",
+        "v8": "Rain and wind, and the curva holds on with ranks closed.",
+        "v9": "The pitch is heavy and the support is soaked but stubborn.",
+        "v10": "In the rain the drums sound duller."
+      }
+    },
+    "anonymousFootballer": "a player"
   },
   "news": {
     "win-home": {
@@ -5823,6 +6538,248 @@
       "body": {
         "v1": "In una conferenza stampa il presidente fissa i traguardi e promette investimenti. La curva ascolta con scetticismo e attenzione.",
         "v2": "Il numero uno del {club} parla di programmazione e sostenibilità. Non mancano le domande sul rapporto con la tifoseria."
+      }
+    },
+    "match": {
+      "win": {
+        "title": {
+          "v1": "{club}, a win over {opponent}",
+          "v2": "Three points for {club} against {opponent}",
+          "v3": "{club} beat {opponent}: it ends {score}"
+        },
+        "body": {
+          "v1": "The {competition} brings the team a {score} win. A result the curva welcomes with satisfaction.",
+          "v2": "{score} the final against {opponent}. Three points that count in the table.",
+          "v3": "The team take the result, {score}. The fans salute the players at the end."
+        }
+      },
+      "loss": {
+        "title": {
+          "v1": "{club} fall to {opponent}",
+          "v2": "Defeat for {club}: {score}",
+          "v3": "{opponent} win and {club} are left empty-handed"
+        },
+        "body": {
+          "v1": "{score} the final result in the {competition}. The team cannot turn the match around.",
+          "v2": "Against {opponent} the spark is missing and the {score} defeat weighs on morale. It will be a week of discussion.",
+          "v3": "A defeat that hurts: more disappointment than anger comes from the sector."
+        }
+      },
+      "draw": {
+        "title": {
+          "v1": "{club} and {opponent} share the points",
+          "v2": "A draw for {club} and {opponent}: {score}",
+          "v3": "One point each for {club} and {opponent}"
+        },
+        "body": {
+          "v1": "It ends {score}. The shared points leave the team dissatisfied, but do not entirely displease the curva.",
+          "v2": "A {score} that changes nothing.",
+          "v3": "{club} and {opponent} share the points and the {score} stands."
+        }
+      },
+      "bigWin": {
+        "title": {
+          "v1": "{club} overwhelm {opponent}: {score}",
+          "v2": "A rout for {club} against {opponent}",
+          "v3": "A clear-cut win for {club}, {score}"
+        },
+        "body": {
+          "v1": "The {score} final tells of a one-sided match, with {scorer} among the stars. The curva sings without a break.",
+          "v2": "The {score} against {opponent} is a result that counts over the season.",
+          "v3": "A wide win: the team finish {score} and salute the sector at length."
+        }
+      },
+      "bigLoss": {
+        "title": {
+          "v1": "Heavy defeat for {club} against {opponent}: {score}",
+          "v2": "{opponent} overwhelm {club}, {score}",
+          "v3": "A black day: {club} beaten {score}"
+        },
+        "body": {
+          "v1": "The {score} final leaves the team without excuses and opens a week of discussion.",
+          "v2": "A defeat that leaves no room for argument: the {score} final weighs on the table.",
+          "v3": "{opponent} run riot and the {score} is a hard blow for the environment. Clarifications are expected this week."
+        }
+      },
+      "comeback": {
+        "title": {
+          "v1": "{club} come from behind to beat {opponent}",
+          "v2": "{club} turn it around: from behind to {score}",
+          "v3": "A comeback completed: {club} get past {opponent}"
+        },
+        "body": {
+          "v1": "Behind on the scoreboard, the team turn the match around and finish {score}.",
+          "v2": "{scorer}'s goal in the {minute}th minute completes the comeback. In the sector strangers embrace.",
+          "v3": "After going behind, {club} find their courage and win {score}. A result that repays the fans' faith."
+        }
+      },
+      "lastMinuteWin": {
+        "title": {
+          "v1": "{club} win it at the death: {score}",
+          "v2": "A goal in the {minute}th minute, {club} beat {opponent}",
+          "v3": "A thriller of an ending: {club} get past {opponent}"
+        },
+        "body": {
+          "v1": "{scorer} scores in the {minute}th minute the goal worth three points. The sector erupts one step from the final whistle.",
+          "v2": "{scorer} settles it late. {score} and celebrations under the curva.",
+          "v3": "An incident at {minute}' decides it, {score} the final result. A win that comes the hard way."
+        }
+      },
+      "lastMinuteDraw": {
+        "title": {
+          "v1": "{club} equalise at the death against {opponent}",
+          "v2": "A {minute}th-minute equaliser: {club} and {opponent} at {score}",
+          "v3": "Regret for {club}: a late draw"
+        },
+        "body": {
+          "v1": "{scorer} finds the {score} goal at {minute}'. A point that counts.",
+          "v2": "The match ends {score} after a frantic finish.",
+          "v3": "The equaliser at {minute}' avoids defeat but leaves a bitter taste."
+        }
+      },
+      "collapse": {
+        "title": {
+          "v1": "{club} are pegged back by {opponent}",
+          "v2": "A collapse for {club}: from a lead to {score}",
+          "v3": "A cruel blow for {club} as {opponent} turn the result around"
+        },
+        "body": {
+          "v1": "Ahead on the scoreboard, the team suffer the turnaround. It ends {score}.",
+          "v2": "A match that seemed in {club}'s hands ends {score}. More disbelief than anger comes from the sector.",
+          "v3": "The lead is not enough: {opponent} turn the match around. In the curva they talk of a wasted chance."
+        }
+      },
+      "derbyWin": {
+        "title": {
+          "v1": "Derby: {club} win {score} against {opponent}",
+          "v2": "{club} take the derby",
+          "v3": "The derby belongs to {club}, {opponent} beaten"
+        },
+        "body": {
+          "v1": "The {score} final is worth more than three points: the city is ours, and the curva will remember it for months.",
+          "v2": "A match felt by both fanbases. {club} win it with a goal from {scorer} and the sector sings for a long time.",
+          "v3": "In the derby the result is what counts, and {club} take it: {score}. The curva celebrates."
+        }
+      },
+      "derbyLoss": {
+        "title": {
+          "v1": "Derby lost: {opponent} beat {club}",
+          "v2": "{club} fall in the derby, {score}",
+          "v3": "The derby goes to {opponent}"
+        },
+        "body": {
+          "v1": "The {score} final weighs more than an ordinary defeat. The curva expects a reaction.",
+          "v2": "A defeat that burns: in a derby every mistake is remembered.",
+          "v3": "{opponent} win {score} and for days nothing else will be talked about in the city. The group asks for explanations."
+        }
+      },
+      "derbyDraw": {
+        "title": {
+          "v1": "A derby without winners: {club}-{opponent} {score}",
+          "v2": "A draw in the derby: {club} and {opponent} share the spoils",
+          "v3": "The derby ends level"
+        },
+        "body": {
+          "v1": "It ends {score}, with a lot of tension around the match.",
+          "v2": "Nobody wins the derby. The {score} leaves everything open and promises more discussion this week.",
+          "v3": "The draw satisfies nobody, either on the pitch or in the stands. The rivalry remains intact."
+        }
+      },
+      "cupWin": {
+        "title": {
+          "v1": "{club} win in the {competition}: {score} over {opponent}",
+          "v2": "A cup win for {club}",
+          "v3": "{club} beat {opponent} in the {competition}"
+        },
+        "body": {
+          "v1": "{score} the result in the {competition}. A win that gives confidence to the team and the curva.",
+          "v2": "The team win with {scorer} the standout.",
+          "v3": "In the cup the side that makes fewer mistakes wins: {club} get past {opponent}, {score}."
+        }
+      },
+      "cupLoss": {
+        "title": {
+          "v1": "{club} out of the {competition}",
+          "v2": "Elimination for {club}: {opponent} go through",
+          "v3": "A bitter cup night: {club} yield {score} to {opponent}"
+        },
+        "body": {
+          "v1": "The {score} ends the run in the {competition}. Now the league is what remains.",
+          "v2": "{opponent} knock out {club} and the cup run ends here. There is disappointment over an opportunity gone.",
+          "v3": "Knocked out of the {competition}: the league is back at the centre of attention."
+        }
+      },
+      "cupThrough": {
+        "title": {
+          "v1": "{club} advance in the {competition}",
+          "v2": "{club} through in the cup: {opponent} eliminated",
+          "v3": "Qualification for {club} in the {competition}"
+        },
+        "body": {
+          "v1": "{club} beat {opponent} and go through in the {competition}: {score} the result.",
+          "v2": "The team go through and the run in the cup continues.",
+          "v3": "In the {competition} {club} advance and the road in the cup stays open."
+        }
+      },
+      "goalless": {
+        "title": {
+          "v1": "No goals between {club} and {opponent}",
+          "v2": "{club}-{opponent} ends goalless",
+          "v3": "A goalless draw for {club}"
+        },
+        "body": {
+          "v1": "A blocked match. It ends {score}.",
+          "v2": "No goals, plenty of defensive attention. The support had no chance to erupt.",
+          "v3": "{club} and {opponent} do not hurt each other. The curva sings, but the pitch does not answer."
+        }
+      },
+      "supportCarried": {
+        "title": {
+          "v1": "The curva carries {club}",
+          "v2": "The support pushes {club} past {opponent}",
+          "v3": "A united curva: {club} win with the backing of their own"
+        },
+        "body": {
+          "v1": "The chanting was continuous and the team felt it. It ends {score}.",
+          "v2": "The curva's support was constant. The team thank the sector at the end.",
+          "v3": "A compact, loud curva pushed {club} through the hard moments. The {score} final carries its signature too."
+        }
+      },
+      "supportFlat": {
+        "title": {
+          "v1": "A flat curva, and {club} do not react",
+          "v2": "Little voice from the stands for {club}",
+          "v3": "Half-hearted support accompanies {club} against {opponent}"
+        },
+        "body": {
+          "v1": "For long stretches only the sound of the stands can be heard. The {score} final does not help find warmth.",
+          "v2": "The curva never found the right rhythm and the team noticed. Some discontent at the end.",
+          "v3": "Few chants and little participation in the stands. During the week the group will have to discuss it."
+        }
+      },
+      "redCardWin": {
+        "title": {
+          "v1": "{club} win even down to ten against {opponent}",
+          "v2": "A sending-off and a win: {club} hold on, {score}",
+          "v3": "Shorthanded, {club} beat {opponent}"
+        },
+        "body": {
+          "v1": "A sending-off changes the match but not the result: {club} finish {score} with a display of character.",
+          "v2": "The team are reduced to ten and grit their teeth. The sector sings even louder.",
+          "v3": "The red card at {redMinute}' complicates the plans, but the team hold on and take the three points."
+        }
+      },
+      "redCardLoss": {
+        "title": {
+          "v1": "{club} lose with ten men against {opponent}",
+          "v2": "The sending-off costs {club} dearly: {score}",
+          "v3": "A red card and defeat for {club}"
+        },
+        "body": {
+          "v1": "After the sending-off at {redMinute}', the team cannot hold on and lose {score}. The curva protests.",
+          "v2": "Playing with ten against {opponent} proves an unbearable weight. The final score is {score}.",
+          "v3": "The sending-off weighs on the outcome. In the sector there is a sense of one incident that changed everything."
+        }
       }
     }
   },

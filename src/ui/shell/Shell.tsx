@@ -20,6 +20,7 @@ import { CupScreen } from '../screens/CupScreen';
 import { FixturesScreen } from '../screens/FixturesScreen';
 import { HonoursScreen } from '../screens/HonoursScreen';
 import { InboxScreen } from '../screens/InboxScreen';
+import { MatchScreen } from '../screens/MatchScreen';
 import { ResultsScreen } from '../screens/ResultsScreen';
 import { SavesScreen } from '../screens/SavesScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
@@ -40,6 +41,7 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   standings: StandingsScreen,
   results: ResultsScreen,
   fixtures: FixturesScreen,
+  match: MatchScreen,
   cup: CupScreen,
   honours: HonoursScreen,
   club: ClubScreen,

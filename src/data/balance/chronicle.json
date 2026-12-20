@@ -1,0 +1,41 @@
+{
+  "variantMemory": 3,
+  "lateGoalMinute": 80,
+  "pacing": {
+    "pauseMs": [220, 650, 1500, 3200],
+    "speedDivisor": { "1": 1, "2": 2, "4": 4 },
+    "minPauseMs": 30
+  },
+  "colour": {
+    "weight": 1,
+    "eligibleMaxWeight": 0,
+    "chance": 0.3,
+    "minGap": 5,
+    "maxPerMatch": 16,
+    "familyWeights": {
+      "ownChant": 3,
+      "rivalChant": 2,
+      "whistles": 1.5,
+      "silence": 2,
+      "steward": 1,
+      "tension": 1,
+      "cold": 2,
+      "rain": 2
+    },
+    "barometerSwing": 0.06,
+    "barometerNeutral": 50,
+    "swingFloor": 0.2,
+    "losingBoost": 2,
+    "coldMonths": [11, 12, 1, 2],
+    "rainMonths": [10, 11, 12, 1, 2, 3, 4],
+    "rainChance": 0.2
+  },
+  "news": {
+    "bigMargin": 3,
+    "lastMinute": 88,
+    "collapseLead": 2,
+    "supportHigh": 62,
+    "supportLow": 38,
+    "supportGap": 8
+  }
+}

@@ -91,6 +91,11 @@ const worldCoreSchema = z
         aggregateGroups: z.array(z.unknown()),
       }),
     ),
+    // v5 (M4a): live match and followed-club match reports.
+    liveMatch: z
+      .looseObject({ matchId: z.string(), period: z.string(), rng: z.array(uint32).length(4) })
+      .nullable(),
+    matchReports: z.array(z.looseObject({ matchId: z.string(), events: z.array(z.unknown()) })),
   })
   .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' });
 

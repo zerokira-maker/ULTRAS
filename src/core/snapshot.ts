@@ -37,6 +37,8 @@ export interface Snapshot {
     hasImportantUnread: boolean;
   };
   settings: GameSettings;
+  /** Match being played live (world.liveMatch); details: worker getMatchCentre(). */
+  liveMatchId: string | null;
   /** The protagonist's club (UI accent color = colors[0], sez. 26). */
   followedClub: ClubRef;
   /** Top bar summary. Full profile: worker getProtagonist(). */
@@ -76,6 +78,7 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
       interrupts: { ...world.settings.interrupts },
       autosave: world.settings.autosave,
     },
+    liveMatchId: world.liveMatch?.matchId ?? null,
     followedClub: clubRef(data, world.followedClubId),
     protagonist: protagonistSummary(world, data),
   };

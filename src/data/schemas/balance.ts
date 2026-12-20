@@ -3,6 +3,8 @@ import { INTERRUPT_REASONS } from '@/core/interrupts';
 import { gameDateSchema } from './common';
 import { footballBalanceSchema } from './footballBalance';
 import { groupBalanceSchema } from './groupBalance';
+import { supportBalanceSchema } from './supportBalance';
+import { chronicleBalanceSchema } from './chronicleBalance';
 import {
   careerBalanceSchema,
   eventsBalanceSchema,
@@ -69,8 +71,18 @@ export const economyBalanceSchema = z.object({
     cardMonth: z.number().int().min(1).max(12),
     legalFundShare: z.number().min(0).max(1),
     materialPerMember: z.number().min(0),
-    rent: z.object({ none: z.number().min(0), garage: z.number().min(0), small: z.number().min(0), full: z.number().min(0) }),
-    bar: z.object({ none: z.number().min(0), garage: z.number().min(0), small: z.number().min(0), full: z.number().min(0) }),
+    rent: z.object({
+      none: z.number().min(0),
+      garage: z.number().min(0),
+      small: z.number().min(0),
+      full: z.number().min(0),
+    }),
+    bar: z.object({
+      none: z.number().min(0),
+      garage: z.number().min(0),
+      small: z.number().min(0),
+      full: z.number().min(0),
+    }),
   }),
 });
 
@@ -90,6 +102,8 @@ export const balanceSchema = z.object({
   text: textBalanceSchema,
   ideology: ideologyBalanceSchema,
   group: groupBalanceSchema,
+  support: supportBalanceSchema,
+  chronicle: chronicleBalanceSchema,
 });
 
 export type TimeBalance = z.infer<typeof timeBalanceSchema>;
@@ -98,6 +112,8 @@ export type InboxBalance = z.infer<typeof inboxBalanceSchema>;
 export type Balance = z.infer<typeof balanceSchema>;
 export type { FootballBalance } from './footballBalance';
 export type { GroupBalance } from './groupBalance';
+export type { SupportBalance } from './supportBalance';
+export type { ChronicleBalance } from './chronicleBalance';
 export type {
   CareerBalance,
   EventsBalance,

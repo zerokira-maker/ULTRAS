@@ -1,10 +1,11 @@
 /**
- * Football system (M1): plays the matches of the day for every competition,
- * checks coaches mid-season and changes season.
+ * Football system (M1, M4a): plays the matches of the day for every competition
+ * with the event engine, checks coaches mid-season and changes season.
  *
  * Hooks:
- *   onDayEnd     all unplayed matches dated today (after onMatchday, so M4a can
- *                play the followed club's match first via recordResult)
+ *   onDayEnd     the live match still running (world.liveMatch, finished from its
+ *                state), then all unplayed matches dated today; the followed club's
+ *                match is detailed (report). Emits football:matchPlayed for each.
  *   onWeekEnd    mid-season coach sackings
  *   onSeasonEnd  archive, promotions/relegations, next season
  * Randomness: one ctx.rng.fork() per hook call that needs it.
@@ -16,12 +17,14 @@ import { evaluateCoaches, type CoachChange } from './coach';
 import { processFootballDay } from './day';
 import { closeSeason } from './season';
 import { registerFootballMessages } from './messages';
+import { publishMatchNews } from './matchNews';
 import { allMatches } from './state';
 import { computeStandings, isTableComplete, standingsSalt } from './standings';
 
+/** Any match dated today, played or not (a live match finished by command still needs the knockout step). */
 function hasMatchesToday(ctx: SimContext): boolean {
-  for (const loc of allMatches(ctx.world))
-    if (loc.match.date === ctx.date && loc.match.result === null) return true;
+  if (ctx.world.liveMatch) return true;
+  for (const loc of allMatches(ctx.world)) if (loc.match.date === ctx.date) return true;
   return false;
 }
 
@@ -65,6 +68,7 @@ export const footballSystem: SimSystem = {
         competitionId: loc.competitionId,
       });
     }
+    publishMatchNews(ctx);
   },
 
   onWeekEnd(ctx) {

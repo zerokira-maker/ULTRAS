@@ -113,6 +113,9 @@ function crossValidate(data: GameData, issues: string[]): void {
   if (football.seasonEvolution.tierTargetStrength.length < tiers) {
     issues.push(`balance/football.json: seasonEvolution.tierTargetStrength needs ${tiers} values`);
   }
+  if (data.balance.support.presence.referenceByTier.length < tiers) {
+    issues.push(`balance/support.json: presence.referenceByTier needs ${tiers} values`);
+  }
   if (football.squad.foreignShareByTier.length < tiers) {
     issues.push(`balance/football.json: squad.foreignShareByTier needs ${tiers} values`);
   }
@@ -148,6 +151,8 @@ export function loadGameData(raw: RawGameData): GameData {
     text: check('balance/text.json', balanceShape.text, raw.balance.text, issues),
     ideology: check('balance/ideology.json', balanceShape.ideology, raw.balance.ideology, issues),
     group: check('balance/group.json', balanceShape.group, raw.balance.group, issues),
+    support: check('balance/support.json', balanceShape.support, raw.balance.support, issues),
+    chronicle: check('balance/chronicle.json', balanceShape.chronicle, raw.balance.chronicle, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
   const roles = check('content/roles.json', rolesFileSchema, raw.content.roles, issues);

@@ -184,7 +184,15 @@
       "unknownTable": "Classifica non trovata.",
       "unknownRound": "Giornata non trovata.",
       "unknownClub": "Squadra non trovata.",
-      "unknownSeason": "Stagione non trovata."
+      "unknownSeason": "Stagione non trovata.",
+      "live": {
+        "notFound": "Partita non trovata.",
+        "alreadyPlayed": "La partita è già stata giocata.",
+        "notFollowed": "Puoi seguire dal vivo solo le partite della tua squadra.",
+        "notToday": "La partita non si gioca oggi.",
+        "alreadyLive": "C'è già un'altra partita in corso.",
+        "noLiveMatch": "Nessuna partita in corso dal vivo."
+      }
     },
     "career": {
       "unknownRole": "Ruolo sconosciuto.",
@@ -266,6 +274,7 @@
     "standings": "Classifiche",
     "results": "Risultati",
     "fixtures": "Calendario",
+    "match": "Partita",
     "cup": "Coppa",
     "honours": "Albo d'oro",
     "club": "Scheda club",
@@ -5237,6 +5246,65 @@
     "showAll": "Mostra tutti",
     "levelLabel": "Livello {level}"
   },
+  "liveMatch": {
+    "title": "Partita",
+    "fallbackLine": "{minute}' · {club} - {opponent}, {score}.",
+    "noMatch": "Oggi la tua squadra non gioca. Qui trovi le partite recenti.",
+    "todayTitle": "In programma oggi",
+    "play": "Gioca",
+    "simulate": "Simula",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "speed": "Velocità",
+    "speedOption": { "1": "1×", "2": "2×", "4": "4×", "instant": "Istantanea" },
+    "simulateRest": "Simula fino alla fine",
+    "minute": "{minute}'",
+    "aet": "dopo i supplementari",
+    "pens": "rigori {home}-{away}",
+    "period": {
+      "pre": "Prima del fischio d'inizio",
+      "H1": "Primo tempo",
+      "HT": "Intervallo",
+      "H2": "Secondo tempo",
+      "ETB": "Pausa prima dei supplementari",
+      "ET1": "Primo supplementare",
+      "ETHT": "Intervallo dei supplementari",
+      "ET2": "Secondo supplementare",
+      "PENS": "Calci di rigore",
+      "FT": "Finale"
+    },
+    "chronicleTitle": "Cronaca",
+    "chronicleEmpty": "La partita non è ancora cominciata.",
+    "barometerTitle": "Barometro del tifo",
+    "yours": "la tua curva",
+    "support": "Indice di tifo prepartita: {home} - {away}",
+    "energy": "Energia della curva: {value}",
+    "goalsTitle": "Marcatori",
+    "noGoals": "Nessun gol.",
+    "cardsTitle": "Cartellini",
+    "noCards": "Nessun cartellino.",
+    "unnamed": "Un calciatore",
+    "penaltyTag": "(rig.)",
+    "ownGoalTag": "(aut.)",
+    "card": { "yellow": "Giallo", "secondYellow": "Doppio giallo", "red": "Rosso" },
+    "statsTitle": "Statistiche",
+    "stat": {
+      "possession": "Possesso",
+      "shots": "Tiri",
+      "onTarget": "In porta",
+      "woodwork": "Legni",
+      "corners": "Corner",
+      "fouls": "Falli",
+      "offsides": "Fuorigioco",
+      "yellow": "Gialli",
+      "red": "Rossi"
+    },
+    "reportsTitle": "Partite recenti",
+    "reportsEmpty": "Nessuna partita registrata.",
+    "reportPlayed": "seguita in diretta",
+    "reportSimulated": "simulata",
+    "openReport": "Apri"
+  },
   "homeExt": {
     "noMatches": "Nessuna partita in programma.",
     "vsHome": "contro {opponent} (casa)",
@@ -5503,6 +5571,653 @@
     "hqYes": "Sì",
     "hqNo": "Nessuna",
     "you": "{name} (tu)"
+  },
+  "chronicle": {
+    "goal": {
+      "normal": {
+        "own": {
+          "v1": "Gol del {club}: {scorer} batte il portiere e la curva esplode.",
+          "v2": "{scorer} la mette dentro. È {score}.",
+          "v3": "Rete di {scorer}, il settore si alza in piedi.",
+          "v4": "{scorer} non sbaglia da pochi passi. {score}.",
+          "v5": "Conclusione secca di {scorer}, palla in fondo al sacco.",
+          "v6": "Gol. {scorer} trova l'angolo giusto e i tamburi riprendono a battere."
+        },
+        "rival": {
+          "v1": "Gol di {scorer}: {opponent} segna e la curva incassa.",
+          "v2": "{scorer} firma la rete avversaria. È {score}.",
+          "v3": "Difesa fuori tempo, {scorer} ne approfitta e batte il portiere.",
+          "v4": "Rete di {scorer}. In curva cala il silenzio.",
+          "v5": "{scorer} calcia da fuori, la palla si infila. {score}.",
+          "v6": "{opponent} passa con {scorer}, e non c'era stato nessun segnale."
+        }
+      },
+      "penalty": {
+        "own": {
+          "v1": "{scorer} dal dischetto spiazza il portiere. {score}.",
+          "v2": "Rigore trasformato da {scorer}, freddo come richiesto.",
+          "v3": "Dagli undici metri {scorer} non trema: gol.",
+          "v4": "{scorer} calcia forte e centrale, il portiere è già a terra. {score}."
+        },
+        "rival": {
+          "v1": "{scorer} trasforma il rigore per {opponent}. {score}.",
+          "v2": "Dal dischetto {scorer} è implacabile. La curva resta muta.",
+          "v3": "Rigore realizzato: {scorer} spiazza il portiere.",
+          "v4": "{scorer} sceglie l'angolo basso e non lascia scampo. {score}."
+        }
+      },
+      "ownGoal": {
+        "own": {
+          "v1": "Autogol di {scorer}: la palla entra nella porta di {opponent}. {score}.",
+          "v2": "{scorer} devia nella propria rete un cross innocuo. Per il {club} è un regalo.",
+          "v3": "Sfortuna di {scorer}, che mette fuori causa il proprio portiere. {score}.",
+          "v4": "Rimessa sbagliata, tocco di {scorer} e palla dentro. Autogol."
+        },
+        "rival": {
+          "v1": "Autogol di {scorer}: il {club} si fa male da solo. {score}.",
+          "v2": "{scorer} tocca male e batte il proprio portiere. Il gol è di {opponent}.",
+          "v3": "Autorete di {scorer}, la curva resta gelata.",
+          "v4": "Deviazione fatale di {scorer} su un tiro che sarebbe finito fuori. Autogol."
+        }
+      },
+      "late": {
+        "own": {
+          "v1": "Gol nel finale: {scorer} fa esplodere la curva. {score}.",
+          "v2": "{scorer} la mette dentro quando il tempo ormai stringe.",
+          "v3": "{scorer} segna all'ultimo, la curva canta senza pause.",
+          "v4": "Nel recupero {scorer} trova la rete. {score}."
+        },
+        "rival": {
+          "v1": "Gol nel finale di {scorer} per {opponent}. La curva incassa. {score}.",
+          "v2": "{scorer} punisce una difesa ormai stanca.",
+          "v3": "{scorer} segna quando non c'è più tempo per rispondere.",
+          "v4": "Nel recupero {opponent} trova il gol con {scorer}. {score}."
+        }
+      },
+      "equalizer": {
+        "own": {
+          "v1": "{scorer} pareggia i conti. {score}.",
+          "v2": "Il {club} rimette tutto in discussione con {scorer}.",
+          "v3": "Gol del pareggio: {scorer} e la curva torna a cantare a piena voce.",
+          "v4": "{scorer} riporta la partita in equilibrio. {score}."
+        },
+        "rival": {
+          "v1": "{scorer} pareggia per {opponent}. {score}.",
+          "v2": "{opponent} rimette in piedi la partita con {scorer}.",
+          "v3": "Pareggio di {opponent}: {scorer} infila la porta. In curva c'è nervosismo.",
+          "v4": "{scorer} ristabilisce la parità. {score}."
+        }
+      },
+      "lead": {
+        "own": {
+          "v1": "{scorer} porta avanti il {club}. {score}.",
+          "v2": "Vantaggio: {scorer} la mette dentro e il settore canta.",
+          "v3": "Il {club} passa in vantaggio grazie a {scorer}.",
+          "v4": "{scorer} firma il sorpasso. {score}."
+        },
+        "rival": {
+          "v1": "{scorer} porta avanti {opponent}. {score}.",
+          "v2": "{opponent} passa in vantaggio con {scorer}. La curva incassa.",
+          "v3": "Rete di {scorer}: {opponent} è avanti.",
+          "v4": "{scorer} segna il gol del sorpasso. {score}."
+        }
+      }
+    },
+    "shot": {
+      "off": {
+        "own": {
+          "v1": "{footballer} calcia dalla distanza, palla alta sopra la traversa.",
+          "v2": "Tiro di {footballer}, fuori di poco.",
+          "v3": "{footballer} ci prova di sinistro, la mira non è quella giusta.",
+          "v4": "Conclusione sballata di {footballer}: il pallone finisce in curva.",
+          "v5": "{footballer} si libera e tira, ma sul fondo.",
+          "v6": "{footballer} si coordina al limite, ma il tiro finisce lontano dallo specchio.",
+          "v7": "{footballer} calcia di prima intenzione, pallone sopra la traversa."
+        },
+        "rival": {
+          "v1": "{footballer} prova il tiro da fuori, palla alta.",
+          "v2": "Conclusione di {footballer} che si perde sul fondo.",
+          "v3": "{footballer} calcia male, nessun pericolo per il portiere.",
+          "v4": "Tiro di {footballer} per {opponent}, largo di un metro.",
+          "v5": "{footballer} sbaglia la mira a tu per tu con la difesa.",
+          "v6": "{footballer} calcia dalla distanza, il pallone si perde sul fondo.",
+          "v7": "Conclusione di {footballer} da posizione defilata, fuori di molto."
+        }
+      },
+      "blocked": {
+        "own": {
+          "v1": "{footballer} tira, ma la difesa avversaria si getta e respinge.",
+          "v2": "Tiro di {footballer} murato a due passi dalla porta.",
+          "v3": "{footballer} ci prova, un difensore si immola sulla linea.",
+          "v4": "Conclusione di {footballer} respinta sul nascere."
+        },
+        "rival": {
+          "v1": "{footballer} tira, ma la difesa si chiude e respinge.",
+          "v2": "Tiro di {footballer} murato in area.",
+          "v3": "Un difensore si frappone sulla conclusione di {footballer}.",
+          "v4": "{footballer} calcia a botta sicura, ma trova un muro di gambe."
+        }
+      },
+      "saved": {
+        "own": {
+          "v1": "{footballer} tira forte, il portiere si distende e respinge.",
+          "v2": "Grande parata sul tiro di {footballer}.",
+          "v3": "{footballer} prova a sorprendere il portiere, che c'è.",
+          "v4": "Conclusione di {footballer} bloccata a terra dal portiere.",
+          "v5": "Il portiere avversario nega il gol a {footballer} con un riflesso.",
+          "v6": "{footballer} incrocia il tiro, il portiere ci arriva con la punta delle dita.",
+          "v7": "Tiro angolato di {footballer}, il portiere si allunga e devia in corner."
+        },
+        "rival": {
+          "v1": "{footballer} calcia dal limite, il portiere respinge in due tempi.",
+          "v2": "Grande intervento del nostro portiere su {footballer}.",
+          "v3": "{footballer} ha l'occasione, ma il portiere è attento.",
+          "v4": "Il tiro di {footballer} viene bloccato senza problemi.",
+          "v5": "Respinta con i pugni sulla conclusione di {footballer}.",
+          "v6": "Il nostro portiere si allunga su {footballer} e salva in tuffo.",
+          "v7": "{footballer} ha spazio per calciare, ma il portiere resta in piedi e chiude lo specchio."
+        }
+      },
+      "woodwork": {
+        "own": {
+          "v1": "{footballer} colpisce il palo, il pallone esce di un soffio.",
+          "v2": "Traversa di {footballer}! Lo stadio trattiene il fiato.",
+          "v3": "Palo pieno di {footballer}, sfortuna nera.",
+          "v4": "Il legno salva gli avversari sul tiro di {footballer}."
+        },
+        "rival": {
+          "v1": "{footballer} colpisce il palo: brivido per il {club}.",
+          "v2": "Traversa di {footballer}, la palla torna in campo.",
+          "v3": "Palo di {footballer}, la curva respira.",
+          "v4": "Il legno ci salva sul tiro di {footballer}."
+        }
+      },
+      "penalty": {
+        "saved": {
+          "own": {
+            "v1": "{footballer} sbaglia dagli undici metri: il portiere para.",
+            "v2": "Rigore parato! {footballer} si porta le mani al volto.",
+            "v3": "Il portiere intuisce l'angolo e ferma {footballer}."
+          },
+          "rival": {
+            "v1": "Rigore parato dal nostro portiere su {footballer}!",
+            "v2": "{footballer} calcia dal dischetto, il portiere si tuffa e respinge.",
+            "v3": "Il portiere neutralizza il tiro di {footballer}, la curva si scatena."
+          }
+        },
+        "off": {
+          "own": {
+            "v1": "{footballer} calcia il rigore fuori: palla alta sopra la traversa.",
+            "v2": "Rigore sbagliato da {footballer}, il pallone finisce in curva.",
+            "v3": "{footballer} cerca l'angolo e non lo trova. Rigore fallito."
+          },
+          "rival": {
+            "v1": "{footballer} sbaglia il rigore: palla fuori.",
+            "v2": "Rigore calciato altissimo da {footballer}. Fischi di gioia dalla curva.",
+            "v3": "{footballer} trema dal dischetto e manda fuori."
+          }
+        },
+        "woodwork": {
+          "own": {
+            "v1": "{footballer} calcia il rigore sul palo.",
+            "v2": "Traversa sul rigore di {footballer}, che non ci crede.",
+            "v3": "Il legno ferma il rigore di {footballer}."
+          },
+          "rival": {
+            "v1": "{footballer} colpisce il palo dal dischetto.",
+            "v2": "Rigore sulla traversa per {footballer}: ci è andata bene.",
+            "v3": "Il palo respinge il rigore di {footballer}."
+          }
+        }
+      }
+    },
+    "card": {
+      "yellow": {
+        "own": {
+          "v1": "Ammonizione per {footballer}, intervento in ritardo.",
+          "v2": "Cartellino giallo a {footballer} dopo le proteste.",
+          "v3": "L'arbitro estrae il giallo per {footballer}.",
+          "v4": "{footballer} entra duro e viene ammonito."
+        },
+        "rival": {
+          "v1": "Ammonito {footballer}, fallo su un nostro centrocampista.",
+          "v2": "Giallo per {footballer} dopo un'entrata in ritardo.",
+          "v3": "L'arbitro ammonisce {footballer}. La curva applaude con ironia.",
+          "v4": "{footballer} protesta e finisce sul taccuino."
+        }
+      },
+      "secondYellow": {
+        "own": {
+          "v1": "Secondo giallo per {footballer}: il {club} resta in dieci.",
+          "v2": "{footballer} è ammonito per la seconda volta e viene espulso.",
+          "v3": "Doppia ammonizione, {footballer} lascia il campo."
+        },
+        "rival": {
+          "v1": "Secondo giallo per {footballer}: {opponent} in dieci.",
+          "v2": "{footballer} si fa espellere per doppia ammonizione.",
+          "v3": "Doppio giallo, {footballer} negli spogliatoi tra i cori della curva."
+        }
+      },
+      "red": {
+        "own": {
+          "v1": "Cartellino rosso diretto per {footballer}. Si mette male.",
+          "v2": "Espulso {footballer} per un fallo da ultimo uomo.",
+          "v3": "Rosso a {footballer}: protestano in campo e in curva.",
+          "v4": "L'arbitro non ha dubbi, {footballer} fuori."
+        },
+        "rival": {
+          "v1": "Rosso diretto per {footballer}: {opponent} resta in dieci.",
+          "v2": "Espulso {footballer} per un intervento a gamba tesa.",
+          "v3": "Cartellino rosso a {footballer}, la curva lo accompagna con i fischi.",
+          "v4": "L'arbitro mostra il rosso a {footballer}. La curva si compatta."
+        }
+      }
+    },
+    "period": {
+      "start": {
+        "H1": {
+          "v1": "Fischio d'inizio, la partita comincia.",
+          "v2": "Si parte. I tamburi scandiscono i primi minuti.",
+          "v3": "Calcio d'inizio tra {club} e {opponent}."
+        },
+        "H2": {
+          "v1": "Si riparte dopo l'intervallo.",
+          "v2": "Inizia il secondo tempo. La curva riprende da dove aveva lasciato.",
+          "v3": "Le squadre rientrano in campo, comincia la ripresa."
+        },
+        "ET1": {
+          "v1": "Inizia il primo tempo supplementare.",
+          "v2": "Si va ai supplementari, le gambe sono pesanti.",
+          "v3": "Primo supplementare: la curva trova altra voce."
+        },
+        "ET2": {
+          "v1": "Inizia il secondo tempo supplementare.",
+          "v2": "Ultimi quindici minuti, la tensione è altissima.",
+          "v3": "Si riparte per il secondo supplementare."
+        },
+        "PENS": {
+          "v1": "Si va ai rigori. La curva è in piedi.",
+          "v2": "Lotteria dei rigori: nessuno parla in settore.",
+          "v3": "Calci di rigore, decide il dischetto."
+        }
+      },
+      "end": {
+        "H1": {
+          "v1": "Fine del primo tempo.",
+          "v2": "L'arbitro manda tutti negli spogliatoi. Intervallo.",
+          "v3": "Intervallo: i tamburi si fermano, la curva tira il fiato."
+        },
+        "H2": {
+          "v1": "Fine dei tempi regolamentari.",
+          "v2": "Triplice fischio dopo i novanta minuti.",
+          "v3": "Si chiudono i novanta minuti."
+        },
+        "ET1": {
+          "v1": "Fine del primo supplementare.",
+          "v2": "Pausa breve tra i due supplementari.",
+          "v3": "Termina il primo tempo supplementare."
+        },
+        "ET2": {
+          "v1": "Finiscono i supplementari.",
+          "v2": "Termina anche il secondo supplementare. Decideranno i rigori, se serve.",
+          "v3": "Il tempo supplementare è concluso."
+        }
+      }
+    },
+    "stoppage": {
+      "v1": "Il quarto uomo segnala {minute} minuti di recupero.",
+      "v2": "Saranno {minute} i minuti di recupero.",
+      "v3": "Recupero: {minute} minuti. La curva spinge.",
+      "v4": "Cartellone alzato, {minute} minuti da giocare.",
+      "v5": "{minute} minuti di recupero, ancora tutto aperto."
+    },
+    "possession": {
+      "own": {
+        "v1": "Il {club} tiene palla e fa girare il pallone.",
+        "v2": "Manovra paziente della squadra, nessuna fretta.",
+        "v3": "Possesso prolungato, gli avversari rincorrono.",
+        "v4": "Il {club} controlla il ritmo a centrocampo.",
+        "v5": "Giro palla sul fronte d'attacco, la difesa avversaria si stringe.",
+        "v6": "La squadra abbassa i ritmi e gestisce il pallone.",
+        "v7": "Il {club} palleggia sulla linea di metà campo in attesa dello spazio.",
+        "v8": "Fase di controllo: la squadra non forza e fa correre gli avversari.",
+        "v9": "Il pallone passa da un lato all'altro, il {club} cerca l'apertura giusta."
+      },
+      "rival": {
+        "v1": "{opponent} si prende il pallone e comanda il gioco.",
+        "v2": "{opponent} fa girare palla, il {club} si copre.",
+        "v3": "Fase di studio, {opponent} ha il possesso.",
+        "v4": "Palleggio avversario nella nostra metà campo.",
+        "v5": "{opponent} gestisce con calma e aspetta lo spazio.",
+        "v6": "Il {club} rincorre, {opponent} non perde il pallone.",
+        "v7": "{opponent} tiene il pallone lontano dalla nostra area e prende fiato.",
+        "v8": "Giro palla di {opponent} sulla trequarti, il {club} resta compatto.",
+        "v9": "Il {club} perde il pallone e {opponent} lo gestisce con calma."
+      }
+    },
+    "attack": {
+      "own": {
+        "v1": "Il {club} sale con decisione sulla fascia.",
+        "v2": "Cross dalla sinistra, la difesa spazza.",
+        "v3": "Azione insistita in area, alla fine rimpallo favorevole alla difesa.",
+        "v4": "Ripartenza veloce, ma l'ultimo passaggio è impreciso.",
+        "v5": "La squadra schiaccia gli avversari nella loro metà campo.",
+        "v6": "Lancio lungo per l'attaccante, il difensore anticipa.",
+        "v7": "Pressione alta: palla recuperata nella trequarti avversaria.",
+        "v8": "Triangolazione stretta al limite, ma il tiro non parte.",
+        "v9": "Il {club} guadagna metri con un lungo fraseggio sulla trequarti.",
+        "v10": "Break a centrocampo e corsa in verticale, la difesa si ritrova scoperta per un attimo.",
+        "v11": "Tiro dal limite che si perde alto sopra la traversa."
+      },
+      "rival": {
+        "v1": "{opponent} accelera sulla fascia, il {club} si schiera.",
+        "v2": "Cross di {opponent}, il nostro difensore respinge di testa.",
+        "v3": "Contropiede di {opponent}, rientriamo in tempo.",
+        "v4": "Pericolo in area: palla sporca, poi la difesa libera.",
+        "v5": "{opponent} ci prova in verticale, il passaggio è lungo.",
+        "v6": "{opponent} preme, la curva alza il volume per sostenere la difesa.",
+        "v7": "Azione avversaria che si spegne sul fondo.",
+        "v8": "Il portiere esce bene e anticipa l'attaccante avversario.",
+        "v9": "{opponent} costruisce con pazienza e cerca il cross dal fondo.",
+        "v10": "Lancio dietro la linea difensiva, il nostro portiere esce a valanga e libera.",
+        "v11": "Tiro di {opponent} dal limite, deviato in angolo dal nostro difensore."
+      }
+    },
+    "keyPass": {
+      "own": {
+        "v1": "Passaggio filtrante di {footballer}, la difesa si apre.",
+        "v2": "{footballer} serve un pallone perfetto, ma nessuno ci arriva.",
+        "v3": "Verticalizzazione di {footballer} che mette in crisi gli avversari.",
+        "v4": "{footballer} illumina la manovra con un tocco in profondità.",
+        "v5": "Cross preciso di {footballer}, la torre sfiora la rete.",
+        "v6": "{footballer} apre il gioco con un lancio preciso sulla fascia.",
+        "v7": "Tocco di prima di {footballer}, la squadra riparte in velocità."
+      },
+      "rival": {
+        "v1": "Passaggio filtrante di {footballer}, brivido per il {club}.",
+        "v2": "{footballer} serve l'attaccante, la difesa si salva in extremis.",
+        "v3": "Lancio lungo di {footballer} che taglia in due la nostra linea.",
+        "v4": "{footballer} inventa un passaggio che mette un compagno solo davanti.",
+        "v5": "Cross teso di {footballer}, il portiere lo intercetta.",
+        "v6": "{footballer} pesca un compagno tra le linee, il {club} recupera la posizione.",
+        "v7": "Palla in profondità di {footballer}, la nostra difesa legge bene e anticipa."
+      }
+    },
+    "corner": {
+      "own": {
+        "v1": "Calcio d'angolo per il {club}.",
+        "v2": "Angolo conquistato, tutti in area.",
+        "v3": "{footballer} va alla bandierina. Il pallone resta nel mucchio.",
+        "v4": "Corner battuto corto, poi il cross finisce sul fondo.",
+        "v5": "Palla alta in mezzo dopo l'angolo, la difesa respinge.",
+        "v6": "Il {club} costringe gli avversari al corner, la difesa si salva sulla linea.",
+        "v7": "Corner per il {club}, {footballer} sceglie il primo palo."
+      },
+      "rival": {
+        "v1": "Calcio d'angolo per {opponent}.",
+        "v2": "Angolo per {opponent}, la difesa si dispone a zona.",
+        "v3": "{footballer} calcia dalla bandierina, spazza la nostra difesa.",
+        "v4": "Corner pericoloso per {opponent}, ma la palla esce.",
+        "v5": "Mischia in area dopo l'angolo, il portiere blocca.",
+        "v6": "Respinta della nostra difesa, nuovo angolo per {opponent}.",
+        "v7": "Corner di {opponent}, {footballer} la mette sul primo palo e il {club} libera."
+      }
+    },
+    "offside": {
+      "own": {
+        "v1": "Fuorigioco di {footballer}, la bandierina si alza.",
+        "v2": "{footballer} parte in anticipo, il guardalinee lo ferma.",
+        "v3": "{footballer} la mette dentro, ma c'era il fuorigioco.",
+        "v4": "Offside di {footballer} per pochi centimetri."
+      },
+      "rival": {
+        "v1": "Fuorigioco di {footballer}, la nostra linea tiene.",
+        "v2": "{footballer} scatta troppo presto, bandierina alta.",
+        "v3": "Il guardalinee ferma l'attaccante avversario {footballer}.",
+        "v4": "Posizione irregolare di {footballer}, si riparte da noi."
+      }
+    },
+    "foul": {
+      "own": {
+        "v1": "Fallo di {footballer}, l'arbitro fischia.",
+        "v2": "{footballer} entra in ritardo, punizione per gli avversari.",
+        "v3": "Contrasto duro di {footballer}, il gioco si ferma.",
+        "v4": "{footballer} trattiene l'avversario, punizione.",
+        "v5": "Scontro in mezzo al campo, fallo contro {footballer}.",
+        "v6": "Fischio dell'arbitro su un intervento di {footballer}. Nessun cartellino.",
+        "v7": "{footballer} interviene con troppa foga, l'arbitro ferma il gioco.",
+        "v8": "Punizione contro {footballer} per un contatto a centrocampo."
+      },
+      "rival": {
+        "v1": "Fallo di {footballer} su un nostro centrocampista.",
+        "v2": "{footballer} interviene fuori tempo, punizione per il {club}.",
+        "v3": "Entrata dura di {footballer}, i nostri chiedono il giallo.",
+        "v4": "{footballer} spinge da dietro, l'arbitro ferma il gioco.",
+        "v5": "Gioco spezzettato, fallo di {footballer} a metà campo.",
+        "v6": "Protestano i nostri in campo per un intervento di {footballer}.",
+        "v7": "{footballer} ferma l'azione con le cattive, punizione per il {club}.",
+        "v8": "Fallo tattico di {footballer} per spezzare la ripartenza."
+      }
+    },
+    "penaltyAwarded": {
+      "own": {
+        "v1": "L'arbitro indica il dischetto: rigore per il {club}.",
+        "v2": "Fallo in area su {footballer}, è rigore.",
+        "v3": "Rigore! Gli avversari protestano, la curva trattiene il fiato.",
+        "v4": "L'arbitro non ha dubbi: calcio di rigore a favore."
+      },
+      "rival": {
+        "v1": "Rigore per {opponent}. La curva protesta.",
+        "v2": "Fallo in area, l'arbitro indica il dischetto contro di noi.",
+        "v3": "Tocco in area su {footballer}, rigore per {opponent}.",
+        "v4": "L'arbitro assegna il rigore, volano fischi dal settore."
+      }
+    },
+    "shootoutKick": {
+      "scored": {
+        "own": {
+          "v1": "{footballer} segna dal dischetto. {score}.",
+          "v2": "Rigore realizzato da {footballer}, freddezza assoluta.",
+          "v3": "{footballer} spiazza il portiere. La curva risponde con un boato."
+        },
+        "rival": {
+          "v1": "{footballer} trasforma per {opponent}. {score}.",
+          "v2": "Rigore segnato da {footballer}, si resta in partita.",
+          "v3": "{footballer} non sbaglia. Silenzio nel settore."
+        }
+      },
+      "missed": {
+        "own": {
+          "v1": "{footballer} sbaglia il rigore. La curva ammutolisce.",
+          "v2": "Rigore fallito da {footballer}, il portiere ha intuito.",
+          "v3": "{footballer} calcia fuori. Una condanna pesante."
+        },
+        "rival": {
+          "v1": "{footballer} sbaglia dal dischetto! Il settore esplode.",
+          "v2": "Rigore parato o fuori: {footballer} non segna.",
+          "v3": "{footballer} fallisce, la curva ritrova la voce."
+        }
+      }
+    },
+    "fullTime": {
+      "win": {
+        "v1": "Finisce {score}: vittoria contro {opponent}. La curva canta fino all'ultimo.",
+        "v2": "Triplice fischio, {score}. Tre punti pesanti con {opponent}.",
+        "v3": "{score} finale. Il {club} batte {opponent} e saluta il settore.",
+        "v4": "Partita chiusa sul {score}. Applausi dalla curva ai giocatori."
+      },
+      "draw": {
+        "v1": "Finisce {score} contro {opponent}. Un pareggio che lascia più rimpianti che certezze.",
+        "v2": "Triplice fischio sul {score}. Nessuno vince, nessuno è contento.",
+        "v3": "{score} con {opponent}: si divide la posta.",
+        "v4": "Pareggio sul {score}. La curva aspetta in silenzio prima di sciogliersi."
+      },
+      "loss": {
+        "v1": "Finisce {score}: sconfitta con {opponent}. La curva non canta più.",
+        "v2": "Triplice fischio, {score}. Una partita da dimenticare.",
+        "v3": "{score} finale. {opponent} se ne va con i tre punti.",
+        "v4": "Partita persa sul {score}. Qualche fischio, poi il settore si svuota."
+      }
+    },
+    "crowd": {
+      "up": {
+        "own": {
+          "v1": "La curva si accende: il coro parte da tutto il settore.",
+          "v2": "Sale il rumore dagli spalti, il {club} sente l'appoggio.",
+          "v3": "I tamburi accelerano e la curva trascina anche le tribune.",
+          "v4": "Tutto lo stadio ora segue la curva."
+        },
+        "rival": {
+          "v1": "I tifosi di {opponent} alzano la voce e provano a rispondere alla curva.",
+          "v2": "Dai tifosi di {opponent} arriva un coro compatto.",
+          "v3": "I tifosi di {opponent} si fanno sentire: bandiere e tamburi in movimento.",
+          "v4": "I tifosi di {opponent} spingono i loro con insistenza."
+        }
+      },
+      "down": {
+        "own": {
+          "v1": "La curva cala di intensità, qualche coro si spegne a metà.",
+          "v2": "Il tifo si fa più sporadico, i tamburi rallentano.",
+          "v3": "Stanchezza in settore: le voci si abbassano.",
+          "v4": "Il sostegno si affievolisce, la partita pesa anche sugli spalti."
+        },
+        "rival": {
+          "v1": "I tifosi di {opponent} si spengono, restano pochi cori isolati.",
+          "v2": "I tifosi di {opponent} perdono voce e la curva li sovrasta.",
+          "v3": "Meno rumore dai tifosi di {opponent} dopo l'ultima azione.",
+          "v4": "Il tifo avversario cala, i tamburi di {opponent} sono quasi fermi."
+        }
+      }
+    },
+    "curva": {
+      "ownChant": {
+        "v1": "La curva intona un coro lungo, accompagnato dai tamburi.",
+        "v2": "Il lanciacori dà il via, il settore risponde compatto.",
+        "v3": "Parte un coro storico del gruppo, cantato da tutti.",
+        "v4": "Battimani a tempo, poi il coro prende quota.",
+        "v5": "I tamburi segnano il passo, la curva segue senza esitazioni.",
+        "v6": "Sciarpe alzate e voci all'unisono per il {club}.",
+        "v7": "Il coro nasce dal centro della curva e si allarga ai lati.",
+        "v8": "Una lunga sequenza di cori senza pause, il lanciacori non lascia respirare.",
+        "v9": "Cori per la squadra, il settore canta in piedi.",
+        "v10": "Il lanciacori alza il megafono e la curva risponde in coro.",
+        "v11": "Si riparte con un ritornello facile, tutti battono le mani.",
+        "v12": "Il coro attraversa la curva da un lato all'altro.",
+        "v13": "Un coro lento, cantato a bassa voce.",
+        "v14": "Il canto riempie lo stadio e copre il rumore degli avversari.",
+        "v15": "Bandieroni e tamburi: la curva alza il ritmo.",
+        "v16": "La curva alza la voce e il coro copre tutto il resto.",
+        "v17": "Il gruppo canta il proprio coro, il resto del settore si accoda.",
+        "v18": "Voci piene e tamburi serrati, il coro non si ferma.",
+        "v19": "Il lanciacori cambia coro, la curva segue al volo.",
+        "v20": "Per qualche minuto la curva canta senza guardare il campo."
+      },
+      "rivalChant": {
+        "v1": "Dai tifosi di {opponent} arriva un coro che si sente fino in curva.",
+        "v2": "I tifosi di {opponent} rispondono con un coro lungo e compatto.",
+        "v3": "L'altra curva canta per i suoi, qualcuno risponde dalla nostra.",
+        "v4": "Tamburi avversari a tutto volume, la curva alza la voce per coprirli.",
+        "v5": "I tifosi di {opponent} intonano un coro, la risposta non si fa attendere.",
+        "v6": "Botta e risposta tra la curva e i tifosi di {opponent}.",
+        "v7": "Un coro avversario dura più del previsto, poi si spegne.",
+        "v8": "I tifosi di {opponent} battono le mani a tempo, la curva li sovrasta.",
+        "v9": "Dall'altra curva parte un coro per sfidare la nostra.",
+        "v10": "I tifosi di {opponent} cantano senza sosta per diversi minuti.",
+        "v11": "Nessuna risposta dalla curva a un coro avversario, solo silenzio ostile.",
+        "v12": "Bandiere avversarie in aria, la nostra curva risponde con i tamburi.",
+        "v13": "I tifosi di {opponent} provano a lanciare un coro, ma resta isolato.",
+        "v14": "Il coro avversario si sente chiaramente nei momenti di calma.",
+        "v15": "I tifosi di {opponent} tengono alta la voce.",
+        "v16": "Un lungo coro avversario, poi la curva riprende il suo."
+      },
+      "whistles": {
+        "v1": "Fischi dalla curva, il settore non è tranquillo.",
+        "v2": "La curva fischia, il malumore si sente.",
+        "v3": "Qualche fischio parte dal centro del settore.",
+        "v4": "Fischi all'indirizzo dell'arbitro.",
+        "v5": "Il pubblico si divide, ma la curva non risparmia i fischi.",
+        "v6": "I fischi coprono i cori per qualche secondo.",
+        "v7": "Fischi per gli avversari ogni volta che toccano palla.",
+        "v8": "Dalla curva cade qualche fischio, isolato e secco.",
+        "v9": "La curva fischia, il settore resta teso.",
+        "v10": "Un'ondata di fischi attraversa il settore.",
+        "v11": "Fischi diffusi, il settore non è convinto.",
+        "v12": "I fischi crescono per qualche secondo, poi si spengono.",
+        "v13": "Fischi lunghi, poi la curva torna ai cori.",
+        "v14": "La curva fischia, poi riprende a cantare."
+      },
+      "silence": {
+        "v1": "La curva smette di cantare e resta ferma in silenzio.",
+        "v2": "Silenzio nel settore: nessun coro, nessun tamburo.",
+        "v3": "La protesta passa dal silenzio: per qualche minuto la curva tace.",
+        "v4": "I tamburi si fermano di colpo, lo stadio si accorge del vuoto.",
+        "v5": "Nessun coro, per ora.",
+        "v6": "Il lanciacori abbassa il megafono, la curva lo segue in silenzio.",
+        "v7": "Le sciarpe restano ferme e la curva tace.",
+        "v8": "Un minuto di silenzio imposto dal gruppo, senza spiegazioni.",
+        "v9": "La curva volta le spalle al campo, nessun suono dal settore.",
+        "v10": "Si sente solo il rumore del campo, la curva non risponde.",
+        "v11": "Dal settore non esce un suono per diversi minuti.",
+        "v12": "Il silenzio della curva pesa più dei fischi."
+      },
+      "steward": {
+        "v1": "Gli steward si portano a ridosso del settore.",
+        "v2": "Intervento degli steward per un principio di calca.",
+        "v3": "Gli steward chiedono di abbassare uno striscione.",
+        "v4": "Controllo degli steward davanti all'ingresso del settore.",
+        "v5": "Gli steward invitano un gruppo di tifosi a tornare al proprio posto.",
+        "v6": "Presenza rafforzata di steward sotto la curva.",
+        "v7": "Trattativa tra il responsabile degli steward e il lanciacori.",
+        "v8": "Gli steward spostano una transenna, la curva protesta.",
+        "v9": "Parlano gli steward con alcuni ragazzi vicino alla balaustra.",
+        "v10": "Gli steward accompagnano fuori una persona colta da malore.",
+        "v11": "Qualche momento di confusione all'ingresso del settore, gli steward intervengono.",
+        "v12": "Gli steward filtrano il deflusso verso le scale."
+      },
+      "tension": {
+        "v1": "Tensione tra la curva e i tifosi di {opponent}, volano parole pesanti.",
+        "v2": "Dalla curva volano oggetti verso il campo, l'arbitro guarda il quarto uomo.",
+        "v3": "Clima teso nel settore, il lanciacori chiede di abbassare i toni.",
+        "v4": "Il nervosismo cresce sugli spalti.",
+        "v5": "Spintoni nel settore, i più vecchi del gruppo intervengono.",
+        "v6": "Sfottò incrociati tra la curva e i tifosi di {opponent}, la polizia osserva.",
+        "v7": "Un gruppo si stacca dal resto della curva per protesta.",
+        "v8": "Le forze dell'ordine spostano alcuni uomini vicino al settore.",
+        "v9": "La curva è inquieta: qualcuno chiede di lasciare lo stadio.",
+        "v10": "Discussione accesa tra due membri del gruppo, i compagni li dividono.",
+        "v11": "Pioggia di fischi e un fumogeno acceso vicino al settore.",
+        "v12": "Tra la curva e la tribuna volano insulti.",
+        "v13": "La tensione è palpabile, il capo del gruppo guarda l'orologio.",
+        "v14": "Il lanciacori non riesce a tenere la curva, qualcuno lo contesta.",
+        "v15": "Un lancio di oggetti dalla curva costringe a fermare il gioco.",
+        "v16": "Segnale d'allarme per gli steward: la curva si muove verso la balaustra."
+      },
+      "cold": {
+        "v1": "Il freddo morde, le mani nei guanti faticano a battere a tempo.",
+        "v2": "Con questa temperatura le voci si spezzano presto.",
+        "v3": "Sciarpe tirate fin sul naso, i cori escono più rochi.",
+        "v4": "Il gelo si fa sentire in curva, i tamburi perdono qualche battuta.",
+        "v5": "Il freddo svuota le file più alte del settore.",
+        "v6": "Il fiato si condensa sopra la curva mentre il coro riparte.",
+        "v7": "Faticano a tenere i colori alti, il vento taglia la curva.",
+        "v8": "Giornata fredda, la curva canta a denti stretti.",
+        "v9": "Il freddo rallenta anche i tamburi.",
+        "v10": "Il gelo si prende le voci più deboli."
+      },
+      "rain": {
+        "v1": "La pioggia batte sul settore, ma il coro non si ferma.",
+        "v2": "Acqua battente: bandiere zuppe, tamburi coperti con i teli.",
+        "v3": "La pioggia scoraggia chi sta in alto, la curva si stringe sotto la copertura.",
+        "v4": "Sotto la pioggia i cori perdono ritmo ma non voce.",
+        "v5": "L'acqua rende scivolosi i gradoni, gli steward invitano a fare attenzione.",
+        "v6": "Una pioggia fitta svuota le file più alte.",
+        "v7": "Le bandiere si afflosciano per la pioggia, la curva canta più forte.",
+        "v8": "Pioggia e vento, la curva resiste a ranghi serrati.",
+        "v9": "Il campo è pesante e il tifo si fa fradicio ma ostinato.",
+        "v10": "Con la pioggia i tamburi suonano più sordi."
+      }
+    },
+    "anonymousFootballer": "un giocatore"
   },
   "news": {
     "win-home": {
@@ -5823,6 +6538,248 @@
       "body": {
         "v1": "In una conferenza stampa il presidente fissa i traguardi e promette investimenti. La curva ascolta con scetticismo e attenzione.",
         "v2": "Il numero uno del {club} parla di programmazione e sostenibilità. Non mancano le domande sul rapporto con la tifoseria."
+      }
+    },
+    "match": {
+      "win": {
+        "title": {
+          "v1": "{club}, successo con {opponent}",
+          "v2": "Tre punti per {club} contro {opponent}",
+          "v3": "{club} supera {opponent}: finisce {score}"
+        },
+        "body": {
+          "v1": "{competition} offre alla squadra una vittoria sul {score}. Un risultato che la curva accoglie con soddisfazione.",
+          "v2": "{score} il finale contro {opponent}. Tre punti che pesano in classifica.",
+          "v3": "La squadra porta a casa il risultato, {score}. I tifosi salutano i giocatori a fine partita."
+        }
+      },
+      "loss": {
+        "title": {
+          "v1": "{club} cade con {opponent}",
+          "v2": "Sconfitta per {club}: {score}",
+          "v3": "{opponent} passa, {club} resta a mani vuote"
+        },
+        "body": {
+          "v1": "{score} il risultato finale per {competition}. La squadra non riesce a cambiare l'inerzia della partita.",
+          "v2": "Contro {opponent} manca la scintilla e il {score} finale pesa sul morale. Sarà una settimana di discussioni.",
+          "v3": "Una sconfitta che pesa: dal settore arriva più delusione che rabbia."
+        }
+      },
+      "draw": {
+        "title": {
+          "v1": "{club} e {opponent}, un pareggio senza strappi",
+          "v2": "Pari tra {club} e {opponent}: {score}",
+          "v3": "Un punto a testa tra {club} e {opponent}"
+        },
+        "body": {
+          "v1": "Finisce {score}. La divisione dei punti sta stretta alla squadra, ma non scontenta del tutto la curva.",
+          "v2": "Un {score} che non sposta gli equilibri.",
+          "v3": "{club} e {opponent} si dividono la posta e il {score} resta com'è."
+        }
+      },
+      "bigWin": {
+        "title": {
+          "v1": "{club} travolge {opponent}: {score}",
+          "v2": "Goleada di {club} contro {opponent}",
+          "v3": "Netta vittoria di {club}, {score}"
+        },
+        "body": {
+          "v1": "Il {score} finale racconta una partita a senso unico, con {scorer} tra i protagonisti. La curva canta senza pause.",
+          "v2": "Il {score} contro {opponent} è un risultato che pesa nella stagione.",
+          "v3": "Una vittoria larga: la squadra chiude {score} e saluta il settore a lungo."
+        }
+      },
+      "bigLoss": {
+        "title": {
+          "v1": "Pesante sconfitta di {club} con {opponent}: {score}",
+          "v2": "{opponent} travolge {club}, {score}",
+          "v3": "Giornata nera: {club} battuto {score}"
+        },
+        "body": {
+          "v1": "Il {score} finale lascia la squadra senza alibi e apre una settimana di discussioni.",
+          "v2": "Una sconfitta che non lascia margini di discussione: il {score} finale pesa sulla classifica.",
+          "v3": "{opponent} dilaga e il {score} è un colpo duro per l'ambiente. In settimana si preannunciano chiarimenti."
+        }
+      },
+      "comeback": {
+        "title": {
+          "v1": "{club} rimonta e vince con {opponent}",
+          "v2": "Ribaltone di {club}: da sotto a {score}",
+          "v3": "Rimonta completata: {club} supera {opponent}"
+        },
+        "body": {
+          "v1": "Sotto nel punteggio, la squadra ribalta la partita e chiude {score}.",
+          "v2": "Il gol di {scorer} al {minute}' completa la rimonta. In settore si abbracciano sconosciuti.",
+          "v3": "Dopo essere andato sotto, {club} ritrova coraggio e vince {score}. Un risultato che ripaga la fiducia del tifo."
+        }
+      },
+      "lastMinuteWin": {
+        "title": {
+          "v1": "{club} la vince all'ultimo: {score}",
+          "v2": "Gol al {minute}', {club} batte {opponent}",
+          "v3": "Finale thriller: {club} supera {opponent}"
+        },
+        "body": {
+          "v1": "{scorer} firma al {minute}' il gol che vale i tre punti. Il settore esplode a un passo dal fischio finale.",
+          "v2": "{scorer} la decide nel finale. {score} e festa sotto la curva.",
+          "v3": "Decide un episodio al {minute}', {score} il risultato finale. Un successo arrivato con fatica."
+        }
+      },
+      "lastMinuteDraw": {
+        "title": {
+          "v1": "{club} pareggia all'ultimo con {opponent}",
+          "v2": "Pari al {minute}': {club} e {opponent} sul {score}",
+          "v3": "Rimpianto per {club}: pareggio nel finale"
+        },
+        "body": {
+          "v1": "{scorer} trova il gol del {score} al {minute}'. Un punto che pesa.",
+          "v2": "La partita finisce {score} dopo un finale concitato.",
+          "v3": "Il pareggio al {minute}' evita la sconfitta ma lascia l'amaro in bocca."
+        }
+      },
+      "collapse": {
+        "title": {
+          "v1": "{club} si fa rimontare da {opponent}",
+          "v2": "Crollo di {club}: dal vantaggio al {score}",
+          "v3": "Beffa per {club}, {opponent} ribalta il risultato"
+        },
+        "body": {
+          "v1": "Avanti nel punteggio, la squadra subisce il ribaltone. Finisce {score}.",
+          "v2": "Una partita che sembrava in mano a {club} si chiude {score}. Dal settore arriva più incredulità che rabbia.",
+          "v3": "Il vantaggio non basta: {opponent} ribalta la partita. In curva si parla di occasione sprecata."
+        }
+      },
+      "derbyWin": {
+        "title": {
+          "v1": "Derby, vince {club}: {score} su {opponent}",
+          "v2": "{club} si prende il derby",
+          "v3": "Il derby è di {club}, {opponent} battuto"
+        },
+        "body": {
+          "v1": "Il {score} finale vale più dei tre punti: la città è dei nostri, e la curva lo ricorderà per mesi.",
+          "v2": "Una partita sentita da entrambe le tifoserie. {club} la vince con il gol di {scorer} e il settore canta a lungo.",
+          "v3": "Nel derby conta il risultato, e {club} lo porta a casa: {score}. La curva festeggia."
+        }
+      },
+      "derbyLoss": {
+        "title": {
+          "v1": "Derby perso: {opponent} batte {club}",
+          "v2": "{club} cade nel derby, {score}",
+          "v3": "Il derby va a {opponent}"
+        },
+        "body": {
+          "v1": "Il {score} finale pesa più di una normale sconfitta. La curva aspetta una reazione.",
+          "v2": "Una sconfitta che brucia: nel derby ogni errore si ricorda.",
+          "v3": "{opponent} vince {score} e per giorni in città si parlerà solo di questo. Il gruppo chiede chiarimenti."
+        }
+      },
+      "derbyDraw": {
+        "title": {
+          "v1": "Derby senza vincitori: {club}-{opponent} {score}",
+          "v2": "Pari nel derby, {club} e {opponent} si dividono la posta",
+          "v3": "Il derby finisce in parità"
+        },
+        "body": {
+          "v1": "Finisce {score}, con molta tensione attorno alla partita.",
+          "v2": "Nessuno vince il derby. Il {score} lascia tutto aperto e promette altre discussioni in settimana.",
+          "v3": "Il pareggio non soddisfa nessuno, né in campo né sugli spalti. La rivalità resta intatta."
+        }
+      },
+      "cupWin": {
+        "title": {
+          "v1": "{club} vince in {competition}: {score} su {opponent}",
+          "v2": "Successo di {club} in coppa",
+          "v3": "{club} batte {opponent} in {competition}"
+        },
+        "body": {
+          "v1": "{score} il risultato in {competition}. Una vittoria che dà fiducia alla squadra e alla curva.",
+          "v2": "La squadra si impone con {scorer} protagonista.",
+          "v3": "In coppa vince chi sbaglia meno: {club} supera {opponent} sul {score}."
+        }
+      },
+      "cupLoss": {
+        "title": {
+          "v1": "{club} fuori da {competition}",
+          "v2": "Eliminazione per {club}: {opponent} passa",
+          "v3": "Coppa amara: {club} cede {score} a {opponent}"
+        },
+        "body": {
+          "v1": "Il {score} chiude il cammino in {competition}. Ora resta il campionato.",
+          "v2": "{opponent} elimina {club} e il percorso in coppa finisce qui. Resta la delusione per un'occasione sfumata.",
+          "v3": "Eliminati da {competition}: il campionato torna al centro dell'attenzione."
+        }
+      },
+      "cupThrough": {
+        "title": {
+          "v1": "{club} passa il turno in {competition}",
+          "v2": "{club} avanti in coppa: {opponent} eliminato",
+          "v3": "Qualificazione per {club} in {competition}"
+        },
+        "body": {
+          "v1": "{club} supera {opponent} e va avanti in {competition}: {score} il risultato.",
+          "v2": "Passa il turno la squadra e il cammino in coppa continua.",
+          "v3": "In {competition} {club} avanza e la strada in coppa resta aperta."
+        }
+      },
+      "goalless": {
+        "title": {
+          "v1": "Nessun gol tra {club} e {opponent}",
+          "v2": "{club}-{opponent} finisce a reti inviolate",
+          "v3": "Pareggio a occhiali per {club}"
+        },
+        "body": {
+          "v1": "Una partita bloccata. Finisce {score}.",
+          "v2": "Nessun gol, molta attenzione difensiva. Il tifo non ha avuto occasioni per esplodere.",
+          "v3": "{club} e {opponent} non si fanno male. La curva canta, ma il campo non risponde."
+        }
+      },
+      "supportCarried": {
+        "title": {
+          "v1": "La curva trascina {club}",
+          "v2": "Il tifo spinge {club} oltre {opponent}",
+          "v3": "Una curva compatta: {club} vince con il sostegno dei suoi"
+        },
+        "body": {
+          "v1": "Il coro è stato continuo e la squadra lo ha sentito. Finisce {score}.",
+          "v2": "Il sostegno della curva è stato costante. La squadra ringrazia il settore a fine partita.",
+          "v3": "Una curva compatta e rumorosa ha spinto {club} nei momenti difficili. Il {score} finale porta anche la sua firma."
+        }
+      },
+      "supportFlat": {
+        "title": {
+          "v1": "Curva spenta, {club} non reagisce",
+          "v2": "Poca voce dagli spalti per {club}",
+          "v3": "Un tifo svogliato accompagna {club} contro {opponent}"
+        },
+        "body": {
+          "v1": "Per lunghi tratti si sente solo il rumore delle tribune. Il {score} finale non aiuta a ritrovare calore.",
+          "v2": "La curva non ha mai trovato il ritmo giusto e la squadra se ne è accorta. Qualche malumore a fine partita.",
+          "v3": "Pochi cori e poca partecipazione sugli spalti. In settimana il gruppo dovrà discuterne."
+        }
+      },
+      "redCardWin": {
+        "title": {
+          "v1": "{club} vince anche in dieci contro {opponent}",
+          "v2": "Espulsione e vittoria: {club} resiste, {score}",
+          "v3": "In inferiorità, {club} batte {opponent}"
+        },
+        "body": {
+          "v1": "Un'espulsione cambia la partita, ma non il risultato: {club} chiude {score} con una prova di carattere.",
+          "v2": "La squadra resta in inferiorità numerica e stringe i denti. Il settore canta ancora più forte.",
+          "v3": "Il rosso al {redMinute}' complica i piani, ma la squadra regge e porta a casa i tre punti."
+        }
+      },
+      "redCardLoss": {
+        "title": {
+          "v1": "{club} perde in dieci con {opponent}",
+          "v2": "L'espulsione costa cara a {club}: {score}",
+          "v3": "Rosso e sconfitta per {club}"
+        },
+        "body": {
+          "v1": "Dopo l'espulsione al {redMinute}', la squadra non riesce più a reggere e subisce {score}. La curva protesta.",
+          "v2": "Giocare in dieci contro {opponent} si rivela un peso insopportabile. Il finale è {score}.",
+          "v3": "L'espulsione pesa sull'esito. In settore resta la sensazione di un episodio che ha cambiato tutto."
+        }
       }
     }
   },

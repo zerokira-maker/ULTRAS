@@ -1,0 +1,179 @@
+/**
+ * Event-based match engine state (M4a). Plain JSON (structuredClone / JSON safe),
+ * stored in world.liveMatch while the followed club's match is being played
+ * ("Gioca") and summarised into world.matchReports when it ends.
+ *
+ * Every match of every competition runs through the same engine (liveEngine.ts);
+ * only the followed club's matches keep events (`detailed`), the others keep
+ * counters and produce a MatchResult.
+ *
+ * Chronicle (Sonnet, sez. 26.1): one template family per event kind, sub-keyed
+ * by the discriminating field, e.g.
+ *   chronicle.goal.{normal|penalty|ownGoal}, chronicle.shot.{off|blocked|saved|woodwork}[.penalty],
+ *   chronicle.card.{yellow|secondYellow|red}, chronicle.period.{start|end}.{H1|H2|ET1|ET2|PENS},
+ *   chronicle.crowd.{up|down}, chronicle.shootoutKick.{scored|missed}, chronicle.fullTime.{win|draw|...}
+ * `weight` drives the pacing (0 filler ... 3 key moment); null footballerId = an
+ * unnamed footballer of the squad ("un difensore", "il loro numero 9").
+ */
+import type { RngState } from '@/core/rng';
+import type { GameDate } from '@/core/date';
+import type { Position } from '@/data/schemas/footballBalance';
+import type { CurvaLive } from '@/sim/support/barometer';
+import type { ShootoutTally } from './matchEngine';
+import type { CompetitionKind } from './state';
+import type { MatchResult } from './types';
+
+type ID = string;
+
+export type Side = 'home' | 'away';
+
+/** H1/H2 = halves, ET1/ET2 = extra time halves, PENS = shoot-out; HT/ETB/ET-HT = breaks. */
+export const LIVE_PERIODS = ['pre', 'H1', 'HT', 'H2', 'ETB', 'ET1', 'ETHT', 'ET2', 'PENS', 'FT'] as const;
+export type LivePeriod = (typeof LIVE_PERIODS)[number];
+export type PlayingPeriod = 'H1' | 'H2' | 'ET1' | 'ET2' | 'PENS';
+
+/** 0 filler, 1 minor, 2 notable, 3 key moment. */
+export type EventWeight = 0 | 1 | 2 | 3;
+
+export type ShotOutcome = 'off' | 'blocked' | 'saved' | 'woodwork';
+export type CardColor = 'yellow' | 'secondYellow' | 'red';
+
+interface EventBase {
+  /** 1-based, unique within the match (UI: fetch events after a seq). */
+  seq: number;
+  period: LivePeriod;
+  /** Regulation minute (1-120); added time in `added` (45+2 = minute 45, added 2). */
+  minute: number;
+  added: number;
+  weight: EventWeight;
+  /** Score after the event [home, away]. */
+  score: [number, number];
+}
+
+export type LiveEvent = EventBase &
+  (
+    | { kind: 'periodStart'; side: null; phase: PlayingPeriod }
+    | { kind: 'periodEnd'; side: null; phase: PlayingPeriod }
+    | { kind: 'stoppage'; side: null; minutes: number }
+    | { kind: 'possession'; side: Side }
+    | { kind: 'attack'; side: Side; footballerId: ID | null }
+    | { kind: 'keyPass'; side: Side; footballerId: ID | null }
+    | { kind: 'shot'; side: Side; footballerId: ID | null; outcome: ShotOutcome; penalty: boolean }
+    | {
+        kind: 'goal';
+        side: Side;
+        scorerId: ID | null;
+        assistId: ID | null;
+        penalty: boolean;
+        ownGoal: boolean;
+      }
+    | { kind: 'corner'; side: Side }
+    | { kind: 'offside'; side: Side; footballerId: ID | null }
+    /** `side` = the side that committed the foul. */
+    | { kind: 'foul'; side: Side; footballerId: ID | null }
+    | { kind: 'card'; side: Side; footballerId: ID | null; color: CardColor }
+    /** `side` = the side awarded the penalty. */
+    | { kind: 'penaltyAwarded'; side: Side }
+    /** Barometer moved by `delta` (signed) since the last crowd event; `level` = new barometer. */
+    | { kind: 'crowd'; side: Side; level: number; delta: number }
+    | { kind: 'shootoutKick'; side: Side; footballerId: ID | null; scored: boolean; pens: [number, number] }
+    | { kind: 'fullTime'; side: null; winnerId: ID | null }
+  );
+
+export type LiveEventKind = LiveEvent['kind'];
+
+/** Tabellino counters (always kept, also for non-detailed matches). */
+export interface TeamStats {
+  shots: number;
+  onTarget: number;
+  woodwork: number;
+  corners: number;
+  fouls: number;
+  offsides: number;
+  yellow: number;
+  red: number;
+  /** Sum of the per-minute possession shares; % = possession / minutesPlayed. */
+  possession: number;
+}
+
+export interface SquadEntry {
+  id: ID;
+  position: Position;
+  rating: number;
+}
+
+export interface LiveSideState {
+  clubId: ID;
+  /** Effective strength of the day (strength + coach + form), drawn at kickoff. */
+  eff: number;
+  /** Key footballers (others are anonymous). */
+  squad: SquadEntry[];
+  booked: ID[];
+  sentOff: ID[];
+  stats: TeamStats;
+  /** Credited goals in order (null = unnamed footballer or own goal). */
+  scorers: (ID | null)[];
+  curva: CurvaLive;
+}
+
+/** Kicks taken and scored per side [home, away], side of the next kick. */
+export type ShootoutState = ShootoutTally;
+
+export interface LiveMatchState {
+  matchId: ID;
+  date: GameDate;
+  kickoff: string;
+  kind: CompetitionKind;
+  competitionId: ID;
+  neutral: boolean;
+  knockout: boolean;
+  /** Draw after 90' goes to this side without extra time (playoff higherSeed rule). */
+  drawWinner: Side | null;
+  /** Keep events and the barometer trace (followed club only). */
+  detailed: boolean;
+  /** Dedicated match stream (seed + matchId), never the main RNG. */
+  rng: RngState;
+  period: LivePeriod;
+  /** Last simulated regulation minute and added minute of the current period. */
+  minute: number;
+  added: number;
+  /** Added minutes of each period, drawn at kickoff. */
+  stoppage: { H1: number; H2: number; ET1: number; ET2: number };
+  minutesPlayed: number;
+  score: [number, number];
+  home: LiveSideState;
+  away: LiveSideState;
+  shootout: ShootoutState | null;
+  /** Detailed only. */
+  events: LiveEvent[];
+  seq: number;
+  /** Detailed only: [minute, home barometer, away barometer] every traceEvery minutes. */
+  trace: [number, number, number][];
+  /** Set at FT. */
+  result: MatchResult | null;
+}
+
+/** Followed-club match kept after the end (world.matchReports, newest last). */
+export interface MatchReport {
+  matchId: ID;
+  date: GameDate;
+  kickoff: string;
+  kind: CompetitionKind;
+  competitionId: ID;
+  homeId: ID;
+  awayId: ID;
+  result: MatchResult;
+  /** True if the protagonist followed it live ("Gioca"). */
+  played: boolean;
+  events: LiveEvent[];
+  stats: { home: TeamStats; away: TeamStats };
+  minutesPlayed: number;
+  /** Pre-match IT and final barometer of each curva. */
+  support: { home: number; away: number };
+  barometer: { home: number; away: number };
+  trace: [number, number, number][];
+  /** Key footballers of both squads (names for the chronicle). */
+  footballerIds: ID[];
+  /** The result news of this match has been published (publishMatchNews; no duplicates, catches up late reports). */
+  newsPublished: boolean;
+}

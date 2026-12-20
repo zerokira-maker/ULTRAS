@@ -3,14 +3,50 @@
   "attributeScale": { "min": 1, "max": 20 },
   "tiebreakers": ["headToHeadPoints", "headToHeadGoalDifference", "goalDifference", "goalsFor"],
   "match": {
-    "baseGoals": 1.25,
-    "strengthFactor": 2.6,
+    "baseGoals": 1.0,
+    "strengthFactor": 2.4,
     "strengthNoise": 4,
     "coachEffectPerPoint": 0.4,
     "maxGoals": 9,
-    "homeAdvantage": { "base": 0.22, "supportReduction": 0.1, "cap": 0.4 },
+    "homeAdvantage": { "base": 0.36, "supportReduction": 0.1, "cap": 0.45 },
     "extraTimeFactor": 0.33,
-    "penalties": { "kicks": 5, "scoreProbability": 0.76 }
+    "penalties": { "kicks": 5, "scoreProbability": 0.76, "suddenDeathCap": 100 }
+  },
+  "liveMatch": {
+    "stoppage": {
+      "firstHalf": { "min": 0, "max": 4 },
+      "secondHalf": { "min": 2, "max": 7 },
+      "extraTimeHalf": { "min": 0, "max": 3 }
+    },
+    "shots": { "perTeamPerMatch": 11.5, "elasticity": 0.55, "maxConversion": 0.5 },
+    "shotOutcome": { "saved": 0.27, "woodwork": 0.03, "blocked": 0.24, "off": 0.46 },
+    "gameState": { "trailingBoost": 0.18, "leadingDamp": 0.12 },
+    "lateGoalSlope": 0.2,
+    "possession": { "perStrengthDiff": 0.6, "trailingShift": 0.04, "min": 0.3, "max": 0.7 },
+    "perMatch": {
+      "fouls": 24,
+      "corners": 9,
+      "offsides": 4,
+      "attacks": 16,
+      "penalties": 0.3,
+      "possessionNotes": 10
+    },
+    "foulTilt": 0.4,
+    "penaltyScore": 0.78,
+    "penaltyMiss": { "saved": 0.6, "woodwork": 0.1, "off": 0.3 },
+    "keyPassBeforeShot": 0.4,
+    "keyPasserShare": 0.55,
+    "assistWeights": { "GK": 0.1, "DF": 1, "MF": 3, "FW": 2 },
+    "ownGoalShare": 0.03,
+    "cards": {
+      "yellowPerFoul": 0.17,
+      "redPerFoul": 0.003,
+      "keyFootballerShare": 0.3,
+      "weights": { "GK": 0.2, "DF": 3, "MF": 2, "FW": 1 }
+    },
+    "redCardStrengthPenalty": 8,
+    "keepReports": 10,
+    "traceEvery": 5
   },
   "squad": {
     "keyFootballers": { "min": 5, "max": 6 },

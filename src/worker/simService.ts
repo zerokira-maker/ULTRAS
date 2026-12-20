@@ -41,6 +41,10 @@ import { getDecision } from '@/sim/events/views';
 import type { DecisionView } from '@/sim/events/views';
 import type { NewsItem } from '@/sim/media/news';
 import * as football from '@/sim/football/queries';
+import * as liveViews from '@/sim/football/liveViews';
+import type { MatchCentreView } from '@/sim/football/liveViews';
+import * as chronicleViews from '@/sim/football/chronicleView';
+import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type {
   ClubDetailView,
   ClubListItem,
@@ -153,6 +157,21 @@ export interface SimWorkerApi {
   getOrgChart(groupId?: string): Promise<OrgChartView>;
   /** Default: the followed club's curva. */
   getCurva(clubId?: string): Promise<CurvaView>;
+
+  /*
+   * Match centre (M4a). View model: src/sim/football/liveViews.ts. Actions via dispatch():
+   *   startLiveMatch, advanceLiveMatch, finishLiveMatch (sim/football/live.ts).
+   * "Gioca" loop: dispatch advanceLiveMatch, then getMatchCentre(undefined, lastSeq) for the new events.
+   */
+  /** Default match: the live one, else today's followed-club match. Null = not started / no report. */
+  getMatchCentre(matchId?: string, sinceSeq?: number): Promise<MatchCentreView | null>;
+  /**
+   * Centre + chronicle lines (text, pacing) of a match; lines of events with seq > sinceSeq.
+   * Default match as getMatchCentre. Lines are deterministic, rebuilt from the full event list.
+   */
+  getMatchChronicle(matchId?: string, sinceSeq?: number): Promise<MatchChronicleView | null>;
+  /** Stored followed-club reports, newest first. */
+  listMatchReports(): Promise<ReturnType<typeof liveViews.listMatchReports>>;
 }
 
 export interface SimServiceDeps {
@@ -318,6 +337,15 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getCurva(clubId) {
       return query((w) => groupViews.getCurvaView(w, clubId));
+    },
+    async getMatchCentre(matchId, sinceSeq) {
+      return query((w, d) => liveViews.getMatchCentre(w, d, matchId, sinceSeq));
+    },
+    async getMatchChronicle(matchId, sinceSeq) {
+      return query((w, d) => chronicleViews.getMatchChronicle(w, d, matchId, sinceSeq));
+    },
+    async listMatchReports() {
+      return query((w) => liveViews.listMatchReports(w));
     },
   };
 }
