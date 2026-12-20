@@ -1,0 +1,404 @@
+{
+  "events": [
+    {
+      "id": "msg-hub-rules",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "weekday",
+          "days": [
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "warden": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "warden"
+    },
+    {
+      "id": "msg-assembly-minutes",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "weekday",
+          "days": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "secretary": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "secretary"
+    },
+    {
+      "id": "msg-treasury-note",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 0
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "keeper"
+    },
+    {
+      "id": "msg-new-members-list",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10
+          ]
+        }
+      ],
+      "actors": {
+        "registrar": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "registrar"
+    },
+    {
+      "id": "msg-board-circular",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "weekday",
+          "days": [
+            0,
+            1
+          ]
+        }
+      ],
+      "actors": {
+        "secretary": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "secretary"
+    },
+    {
+      "id": "msg-banner-storage",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 75,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "keeper"
+    },
+    {
+      "id": "msg-away-signup",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "weekday",
+          "days": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "actors": {
+        "organizer": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "organizer"
+    },
+    {
+      "id": "msg-section-report",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 75,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "weekday",
+          "days": [
+            0,
+            1
+          ]
+        }
+      ],
+      "actors": {
+        "aide": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "aide"
+    },
+    {
+      "id": "msg-summer-closure",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            7,
+            8
+          ]
+        }
+      ],
+      "actors": {
+        "warden": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "warden"
+    },
+    {
+      "id": "msg-old-member-funeral",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 0
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder"
+    },
+    {
+      "id": "msg-group-photo",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "photographer": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "photographer"
+    },
+    {
+      "id": "msg-dues-reminder",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "treasurerAide": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "treasurerAide"
+    },
+    {
+      "id": "msg-choreo-call",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "weekday",
+          "days": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "choreoLead": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "choreoLead"
+    },
+    {
+      "id": "msg-curva-notice",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 100,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "month",
+          "months": [
+            8,
+            9,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "delegate": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "delegate"
+    },
+    {
+      "id": "msg-young-turnout",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            3
+          ]
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "min": 40
+        }
+      ],
+      "actors": {
+        "head": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "head"
+    }
+  ]
+}

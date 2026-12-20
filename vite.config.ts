@@ -36,5 +36,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    // Long simulations (hundreds of days over a full curva) are slow when the whole suite runs in parallel.
+    testTimeout: 30_000,
   },
 });

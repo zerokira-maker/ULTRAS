@@ -1,11 +1,436 @@
 {
-  "historic": [],
+  "historic": [
+    {
+      "id": "brigate-orobiche",
+      "clubId": "atalanda",
+      "name": "Brigate Orobiche",
+      "founded": 1977,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "banda-del-serio",
+      "clubId": "atalanda",
+      "name": "Banda del Serio",
+      "founded": 1989,
+      "ideology": {
+        "axis": "right",
+        "intensity": 30
+      }
+    },
+    {
+      "id": "brigata-due-torri",
+      "clubId": "bolognia",
+      "name": "Brigata Due Torri",
+      "founded": 1978,
+      "ideology": {
+        "axis": "left",
+        "intensity": 45
+      }
+    },
+    {
+      "id": "nucleo-portico",
+      "clubId": "bolognia",
+      "name": "Nucleo Portico",
+      "founded": 1993,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 10
+      }
+    },
+    {
+      "id": "fedelissimi-del-poetto",
+      "clubId": "calliari",
+      "name": "Fedelissimi del Poetto",
+      "founded": 1981,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    },
+    {
+      "id": "quartiere-castello",
+      "clubId": "calliari",
+      "name": "Quartiere Castello",
+      "founded": 1996,
+      "ideology": {
+        "axis": "left",
+        "intensity": 30
+      }
+    },
+    {
+      "id": "lario-ultras",
+      "clubId": "comasca",
+      "name": "Lario Ultras",
+      "founded": 1985,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 10
+      }
+    },
+    {
+      "id": "brigata-baradello",
+      "clubId": "comasca",
+      "name": "Brigata Baradello",
+      "founded": 1992,
+      "ideology": {
+        "axis": "right",
+        "intensity": 35
+      }
+    },
+    {
+      "id": "armata-del-torrazzo",
+      "clubId": "cremonenze",
+      "name": "Armata del Torrazzo",
+      "founded": 1980,
+      "ideology": {
+        "axis": "right",
+        "intensity": 40
+      }
+    },
+    {
+      "id": "gruppo-po-nord",
+      "clubId": "cremonenze",
+      "name": "Gruppo Po Nord",
+      "founded": 1997,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "gigli-ribelli",
+      "clubId": "fiorentia",
+      "name": "Gigli Ribelli",
+      "founded": 1975,
+      "ideology": {
+        "axis": "left",
+        "intensity": 50
+      }
+    },
+    {
+      "id": "arno-corsari",
+      "clubId": "fiorentia",
+      "name": "Arno Corsari",
+      "founded": 1990,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    },
+    {
+      "id": "brigata-lanterna",
+      "clubId": "genuense",
+      "name": "Brigata Lanterna",
+      "founded": 1977,
+      "ideology": {
+        "axis": "left",
+        "intensity": 40
+      }
+    },
+    {
+      "id": "gruppo-caruggi",
+      "clubId": "genuense",
+      "name": "Gruppo Caruggi",
+      "founded": 1983,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 25
+      }
+    },
+    {
+      "id": "gradoni-scaligeri",
+      "clubId": "ellas-verona",
+      "name": "Gradoni Scaligeri",
+      "founded": 1982,
+      "ideology": {
+        "axis": "right",
+        "intensity": 50
+      }
+    },
+    {
+      "id": "legione-adige",
+      "clubId": "ellas-verona",
+      "name": "Legione Adige",
+      "founded": 1991,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "legione-meneghina",
+      "clubId": "intra-milano",
+      "name": "Legione Meneghina",
+      "founded": 1973,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    },
+    {
+      "id": "gruppo-navigli",
+      "clubId": "intra-milano",
+      "name": "Gruppo Navigli",
+      "founded": 1980,
+      "ideology": {
+        "axis": "left",
+        "intensity": 35
+      }
+    },
+    {
+      "id": "gruppo-mole",
+      "clubId": "iuventas",
+      "name": "Gruppo Mole",
+      "founded": 1976,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "banda-valentino",
+      "clubId": "iuventas",
+      "name": "Banda Valentino",
+      "founded": 1988,
+      "ideology": {
+        "axis": "right",
+        "intensity": 30
+      }
+    },
+    {
+      "id": "brigata-flaminia",
+      "clubId": "lazium",
+      "name": "Brigata Flaminia",
+      "founded": 1975,
+      "ideology": {
+        "axis": "right",
+        "intensity": 55
+      }
+    },
+    {
+      "id": "nucleo-tiburtino",
+      "clubId": "lazium",
+      "name": "Nucleo Tiburtino",
+      "founded": 1990,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    },
+    {
+      "id": "brigata-salento",
+      "clubId": "leccese",
+      "name": "Brigata Salento",
+      "founded": 1982,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "ultras-barocco",
+      "clubId": "leccese",
+      "name": "Ultras Barocco",
+      "founded": 1995,
+      "ideology": {
+        "axis": "left",
+        "intensity": 25
+      }
+    },
+    {
+      "id": "gruppo-duomo",
+      "clubId": "milano-rossonera",
+      "name": "Gruppo Duomo",
+      "founded": 1977,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 10
+      }
+    },
+    {
+      "id": "settore-darsena",
+      "clubId": "milano-rossonera",
+      "name": "Settore Darsena",
+      "founded": 1991,
+      "ideology": {
+        "axis": "left",
+        "intensity": 40
+      }
+    },
+    {
+      "id": "brigata-vesuviana",
+      "clubId": "neapolis",
+      "name": "Brigata Vesuviana",
+      "founded": 1979,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    },
+    {
+      "id": "quartieri-azzurri",
+      "clubId": "neapolis",
+      "name": "Quartieri Azzurri",
+      "founded": 1988,
+      "ideology": {
+        "axis": "far_left",
+        "intensity": 50
+      }
+    },
+    {
+      "id": "gruppo-ducale",
+      "clubId": "parmense",
+      "name": "Gruppo Ducale",
+      "founded": 1983,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "brigata-baganza",
+      "clubId": "parmense",
+      "name": "Brigata Baganza",
+      "founded": 1992,
+      "ideology": {
+        "axis": "right",
+        "intensity": 30
+      }
+    },
+    {
+      "id": "brigata-miracoli",
+      "clubId": "pisana",
+      "name": "Brigata Miracoli",
+      "founded": 1976,
+      "ideology": {
+        "axis": "left",
+        "intensity": 45
+      }
+    },
+    {
+      "id": "nucleo-lungarno",
+      "clubId": "pisana",
+      "name": "Nucleo Lungarno",
+      "founded": 1993,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 10
+      }
+    },
+    {
+      "id": "the-bozyz",
+      "clubId": "romula",
+      "name": "The Bozyz",
+      "founded": 1977,
+      "ideology": {
+        "axis": "right",
+        "intensity": 45
+      }
+    },
+    {
+      "id": "fetaim",
+      "clubId": "romula",
+      "name": "Fetaim",
+      "founded": 1978,
+      "ideology": {
+        "axis": "left",
+        "intensity": 45
+      }
+    },
+    {
+      "id": "brigata-secchia",
+      "clubId": "sassolo",
+      "name": "Brigata Secchia",
+      "founded": 1996,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 15
+      }
+    },
+    {
+      "id": "ceramica-ultras",
+      "clubId": "sassolo",
+      "name": "Ceramica Ultras",
+      "founded": 2001,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 10
+      }
+    },
+    {
+      "id": "brigata-filadelfia",
+      "clubId": "taurino",
+      "name": "Brigata Filadelfia",
+      "founded": 1978,
+      "ideology": {
+        "axis": "far_right",
+        "intensity": 50
+      }
+    },
+    {
+      "id": "gruppo-dora",
+      "clubId": "taurino",
+      "name": "Gruppo Dora",
+      "founded": 1990,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    },
+    {
+      "id": "brigata-friulana",
+      "clubId": "udinesa",
+      "name": "Brigata Friulana",
+      "founded": 1979,
+      "ideology": {
+        "axis": "right",
+        "intensity": 35
+      }
+    },
+    {
+      "id": "gruppo-castello",
+      "clubId": "udinesa",
+      "name": "Gruppo Castello",
+      "founded": 1990,
+      "ideology": {
+        "axis": "apolitical",
+        "intensity": 20
+      }
+    }
+  ],
   "namePatterns": [
     "Ultras {city}",
     "Brigate {city}",
     "Commando {city}",
     "Gruppo Curva {city}",
     "Vecchia Guardia {city}",
-    "Fedelissimi {city}"
+    "Fedelissimi {city}",
+    "Gioventù {city}",
+    "Settore {city}",
+    "Legione {city}",
+    "Nucleo {city}",
+    "Armata {city}",
+    "Banda {city}",
+    "Corsari {city}",
+    "Mastini {city}",
+    "Gruppo Storico {city}",
+    "Curva Viva {city}",
+    "Brigata Nord {city}",
+    "Brigata Sud {city}",
+    "Compagnia {city}",
+    "Curva Est {city}",
+    "Orgoglio {city}",
+    "Ragazzi di {city}",
+    "Gradoni {city}",
+    "Cuore {city}",
+    "Passione {city}",
+    "Gruppo Giovani {city}",
+    "Unione {city}",
+    "Guardia {city}",
+    "Vecchi Amici {city}",
+    "Rione {city}"
   ]
 }

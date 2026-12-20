@@ -45,7 +45,6 @@ const worldCoreSchema = z
     date: gameDateSchema,
     season: z.number().int(),
     nextId: z.number().int().min(1),
-    treasury: z.number(),
     inbox: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
     agenda: z.array(z.looseObject({ id: z.string(), date: gameDateSchema, kind: z.string() })),
     settings: z.looseObject({
@@ -78,6 +77,20 @@ const worldCoreSchema = z
       scheduled: z.array(z.unknown()),
     }),
     textMemory: z.record(z.string(), z.array(z.number())),
+    // v4 (M3): sparse relations, factions, fanbases (treasury moved into groups).
+    relations: z.record(z.string(), z.looseObject({ value: z.number() })),
+    factions: z.record(
+      z.string(),
+      z.looseObject({ id: z.string(), groupId: z.string(), memberIds: z.array(z.string()) }),
+    ),
+    fanbases: z.record(
+      z.string(),
+      z.looseObject({
+        clubId: z.string(),
+        groupIds: z.array(z.string()),
+        aggregateGroups: z.array(z.unknown()),
+      }),
+    ),
   })
   .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' });
 

@@ -380,6 +380,7 @@
     },
     {
       "id": "curva-spokesperson",
+      "scope": "curva",
       "order": 35,
       "level": 5,
       "keyAttributes": ["negotiation", "charisma"],
@@ -388,6 +389,7 @@
     },
     {
       "id": "capo-ultras",
+      "scope": "curva",
       "order": 36,
       "level": 5,
       "keyAttributes": ["leadership", "charisma", "negotiation", "courage"],

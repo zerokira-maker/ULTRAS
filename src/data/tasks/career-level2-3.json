@@ -1,0 +1,2026 @@
+{
+  "tasks": [
+    {
+      "id": "plan-derby-posts",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "social-media-manager"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 60,
+      "approaches": [
+        {
+          "id": "sober",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "communication",
+              "discretion"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "lively",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "creativity",
+              "technology"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "creativity": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 40
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merch-restock",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "merchandising"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 5,
+        "max": 10
+      },
+      "cooldownDays": 70,
+      "approaches": [
+        {
+          "id": "bargain",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "moneyManagement"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "negotiation": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "treasury",
+              "delta": 120
+            },
+            {
+              "type": "practice",
+              "key": "moneyManagement",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -60
+            }
+          ]
+        },
+        {
+          "id": "small",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "moneyManagement",
+              "reliability"
+            ],
+            "difficulty": 8
+          },
+          "practice": {
+            "moneyManagement": 2
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 3
+            },
+            {
+              "type": "treasury",
+              "delta": 30
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -1
+            },
+            {
+              "type": "treasury",
+              "delta": -20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "away-ticket-block",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "tickets-officer"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "approaches": [
+        {
+          "id": "list",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "reliability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "contacts",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "contacts",
+              "negotiation"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "contacts": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "contacts",
+              "amount": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "book-the-coaches",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "trip-organizer"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 4,
+        "max": 9
+      },
+      "cooldownDays": 55,
+      "approaches": [
+        {
+          "id": "usual",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "reliability"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "treasury",
+              "delta": -80
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "treasury",
+              "delta": -160
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "organization"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "negotiation": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "treasury",
+              "delta": -30
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hub-boiler",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "hq-manager"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 5,
+        "max": 10
+      },
+      "cooldownDays": 120,
+      "approaches": [
+        {
+          "id": "friend",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability",
+              "contacts"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "contacts": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "treasury",
+              "delta": -40
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -150
+            }
+          ]
+        },
+        {
+          "id": "technician",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "moneyManagement"
+            ],
+            "difficulty": 7
+          },
+          "practice": {
+            "organization": 2
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": -250
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -320
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order-on-the-trip",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "security-team"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 2,
+        "max": 5
+      },
+      "cooldownDays": 50,
+      "approaches": [
+        {
+          "id": "rules",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "discipline",
+              "communication"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "discipline": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "presence",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "composure",
+              "physique"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "composure": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cardboard-sheets",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "choreo-officer"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "approaches": [
+        {
+          "id": "map",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "craft"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "rehearse",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "leadership",
+              "organization"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "leadership": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "treasury",
+              "delta": -20
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-megaphone",
+      "minLevel": 2,
+      "maxLevel": 2,
+      "roles": [
+        "sector-chant-leader"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 2,
+        "max": 4
+      },
+      "cooldownDays": 40,
+      "approaches": [
+        {
+          "id": "setlist",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "voice",
+              "discipline"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "voice": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "read",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "charisma",
+              "leadership",
+              "voice"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard-the-banner",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "pezza-keeper"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 50,
+      "approaches": [
+        {
+          "id": "close",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "loyalty",
+              "reliability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "loyalty": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "team",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "organization",
+              "courage"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "organization": 2
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarterly-accounts",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "treasurer"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 5,
+        "max": 10
+      },
+      "cooldownDays": 90,
+      "approaches": [
+        {
+          "id": "detailed",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "moneyManagement",
+              "organization"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "moneyManagement": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 40
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "summary",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "moneyManagement",
+              "communication"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "communication": 2
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-the-choreo",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "choreo-head"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 8,
+        "max": 14
+      },
+      "cooldownDays": 75,
+      "approaches": [
+        {
+          "id": "bold",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "creativity",
+              "leadership"
+            ],
+            "difficulty": 13
+          },
+          "practice": {
+            "creativity": 4
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 4
+            },
+            {
+              "type": "treasury",
+              "delta": -80
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -160
+            }
+          ]
+        },
+        {
+          "id": "classic",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "craft",
+              "organization"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": -30
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-evening",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "recruitment-head"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 6,
+        "max": 12
+      },
+      "cooldownDays": 100,
+      "approaches": [
+        {
+          "id": "friendly",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "sociability",
+              "charisma"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 60
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -40
+            }
+          ]
+        },
+        {
+          "id": "tour",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "leadership",
+              "communication"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "treasury",
+              "delta": 40
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friendly-fans-visit",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "external-relations-head"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 6,
+        "max": 12
+      },
+      "cooldownDays": 100,
+      "approaches": [
+        {
+          "id": "gift",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "sociability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "negotiation": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": -30
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -30
+            }
+          ]
+        },
+        {
+          "id": "proposal",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "contacts",
+              "charisma"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "contacts": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liaison-meeting",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "institutional-relations-head"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 70,
+      "approaches": [
+        {
+          "id": "firm",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "composure"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "negotiation": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "treasury",
+              "delta": 40
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "soft",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "communication",
+              "discretion"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-a-lawyer",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "legal-head"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 4,
+        "max": 9
+      },
+      "cooldownDays": 100,
+      "approaches": [
+        {
+          "id": "known",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "contacts"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": -60
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -120
+            }
+          ]
+        },
+        {
+          "id": "cheap",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "contacts"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "contacts": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": -20
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-assembly",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "section-head"
+      ],
+      "assigner": "supervisor",
+      "weight": 8,
+      "durationDays": {
+        "min": 3,
+        "max": 7
+      },
+      "cooldownDays": 60,
+      "approaches": [
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "leadership",
+              "communication"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "leadership": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "decide",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "leadership",
+              "charisma"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statement-after-incident",
+      "minLevel": 3,
+      "maxLevel": 3,
+      "roles": [
+        "communications-head"
+      ],
+      "assigner": "leader",
+      "weight": 8,
+      "durationDays": {
+        "min": 1,
+        "max": 3
+      },
+      "cooldownDays": 70,
+      "approaches": [
+        {
+          "id": "dry",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "communication",
+              "discretion"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "discretion": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "explain",
+          "riskHint": "high",
+          "check": {
+            "attributes": [
+              "communication",
+              "composure"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split-the-budget",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "leader",
+      "weight": 6,
+      "durationDays": {
+        "min": 6,
+        "max": 12
+      },
+      "cooldownDays": 120,
+      "approaches": [
+        {
+          "id": "numbers",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "moneyManagement",
+              "organization"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "moneyManagement": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 60
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "consult",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "negotiation",
+              "communication"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "negotiation": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "loading-rota",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "supervisor",
+      "weight": 7,
+      "durationDays": {
+        "min": 2,
+        "max": 5
+      },
+      "cooldownDays": 45,
+      "approaches": [
+        {
+          "id": "rota",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "discipline"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "volunteers",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "leadership",
+              "sociability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "leadership": 2
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "train-an-apprentice",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "supervisor",
+      "weight": 6,
+      "durationDays": {
+        "min": 10,
+        "max": 20
+      },
+      "cooldownDays": 150,
+      "approaches": [
+        {
+          "id": "together",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "leadership",
+              "communication"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "leadership": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "leadership",
+              "discipline"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "discipline": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold-night-on-the-road",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "supervisor",
+      "weight": 5,
+      "durationDays": {
+        "min": 2,
+        "max": 4
+      },
+      "cooldownDays": 60,
+      "approaches": [
+        {
+          "id": "calm",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "composure",
+              "organization"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "composure": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "phone",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "contacts",
+              "negotiation"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "contacts": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

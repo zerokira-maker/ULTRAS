@@ -7,6 +7,7 @@ import membersBalance from './balance/members.json';
 import eventsBalance from './balance/events.json';
 import textBalance from './balance/text.json';
 import ideologyBalance from './balance/ideology.json';
+import groupBalance from './balance/group.json';
 import groups from './world/groups.json';
 import roles from './content/roles.json';
 import textIt from '@/i18n/it.json';
@@ -32,6 +33,7 @@ export const rawGameData: RawGameData = {
     events: eventsBalance,
     text: textBalance,
     ideology: ideologyBalance,
+    group: groupBalance,
   },
   world: {
     leagues,

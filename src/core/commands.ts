@@ -15,6 +15,7 @@ import { INTERRUPT_REASONS } from './interrupts';
 import type { SimContext } from './system';
 import { autosaveFrequencySchema } from '@/data/schemas/balance';
 import { CAREER_COMMAND_HANDLERS, CAREER_COMMAND_SCHEMAS } from '@/sim/career/commands';
+import { GROUP_COMMAND_HANDLERS, GROUP_COMMAND_SCHEMAS } from '@/sim/group/commands';
 import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/commands';
 
 export const markMessageReadSchema = z.object({
@@ -34,6 +35,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   markMessageReadSchema,
   updateSettingsSchema,
   ...CAREER_COMMAND_SCHEMAS,
+  ...GROUP_COMMAND_SCHEMAS,
   ...EVENT_COMMAND_SCHEMAS,
 ]);
 
@@ -66,6 +68,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
     return { ok: true };
   },
   ...CAREER_COMMAND_HANDLERS,
+  ...GROUP_COMMAND_HANDLERS,
   ...EVENT_COMMAND_HANDLERS,
 };
 

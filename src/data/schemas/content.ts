@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { idSchema } from './common';
-import { anyAttributeKeySchema } from './people';
+import { anyAttributeKeySchema, ideologySchema } from './people';
 
 /**
  * Content schemas that are not events/tasks:
@@ -48,6 +48,11 @@ export const roleDefSchema = z.object({
     .object({ base: z.number().int().min(0), perMembers: z.number().int().min(1).nullable() })
     .nullable()
     .default(null),
+  /**
+   * 'group': held inside a group (capacity per group). 'curva': held across the whole
+   * curva (portavoce, capo ultras, sez. 13), voted by the leaders of the curva's groups.
+   */
+  scope: z.enum(['group', 'curva']).default('group'),
   /** One-off cost paid by the protagonist when granted (e.g. membership card). */
   fee: z.number().int().min(0).default(0),
   /** Months in which applications are accepted (empty = always). */
@@ -89,6 +94,8 @@ export const groupsFileSchema = z.object({
         founded: z.number().int().min(1950).max(2026),
         /** Defaults to the club colors. */
         colors: z.tuple([hexColorSchema, hexColorSchema]).optional(),
+        /** Starting orientation of the group (sez. 14.1): axis + intensity 0-100. Mechanic only. */
+        ideology: ideologySchema.optional(),
       }),
     )
     .default([]),

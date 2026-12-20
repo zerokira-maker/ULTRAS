@@ -15,6 +15,7 @@ import { clamp, round1 } from '@/sim/football/math';
 import { shiftIdeology } from '@/sim/ideology/shift';
 import { pushNews } from '@/sim/media/news';
 import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
+import { affiliatedGroup } from './context';
 import { getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import type { Member } from '@/sim/members/types';
@@ -78,9 +79,12 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'money':
       p.personalMoney = round1(p.personalMoney + e.delta);
       return;
-    case 'treasury':
-      world.treasury += e.delta;
+    case 'treasury': {
+      // The protagonist's (affiliated) group cash (Group.treasury, M3).
+      const group = affiliatedGroup(world);
+      if (group) group.treasury = round1(group.treasury + e.delta);
       return;
+    }
     case 'relation': {
       const id = scope.actors[e.actor];
       if (id) changeRelation(world, p.id, id, e.delta);

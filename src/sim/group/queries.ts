@@ -4,6 +4,7 @@ import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
 import { memberLevel, roleDef } from '@/sim/career/roles';
 import { getRelation } from '@/sim/members/relations';
+import type { Member, Protagonist } from '@/sim/members/types';
 import type { Group } from './types';
 
 export function getGroup(world: World, id: string): Group {
@@ -65,4 +66,56 @@ export function bestContact(world: World, group: Group, withId: string): string 
     }
   }
   return best;
+}
+
+/* ---------------------------------------------------------------- M3 helpers */
+
+/**
+ * Influence of a member in his group (factions, group ideology, ballots), balance group.influence:
+ *   (respect + 1) * (1 + levelWeight * level) * (historic ? historicFactor : 1)
+ */
+export function memberInfluence(data: GameData, m: Member): number {
+  const cfg = data.balance.group.influence;
+  return (
+    (m.status.respect + 1) *
+    (1 + cfg.levelWeight * memberLevel(data, m)) *
+    (m.historic ? cfg.historicFactor : 1)
+  );
+}
+
+/** Groups still active (not dissolved) with Member records, in world order. */
+export function activeGroups(world: World): Group[] {
+  return Object.values(world.groups).filter((g) => g.dissolvedOn === null);
+}
+
+/** The group the protagonist belongs to, or frequents at level 0 (career.affiliatedGroupId). */
+export function protagonistGroupId(world: World): string | null {
+  const p = world.members[world.protagonistId] as Protagonist | undefined;
+  if (!p) return null;
+  return p.groupId ?? p.career.affiliatedGroupId;
+}
+
+/** Decision A: detailed member cap (protagonist's group vs other groups of the curva). */
+export function detailedCap(world: World, data: GameData, group: Group): number {
+  const caps = data.balance.group.size.maxDetailedMembers;
+  return protagonistGroupId(world) === group.id ? caps.protagonistGroup : caps.otherGroups;
+}
+
+/** Active members of a group (Member records present). */
+export function groupMembers(world: World, group: Group): Member[] {
+  const out: Member[] = [];
+  for (const id of group.memberIds) {
+    const m = world.members[id];
+    if (m) out.push(m);
+  }
+  return out;
+}
+
+/**
+ * Treasury shown to the protagonist (top bar, monthly report, events): the cash of
+ * his group, or of the group he frequents at level 0. 0 without a group.
+ */
+export function protagonistTreasury(world: World): number {
+  const id = protagonistGroupId(world);
+  return id ? (world.groups[id]?.treasury ?? 0) : 0;
 }

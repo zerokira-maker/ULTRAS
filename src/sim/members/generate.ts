@@ -13,8 +13,10 @@ import {
   type AttributeKey,
   type Gender,
   type HiddenKey,
+  type Ideology,
 } from '@/data/schemas/people';
 import { clamp, normal } from '@/sim/football/math';
+import { positionAxis } from '@/sim/ideology/math';
 import { ATTRIBUTE_MAX, ATTRIBUTE_MIN } from './growth';
 import type { Member } from './types';
 
@@ -66,9 +68,36 @@ export interface NpcOptions {
   city: string;
   joinedOn: GameDate;
   yearsInGroup: number;
+  /** Exact ideology (recruitment). Wins over ideologyLean. */
+  ideology?: Ideology;
+  /**
+   * Group lean for generation: position -2..2 and intensity; the member is drawn
+   * around it (balance ideology.members). Default: apolitical, defaultIntensity.
+   */
+  ideologyLean?: { position: number; intensity: number };
+  /** Overrides balance members.ageByLevel. */
+  ageRange?: { min: number; max: number };
 }
 
-/** Generates an NPC member and stores it in world.members (relations empty). */
+/** Starting attachment to the group (balance members.attachment). */
+export function initialAttachment(data: GameData, loyalty: number): number {
+  const cfg = data.balance.members.attachment;
+  return Math.round(clamp(cfg.base + loyalty * cfg.fromLoyalty, 0, 100));
+}
+
+/** Ideology drawn around a lean (symmetric noise). */
+export function drawIdeology(
+  data: GameData,
+  rng: Rng,
+  lean: { position: number; intensity: number },
+): Ideology {
+  const cfg = data.balance.ideology.members;
+  const position = normal(rng, lean.position, cfg.positionStdev);
+  const intensity = Math.round(clamp(normal(rng, lean.intensity, cfg.intensityStdev), 0, 100));
+  return { axis: positionAxis(position), intensity };
+}
+
+/** Generates an NPC member and stores it in world.members (no relations). Does NOT add it to the group: callers do. */
 export function generateNpcMember(world: World, data: GameData, rng: Rng, opts: NpcOptions): Member {
   const cfg = data.balance.members;
   const defs = data.content.roles.roles;
@@ -76,7 +105,7 @@ export function generateNpcMember(world: World, data: GameData, rng: Rng, opts: 
   const level = roleDefs.reduce((max, r) => Math.max(max, r.level), 0);
   const keys = roleDefs.flatMap((r) => r.keyAttributes);
   const gender: Gender = rng.chance(cfg.femaleShare) ? 'f' : 'm';
-  const ageRange = cfg.ageByLevel[level] ?? { min: 18, max: 40 };
+  const ageRange = opts.ageRange ?? cfg.ageByLevel[level] ?? { min: 18, max: 40 };
   const mean = cfg.attributes.mean + cfg.attributes.levelBonus * level;
   const bonus = { keys, amount: cfg.attributes.roleKeyBonus };
   const member: Member = {
@@ -98,15 +127,28 @@ export function generateNpcMember(world: World, data: GameData, rng: Rng, opts: 
       condition: 100,
       injuryUntil: null,
       daspo: null,
+      attachment: 0,
     },
     groupId: opts.groupId,
     roles: [...opts.roles],
     joinedOn: opts.joinedOn,
     yearsInGroup: opts.yearsInGroup,
     attendance: { home: 0, away: 0, career: 0, season: { home: 0, away: 0 } },
-    relations: {},
     factionId: null,
+    ideology: { axis: 'apolitical', intensity: 0 },
+    ideologyDrift: 0,
+    life: { married: false, children: 0, workAway: false, illUntil: null },
+    historic: false,
+    leftOn: null,
   };
+  member.status.attachment = initialAttachment(data, member.attributes.loyalty);
+  member.ideology = opts.ideology
+    ? { ...opts.ideology }
+    : drawIdeology(
+        data,
+        rng,
+        opts.ideologyLean ?? { position: 0, intensity: data.balance.ideology.members.defaultIntensity },
+      );
   world.members[member.id] = member;
   return member;
 }

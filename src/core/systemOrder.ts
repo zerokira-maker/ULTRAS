@@ -10,15 +10,24 @@
  *   weather -> politics -> football -> club -> members -> group -> curva -> rivals
  *   -> ideology -> trips -> clashes -> law -> economy -> media -> career -> events
  * career runs before events so that events see the day's attendance, tasks and results.
+ * M3: football -> members -> group -> curva -> ideology -> economy -> career -> events.
  */
 import type { SimSystem } from './system';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
 import { footballSystem } from '@/sim/football/system';
 import { careerSystem } from '@/sim/career/system';
 import { eventsSystem } from '@/sim/events/system';
+import { membersSystem } from '@/sim/members/system';
+import { groupSystem } from '@/sim/group/system';
+import { curvaSystem } from '@/sim/curva/system';
+import { ideologySystem } from '@/sim/ideology/system';
 
 export const SYSTEM_ORDER: readonly SimSystem[] = [
   footballSystem,
+  membersSystem,
+  groupSystem,
+  curvaSystem,
+  ideologySystem,
   monthlyReportSystem,
   careerSystem,
   eventsSystem,

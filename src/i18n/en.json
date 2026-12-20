@@ -10,7 +10,7 @@
   "inbox": {
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
-      "body": "Month closed: the treasury holds €{treasury}."
+      "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}."
     },
     "title": "Inbox",
     "empty": "No messages.",
@@ -71,7 +71,8 @@
         "body": {
           "requirements": "Your application as $t(role.{roleId}.name) was not considered: you do not meet the requirements.",
           "score": "Not this time: the $t(role.{roleId}.name) role is not for you yet.",
-          "outscored": "The $t(role.{roleId}.name) role went to {rival}."
+          "outscored": "The $t(role.{roleId}.name) role went to {rival}.",
+          "vote": "The vote did not go your way: the $t(role.{roleId}.name) role stays open."
         }
       },
       "roleGranted": {
@@ -84,6 +85,40 @@
           "unavailable": "You were in no condition to go to the stadium.",
           "money": "You did not have the {cost} € for the ticket."
         }
+      },
+      "proposal": {
+        "title": "Role proposal",
+        "body": "{proposer} puts you forward as $t(role.{roleId}.name) of {group}.",
+        "bodyAnonymous": "In {group} your name comes up for $t(role.{roleId}.name)."
+      },
+      "demoted": {
+        "title": "Role lost",
+        "body": "You are no longer $t(role.{roleId}.name) of {group}."
+      },
+      "expelled": {
+        "title": "Out of the group",
+        "body": "The board of {group} has decided: you are out."
+      }
+    },
+    "group": {
+      "motion": {
+        "approved": {
+          "title": "Motion approved",
+          "body": "The proposal to appoint {member} as $t(role.{roleId}.name) in {group} has passed."
+        },
+        "rejected": {
+          "title": "Motion rejected",
+          "body": "The proposal to appoint {member} as $t(role.{roleId}.name) in {group} did not get the votes."
+        }
+      },
+      "splitOffer": {
+        "title": "Split",
+        "body": "Part of {group} is leaving to found {newGroup}. They want you with them.",
+        "bodyLeader": "Your people in {group} are ready to leave. They are waiting for you."
+      },
+      "assembly": {
+        "title": "End of season assembly",
+        "body": "{group} held its assembly. {leader} leads the group."
       }
     }
   },
@@ -181,7 +216,12 @@
       "unknownOccupation": "Invalid occupation.",
       "occupationAge": "Occupation not compatible with the age.",
       "slotsFull": "You already hold a primary and a secondary role: give one up first.",
-      "cannotResign": "You cannot give up this role."
+      "cannotResign": "You cannot give up this role.",
+      "noProposal": "The proposal is no longer valid.",
+      "expelled": "That group expelled you.",
+      "alreadyMember": "You are a card holder: you cannot switch group.",
+      "unknownGroup": "This group is not in the curva.",
+      "sameGroup": "You already frequent this group."
     },
     "events": {
       "decisionNotFound": "Decision not found.",
@@ -193,7 +233,19 @@
       "unknown": "Person not found."
     },
     "group": {
-      "unknown": "Group not found."
+      "unknown": "Group not found.",
+      "pushCooldown": "The group line just changed: it takes time.",
+      "noSplitOffer": "No pending split offer.",
+      "notMember": "You are not part of this group.",
+      "level": "Your role is not high enough for that.",
+      "unknownRole": "Unknown role.",
+      "roleNotAssignable": "This role cannot be assigned this way.",
+      "unknownMember": "Not a valid member for this action.",
+      "notEligible": "They do not meet the requirements for that role.",
+      "noVacancy": "There are no free places.",
+      "motionCooldown": "You have just put forward a motion.",
+      "targetTooHigh": "You cannot do that to someone of your own rank or higher.",
+      "nothingToDemote": "They have no role to take away."
     }
   },
   "common": {
@@ -220,6 +272,9 @@
     "profile": "Profile",
     "career": "Career",
     "group": "Group",
+    "members": "Members",
+    "orgchart": "Org chart",
+    "curva": "Curva",
     "news": "News"
   },
   "start": {
@@ -525,124 +580,147 @@
   "role": {
     "occasional-fan": {
       "name": "Occasional fan",
-      "description": "Vai allo stadio quando capita: una partita sì, tre no. Nessuno ti conosce e nessuno ti deve niente. È il punto da cui parte chiunque."
+      "description": "You go to the stadium when it happens: one match yes, three no. Nobody knows you and nobody owes you anything. It is the point everybody starts from."
     },
     "season-ticket-holder": {
       "name": "Season ticket holder",
-      "description": "Hai l'abbonamento e ci sei a ogni partita in casa. La passione si misura in presenze, e le tue cominciano a vedersi anche da chi sta in curva."
+      "description": "You hold the season ticket and you are there at every home match. Passion is measured in attendances, and yours are starting to be noticed even by those in the curva."
     },
     "curva-fan": {
       "name": "Curva regular",
-      "description": "Stai in curva, canti, conosci i cori. Non hai una tessera, ma la voce è la tua carta d'ingresso: chi ti sta accanto ti riconosce."
+      "description": "You stand in the curva, you sing, you know the chants. You have no card, but your voice is your way in: those next to you recognise you."
     },
     "sympathizer": {
       "name": "Sympathizer",
-      "description": "Frequenti la sede e conosci le persone del gruppo. Non sei dentro, ma non sei più un estraneo: fiducia e lealtà si guadagnano così, un passaggio alla volta."
+      "description": "You go to the hub and know the people of the group. You are not inside, but you are no longer a stranger: trust and loyalty are earned like this, one step at a time."
     },
     "card-holder": {
       "name": "Card holder",
-      "description": "Hai la tessera del gruppo. Sei un membro a tutti gli effetti: ricevi compiti dai responsabili e rispondi del tuo comportamento in curva e fuori."
+      "description": "You hold the group's card. You are a full member: you receive tasks from the heads and answer for your behaviour in the curva and outside it."
     },
     "active-member": {
       "name": "Active member",
-      "description": "Ci sei sempre: partite, sede, trasferte, lavori. Il gruppo sa di poter contare su di te e comincia a considerarti per ruoli più impegnativi."
+      "description": "You are always there: matches, hub, away trips, jobs. The group knows it can count on you and is beginning to consider you for more demanding roles."
     },
     "flag-waver": {
       "name": "Flag waver",
-      "description": "Sei tra quelli che portano le bandiere in curva. Servono braccia, fiato e tempi giusti: una sbandierata riuscita si vede da tutto lo stadio."
+      "description": "You are among those who carry the flags in the curva. Arms, breath and the right timing are needed: a well-done wave is seen from the whole stadium."
     },
     "drummer": {
       "name": "Drummer",
-      "description": "Il ritmo della curva passa da te. Tieni il tempo per novanta minuti e il tamburo è più pesante di quanto sembri: senza di te, i cori si spengono."
+      "description": "The rhythm of the curva goes through you. You keep the beat for ninety minutes and the drum is heavier than it looks: without you, the chants die out."
     },
     "banner-keeper": {
       "name": "Banner crew",
-      "description": "Monti, custodisci e riporti a casa gli striscioni. Arrivi prima di tutti e te ne vai per ultimo. Un telo perso o rovinato lo paghi tu, in rispetto."
+      "description": "You put up, look after and bring home the banners. You arrive before everybody and leave last. A cloth lost or damaged is paid for by you, in respect."
     },
     "banner-painter": {
       "name": "Banner painter",
-      "description": "Dipingi striscioni e pezze per il gruppo. Mano ferma, occhio per le proporzioni e pazienza per le notti sopra un telo: il tuo lavoro finisce davanti a tutto lo stadio."
+      "description": "You paint banners and flags for the group. A steady hand, an eye for proportion and patience for nights over a cloth: your work ends up in front of the whole stadium."
     },
     "materials-keeper": {
       "name": "Materials keeper",
-      "description": "Tieni il magazzino in ordine: aste, bandiere, vernici, teloni. Sai sempre cosa c'è e dove sta. Quando manca qualcosa, la prima domanda è per te."
+      "description": "You keep the store in order: poles, flags, paint, tarpaulins. You always know what there is and where it is. When something is missing, the first question is for you."
     },
     "propaganda": {
       "name": "Propaganda",
-      "description": "Volantini, adesivi, manifesti: porti il nome del gruppo in giro per la città. Serve faccia tosta con prudenza: farsi notare senza farsi segnare."
+      "description": "Leaflets, stickers, posters: you carry the group's name around the city. It takes nerve with caution: getting noticed without getting marked."
     },
     "photographer": {
       "name": "Photographer / videomaker",
-      "description": "Documenti il tifo con foto e video. Il tuo archivio è la memoria del gruppo e una parte della sua immagine: cosa si vede, e cosa no, lo decidi tu."
+      "description": "You document the support with photos and video. Your archive is the memory of the group and part of its image: what is shown, and what is not, is for you to decide."
     },
     "social-media-manager": {
-      "name": "Social media manager"
+      "name": "Social media manager",
+      "description": "You run the group's channel. A badly worded text or a wrong photo travels faster than any denial: the difference between a statement and trouble is your tone."
     },
     "merchandising": {
-      "name": "Merchandising"
+      "name": "Merchandising",
+      "description": "Scarves, sweatshirts, stickers: you decide what is produced, how much and at what price. The margin pays for the coaches, and a wrong order sits in the store for years."
     },
     "tickets-officer": {
-      "name": "Tickets and cards"
+      "name": "Tickets and cards",
+      "description": "You collect the names, check the cards, close the blocks with the clubs. A mistake on the sheet means people left outside the gate, and they remember it."
     },
     "trip-organizer": {
-      "name": "Away trips organizer"
+      "name": "Away trips organizer",
+      "description": "Coaches, trains, stops, schedules. A successful trip is one nobody talks about on Monday: your job is to make it go unnoticed, and to make it cost as little as possible."
     },
     "hq-manager": {
-      "name": "Headquarters manager"
+      "name": "Headquarters manager",
+      "description": "The hub is yours: keys, cleaning, bills, bar. The mood of those who spend their evenings there depends on how it is kept, and so does what is said outside the door."
     },
     "security-team": {
-      "name": "Security team"
+      "name": "Security team",
+      "description": "You keep the group in order from within: vehicles, meeting points, stops. You are there so that intervening is not needed. Whoever looks at you must understand you have already decided what to do."
     },
     "choreo-officer": {
-      "name": "Choreography crew"
+      "name": "Choreography crew",
+      "description": "You prepare the choreographies: sketches, quantities, teams, timing. It is months of work for ten seconds of visual impact, and your name will not be written on it."
     },
     "sector-chant-leader": {
-      "name": "Sector chant leader"
+      "name": "Sector chant leader",
+      "description": "You hold the second megaphone: you lead your section when the main chant leader is not enough. It takes a voice that does not break and the judgement to know when to switch."
     },
     "pezza-keeper": {
-      "name": "Keeper of the banner"
+      "name": "Keeper of the banner",
+      "description": "The banner is the group's most important object and you guard it. Where it goes, who touches it, who carries it: losing it is not an accident, it is a dishonour that lasts for ever."
     },
     "treasurer": {
-      "name": "Treasurer"
+      "name": "Treasurer",
+      "description": "You manage the till: income, expenses, dues, statements. Everyone owes you trust, and everyone would like to know where each euro goes. Your honesty is not visible until something goes missing."
     },
     "choreo-head": {
-      "name": "Head of choreographies"
+      "name": "Head of choreographies",
+      "description": "You design and approve the choreographies. You decide what is done, with whom and at what cost. A wrong idea costs hundreds of euros; a right one, a year of stories."
     },
     "recruitment-head": {
-      "name": "Head of recruitment"
+      "name": "Head of recruitment",
+      "description": "You look after new arrivals: young ones, sympathisers, new members. You choose whom to introduce, whom to follow and whom to let go. The group in ten years depends on how you work today."
     },
     "external-relations-head": {
-      "name": "Head of external relations"
+      "name": "Head of external relations",
+      "description": "Twinnings, friendships, rivalries: you maintain relations with other fanbases. A well-given handshake opens doors for years; one word too many closes them in an evening."
     },
     "institutional-relations-head": {
-      "name": "Head of institutional relations"
+      "name": "Head of institutional relations",
+      "description": "You talk to the club, to the liaison, to the police. You make it clear that the group has reasons and not only demands. Your job is not to be noticed more than necessary."
     },
     "legal-head": {
-      "name": "Head of legal affairs"
+      "name": "Head of legal affairs",
+      "description": "Legal fund, lawyers, hearings. They look for you at the worst hours and for things nobody wants to tell. You know a good lawyer costs, and a bad one costs more."
     },
     "section-head": {
-      "name": "Section leader"
+      "name": "Section leader",
+      "description": "You lead a section, made of neighbourhoods or towns. You represent the group where the group is not, and you represent your people where the board does not reach. Two loyalties, one head."
     },
     "communications-head": {
-      "name": "Head of communications"
+      "name": "Head of communications",
+      "description": "Statements, dealings with journalists, replies to news. You know that nearly everything must be said in a few lines, and that much, quite simply, must not be said."
     },
     "board-member": {
-      "name": "Board member"
+      "name": "Board member",
+      "description": "You sit on the board and you vote. The group's decisions pass through you, and many remember every vote. You are no longer just someone who works: you are someone who answers."
     },
     "chief-chant-leader": {
-      "name": "Chief chant leader"
+      "name": "Chief chant leader",
+      "description": "You lead the chants of the whole section. Ninety minutes of voice, timing and glances: you know when to push and when to let the others sing. If you get it wrong, the whole stadium notices."
     },
     "vice-leader": {
-      "name": "Deputy leader"
+      "name": "Deputy leader",
+      "description": "You stand in for the leader and keep the daily running going: the hub, the accounts, the quarrels. You carry all the weight of leadership and none of the recognition, and for that reason you know more than anybody."
     },
     "group-leader": {
-      "name": "Group leader"
+      "name": "Group leader",
+      "description": "You lead the group. Every choice, from the trip to the line with the club, bears your name. You can decide almost everything; what you cannot do is make a mistake without someone remembering it."
     },
     "curva-spokesperson": {
-      "name": "Curva spokesperson"
+      "name": "Curva spokesperson",
+      "description": "You represent all the groups of the curva with the club and with the police. You command nobody, but you speak for all: you need the consent of those who do not love you and the patience of those in no hurry."
     },
     "capo-ultras": {
-      "name": "Capo ultras"
+      "name": "Capo ultras",
+      "description": "The recognised reference point of the whole curva. No office gave it to you: the years and the away trips did. A word from you is enough to stop a clash or to start one, and you know it."
     }
   },
   "attribute": {
@@ -714,6 +792,405 @@
       "ignored": {
         "title": "Task not done",
         "body": "The task was not done. {supervisor} did not take it well."
+      }
+    },
+    "plan-derby-posts": {
+      "title": "The posting calendar",
+      "body": {
+        "v1": "{supervisor} asks you to prepare the channel content for the week of the big match: archive photos, a couple of statements, the meeting-point schedule. Due by {due}.",
+        "v2": "By {due} the editorial plan of the group channel is needed for the lead-up week. {supervisor} wants no surprises: a sober tone and no photos with recognisable faces."
+      },
+      "approach": {
+        "sober": "Sober tone, information only",
+        "lively": "Livelier, more engaging content"
+      },
+      "success": {
+        "title": "A tidy channel",
+        "body": "The channel is updated every evening and engagement grows. {supervisor} mentions it at the meeting without naming names, which is already a compliment."
+      },
+      "failure": {
+        "title": "One post too many",
+        "body": "One of the pieces is misread and someone flags it. {supervisor} asks you to review everything before posting."
+      }
+    },
+    "merch-restock": {
+      "title": "Scarves to reorder",
+      "body": {
+        "v1": "The scarves in stock are almost gone and the next home match is soon. {supervisor} wants an order placed with the supplier by {due}, without exceeding the budget.",
+        "v2": "The stock of items for sale is nearly empty. {supervisor} asks you to choose the supplier and close the order by {due}: small quantities, but well calculated."
+      },
+      "approach": {
+        "bargain": "Haggle on price with the usual supplier",
+        "small": "Order little stock at full price"
+      },
+      "success": {
+        "title": "Order closed",
+        "body": "The goods arrive early and at a price that leaves a margin. {supervisor} records the figures and closes the notebook looking satisfied."
+      },
+      "failure": {
+        "title": "Too little, too late",
+        "body": "The goods arrive after the match and half the sizes are wrong. The cost is not recovered and {supervisor} points it out."
+      }
+    },
+    "away-ticket-block": {
+      "title": "The ticket block",
+      "body": {
+        "v1": "For the away trip at the end of the month, a block of tickets in the away section has to be booked. {supervisor} asks you to collect the sign-ups and close with the host club by {due}.",
+        "v2": "An away trip is coming up with high demand and limited seats. By {due} you need to collect names, check cards and request the block. {supervisor} reminds you that a mistake on names means people left outside."
+      },
+      "approach": {
+        "list": "Collect names one by one",
+        "contacts": "Lean on your contacts at the club"
+      },
+      "success": {
+        "title": "Everybody in",
+        "body": "The block arrives complete and in adjacent seats. Those travelling know a day in advance, with no last-minute calls. {supervisor} thanks you in their own way."
+      },
+      "failure": {
+        "title": "Four left outside",
+        "body": "A mistake on two names and a missed deadline: four people are left without a ticket. Some stop greeting you."
+      }
+    },
+    "book-the-coaches": {
+      "title": "Two coaches for a long trip",
+      "body": {
+        "v1": "This month's trip is far away and many are going. {supervisor} wants two coaches booked, with departure time and meeting point communicated by {due}.",
+        "v2": "Two vehicles are needed for the longest trip of the season. By {due} you must find the company, set the stops and get the programme to those travelling. {supervisor} wants no improvising."
+      },
+      "approach": {
+        "usual": "Go to the usual company",
+        "compare": "Ask for three quotes and pick the best"
+      },
+      "success": {
+        "title": "Leaving on time",
+        "body": "Both coaches are at the meeting point at the right time. Nobody fights over seats, and for once the departure is the least complicated part of the day."
+      },
+      "failure": {
+        "title": "An hour late",
+        "body": "The second coach arrives an hour late and the schedule collapses. {supervisor} defends the group to others, and you afterwards."
+      }
+    },
+    "hub-boiler": {
+      "title": "The hub boiler",
+      "body": {
+        "v1": "With winter coming, the hub boiler leaks and shuts off halfway through the evening. {supervisor} tasks you with fixing it by {due}, spending as little as possible from the till.",
+        "v2": "It is cold at the hub and meetings are held with coats on. {supervisor} asks you to find someone to fix the boiler by {due}: the technician's quote is too high."
+      },
+      "approach": {
+        "friend": "Ask a plumber friend",
+        "technician": "Pay the technician"
+      },
+      "success": {
+        "title": "Heat is back",
+        "body": "The hub warms up in twenty minutes. For a while nobody talks about anything else, and {supervisor} admits that with the cold, some meetings were getting shorter."
+      },
+      "failure": {
+        "title": "Worse than before",
+        "body": "The repair does not hold: the boiler stops again and for another week people sit in the cold. The bill, meanwhile, has arrived."
+      }
+    },
+    "order-on-the-trip": {
+      "title": "Order on the coach",
+      "body": {
+        "v1": "On the next away trip {supervisor} wants you in charge of the coach: no drinking out of control, no contact with other groups at stops, everyone present at departure. You answer for it by {due}.",
+        "v2": "The trip is to a place that causes trouble. {supervisor} entrusts you with the internal order on the vehicle: clear rules before boarding, and eyes open at every stop. Answer by {due}."
+      },
+      "approach": {
+        "rules": "Set clear rules before leaving",
+        "presence": "Stay among them and keep the tone low"
+      },
+      "success": {
+        "title": "A trouble-free trip",
+        "body": "You leave and come back without incident. At the stops nobody wanders off and the coach departs on time. {supervisor} says nothing: it is the most one can ask."
+      },
+      "failure": {
+        "title": "A bad stop",
+        "body": "At a stop two people wander off and come back with a police check on them. Nothing serious happens, but attention on the coach rises."
+      }
+    },
+    "cardboard-sheets": {
+      "title": "Cardboard sheets for the section",
+      "body": {
+        "v1": "For Sunday's choreography hundreds of sheets of cardboard must be handed out in order across the seats. {supervisor} asks you to organise the distribution and to run a check before the gates open. Deadline: {due}.",
+        "v2": "The design is ready, but everything depends on who puts the right sheet in the right place. {supervisor} wants the seating map and distribution teams by {due}."
+      },
+      "approach": {
+        "map": "Draw up the seat map and teams",
+        "rehearse": "Run a rehearsal the night before at the hub"
+      },
+      "success": {
+        "title": "The design shows",
+        "body": "From the stands the figure reads whole: no gaps, no wrong colours. From the opposite side someone applauds, and they are not from your section."
+      },
+      "failure": {
+        "title": "Wrong colours",
+        "body": "A whole row is covered with the wrong colour and the design shows halfway. Nobody blames you out loud, but your name goes around."
+      }
+    },
+    "second-megaphone": {
+      "title": "The second megaphone",
+      "body": {
+        "v1": "On Sunday the main chant leader will be away for work and {supervisor} entrusts you with the section. Voice and timing are needed: you must not leave the setlist for more than one chant. It is decided by {due}.",
+        "v2": "It is your turn to lead the section for ninety minutes. {supervisor} hands you the setlist and the megaphone: \"Don't try to play the soloist, sing with them.\" Answer at the match on {due}."
+      },
+      "approach": {
+        "setlist": "Follow the setlist to the letter",
+        "read": "Read the match and change chants as needed"
+      },
+      "success": {
+        "title": "The section follows",
+        "body": "After ten minutes the section sings in time and without turning to look for the usual chant leader. At the exit, a couple of old hands slap your shoulder."
+      },
+      "failure": {
+        "title": "Voice gone",
+        "body": "Around the seventieth minute your voice gives out and the section falls apart. Someone picks up the chant alone. It is not a tragedy, but everyone saw."
+      }
+    },
+    "guard-the-banner": {
+      "title": "The banner away from home",
+      "body": {
+        "v1": "The next trip is to a place where the historic banner has been contested in the past. {supervisor} reminds you that guarding it is your duty: where it stays, who carries it and when it is taken down are for you to decide by {due}.",
+        "v2": "For the away match {supervisor} summons you: the banner travels, and travels with you. A cloth with that history is not lost, not forgotten and not left with anyone. Plan ready by {due}."
+      },
+      "approach": {
+        "close": "Keep it always within reach",
+        "team": "Place two trusted people beside it"
+      },
+      "success": {
+        "title": "Home intact",
+        "body": "The banner returns home folded in its bag, smelling as usual of smoke and paint. Nobody needed to say anything to you, and that is how thanks are given here."
+      },
+      "failure": {
+        "title": "A bad moment",
+        "body": "On the way back a corner of the cloth is torn and the banner came a step from remaining in other hands. It did not happen, but {supervisor} will remind you for a long time."
+      }
+    },
+    "quarterly-accounts": {
+      "title": "The quarterly accounts",
+      "body": {
+        "v1": "{supervisor} asks for a clear statement of income and expenses for the last quarter by {due}, to bring to the meeting: dues, bar, merchandising, transport. Whoever wants to ask questions will have the material to do so.",
+        "v2": "The end-of-quarter meeting is approaching and {supervisor} wants to know how much is in the till and where the money has gone. The statement is due by {due}, with receipts attached."
+      },
+      "approach": {
+        "detailed": "Present a line-by-line statement",
+        "summary": "Present only a summary"
+      },
+      "success": {
+        "title": "Books in order",
+        "body": "The figures add up and questions at the meeting are few. {supervisor} closes the item with a sentence of approval that among us is worth a medal."
+      },
+      "failure": {
+        "title": "Too many questions",
+        "body": "The statement has gaps and three emerge at the meeting. {supervisor} does not accuse you, but asks that next time all the receipts be there."
+      }
+    },
+    "design-the-choreo": {
+      "title": "The design for the big match",
+      "body": {
+        "v1": "{supervisor} wants a choreography for the most important match of the year. You have until {due} to deliver a sketch, the costs and the list of people needed. It is assessed by the board.",
+        "v2": "The end-of-season choreography project is yours. The theme is free, but it needs to hold up on television and from below. {supervisor} awaits the sketch by {due}."
+      },
+      "approach": {
+        "bold": "An ambitious, multi-layer project",
+        "classic": "A simple, safe design"
+      },
+      "success": {
+        "title": "Approved unanimously",
+        "body": "The sketch goes around the board and comes back with no corrections. Someone calls it \"the best thing we have done in years\". Now it has to be built."
+      },
+      "failure": {
+        "title": "Back to the drawing board",
+        "body": "The board is cold: too costly, too hard to put up. {supervisor} asks you to start over and gives you another ten days."
+      }
+    },
+    "open-evening": {
+      "title": "An evening for the new ones",
+      "body": {
+        "v1": "{supervisor} tasks you with organising a presentation evening for those who wish to get closer to the group: programme, who speaks, who cooks. The aim is that at least ten new ones return the following week. Date: {due}.",
+        "v2": "Young blood is lacking and {supervisor} wants an open evening at the hub on {due}. An invitation, a table, someone to tell how the curva is built. No sermons."
+      },
+      "approach": {
+        "friendly": "An informal evening with food and music",
+        "tour": "A tour of the hub and the curva with the elders"
+      },
+      "success": {
+        "title": "New faces",
+        "body": "Thirty turn up and half return the following week. {supervisor} looks at the full room and says only: \"Now they have to stay.\""
+      },
+      "failure": {
+        "title": "Empty room",
+        "body": "Eight turn up, nearly all friends of somebody. People eat and talk, but nobody seems keen to see you again. A job to redo with more preparation."
+      }
+    },
+    "friendly-fans-visit": {
+      "title": "A visit to friends",
+      "body": {
+        "v1": "{supervisor} sends you to represent the group at a friendly fanbase, on the occasion of one of their anniversaries. You know what is expected: a handshake, a gift and respect for the forms. By {due}.",
+        "v2": "Relations with a friendly fanbase have cooled and someone needs to go in person. {supervisor} entrusts you with the visit: keep them warm, without making promises the group cannot keep. Date: {due}."
+      },
+      "approach": {
+        "gift": "Bring a gift and listen",
+        "proposal": "Put forward a proposal for a joint initiative"
+      },
+      "success": {
+        "title": "Warmer relations",
+        "body": "They welcome you with a long dinner and a couple of toasts. On the way back you carry a promise of reciprocation and some useful phone numbers."
+      },
+      "failure": {
+        "title": "A misplaced remark",
+        "body": "A joke about their last derby is taken the wrong way. You stay for dinner, but the tone is that of occasions best forgotten."
+      }
+    },
+    "liaison-meeting": {
+      "title": "With the club liaison",
+      "body": {
+        "v1": "{supervisor} tasks you with meeting the club liaison: the group wants more room for material in the curva and permission for a large banner. A delicate subject, with little leeway. By {due}.",
+        "v2": "Two things need to be discussed with the club: the storage under the section and the entry times for putting up banners. {supervisor} asks you to go yourself, by {due}, calmly and without ultimatums."
+      },
+      "approach": {
+        "firm": "Ask firmly, listing the points",
+        "soft": "Talk about cooperation and buy time"
+      },
+      "success": {
+        "title": "A door ajar",
+        "body": "The liaison grants an extra hour for the set-up and defers the banner to a later decision. It is not a yes, but it is more than you hoped for."
+      },
+      "failure": {
+        "title": "A flat refusal",
+        "body": "The liaison closes the discussion in ten minutes. \"It is not the time.\" You leave with nothing, and the sense of having spoken to a wall."
+      }
+    },
+    "find-a-lawyer": {
+      "title": "A lawyer for a member",
+      "body": {
+        "v1": "A member has received a summons and cannot afford a lawyer. {supervisor} entrusts you with finding a reliable lawyer by {due}, bearing in mind the limits of the legal fund.",
+        "v2": "A notice has arrived for a member of the group and a defence is needed. {supervisor} asks you to find a competent lawyer at an acceptable price, by {due}. Timing matters."
+      },
+      "approach": {
+        "known": "Go to the practice they already trust",
+        "cheap": "Look for a younger, cheaper lawyer"
+      },
+      "success": {
+        "title": "Defence found",
+        "body": "The lawyer takes the case with a reasonable advance. The member thanks you in person and does not hide the relief."
+      },
+      "failure": {
+        "title": "A disappointing outcome",
+        "body": "The lawyer turns out less capable than expected and the case gets complicated. The bill rises and {supervisor} asks you to account for the choice."
+      }
+    },
+    "section-assembly": {
+      "title": "The section assembly",
+      "body": {
+        "v1": "There is tension in your section: two fronts have divided over how to take part in away trips. {supervisor} asks you to call the assembly and bring a shared proposal by {due}.",
+        "v2": "The section looks to you for a decision and not everyone agrees. {supervisor} wants an orderly assembly and a clear result by {due}. Whoever shouts loudest must not count more than the rest."
+      },
+      "approach": {
+        "listen": "Let everybody speak before proposing",
+        "decide": "Present your proposal at once and put it to the vote"
+      },
+      "success": {
+        "title": "A common line",
+        "body": "The proposal passes with few against. Someone grumbles on the way out, but everyone knows that after an orderly vote it is harder to complain."
+      },
+      "failure": {
+        "title": "The assembly splits",
+        "body": "The discussion degenerates and the meeting closes with two proposals and no decision. {supervisor} has to step in personally."
+      }
+    },
+    "statement-after-incident": {
+      "title": "A statement within the day",
+      "body": {
+        "v1": "After last Sunday's events, the newspapers are asking for a position from the group. {supervisor} asks you to write a statement by {due}: short, without accusations and without admissions that are not needed.",
+        "v2": "The phone has been ringing since this morning and the reporters want a statement. {supervisor} leaves the text to you: a few lines, by {due}, without names and without tones that could be used against the group."
+      },
+      "approach": {
+        "dry": "A dry three-line text",
+        "explain": "A longer text explaining the reasons"
+      },
+      "success": {
+        "title": "The text holds",
+        "body": "The statement goes out without changes and is picked up almost in full. No controversy afterwards: for once, the silence after the words was the best part."
+      },
+      "failure": {
+        "title": "One sentence too many",
+        "body": "An ambiguous sentence is isolated and amplified. {supervisor} asks you to correct it, and the correction ends up louder than the text."
+      }
+    },
+    "split-the-budget": {
+      "title": "The budget to split",
+      "body": {
+        "v1": "{supervisor} gives you the task of proposing how to split the season's budget between trips, choreographies and material. Everybody would like more. Proposal by {due}.",
+        "v2": "For the meeting on {due} a distribution of funds among departments is needed. {supervisor} left no doubt: nobody must feel left out, and the till cannot go under."
+      },
+      "approach": {
+        "numbers": "Start from last year's figures",
+        "consult": "Consult each department head first"
+      },
+      "success": {
+        "title": "A split accepted",
+        "body": "Nobody gets everything, but nobody is left with nothing. {supervisor} reads the table and says that at least there is no quarrel over the basics."
+      },
+      "failure": {
+        "title": "Someone is left out",
+        "body": "One department is cut more than it should be and its head does not forgive you. The figure adds up but the atmosphere does not."
+      }
+    },
+    "loading-rota": {
+      "title": "Shifts for loading the gear",
+      "body": {
+        "v1": "For the next trip banners, drums and flags must be loaded in a few hours. {supervisor} asks you to organise the loading and unloading shifts by {due}, so that nobody always ends up with the same weights.",
+        "v2": "The gear for the trip is plentiful and the time short. {supervisor} wants a list of who loads, who checks and who unloads on the return. By {due}."
+      },
+      "approach": {
+        "rota": "Draw up a fixed list with names",
+        "volunteers": "Ask for volunteers and improvise on the spot"
+      },
+      "success": {
+        "title": "Loaded in twenty minutes",
+        "body": "The coach is loaded before the time and on the return the gear comes back without losses. Nobody notices, which means it went well."
+      },
+      "failure": {
+        "title": "A drum forgotten",
+        "body": "At departure a drum is missing and the coach cannot wait. You sing without it and {supervisor} looks at you for a long time before speaking."
+      }
+    },
+    "train-an-apprentice": {
+      "title": "A young one to follow",
+      "body": {
+        "v1": "{supervisor} entrusts you with a boy who has just joined: \"Show him how to work. I'm not asking you for a favour, I'm asking because in a few years it will be his turn.\" They will assess his progress by {due}.",
+        "v2": "You have a new trainee. {supervisor} wants you to follow them for a few weeks, to explain the jobs and introduce the right people. Check on {due}."
+      },
+      "approach": {
+        "together": "Take him with you on every job",
+        "trust": "Give him a task of his own to handle alone"
+      },
+      "success": {
+        "title": "A quick learner",
+        "body": "After three weeks the boy knows where everything is and whom to ask for what. {supervisor} says you can see the hand of whoever followed him, and that for them it is not enough."
+      },
+      "failure": {
+        "title": "It did not take",
+        "body": "The boy skips two appointments and loses interest. {supervisor} does not blame you openly, but reminds you of it."
+      }
+    },
+    "cold-night-on-the-road": {
+      "title": "A night on the way back",
+      "body": {
+        "v1": "The return from a long trip risks lasting longer than planned because of a breakdown. {supervisor} asks you to manage things until the replacement vehicle arrives: cold people, schedules slipping, phone calls home. By {due} everyone must be back.",
+        "v2": "The coach stops on the motorway at midnight and {supervisor} tasks you with keeping the others together until it leaves again. By {due} they want a report on what happened and how it was handled."
+      },
+      "approach": {
+        "calm": "Stay calm and organise the return",
+        "phone": "Call anybody who knows a solution"
+      },
+      "success": {
+        "title": "Everybody home",
+        "body": "The replacement vehicle arrives at three and by six everyone is home. Those on the coach remember above all who did not lose their head."
+      },
+      "failure": {
+        "title": "A long night",
+        "body": "The replacement does not arrive and the night drags on. In the morning two people did not get back to work in time, and your name returns in their complaints."
       }
     },
     "carry-drum": {
@@ -1276,6 +1753,1287 @@
     }
   },
   "event": {
+    "gr-assembly-agenda": {
+      "title": "Agenda",
+      "body": {
+        "v1": "Assembly at the hub. They have been going over how to split the coach costs for an hour and {chair} looks to the back of the room: \"Who hasn't spoken yet?\"",
+        "v2": "One item on the agenda: this season's away trips. The same speeches keep coming back, the room is thinning out and {chair} wants someone to say something new before the vote."
+      },
+      "choice": {
+        "speak": "Take the floor and propose a solution",
+        "numbers": "Ask for the figures and do the sums",
+        "listen": "Stay quiet and listen"
+      },
+      "outcome": {
+        "speakOk": {
+          "title": "Two minutes",
+          "body": "You speak plainly and the proposal passes almost without debate. {chair} nods: next time you will get the floor sooner."
+        },
+        "speakBad": {
+          "title": "Lost the thread",
+          "body": "You lose your way halfway through and someone starts checking their phone. {chair} closes the item without comment, but notices."
+        },
+        "numbersOk": {
+          "title": "The sums add up",
+          "body": "With the expense sheet in front of you, the cost per head drops by a few euros. Nobody thanks you, but {chair} takes note."
+        },
+        "numbersBad": {
+          "title": "A messy sheet",
+          "body": "The figures they brought do not match and the evening drags on. Everything is postponed to the next meeting."
+        },
+        "listen": {
+          "title": "Listening",
+          "body": "You vote with the majority and go home late. You have learned who really carries weight in that room."
+        }
+      }
+    },
+    "gr-dues-late": {
+      "title": "Overdue dues",
+      "body": {
+        "v1": "{treasurerAide} stops you outside the hub: your dues are still unpaid and the till is struggling. \"I'm not the police, but the books close at the end of the month.\"",
+        "v2": "The dues register is on the table and your name is among those without a tick. {treasurerAide} keeps their voice down: \"Let's sort it out, I'm the one who has to answer for it.\""
+      },
+      "choice": {
+        "pay": "Pay now",
+        "extension": "Ask for an extension",
+        "ignore": "Put it off again"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Dues paid",
+          "body": "Thirty euros and the tick appears next to your name. {treasurerAide} closes the register without another word."
+        },
+        "extOk": {
+          "title": "One more month",
+          "body": "{treasurerAide} writes down a new deadline. You know there will not be another."
+        },
+        "extBad": {
+          "title": "Not the time",
+          "body": "The answer is no, in front of others. You will pay anyway, with the added feeling of being the one who asks."
+        },
+        "ignore": {
+          "title": "On the list",
+          "body": "Your name ends up among the late payers read out at the assembly. It is not a fine, but it weighs."
+        }
+      }
+    },
+    "gr-banner-night": {
+      "title": "A night with paint",
+      "body": {
+        "v1": "There is a sheet spread across the hub floor and three people on their knees with brushes. {painter} looks up: \"If you stay, you hold a tin. If you go, at least don't step on it.\"",
+        "v2": "The new banner for Sunday is half done and time is short. {painter} has blue hands up to the wrists and wants help cutting out the letters."
+      },
+      "choice": {
+        "stay": "Stay late",
+        "hour": "Help for an hour, then leave",
+        "leave": "Skip it, you have things to do"
+      },
+      "outcome": {
+        "stay": {
+          "title": "One letter yours",
+          "body": "By two in the morning the last letter is dry. You painted one yourself and it shows, says {painter}, because it is the crookedest."
+        },
+        "hour": {
+          "title": "The bare minimum",
+          "body": "An hour of cutting out, then you say goodbye. Nobody holds you back, nobody asks you to stay."
+        },
+        "leave": {
+          "title": "Another evening",
+          "body": "On Sunday the banner is there, and you are in the curva looking at it. Those who finished it will remember."
+        }
+      }
+    },
+    "gr-newcomers-quarrel": {
+      "title": "Between two members",
+      "body": {
+        "v1": "In the hub voices rise. {first} and {second} are arguing over a seat on the coach and neither will give way. The others pretend not to notice.",
+        "v2": "A conversation that began as a joke has gone sour: {first} and {second} face each other at the bar, a step from shoving. Someone looks at you, waiting for you to move."
+      },
+      "choice": {
+        "mediate": "Step between them and calm things down",
+        "tell": "Tell {leader} and let those in charge deal with it",
+        "ignore": "Not your business"
+      },
+      "outcome": {
+        "mediateOk": {
+          "title": "Cool it",
+          "body": "You speak low and take them outside for a smoke. Ten minutes later they come back together. The seat on the coach is settled by a coin toss."
+        },
+        "mediateBad": {
+          "title": "Worse than before",
+          "body": "They both snap at you: nobody asked for your opinion. In the end someone else separates them and you are left looking foolish."
+        },
+        "tell": {
+          "title": "Those in charge",
+          "body": "{leader} arrives, says two words and the room cools down. Nobody says anything to you, but word gets around."
+        },
+        "ignore": {
+          "title": "Out of it",
+          "body": "It ends with a shove and a few heavy words. Nobody gets hurt, but they will talk about it for days."
+        }
+      }
+    },
+    "gr-trip-fund": {
+      "title": "Nobody else pays for the coach",
+      "body": {
+        "v1": "The longest away trip of the season costs more than planned and the group lacks cash. {organizer} goes between the tables with a sheet: \"Either we collect or we leave with one coach fewer.\"",
+        "v2": "A hundred euros are missing to close the coach booking and {organizer} has already asked everybody. Now it is your turn, and it shows."
+      },
+      "choice": {
+        "give": "Put in twenty euros",
+        "night": "Suggest a night at the hub bar",
+        "refuse": "Say you cannot"
+      },
+      "outcome": {
+        "give": {
+          "title": "Whip-round",
+          "body": "The sheet goes from hand to hand and in the end the money is there. Your name is near the top of the list, and it shows."
+        },
+        "nightOk": {
+          "title": "A good night",
+          "body": "The place is packed until midnight and the bar till covers the coach with some left over. {organizer} shakes your hand."
+        },
+        "nightBad": {
+          "title": "Half-empty night",
+          "body": "Few turn up, the beer is left over and the costs exceed the takings. The coach is paid for another way."
+        },
+        "refuse": {
+          "title": "Nothing to give",
+          "body": "{organizer} puts a cross next to your name and moves on. On the trip some will look at you more coldly."
+        }
+      }
+    },
+    "gr-old-timer-visit": {
+      "title": "One who was there",
+      "body": {
+        "v1": "An old man of the group, long retired because of age and a bad knee, turns up at the hub and takes a seat at the back. {veteran} pours him a drink: \"When he started, there was just one room and a table.\"",
+        "v2": "You had never seen him and today he is sitting by the window with his coat on. {veteran} tells you quietly who he is: one of the first, among those who signed the original banner."
+      },
+      "choice": {
+        "sit": "Sit down and let him talk",
+        "question": "Ask what the curva was like back then",
+        "pass": "Nod and go to the bar"
+      },
+      "outcome": {
+        "sit": {
+          "title": "Other people's stories",
+          "body": "He talks about away trips by freight train and a chant nobody sings any more. When he says goodbye he grips your arm."
+        },
+        "questionOk": {
+          "title": "The right questions",
+          "body": "He sees at once that you are not asking out of politeness. He talks for an hour, with dates and names you have never heard."
+        },
+        "questionBad": {
+          "title": "Too soon",
+          "body": "He answers in monosyllables: he would rather talk about something else. {veteran} signals you to drop it."
+        },
+        "pass": {
+          "title": "A nod",
+          "body": "The old man answers with a nod and goes back to his glass. Nothing happened, and nothing will."
+        }
+      }
+    },
+    "gr-hub-keys": {
+      "title": "The hub keys",
+      "body": {
+        "v1": "{custodian} calls you aside and takes out a set of keys. \"On Saturday mornings someone has to open up for whoever prepares the material. Of all of them, I trust you more than most.\"",
+        "v2": "The man who used to open the hub on Saturdays has changed shifts at work and cannot do it any more. {custodian} looks at you: \"It takes half an hour, but if something goes missing, whoever holds the keys answers for it.\""
+      },
+      "choice": {
+        "accept": "Take the keys",
+        "decline": "Politely decline"
+      },
+      "outcome": {
+        "accept": {
+          "title": "A heavy bunch",
+          "body": "The keys are yours on Saturday mornings. It is a mark of trust and a duty, and you know well which of the two weighs more."
+        },
+        "decline": {
+          "title": "Better not",
+          "body": "{custodian} puts the keys back in a pocket without pushing. \"I understand. I'll ask someone else.\""
+        }
+      }
+    },
+    "gr-kids-in-the-stand": {
+      "title": "The kids from the upper tier",
+      "body": {
+        "v1": "A group of kids, fifteen at most, has taken a spot next to your section and sings at a rhythm of their own. {youth} nudges you: \"You either bring them into the group or they ruin your chants.\"",
+        "v2": "After the match the youngest hang around by the section exit, with new scarves and voices already hoarse. They are not yours, but you can tell they would like to be. {youth} asks what you think."
+      },
+      "choice": {
+        "teach": "Teach them the chants and the timing",
+        "keepAway": "Keep them at a distance",
+        "leave": "Leave it to the others"
+      },
+      "outcome": {
+        "teachOk": {
+          "title": "New voices",
+          "body": "In the second half they sing with you, a little behind but never lost. {youth} says it has been years since anything like that."
+        },
+        "teachBad": {
+          "title": "They don't follow",
+          "body": "You try to explain but they listen halfway: they already have their own chants and do not want to change them."
+        },
+        "keepAway": {
+          "title": "The section is yours",
+          "body": "You make it clear the space is already tight. They leave without a word, and when they come back they sit further away."
+        },
+        "leave": {
+          "title": "Nothing for now",
+          "body": "No decision. The next Sunday they are still there, a little closer."
+        }
+      }
+    },
+    "gr-founding-anniversary": {
+      "title": "The group's birthday",
+      "body": {
+        "v1": "The founding anniversary of {group} is coming up. {elder} wants to mark the date with something, but there is no agreement on how: some want a dinner, some a banner, some would let it pass.",
+        "v2": "Every year some forget the date and some care more than anyone. This year {elder} has put the matter on the table and is waiting for proposals for {group}."
+      },
+      "choice": {
+        "dinner": "Propose a dinner at the hub",
+        "banner": "Propose a banner for the match",
+        "skip": "Say this year can pass"
+      },
+      "outcome": {
+        "dinnerOk": {
+          "title": "A long table",
+          "body": "Sixty people eat in a room built for forty. Amid the toasts old photos appear and two who had not spoken in years sit side by side."
+        },
+        "dinnerBad": {
+          "title": "Too little, too late",
+          "body": "Twenty turn up and the kitchen is half an hour behind. It is not a disaster, but better dinners will be remembered."
+        },
+        "banner": {
+          "title": "A banner for the date",
+          "body": "The banner goes up in the curva for the anniversary, with the date in big letters and the group's symbol. Many stop to look."
+        },
+        "skip": {
+          "title": "Just another date",
+          "body": "{elder} does not answer, and for a while speaks to you no more than necessary."
+        }
+      }
+    },
+    "gr-leaked-meeting": {
+      "title": "A leak",
+      "body": {
+        "v1": "A local forum reports almost word for word what was said at the last meeting. {chair} is furious: \"Someone is talking. We need to know who, before the others work it out.\"",
+        "v2": "The content of Tuesday's meeting is already circulating in town. {chair} calls the section heads and looks at you first: \"What do you know?\""
+      },
+      "choice": {
+        "investigate": "Offer to find out who it was",
+        "rules": "Propose stricter rules for meetings",
+        "drop": "Say it is not worth it"
+      },
+      "outcome": {
+        "invOk": {
+          "title": "A name, quietly",
+          "body": "In two days you work out which phone it came from. You tell only {chair}, and only in person. The matter closes without a scene."
+        },
+        "invBad": {
+          "title": "Wrong suspicions",
+          "body": "You ask around too openly and alarm people who had nothing to do with it. {chair} stops you: \"You are making it worse.\""
+        },
+        "rules": {
+          "title": "Phones out",
+          "body": "From now on meetings are held without phones in the room and without guests. It does not solve this leak, but it prevents the next."
+        },
+        "drop": {
+          "title": "Let it go",
+          "body": "{chair} does not thank you for the advice. The suspicion stays in the air and someone will remember who wanted to close it quickly."
+        }
+      }
+    },
+    "gr-new-section": {
+      "title": "A section outside town",
+      "body": {
+        "v1": "{promoter} proposes opening a section in the town where about twenty members come from: \"There are already twenty, they come by car to every match. Give them a name and a reference and they will organise themselves.\"",
+        "v2": "For some time a group of provincial members has been travelling on its own. {promoter} asks for them to be recognised as a section with its own banner and head. {elder} has not yet said what they think."
+      },
+      "choice": {
+        "support": "Back the proposal in front of the board",
+        "wait": "Suggest waiting until the end of the season",
+        "oppose": "Vote against"
+      },
+      "outcome": {
+        "support": {
+          "title": "One more section",
+          "body": "The board approves by a single vote. {promoter} thanks you, {elder} less so: they fear the group is growing faster than it can hold together."
+        },
+        "wait": {
+          "title": "A trial year",
+          "body": "They decide to review the request in June. {elder} approves, {promoter} does not, but agrees to prove in nine months what they already claim."
+        },
+        "oppose": {
+          "title": "Against",
+          "body": "The proposal falls. The provincial members will keep coming, but without a name and without anyone to represent them. {promoter} will remember."
+        }
+      }
+    },
+    "gr-missing-cash": {
+      "title": "A hundred euros short",
+      "body": {
+        "v1": "When the hub bar's till is counted, it is a hundred euros short. {bartender} swears to have counted twice. {chair} asks you, accusing no one, whether you have noticed anything.",
+        "v2": "The count does not match: a hundred-euro note is missing and the register says it was not spent. {bartender} is pale, {chair} tries to downplay it. Everyone looks at everyone else."
+      },
+      "choice": {
+        "cover": "Make up the hundred out of your own pocket",
+        "raise": "Ask to discuss it at the next meeting",
+        "silent": "Say you saw nothing"
+      },
+      "outcome": {
+        "cover": {
+          "title": "Hole plugged",
+          "body": "The register balances and the evening ends there. {bartender} says nothing, but understands what you did, and will not forget."
+        },
+        "raiseOk": {
+          "title": "Transparent method",
+          "body": "At the meeting a double count at every shift is decided. The bar gains in order and nobody is blamed."
+        },
+        "raiseBad": {
+          "title": "A stain",
+          "body": "The discussion slides into suspicions and names. {bartender} leaves the room without a word and looks at you like someone who has betrayed them."
+        },
+        "silent": {
+          "title": "I saw nothing",
+          "body": "The gap is closed with a marginal note. Nobody knows what happened, and probably nobody will."
+        }
+      }
+    },
+    "gr-photographer-faces": {
+      "title": "Faces and folders",
+      "body": {
+        "v1": "{photographer} shows you Sunday's archive: gorgeous shots of the section, but recognisable faces everywhere. \"I'll put them on the channel, people want them. Are you okay with it?\"",
+        "v2": "Among the shots from the away trip there is a magnificent one, the group backlit with every face sharp. {photographer} wants to post it right away and asks for an opinion."
+      },
+      "choice": {
+        "blur": "Ask for faces to be blurred",
+        "post": "Let everything go out",
+        "ask": "Say each person should be asked first"
+      },
+      "outcome": {
+        "blur": {
+          "title": "Fewer faces",
+          "body": "The images go out with blurred faces and a dry caption. They get fewer comments, but nobody at the police station will be able to use them."
+        },
+        "postOk": {
+          "title": "A thousand shares",
+          "body": "The photos spread among groups across half the region and your section looks bigger than it is. Someone writes to say well done."
+        },
+        "postBad": {
+          "title": "Someone else's archive",
+          "body": "Two days later a police station sends a request to check some of the people pictured. Nothing serious comes of it, but the signal is there."
+        },
+        "ask": {
+          "title": "One by one",
+          "body": "{photographer} takes three days to collect the yes and no answers. The archive goes out smaller and with fewer stories, but no one complains."
+        }
+      }
+    },
+    "gr-membership-renewal": {
+      "title": "Card renewals",
+      "body": {
+        "v1": "Renewals open for the new season. {registrar} goes round the tables with the list: who renews, who is thinking about it, who does not answer the phone. \"We lose a few this year, you can already tell.\"",
+        "v2": "At the end of June {registrar} draws up the renewals list. Sign-ups come in slower than in past years and some historic names have an empty box."
+      },
+      "choice": {
+        "call": "Offer to phone the undecided",
+        "renewMine": "Just renew your own",
+        "wait": "Put it off until September"
+      },
+      "outcome": {
+        "callOk": {
+          "title": "Calling round",
+          "body": "In two evenings you win back eight renewals. Someone admits they were just waiting to be told there was still a place for them."
+        },
+        "callBad": {
+          "title": "Few results",
+          "body": "Many do not answer and two answer rudely. You recover a couple of sign-ups: better than nothing."
+        },
+        "renewMine": {
+          "title": "Card renewed",
+          "body": "You pay the fee and collect the new card. It is a small thing, but {registrar} logs it as a secure sign-up."
+        },
+        "wait": {
+          "title": "Later on",
+          "body": "{registrar} jots it down and moves to the next name. Meanwhile those waiting for September to decide are becoming too many."
+        }
+      }
+    },
+    "fa-old-guard-dinner": {
+      "title": "A dinner among elders",
+      "body": {
+        "v1": "{elder} stops you at the hub door: \"On Thursday a few of us are eating at my place. Those who were there when we slept on the coach. If you come, you listen and that is all, but I tell you now it is not an invitation we make to everyone.\"",
+        "v2": "A note at your place in the hub: time, address and two lines from {elder}. A dinner of the old guard, behind closed doors. Someone has noticed and pretends not to have read it."
+      },
+      "choice": {
+        "go": "Go and listen",
+        "excuse": "Thank them and say you have plans",
+        "tellYouth": "Mention it to the people your age"
+      },
+      "outcome": {
+        "go": {
+          "title": "Seated at the back",
+          "body": "They talk about money, about who has left and who arrived recently. You understand how much certain silences weigh. Among the younger ones it will be said that you were there."
+        },
+        "excuse": {
+          "title": "Another time",
+          "body": "{elder} waves a hand: \"Whenever you like.\" But invitations like that do not usually come twice."
+        },
+        "tellYouth": {
+          "title": "A word out",
+          "body": "The dinner becomes a talking point in the neighbourhood bars. {elder} finds out within two days and stops seeking you out."
+        }
+      }
+    },
+    "fa-youth-new-chant": {
+      "title": "The younger ones' chant",
+      "body": {
+        "v1": "{youth} and their friends have written a new chant and want to try it on Sunday. \"The others have been singing the same things for thirty years. We want something that is ours.\" {elder} has already said it is out of the question.",
+        "v2": "A new chant, tune and words, is going round the youngest members' chat. {youth} asks you to let the chant leader hear it: \"If someone like you says it, they listen.\" On the other side, {elder} reminds everyone that chants are inherited, not invented."
+      },
+      "choice": {
+        "sponsor": "Let the chant leader hear it",
+        "old": "Side with the elders",
+        "neutral": "Say it is not your business"
+      },
+      "outcome": {
+        "sponsorOk": {
+          "title": "A trial in the curva",
+          "body": "The chant leader tries it before the match with half the section. It does not become a classic, but someone hums it on the way out. {youth} owes you a beer."
+        },
+        "sponsorBad": {
+          "title": "Too soon",
+          "body": "The chant leader does not even listen. {elder} learns who acted as go-between and is not pleased."
+        },
+        "old": {
+          "title": "Chants are not invented",
+          "body": "{elder} approves. {youth} lowers their eyes and says it was only an idea. For a few weeks people their age greet you less."
+        },
+        "neutral": {
+          "title": "Neither side",
+          "body": "Neither of them feels defended. The matter goes on without you, and you will find yourself in the middle anyway."
+        }
+      }
+    },
+    "fa-whisper-leadership": {
+      "title": "A whisper at the bar",
+      "body": {
+        "v1": "{schemer} takes you aside after the meeting: \"I'm telling only you. Not everybody is happy with how {group} is run. If there were a change in a couple of seasons, who would you think of?\"",
+        "v2": "The conversations under the table are becoming more frequent. {schemer} touches your sleeve and speaks softly: some think {leader}'s line has run its course, and some want to know whose side you are on."
+      },
+      "choice": {
+        "report": "Report everything to {leader}",
+        "listen": "Listen without taking a position",
+        "refuse": "Shut the conversation down"
+      },
+      "outcome": {
+        "report": {
+          "title": "Loyalty",
+          "body": "{leader} listens without interrupting and thanks you with a single word. {schemer} will soon work out where it came from."
+        },
+        "listenOk": {
+          "title": "No commitment",
+          "body": "You nod, promise nothing and go home with one more piece of information and no debt."
+        },
+        "listenBad": {
+          "title": "Too transparent",
+          "body": "Your silence is read as consent. Within a couple of days someone greets you with a knowing smile you did not want."
+        },
+        "refuse": {
+          "title": "Not here",
+          "body": "\"These things are not said over a beer.\" {schemer} smiles, but will remember the tone."
+        }
+      }
+    },
+    "fa-pick-a-side": {
+      "title": "Two friends, two versions",
+      "body": {
+        "v1": "{friendOne} and {friendTwo} are no longer speaking after an argument on the coach, and each tells it their own way. Both look for you on the same evening: one wants your backing, the other only an ear.",
+        "v2": "You find yourself between two people you respect who have turned their backs on each other. {friendOne} says {friendTwo} went too far, {friendTwo} says {friendOne} talked too much. They are waiting for you to take a side."
+      },
+      "choice": {
+        "sideOne": "Take {friendOne}'s side",
+        "mediate": "Try to get them talking",
+        "neither": "Say you do not want to get involved"
+      },
+      "outcome": {
+        "sideOne": {
+          "title": "A choice",
+          "body": "{friendOne} thanks you, {friendTwo} stops greeting you. In the group someone starts counting who is with whom."
+        },
+        "mediateOk": {
+          "title": "A handshake",
+          "body": "It takes two evenings and a bottle. In the end the handshake is cold, but it is there, and nobody says anything more about the coach."
+        },
+        "mediateBad": {
+          "title": "Worse",
+          "body": "Each thinks you are the other's accomplice. They stop speaking to each other and, for a while, to you as well."
+        },
+        "neither": {
+          "title": "Staying out",
+          "body": "They respect the choice but are disappointed. Those who stay neutral in these matters usually have few friends."
+        }
+      }
+    },
+    "fa-lobbying": {
+      "title": "The vote is prepared beforehand",
+      "body": {
+        "v1": "Before the assembly {canvasser} seeks you out with a list of names and promises. \"If three votes come from your department, that vacant place goes to whoever I say. You are not obliged to anything, but I do not forget who helps.\"",
+        "v2": "{canvasser} waits for you outside the hub with a phone in hand and a name to propose. A little further away, {rival} watches and does not seem surprised: they already know what is being asked."
+      },
+      "choice": {
+        "promise": "Promise your department's votes",
+        "free": "Say everyone votes as they see fit",
+        "bargain": "Ask for something in return"
+      },
+      "outcome": {
+        "promise": {
+          "title": "A debt in return",
+          "body": "{canvasser} notes your name. You know that from now on it is a credit, and like every credit it will be collected one day."
+        },
+        "free": {
+          "title": "Free vote",
+          "body": "{canvasser} pulls a face. {rival}, from afar, nods. Your department votes in scattered fashion, and nobody can say you steered it."
+        },
+        "bargainOk": {
+          "title": "A price",
+          "body": "You get one extra place in your department in exchange for the votes. {canvasser} agrees without smiling."
+        },
+        "bargainBad": {
+          "title": "Too greedy",
+          "body": "\"Nobody sets prices here,\" says {canvasser}. In front of three people. It will get around."
+        }
+      }
+    },
+    "fa-banner-spot": {
+      "title": "Who stands at the centre",
+      "body": {
+        "v1": "An argument starts over putting up the banners: the younger ones want to move the historic banner to the centre, the older ones say that place has always been where it is. {elder} and {youth} look at each other with the cloth in hand.",
+        "v2": "A few minutes before the gates open, {youth} proposes changing the order of the banners. {elder} answers that the order has been the same for twenty years. Someone is expected to decide."
+      },
+      "choice": {
+        "keep": "Leave the order as it is",
+        "change": "Try the new order for one match",
+        "ask": "Ask {leader} to decide"
+      },
+      "outcome": {
+        "keep": {
+          "title": "As always",
+          "body": "The banner stays where it is. {youth} puts down the cloth without comment, and for a few days does not show up at the hub."
+        },
+        "changeOk": {
+          "title": "A trial Sunday",
+          "body": "The new order works better than expected. {elder} says nothing during the whole match, then at the end admits: \"You can see it better from the back.\""
+        },
+        "changeBad": {
+          "title": "Out of place",
+          "body": "Halfway through the first half some of the older ones leave their row in protest. The match goes by, the grudge stays."
+        },
+        "ask": {
+          "title": "A word from above",
+          "body": "{leader} decides in ten seconds, with no explanation. Nobody argues, and nobody is entirely happy."
+        }
+      }
+    },
+    "fa-old-grudge": {
+      "title": "Who stands with whom",
+      "body": {
+        "v1": "The atmosphere at the hub has changed: {youth} barely greets you. They say you have become one of the old guard, and that is why you are no longer told everything.",
+        "v2": "You notice conversations stop when you walk in. {youth} excuses it with a smile, but convinces nobody: for the younger ones, you are now on the other side."
+      },
+      "choice": {
+        "talk": "Speak openly with {youth}",
+        "shrug": "Let it go: labels pass"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Setting things straight",
+          "body": "You do not hide who you talk to and why. {youth} appreciates the candour and the tension eases, at least between the two of you."
+        },
+        "talkBad": {
+          "title": "Not enough",
+          "body": "The conversation stops at the usual words. {youth} keeps their idea and you keep yours."
+        },
+        "shrug": {
+          "title": "Labels",
+          "body": "You do not reply. Time sometimes mends; other times it confirms."
+        }
+      }
+    },
+    "fa-friends-circle": {
+      "title": "The usual crowd",
+      "body": {
+        "v1": "{mate} is organising a day trip out of town with the people they get on best with: ten people, a couple of cars, no reference to the group. \"We'd like you to come, you know there are no sides here.\"",
+        "v2": "For a few months a small crowd has been meeting outside the hub, as friends. {mate} invites you to a barbecue: \"We talk about football and nothing. Then, if needed, we talk about the rest too.\""
+      },
+      "choice": {
+        "join": "Go and enjoy yourself",
+        "decline": "Decline, you have things to do"
+      },
+      "outcome": {
+        "join": {
+          "title": "A sunny Sunday",
+          "body": "You eat, you laugh, there is little talk of the curva. You go home with three phone numbers and a sunburnt neck."
+        },
+        "decline": {
+          "title": "Another time",
+          "body": "{mate} insists without insisting. Next time, probably, they will not ask."
+        }
+      }
+    },
+    "fa-mentor-offer": {
+      "title": "Someone is watching you",
+      "body": {
+        "v1": "{mentor} has watched you for a few months. Now they call you aside: \"If you want to learn how things are held together, you have to stay with someone who has already got it wrong. I have got it wrong a lot. If you are interested, come by on Tuesdays.\"",
+        "v2": "One Tuesday evening {mentor} offers to have you at their side for a few weeks. No promises, no titles: just someone who explains why things are done one way rather than another."
+      },
+      "choice": {
+        "accept": "Accept",
+        "polite": "Thank them, but prefer to go it alone"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Tuesdays",
+          "body": "For the first weeks you listen more than you talk. Then you begin to understand why {mentor} always answers a question with another question."
+        },
+        "polite": {
+          "title": "On your own",
+          "body": "{mentor} nods, without resentment. \"Those who want to go it alone often make it. But later.\""
+        }
+      }
+    },
+    "fa-former-friend": {
+      "title": "The one who no longer greets you",
+      "body": {
+        "v1": "{old} was a real friend. Then a misunderstanding over an away trip, a few words too many and a silence that has lasted months. Tonight they are at the hub, two tables away, and you look at each other.",
+        "v2": "{old} walks into the hub and, for the first time in months, looks in your direction. Neither of you remembers exactly how it began, but both remember how it ended."
+      },
+      "choice": {
+        "approach": "Go over and offer a drink",
+        "wait": "Wait for {old} to make the first move"
+      },
+      "outcome": {
+        "approachOk": {
+          "title": "Just a drink",
+          "body": "You do not talk about what happened. You talk about the match and a trip from years ago. It is clear both of you are fine with that."
+        },
+        "approachBad": {
+          "title": "Too late",
+          "body": "{old} takes the glass but does not look at you. After a minute they turn and leave you alone at the bar."
+        },
+        "wait": {
+          "title": "Pride",
+          "body": "Nobody moves. At the end of the evening {old} leaves and the door closes a little harder than necessary."
+        }
+      }
+    },
+    "vo-seek-support": {
+      "title": "A name for the board",
+      "body": {
+        "v1": "{candidate} is standing in the next election and goes round asking for support one by one. With you they stop longer than with the others: \"I do not want a blind vote, I'm asking you to hear what I plan to do.\"",
+        "v2": "The vote for a place on the board is approaching and {candidate} makes the round of the hub. When they reach you, they sit down without asking and take out a sheet with four points."
+      },
+      "choice": {
+        "back": "Promise your vote",
+        "weigh": "Say you will decide at the last moment",
+        "against": "Say openly you will vote for someone else"
+      },
+      "outcome": {
+        "back": {
+          "title": "Your vote",
+          "body": "{candidate} shakes your hand. From now on, if they lose, part of your credit goes down with them."
+        },
+        "weigh": {
+          "title": "Reserved",
+          "body": "\"Fine,\" says {candidate}, \"but know that the others are quicker than you.\" You have time, but less than you think."
+        },
+        "against": {
+          "title": "Frankness",
+          "body": "{candidate} takes it without replying. When the result comes out they will remember the evening you told them to their face."
+        }
+      }
+    },
+    "vo-rules-motion": {
+      "title": "A motion on the rules",
+      "body": {
+        "v1": "At the board {proposer} presents a motion: whoever skips three consecutive away trips without justification loses priority for a seat on the coach. The discussion heats up at once. It is time to vote.",
+        "v2": "{proposer}'s motion on compulsory attendance at away matches divides the room. Some call it fairness, some call it a way of getting rid of the less available. The vote is by show of hands."
+      },
+      "choice": {
+        "yes": "Vote in favour",
+        "no": "Vote against",
+        "abstain": "Abstain"
+      },
+      "outcome": {
+        "yes": {
+          "title": "Carried",
+          "body": "The motion passes. Those who work weekends start giving dirty looks to those who voted yes."
+        },
+        "no": {
+          "title": "Narrowly rejected",
+          "body": "The motion falls by two votes. {proposer} looks at you for a moment, then gathers up the papers."
+        },
+        "abstain": {
+          "title": "Abstained",
+          "body": "Your non-vote does not change the outcome, but someone takes note. Those who abstain on everything eventually carry weight on nothing."
+        }
+      }
+    },
+    "vo-vacancy-open": {
+      "title": "An open place",
+      "body": {
+        "v1": "A place has opened on the board. {head} mentions it to you after a meeting: \"If you've been thinking about it, now is the time. I'm not saying yes, I'm saying think about it.\"",
+        "v2": "Someone has left a post of responsibility and the group is looking for a replacement. {head} mentions your name without you asking. Everybody knows what a premature candidacy means."
+      },
+      "choice": {
+        "run": "Put yourself forward",
+        "wait": "Hold back: it is not your time yet"
+      },
+      "outcome": {
+        "run": {
+          "title": "The candidacy",
+          "body": "You make yourself available. From tonight every word at the hub weighs differently: you know it and everybody knows it."
+        },
+        "wait": {
+          "title": "Another time",
+          "body": "{head} nods. You know years may pass before such opportunities open again, but you also know what happens to burned candidates."
+        }
+      }
+    },
+    "vo-confidence": {
+      "title": "Confidence with a deadline",
+      "body": {
+        "v1": "At the board {promoter} presents a formal request: to put a confidence vote on {leader} after the last season. It is not an attack, they say, it is a way of \"having no more rumours around\". But the room is uneasy.",
+        "v2": "{promoter}'s request falls into silence: a vote on the leadership of the group. Some see a settling of scores, some a necessity. Your vote could weigh more than you would like."
+      },
+      "choice": {
+        "confirm": "Vote confidence",
+        "withhold": "Vote against",
+        "abstain": "Abstain"
+      },
+      "outcome": {
+        "confirm": {
+          "title": "Confidence",
+          "body": "{leader} is confirmed by a good margin. Few in the room stare at you, but everyone knows votes are not forgotten afterwards."
+        },
+        "withholdOk": {
+          "title": "A signal",
+          "body": "Confidence passes by a hair, but the signal has gone out. For months {leader} will be more careful about who is around them."
+        },
+        "withholdBad": {
+          "title": "Isolated",
+          "body": "Confidence passes comfortably and your vote against is no secret. For a while the climate towards you is cold."
+        },
+        "abstain": {
+          "title": "Neither yes nor no",
+          "body": "Your sheet stays blank. Some call it prudence, some cowardice."
+        }
+      }
+    },
+    "vo-secret-ballot": {
+      "title": "Show of hands or ballot",
+      "body": {
+        "v1": "Before a vote, someone asks for a secret ballot. {chair} has nothing against it but someone says that those afraid of saying how they vote already have something to hide. The debate on the method lasts longer than the one on the substance.",
+        "v2": "On the table a single point: open or secret. The group splits with surprisingly polite tone. {chair} asks those who have not yet spoken to do so."
+      },
+      "choice": {
+        "secret": "Argue for the secret ballot",
+        "open": "Argue for the open vote",
+        "silent": "Say nothing"
+      },
+      "outcome": {
+        "secret": {
+          "title": "Folded papers",
+          "body": "The secret ballot passes. The result surprises those who took everything for granted, and some will sleep worse tonight."
+        },
+        "open": {
+          "title": "Hands raised",
+          "body": "They vote by show of hands. Everybody knows who voted what, and nobody will be able to say afterwards they did not know."
+        },
+        "silent": {
+          "title": "Following the majority",
+          "body": "In the end the method that always wins prevails: whichever suits those in charge. You vote like everyone else."
+        }
+      }
+    },
+    "sp-murmurs": {
+      "title": "Word is some are leaving",
+      "body": {
+        "v1": "A rumour is going round the hub: a group of members is said to be talking about breaking away to found something of their own. {mate} lowers their voice: \"I don't know the names. But they exist, and they're not few.\"",
+        "v2": "For days the bars near the stadium have talked of a split. {mate} reports what they have heard: evenings when a certain bunch gets together without telling anyone, and names that always appear together."
+      },
+      "choice": {
+        "warn": "Warn {leader}",
+        "probe": "Try to find out who they are",
+        "ignore": "Let it go: it is only rumour"
+      },
+      "outcome": {
+        "warn": {
+          "title": "Prevention",
+          "body": "{leader} listens in silence and asks you not to speak about it with anyone else. In the following weeks the matter cools down a little."
+        },
+        "probeOk": {
+          "title": "A few names",
+          "body": "With two calls and an evening at the bar you work out who is with whom. You have valuable information: now you must decide what to do with it."
+        },
+        "probeBad": {
+          "title": "They noticed",
+          "body": "You ask too openly and those who had to know understand at once. From that day, in certain talks, your presence is noticeable."
+        },
+        "ignore": {
+          "title": "Gossip",
+          "body": "Maybe you are right. But over the years splits have always started this way: with a piece of news nobody wanted to check."
+        }
+      }
+    },
+    "sp-ultimatum": {
+      "title": "With us or with them",
+      "body": {
+        "v1": "{rebel} waits for you outside the hub, alone. \"We have decided: after the next match we leave and set up a group of our own. We are twenty and we want you. Answer me by the end of the week.\"",
+        "v2": "In a steady voice and without circling, {rebel} tells you part of the group is preparing to leave. They want you with them. \"Nothing gets decided here any more, you know it too.\" A little further off, {peer} pretends to look elsewhere."
+      },
+      "choice": {
+        "stay": "Stay with the group",
+        "mediate": "Try to mend the rift",
+        "follow": "Go with them"
+      },
+      "outcome": {
+        "stay": {
+          "title": "A choice of side",
+          "body": "They look at you a moment. \"Then we know where we stand.\" They leave without shaking your hand. For some weeks, in the hub, it is as if people were breathing halfway."
+        },
+        "mediateOk": {
+          "title": "A week of phone calls",
+          "body": "You are awake until four, three evenings running. In the end the group does not split, but demands are met that were unthinkable before. Your name goes around."
+        },
+        "mediateBad": {
+          "title": "Too late",
+          "body": "The positions are already too far apart. After the match twenty of them leave, and some accuse you of having stalled for nobody's good."
+        },
+        "follow": {
+          "title": "A new beginning",
+          "body": "After the match you leave the hub with them. Nobody stops you, nobody greets you. The old group already seems very far, and the new one very small."
+        }
+      }
+    },
+    "sp-ex-faction-contact": {
+      "title": "A message from outside",
+      "body": {
+        "v1": "A few weeks after the rift, {rebel} writes to you: in the new group they need someone who knows the section, and in the old one there are still some who look at you with suspicion. An offer, or perhaps just a way of resuming a conversation.",
+        "v2": "A short message, no greetings: {rebel} asks to meet, just the two of you, with neither group. \"I need to understand something and you are the only one I can do it with.\""
+      },
+      "choice": {
+        "meet": "Go and meet them",
+        "tell": "Speak to {leader} before replying",
+        "ignore": "Do not reply"
+      },
+      "outcome": {
+        "meet": {
+          "title": "A coffee",
+          "body": "You talk for an hour, without raising your voices. Nothing changes, but you and {rebel} understand that rifts are sometimes less clear-cut than they seem from the curva."
+        },
+        "tell": {
+          "title": "Transparency",
+          "body": "{leader} lets you listen, with two conditions. Whoever wants the group to trust them has to let it know where they are going."
+        },
+        "ignore": {
+          "title": "Silence",
+          "body": "You delete the message. {rebel} does not write again, and sooner or later you will meet in the curva with nothing to say to each other."
+        }
+      }
+    },
+    "sp-reunion-offer": {
+      "title": "Opening a door",
+      "body": {
+        "v1": "{envoy} asks to speak with someone on the board on behalf of those who left. They do not want to come back: they want to know on what terms they could sit at the same table again. {elder} does not want to hear of it, but the proposal is on the table.",
+        "v2": "Months later, one of those who left lets it be known that they are open to talk. {envoy} acts as go-between and speaks more clearly with you than with the others. {elder} is against."
+      },
+      "choice": {
+        "open": "Offer to negotiate",
+        "close": "Agree with {elder}: door closed"
+      },
+      "outcome": {
+        "openOk": {
+          "title": "A first meeting",
+          "body": "They meet on neutral ground, six of them. Nothing is signed, but the three points on the table are more than there had been in a year. {envoy} thanks you in their own way: with a clap on the back."
+        },
+        "openBad": {
+          "title": "A door in the face",
+          "body": "One side's demands are unacceptable to the other. The meeting ends after twenty minutes, with two overturned chairs and no agreement."
+        },
+        "close": {
+          "title": "Those who left",
+          "body": "The door stays shut. {elder} is satisfied; {envoy} does not hide their bitterness. \"Understood. I'll tell them.\""
+        }
+      }
+    },
+    "id-bar-talk": {
+      "title": "Bar talk",
+      "body": {
+        "v1": "After the meeting people stay on for a drink and the conversation slides into politics: an election, a law, a news item. {mate} raises their voice and at one point turns to you: \"And what do you think?\"",
+        "v2": "One wrong joke is enough and the table splits. {mate} asks everyone to take a position. You are the only one who has not yet said anything, and it shows."
+      },
+      "choice": {
+        "speak": "Say what you think plainly",
+        "deflect": "Change the subject",
+        "peace": "Remind them that in the curva you stand together"
+      },
+      "outcome": {
+        "speakAgree": {
+          "title": "Someone thinks like you",
+          "body": "Some nod, others look into their glass. {mate} ends the conversation with a joke, but the evening takes another turn."
+        },
+        "speakDisagree": {
+          "title": "You do not think like them",
+          "body": "Two of them answer you, loudly. Nobody is really offended, but {mate} looks at you with new attention."
+        },
+        "deflect": {
+          "title": "Back to football",
+          "body": "\"How are we playing on Sunday?\" The table loosens with a silent thanks from those who did not want to argue."
+        },
+        "peaceOk": {
+          "title": "The curva above all",
+          "body": "One dry sentence and the tone drops. Someone agrees with you, even those who were shouting most a minute ago."
+        },
+        "peaceBad": {
+          "title": "A sermon",
+          "body": "\"Don't play the teacher,\" someone says. They laugh, but the remark sticks to you until the end of the evening."
+        }
+      }
+    },
+    "id-outsiders-left": {
+      "title": "Young men from a left-leaning scene",
+      "body": {
+        "v1": "A group of young men from the neighbourhood, who identify with a left-leaning political scene, begin to frequent the hub and ask to join with a banner and symbols of their own. {head} does not know whether to open the door or shut it: \"People come here for the team, not for ideas.\"",
+        "v2": "A small group of young people with very clear political ideas, leaning left, turns up at the meeting. They ask to take part in the work and to display their own flags. {head} gives the floor to whoever wants to speak."
+      },
+      "choice": {
+        "welcome": "Back their entry, without their own symbols",
+        "neutral": "Propose a rule: no politics in the curva",
+        "refuse": "Just say no"
+      },
+      "outcome": {
+        "welcome": {
+          "title": "In, on equal terms for all",
+          "body": "The rule passes: you come in with the membership card, without partisan flags. Some of them stay, others leave. {head} votes against and does not hide it."
+        },
+        "neutral": {
+          "title": "The curva is not a party",
+          "body": "A rule for everybody is voted. The young men do not protest openly, but do not come back. Those who wanted them in say the group has lost useful people."
+        },
+        "refuse": {
+          "title": "Door shut",
+          "body": "Without discussion, the request falls. The young men take it badly and start going to another place, two streets from the hub."
+        }
+      }
+    },
+    "id-outsiders-right": {
+      "title": "Young men from a right-leaning scene",
+      "body": {
+        "v1": "A group of young men from the neighbourhood, who identify with a right-leaning political scene, begin to frequent the hub and ask to join with a banner and symbols of their own. {head} does not know whether to open the door or shut it: \"People come here for the team, not for ideas.\"",
+        "v2": "A small group of young people with very clear political ideas, leaning right, turns up at the meeting. They ask to take part in the work and to display their own flags. {head} gives the floor to whoever wants to speak."
+      },
+      "choice": {
+        "welcome": "Back their entry, without their own symbols",
+        "neutral": "Propose a rule: no politics in the curva",
+        "refuse": "Just say no"
+      },
+      "outcome": {
+        "welcome": {
+          "title": "In, on equal terms for all",
+          "body": "The rule passes: you come in with the membership card, without partisan flags. Some of them stay, others leave. {head} votes against and does not hide it."
+        },
+        "neutral": {
+          "title": "The curva is not a party",
+          "body": "A rule for everybody is voted. The young men do not protest openly, but do not come back. Those who wanted them in say the group has lost useful people."
+        },
+        "refuse": {
+          "title": "Door shut",
+          "body": "Without discussion, the request falls. The young men take it badly and start going to another place, two streets from the hub."
+        }
+      }
+    },
+    "id-group-line": {
+      "title": "A line for the group",
+      "body": {
+        "v1": "At the board {spokesman} proposes giving the group a more marked line on political questions: statements, banners, public positions. {moderate} is against: \"Every time we took sides, we split.\" The discussion goes on late.",
+        "v2": "The topic is not new but this time there is a vote: the group must decide how much ideas count in the way it stands in the curva. {spokesman} wants a clear choice; {moderate} recalls how many left last time."
+      },
+      "choice": {
+        "politicise": "Vote for a more marked line",
+        "depoliticise": "Vote to keep the group out of politics",
+        "compromise": "Propose a middle way"
+      },
+      "outcome": {
+        "politicise": {
+          "title": "A position is taken",
+          "body": "The line passes. Those who do not recognise themselves in it begin to thin out; those who do bring friends. The group becomes more compact and smaller, at least for now."
+        },
+        "depoliticise": {
+          "title": "Only the support",
+          "body": "The motion for neutrality passes by a majority. The tone in the meetings changes: fewer ideals, more fixtures. {spokesman} says some will regret it."
+        },
+        "compOk": {
+          "title": "An acceptable text",
+          "body": "A statement of a few lines is drafted: the group does not take sides, but does not deny its members' ideas. Nobody is satisfied, which is usually the sign of a good compromise."
+        },
+        "compBad": {
+          "title": "Neither one nor the other",
+          "body": "The mediation displeases both fronts, which in the end ally against you. The vote is postponed."
+        }
+      }
+    },
+    "id-banner-theme": {
+      "title": "A banner with a message",
+      "body": {
+        "v1": "{painter} has drawn a banner with a generic political theme for Sunday: a message that takes a stance on a national issue. {head} brakes: \"If the theme is too obvious we get a fine and a headline.\"",
+        "v2": "For Sunday's match some want to display a banner touching on a current political theme. {painter} has already painted it. {head} asks for an opinion from those in positions of responsibility, because it is the group that will answer for it."
+      },
+      "choice": {
+        "approve": "Give the go-ahead to display it",
+        "neutralise": "Propose rewording it into something neutral",
+        "veto": "Say no"
+      },
+      "outcome": {
+        "approveOk": {
+          "title": "Left hanging",
+          "body": "The banner stays in the curva for the whole match. Some in the section applaud, some shake their head, and nobody has it removed."
+        },
+        "approveBad": {
+          "title": "Removed by the stewards",
+          "body": "Before kick-off the stewards have it taken down and the fact ends up in a note to the police station. The club is not pleased."
+        },
+        "neutralise": {
+          "title": "Another phrase",
+          "body": "The banner is repainted with a message that concerns only the team. {painter} says it is a wasted opportunity, but finishes it."
+        },
+        "veto": {
+          "title": "It does not go up",
+          "body": "The cloth goes back to the store. {painter} leaves without speaking and for a while does not volunteer for jobs."
+        }
+      }
+    },
+    "id-newcomer-friction": {
+      "title": "The one who thinks differently",
+      "body": {
+        "v1": "{newcomer} joined the group recently and at some point at the hub it became clear they do not think like most of those present. {jokester} has been teasing {newcomer} for a week. Today {newcomer} is not laughing, and looks at everybody.",
+        "v2": "Everybody in the group already knows: {newcomer} has political ideas different from those prevailing at the hub. Nobody has said anything openly, but in practice {newcomer} is kept out of the conversation. {jokester} overdoes the jokes."
+      },
+      "choice": {
+        "defend": "Stand up for them",
+        "quiet": "Speak privately with {newcomer}",
+        "laugh": "Laugh along with the others"
+      },
+      "outcome": {
+        "defendOk": {
+          "title": "In the curva we stand together",
+          "body": "\"Here attendances count, not ideas.\" You say it without raising your voice and it works. {jokester} starts talking about something else. {newcomer} will not forget the moment."
+        },
+        "defendBad": {
+          "title": "One more argument",
+          "body": "The defence draws a heavy answer. Nobody openly says you are wrong, but another line of tension forms in the hub."
+        },
+        "quiet": {
+          "title": "Two words outside",
+          "body": "You tell {newcomer} that certain things pass at the hub and others do not, and that they have nothing to prove. They thank you without getting emotional."
+        },
+        "laugh": {
+          "title": "A joke",
+          "body": "You laugh, and for a moment you feel on the right side. When you look up, {newcomer} has already left the room, and will not show up for a while."
+        }
+      }
+    },
+    "id-media-label": {
+      "title": "What they call us",
+      "body": {
+        "v1": "A local daily publishes an article presenting {group} mostly through the political ideas of some of its members. {pressHead} is irritated: \"Three lines on the match and ten on who we are. As if we had nothing else.\"",
+        "v2": "The label recurs in two articles and a television report: the group as a politicised body. {pressHead} proposes a public reply. Some would rather let it go, because every reply is another headline."
+      },
+      "choice": {
+        "reply": "Draft a sober reply",
+        "silence": "Let it pass"
+      },
+      "outcome": {
+        "replyOk": {
+          "title": "A few lines",
+          "body": "The statement is dry: the group is made up of people of different orientations and the support is the only programme. The paper publishes it, without comment. That will do for now."
+        },
+        "replyBad": {
+          "title": "Even worse",
+          "body": "The tone is read as defensive and the paper builds another piece on it. For a few days there is no escape."
+        },
+        "silence": {
+          "title": "Not replying",
+          "body": "After a week nobody talks about it, but the label stays. At the next opportunity, it is what will be picked up."
+        }
+      }
+    },
+    "id-leaving-over-line": {
+      "title": "A card on the table",
+      "body": {
+        "v1": "{leaver} puts their card on the hub table. \"I can't do it any more. For a year nobody talks about anything else, and I come here for the support.\" There is no anger, only weariness. They look at you, waiting for a word.",
+        "v2": "{leaver} stops you at the exit. They say they are leaving the group and tell you in person because they respect you. The reason is not a quarrel: it is that the hub now seems like something else."
+      },
+      "choice": {
+        "persuade": "Try to persuade {leaver} to stay",
+        "understand": "Respect the choice and say goodbye to {leaver}",
+        "blame": "Say that whoever leaves now is worth nothing"
+      },
+      "outcome": {
+        "persuadeOk": {
+          "title": "A second thought",
+          "body": "You talk until late. In the end {leaver} takes the card back, on one condition: that at least when the match is on, people watch the match."
+        },
+        "persuadeBad": {
+          "title": "Decision made",
+          "body": "The reasons are the same as ever and {leaver} has thought them all through. They leave without turning. The card stays on the table."
+        },
+        "understand": {
+          "title": "A handshake",
+          "body": "You shake hands with {leaver} and say the door stays open. It is the only thing you can say without lying."
+        },
+        "blame": {
+          "title": "Words too many",
+          "body": "You say it in front of others. {leaver} looks at you as if they did not recognise you, then leaves. Those who heard remember and do not comment."
+        }
+      }
+    },
+    "id-friend-other-side": {
+      "title": "A friend from the other side",
+      "body": {
+        "v1": "{friend} is a long-standing friend, and you now think very differently about almost everything political. Today you are at a table, alone, and the conversation nears a point you had both avoided for months.",
+        "v2": "With {friend} politics was never a subject, until a few weeks ago. Then a comment, a reply and now there is a distance that was not there before. You arranged lunch and do not know whether it will do you good."
+      },
+      "choice": {
+        "talk": "Talk about it openly",
+        "avoid": "Talk only about football",
+        "cut": "Keep your distance"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Staying friends",
+          "body": "You say everything you think, without raising your voice. In the end you do not convince each other, but you recognise each other. You split the bill and agree to meet on Sunday."
+        },
+        "talkBad": {
+          "title": "One sentence too many",
+          "body": "One sentence slips, the other answers in kind and the lunch ends before coffee. You do not part as you once did."
+        },
+        "avoid": {
+          "title": "Common ground",
+          "body": "For two hours you talk about line-ups and referees. It is a tacit agreement, and it works. For now."
+        },
+        "cut": {
+          "title": "Distance",
+          "body": "You close the conversation in two sentences and pay the bill. You feel less alone than you feared and more than you would like."
+        }
+      }
+    },
+    "msg-hub-rules": {
+      "title": "Hub reminder",
+      "body": {
+        "v1": "{warden} has put a sheet up at the hub: keys only for those entitled to them, no guests after midnight, and anyone who consumes writes it down. \"It is not a matter of trust, it is a matter of order.\"",
+        "v2": "Message in the group chat from {warden}: remember the rules of the hub. It closes at two, chairs go back in place and whoever does not pay for the bar does not play clever with other people's accounts."
+      }
+    },
+    "msg-assembly-minutes": {
+      "title": "The assembly minutes",
+      "body": {
+        "v1": "{secretary} has transcribed the minutes of the last assembly and posted them on the board: items discussed, votes, absentees. Those who were not there can read what was decided. Those who were can check it is written correctly.",
+        "v2": "The minutes are at the hub: three pages, eleven items and two votes. {secretary} asks that any errors be flagged by Friday, because after that day what is written stands."
+      }
+    },
+    "msg-treasury-note": {
+      "title": "Treasury note",
+      "body": {
+        "v1": "{keeper} sends those in positions of responsibility the month's cash position: accounts in order, with expenses already committed for the coming trips. \"Whoever needs to ask for money, do so before it runs out.\"",
+        "v2": "{keeper}'s monthly statement is short: the till holds, but it has to be split between trips, material and the hub. No cause for celebration, nor for fear."
+      }
+    },
+    "msg-new-members-list": {
+      "title": "New members",
+      "body": {
+        "v1": "{registrar} has handed in at the hub the list of the season's new members: names, areas of origin, who vouched for them. Worth reading calmly, because each name is a face to recognise in the curva.",
+        "v2": "Message from {registrar}: the new members are listed. Some come from out of town, others from the neighbourhood. Whoever wants to accompany them in the first months, step forward."
+      }
+    },
+    "msg-board-circular": {
+      "title": "Board summons",
+      "body": {
+        "v1": "{secretary} summons the board for Thursday evening: an agenda with five items, including a section request and two cash matters. Everyone's presence is requested, because some votes will be close.",
+        "v2": "Internal circular: board meeting Thursday at nine. {secretary} notes that a long discussion is expected on the fourth item, and invites members to bring their figures."
+      }
+    },
+    "msg-banner-storage": {
+      "title": "The banner store",
+      "body": {
+        "v1": "{keeper} has reorganised the banner store: the cloths have been re-rolled, the old ones catalogued. Two need redoing, one is beyond saving. Whoever wants to help with the restoration, someone opens up on Saturday mornings.",
+        "v2": "Note from {keeper}: an inventory was taken in the store. Four poles and a section banner are missing. Whoever remembers where they left them, say so, with no hunt for culprits."
+      }
+    },
+    "msg-away-signup": {
+      "title": "Away trip sign-ups open",
+      "body": {
+        "v1": "{organizer} opens sign-ups for the next away trip: fee, departure time and meeting point are on the sheet at the hub. Whoever does not sign by Friday has no seat, even if they are a friend of someone.",
+        "v2": "Message from {organizer}: for Sunday's away trip you need to sign up. Seats on the coach are not many and anyone who has already missed more than one departure goes to the bottom of the list."
+      }
+    },
+    "msg-section-report": {
+      "title": "Section report",
+      "body": {
+        "v1": "{aide} sends you the section's monthly report: attendances at matches, trips organised, three new sign-ups, one member struggling with work. A page and a half, with a couple of requests at the end.",
+        "v2": "A report from {aide} arrives from the section: the meeting point works, attendances are stable, and there is a request to increase seats on the coach. An answer from you is awaited before anything moves."
+      }
+    },
+    "msg-summer-closure": {
+      "title": "Hub closed for holidays",
+      "body": {
+        "v1": "{warden} announces the hub stays closed from the first to the twentieth of August: keys in safekeeping, no meetings, only emergencies by phone. The meeting resumes from the end of the month, with the start of the league.",
+        "v2": "The notice is posted: hub closed for the summer break. {warden} reminds everyone that the last one out checks the lights and whoever has material to take away should do so by Saturday."
+      }
+    },
+    "msg-old-member-funeral": {
+      "title": "A death in the group",
+      "body": {
+        "v1": "An old member of the group has died, one of those who was there at the start. {elder} announces it at the hub in few words: the ceremony is on Friday, and whoever can is invited to bring a scarf. No singing, just being there.",
+        "v2": "One of the first to sign the banner passed away last night. {elder} says the group will be present at the funeral with the banner lowered. Nobody asks for a contribution: whoever wants to give something, give."
+      }
+    },
+    "msg-group-photo": {
+      "title": "The group photo",
+      "body": {
+        "v1": "{photographer} proposes the start-of-season group photo, in the curva, without banners. \"For the archive, not for the channel.\" Whoever wants to be in it, say so by Thursday.",
+        "v2": "There is a group photo to be taken and {photographer} wants it with everybody there is. The date is Saturday morning at the hub. For those with a reason not to appear, it is better to say so beforehand."
+      }
+    },
+    "msg-dues-reminder": {
+      "title": "The quarter's dues",
+      "body": {
+        "v1": "{treasurerAide} reminds everyone that payment of the quarter's dues is open. Whoever has difficulties should say so in private: nobody is put on a public list. Whoever forgets out of habit, yes.",
+        "v2": "Reminder for dues: deadline at the end of the month. {treasurerAide} is at the hub on Tuesday and Thursday evenings, with the register and little patience."
+      }
+    },
+    "msg-choreo-call": {
+      "title": "Hands wanted for the choreography",
+      "body": {
+        "v1": "{choreoLead} is looking for volunteers to fold, number and sort the cards for the next choreography. Work is done in the evening at the hub. No experience needed, just a couple of hours and a bit of patience.",
+        "v2": "Message from {choreoLead}: Sunday's choreography will not prepare itself. Three evenings at the hub, with pizza paid for by the till. Whoever comes gets their name on the back of the card they sort."
+      }
+    },
+    "msg-curva-notice": {
+      "title": "From the meeting between groups",
+      "body": {
+        "v1": "{delegate} attended the meeting between the groups of the curva and reports in a few lines: section spaces stay as last year, opening chants will be decided in turn, and for high-demand trips the vehicles are coordinated.",
+        "v2": "Report from {delegate} on the meeting with the other groups: nothing serious, but a couple of points to keep an eye on. On the space at the centre of the curva there is still no agreement, and it will be discussed again after the break."
+      }
+    },
+    "msg-young-turnout": {
+      "title": "More young people at the hub",
+      "body": {
+        "v1": "{head} notes that for some weeks more lads have been seen at the hub, nearly all under twenty. \"Good, but we have to explain to them where they stand and what is done here.\" Two or three people are sought to follow them in the first months.",
+        "v2": "The influx of the youngest is visible: the hub is full on Thursdays and the noise is different. {head} asks everyone not to be carried away by enthusiasm nor by distrust, and to give each their time."
+      }
+    },
     "curva-welcome": {
       "title": "A new season",
       "body": {
@@ -3530,6 +5288,209 @@
       "national": "National"
     }
   },
+  "groupUi": {
+    "statsTitle": "Statistics",
+    "stat": {
+      "respect": "Respect in the curva",
+      "reputation": "Reputation",
+      "publicImage": "Public image",
+      "cohesion": "Cohesion",
+      "heat": "Police attention"
+    },
+    "factionTension": "Tension between factions",
+    "cohesionTerms": "Cohesion terms",
+    "term": {
+      "relations": "Relations",
+      "results": "Results",
+      "morale": "Morale",
+      "factions": "Factions",
+      "ideology": "Political line"
+    },
+    "financeTitle": "Cash",
+    "treasury": "Group treasury",
+    "legalFund": "Legal fund",
+    "monthlyProjection": "Projected monthly balance",
+    "finance": {
+      "dues": "Dues",
+      "bar": "Clubhouse bar",
+      "cards": "Membership cards",
+      "rent": "Rent",
+      "material": "Materials",
+      "net": "Net"
+    },
+    "lineTitle": "Group line",
+    "ideology": "{axis} · intensity {intensity}",
+    "ideologyLabel": "Orientation",
+    "lineHint": "Moving the line upsets those who do not recognise themselves in the new direction.",
+    "lineCooldown": "The line changed recently: give it time.",
+    "line": {
+      "left": "Further left",
+      "right": "Further right",
+      "moreIntense": "More politicised",
+      "lessIntense": "Less politicised"
+    },
+    "hegemon": "Leads the curva",
+    "dissolved": "Disbanded",
+    "size": "{detailed} on file + {base} card holders = {total}",
+    "hq": {
+      "none": "None",
+      "garage": "Garage",
+      "small": "Small premises",
+      "full": "Full clubhouse"
+    },
+    "yourLevel": "Your level",
+    "notMember": "You are not a member",
+    "openMembers": "Members",
+    "openOrgChart": "Org chart",
+    "openCurva": "Curva",
+    "offersTitle": "Offers",
+    "offerClosed": "The offer is no longer valid.",
+    "proposal": {
+      "from": "{name} proposes you as $t(role.{roleId}.name).",
+      "anonymous": "People are talking about you as $t(role.{roleId}.name).",
+      "expires": "Expires on {date}",
+      "accept": "Accept",
+      "decline": "Decline"
+    },
+    "split": {
+      "asLeader": "Your faction is ready to leave the group and wants you to lead the new one.",
+      "invited": "A faction has left the group and founded {group}. They want you with them.",
+      "accept": "Go with them",
+      "decline": "Stay"
+    },
+    "boardTitle": "Board",
+    "boardEmpty": "No board members.",
+    "factionsTitle": "Factions",
+    "factionsEmpty": "No factions defined.",
+    "faction": {
+      "kind": "Kind",
+      "leader": "Leader",
+      "size": "Members",
+      "strength": "Weight",
+      "age": "Mean age",
+      "yours": "yours"
+    },
+    "votesTitle": "Latest votes on your candidacies",
+    "voteLine": "$t(role.{roleId}.name), {date}: {result} ({body})",
+    "voteWon": "elected",
+    "voteLost": "not elected",
+    "body": {
+      "supervisor": "supervisor",
+      "board": "board",
+      "assembly": "assembly",
+      "curva": "curva"
+    }
+  },
+  "membersUi": {
+    "title": "Members · {group}",
+    "search": "Search by name",
+    "filterLevel": "Filter by level",
+    "allLevels": "All levels",
+    "level": "Level {level}",
+    "filterFaction": "Filter by faction",
+    "allFactions": "All factions",
+    "noFaction": "No faction",
+    "onlyUnavailable": "Unavailable only",
+    "count": "{shown} of {total}",
+    "sortBy": "Sort by {column}",
+    "column": {
+      "name": "Name",
+      "age": "Age",
+      "role": "Role",
+      "respect": "Respect",
+      "morale": "Morale",
+      "attachment": "Bond",
+      "availability": "Availability",
+      "relation": "Relation",
+      "years": "Years"
+    },
+    "faction": "Faction",
+    "suspendedShort": "suspended",
+    "injuredShort": "injured",
+    "historic": "historic figure",
+    "attachment": "Bond with the group",
+    "availability": "Availability",
+    "suspended": "Suspended",
+    "days": "{days} days",
+    "relationsTitle": "Relations",
+    "noRelations": "No relevant relations.",
+    "isMentor": "is their pupil",
+    "hasMentor": "is their mentor",
+    "actionsTitle": "Actions",
+    "discipline": {
+      "warn": "Reprimand",
+      "suspend": "Suspension",
+      "demote": "Demotion",
+      "expel": "Expulsion"
+    },
+    "yourVote": "Your vote",
+    "voteFor": "In favour",
+    "voteAgainst": "Against",
+    "assign": "Assign: $t(role.{roleId}.name)",
+    "propose": "Propose: $t(role.{roleId}.name)",
+    "remove": "Remove: $t(role.{roleId}.name)",
+    "expelTitle": "Expel {name}?",
+    "expelBody": "{name} will leave the group. Expulsion weighs on cohesion and cannot be undone."
+  },
+  "orgUi": {
+    "title": "Org chart · {group}",
+    "level": "Level {level}",
+    "unlimited": "no limit",
+    "slots": "{held} of {capacity}",
+    "curvaScope": "curva role",
+    "vacant": "vacant: {n}"
+  },
+  "curvaUi": {
+    "title": "Curva",
+    "aggregate": "{numbers} organised fans · mean respect {respect} · orientation {axis}",
+    "column": {
+      "group": "Group",
+      "leader": "Leader",
+      "size": "Members",
+      "respect": "Respect",
+      "ideology": "Orientation",
+      "actions": "Actions"
+    },
+    "yours": "yours",
+    "open": "Open",
+    "frequent": "Frequent",
+    "relationsTitle": "Relations between groups",
+    "noRelations": "No relations to show."
+  },
+  "groupMsg": {
+    "memberLeft": {
+      "title": "A member has left",
+      "body": "{member} leaves {group}: $t(member.leftReason.{reason})."
+    },
+    "leaderChanged": {
+      "title": "New leader",
+      "body": "{leader} takes over from {from} at the head of {group}."
+    },
+    "roleFilled": {
+      "title": "Change on the board",
+      "body": "{member} is the new $t(role.{roleId}.name) of {group}."
+    },
+    "split": {
+      "title": "Split",
+      "body": "Part of {group} is leaving to found {newGroup}."
+    },
+    "founded": {
+      "title": "A new group is born",
+      "body": "{group} is born in the curva."
+    },
+    "dissolved": {
+      "title": "Group disbanded",
+      "body": "{group} no longer exists."
+    },
+    "hegemony": {
+      "title": "The curva changes hands",
+      "body": "{group} overtakes {previous} and leads the curva."
+    },
+    "historicFigure": {
+      "title": "A historic figure steps back",
+      "body": "{member} gives up every office in {group}, but remains a voice that counts."
+    }
+  },
   "groupScreen": {
     "title": "Group",
     "relation": "Relation with you",
@@ -3863,6 +5824,46 @@
         "v1": "In una conferenza stampa il presidente fissa i traguardi e promette investimenti. La curva ascolta con scetticismo e attenzione.",
         "v2": "Il numero uno del {club} parla di programmazione e sostenibilità. Non mancano le domande sul rapporto con la tifoseria."
       }
+    }
+  },
+  "faction": {
+    "kind": {
+      "oldGuard": "Old guard",
+      "youth": "Youngsters",
+      "ideological": "Political current",
+      "circle": "Circle of friends"
+    }
+  },
+  "relationLabel": {
+    "friendship": "Friendship",
+    "rivalry": "Rivalry",
+    "mentor": "Mentor",
+    "grudge": "Grudge"
+  },
+  "curva": {
+    "relation": {
+      "alliance": "Alliance",
+      "coexistence": "Coexistence",
+      "tension": "Tension",
+      "conflict": "Open conflict"
+    }
+  },
+  "lifeEvent": {
+    "workAway": "Job out of town",
+    "marriage": "Marriage",
+    "child": "Child",
+    "illness": "Illness"
+  },
+  "member": {
+    "leftReason": {
+      "quit": "Quit",
+      "retired": "Retired",
+      "faded": "Stepped aside",
+      "expelled": "Expelled",
+      "lifeEvent": "Personal reasons",
+      "split": "Split",
+      "switched": "Switched group",
+      "dissolved": "Group dissolved"
     }
   }
 }

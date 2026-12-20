@@ -1,0 +1,467 @@
+{
+  "events": [
+    {
+      "id": "vo-seek-support",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 100,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "candidate": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "subject": "candidate",
+      "choices": [
+        {
+          "id": "back",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "candidate",
+              "delta": 6
+            },
+            {
+              "type": "flag",
+              "key": "backed-candidate",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.vo-seek-support.outcome.back"
+            }
+          ]
+        },
+        {
+          "id": "weigh",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "candidate",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.vo-seek-support.outcome.weigh"
+            }
+          ]
+        },
+        {
+          "id": "against",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "candidate",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.vo-seek-support.outcome.against"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "weigh"
+    },
+    {
+      "id": "vo-rules-motion",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "weekday",
+          "days": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "proposer": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "proposer",
+      "choices": [
+        {
+          "id": "yes",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "proposer",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "flag",
+              "key": "voted-attendance",
+              "op": "set",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.vo-rules-motion.outcome.yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "proposer",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "flag",
+              "key": "voted-attendance",
+              "op": "set",
+              "value": 0
+            },
+            {
+              "type": "message",
+              "key": "event.vo-rules-motion.outcome.no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "proposer",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.vo-rules-motion.outcome.abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain"
+    },
+    {
+      "id": "vo-vacancy-open",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "stat",
+          "key": "respect",
+          "min": 30
+        }
+      ],
+      "actors": {
+        "head": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "head",
+      "choices": [
+        {
+          "id": "run",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "seeking-board",
+              "op": "set"
+            },
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.vo-vacancy-open.outcome.run"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.vo-vacancy-open.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "vo-confidence",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 55
+        }
+      ],
+      "actors": {
+        "promoter": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "promoter",
+      "choices": [
+        {
+          "id": "confirm",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "promoter",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.vo-confidence.outcome.confirm"
+            }
+          ]
+        },
+        {
+          "id": "withhold",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "promoter",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.vo-confidence.outcome.withholdOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 5,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.vo-confidence.outcome.withholdBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "promoter",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.vo-confidence.outcome.abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain"
+    },
+    {
+      "id": "vo-secret-ballot",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "weekday",
+          "days": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 70
+        }
+      ],
+      "actors": {
+        "chair": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "chair",
+      "choices": [
+        {
+          "id": "secret",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "chair",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.vo-secret-ballot.outcome.secret"
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "chair",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "courage",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.vo-secret-ballot.outcome.open"
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.vo-secret-ballot.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    }
+  ]
+}

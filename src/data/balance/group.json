@@ -1,0 +1,304 @@
+{
+  "messages": {
+    "notableLevel": 3,
+    "notableRespect": 45
+  },
+  "size": {
+    "maxDetailedMembers": {
+      "protagonistGroup": 80,
+      "otherGroups": 30
+    }
+  },
+  "newGroup": {
+    "stats": {
+      "respect": 15,
+      "reputation": 10,
+      "publicImage": 40,
+      "cohesion": 70,
+      "heat": 10
+    },
+    "treasury": 150,
+    "legalFund": 0
+  },
+  "influence": {
+    "levelWeight": 0.5,
+    "historicFactor": 1.5
+  },
+  "factions": {
+    "minSize": 3,
+    "edgeThreshold": 30,
+    "relationWeight": 1,
+    "ageWeight": 15,
+    "ageScale": 12,
+    "ideologyWeight": 20,
+    "iterations": 8,
+    "keepIdOverlap": 0.5,
+    "kinds": {
+      "oldGuardMinAge": 38,
+      "youthMaxAge": 25,
+      "ideologicalMinDistance": 1.5
+    },
+    "tension": {
+      "crossRelation": 1.2,
+      "ideology": 1,
+      "balanceWeight": 0.5
+    }
+  },
+  "cohesion": {
+    "weights": {
+      "relations": 0.3,
+      "results": 0.15,
+      "morale": 0.25,
+      "factions": 0.2,
+      "ideology": 0.1
+    },
+    "relationScale": 30,
+    "resultsWindow": 6,
+    "neutral": 50,
+    "inertia": 0.35
+  },
+  "split": {
+    "minFactionStrength": 0.2,
+    "maxCohesion": 40,
+    "minTension": 35,
+    "minGroupSize": 12,
+    "baseChance": 0.12,
+    "cooldownDays": 365,
+    "followMargin": 0,
+    "respectShare": 0.4,
+    "offerExpiryDays": 10
+  },
+  "recruitment": {
+    "month": 7,
+    "base": 1,
+    "respectFactor": 0.06,
+    "reputationFactor": 0.03,
+    "imageFactor": 0.02,
+    "noise": 2,
+    "ideologyReject": 0.85,
+    "baseMembersDrift": 8,
+    "age": {
+      "min": 16,
+      "max": 30
+    },
+    "extremeShare": 0.5
+  },
+  "assembly": {
+    "reviewBelow": 45,
+    "neutralApproval": 50,
+    "maxFills": 12,
+    "monthlyFills": 2
+  },
+  "curva": {
+    "hegemonyMargin": 5,
+    "voteRespectDivisor": 10,
+    "relations": {
+      "base": 10,
+      "ideology": 0.8,
+      "rivalry": 40,
+      "rate": 0.2,
+      "closenessRange": 30,
+      "thresholds": {
+        "alliance": 40,
+        "coexistence": 0,
+        "tension": -40
+      },
+      "afterSplit": -60
+    }
+  },
+  "generation": {
+    "followed": {
+      "groupCount": {
+        "min": 3,
+        "max": 5
+      },
+      "hegemonMembers": {
+        "min": 62,
+        "max": 78
+      },
+      "otherMembers": {
+        "min": 18,
+        "max": 28
+      },
+      "hegemonBaseMembers": {
+        "min": 40,
+        "max": 120
+      },
+      "otherBaseMembers": {
+        "min": 10,
+        "max": 40
+      },
+      "foundedYearsAgo": {
+        "min": 6,
+        "max": 45
+      },
+      "hegemonRespect": {
+        "min": 62,
+        "max": 76
+      },
+      "otherRespect": {
+        "min": 18,
+        "max": 48
+      },
+      "reputation": {
+        "min": 20,
+        "max": 60
+      },
+      "publicImage": {
+        "min": 30,
+        "max": 60
+      },
+      "cohesion": {
+        "min": 55,
+        "max": 80
+      },
+      "heat": {
+        "min": 5,
+        "max": 30
+      },
+      "otherTreasury": {
+        "min": 100,
+        "max": 900
+      },
+      "roleFill": [
+        0,
+        0.5,
+        0.7,
+        0.8,
+        1,
+        1
+      ],
+      "activeMemberShare": 0.4,
+      "maxGroups": 6,
+      "normalColorsChance": 0.5,
+      "hqWeights": {
+        "hegemon": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "other": [
+          3,
+          3,
+          1,
+          0
+        ]
+      },
+      "seniority": {
+        "perLevelMin": 0.8,
+        "perLevelMax": 2.4,
+        "extra": 2,
+        "joinJitterDays": 300
+      }
+    },
+    "ideology": {
+      "positionWeights": [
+        2,
+        3,
+        6,
+        3,
+        2
+      ],
+      "intensityMean": 40,
+      "intensityStdev": 25
+    },
+    "relations": {
+      "perMember": 4,
+      "mean": 8,
+      "stdev": 20,
+      "boardMean": 28,
+      "boardStdev": 14
+    },
+    "aggregate": {
+      "groupCount": {
+        "min": 2,
+        "max": 5
+      },
+      "curvaSize": {
+        "min": 150,
+        "max": 700
+      },
+      "sizeStrengthBase": 0.5,
+      "minGroupSize": 10,
+      "weightFloor": 0.3,
+      "leadShare": {
+        "min": 0.4,
+        "max": 0.65
+      },
+      "foundedYearsAgo": {
+        "min": 5,
+        "max": 50
+      },
+      "respect": {
+        "min": 15,
+        "max": 50
+      },
+      "reputation": {
+        "min": 10,
+        "max": 60
+      },
+      "publicImage": {
+        "min": 30,
+        "max": 60
+      },
+      "cohesion": {
+        "min": 50,
+        "max": 80
+      },
+      "heat": {
+        "min": 5,
+        "max": 30
+      },
+      "leadRespectBonus": 18
+    }
+  },
+  "commands": {
+    "proposeAppointment": {
+      "minLevel": 2,
+      "maxTargetLevel": 4,
+      "cooldownDays": 14,
+      "relationGain": 4
+    },
+    "directAppointment": {
+      "minLevel": 5,
+      "maxTargetLevel": 4,
+      "relationGain": 6,
+      "relationLoss": -10
+    },
+    "setLine": {
+      "minLevel": 5
+    },
+    "discipline": {
+      "minLevel": {
+        "warn": 3,
+        "suspend": 4,
+        "demote": 4,
+        "expel": 5
+      },
+      "warn": {
+        "respect": -1,
+        "morale": -6,
+        "relation": -3
+      },
+      "suspend": {
+        "days": 60,
+        "respect": -3,
+        "morale": -12,
+        "attachment": -10,
+        "relation": -8
+      },
+      "demote": {
+        "respect": -4,
+        "morale": -15,
+        "relation": -12
+      },
+      "expel": {
+        "misconduct": 1,
+        "respectHit": -2,
+        "cohesionHit": -3
+      },
+      "unjustRelation": -2
+    }
+  }
+}

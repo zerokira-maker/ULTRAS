@@ -6,6 +6,9 @@
 
 export type GameDate = string;
 
+/** Nominal days per year for tenure/seniority arithmetic (not calendar-exact). */
+export const DAYS_PER_YEAR = 365;
+
 /** 0 = Sunday ... 6 = Saturday (same convention as JS). */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 

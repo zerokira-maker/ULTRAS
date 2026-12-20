@@ -28,7 +28,7 @@ export function dataWith(mutate: (data: GameData) => void): GameData {
 export const rngNoiseSystem: SimSystem = {
   id: 'test.rngNoise',
   onDayEnd(ctx) {
-    ctx.world.treasury += ctx.rng.int(-3, 5);
+    ctx.world.flags['test.noise'] = (ctx.world.flags['test.noise'] ?? 0) + ctx.rng.int(-3, 5);
   },
 };
 

@@ -1,3 +1,16 @@
 {
-  "axisShiftThreshold": 100
+  "axisShiftThreshold": 100,
+  "friction": { "groupIntensityWeight": 0.6, "memberIntensityWeight": 0.4 },
+  "monthly": { "morale": 6, "attachment": 6, "distancePenalty": 3, "affinity": 1, "minDistance": 2 },
+  "derivation": { "historyWeight": 0.85 },
+  "conformity": { "driftPerMonth": 8, "protagonistFactor": 0.5, "intensityPull": 0.04 },
+  "push": {
+    "maxStep": 1,
+    "maxIntensityStep": 20,
+    "decayPerMonth": 0.1,
+    "attachmentHit": 25,
+    "moraleHit": 10,
+    "cooldownDays": 90
+  },
+  "members": { "positionStdev": 0.8, "intensityStdev": 18, "defaultIntensity": 25 }
 }

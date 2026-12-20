@@ -1,10 +1,11 @@
 /**
- * Career system (sez. 9), levels 0-1. Runs after football and before events
- * (systemOrder.ts).
+ * Career system (sez. 9). Runs after football/members/group/curva/ideology/economy
+ * and before events (systemOrder.ts).
  *   onDayStart   random task assignment
  *   onDayEnd     followed-club match (attendance, lastMatch), due tasks
- *   onWeekEnd    role applications, weekly duty practice
- *   onMonthEnd   salary and living costs, job standing, availability
+ *   onWeekEnd    role applications (votes for levels 3-5), weekly duty practice
+ *   onMonthEnd   salary and living costs, job standing, availability; misconduct decay,
+ *                demotion/expulsion review, expired and new NPC proposals
  *   onSeasonEnd  season counters, aging (+1 year), expired season ticket
  */
 import type { SimContext, SimSystem } from '@/core/system';
@@ -17,6 +18,8 @@ import { processMonthlyJob } from './job';
 import { evaluateApplications, grantProtagonistRole } from './promotion';
 import { memberLevel, primaryRole, roleDef } from './roles';
 import { maybeAssignTask, resolveDueTasks } from './tasks';
+import { decayMisconduct, reviewProtagonist } from './discipline';
+import { considerProposals, expireProposals } from './proposals';
 
 /** Weekly xp to the visible key attributes of the primary role (level >= 1). */
 function dutyPractice(ctx: SimContext): void {
@@ -61,6 +64,10 @@ export const careerSystem: SimSystem = {
   },
   onMonthEnd(ctx) {
     processMonthlyJob(ctx, getProtagonist(ctx.world));
+    decayMisconduct(ctx);
+    reviewProtagonist(ctx);
+    expireProposals(ctx);
+    considerProposals(ctx);
   },
   onSeasonEnd(ctx) {
     seasonRollover(ctx);

@@ -20,7 +20,9 @@ import type { GameData } from '@/data/loader';
 import type { ClubState, Footballer, FootballState } from '@/sim/football/types';
 import { emptyFootballState, generateFootballWorld } from '@/sim/football/worldgen';
 import type { Member } from '@/sim/members/types';
-import type { Group } from '@/sim/group/types';
+import type { Faction, Group } from '@/sim/group/types';
+import type { RelationEdge } from '@/sim/members/relations';
+import type { Fanbase } from '@/sim/curva/types';
 import type { NewsItem } from '@/sim/media/news';
 import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
@@ -84,8 +86,6 @@ export interface World {
   season: number;
   /** Counter for deterministic ids (see newId). */
   nextId: number;
-  /** Group treasury (euro). Moves into Group in M3. */
-  treasury: number;
   /** Oldest first. */
   inbox: InboxMessage[];
   /** Upcoming entries, past ones are pruned daily. */
@@ -103,6 +103,12 @@ export interface World {
   members: Record<ID, Member>;
   protagonistId: ID;
   groups: Record<ID, Group>;
+  /** Sparse social graph: pairKey(a, b) -> edge. Only through sim/members/relations.ts. */
+  relations: Record<string, RelationEdge>;
+  /** Factions of the detailed groups (sim/group/factions.ts), recomputed monthly. */
+  factions: Record<ID, Faction>;
+  /** One per club, key = club id (sim/curva/types.ts). */
+  fanbases: Record<ID, Fanbase>;
   /** Oldest first (sim/media/news.ts). */
   news: NewsItem[];
   /** Story flags set by events and systems (numeric; 1 = set). */
@@ -142,7 +148,7 @@ export function isSeasonEnd(date: GameDate, seasonStart: { month: number; day: n
 }
 
 export function createWorld(seed: number, data: GameData, setup: NewGameSetup = {}): World {
-  const { time, economy } = data.balance;
+  const { time } = data.balance;
   const normalized = normalizeSeed(seed);
   const world: World = {
     seed: normalized,
@@ -150,7 +156,6 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     date: time.startDate,
     season: seasonOf(time.startDate, time.seasonStart),
     nextId: 1,
-    treasury: economy.startingTreasury,
     inbox: [],
     agenda: [],
     settings: {
@@ -164,6 +169,9 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     members: {},
     protagonistId: '',
     groups: {},
+    relations: {},
+    factions: {},
+    fanbases: {},
     news: [],
     flags: {},
     events: emptyEventsState(),

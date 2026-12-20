@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { INTERRUPT_REASONS } from '@/core/interrupts';
 import { gameDateSchema } from './common';
 import { footballBalanceSchema } from './footballBalance';
+import { groupBalanceSchema } from './groupBalance';
 import {
   careerBalanceSchema,
   eventsBalanceSchema,
@@ -48,8 +49,29 @@ export const timeBalanceSchema = z
   });
 
 export const economyBalanceSchema = z.object({
-  /** Group treasury at the start of a new game (euro). */
+  /** Treasury of the followed curva's groups at the start of a new game (euro). Group.treasury. */
   startingTreasury: z.number().int().min(0),
+  /** Group.legalFund (cassa legale, sez. 21) at the start of a new game. */
+  startingLegalFund: z.number().int().min(0),
+  /**
+   * Basic group cash (sez. 21), monthly per active detailed group (sim/economy/groupFinance.ts):
+   *   income  = duesPerMember * collection * size            (quote)
+   *           + bar[hq] * size                                (bar della sede)
+   *           + cardFee * size      in `cardMonth`            (tesseramenti)
+   *   expense = rent[hq] + materialPerMember * size           (affitto, materiale)
+   * legalFundShare of the dues goes to the legal fund instead of the treasury. The
+   * treasury never goes below zero: unpaid expenses are simply not paid.
+   */
+  group: z.object({
+    duesPerMember: z.number().min(0),
+    collection: z.number().min(0).max(1),
+    cardFee: z.number().min(0),
+    cardMonth: z.number().int().min(1).max(12),
+    legalFundShare: z.number().min(0).max(1),
+    materialPerMember: z.number().min(0),
+    rent: z.object({ none: z.number().min(0), garage: z.number().min(0), small: z.number().min(0), full: z.number().min(0) }),
+    bar: z.object({ none: z.number().min(0), garage: z.number().min(0), small: z.number().min(0), full: z.number().min(0) }),
+  }),
 });
 
 export const inboxBalanceSchema = z.object({
@@ -67,6 +89,7 @@ export const balanceSchema = z.object({
   events: eventsBalanceSchema,
   text: textBalanceSchema,
   ideology: ideologyBalanceSchema,
+  group: groupBalanceSchema,
 });
 
 export type TimeBalance = z.infer<typeof timeBalanceSchema>;
@@ -74,6 +97,7 @@ export type EconomyBalance = z.infer<typeof economyBalanceSchema>;
 export type InboxBalance = z.infer<typeof inboxBalanceSchema>;
 export type Balance = z.infer<typeof balanceSchema>;
 export type { FootballBalance } from './footballBalance';
+export type { GroupBalance } from './groupBalance';
 export type {
   CareerBalance,
   EventsBalance,

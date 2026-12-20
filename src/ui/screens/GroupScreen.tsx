@@ -1,111 +1,305 @@
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useGameStore } from '../store/gameStore';
-import { useSimQuery } from '../sim/useSimQuery';
+import type { GroupDetailView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
+import { formatCurrency, formatDate } from '../format';
+import { useGameActions, useGameStore } from '../store/gameStore';
+import { uiStore, useUiStore } from '../uiStore';
+import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
-import { ATTRIBUTE_GROUPS } from './career/logic';
-import { AttributeCell } from './ProfileScreen';
+import { RoleProposalCard, SplitOfferCard } from './group/Offers';
+import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './career/career.module.css';
+import gstyles from './group/group.module.css';
 
+const STAT_KEYS = ['respect', 'reputation', 'publicImage', 'cohesion', 'heat'] as const;
+const TERM_KEYS = ['relations', 'results', 'morale', 'factions', 'ideology'] as const;
 
-function MemberDetail({ memberId }: { memberId: string }) {
+function Stats({ g }: { g: GroupDetailView }) {
   const { t } = useTranslation();
-  const q = useSimQuery((c) => c.getMember(memberId), [memberId]);
-  const m = q.data;
   return (
-    <article className={styles.panel} aria-live="polite">
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={m !== null}>
-        {m && (
-          <>
-            <h2>{m.name}</h2>
-            <p className={styles.dim}>
-              {t('profile.ageLine', { age: m.age })} · {m.roles.map((r) => t(`role.${r}.name`)).join(', ')}
-            </p>
-            <dl className={cstyles.stats}>
-              <dt>{t('profile.respect')}</dt>
-              <dd>{m.respect}</dd>
-              <dt>{t('groupScreen.relation')}</dt>
-              <dd>{m.relation}</dd>
-              <dt>{t('profile.morale')}</dt>
-              <dd>{m.morale}</dd>
-              <dt>{t('profile.fitness')}</dt>
-              <dd>{m.condition}</dd>
-            </dl>
-            {(Object.keys(ATTRIBUTE_GROUPS) as Array<keyof typeof ATTRIBUTE_GROUPS>).map((g) => (
-              <section key={g} aria-label={t(`profile.group.${g}`)}>
-                <h3>{t(`profile.group.${g}`)}</h3>
-                <ul className={cstyles.attrGrid}>
-                  {ATTRIBUTE_GROUPS[g].map((k) => (
-                    <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={m.attributes[k]} />
-                  ))}
-                </ul>
-              </section>
+    <div className={styles.panel}>
+      <h2>{t('groupUi.statsTitle')}</h2>
+      <dl className={cstyles.stats}>
+        {STAT_KEYS.map((k) => (
+          <div key={k}>
+            <dt>{t(`groupUi.stat.${k}`)}</dt>
+            <dd>{Math.round(g.stats[k])}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>{t('groupUi.factionTension')}</dt>
+          <dd>{g.factionTension}</dd>
+        </div>
+      </dl>
+      {g.cohesionTerms && (
+        <>
+          <h3>{t('groupUi.cohesionTerms')}</h3>
+          <dl className={cstyles.stats}>
+            {TERM_KEYS.map((k) => (
+              <div key={k}>
+                <dt>{t(`groupUi.term.${k}`)}</dt>
+                <dd>{Math.round(g.cohesionTerms![k])}</dd>
+              </div>
             ))}
-          </>
-        )}
-      </QueryView>
-    </article>
+          </dl>
+        </>
+      )}
+    </div>
   );
 }
 
-/** Read-only group overview and member list (M3 adds votes, factions, org chart). */
+function Finance({ g }: { g: GroupDetailView }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const m = g.finance.monthly;
+  const money = (n: number) => formatCurrency(n, language);
+  const lines: [string, number][] = [
+    ['dues', m.dues],
+    ['bar', m.bar],
+    ['cards', m.cards],
+    ['rent', -m.rent],
+    ['material', -m.material],
+  ];
+  return (
+    <div className={styles.panel} data-testid="group-finance">
+      <h2>{t('groupUi.financeTitle')}</h2>
+      <dl className={cstyles.stats}>
+        <div>
+          <dt>{t('groupUi.treasury')}</dt>
+          <dd>{money(g.finance.treasury)}</dd>
+        </div>
+        <div>
+          <dt>{t('groupUi.legalFund')}</dt>
+          <dd>{money(g.finance.legalFund)}</dd>
+        </div>
+      </dl>
+      <h3>{t('groupUi.monthlyProjection')}</h3>
+      <dl className={cstyles.stats}>
+        {lines.map(([k, v]) => (
+          <div key={k}>
+            <dt>{t(`groupUi.finance.${k}`)}</dt>
+            <dd>{money(v)}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>{t('groupUi.finance.net')}</dt>
+          <dd>{money(m.net)}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function LineControl({ g }: { g: GroupDetailView }) {
+  const { t } = useTranslation();
+  const actions = useGameActions();
+  const busy = useGameStore((s) => s.busy);
+  const push = (position: number, intensity: number) =>
+    void actions.dispatch({ type: 'setGroupLine', position, intensity });
+  const disabled = busy || g.push.onCooldown;
+  return (
+    <div className={styles.panel} data-testid="group-line">
+      <h2>{t('groupUi.lineTitle')}</h2>
+      <p>
+        {t('groupUi.ideology', {
+          axis: t(`ideology.axis.${g.ideology.axis}`),
+          intensity: g.ideology.intensity,
+        })}
+      </p>
+      <p className={styles.dim}>{t('groupUi.lineHint')}</p>
+      {g.push.onCooldown && <p className={styles.notice}>{t('groupUi.lineCooldown')}</p>}
+      <div className={styles.actions}>
+        <FocusButton disabled={disabled} onPress={() => push(-1, 0)}>
+          {t('groupUi.line.left')}
+        </FocusButton>
+        <FocusButton disabled={disabled} onPress={() => push(1, 0)}>
+          {t('groupUi.line.right')}
+        </FocusButton>
+        <FocusButton disabled={disabled} onPress={() => push(0, 10)}>
+          {t('groupUi.line.moreIntense')}
+        </FocusButton>
+        <FocusButton disabled={disabled} onPress={() => push(0, -10)}>
+          {t('groupUi.line.lessIntense')}
+        </FocusButton>
+      </div>
+    </div>
+  );
+}
+
+function Body({ g }: { g: GroupDetailView }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  return (
+    <>
+      <div className={styles.panel}>
+        <div className={styles.header}>
+          <span
+            className={gstyles.swatch}
+            style={{ background: g.colors[0], borderColor: g.colors[1] }}
+            aria-hidden="true"
+          />
+          {g.isHegemon && <span className={gstyles.badge}>{t('groupUi.hegemon')}</span>}
+          {g.dissolved && <span className={gstyles.badge}>{t('groupUi.dissolved')}</span>}
+        </div>
+        <dl className={cstyles.stats}>
+          <div>
+            <dt>{t('groupScreen.founded')}</dt>
+            <dd>{g.founded}</dd>
+          </div>
+          <div>
+            <dt>{t('groupScreen.leader')}</dt>
+            <dd>{g.leader ? g.leader.name : '—'}</dd>
+          </div>
+          <div>
+            <dt>{t('groupScreen.membersCount')}</dt>
+            <dd>{t('groupUi.size', { detailed: g.size.detailed, base: g.size.base, total: g.size.total })}</dd>
+          </div>
+          <div>
+            <dt>{t('groupScreen.hq')}</dt>
+            <dd>{t(`groupUi.hq.${g.hq?.level ?? 'none'}`)}</dd>
+          </div>
+          <div>
+            <dt>{t('groupUi.ideologyLabel')}</dt>
+            <dd>
+              {t('groupUi.ideology', {
+                axis: t(`ideology.axis.${g.ideology.axis}`),
+                intensity: g.ideology.intensity,
+              })}
+            </dd>
+          </div>
+          <div>
+            <dt>{t('groupUi.yourLevel')}</dt>
+            <dd>{g.permissions.member ? g.permissions.level : t('groupUi.notMember')}</dd>
+          </div>
+        </dl>
+        <div className={styles.actions}>
+          <FocusButton onPress={() => uiStore.getState().setScreen('members')}>
+            {t('groupUi.openMembers')}
+          </FocusButton>
+          <FocusButton onPress={() => uiStore.getState().setScreen('orgchart')}>
+            {t('groupUi.openOrgChart')}
+          </FocusButton>
+          <FocusButton onPress={() => uiStore.getState().setScreen('curva')}>
+            {t('groupUi.openCurva')}
+          </FocusButton>
+        </div>
+      </div>
+
+      {(g.proposals.length > 0 || g.splitOffer) && (
+        <div className={styles.panel}>
+          <h2>{t('groupUi.offersTitle')}</h2>
+          {g.proposals.map((p) => (
+            <RoleProposalCard key={p.id} proposal={p} />
+          ))}
+          {g.splitOffer && <SplitOfferCard offer={g.splitOffer} />}
+        </div>
+      )}
+
+      <div className={styles.grid}>
+        <Stats g={g} />
+        <Finance g={g} />
+      </div>
+
+      <div className={styles.panel}>
+        <h2>{t('groupUi.boardTitle')}</h2>
+        {g.board.length === 0 ? (
+          <p className={styles.dim}>{t('groupUi.boardEmpty')}</p>
+        ) : (
+          <ul className={styles.list} data-testid="board-list">
+            {g.board.map((b) => (
+              <li key={b.id}>
+                <FocusButton
+                  variant="nav"
+                  className={gstyles.nameButton}
+                  onPress={() => uiStore.getState().openMember(b.id, g.id)}
+                >
+                  {b.name} · {b.roles.map((r) => t(`role.${r}.name`)).join(', ')} · {t('profile.respect')}{' '}
+                  {b.respect}
+                </FocusButton>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className={styles.panel}>
+        <h2>{t('groupUi.factionsTitle')}</h2>
+        {g.factions.length === 0 ? (
+          <p className={styles.dim}>{t('groupUi.factionsEmpty')}</p>
+        ) : (
+          <div className={gstyles.tableWrap}>
+            <table className={gstyles.dense} data-testid="factions-table">
+              <thead>
+                <tr>
+                  <th scope="col" className={gstyles.left}>
+                    {t('groupUi.faction.kind')}
+                  </th>
+                  <th scope="col" className={gstyles.left}>
+                    {t('groupUi.faction.leader')}
+                  </th>
+                  <th scope="col">{t('groupUi.faction.size')}</th>
+                  <th scope="col">{t('groupUi.faction.strength')}</th>
+                  <th scope="col">{t('groupUi.faction.age')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {g.factions.map((f) => (
+                  <tr key={f.id}>
+                    <td className={gstyles.left}>
+                      {t(`faction.kind.${f.kind}`)}
+                      {f.withProtagonist ? ` (${t('groupUi.faction.yours')})` : ''}
+                    </td>
+                    <td className={gstyles.left}>{f.leader?.name ?? '—'}</td>
+                    <td>{f.size}</td>
+                    <td>{f.strength}%</td>
+                    <td>{f.meanAge}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {g.permissions.setLine && <LineControl g={g} />}
+
+      {g.votes.length > 0 && (
+        <div className={styles.panel}>
+          <h2>{t('groupUi.votesTitle')}</h2>
+          <ul className={styles.list}>
+            {g.votes
+              .slice()
+              .reverse()
+              .map((v, i) => (
+                <li key={i}>
+                  {t('groupUi.voteLine', {
+                    roleId: v.roleId,
+                    date: formatDate(v.date, language, false),
+                    result: t(v.won ? 'groupUi.voteWon' : 'groupUi.voteLost'),
+                    body: t(`groupUi.body.${v.body}`),
+                  })}
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Group overview (sez. 12): identity, stats, board, factions, cash, line, offers. */
 export function GroupScreen() {
   const { t } = useTranslation();
   const snapshot = useGameStore((s) => s.snapshot);
-  const q = useSimQuery((c) => c.getGroup(), [snapshot]);
-  const [selected, setSelected] = useState<string | null>(null);
+  const groupId = useUiStore((s) => s.groupId);
+  const q = useSimQuery((c) => c.getGroupDetail(groupId ?? undefined), [snapshot, groupId]);
   const g = q.data;
-  useEffect(() => {
-    if (selected === null && g?.members[0]) setSelected(g.members[0].id);
-  }, [g, selected]);
-
   return (
     <section className={styles.screen} aria-labelledby="group-title">
       <h1 id="group-title">{g ? g.name : t('groupScreen.title')}</h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null}>
-        {g && (
-          <>
-            <div className={styles.panel}>
-              <dl className={cstyles.stats}>
-                <dt>{t('groupScreen.founded')}</dt>
-                <dd>{g.founded}</dd>
-                <dt>{t('groupScreen.leader')}</dt>
-                <dd>{g.leader ? g.leader.name : '—'}</dd>
-                <dt>{t('groupScreen.membersCount')}</dt>
-                <dd>{g.members.length}</dd>
-                <dt>{t('groupScreen.respect')}</dt>
-                <dd>{Math.round(g.stats.respect)}</dd>
-                <dt>{t('groupScreen.cohesion')}</dt>
-                <dd>{Math.round(g.stats.cohesion)}</dd>
-                <dt>{t('groupScreen.hq')}</dt>
-                <dd>{g.hq ? t('groupScreen.hqYes') : t('groupScreen.hqNo')}</dd>
-              </dl>
-            </div>
-            <div className={styles.split}>
-              <ul className={styles.list} data-testid="member-list">
-                {g.members.map((m) => (
-                  <li key={m.id}>
-                    <FocusButton
-                      variant="nav"
-                      selected={m.id === selected}
-                      className={styles.msgButton}
-                      aria-current={m.id === selected ? 'true' : undefined}
-                      onPress={() => setSelected(m.id)}
-                    >
-                      <span>{m.isProtagonist ? t('groupScreen.you', { name: m.name }) : m.name}</span>
-                      <span className={styles.dim}>
-                        {t(`role.${m.roles[0] ?? 'occasional-fan'}.name`)} · {t('profile.respect')} {m.respect}
-                      </span>
-                    </FocusButton>
-                  </li>
-                ))}
-              </ul>
-              {selected && <MemberDetail memberId={selected} />}
-            </div>
-          </>
-        )}
+        {g && <Body g={g} />}
       </QueryView>
     </section>
   );

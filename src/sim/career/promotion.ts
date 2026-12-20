@@ -1,8 +1,14 @@
 /**
- * Promotions (sez. 9.2), M2 scope: the protagonist applies for a role (levels
- * up to balance career.candidacy.maxApplicableLevel); applications are judged at
- * the first week end after evaluationDelayDays by a single NPC decider
- * (supervisorFor: role supervisors -> vice leader -> leader).
+ * Promotions (sez. 9.2): the protagonist applies for a role (levels up to balance
+ * career.candidacy.maxApplicableLevel = 5); applications are judged at the first
+ * week end after evaluationDelayDays by the role's body (sim/career/votes.ts):
+ *   'supervisor' (levels 1-2): single NPC decider (supervisorFor: role supervisors ->
+ *       vice leader -> leader), score threshold + best NPC competitor (M2 rule);
+ *   'board' / 'assembly' (levels 3-5) and 'curva' (curva roles): score threshold as
+ *       eligibility gate, then runVote among the protagonist and the best
+ *       votes.competitors NPCs. The tally is kept in career.votes.
+ * NPC proposals: sim/career/proposals.ts. Demotions/expulsions: sim/career/discipline.ts.
+ * NPC offices (assembly, vacancies): sim/career/appointments.ts.
  *
  * Candidacy score (0-100), weights in balance/career.json candidacy.weights:
  *   respect                      status.respect                       (0-100)
@@ -12,8 +18,6 @@
  *   attendance                   min(season attendance, cap) / cap * 100
  * Accepted if score + U(-noise, noise) >= thresholdByLevel[level] and, for roles
  * with limited capacity, >= the best NPC competitor (who otherwise gets the role).
- *
- * M3 adds: board/assembly votes for levels 3-5, NPC-driven proposals, demotions.
  */
 import { diffDays, month } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
@@ -27,7 +31,12 @@ import type { Member } from '@/sim/members/types';
 import { affiliatedGroup } from '@/sim/events/context';
 import { supervisorFor } from '@/sim/group/queries';
 import { ROLE } from '@/data/schemas/content';
-import { assignRole, hasVacancy, holdsOrImplies, isRole, removeRole, roleCapacity, roleDef } from './roles';
+import { hasVacancyFor, npcCandidates } from './appointments';
+import { assignRole, holdsOrImplies, isRole, removeRole, roleCapacity, roleDef } from './roles';
+import { runVote, voteBodyFor } from './votes';
+
+/** world.flags key prefix set when a group expels the protagonist (blocks re-joining it). */
+export const EXPELLED_FLAG_PREFIX = 'expelledFrom.';
 
 export interface CandidacyScore {
   respect: number;
@@ -89,6 +98,7 @@ export const APPLICATION_BLOCKERS = [
   'cooldown',
   'noVacancy',
   'slotsFull',
+  'expelled',
 ] as const;
 export type ApplicationBlocker = (typeof APPLICATION_BLOCKERS)[number];
 
@@ -114,7 +124,9 @@ export function applicationBlockers(world: World, data: GameData, roleId: string
   if (p.career.applications.some((a) => a.roleId === roleId)) out.push('pending');
   const rejected = p.career.rejections[roleId];
   if (rejected && diffDays(rejected, world.date) < cfg.reapplyCooldownDays) out.push('cooldown');
-  if (group && !hasVacancy(data, group, roleId)) out.push('noVacancy');
+  if (group && !hasVacancyFor(world, data, group, roleId)) out.push('noVacancy');
+  if (group && world.flags[EXPELLED_FLAG_PREFIX + group.id] !== undefined && p.groupId === null)
+    out.push('expelled');
   // sez. 9: one primary + one secondary role. A third specialization needs a resignation first.
   if (!def.base && p.roles.filter((r) => !roleDef(data, r).base).length >= 2) out.push('slotsFull');
   return out;
@@ -157,27 +169,9 @@ export function resignProtagonistRole(ctx: SimContext, roleId: string): boolean 
 
 /** Best NPC competitor for a capacity-limited role: [memberId, score] or null. */
 function bestCompetitor(ctx: SimContext, roleId: string, deciderId: string | null): [string, number] | null {
-  const { world, data } = ctx;
-  const group = affiliatedGroup(world);
+  const group = affiliatedGroup(ctx.world);
   if (!group) return null;
-  const def = roleDef(data, roleId);
-  let best: [string, number] | null = null;
-  for (const id of group.memberIds) {
-    const m = world.members[id];
-    if (!m || id === world.protagonistId || id === deciderId) continue;
-    // Candidates: members below the role (base roles of the same level count as below).
-    const outranks = m.roles.some((r) => {
-      const held = roleDef(data, r);
-      return held.level > def.level || (!held.base && held.level >= def.level);
-    });
-    if (outranks || holdsOrImplies(data, m, roleId)) continue;
-    if (def.requires.anyRole.length > 0 && !def.requires.anyRole.some((r) => holdsOrImplies(data, m, r)))
-      continue;
-    if (m.status.respect < def.requires.minRespect) continue;
-    const score = candidacyScore(world, data, id, roleId, deciderId).total;
-    if (!best || score > best[1]) best = [id, score];
-  }
-  return best;
+  return npcCandidates(ctx.world, ctx.data, group, roleId, { deciderId, limit: 1 })[0] ?? null;
 }
 
 /** Week end: judges applications older than evaluationDelayDays. */
@@ -213,20 +207,49 @@ export function evaluateApplications(ctx: SimContext): void {
       continue;
     }
     const def = roleDef(data, roleId);
-    const deciderId = supervisorFor(data, group, roleId, [p.id]);
+    const body = voteBodyFor(data, roleId);
+    const deciderId = body === 'supervisor' ? supervisorFor(data, group, roleId, [p.id]) : null;
     const score =
       candidacyScore(world, data, p.id, roleId, deciderId).total + ctx.rng.range(-cfg.noise, cfg.noise);
     const threshold = cfg.thresholdByLevel[def.level] ?? 100;
-    const rival = roleCapacity(def, group) !== null ? bestCompetitor(ctx, roleId, deciderId) : null;
     if (score < threshold) {
       reject('score');
       continue;
     }
-    if (rival && rival[1] > score) {
-      const m = world.members[rival[0]];
-      if (m) assignRole(world, data, m.id, roleId, group.id);
-      reject('outscored', { rival: m ? `${m.firstName} ${m.lastName}` : '' });
-      continue;
+    if (body !== 'supervisor') {
+      const rivals = npcCandidates(world, data, group, roleId, {
+        limit: data.balance.career.votes.competitors,
+      });
+      const vote = runVote(ctx, {
+        groupId: group.id,
+        roleId,
+        candidates: [p.id, ...rivals.map(([id]) => id)],
+        body,
+      });
+      p.career.votes.push({
+        roleId,
+        date: world.date,
+        body,
+        tally: { ...vote.tally },
+        winnerId: vote.winnerId,
+      });
+      if (p.career.votes.length > 10) p.career.votes.shift();
+      if (vote.winnerId !== p.id) {
+        const m = vote.winnerId ? world.members[vote.winnerId] : undefined;
+        if (m) {
+          assignRole(world, data, m.id, roleId, group.id);
+          reject('outscored', { rival: `${m.firstName} ${m.lastName}` });
+        } else reject('vote');
+        continue;
+      }
+    } else {
+      const rival = roleCapacity(def, group) !== null ? bestCompetitor(ctx, roleId, deciderId) : null;
+      if (rival && rival[1] > score) {
+        const m = world.members[rival[0]];
+        if (m) assignRole(world, data, m.id, roleId, group.id);
+        reject('outscored', { rival: m ? `${m.firstName} ${m.lastName}` : '' });
+        continue;
+      }
     }
     p.personalMoney -= def.fee;
     grantProtagonistRole(ctx, roleId, 'candidacy');

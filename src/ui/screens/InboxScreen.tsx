@@ -5,6 +5,7 @@ import { uiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
 import { formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel } from './InboxActions';
+import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 
@@ -65,6 +66,9 @@ export function InboxScreen() {
                 <p>{t(selected.bodyKey, selected.params)}</p>
                 {selected.kind === 'decision' && <DecisionPanel message={selected} />}
                 {selected.kind === 'task' && <TaskPanel message={selected} />}
+                {(selected.titleKey === PROPOSAL_TITLE_KEY || selected.titleKey === SPLIT_OFFER_TITLE_KEY) && (
+                  <OfferPanel message={selected} />
+                )}
                 <div className={styles.actions}>
                   <FocusButton
                     disabled={selected.read}

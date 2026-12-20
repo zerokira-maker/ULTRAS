@@ -44,8 +44,9 @@ describe('new game: protagonist and minimal group', () => {
     expect(memberLevel(data, p)).toBe(0);
     expect(p.groupId).toBeNull();
     const group = affiliatedGroup(w);
-    const expected = data.balance.members.minimalGroup.composition.reduce((s, c) => s + c.count, 0);
-    expect(group?.memberIds).toHaveLength(expected);
+    const sizes = data.balance.group.generation.followed.hegemonMembers;
+    expect(group?.memberIds.length).toBeGreaterThanOrEqual(sizes.min);
+    expect(group?.memberIds.length).toBeLessThanOrEqual(sizes.max);
     expect(group?.clubId).toBe(w.followedClubId);
     expect(groupLeaderId(group!)).not.toBeNull();
     for (const id of group!.memberIds) expect(getRelation(w, p.id, id)).toBe(getRelation(w, id, p.id));
@@ -160,7 +161,9 @@ describe('candidacy and promotion', () => {
     const ctx = testContext();
     const p = getProtagonist(ctx.world);
     expect(applicationBlockers(ctx.world, ctx.data, 'card-holder')).toContain('requiresRole');
-    expect(applicationBlockers(ctx.world, ctx.data, 'treasurer')).toContain('notApplicable');
+    // M3: every non-automatic role up to level 5 can be applied for; level 0 roles never.
+    expect(applicationBlockers(ctx.world, ctx.data, 'curva-fan')).toContain('notApplicable');
+    expect(applicationBlockers(ctx.world, ctx.data, 'treasurer')).not.toContain('notApplicable');
     grantProtagonistRole(ctx, 'sympathizer', 'ladder');
     expect(applicationBlockers(ctx.world, ctx.data, 'card-holder')).toEqual([]);
     p.status.respect = 80;
@@ -224,7 +227,7 @@ describe('candidacy and promotion', () => {
     evaluateApplications(ctx);
     expect(p.roles).toEqual(['card-holder']);
     expect(rival.roles).toEqual(['flag-waver']);
-    expect(group.roles['flag-waver']).toEqual([rivalId]);
+    expect(group.roles['flag-waver']).toContain(rivalId);
     expect(ctx.world.inbox.at(-1)?.bodyKey).toBe('inbox.career.applicationRejected.body.outscored');
   });
 

@@ -1,6 +1,8 @@
 /**
  * Career state of the protagonist (sez. 9), stored in Protagonist.career.
- * Levels 0-1 in M2; M3 adds votes, proposals and the higher levels.
+ * Levels 0-1 in M2; M3 adds votes (sim/career/votes.ts), NPC proposals
+ * (sim/career/proposals.ts), demotions/expulsions (sim/career/discipline.ts)
+ * and split offers (sim/group/split.ts).
  */
 import type { GameDate } from '@/core/date';
 
@@ -9,6 +11,40 @@ type ID = string;
 export interface RoleApplication {
   roleId: string;
   appliedOn: GameDate;
+}
+
+/** An NPC decider proposes the protagonist for a role (answer: command answerRoleProposal). */
+export interface RoleProposal {
+  id: ID;
+  roleId: string;
+  groupId: ID;
+  proposedBy: ID | null;
+  proposedOn: GameDate;
+  expiresOn: GameDate;
+  messageId: ID;
+}
+
+/** A dissident faction splits and invites the protagonist (answer: command answerSplitOffer). */
+export interface SplitOffer {
+  fromGroupId: ID;
+  /** The new group; null while the split waits for the protagonist (asLeader). */
+  toGroupId: ID | null;
+  /** The dissident faction (asLeader: the split happens only if he accepts). */
+  factionId: ID;
+  /** The protagonist would lead the new group (he is the faction leader). */
+  asLeader: boolean;
+  expiresOn: GameDate;
+  messageId: ID;
+}
+
+/** Last vote on a protagonist candidacy, for the UI (sim/career/votes.ts VoteResult summary). */
+export interface VoteRecord {
+  roleId: string;
+  date: GameDate;
+  body: 'supervisor' | 'board' | 'assembly' | 'curva';
+  /** candidateId -> ballot weight received. */
+  tally: Record<ID, number>;
+  winnerId: ID | null;
 }
 
 export interface ActiveTask {
@@ -76,4 +112,8 @@ export interface CareerState {
   /** taskId -> date of the last assignment (task cooldownDays). */
   taskLastAssigned: Record<string, GameDate>;
   lastMatch: LastMatch | null;
+  proposals: RoleProposal[];
+  splitOffer: SplitOffer | null;
+  /** Newest last, capped at 10. */
+  votes: VoteRecord[];
 }

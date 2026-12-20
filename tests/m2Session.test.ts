@@ -98,7 +98,7 @@ describe('save migration v2 -> v3', () => {
     const p = getProtagonist(a);
     expect(p.roles).toEqual(['occasional-fan']);
     expect(p.career.startedOn).toBe(a.date);
-    expect(Object.keys(a.groups)).toHaveLength(1);
+    expect(Object.keys(a.groups).length).toBeGreaterThanOrEqual(1);
     const resumed = GameEngine.fromWorld(a, realData());
     expect(resumed.continue().daysAdvanced).toBeGreaterThan(0);
   });

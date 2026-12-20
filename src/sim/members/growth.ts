@@ -3,8 +3,10 @@
  * involved (singing -> voice, organizing -> organization). When the xp reaches
  * balance career.growth.xpPerPoint (base + perPoint * current value), the
  * attribute gains +1. Age scales the xp (career.growth.ageFactors).
- * Decline with age arrives in M3.
+ * M3: applyAging (season end) applies balance members.aging rules (physical
+ * decline, late mental growth); NPCs practice their role monthly (members system).
  */
+import type { Rng } from '@/core/rng';
 import type { GameData } from '@/data/loader';
 import type { AnyAttributeKey } from '@/data/schemas/people';
 import type { Member } from './types';
@@ -52,4 +54,19 @@ export function practice(data: GameData, m: Member, key: AnyAttributeKey, xp: nu
 export function average(m: Member, keys: readonly AnyAttributeKey[]): number {
   if (keys.length === 0) return 0;
   return keys.reduce((s, k) => s + readAttribute(m, k), 0) / keys.length;
+}
+
+/**
+ * Season-end aging (balance members.aging.rules): for each rule with
+ * fromAge <= age <= toAge and each key, with chance + chancePerYear * (age - fromAge)
+ * the attribute changes by delta. Draws one float per (rule, key) in range, in order.
+ */
+export function applyAging(data: GameData, rng: Rng, m: Member): void {
+  for (const rule of data.balance.members.aging.rules) {
+    if (m.age < rule.fromAge || m.age > rule.toAge) continue;
+    const p = rule.chance + rule.chancePerYear * (m.age - rule.fromAge);
+    for (const key of rule.keys) {
+      if (rng.chance(p)) writeAttribute(m, key, readAttribute(m, key) + rule.delta);
+    }
+  }
 }

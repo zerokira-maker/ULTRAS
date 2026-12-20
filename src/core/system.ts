@@ -12,6 +12,8 @@ import type { InterruptReason } from './interrupts';
 import type { Rng } from './rng';
 import type { InboxMessage, World } from './world';
 import type { GameData } from '@/data/loader';
+import type { LifeEventKind } from '@/data/schemas/people';
+import type { LeaveReason } from '@/sim/group/membership';
 
 /** Events emitted on ctx.bus. Add new events here with their payload type. */
 export interface SimEvents {
@@ -31,6 +33,22 @@ export interface SimEvents {
   'career:roleGranted': { roleId: string; source: 'candidacy' | 'event' | 'ladder' };
   /** A task reached its due date (or was declined). */
   'career:taskClosed': { taskId: string; outcome: 'success' | 'failure' | 'ignored' | 'declined' };
+  /* M3: members, group, curva. Listeners (inbox, news) are Sonnet's: subscribe in a system's init(). */
+  /** A member (NPC or protagonist) lost a role: demotion, lost election (sim/career/appointments.ts). */
+  'career:roleLost': { memberId: string; roleId: string };
+  /** NPC life event (sim/members/life.ts). */
+  'members:lifeEvent': { memberId: string; kind: LifeEventKind };
+  'members:retired': { memberId: string; historic: boolean };
+  /** A member left a group (reason: sim/group/membership.ts LEAVE_REASONS). */
+  'members:left': { memberId: string; groupId: string; reason: LeaveReason };
+  'group:roleFilled': { groupId: string; roleId: string; memberId: string };
+  'group:leaderChanged': { groupId: string; from: string; to: string };
+  'group:assembly': { groupId: string };
+  'group:recruitment': { groupId: string; candidates: number; joined: number; detailed: number };
+  'group:split': { fromGroupId: string; toGroupId: string; factionId: string };
+  'group:founded': { groupId: string; founderId: string; splitFrom: string | null };
+  'group:dissolved': { groupId: string };
+  'curva:hegemonyChanged': { clubId: string; from: string | null; to: string | null };
 }
 
 /** Long-lived context shared by all systems of one engine instance. */

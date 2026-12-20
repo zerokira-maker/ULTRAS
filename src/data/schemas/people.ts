@@ -111,6 +111,14 @@ export const ideologySchema = z.object({
 });
 export type Ideology = z.infer<typeof ideologySchema>;
 
+/** NPC life events (sez. 10 "eventi di vita", sim/members/life.ts). Labels: lifeEvent.<kind>. */
+export const LIFE_EVENT_KINDS = ['workAway', 'marriage', 'child', 'illness'] as const;
+export type LifeEventKind = (typeof LIFE_EVENT_KINDS)[number];
+
+/** Relation labels (sez. 11). Labels: relationLabel.<label>. */
+export const RELATION_LABELS = ['friendship', 'rivalry', 'mentor', 'grudge'] as const;
+export type RelationLabel = (typeof RELATION_LABELS)[number];
+
 /** Match slots used for job/study availability (sez. 9.3). */
 export const MATCH_SLOTS = ['weekend', 'midweekEvening', 'midweekDay'] as const;
 export type MatchSlot = (typeof MATCH_SLOTS)[number];

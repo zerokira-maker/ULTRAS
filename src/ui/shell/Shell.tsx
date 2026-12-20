@@ -8,7 +8,10 @@ import { FocusRegion } from '../components/FocusRegion';
 import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from '../screens/shared';
 import { CareerScreen } from '../screens/CareerScreen';
+import { CurvaScreen } from '../screens/CurvaScreen';
 import { GroupScreen } from '../screens/GroupScreen';
+import { MembersScreen } from '../screens/MembersScreen';
+import { OrgChartScreen } from '../screens/OrgChartScreen';
 import { NewsScreen } from '../screens/NewsScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -30,6 +33,9 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   profile: ProfileScreen,
   career: CareerScreen,
   group: GroupScreen,
+  members: MembersScreen,
+  orgchart: OrgChartScreen,
+  curva: CurvaScreen,
   news: NewsScreen,
   standings: StandingsScreen,
   results: ResultsScreen,

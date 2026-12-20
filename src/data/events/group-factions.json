@@ -1,0 +1,1080 @@
+{
+  "events": [
+    {
+      "id": "fa-old-guard-dinner",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "flag",
+              "key": "old-guard-friend",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-old-guard-dinner.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "excuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-old-guard-dinner.outcome.excuse"
+            }
+          ]
+        },
+        {
+          "id": "tellYouth",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "flag",
+              "key": "youth-friend",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-old-guard-dinner.outcome.tellYouth"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "excuse"
+    },
+    {
+      "id": "fa-youth-new-chant",
+      "phase": "morning",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 80,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember",
+          "maxLevel": 1
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "youth",
+      "choices": [
+        {
+          "id": "sponsor",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "chantKnowledge",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-youth-new-chant.outcome.sponsorOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-youth-new-chant.outcome.sponsorBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "old",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -4
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "flag",
+              "key": "old-guard-friend",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-youth-new-chant.outcome.old"
+            }
+          ]
+        },
+        {
+          "id": "neutral",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-youth-new-chant.outcome.neutral"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "neutral"
+    },
+    {
+      "id": "fa-whisper-leadership",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 75
+        }
+      ],
+      "actors": {
+        "schemer": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "schemer",
+      "choices": [
+        {
+          "id": "report",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "schemer",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "flag",
+              "key": "reported-whisper",
+              "op": "set"
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.fa-whisper-leadership.outcome.report"
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "discretion",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "schemer",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "discretion",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-whisper-leadership.outcome.listenOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "schemer",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-whisper-leadership.outcome.listenBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "schemer",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-whisper-leadership.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "fa-pick-a-side",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 70,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "friendOne": {
+          "pick": "contact"
+        },
+        "friendTwo": {
+          "pick": "groupMember",
+          "minRelation": 0
+        }
+      },
+      "subject": "friendOne",
+      "choices": [
+        {
+          "id": "sideOne",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friendOne",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "friendTwo",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.fa-pick-a-side.outcome.sideOne"
+            }
+          ]
+        },
+        {
+          "id": "mediate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "sociability",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "friendOne",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "friendTwo",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "negotiation",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-pick-a-side.outcome.mediateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "friendOne",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "friendTwo",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-pick-a-side.outcome.mediateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neither",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friendOne",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "friendTwo",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.fa-pick-a-side.outcome.neither"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "neither"
+    },
+    {
+      "id": "fa-lobbying",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "min": 30
+        }
+      ],
+      "actors": {
+        "canvasser": {
+          "pick": "boardMember"
+        },
+        "rival": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "canvasser",
+      "choices": [
+        {
+          "id": "promise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "canvasser",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "rival",
+              "delta": -4
+            },
+            {
+              "type": "flag",
+              "key": "promised-votes",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-lobbying.outcome.promise"
+            }
+          ]
+        },
+        {
+          "id": "free",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "canvasser",
+              "delta": -3
+            },
+            {
+              "type": "relation",
+              "actor": "rival",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-lobbying.outcome.free"
+            }
+          ]
+        },
+        {
+          "id": "bargain",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "charisma"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "canvasser",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "flag",
+                  "key": "promised-votes",
+                  "op": "add",
+                  "value": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "negotiation",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-lobbying.outcome.bargainOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "canvasser",
+                  "delta": -5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-lobbying.outcome.bargainBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "free"
+    },
+    {
+      "id": "fa-banner-spot",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 100,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        },
+        "youth": {
+          "pick": "groupMember",
+          "maxLevel": 1
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -3
+            },
+            {
+              "type": "flag",
+              "key": "old-guard-friend",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-banner-spot.outcome.keep"
+            }
+          ]
+        },
+        {
+          "id": "change",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "negotiation"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 4
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-banner-spot.outcome.changeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-banner-spot.outcome.changeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.fa-banner-spot.outcome.ask"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ask"
+    },
+    {
+      "id": "fa-old-grudge",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "flag",
+          "key": "old-guard-friend",
+          "set": true,
+          "min": 2
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember",
+          "maxLevel": 1
+        }
+      },
+      "subject": "youth",
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "sociability"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 6
+                },
+                {
+                  "type": "flag",
+                  "key": "old-guard-friend",
+                  "op": "add",
+                  "value": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-old-grudge.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-old-grudge.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shrug",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.fa-old-grudge.outcome.shrug"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shrug"
+    },
+    {
+      "id": "fa-friends-circle",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "weekday",
+          "days": [
+            5,
+            6
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "join",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.fa-friends-circle.outcome.join"
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.fa-friends-circle.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline"
+    },
+    {
+      "id": "fa-mentor-offer",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "type": "stat",
+          "key": "respect",
+          "max": 60
+        }
+      ],
+      "actors": {
+        "mentor": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "mentor",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mentor",
+              "delta": 8
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 4
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "flag",
+              "key": "has-mentor",
+              "op": "set"
+            },
+            {
+              "type": "message",
+              "key": "event.fa-mentor-offer.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "polite",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mentor",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "determination",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.fa-mentor-offer.outcome.polite"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "polite"
+    },
+    {
+      "id": "fa-former-friend",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 70
+        }
+      ],
+      "actors": {
+        "old": {
+          "pick": "contact",
+          "maxRelation": 60
+        }
+      },
+      "subject": "old",
+      "choices": [
+        {
+          "id": "approach",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "sociability"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": 12
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-former-friend.outcome.approachOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fa-former-friend.outcome.approachBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.fa-former-friend.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    }
+  ]
+}

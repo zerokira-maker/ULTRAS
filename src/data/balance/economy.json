@@ -1,3 +1,24 @@
 {
-  "startingTreasury": 500
+  "startingTreasury": 500,
+  "startingLegalFund": 0,
+  "group": {
+    "duesPerMember": 2.5,
+    "collection": 0.8,
+    "cardFee": 15,
+    "cardMonth": 8,
+    "legalFundShare": 0.1,
+    "materialPerMember": 0.9,
+    "rent": {
+      "none": 0,
+      "garage": 60,
+      "small": 220,
+      "full": 420
+    },
+    "bar": {
+      "none": 0,
+      "garage": 0,
+      "small": 0.4,
+      "full": 1.5
+    }
+  }
 }

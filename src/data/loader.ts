@@ -147,6 +147,7 @@ export function loadGameData(raw: RawGameData): GameData {
     events: check('balance/events.json', balanceShape.events, raw.balance.events, issues),
     text: check('balance/text.json', balanceShape.text, raw.balance.text, issues),
     ideology: check('balance/ideology.json', balanceShape.ideology, raw.balance.ideology, issues),
+    group: check('balance/group.json', balanceShape.group, raw.balance.group, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
   const roles = check('content/roles.json', rolesFileSchema, raw.content.roles, issues);

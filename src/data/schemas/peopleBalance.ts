@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { idSchema, percentSchema } from './common';
-import { attributeKeySchema, ideologySchema, MATCH_SLOTS } from './people';
+import { attributeKeySchema, HIDDEN_KEYS, ideologySchema, LIFE_EVENT_KINDS, MATCH_SLOTS } from './people';
 
 /**
  * Balance schemas for M2 (protagonist, members, career, events, texts, ideology).
@@ -78,8 +78,73 @@ export const careerBalanceSchema = z.object({
     /** Applications are evaluated at the first week end after this many days. */
     evaluationDelayDays: z.number().int().min(0),
     reapplyCooldownDays: z.number().int().min(0),
-    /** Highest role level the protagonist can apply for (M2: 1, raised by M3). */
+    /** Highest role level the protagonist can apply for (M2: 1, M3: 5). */
     maxApplicableLevel: z.number().int().min(0).max(5),
+  }),
+  /**
+   * sez. 9.2 votes (sim/career/votes.ts). Who decides a role of level L:
+   * bodyByLevel[L] = 'supervisor' (single NPC decider), 'board' (direttivo) or
+   * 'assembly' (every member). Curva roles (role scope 'curva') are voted by the
+   * leaders of the curva's groups.
+   * Voter utility for candidate c (each term ~0-1):
+   *   score * candidacyScore/100 + relation * rel(voter,c)/100 + faction * factionTerm
+   *   - ideology * friction(voter, c) + U(-noise, noise)
+   * factionTerm: +1 same faction, -1 c belongs to another faction, 0 otherwise.
+   * Single candidate: yes if utility >= singleCandidateBar.
+   */
+  votes: z.object({
+    bodyByLevel: byLevel(z.enum(['supervisor', 'board', 'assembly'])),
+    weights: z.object({
+      score: z.number().min(0),
+      relation: z.number().min(0),
+      faction: z.number().min(0),
+      ideology: z.number().min(0),
+    }),
+    noise: z.number().min(0),
+    /** Ballot weights: the leader's vote, historic figures (sez. 10 "figure storiche"). */
+    leaderWeight: z.number().min(0),
+    historicWeight: z.number().min(0),
+    /** NPC competitors added to a protagonist candidacy decided by vote. */
+    competitors: z.number().int().min(0),
+    singleCandidateBar: z.number(),
+    /** Share of the cast weight needed to win (plurality among several candidates if none reaches it). */
+    majority: z.number().min(0).max(1),
+  }),
+  /** NPC deciders propose the protagonist for a vacant role (sim/career/proposals.ts). */
+  proposals: z.object({
+    chancePerMonth: z.number().min(0).max(1),
+    /** Score must exceed the role threshold by this margin. */
+    scoreMargin: z.number(),
+    expiryDays: z.number().int().min(1),
+    /** Highest level an NPC can propose the protagonist for (higher levels: own candidacy). */
+    maxLevel: z.number().int().min(1).max(5),
+  }),
+  /** Demotions and expulsions (sim/career/discipline.ts). */
+  discipline: z.object({
+    /** world.flags[MISCONDUCT_FLAG] decays by this much at month end. */
+    misconductDecayPerMonth: z.number().min(0),
+    demotion: z.object({
+      chancePerMonth: z.number().min(0).max(1),
+      /** Respect below role.requires.minRespect - respectMargin is a strike. */
+      respectMargin: z.number().min(0),
+      /** Failed + ignored tasks in the recent history that count as a strike. */
+      failedTasks: z.number().int().min(1),
+      /** Relation with the role's supervisor below this is a strike. */
+      supervisorRelationBelow: z.number(),
+      /** Strikes needed to risk a demotion. */
+      minStrikes: z.number().int().min(1),
+    }),
+    expulsion: z.object({
+      /** Misconduct level that opens an expulsion vote. */
+      misconductAt: z.number().positive(),
+      /** Or: relation with the leader below this... */
+      leaderRelationBelow: z.number(),
+      /** ...together with respect below this. */
+      respectBelow: z.number(),
+      /** Utility of "expel" for a voter: misconduct * m/misconductAt - relation * rel/100 + noise >= bar. */
+      weights: z.object({ misconduct: z.number().min(0), relation: z.number().min(0) }),
+      bar: z.number(),
+    }),
   }),
   level0: z.object({
     curvaFanMinCurvaMatches: z.number().int().min(0),
@@ -145,6 +210,130 @@ export const membersBalanceSchema = z.object({
   /** Initial relation protagonist <-> each NPC. */
   startingRelation: meanStdev,
   startingMorale: percentSchema,
+  /**
+   * Sparse social graph (sim/members/relations.ts). Weekly, every edge moves
+   * towards 0 by (decayPerWeek + decayRate * |value|) * factor (factor 1, labelled
+   * edges labelledDecayFactor, grudges grudgeDecayFactor); unlabelled edges with
+   * |value| < pruneBelow are removed. The proportional part gives an equilibrium:
+   * pairs that meet often stay close, the others fade.
+   */
+  relations: z.object({
+    decayPerWeek: z.number().min(0),
+    decayRate: z.number().min(0).max(1),
+    labelledDecayFactor: z.number().min(0),
+    grudgeDecayFactor: z.number().min(0),
+    pruneBelow: z.number().min(0),
+    /** Monthly label refresh; a label is dropped when the value leaves its band by `hysteresis`. */
+    labels: z.object({
+      friendshipAt: z.number(),
+      rivalryAt: z.number(),
+      /** Grudges come from events/clashes (setRelationLabel) or very low relations. */
+      grudgeAt: z.number(),
+      mentorAt: z.number(),
+      mentorMinAgeGap: z.number().min(0),
+      mentorMinLevelGap: z.number().int().min(0),
+      hysteresis: z.number().min(0),
+    }),
+    /**
+     * Monthly social contact inside a group: each member meets perMember groupmates,
+     * chosen with weight 1 + max(0, relation) / preference (friends meet more often).
+     */
+    interactions: z.object({
+      perMember: z.number().int().min(0),
+      preference: z.number().positive(),
+      gain: minMax,
+      /** p(conflict) = conflictBase + (aggressionA + aggressionB - 20) * conflictPerPoint. */
+      conflictBase: z.number().min(0),
+      conflictPerPoint: z.number().min(0),
+      loss: minMax,
+    }),
+  }),
+  /**
+   * Attachment to the group (MemberStatus.attachment, "fedeltà" of sez. 14.1), 0-100.
+   * Start: base + loyalty * fromLoyalty. Moves towards `target` by recoveryPerMonth;
+   * below leaveBelow the member may quit (leaveChancePerMonth).
+   */
+  attachment: z.object({
+    base: z.number(),
+    fromLoyalty: z.number().min(0),
+    target: percentSchema,
+    recoveryPerMonth: z.number().min(0),
+    leaveBelow: percentSchema,
+    leaveChancePerMonth: z.number().min(0).max(1),
+  }),
+  /**
+   * Aging (sez. 10): at season end, for each rule and each key, chance =
+   * chance + chancePerYear * (age - fromAge) when fromAge <= age <= toAge; apply delta.
+   */
+  aging: z.object({
+    rules: z.array(
+      z.object({
+        keys: z.array(attributeKeySchema).min(1),
+        fromAge: z.number().int(),
+        toAge: z.number().int(),
+        chance: z.number().min(0).max(1),
+        chancePerYear: z.number().min(0),
+        delta: z.number().int(),
+      }),
+    ),
+  }),
+  /** NPC life events, monthly per member (sim/members/life.ts). */
+  life: z.object({
+    events: z.record(
+      z.enum(LIFE_EVENT_KINDS),
+      z.object({
+        chancePerMonth: z.number().min(0).max(1),
+        age: minMax,
+        availability: z.number(),
+        morale: z.number(),
+        attachment: z.number(),
+        /** Chance the event makes the member quit the group. */
+        leaveChance: z.number().min(0).max(1),
+        /** Only illness: days unavailable. */
+        durationDays: minMax.optional(),
+      }),
+    ),
+    availabilityRecoveryPerMonth: z.number().min(0),
+  }),
+  /**
+   * Retirement (season end): chance = baseChance + chancePerYear * (age - fromAge).
+   * Retiring members with respect >= historic.minRespect and yearsInGroup >=
+   * historic.minYears become historic figures (no roles, extra vote weight).
+   * Historic figures fade out (leave) from fadeFromAge with fadeChance per season.
+   */
+  retirement: z.object({
+    fromAge: z.number().int(),
+    baseChance: z.number().min(0).max(1),
+    chancePerYear: z.number().min(0),
+    historic: z.object({ minRespect: percentSchema, minYears: z.number().min(0) }),
+    fadeFromAge: z.number().int(),
+    fadeChance: z.number().min(0).max(1),
+  }),
+  /** Season-end abandonment (sez. 8.2 June): chance = base + lowMorale + lowAttachment terms. */
+  abandonment: z.object({
+    baseChance: z.number().min(0).max(1),
+    lowMoraleBelow: percentSchema,
+    lowMoraleChance: z.number().min(0).max(1),
+    lowAttachmentBelow: percentSchema,
+    lowAttachmentChance: z.number().min(0).max(1),
+  }),
+  /** Former members are purged from world.members after this many season ends (if not referenced). */
+  formerMembersRetentionSeasons: z.number().int().min(0),
+  /**
+   * The protagonist's knowledge of each member's hidden attributes (sim/members/knowledge.ts),
+   * 0-100, gained monthly: sameGroup + |relation| * relationFactor (+ supervisorBonus).
+   * A hidden key is exact from revealAt[key]; before, a range of width
+   * round(maxRangeWidth * (1 - knowledge / revealAt[key])).
+   */
+  knowledge: z.object({
+    sameGroup: z.number().min(0),
+    relationFactor: z.number().min(0),
+    supervisorBonus: z.number().min(0),
+    revealAt: z.record(z.enum(HIDDEN_KEYS), z.number().min(1).max(100)),
+    maxRangeWidth: z.number().int().min(0),
+  }),
+  /** Monthly implicit growth of NPCs: xp to each key attribute of their primary role. */
+  npcPracticePerMonth: z.number().min(0),
   minimalGroup: z.object({
     composition: z.array(z.object({ role: idSchema, count: z.number().int().min(1) })).min(1),
     stats: z.object({
@@ -203,9 +392,62 @@ export const textBalanceSchema = z.object({
 
 /* ----------------------------------------------------------------- ideology */
 
+/**
+ * sez. 14.1 (sim/ideology). SYMMETRY: every number here applies to distance and
+ * intensity only, never to a side of the axis. Positions: far_left -2 ... far_right +2.
+ *   friction(member, group) = distance/4 * (groupIntensityWeight * Ig + memberIntensityWeight * Im) / 100
+ */
 export const ideologyBalanceSchema = z.object({
-  /** Accumulated shift needed to move the protagonist's axis by one step. */
+  /** Accumulated shift needed to move a member's axis by one step. */
   axisShiftThreshold: z.number().positive(),
+  friction: z.object({ groupIntensityWeight: z.number().min(0), memberIntensityWeight: z.number().min(0) }),
+  /** Monthly effects of friction (sim/ideology/effects.ts). */
+  monthly: z.object({
+    /** Morale lost per month at friction 1. */
+    morale: z.number().min(0),
+    /** Attachment lost per month at friction 1. */
+    attachment: z.number().min(0),
+    /**
+     * Existing relations between two members of a group, per month:
+     * dist >= minDistance: -distancePenalty * dist/4 * Ia*Ib/10^4; dist 0: +affinity * Ia*Ib/10^4.
+     */
+    distancePenalty: z.number().min(0),
+    affinity: z.number().min(0),
+    minDistance: z.number().int().min(1).max(4),
+  }),
+  /**
+   * Group ideology (sim/ideology/group.ts): target = influence-weighted mean of the
+   * members' positions (weighted also by intensity) and intensities; the stored value
+   * moves towards it: new = old * historyWeight + target * (1 - historyWeight) + push.
+   */
+  derivation: z.object({ historyWeight: z.number().min(0).max(1) }),
+  /** Social influence: members drift towards their group (drift points per month at full gap). */
+  conformity: z.object({
+    driftPerMonth: z.number().min(0),
+    /** The protagonist changes more slowly (sez. 14.1: never with one click). */
+    protagonistFactor: z.number().min(0),
+    /** Share of the intensity gap closed per month. */
+    intensityPull: z.number().min(0).max(1),
+  }),
+  /** The leader pushes the group's line (pushGroupIdeology). */
+  push: z.object({
+    /** Max |position| shift and |intensity| shift of one push. */
+    maxStep: z.number().positive(),
+    maxIntensityStep: z.number().positive(),
+    /** Share of the push bias lost each month. */
+    decayPerMonth: z.number().min(0).max(1),
+    /** Immediate attachment/morale loss of members moved further away, at friction 1. */
+    attachmentHit: z.number().min(0),
+    moraleHit: z.number().min(0),
+    cooldownDays: z.number().int().min(0),
+  }),
+  /** Ideology of generated/recruited members around a lean (generateNpcMember, recruitment). */
+  members: z.object({
+    positionStdev: z.number().min(0),
+    intensityStdev: z.number().min(0),
+    /** Default lean when none is given (apolitical position 0). */
+    defaultIntensity: percentSchema,
+  }),
 });
 
 export type CareerBalance = z.infer<typeof careerBalanceSchema>;

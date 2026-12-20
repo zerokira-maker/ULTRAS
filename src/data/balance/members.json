@@ -14,6 +14,158 @@
   "femaleShare": 0.08,
   "startingRelation": { "mean": 0, "stdev": 6 },
   "startingMorale": 60,
+  "relations": {
+    "decayPerWeek": 0.2,
+    "decayRate": 0.01,
+    "labelledDecayFactor": 0.3,
+    "grudgeDecayFactor": 0.1,
+    "pruneBelow": 1,
+    "labels": {
+      "friendshipAt": 45,
+      "rivalryAt": -40,
+      "grudgeAt": -70,
+      "mentorAt": 40,
+      "mentorMinAgeGap": 8,
+      "mentorMinLevelGap": 2,
+      "hysteresis": 10
+    },
+    "interactions": {
+      "perMember": 3,
+      "preference": 15,
+      "gain": {
+        "min": 2,
+        "max": 5
+      },
+      "conflictBase": 0.08,
+      "conflictPerPoint": 0.01,
+      "loss": {
+        "min": 2,
+        "max": 6
+      }
+    }
+  },
+  "attachment": {
+    "base": 30,
+    "fromLoyalty": 2.5,
+    "target": 60,
+    "recoveryPerMonth": 1.5,
+    "leaveBelow": 20,
+    "leaveChancePerMonth": 0.2
+  },
+  "aging": {
+    "rules": [
+      {
+        "keys": ["physique", "pace", "fitness"],
+        "fromAge": 30,
+        "toAge": 120,
+        "chance": 0.3,
+        "chancePerYear": 0.03,
+        "delta": -1
+      },
+      {
+        "keys": ["stamina", "voice"],
+        "fromAge": 42,
+        "toAge": 120,
+        "chance": 0.15,
+        "chancePerYear": 0.02,
+        "delta": -1
+      },
+      {
+        "keys": ["composure", "leadership"],
+        "fromAge": 26,
+        "toAge": 50,
+        "chance": 0.12,
+        "chancePerYear": 0,
+        "delta": 1
+      }
+    ]
+  },
+  "life": {
+    "events": {
+      "workAway": {
+        "chancePerMonth": 0.003,
+        "age": {
+          "min": 20,
+          "max": 45
+        },
+        "availability": -50,
+        "morale": -5,
+        "attachment": -15,
+        "leaveChance": 0.35
+      },
+      "marriage": {
+        "chancePerMonth": 0.003,
+        "age": {
+          "min": 24,
+          "max": 45
+        },
+        "availability": -10,
+        "morale": 3,
+        "attachment": -5,
+        "leaveChance": 0.04
+      },
+      "child": {
+        "chancePerMonth": 0.004,
+        "age": {
+          "min": 24,
+          "max": 48
+        },
+        "availability": -15,
+        "morale": 2,
+        "attachment": -8,
+        "leaveChance": 0.08
+      },
+      "illness": {
+        "chancePerMonth": 0.002,
+        "age": {
+          "min": 16,
+          "max": 99
+        },
+        "availability": -40,
+        "morale": -8,
+        "attachment": 0,
+        "leaveChance": 0.02,
+        "durationDays": {
+          "min": 20,
+          "max": 120
+        }
+      }
+    },
+    "availabilityRecoveryPerMonth": 3
+  },
+  "retirement": {
+    "fromAge": 45,
+    "baseChance": 0.03,
+    "chancePerYear": 0.025,
+    "historic": {
+      "minRespect": 55,
+      "minYears": 10
+    },
+    "fadeFromAge": 68,
+    "fadeChance": 0.15
+  },
+  "abandonment": {
+    "baseChance": 0.03,
+    "lowMoraleBelow": 35,
+    "lowMoraleChance": 0.08,
+    "lowAttachmentBelow": 30,
+    "lowAttachmentChance": 0.15
+  },
+  "formerMembersRetentionSeasons": 2,
+  "knowledge": {
+    "sameGroup": 4,
+    "relationFactor": 0.06,
+    "supervisorBonus": 3,
+    "revealAt": {
+      "reliability": 35,
+      "consistency": 45,
+      "pressureResistance": 55,
+      "honesty": 70,
+      "informantRisk": 85
+    },
+    "maxRangeWidth": 10
+  },
+  "npcPracticePerMonth": 8,
   "minimalGroup": {
     "composition": [
       { "role": "group-leader", "count": 1 },

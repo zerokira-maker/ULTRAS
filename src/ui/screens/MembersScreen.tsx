@@ -1,0 +1,175 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { MemberRowView2 } from '@/sim/group/views';
+import { FACTION_KINDS } from '@/sim/group/types';
+import { FocusButton } from '../components/FocusButton';
+import { FocusInput } from '../components/FocusInput';
+import { OptionGroup } from '../components/OptionGroup';
+import { useGameStore } from '../store/gameStore';
+import { uiStore, useUiStore } from '../uiStore';
+import { useSimQuery } from '../sim/useSimQuery';
+import { QueryView } from './football/common';
+import { MemberProfile } from './group/MemberProfile';
+import {
+  MEMBER_SORT_DEFAULT_DIR,
+  NO_FILTER,
+  filterMembers,
+  levelsOf,
+  nextSort,
+  percentTone,
+  sortMembers,
+  type MemberFilter,
+  type MemberSortKey,
+  type SortState,
+} from './group/logic';
+import styles from './screens.module.css';
+import gstyles from './group/group.module.css';
+
+function Tone({ value }: { value: number }) {
+  return <span className={`${gstyles.tone} ${gstyles[percentTone(value)]}`}>{value}</span>;
+}
+
+function MemberRow({ r, selected }: { r: MemberRowView2; selected: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <tr aria-selected={selected}>
+      <td className={gstyles.left}>
+        <FocusButton
+          variant="nav"
+          selected={selected}
+          className={gstyles.nameButton}
+          aria-current={selected ? 'true' : undefined}
+          onPress={() => uiStore.setState({ memberId: r.id })}
+        >
+          {r.isProtagonist ? t('groupScreen.you', { name: r.name }) : r.name}
+        </FocusButton>
+      </td>
+      <td>{r.age}</td>
+      <td className={gstyles.left}>
+        {r.roleId ? t(`role.${r.roleId}.name`) : '—'}
+        {r.suspended ? ` · ${t('membersUi.suspendedShort')}` : ''}
+        {r.injured ? ` · ${t('membersUi.injuredShort')}` : ''}
+      </td>
+      <td>
+        <Tone value={r.respect} />
+      </td>
+      <td>
+        <Tone value={r.morale} />
+      </td>
+      <td>
+        <Tone value={r.attachment} />
+      </td>
+      <td>
+        <Tone value={r.availability} />
+      </td>
+      <td>{r.isProtagonist ? '—' : r.relation}</td>
+      <td className={gstyles.left}>{r.factionKind ? t(`faction.kind.${r.factionKind}`) : '—'}</td>
+      <td>{r.yearsInGroup}</td>
+    </tr>
+  );
+}
+
+/** Sortable, filterable members table with the profile of the selected member (sez. 26.5). */
+export function MembersScreen() {
+  const { t } = useTranslation();
+  const snapshot = useGameStore((s) => s.snapshot);
+  const groupId = useUiStore((s) => s.groupId);
+  const memberId = useUiStore((s) => s.memberId);
+  const q = useSimQuery((c) => c.getMembersTable(groupId ?? undefined), [snapshot, groupId]);
+  const [sort, setSort] = useState<SortState<MemberSortKey>>({ key: 'role', dir: 'desc' });
+  const [filter, setFilter] = useState<MemberFilter>(NO_FILTER);
+  const data = q.data;
+  const rows = useMemo(
+    () => (data ? sortMembers(filterMembers(data.rows, filter), sort) : []),
+    [data, filter, sort],
+  );
+  const levels = useMemo(() => (data ? levelsOf(data.rows) : []), [data]);
+  useEffect(() => {
+    if (memberId === null && data?.rows[0]) uiStore.setState({ memberId: data.rows[0].id });
+  }, [data, memberId]);
+
+  const ariaSort = (key: MemberSortKey) =>
+    sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+  const header = (key: MemberSortKey, left = false) => (
+    <th scope="col" aria-sort={ariaSort(key)} className={left ? gstyles.left : undefined}>
+      <FocusButton
+        className={gstyles.sortButton}
+        aria-label={t('membersUi.sortBy', { column: t(`membersUi.column.${key}`) })}
+        onPress={() => setSort((s) => nextSort(s, key, MEMBER_SORT_DEFAULT_DIR[key]))}
+      >
+        {t(`membersUi.column.${key}`)}
+      </FocusButton>
+    </th>
+  );
+
+  return (
+    <section className={styles.screen} aria-labelledby="members-title">
+      <h1 id="members-title">{data ? t('membersUi.title', { group: data.groupName }) : t('nav.members')}</h1>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={data !== null}>
+        <div className={gstyles.filters}>
+          <FocusInput
+            focusKey="members-search"
+            type="search"
+            value={filter.query}
+            placeholder={t('membersUi.search')}
+            aria-label={t('membersUi.search')}
+            onChange={(e) => setFilter({ ...filter, query: e.target.value })}
+          />
+          <OptionGroup<string>
+            label={t('membersUi.filterLevel')}
+            value={filter.level === null ? 'all' : String(filter.level)}
+            onChange={(v) => setFilter({ ...filter, level: v === 'all' ? null : Number(v) })}
+            options={[
+              { value: 'all', label: t('membersUi.allLevels') },
+              ...levels.map((l) => ({ value: String(l), label: t('membersUi.level', { level: l }) })),
+            ]}
+          />
+          <OptionGroup<string>
+            label={t('membersUi.filterFaction')}
+            value={filter.faction ?? 'all'}
+            onChange={(v) => setFilter({ ...filter, faction: v === 'all' ? null : v })}
+            options={[
+              { value: 'all', label: t('membersUi.allFactions') },
+              ...FACTION_KINDS.map((k) => ({ value: k, label: t(`faction.kind.${k}`) })),
+              { value: 'none', label: t('membersUi.noFaction') },
+            ]}
+          />
+          <FocusButton
+            selected={filter.onlyUnavailable}
+            aria-pressed={filter.onlyUnavailable}
+            onPress={() => setFilter({ ...filter, onlyUnavailable: !filter.onlyUnavailable })}
+          >
+            {t('membersUi.onlyUnavailable')}
+          </FocusButton>
+        </div>
+        <p className={styles.dim}>{t('membersUi.count', { shown: rows.length, total: data?.rows.length ?? 0 })}</p>
+        <div className={gstyles.tableWrap}>
+          <table className={gstyles.dense} data-testid="members-table">
+            <thead>
+              <tr>
+                {header('name', true)}
+                {header('age')}
+                {header('role', true)}
+                {header('respect')}
+                {header('morale')}
+                {header('attachment')}
+                {header('availability')}
+                {header('relation')}
+                <th scope="col" className={gstyles.left}>
+                  {t('membersUi.faction')}
+                </th>
+                {header('years')}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <MemberRow key={r.id} r={r} selected={r.id === memberId} />
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {memberId && <MemberProfile memberId={memberId} />}
+      </QueryView>
+    </section>
+  );
+}

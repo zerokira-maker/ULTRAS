@@ -78,7 +78,48 @@
     "noise": 5,
     "evaluationDelayDays": 3,
     "reapplyCooldownDays": 30,
-    "maxApplicableLevel": 1
+    "maxApplicableLevel": 5
+  },
+  "votes": {
+    "bodyByLevel": ["supervisor", "supervisor", "supervisor", "board", "board", "assembly"],
+    "weights": {
+      "score": 1,
+      "relation": 0.8,
+      "faction": 0.3,
+      "ideology": 0.5
+    },
+    "noise": 0.15,
+    "leaderWeight": 2,
+    "historicWeight": 1.5,
+    "competitors": 2,
+    "singleCandidateBar": 0.55,
+    "majority": 0.5
+  },
+  "proposals": {
+    "chancePerMonth": 0.3,
+    "scoreMargin": 5,
+    "expiryDays": 14,
+    "maxLevel": 3
+  },
+  "discipline": {
+    "misconductDecayPerMonth": 1,
+    "demotion": {
+      "chancePerMonth": 0.3,
+      "respectMargin": 15,
+      "failedTasks": 3,
+      "supervisorRelationBelow": -40,
+      "minStrikes": 2
+    },
+    "expulsion": {
+      "misconductAt": 5,
+      "leaderRelationBelow": -60,
+      "respectBelow": 5,
+      "weights": {
+        "misconduct": 1,
+        "relation": 0.6
+      },
+      "bar": 0.5
+    }
   },
   "level0": {
     "curvaFanMinCurvaMatches": 3,

@@ -42,7 +42,7 @@ export function statValue(world: World, data: GameData, key: ConditionStatKey): 
     case 'personalMoney':
       return p.personalMoney;
     case 'treasury':
-      return world.treasury;
+      return affiliatedGroup(world)?.treasury ?? 0;
     case 'age':
       return p.age;
     case 'level':

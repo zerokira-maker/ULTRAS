@@ -29,6 +29,14 @@ import type {
   ProtagonistView,
   TasksView,
 } from '@/sim/career/views';
+import * as groupViews from '@/sim/group/views';
+import type {
+  CurvaView,
+  GroupDetailView,
+  MemberProfileView,
+  MembersTableView,
+  OrgChartView,
+} from '@/sim/group/views';
 import { getDecision } from '@/sim/events/views';
 import type { DecisionView } from '@/sim/events/views';
 import type { NewsItem } from '@/sim/media/news';
@@ -133,6 +141,18 @@ export interface SimWorkerApi {
   getMember(memberId: string): Promise<MemberView>;
   /** Newest first. */
   getNews(limit?: number): Promise<NewsItem[]>;
+
+  /*
+   * Group, members, curva (M3). View models: src/sim/group/views.ts. Actions via dispatch():
+   *   proposeAppointment, assignRole, removeRole, discipline, setGroupLine (sim/group/commands.ts),
+   *   answerRoleProposal, answerSplitOffer (sim/career/commands.ts).
+   */
+  getGroupDetail(groupId?: string): Promise<GroupDetailView>;
+  getMembersTable(groupId?: string): Promise<MembersTableView>;
+  getMemberProfile(memberId: string): Promise<MemberProfileView>;
+  getOrgChart(groupId?: string): Promise<OrgChartView>;
+  /** Default: the followed club's curva. */
+  getCurva(clubId?: string): Promise<CurvaView>;
 }
 
 export interface SimServiceDeps {
@@ -283,6 +303,21 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getNews(limit) {
       return query((w) => career.getNews(w, limit));
+    },
+    async getGroupDetail(groupId) {
+      return query((w, d) => groupViews.getGroupDetail(w, d, groupId));
+    },
+    async getMembersTable(groupId) {
+      return query((w, d) => groupViews.getMembersTable(w, d, groupId));
+    },
+    async getMemberProfile(memberId) {
+      return query((w, d) => groupViews.getMemberProfile(w, d, memberId));
+    },
+    async getOrgChart(groupId) {
+      return query((w, d) => groupViews.getOrgChart(w, d, groupId));
+    },
+    async getCurva(clubId) {
+      return query((w) => groupViews.getCurvaView(w, clubId));
     },
   };
 }

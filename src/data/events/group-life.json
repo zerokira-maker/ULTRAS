@@ -1,0 +1,1626 @@
+{
+  "events": [
+    {
+      "id": "gr-assembly-agenda",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "weekday",
+          "days": [
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "chair": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "chair",
+      "choices": [
+        {
+          "id": "speak",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-assembly-agenda.outcome.speakOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-assembly-agenda.outcome.speakBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "numbers",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "moneyManagement"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": 4
+                },
+                {
+                  "type": "practice",
+                  "key": "organization",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-assembly-agenda.outcome.numbersOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.gr-assembly-agenda.outcome.numbersBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-assembly-agenda.outcome.listen"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "listen"
+    },
+    {
+      "id": "gr-dues-late",
+      "phase": "morning",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "treasurerAide": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "treasurerAide",
+      "choices": [
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "treasury",
+              "delta": 30
+            },
+            {
+              "type": "relation",
+              "actor": "treasurerAide",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.gr-dues-late.outcome.pay"
+            }
+          ]
+        },
+        {
+          "id": "extension",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "sociability"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "treasurerAide",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-dues-late.outcome.extOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "treasurerAide",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-dues-late.outcome.extBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "treasurerAide",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-dues-late.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "gr-banner-night",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 50,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "matchday",
+            "value": true
+          }
+        },
+        {
+          "type": "weekday",
+          "days": [
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "painter": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "painter",
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 4
+            },
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-banner-night.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "hour",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 1
+            },
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-banner-night.outcome.hour"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-banner-night.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "gr-newcomers-quarrel",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 55,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "first": {
+          "pick": "groupMember"
+        },
+        "second": {
+          "pick": "groupMember",
+          "maxLevel": 1
+        }
+      },
+      "subject": "first",
+      "choices": [
+        {
+          "id": "mediate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "first",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "second",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "leadership",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-newcomers-quarrel.outcome.mediateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "first",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "second",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-newcomers-quarrel.outcome.mediateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-newcomers-quarrel.outcome.tell"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.gr-newcomers-quarrel.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "gr-trip-fund",
+      "phase": "morning",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            8,
+            9,
+            10,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "organizer": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "organizer",
+      "choices": [
+        {
+          "id": "give",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "treasury",
+              "delta": 20
+            },
+            {
+              "type": "relation",
+              "actor": "organizer",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-trip-fund.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "night",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "sociability"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 180
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "organizer",
+                  "delta": 4
+                },
+                {
+                  "type": "practice",
+                  "key": "organization",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-trip-fund.outcome.nightOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "treasury",
+                  "delta": -40
+                },
+                {
+                  "type": "relation",
+                  "actor": "organizer",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-trip-fund.outcome.nightBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "organizer",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-trip-fund.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "gr-old-timer-visit",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 0
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "veteran": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "veteran",
+      "choices": [
+        {
+          "id": "sit",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 4
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-old-timer-visit.outcome.sit"
+            }
+          ]
+        },
+        {
+          "id": "question",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "passion"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "veteran",
+                  "delta": 5
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-old-timer-visit.outcome.questionOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.gr-old-timer-visit.outcome.questionBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pass",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.gr-old-timer-visit.outcome.pass"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "pass"
+    },
+    {
+      "id": "gr-hub-keys",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "flag",
+          "key": "hub-keys-given",
+          "set": false
+        }
+      ],
+      "actors": {
+        "custodian": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "custodian",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "hub-keys-given",
+              "op": "set"
+            },
+            {
+              "type": "relation",
+              "actor": "custodian",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.gr-hub-keys.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "custodian",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-hub-keys.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline"
+    },
+    {
+      "id": "gr-kids-in-the-stand",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 50,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember",
+          "maxLevel": 1
+        }
+      },
+      "subject": "youth",
+      "choices": [
+        {
+          "id": "teach",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "voice",
+                "leadership",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 4
+                },
+                {
+                  "type": "practice",
+                  "key": "leadership",
+                  "amount": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "chantKnowledge",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-kids-in-the-stand.outcome.teachOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-kids-in-the-stand.outcome.teachBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keepAway",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-kids-in-the-stand.outcome.keepAway"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.gr-kids-in-the-stand.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "gr-founding-anniversary",
+      "phase": "morning",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 330,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "min": 40
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "dinner",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "sociability"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 60
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 4
+                },
+                {
+                  "type": "practice",
+                  "key": "organization",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-founding-anniversary.outcome.dinnerOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "treasury",
+                  "delta": -30
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-founding-anniversary.outcome.dinnerBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "banner",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 150
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -150
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "practice",
+              "key": "creativity",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.gr-founding-anniversary.outcome.banner"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-founding-anniversary.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "gr-leaked-meeting",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 80
+        }
+      ],
+      "actors": {
+        "chair": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "chair",
+      "choices": [
+        {
+          "id": "investigate",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "discretion",
+                "contacts"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": 4
+                },
+                {
+                  "type": "practice",
+                  "key": "discretion",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-leaked-meeting.outcome.invOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-leaked-meeting.outcome.invBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "chair",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-leaked-meeting.outcome.rules"
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "chair",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-leaked-meeting.outcome.drop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "rules"
+    },
+    {
+      "id": "gr-new-section",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "min": 45
+        }
+      ],
+      "actors": {
+        "promoter": {
+          "pick": "groupMember"
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "promoter",
+      "choices": [
+        {
+          "id": "support",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "promoter",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-new-section.outcome.support"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "promoter",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.gr-new-section.outcome.wait"
+            }
+          ]
+        },
+        {
+          "id": "oppose",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "promoter",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-new-section.outcome.oppose"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "gr-missing-cash",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 100
+        }
+      ],
+      "actors": {
+        "bartender": {
+          "pick": "groupMember"
+        },
+        "chair": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "bartender",
+      "choices": [
+        {
+          "id": "cover",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -100
+            },
+            {
+              "type": "relation",
+              "actor": "bartender",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "chair",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-missing-cash.outcome.cover"
+            }
+          ]
+        },
+        {
+          "id": "raise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 5,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "chair",
+                      "delta": 3
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.gr-missing-cash.outcome.raiseOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "bartender",
+                      "delta": -4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.gr-missing-cash.outcome.raiseBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "chair",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-missing-cash.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "gr-photographer-faces",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 70,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "photographer": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "photographer",
+      "choices": [
+        {
+          "id": "blur",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "photographer",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.gr-photographer-faces.outcome.blur"
+            }
+          ]
+        },
+        {
+          "id": "post",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "photographer",
+              "delta": 3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 6,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.gr-photographer-faces.outcome.postOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.gr-photographer-faces.outcome.postBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "photographer",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-photographer-faces.outcome.ask"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ask"
+    },
+    {
+      "id": "gr-membership-renewal",
+      "phase": "morning",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 330,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            6,
+            7
+          ]
+        }
+      ],
+      "actors": {
+        "registrar": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "registrar",
+      "choices": [
+        {
+          "id": "call",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "registrar",
+                  "delta": 4
+                },
+                {
+                  "type": "treasury",
+                  "delta": 120
+                },
+                {
+                  "type": "practice",
+                  "key": "sociability",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-membership-renewal.outcome.callOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "registrar",
+                  "delta": 1
+                },
+                {
+                  "type": "treasury",
+                  "delta": 30
+                },
+                {
+                  "type": "message",
+                  "key": "event.gr-membership-renewal.outcome.callBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "renewMine",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "treasury",
+              "delta": 30
+            },
+            {
+              "type": "message",
+              "key": "event.gr-membership-renewal.outcome.renewMine"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "registrar",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.gr-membership-renewal.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    }
+  ]
+}

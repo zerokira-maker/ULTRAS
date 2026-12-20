@@ -1,0 +1,55 @@
+/**
+ * Group system (sez. 8.2, 11, 12). Order: football -> members -> GROUP -> curva -> ideology...
+ *   onMonthEnd   per active detailed group: factions (monthly, never daily), cohesion,
+ *                split check, monthly fill of levels 1-2 (+ leader) vacancies, empty-group
+ *                dissolution; July (balance group.recruitment.month): membership campaign;
+ *                split offers expire
+ *   onSeasonEnd  June: departures (retirement, historic figures, abandonments), assembly
+ *                (leader confirmation, offices), dissolution of empty groups
+ * The group treasury is only stored here (Group.treasury/legalFund): income and
+ * expenses are the economy system's job (cassa base, Sonnet).
+ */
+import { month } from '@/core/date';
+import type { SimSystem } from '@/core/system';
+import { ROLE } from '@/data/schemas/content';
+import { fillVacancies, hasVacancyFor } from '@/sim/career/appointments';
+import { seasonDepartures } from '@/sim/members/life';
+import { holdAssembly } from './assembly';
+import { updateCohesion } from './cohesion';
+import { registerGroupMessages } from './messages';
+import { recomputeFactions } from './factions';
+import { dissolveIfEmpty } from './membership';
+import { activeGroups } from './queries';
+import { runRecruitment } from './recruitment';
+import { checkSplit, expireSplitOffer } from './split';
+
+export const groupSystem: SimSystem = {
+  id: 'group',
+  init(ctx) {
+    registerGroupMessages(ctx);
+  },
+  onMonthEnd(ctx) {
+    const { world, data } = ctx;
+    const recruiting = month(world.date) === data.balance.group.recruitment.month;
+    expireSplitOffer(ctx);
+    // Snapshot: groups born from a split this month start their cycle next month.
+    for (const group of activeGroups(world)) {
+      if (dissolveIfEmpty(ctx, group)) continue;
+      recomputeFactions(world, data, group);
+      updateCohesion(world, data, group);
+      checkSplit(ctx, group);
+      if (hasVacancyFor(world, data, group, ROLE.groupLeader))
+        fillVacancies(ctx, group, { maxFills: 1, minLevel: 5, maxLevel: 5 });
+      fillVacancies(ctx, group, { maxFills: data.balance.group.assembly.monthlyFills, maxLevel: 2 });
+      if (recruiting) runRecruitment(ctx, group);
+      dissolveIfEmpty(ctx, group);
+    }
+  },
+  onSeasonEnd(ctx) {
+    for (const group of activeGroups(ctx.world)) {
+      seasonDepartures(ctx, group);
+      if (dissolveIfEmpty(ctx, group)) continue;
+      holdAssembly(ctx, group);
+    }
+  },
+};

@@ -15,6 +15,7 @@ import { clubRef, type ClubRef } from '@/sim/football/views';
 import { memberLevel } from '@/sim/career/roles';
 import type { Gender } from '@/data/schemas/people';
 import { getProtagonist } from '@/sim/members/people';
+import { protagonistTreasury } from '@/sim/group/queries';
 
 const AGENDA_PREVIEW = 10;
 
@@ -23,6 +24,7 @@ export interface Snapshot {
   date: GameDate;
   weekday: Weekday;
   season: number;
+  /** Treasury of the protagonist's (affiliated) group, Group.treasury. */
   treasury: number;
   /** Newest first. */
   inbox: InboxMessage[];
@@ -61,7 +63,7 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
     date: world.date,
     weekday: weekday(world.date),
     season: world.season,
-    treasury: world.treasury,
+    treasury: protagonistTreasury(world),
     inbox,
     unreadCount: inbox.filter((m) => !m.read).length,
     agenda: world.agenda.slice(0, AGENDA_PREVIEW).map((e) => ({ ...e, params: { ...e.params } })),

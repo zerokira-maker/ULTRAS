@@ -1,0 +1,492 @@
+{
+  "events": [
+    {
+      "id": "sp-murmurs",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 60
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "warn",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "flag",
+              "key": "warned-split",
+              "op": "set"
+            },
+            {
+              "type": "message",
+              "key": "event.sp-murmurs.outcome.warn"
+            }
+          ]
+        },
+        {
+          "id": "probe",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "contacts",
+                "discretion"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "practice",
+                  "key": "contacts",
+                  "amount": 3
+                },
+                {
+                  "type": "flag",
+                  "key": "knows-split-names",
+                  "op": "set"
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.sp-murmurs.outcome.probeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.sp-murmurs.outcome.probeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.sp-murmurs.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "sp-ultimatum",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "max": 50
+        }
+      ],
+      "actors": {
+        "rebel": {
+          "pick": "groupMember",
+          "minLevel": 1
+        },
+        "peer": {
+          "pick": "contact"
+        }
+      },
+      "subject": "rebel",
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "rebel",
+              "delta": -7
+            },
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "loyalty",
+              "amount": 4
+            },
+            {
+              "type": "flag",
+              "key": "stayed-in-split",
+              "op": "set"
+            },
+            {
+              "type": "chain",
+              "eventId": "sp-ex-faction-contact",
+              "delayDays": 20
+            },
+            {
+              "type": "message",
+              "key": "event.sp-ultimatum.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "mediate",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "leadership",
+                "charisma"
+              ],
+              "difficulty": 14,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "rebel",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "peer",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 4
+                },
+                {
+                  "type": "practice",
+                  "key": "negotiation",
+                  "amount": 5
+                },
+                {
+                  "type": "flag",
+                  "key": "mediated-split",
+                  "op": "set"
+                },
+                {
+                  "type": "message",
+                  "key": "event.sp-ultimatum.outcome.mediateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "rebel",
+                  "delta": -3
+                },
+                {
+                  "type": "relation",
+                  "actor": "peer",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "chain",
+                  "eventId": "sp-ex-faction-contact",
+                  "delayDays": 15
+                },
+                {
+                  "type": "message",
+                  "key": "event.sp-ultimatum.outcome.mediateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "follow",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "rebel",
+              "delta": 8
+            },
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            },
+            {
+              "type": "flag",
+              "key": "followed-split",
+              "op": "set"
+            },
+            {
+              "type": "chain",
+              "eventId": "sp-ex-faction-contact",
+              "delayDays": 10
+            },
+            {
+              "type": "message",
+              "key": "event.sp-ultimatum.outcome.follow"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "sp-ex-faction-contact",
+      "phase": "chain",
+      "weight": 1,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "actors": {
+        "rebel": {
+          "pick": "groupMember",
+          "minLevel": 1
+        },
+        "peer": {
+          "pick": "contact"
+        }
+      },
+      "subject": "rebel",
+      "choices": [
+        {
+          "id": "meet",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "rebel",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.sp-ex-faction-contact.outcome.meet"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.sp-ex-faction-contact.outcome.tell"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "rebel",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.sp-ex-faction-contact.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "sp-reunion-offer",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "event",
+          "id": "sp-ultimatum",
+          "fired": true
+        }
+      ],
+      "actors": {
+        "envoy": {
+          "pick": "groupMember",
+          "minLevel": 1
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "envoy",
+      "choices": [
+        {
+          "id": "open",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 13,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "envoy",
+                  "delta": 6
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "negotiation",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.sp-reunion-offer.outcome.openOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "envoy",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.sp-reunion-offer.outcome.openBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "envoy",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sp-reunion-offer.outcome.close"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "close"
+    }
+  ]
+}

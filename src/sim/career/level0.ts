@@ -21,7 +21,8 @@ import { practice } from '@/sim/members/growth';
 import { getProtagonist } from '@/sim/members/people';
 import { changeRelation, getRelation } from '@/sim/members/relations';
 import type { AttributeKey } from '@/data/schemas/people';
-import { grantProtagonistRole } from './promotion';
+import { followedCurvaGroupIds } from '@/sim/curva/queries';
+import { EXPELLED_FLAG_PREFIX, grantProtagonistRole } from './promotion';
 import { memberLevel } from './roles';
 
 const LADDER = [ROLE.occasionalFan, ROLE.seasonTicketHolder, ROLE.curvaFan, ROLE.sympathizer] as const;
@@ -123,5 +124,30 @@ export function visitHub(ctx: SimContext): CommandResult {
     changeRelation(world, p.id, id, ctx.rng.range(cfg.relationGain.min, cfg.relationGain.max));
   for (const [key, xp] of Object.entries(cfg.practice)) practice(data, p, key as AttributeKey, xp ?? 0);
   refreshLadder(ctx);
+  return { ok: true };
+}
+
+/**
+ * Decision B (M3): until he is a card-holder (level 0) the protagonist frequents
+ * one group of the followed curva (career.affiliatedGroupId, the hegemon at the
+ * start) and can move to another one. A sympathizer goes back to curva-fan and
+ * starts his hub visits again: the new group does not know him yet.
+ * Errors: error.career.alreadyMember, error.career.unknownGroup, error.career.sameGroup, error.career.expelled.
+ */
+export function switchAffiliatedGroup(ctx: SimContext, groupId: string): CommandResult {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  if (memberLevel(data, p) >= 1 || p.groupId !== null)
+    return { ok: false, errorKey: 'error.career.alreadyMember' };
+  if (!followedCurvaGroupIds(world).includes(groupId))
+    return { ok: false, errorKey: 'error.career.unknownGroup' };
+  if (p.career.affiliatedGroupId === groupId) return { ok: false, errorKey: 'error.career.sameGroup' };
+  if (world.flags[EXPELLED_FLAG_PREFIX + groupId] !== undefined)
+    return { ok: false, errorKey: 'error.career.expelled' };
+  p.career.affiliatedGroupId = groupId;
+  p.career.hubVisits.career = 0;
+  p.career.hubVisits.season = 0;
+  p.career.applications = [];
+  if (p.roles.includes(ROLE.sympathizer)) grantProtagonistRole(ctx, ROLE.curvaFan, 'ladder');
   return { ok: true };
 }

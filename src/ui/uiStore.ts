@@ -7,6 +7,9 @@ export const SCREENS = [
   'profile',
   'career',
   'group',
+  'members',
+  'orgchart',
+  'curva',
   'news',
   'standings',
   'results',
@@ -27,11 +30,19 @@ export interface UiState {
   modalCount: number;
   /** Club shown by the club screen; null = the followed club. */
   clubId: string | null;
+  /** Group shown by the group, members and org chart screens; null = the protagonist's. */
+  groupId: string | null;
+  /** Member profile open in the members screen. */
+  memberId: string | null;
   /** Screen the club screen returns to with Back. */
   returnScreen: Screen;
   /** Inbox message to open next (set from Home), consumed by the inbox screen. */
   openMessageId: string | null;
   setScreen(screen: Screen): void;
+  /** Opens the group screen on a group (from the curva). */
+  openGroup(groupId: string | null): void;
+  /** Opens the members screen on a member profile. */
+  openMember(memberId: string, groupId?: string | null): void;
   /** Opens the inbox on a given message. */
   openMessage(messageId: string): void;
   /** Opens the club screen on a given club (from a table row). */
@@ -47,9 +58,13 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   startView: 'menu',
   modalCount: 0,
   clubId: null,
+  groupId: null,
+  memberId: null,
   returnScreen: 'home',
   openMessageId: null,
-  setScreen: (screen) => set({ screen, clubId: null }),
+  setScreen: (screen) => set({ screen, clubId: null, groupId: null, memberId: null }),
+  openGroup: (groupId) => set({ screen: 'group', clubId: null, groupId }),
+  openMember: (memberId, groupId = null) => set({ screen: 'members', clubId: null, memberId, groupId }),
   openMessage: (messageId) => set({ screen: 'inbox', clubId: null, openMessageId: messageId }),
   openClub: (clubId) => {
     const { screen, returnScreen } = get();
@@ -57,7 +72,12 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   },
   cycleScreen(step) {
     const i = SCREENS.indexOf(get().screen);
-    set({ screen: SCREENS[(i + step + SCREENS.length) % SCREENS.length] as Screen, clubId: null });
+    set({
+      screen: SCREENS[(i + step + SCREENS.length) % SCREENS.length] as Screen,
+      clubId: null,
+      groupId: null,
+      memberId: null,
+    });
   },
   setStartView: (startView) => set({ startView }),
   addModal: (delta) => set((s) => ({ modalCount: Math.max(0, s.modalCount + delta) })),

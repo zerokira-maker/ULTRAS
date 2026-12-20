@@ -1,0 +1,1093 @@
+{
+  "events": [
+    {
+      "id": "id-bar-talk",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 70,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 0
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "speak",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 5
+                    },
+                    {
+                      "type": "ideology",
+                      "intensity": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.id-bar-talk.outcome.speakAgree"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": -4
+                    },
+                    {
+                      "type": "ideology",
+                      "intensity": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.id-bar-talk.outcome.speakDisagree"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deflect",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -1
+            },
+            {
+              "type": "ideology",
+              "intensity": -1
+            },
+            {
+              "type": "message",
+              "key": "event.id-bar-talk.outcome.deflect"
+            }
+          ]
+        },
+        {
+          "id": "peace",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "charisma",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-bar-talk.outcome.peaceOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-bar-talk.outcome.peaceBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "deflect"
+    },
+    {
+      "id": "id-outsiders-left",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "event",
+            "id": "id-outsiders-right",
+            "fired": true,
+            "withinDays": 200
+          }
+        }
+      ],
+      "actors": {
+        "head": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "head",
+      "choices": [
+        {
+          "id": "welcome",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "ideology",
+              "shift": -2,
+              "intensity": 3
+            },
+            {
+              "type": "flag",
+              "key": "welcomed-outsiders",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.id-outsiders-left.outcome.welcome"
+            }
+          ]
+        },
+        {
+          "id": "neutral",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 4
+            },
+            {
+              "type": "ideology",
+              "intensity": -3
+            },
+            {
+              "type": "message",
+              "key": "event.id-outsiders-left.outcome.neutral"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 2
+            },
+            {
+              "type": "ideology",
+              "intensity": 1
+            },
+            {
+              "type": "message",
+              "key": "event.id-outsiders-left.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "neutral"
+    },
+    {
+      "id": "id-outsiders-right",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "event",
+            "id": "id-outsiders-left",
+            "fired": true,
+            "withinDays": 200
+          }
+        }
+      ],
+      "actors": {
+        "head": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "head",
+      "choices": [
+        {
+          "id": "welcome",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "ideology",
+              "shift": 2,
+              "intensity": 3
+            },
+            {
+              "type": "flag",
+              "key": "welcomed-outsiders",
+              "op": "add",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.id-outsiders-right.outcome.welcome"
+            }
+          ]
+        },
+        {
+          "id": "neutral",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 4
+            },
+            {
+              "type": "ideology",
+              "intensity": -3
+            },
+            {
+              "type": "message",
+              "key": "event.id-outsiders-right.outcome.neutral"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 2
+            },
+            {
+              "type": "ideology",
+              "intensity": 1
+            },
+            {
+              "type": "message",
+              "key": "event.id-outsiders-right.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "neutral"
+    },
+    {
+      "id": "id-group-line",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "stat",
+          "key": "groupCohesion",
+          "min": 25
+        }
+      ],
+      "actors": {
+        "spokesman": {
+          "pick": "boardMember"
+        },
+        "moderate": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "spokesman",
+      "choices": [
+        {
+          "id": "politicise",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "spokesman",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "moderate",
+              "delta": -5
+            },
+            {
+              "type": "ideology",
+              "intensity": 6
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.id-group-line.outcome.politicise"
+            }
+          ]
+        },
+        {
+          "id": "depoliticise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "moderate",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "spokesman",
+              "delta": -5
+            },
+            {
+              "type": "ideology",
+              "intensity": -6
+            },
+            {
+              "type": "message",
+              "key": "event.id-group-line.outcome.depoliticise"
+            }
+          ]
+        },
+        {
+          "id": "compromise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "leadership"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "spokesman",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "moderate",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "negotiation",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-group-line.outcome.compOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "spokesman",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "moderate",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-group-line.outcome.compBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "compromise"
+    },
+    {
+      "id": "id-banner-theme",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "ideology",
+          "minIntensity": 30
+        }
+      ],
+      "actors": {
+        "painter": {
+          "pick": "groupMember"
+        },
+        "head": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "painter",
+      "choices": [
+        {
+          "id": "approve",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": -3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 5,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.id-banner-theme.outcome.approveOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 6
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.id-banner-theme.outcome.approveBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neutralise",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.id-banner-theme.outcome.neutralise"
+            }
+          ]
+        },
+        {
+          "id": "veto",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "head",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 0
+            },
+            {
+              "type": "message",
+              "key": "event.id-banner-theme.outcome.veto"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "veto"
+    },
+    {
+      "id": "id-newcomer-friction",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "newcomer": {
+          "pick": "groupMember",
+          "maxLevel": 1
+        },
+        "jokester": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "newcomer",
+      "choices": [
+        {
+          "id": "defend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "charisma",
+                "courage"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "newcomer",
+                  "delta": 7
+                },
+                {
+                  "type": "relation",
+                  "actor": "jokester",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "charisma",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-newcomer-friction.outcome.defendOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "newcomer",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "jokester",
+                  "delta": -4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-newcomer-friction.outcome.defendBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newcomer",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.id-newcomer-friction.outcome.quiet"
+            }
+          ]
+        },
+        {
+          "id": "laugh",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newcomer",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "jokester",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.id-newcomer-friction.outcome.laugh"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "id-media-label",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "ideology",
+          "minIntensity": 40
+        }
+      ],
+      "actors": {
+        "pressHead": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "pressHead",
+      "choices": [
+        {
+          "id": "reply",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "discretion"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "pressHead",
+                  "delta": 3
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-media-label.outcome.replyOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "pressHead",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-media-label.outcome.replyBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "pressHead",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.id-media-label.outcome.silence"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silence"
+    },
+    {
+      "id": "id-leaving-over-line",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        },
+        {
+          "type": "ideology",
+          "minIntensity": 35
+        }
+      ],
+      "actors": {
+        "leaver": {
+          "pick": "groupMember",
+          "minRelation": 10
+        }
+      },
+      "subject": "leaver",
+      "choices": [
+        {
+          "id": "persuade",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma",
+                "sociability"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "leaver",
+                  "delta": 8
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-leaving-over-line.outcome.persuadeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "leaver",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-leaving-over-line.outcome.persuadeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "understand",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leaver",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.id-leaving-over-line.outcome.understand"
+            }
+          ]
+        },
+        {
+          "id": "blame",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leaver",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.id-leaving-over-line.outcome.blame"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "understand"
+    },
+    {
+      "id": "id-friend-other-side",
+      "phase": "morning",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 0
+        },
+        {
+          "type": "ideology",
+          "minIntensity": 40
+        },
+        {
+          "type": "weekday",
+          "days": [
+            5,
+            6
+          ]
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact",
+          "minRelation": 20
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 8
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-friend-other-side.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": -6
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.id-friend-other-side.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "avoid",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.id-friend-other-side.outcome.avoid"
+            }
+          ]
+        },
+        {
+          "id": "cut",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -10
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.id-friend-other-side.outcome.cut"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "avoid"
+    }
+  ]
+}

@@ -6,8 +6,10 @@
  * The protagonist uses the same model as members (sez. 10) plus private life
  * and career state (Protagonist). Read it with getProtagonist() (sim/members/people.ts).
  *
- * M3 extends: ideology on every member (it lives on Protagonist only for now),
- * hidden-attribute knowledge, relation labels, factions, aging/decline.
+ * M3: relations moved to the sparse world.relations map (sim/members/relations.ts),
+ * ideology + ideologyDrift on every member (sim/ideology), attachment to the group,
+ * NPC life state (sim/members/life.ts), historic figures, former members (leftOn),
+ * the protagonist's knowledge of hidden attributes (sim/members/knowledge.ts).
  */
 import type { GameDate } from '@/core/date';
 import type { TextParams } from '@/core/world';
@@ -35,6 +37,21 @@ export interface MemberStatus {
   condition: number;
   injuryUntil: GameDate | null;
   daspo: Daspo | null;
+  /**
+   * Attachment to the group ("fedeltà", sez. 14.1), 0-100. Low values make the
+   * member quit or follow a split (balance members.attachment).
+   */
+  attachment: number;
+}
+
+/** NPC private life (sez. 10 "eventi di vita"); the protagonist uses PersonalLife instead. */
+export interface MemberLife {
+  married: boolean;
+  children: number;
+  /** Works away from the city: much lower availability. */
+  workAway: boolean;
+  /** Unavailable for illness until this date (inclusive). */
+  illUntil: GameDate | null;
 }
 
 export interface Attendance {
@@ -69,9 +86,17 @@ export interface Member {
   joinedOn: GameDate | null;
   yearsInGroup: number;
   attendance: Attendance;
-  /** -100..100. Always use sim/members/relations.ts, never write it directly. */
-  relations: Record<ID, number>;
+  /** Faction of the member's group (world.factions), recomputed monthly by sim/group/factions.ts. */
   factionId: ID | null;
+  /** sez. 14.1. Change it only through sim/ideology/shift.ts (slow drift). */
+  ideology: Ideology;
+  /** Accumulated shift (negative = left); one axis step per balance ideology.axisShiftThreshold. */
+  ideologyDrift: number;
+  life: MemberLife;
+  /** Retired from active roles, still in the group with extra vote weight (sez. 10 "figure storiche"). */
+  historic: boolean;
+  /** Date the member left the group for good (null = still active). Former members have groupId null. */
+  leftOn: GameDate | null;
 }
 
 export interface Job {
@@ -116,8 +141,7 @@ export interface Protagonist extends Member {
   personalLife: PersonalLife;
   legalRecord: LegalCase[];
   goals: Goal[];
-  ideology: Ideology;
-  /** Accumulated ideology shift (negative = left); one axis step per balance ideology.axisShiftThreshold. */
-  ideologyDrift: number;
+  /** memberId -> 0-100 knowledge of that member's hidden attributes (sim/members/knowledge.ts). */
+  knowledge: Record<ID, number>;
   career: CareerState;
 }

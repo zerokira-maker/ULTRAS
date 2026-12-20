@@ -1,6 +1,8 @@
 /**
  * New game: the protagonist (sez. 25: name, gender, age, job/study, neighbourhood,
- * ideology) and the minimal group of the followed club.
+ * ideology), the followed curva (generateFollowedCurva) and the aggregate
+ * fanbases of the other clubs (generateAggregateFanbases), sim/curva/generate.ts.
+ * The protagonist starts frequenting the hegemon group (decision B).
  *
  * Uses its own RNG stream derived from the seed (like football worldgen), so the
  * people world is a pure function of (seed, data, setup): the v2->v3 save
@@ -18,8 +20,14 @@ import { ROLE } from '@/data/schemas/content';
 import { genderSchema, ideologySchema, type Gender } from '@/data/schemas/people';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, normal } from '@/sim/football/math';
-import { generateMinimalGroup } from '@/sim/group/generate';
-import { generateAttributes, generateHidden, generatePersonName } from '@/sim/members/generate';
+import { generateAggregateFanbases, generateFollowedCurva } from '@/sim/curva/generate';
+import { computeHegemon, refreshFanbaseAggregate } from '@/sim/curva/hegemony';
+import {
+  generateAttributes,
+  generateHidden,
+  generatePersonName,
+  initialAttachment,
+} from '@/sim/members/generate';
 import { setRelation } from '@/sim/members/relations';
 import type { Protagonist } from '@/sim/members/types';
 import { generalAvailability } from './job';
@@ -64,12 +72,28 @@ export function peopleRng(seed: number): Rng {
   return Rng.fromSeed((seed ^ PEOPLE_SALT) >>> 0);
 }
 
-/** Fills world.members, world.groups and world.protagonistId. Needs world.followedClubId. */
+/**
+ * Fills world.members, groups, relations, factions, fanbases and protagonistId.
+ * Needs world.followedClubId.
+ */
 export function generatePeopleWorld(world: World, data: GameData, setup: ProtagonistSetup = {}): void {
   const rng = peopleRng(world.seed);
   world.members = {};
   world.groups = {};
-  const group = generateMinimalGroup(world, data, rng, world.followedClubId);
+  world.relations = {};
+  world.factions = {};
+  world.fanbases = {};
+  const groupIds = generateFollowedCurva(world, data, rng);
+  generateAggregateFanbases(world, data, rng);
+  const clubId = world.followedClubId;
+  const fanbase = world.fanbases[clubId];
+  if (fanbase) {
+    fanbase.hegemonGroupId = computeHegemon(world, data, clubId);
+    refreshFanbaseAggregate(world, clubId);
+  }
+  const affiliatedId = fanbase?.hegemonGroupId ?? groupIds[0];
+  const group = affiliatedId ? world.groups[affiliatedId] : undefined;
+  if (!group) throw new Error('generatePeopleWorld: the followed curva has no group');
   const p = generateProtagonist(world, data, rng, setup, group.id);
   const { startingRelation } = data.balance.members;
   for (const id of group.memberIds) {
@@ -112,14 +136,19 @@ function generateProtagonist(
       condition: pcfg.startingCondition,
       injuryUntil: null,
       daspo: null,
+      attachment: 0,
     },
     groupId: null,
     roles: [ROLE.occasionalFan],
     joinedOn: null,
     yearsInGroup: 0,
     attendance: { home: 0, away: 0, career: 0, season: { home: 0, away: 0 } },
-    relations: {},
     factionId: null,
+    ideology: { ...(setup.ideology ?? pcfg.defaultIdeology) },
+    ideologyDrift: 0,
+    life: { married: false, children: 0, workAway: false, illUntil: null },
+    historic: false,
+    leftOn: null,
     job: { kind: occupationId, monthlySalary: salary, standing: occupation.startingStanding, absences: 0 },
     personalMoney: pcfg.startingMoney,
     personalLife: {
@@ -130,8 +159,7 @@ function generateProtagonist(
     },
     legalRecord: [],
     goals: [],
-    ideology: { ...(setup.ideology ?? pcfg.defaultIdeology) },
-    ideologyDrift: 0,
+    knowledge: {},
     career: {
       startedOn: world.date,
       affiliatedGroupId: groupId,
@@ -148,9 +176,13 @@ function generateProtagonist(
       taskStats: { completed: 0, failed: 0 },
       taskLastAssigned: {},
       lastMatch: null,
+      proposals: [],
+      splitOffer: null,
+      votes: [],
     },
   };
   p.status.availability = generalAvailability(data, p);
+  p.status.attachment = initialAttachment(data, p.attributes.loyalty);
   world.members[p.id] = p;
   world.protagonistId = p.id;
   return p;
