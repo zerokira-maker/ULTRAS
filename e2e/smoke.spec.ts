@@ -206,7 +206,9 @@ test('new game: character and orientation steps, profile, career and home panels
   await page.getByRole('button', { name: 'Notizie' }).click();
   await expect(page.getByRole('heading', { name: 'Notizie', level: 1 })).toBeVisible();
   await page.getByRole('button', { name: 'Gruppo' }).click();
-  await expect(page.getByTestId('member-list')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Statistiche', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Direttivo', level: 2 })).toBeVisible();
+  await expect(page.getByTestId('board-list').locator('li').first()).toBeVisible();
 });
 
 test('a decision in the inbox can be answered', async ({ page }) => {

@@ -2172,7 +2172,7 @@
         "title": "Movimenti sfasati",
         "body": {
           "v1": "Ognuno va per conto suo e le aste si toccano. {supervisor} dice di rifare tutto.",
-          "v2": "Le prove finiscono in confusione. In curva il tutto si risolverà in una grande agitazione di stoffa."
+          "v2": "Le prove finiscono in confusione. In curva sarebbe solo un gran movimento di stoffa senza ordine."
         }
       }
     },
@@ -4515,7 +4515,7 @@
       },
       "title": "Un coro partito male",
       "body": {
-        "v1": "Nel silenzio dopo un'azione ti viene d'istinto di attaccare un coro. Nessuno ti segue, per due secondi sei solo.",
+        "v1": "Nel silenzio dopo un'azione ti viene l'istinto di attaccare un coro. Nessuno ti segue, per due secondi sei solo.",
         "v2": "A metà ripresa la curva si spegne e tu provi a ripartire da solo con un coro che ricordi a metà."
       },
       "outcome": {
@@ -4852,7 +4852,7 @@
       },
       "outcome": {
         "listen": {
-          "title": "Qualcosa di più della tua storia",
+          "title": "Ascoltato fino in fondo",
           "body": "Quando se ne va, ti saluta con il tono di chi ha deciso qualcosa su di te."
         },
         "askOk": {
@@ -7035,7 +7035,12 @@
     "pause": "Pausa",
     "resume": "Riprendi",
     "speed": "Velocità",
-    "speedOption": { "1": "1×", "2": "2×", "4": "4×", "instant": "Istantanea" },
+    "speedOption": {
+      "1": "1×",
+      "2": "2×",
+      "4": "4×",
+      "instant": "Istantanea"
+    },
     "simulateRest": "Simula fino alla fine",
     "minute": "{minute}'",
     "aet": "dopo i supplementari",
@@ -7065,7 +7070,11 @@
     "unnamed": "Un calciatore",
     "penaltyTag": "(rig.)",
     "ownGoalTag": "(aut.)",
-    "card": { "yellow": "Giallo", "secondYellow": "Doppio giallo", "red": "Rosso" },
+    "card": {
+      "yellow": "Giallo",
+      "secondYellow": "Doppio giallo",
+      "red": "Rosso"
+    },
     "statsTitle": "Statistiche",
     "stat": {
       "possession": "Possesso",
@@ -8303,7 +8312,7 @@
       },
       "body": {
         "v1": "Il {club} batte {opponent} e consolida il proprio cammino. Cori fino a tarda sera sotto la curva, secondo La Voce dello Stadio.",
-        "v2": "Una gara tirata che il {club} porta a casa con merito. L'Eco del Gradone parla di una curva \"sempre sul pezzo\"."
+        "v2": "Una gara tirata che il {club} porta a casa con merito. L'Eco del Gradone parla di una curva «sempre sul pezzo»."
       }
     },
     "win-away": {
@@ -8323,7 +8332,7 @@
       },
       "body": {
         "v1": "Il {club} non trova la via del gol e cede a {opponent}. Al triplice fischio qualche fischio e un lungo applauso dalla curva, riferisce Radio Quartiere.",
-        "v2": "Si rialzerà? In casa {club} la sconfitta con {opponent} apre la settimana con più interrogativi che certezze. Fischi dalle tribune, sostegno dalla curva."
+        "v2": "Il {club} si rialzerà? La sconfitta con {opponent} apre la settimana con più interrogativi che certezze. Fischi dalle tribune, sostegno dalla curva."
       }
     },
     "loss-away": {
@@ -8339,7 +8348,7 @@
     "draw": {
       "title": {
         "v1": "Un punto a testa tra {club} e {opponent}",
-        "v2": "{club}, pareggio senza reti d'emozioni"
+        "v2": "{club}, un pareggio senza emozioni"
       },
       "body": {
         "v1": "{club} e {opponent} si dividono la posta. Una gara equilibrata, con più occasioni mancate che costruite, secondo il Cronista Sportivo.",
@@ -8428,7 +8437,7 @@
     },
     "weather-heat": {
       "title": {
-        "v1": "Caldo africano, stadio in allerta",
+        "v1": "Caldo intenso, stadio in allerta",
         "v2": "Ondata di caldo: misure per il pubblico"
       },
       "body": {
@@ -8563,7 +8572,7 @@
       },
       "body": {
         "v1": "Un ragazzo del vivaio entra nel giro della prima squadra. In curva c'è curiosità, e qualche striscione di incoraggiamento.",
-        "v2": "La società crede nei giovani: un classe duemila si prende la sua occasione e la curva lo accoglie con un applauso."
+        "v2": "La società crede nei giovani: un ragazzo del vivaio si prende la sua occasione e la curva lo accoglie con un applauso."
       }
     },
     "city-festival": {
@@ -8874,6 +8883,336 @@
           "title": "Settore chiuso",
           "body": "Il giudice sportivo ha disposto la chiusura del settore della curva del {club} per {matches} partita."
         }
+      }
+    },
+    "choreo-material-denied": {
+      "title": {
+        "v1": "Materiale per la coreografia fermo ai varchi",
+        "v2": "Autorizzazioni negate: la curva del {club} rivede i piani"
+      },
+      "body": {
+        "v1": "Per la gara con {opponent} il materiale di una coreografia non avrebbe ottenuto il via libera della questura. I gruppi studiano una soluzione alternativa.",
+        "v2": "La società non ha autorizzato parte dell'allestimento in curva. Se ne parla a margine del tavolo sulla sicurezza; da chiarire cosa potrà entrare in stadio."
+      }
+    },
+    "clash-police-charge": {
+      "title": {
+        "v1": "Cariche e idranti dopo la gara",
+        "v2": "Reparti mobili in azione in città"
+      },
+      "body": {
+        "v1": "Dopo il fischio finale i reparti mobili sono intervenuti per dividere due gruppi di tifosi. La zona è rimasta chiusa al traffico per quasi un'ora.",
+        "v2": "Momenti di tensione e interventi delle forze dell'ordine nei dintorni dello stadio. Secondo la questura la situazione è tornata sotto controllo in breve tempo."
+      }
+    },
+    "clash-prefect-meeting": {
+      "title": {
+        "v1": "Il prefetto convoca il comitato per l'ordine pubblico",
+        "v2": "Dopo i fatti, riunione in prefettura"
+      },
+      "body": {
+        "v1": "Riunione in prefettura dopo gli episodi di domenica. Sul tavolo le misure per le prossime gare casalinghe e il rapporto tra società e gruppi organizzati.",
+        "v2": "Il comitato per l'ordine pubblico si è riunito d'urgenza. Il {club} ha garantito collaborazione; le curve attendono con una certa preoccupazione le decisioni."
+      }
+    },
+    "clash-rival-statement": {
+      "title": {
+        "v1": "Il comunicato dei rivali dopo i fatti",
+        "v2": "Parole dure dalle curve dopo gli scontri"
+      },
+      "body": {
+        "v1": "Un gruppo avversario ha diffuso una nota su quanto accaduto, con una versione opposta a quella delle forze dell'ordine. Dal {club} nessuna replica ufficiale.",
+        "v2": "Dopo la serata di tensione compaiono comunicati incrociati. La questura invita alla prudenza e acquisisce le immagini delle telecamere."
+      }
+    },
+    "daspo-appeal": {
+      "title": {
+        "v1": "Ricorsi contro i DASPO: le udienze",
+        "v2": "Davanti al giudice i primi ricorsi sui divieti"
+      },
+      "body": {
+        "v1": "Si apre la stagione dei ricorsi contro i provvedimenti di divieto. Gli avvocati dei tifosi contestano la motivazione di diversi atti; i tempi sono lunghi.",
+        "v2": "Alcuni diffidati hanno presentato ricorso per vizio di forma. La decisione spetta al giudice; nel frattempo il divieto resta in vigore."
+      }
+    },
+    "daspo-signing": {
+      "title": {
+        "v1": "Obbligo di firma: code in questura durante la gara",
+        "v2": "Diffidati in fila per la firma"
+      },
+      "body": {
+        "v1": "Mentre il {club} gioca, i diffidati firmano in questura. Per molti è l'unico modo di esserci: da un ufficio, con la gara che si ascolta alla radio.",
+        "v2": "Un appuntamento fisso per chi ha un provvedimento attivo: la firma nell'orario della partita. Nei dintorni della questura, a ogni gara, ci si riconosce."
+      }
+    },
+    "daspo-ruling": {
+      "title": {
+        "v1": "Sentenza sul divieto: criteri più chiari",
+        "v2": "Una pronuncia sui DASPO riapre il dibattito"
+      },
+      "body": {
+        "v1": "Una sentenza ridefinisce i criteri di durata dei provvedimenti. I gruppi parlano di «passo avanti», il Viminale di «principio da applicare con prudenza».",
+        "v2": "La decisione di un tribunale amministrativo riduce un divieto per mancanza di motivazione. Il dibattito su proporzionalità e misure preventive torna al centro."
+      }
+    },
+    "club-market": {
+      "title": {
+        "v1": "Mercato: il {club} si muove",
+        "v2": "Colpi in entrata e malumori: la curva guarda al mercato"
+      },
+      "body": {
+        "v1": "La società lavora a nuovi innesti. In curva si discute degli acquisti e delle cessioni, tra chi chiede un progetto e chi attende i fatti.",
+        "v2": "Trattative in corso e voci contraddittorie. Il direttore sportivo del {club} invita alla calma, mentre sui social cresce l'attesa."
+      }
+    },
+    "club-new-coach": {
+      "title": {
+        "v1": "Cambio in panchina al {club}?",
+        "v2": "Il tecnico del {club} al bivio"
+      },
+      "body": {
+        "v1": "Dopo la sconfitta la società convoca un vertice. Le voci su un possibile esonero crescono, anche se ufficialmente si parla di «valutazioni in corso».",
+        "v2": "Il presidente non conferma, non smentisce. Nei bar di {city} il tema è uno solo: se fermarsi o cambiare."
+      }
+    },
+    "club-ticket-prices": {
+      "title": {
+        "v1": "Prezzi dei biglietti: i gruppi chiedono un tavolo",
+        "v2": "Abbonamenti più cari, la curva non ci sta"
+      },
+      "body": {
+        "v1": "Il listino della nuova stagione prevede ritocchi per i settori popolari. I gruppi organizzati hanno chiesto un incontro con la società.",
+        "v2": "Un aumento contenuto, spiega il club; troppo, rispondono dalla curva. L'ipotesi di una protesta resta sul tavolo."
+      }
+    },
+    "club-meets-groups": {
+      "title": {
+        "v1": "Incontro tra la società e i gruppi del {club}",
+        "v2": "Dialogo in sede: la dirigenza ascolta la curva"
+      },
+      "body": {
+        "v1": "Il responsabile dei rapporti con i tifosi ha incontrato i rappresentanti dei gruppi. Sul tavolo spazi in curva, materiale e il tema dei biglietti per le trasferte.",
+        "v2": "Un colloquio definito «franco» da entrambe le parti. La società ha preso nota delle richieste e promette risposte entro poche settimane."
+      }
+    },
+    "rival-banner-mock": {
+      "title": {
+        "v1": "Striscione beffardo, polemica a margine",
+        "v2": "Ironia e sfottò: la curva di {opponent} risponde"
+      },
+      "body": {
+        "v1": "Un telo esposto durante la gara con {opponent} ha acceso la polemica sui social. Nessuna sanzione, per ora; la società chiede di evitare gesti che alzino la tensione.",
+        "v2": "Botta e risposta tra le curve a colpi di striscioni. Il tono resta nei limiti, secondo la questura, ma il clima è teso in vista del ritorno."
+      }
+    },
+    "rival-tension": {
+      "title": {
+        "v1": "Clima caldo in vista di {club}-{opponent}",
+        "v2": "Rapporti tesi tra le tifoserie: si lavora alla prevenzione"
+      },
+      "body": {
+        "v1": "Vigilia delicata: i rapporti tra le due tifoserie sono tesi da tempo. In questura si parla di un servizio di vigilanza rafforzato e di uscite scaglionate.",
+        "v2": "In {city} la partita con {opponent} è attesa con attenzione. Le forze dell'ordine hanno già incontrato i rappresentanti dei gruppi."
+      }
+    },
+    "media-docu": {
+      "title": {
+        "v1": "Un documentario sulla curva del {club}",
+        "v2": "Le telecamere entrano in sede: il racconto del tifo di {city}"
+      },
+      "body": {
+        "v1": "Una produzione locale ha raccontato un anno di vita dei gruppi del {club}. Tra i protagonisti anche tifosi che hanno chiesto di non essere ripresi in volto.",
+        "v2": "Un documentario sul tifo organizzato fa discutere: chi lo apprezza per la sincerità e chi lo accusa di non raccontare tutto. I gruppi non hanno partecipato in forma ufficiale."
+      }
+    },
+    "media-editorial": {
+      "title": {
+        "v1": "L'editoriale: la città e la sua curva",
+        "v2": "Tifo e città: cosa chiede {city} ai gruppi organizzati"
+      },
+      "body": {
+        "v1": "L'Eco del Gradone dedica la prima pagina al rapporto tra città e curva. Si chiede ai gruppi un ruolo più visibile nelle iniziative sul territorio.",
+        "v2": "Un editoriale a più voci apre il dibattito: spazio ai tifosi, ma anche ai residenti dei quartieri intorno allo stadio. Nessuna risposta ufficiale dai gruppi."
+      }
+    },
+    "media-social-clip": {
+      "title": {
+        "v1": "Il video della curva fa il giro dei social",
+        "v2": "Sciarpata e cori: il {club} in rete"
+      },
+      "body": {
+        "v1": "Un breve video girato dalla curva durante {opponent} ha superato le centomila visualizzazioni. Tra i commenti anche tifosi avversari.",
+        "v2": "Le immagini del tifo del {club} circolano online da ieri sera. Secondo La Voce dello Stadio, la curva ha ritrovato un'identità visiva forte."
+      }
+    },
+    "media-radio-debate": {
+      "title": {
+        "v1": "Radio e dibattito: il tifo organizzato nel mirino",
+        "v2": "Serata in diretta: chi parla per la curva?"
+      },
+      "body": {
+        "v1": "Un'emittente locale ha dedicato una serata al tema degli ultras, con ospiti e telefonate. Dal {club} nessun rappresentante in studio.",
+        "v2": "Il dibattito radiofonico tra giornalisti, ex dirigenti e ascoltatori si è fatto aspro. Tra le voci anche quella di un ex lanciacori."
+      }
+    },
+    "stadium-turnstiles": {
+      "title": {
+        "v1": "Nuovi controlli ai tornelli per {club}-{opponent}",
+        "v2": "Ingressi lenti, il club chiede pazienza"
+      },
+      "body": {
+        "v1": "Per la gara con {opponent} il club ha annunciato controlli più accurati ai varchi. Consigliato arrivare con anticipo; i gruppi invitano gli iscritti a presentarsi in orario.",
+        "v2": "Code previste e tempi più lunghi ai tornelli. La società spiega che si tratta di una misura richiesta dalla questura."
+      }
+    },
+    "stadium-floodlights": {
+      "title": {
+        "v1": "Gara serale con il freddo: curva meno piena",
+        "v2": "Freddo e anticipo: presenze in calo al {club}"
+      },
+      "body": {
+        "v1": "Il freddo e l'orario serale hanno ridotto il pubblico. Per i gruppi, però, la voce non è mancata: i cori sono andati avanti per tutta la gara.",
+        "v2": "Serata gelida contro {opponent}. Settori semivuoti ma curva presente, con la sciarpa al collo e i tamburi in funzione."
+      }
+    },
+    "stadium-silence": {
+      "title": {
+        "v1": "Un minuto di silenzio e una curva composta",
+        "v2": "Il ricordo in curva prima del fischio d'inizio"
+      },
+      "body": {
+        "v1": "Prima della gara con {opponent} lo stadio si è fermato per ricordare una figura storica della tifoseria. In curva nessun coro per un minuto, poi un lungo applauso.",
+        "v2": "I gruppi del {club} hanno esposto un telo e osservato il silenzio. Anche gli ospiti hanno aderito e il minuto è stato rispettato da tutto lo stadio."
+      }
+    },
+    "group-anniversary": {
+      "title": {
+        "v1": "Anniversario del gruppo: {group} festeggia",
+        "v2": "{group}, un altro anno in curva"
+      },
+      "body": {
+        "v1": "Il gruppo {group} ricorda la propria fondazione con una cena in sede e uno striscione esposto in curva alla prossima gara casalinga. Presenti anche ex membri.",
+        "v2": "Tra foto d'epoca e testimonianze, {group} ripercorre la propria storia. La società ha inviato un messaggio di auguri; dalla curva, un applauso."
+      }
+    },
+    "choreo-talk": {
+      "title": {
+        "v1": "Si parla della scenografia in curva",
+        "v2": "La curva del {club} e il suo colpo d'occhio"
+      },
+      "body": {
+        "v1": "In città si commenta quel che si è visto in curva prima della gara con {opponent}. I gruppi non rilasciano dichiarazioni.",
+        "v2": "Tra i tifosi del {club} si discute della scenografia allestita in curva. Nessun commento ufficiale da parte dei gruppi."
+      }
+    },
+    "choreo-city-talk": {
+      "title": {
+        "v1": "Coreografie e tifo: se ne parla in città",
+        "v2": "Il lavoro dei gruppi del {club} tra i commenti della settimana"
+      },
+      "body": {
+        "v1": "Dopo la gara con {opponent} il tifo organizzato torna tra gli argomenti della settimana. In sede i gruppi guardano già alla prossima occasione.",
+        "v2": "Tra bar e social si parla di quel che i gruppi del {club} portano allo stadio. Il lavoro dietro le quinte, di solito, passa inosservato."
+      }
+    },
+    "choreo-prep": {
+      "title": {
+        "v1": "Si lavora in curva per {club}-{opponent}",
+        "v2": "Aria di preparativi tra i gruppi del {club}"
+      },
+      "body": {
+        "v1": "In vista della gara con {opponent} i gruppi si preparano a modo loro. Dalla curva, per ora, non filtra nulla.",
+        "v2": "Giorni di lavoro in sede prima di {club}-{opponent}. Il tifo organizzato non dice cosa ha in mente."
+      }
+    },
+    "away-day-talk": {
+      "title": {
+        "v1": "Trasferta a {opponent}: la giornata del seguito del {club}",
+        "v2": "Tifosi del {club} in viaggio verso {opponent}"
+      },
+      "body": {
+        "v1": "La trasferta a {opponent} occupa le conversazioni del tifo: viaggio, orari e partita. Chi va, va con il suo gruppo.",
+        "v2": "Giornata fuori casa per il {club}. Tra chi segue la squadra si parla di organizzazione e di cosa aspettarsi da {opponent}."
+      }
+    },
+    "curve-relations": {
+      "title": {
+        "v1": "Rapporti tra le curve: se ne discute",
+        "v2": "Amicizie e rivalità, il tifo guarda alla storia"
+      },
+      "body": {
+        "v1": "Nelle sedi dei gruppi si parla dei rapporti con le altre tifoserie, tra vecchie amicizie e vecchie rivalità.",
+        "v2": "Il clima tra le curve cambia con le stagioni. Per i gruppi del {club}, ogni gara riapre un discorso con la storia."
+      }
+    },
+    "away-win-talk": {
+      "title": {
+        "v1": "Il ritorno da {opponent}: i tifosi commentano la giornata",
+        "v2": "Dopo la vittoria fuori casa, il seguito del {club} racconta la trasferta"
+      },
+      "body": {
+        "v1": "Dopo il successo a {opponent} si commenta la giornata tra i tifosi del {club}: il viaggio, la partita, il ritorno.",
+        "v2": "La vittoria a {opponent} anima i commenti. In curva si ricorda la trasferta come una di quelle che contano."
+      }
+    },
+    "away-logistics": {
+      "title": {
+        "v1": "Trasferta a {opponent}: una giornata da organizzare",
+        "v2": "Orari e mezzi per il seguito del {club}"
+      },
+      "body": {
+        "v1": "Il {club} gioca a {opponent}. Per chi segue la squadra fuori casa è una giornata di impegni e orari da incastrare.",
+        "v2": "Chi va in trasferta a {opponent} deve organizzarsi: lavoro, mezzi, ritrovi. Il gruppo coordina chi parte."
+      }
+    },
+    "away-day-preview": {
+      "title": {
+        "v1": "Trasferta a {opponent}: la giornata dei tifosi",
+        "v2": "Verso {opponent}, il seguito del {club} si mette in marcia"
+      },
+      "body": {
+        "v1": "Per chi segue il {club} a {opponent} la giornata comincia presto. Si parla di organizzazione, ritrovi e orari.",
+        "v2": "Al ritrovo si discute del viaggio verso {opponent}. Ognuno ha la sua versione su quando partire."
+      }
+    },
+    "away-rules-talk": {
+      "title": {
+        "v1": "Trasferta a {opponent}: si attendono le disposizioni",
+        "v2": "Biglietti e orari per {opponent}, i gruppi chiedono chiarezza"
+      },
+      "body": {
+        "v1": "In vista della gara con {opponent} i gruppi del {club} attendono le disposizioni della questura. Si chiede chiarezza su biglietti e orari.",
+        "v2": "Per la trasferta a {opponent} si aspettano indicazioni dalle autorità. Fino ad allora, nei gruppi, si fanno ipotesi."
+      }
+    },
+    "weather-cold": {
+      "title": {
+        "v1": "Stagione fredda: consigli per chi va allo stadio",
+        "v2": "Il freddo alle porte, la curva si attrezza"
+      },
+      "body": {
+        "v1": "Con il freddo in arrivo, in curva si ricorda di vestirsi a strati e di arrivare con un po' di anticipo.",
+        "v2": "Sciarpe, guanti e un thermos: i più esperti spiegano ai nuovi come si affronta una serata di gelo sul gradone."
+      }
+    },
+    "weather-winter-evening": {
+      "title": {
+        "v1": "Serata invernale allo stadio: si consiglia anticipo",
+        "v2": "Gara serale d'inverno, il club ricorda gli orari di apertura"
+      },
+      "body": {
+        "v1": "In vista della gara con {opponent} si consiglia di arrivare con anticipo e di usare i mezzi pubblici.",
+        "v2": "Le serate d'inverno rendono più lenti gli arrivi. In curva si raccomanda pazienza ai varchi."
+      }
+    },
+    "weather-material": {
+      "title": {
+        "v1": "Materiale in curva: attenzione al tempo instabile",
+        "v2": "Bandiere e teli, i gruppi controllano il fissaggio"
+      },
+      "body": {
+        "v1": "Quando il tempo è instabile i gruppi controllano con più cura bandiere, aste e teli prima di portarli in curva.",
+        "v2": "In sede si ricorda di fissare bene il materiale: con il vento un telo mal montato è un problema per tutti."
       }
     }
   },

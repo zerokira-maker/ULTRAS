@@ -929,14 +929,7 @@
       "conditions": [
         {
           "type": "month",
-          "months": [
-            9,
-            10,
-            11,
-            2,
-            3,
-            4
-          ]
+          "months": [9, 10, 11, 2, 3, 4]
         }
       ],
       "silent": true,
@@ -957,13 +950,7 @@
       "conditions": [
         {
           "type": "month",
-          "months": [
-            8,
-            9,
-            10,
-            1,
-            2
-          ]
+          "months": [8, 9, 10, 1, 2]
         }
       ],
       "silent": true,
@@ -1009,12 +996,7 @@
         },
         {
           "type": "month",
-          "months": [
-            3,
-            4,
-            5,
-            10
-          ]
+          "months": [3, 4, 5, 10]
         }
       ],
       "silent": true,
@@ -1082,16 +1064,7 @@
       "conditions": [
         {
           "type": "month",
-          "months": [
-            9,
-            10,
-            11,
-            12,
-            1,
-            2,
-            3,
-            4
-          ]
+          "months": [9, 10, 11, 12, 1, 2, 3, 4]
         }
       ],
       "silent": true,
@@ -1121,6 +1094,810 @@
         {
           "type": "news",
           "key": "news.material-seized",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-choreo-prep",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.choreo-prep",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-choreo-talk",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "month",
+          "months": [10, 11, 12, 1, 2, 3, 4]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.choreo-talk",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-choreo-city-talk",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win", "draw"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.choreo-city-talk",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-choreo-material-denied",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 20
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.choreo-material-denied",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-away-day-preview",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 80,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.away-day-preview",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-away-rules-talk",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 20
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.away-rules-talk",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-away-logistics",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "month",
+          "months": [9, 10, 11, 2, 3, 4]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.away-logistics",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-away-day-talk",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.away-day-talk",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-clash-police-charge",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.clash-police-charge",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-clash-prefect-meeting",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "event",
+          "id": "news-clash-denunce",
+          "fired": true,
+          "withinDays": 4
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.clash-prefect-meeting",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-clash-rival-statement",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.clash-rival-statement",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-daspo-appeal",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [1, 2, 3, 4, 5, 6, 9, 10, 11, 12]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.daspo-appeal",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-daspo-signing",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 15
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.daspo-signing",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-daspo-ruling",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [2, 5, 6, 10]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.daspo-ruling",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-club-market",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [1, 7, 8]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.club-market",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-club-new-coach",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": ["loss"],
+          "withinDays": 7
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.club-new-coach",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-club-ticket-prices",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [7, 8, 9]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.club-ticket-prices",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-club-meets-groups",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "month",
+          "months": [9, 10, 11, 1, 2, 3, 4]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.club-meets-groups",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-winter-evening",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "month",
+          "months": [11, 12, 1]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-winter-evening",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-cold",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [12, 1, 2]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-cold",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-material",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "month",
+          "months": [3, 4, 10, 11]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-material",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-rival-banner-mock",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.rival-banner-mock",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-rival-tension",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.rival-tension",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-curve-relations",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "month",
+          "months": [3, 4, 5, 9, 10]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.curve-relations",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-away-win-talk",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.away-win-talk",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-docu",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [9, 10, 11, 2, 3, 4, 5]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media-docu",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-editorial",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [9, 10, 11, 12, 1, 2, 3, 4, 5]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media-editorial",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-social-clip",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "recentResult",
+          "results": ["win"],
+          "withinDays": 0
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media-social-clip",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-radio-debate",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "month",
+          "months": [9, 10, 11, 12, 1, 2, 3, 4, 5]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media-radio-debate",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-stadium-turnstiles",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.stadium-turnstiles",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-stadium-floodlights",
+      "phase": "evening",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "month",
+          "months": [10, 11, 12, 1, 2]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.stadium-floodlights",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-stadium-silence",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.stadium-silence",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-group-anniversary",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "month",
+          "months": [3, 4, 5, 6, 9, 10, 11]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.group-anniversary",
           "scope": "local"
         }
       ]
