@@ -119,7 +119,10 @@ describe('Continue and interrupts', () => {
 
   it('flags autosave when the configured boundary is crossed', () => {
     const engine = GameEngine.newGame(1, realData());
-    expect(continueUntil(engine, '2026-08-01').autosaveDue).toBe(true); // monthly default, month closed
+    expect(engine.getSnapshot().settings.autosave).toBe('weekly'); // default
+    let due = false;
+    for (let i = 0; i < 10 && !due; i++) due = engine.continue().autosaveDue; // a week boundary is crossed
+    expect(due).toBe(true);
     engine.dispatch({ type: 'updateSettings', settings: { autosave: 'off' } });
     expect(engine.continue().autosaveDue).toBe(false);
   });

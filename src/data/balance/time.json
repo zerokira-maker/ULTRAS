@@ -12,6 +12,6 @@
     }
   },
   "autosave": {
-    "defaultFrequency": "monthly"
+    "defaultFrequency": "weekly"
   }
 }
