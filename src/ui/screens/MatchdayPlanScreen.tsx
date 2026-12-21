@@ -1,0 +1,333 @@
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ASSIGNMENT_ROLES, type AssignmentRole } from '@/sim/support/types';
+import type { MatchdayPlanView } from '@/sim/support/views';
+import { useGameActions, useGameStore } from '../store/gameStore';
+import { uiStore, useUiStore } from '../uiStore';
+import { useSimQuery } from '../sim/useSimQuery';
+import { FocusButton } from '../components/FocusButton';
+import { FocusInput } from '../components/FocusInput';
+import { OptionGroup } from '../components/OptionGroup';
+import { formatCurrency, formatShortDate } from '../format';
+import { useLanguage } from './shared';
+import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
+import styles from './screens.module.css';
+import pstyles from './matchplan/matchplan.module.css';
+
+type Patch = Record<string, unknown>;
+
+/** Match plan (sez. 16.1): choreography, setlist, banners, assignments, protest, arrival. */
+export function MatchdayPlanScreen() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const actions = useGameActions();
+  const snapshot = useGameStore((s) => s.snapshot);
+  const busy = useGameStore((s) => s.busy);
+  const planMatchId = useUiStore((s) => s.planMatchId);
+  const [version, setVersion] = useState(0);
+  const [bannerText, setBannerText] = useState('');
+  const [bannerTopic, setBannerTopic] = useState<string>('support');
+  const q = useSimQuery((c) => c.getMatchdayPlan(planMatchId ?? undefined), [snapshot?.date, planMatchId, version]);
+  const view: MatchdayPlanView | null = q.data;
+
+  const apply = useCallback(
+    async (patch: Patch): Promise<boolean> => {
+      if (!view?.match) return false;
+      const res = await actions.dispatch({ type: 'updateMatchdayPlan', matchId: view.match.matchId, patch });
+      setVersion((v) => v + 1);
+      return res.ok;
+    },
+    [actions, view?.match],
+  );
+
+  if (!view) return <p className={styles.dim}>{q.errorKey ? t(q.errorKey) : t('app.loading')}</p>;
+  const { plan, access, limits } = view;
+  const editable = view.lockedReason === null && !busy;
+  const can = (part: keyof typeof access) => editable && access[part];
+  const nameOf = (id: string) => view.candidates.find((c) => c.id === id)?.name ?? id;
+  const messageBanners = plan.banners.filter((b) => b.kind === 'message');
+  const hasGroupBanner = plan.banners.some((b) => b.kind === 'group');
+  const bannerInputs = (list: typeof plan.banners) =>
+    list.map((b) => (b.kind === 'group' ? { kind: 'group' } : { kind: 'message', text: b.text, topic: b.topic }));
+  const hintClass = (h: 'low' | 'medium' | 'high') =>
+    h === 'low' ? pstyles.hintLow : h === 'high' ? pstyles.hintHigh : '';
+
+  return (
+    <section className={styles.screen} aria-labelledby="matchplan-title">
+      <div className={styles.header}>
+        <h1 id="matchplan-title">{t('matchday.title')}</h1>
+        {view.match && (
+          <span className={styles.dim}>
+            {formatShortDate(view.match.date, language)} · {view.match.kickoff} ·{' '}
+            {view.match.home
+              ? t('homeExt.vsHome', { opponent: view.match.opponentName })
+              : t('homeExt.vsAway', { opponent: view.match.opponentName })}
+          </span>
+        )}
+      </div>
+
+      {!view.match ? (
+        <p className={styles.dim}>{t('matchday.noMatch')}</p>
+      ) : (
+        <>
+          {view.matches.length > 1 && (
+            <OptionGroup<string>
+              label={t('matchday.matchSelect')}
+              options={view.matches.map((m) => ({
+                value: m.matchId,
+                label: `${formatShortDate(m.date, language)} · ${m.opponentName}`,
+              }))}
+              value={view.match.matchId}
+              onChange={(id) => uiStore.getState().openMatchPlan(id)}
+            />
+          )}
+          {view.lockedReason && (
+            <p className={styles.notice} role="status">
+              {t(`matchday.locked.${view.lockedReason}`)}
+            </p>
+          )}
+          <div className={styles.panel}>
+            <h2>{t('matchday.previewTitle')}</h2>
+            <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>
+            <p className={styles.dim}>
+              {t('matchday.standing', { relation: view.clubRelation, heat: view.groupHeat })}
+            </p>
+          </div>
+
+          <div className={pstyles.columns}>
+            <div className={styles.panel}>
+              <h2>{t('matchday.choreography.title')}</h2>
+              {!access.choreography && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              <div role="radiogroup" aria-label={t('matchday.choreography.title')} className={styles.list}>
+                <FocusButton
+                  role="radio"
+                  aria-checked={plan.choreographyId === null}
+                  selected={plan.choreographyId === null}
+                  disabled={!can('choreography')}
+                  onPress={() => void apply({ choreographyId: null })}
+                >
+                  {t('matchday.choreography.none')}
+                </FocusButton>
+                {view.choreographies.map((c) => (
+                  <FocusButton
+                    key={c.id}
+                    role="radio"
+                    className={pstyles.option}
+                    aria-checked={plan.choreographyId === c.id}
+                    selected={plan.choreographyId === c.id}
+                    disabled={!can('choreography')}
+                    onPress={() => void apply({ choreographyId: c.id })}
+                  >
+                    <strong>{t(`choreography.${c.id}.name`)}</strong>
+                    <span className={styles.dim}>{t(`choreography.${c.id}.description`)}</span>
+                    <span className={styles.dim}>
+                      {t('matchday.choreography.facts', {
+                        cost: formatCurrency(c.cost, language),
+                        people: c.people,
+                        days: c.prepDays,
+                        auth: t(`matchday.authorization.${c.authorization}`),
+                        gain: c.itGain,
+                      })}
+                    </span>
+                    <span className={hintClass(c.risk)}>
+                      {t('matchday.choreography.risk', { risk: t(`matchday.hint.${c.risk}`) })}
+                      {c.illegal ? ` · ${t('matchday.choreography.illegal')}` : ''}
+                    </span>
+                  </FocusButton>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.panel}>
+              <h2>{t('matchday.setlist.title', { count: plan.chantSetlist.length, max: limits.setlist })}</h2>
+              {!access.setlist && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              <ol className={styles.list} data-testid="setlist">
+                {plan.chantSetlist.map((id, i) => (
+                  <li key={id} className={pstyles.inline}>
+                    <span className={pstyles.grow}>
+                      {i + 1}. {t(`chant.${id}.name`)}
+                    </span>
+                    <FocusButton
+                      aria-label={t('matchday.setlist.up', { chant: t(`chant.${id}.name`) })}
+                      disabled={!can('setlist') || i === 0}
+                      onPress={() => void apply({ chantSetlist: moveId(plan.chantSetlist, i, -1) })}
+                    >
+                      {t('matchday.setlist.upShort')}
+                    </FocusButton>
+                    <FocusButton
+                      aria-label={t('matchday.setlist.down', { chant: t(`chant.${id}.name`) })}
+                      disabled={!can('setlist') || i === plan.chantSetlist.length - 1}
+                      onPress={() => void apply({ chantSetlist: moveId(plan.chantSetlist, i, 1) })}
+                    >
+                      {t('matchday.setlist.downShort')}
+                    </FocusButton>
+                  </li>
+                ))}
+              </ol>
+              <h3>{t('matchday.setlist.library')}</h3>
+              <div className={styles.list}>
+                {view.chants.map((c) => (
+                  <FocusButton
+                    key={c.id}
+                    className={pstyles.option}
+                    aria-pressed={c.position !== null}
+                    selected={c.position !== null}
+                    disabled={!can('setlist')}
+                    onPress={() => {
+                      const next = toggleId(plan.chantSetlist, c.id, limits.setlist);
+                      if (next) void apply({ chantSetlist: next });
+                      else actions.setError('error.matchday.plan.tooManyChants');
+                    }}
+                  >
+                    <strong>{t(`chant.${c.id}.name`)}</strong>
+                    <span className={styles.dim}>
+                      {t('matchday.setlist.facts', {
+                        type: t(`matchday.chantType.${c.type}`),
+                        knowledge: c.knowledge,
+                        difficulty: c.difficulty,
+                        energy: c.energy,
+                      })}
+                      {c.offensive ? ` · ${t('matchday.setlist.offensive')}` : ''}
+                    </span>
+                  </FocusButton>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.panel}>
+              <h2>{t('matchday.banners.title', { count: plan.banners.length, max: limits.banners })}</h2>
+              {!access.banners && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              <FocusButton
+                aria-pressed={hasGroupBanner}
+                selected={hasGroupBanner}
+                disabled={!can('banners')}
+                onPress={() =>
+                  void apply({
+                    banners: hasGroupBanner
+                      ? bannerInputs(plan.banners.filter((b) => b.kind !== 'group'))
+                      : [{ kind: 'group' }, ...bannerInputs(messageBanners)],
+                  })
+                }
+              >
+                {t('matchday.banners.group')}
+              </FocusButton>
+              <ul className={styles.list} data-testid="banners">
+                {messageBanners.map((b) => (
+                  <li key={b.id} className={pstyles.inline}>
+                    <span className={pstyles.grow}>
+                      “{b.text}” · {b.topic ? t(`matchday.topic.${b.topic}`) : ''}
+                    </span>
+                    <FocusButton
+                      disabled={!can('banners')}
+                      onPress={() =>
+                        void apply({ banners: bannerInputs(plan.banners.filter((x) => x.id !== b.id)) })
+                      }
+                    >
+                      {t('matchday.banners.remove')}
+                    </FocusButton>
+                  </li>
+                ))}
+              </ul>
+              <label htmlFor="banner-text">{t('matchday.banners.text', { max: limits.bannerLength })}</label>
+              <FocusInput
+                id="banner-text"
+                focusKey="banner-text"
+                value={bannerText}
+                maxLength={limits.bannerLength}
+                disabled={!can('banners')}
+                onChange={(e) => setBannerText(e.target.value)}
+              />
+              <OptionGroup<string>
+                label={t('matchday.banners.topic')}
+                options={view.topics.map((x) => ({
+                  value: x.topic,
+                  label: `${t(`matchday.topic.${x.topic}`)} (${t(`matchday.hint.${x.risk}`)})`,
+                }))}
+                value={bannerTopic}
+                onChange={setBannerTopic}
+              />
+              <FocusButton
+                variant="primary"
+                disabled={
+                  !can('banners') || bannerText.trim() === '' || messageBanners.length >= limits.messageBanners
+                }
+                onPress={() =>
+                  void apply({
+                    banners: [...bannerInputs(plan.banners), { kind: 'message', text: bannerText, topic: bannerTopic }],
+                  }).then((ok) => {
+                    if (ok) setBannerText('');
+                  })
+                }
+              >
+                {t('matchday.banners.add')}
+              </FocusButton>
+            </div>
+
+            <div className={styles.panel}>
+              <h2>{t('matchday.assignments.title')}</h2>
+              {!access.assignments && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              {ASSIGNMENT_ROLES.map((role: AssignmentRole) => {
+                const attr = slotAttribute(role);
+                const chosen = plan.assignments[role];
+                return (
+                  <div key={role}>
+                    <h3>
+                      {t(`matchday.assignments.${role}`, { count: chosen.length, max: limits.assignments[role] })}
+                    </h3>
+                    <div className={pstyles.candidates} role="group" aria-label={t(`matchday.assignments.${role}Label`)}>
+                      {sortCandidates(view.candidates, role).map((c) => (
+                        <FocusButton
+                          key={c.id}
+                          aria-pressed={chosen.includes(c.id)}
+                          selected={chosen.includes(c.id)}
+                          disabled={!can('assignments')}
+                          onPress={() => {
+                            const next = toggleId(chosen, c.id, limits.assignments[role]);
+                            if (next) void apply({ assignments: { [role]: next } });
+                            else actions.setError('error.matchday.plan.tooManyAssigned');
+                          }}
+                        >
+                          {c.name} · {c[attr]}
+                        </FocusButton>
+                      ))}
+                    </div>
+                    {chosen.length > 0 && (
+                      <p className={styles.dim}>{chosen.map(nameOf).join(', ')}</p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className={styles.panel}>
+              <h2>{t('matchday.protest.title')}</h2>
+              {!access.protest && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              <div className={styles.list}>
+                <OptionGroup<string>
+                  label={t('matchday.protest.title')}
+                  options={[
+                    { value: 'none', label: t('matchday.protest.none') },
+                    ...view.protests.map((p) => ({ value: p, label: t(`matchday.protest.${p}`) })),
+                  ]}
+                  value={plan.protest ?? 'none'}
+                  onChange={(v) => {
+                    if (can('protest')) void apply({ protest: v === 'none' ? null : v });
+                  }}
+                />
+              </div>
+              <h2>{t('matchday.arrival.title')}</h2>
+              <OptionGroup<string>
+                label={t('matchday.arrival.title')}
+                options={view.arrivals.map((a) => ({ value: a, label: t(`matchday.arrival.${a}`) }))}
+                value={plan.arrival}
+                onChange={(v) => {
+                  if (editable) void apply({ arrival: v });
+                }}
+              />
+            </div>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}

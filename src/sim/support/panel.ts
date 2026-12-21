@@ -1,0 +1,301 @@
+/**
+ * Curva panel (sez. 16.2): what the protagonist's curva does during the match and what
+ * happens in the stand. State: LiveMatchState.panel (PanelState, plain JSON).
+ *
+ * Determinism: the panel has its own RNG stream (match seed + salt). It is drawn once
+ * a minute (PANEL_DRAWS floats whatever happens) plus by the few actions that need a
+ * die (pyro, improvised banner), so the match stream never shifts when the protagonist
+ * intervenes: intervening changes the barometer, not the random sequence of the match.
+ * Without any intervention the panel still runs (incidents), identically in Simula and Gioca.
+ *
+ * Actions (action config in balance matchday.panel.actions, incidents in panel.incidents):
+ *   chant         setlist chant or any chant of the library: barometer boost = maxLevelBoost * itEffect * skill
+ *   choreography  unveils the planned choreography once (boost = launchBoost * strength)
+ *   flags         flag display, skill from the assigned flag wavers
+ *   clap          cheap, small boost
+ *   silence       protest silence: the barometer drops, energy comes back, protest points
+ *   protest       contestation towards the club: protest points, small drop, tension
+ *   answer        answers a rival chant (only while it is being sung)
+ *   pyro          abstract illegal item: big boost, tension, heat, sanction risk, may be stopped
+ *   banner        improvised message banner (same filter as the plan)
+ * Every action costs energy (nudgeCurva), has a cooldown in match minutes and leaves a
+ * `curvaAction` event; incidents leave `curvaIncident` events.
+ */
+import { Rng } from '@/core/rng';
+import type { World } from '@/core/world';
+import type { GameData } from '@/data/loader';
+import type { MatchdayBalance, PanelIncident, ProtestEffects } from '@/data/schemas/matchdayBalance';
+import { PANEL_INCIDENTS } from '@/data/schemas/matchdayBalance';
+import { clamp } from '@/sim/football/math';
+import type { LiveMatchState } from '@/sim/football/liveTypes';
+import type { NewEvent } from '@/sim/football/liveEngine';
+import { nudgeCurva } from './barometer';
+import { checkBannerText } from './banners';
+import { chantDef, chantSkill } from './chants';
+import { plannerGroup } from './planBase';
+import type { BannerTopic, LivePanelSummary, PanelAction, PanelSetup, PanelState } from './types';
+
+/** Floats drawn by every panel minute. */
+const PANEL_DRAWS = 6;
+
+export type PanelEmit = (e: NewEvent) => void;
+
+export function emptySummary(): LivePanelSummary {
+  return {
+    actions: {},
+    incidents: {},
+    chantsUsed: [],
+    banners: [],
+    protestPoints: 0,
+    pyroUsed: 0,
+    sanctionRisks: [],
+    heat: 0,
+    peakTension: 0,
+  };
+}
+
+export function initPanel(cfg: MatchdayBalance, seed: number, setup: PanelSetup): PanelState {
+  const panel: PanelState = {
+    rng: Rng.fromSeed((seed ^ 0x9e3779b1) >>> 0).getState(),
+    side: setup.side,
+    setup,
+    setlistIndex: 0,
+    cooldowns: {},
+    tension: 0,
+    choreographyLaunched: false,
+    rivalChantUntil: null,
+    answered: false,
+    protest: setup.protest ? { type: setup.protest, until: cfg.protests[setup.protest].minutes } : null,
+    summary: emptySummary(),
+  };
+  return panel;
+}
+
+const PLAYING = new Set(['H1', 'H2', 'ET1', 'ET2']);
+
+const addRisk = (p: PanelState, risk: number): void => {
+  if (risk > 0) p.summary.sanctionRisks.push(risk);
+};
+
+function bump(p: PanelState, key: PanelIncident, cfgHeat: number, tension: number, risk: number): void {
+  p.tension = clamp(p.tension + tension, 0, 100);
+  p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
+  p.summary.heat += cfgHeat;
+  addRisk(p, risk);
+  p.summary.incidents[key] = (p.summary.incidents[key] ?? 0) + 1;
+}
+
+/** One minute of life in the stand. Called by the match engine after the barometer minute. */
+export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: PanelEmit): void {
+  const p = s.panel;
+  if (!p) return;
+  const c = cfg.panel;
+  const rng = Rng.fromState(p.rng);
+  const u: number[] = [];
+  for (let i = 0; i < PANEL_DRAWS; i++) u.push(rng.float());
+  p.rng = rng.getState();
+
+  const own = s[p.side].curva;
+  const now = s.minutesPlayed;
+  const goalDiff = p.side === 'home' ? s.score[0] - s.score[1] : s.score[1] - s.score[0];
+  p.tension = clamp(p.tension - c.tensionDecay, 0, 100);
+
+  // Planned or live protest: the barometer is held down while it lasts.
+  if (p.protest) {
+    const fx: ProtestEffects = cfg.protests[p.protest.type];
+    own.level = clamp(own.level + fx.levelPerMinute, 0, 100);
+    if (now >= p.protest.until) p.protest = null;
+  }
+  // A rival chant nobody answers costs the barometer; after it ends the state resets.
+  if (p.rivalChantUntil !== null) {
+    if (now > p.rivalChantUntil) {
+      p.rivalChantUntil = null;
+      p.answered = false;
+    } else if (!p.answered) own.level = clamp(own.level - c.rivalChantPenalty, 0, 100);
+  }
+
+  const tensionMult = 1 + p.tension / c.tensionScale;
+  const losing = goalDiff < 0 ? c.losingFactor : 1;
+  const lowEnergy = 1 + ((100 - own.energy) / 100) * c.lowEnergyFactor;
+  const rates: Record<PanelIncident, number> = {
+    tension: c.incidents.tension.rate * losing * tensionMult,
+    objects: c.incidents.objects.rate * tensionMult * (p.setup.stewardCover >= 1 ? 0.7 : 1),
+    steward: c.incidents.steward.rate * tensionMult * (1.4 - 0.4 * p.setup.stewardCover),
+    malaise: c.incidents.malaise.rate * lowEnergy,
+    rivalChant: p.rivalChantUntil === null ? c.incidents.rivalChant.rate : 0,
+  };
+  PANEL_INCIDENTS.forEach((kind, i) => {
+    if ((u[i] as number) >= rates[kind]) return;
+    const fx = c.incidents[kind];
+    own.level = clamp(own.level + fx.level, 0, 100);
+    own.energy = clamp(own.energy + fx.energy, 0, 100);
+    bump(p, kind, fx.heat, fx.tension, fx.sanctionRisk);
+    if (kind === 'rivalChant') {
+      p.rivalChantUntil = now + c.rivalChantMinutes;
+      p.answered = false;
+    }
+    emit({ kind: 'curvaIncident', side: p.side, incident: kind, weight: kind === 'objects' ? 2 : 1 });
+  });
+}
+
+export interface PanelActionInput {
+  action: PanelAction;
+  chantId?: string | undefined;
+  text?: string | undefined;
+  topic?: BannerTopic | undefined;
+}
+
+export type PanelActionResult = { ok: true } | { ok: false; errorKey: string };
+
+const fail = (key: string): PanelActionResult => ({ ok: false, errorKey: `error.matchday.${key}` });
+
+/** Mean of Voice and Chant knowledge (1-20) of the planner group's members. */
+export function singersLevel(world: World): number {
+  const g = plannerGroup(world);
+  if (!g) return 10;
+  let sum = 0;
+  let n = 0;
+  for (const id of g.memberIds) {
+    const m = world.members[id];
+    if (!m) continue;
+    sum += (m.attributes.voice + m.attributes.chantKnowledge) / 2;
+    n += 1;
+  }
+  return n === 0 ? 10 : sum / n;
+}
+
+/** Why an action cannot be used right now (null = it can). Shared with the panel view. */
+export function actionBlock(
+  cfg: MatchdayBalance,
+  s: LiveMatchState,
+  action: PanelAction,
+  /** Real energy cost when it differs from the configured one (a chant uses its own). */
+  energyCost?: number,
+): string | null {
+  const p = s.panel;
+  if (!p) return 'panel.unavailable';
+  if (!PLAYING.has(s.period)) return 'panel.notPlaying';
+  if ((p.cooldowns[action] ?? 0) > s.minutesPlayed) return 'panel.cooldown';
+  if (action === 'choreography') {
+    if (p.setup.choreographyId === null) return 'panel.noChoreography';
+    if (p.choreographyLaunched) return 'panel.alreadyLaunched';
+  }
+  if (action === 'answer' && (p.rivalChantUntil === null || p.rivalChantUntil < s.minutesPlayed || p.answered))
+    return 'panel.nothingToAnswer';
+  if (s[p.side].curva.energy < Math.max(0, energyCost ?? cfg.panel.actions[action].energy)) return 'panel.noEnergy';
+  return null;
+}
+
+export function performPanelAction(
+  world: World,
+  data: GameData,
+  s: LiveMatchState,
+  input: PanelActionInput,
+  emit: PanelEmit,
+): PanelActionResult {
+  const cfg = data.balance.matchday;
+  const preBlock = actionBlock(cfg, s, input.action, 0);
+  if (preBlock) return fail(preBlock);
+  const p = s.panel as PanelState;
+  const own = s[p.side].curva;
+  const a = cfg.panel.actions[input.action];
+  const rng = Rng.fromState(p.rng);
+  let delta = a.delta;
+  let energy = a.energy;
+  let outcome: 'ok' | 'failed' = 'ok';
+  let chantId: string | null = null;
+  let heat = a.heat;
+  const risks: number[] = a.sanctionRisk > 0 ? [a.sanctionRisk] : [];
+  let protestPoints = a.protestPoints;
+  /** State changes of the action, applied only once the energy was really spent. */
+  const commit: (() => void)[] = [];
+
+  switch (input.action) {
+    case 'chant': {
+      const fromSetlist = input.chantId === undefined;
+      const id = input.chantId ?? p.setup.setlist[p.setlistIndex % Math.max(1, p.setup.setlist.length)];
+      const def = id ? chantDef(data, id) : undefined;
+      if (!id || !def) return fail(fromSetlist ? 'panel.noChant' : 'plan.unknownChant');
+      chantId = id;
+      energy = def.energy;
+      delta = cfg.chants.maxLevelBoost * def.itEffect * chantSkill(world, data, def, singersLevel(world));
+      if (def.type === 'protest') protestPoints += 1;
+      if (def.category === 'offensive') {
+        risks.push(def.sanctionRisk);
+        heat += 1;
+      }
+      commit.push(() => {
+        if (fromSetlist) p.setlistIndex += 1;
+        if (!p.summary.chantsUsed.includes(id)) p.summary.chantsUsed.push(id);
+      });
+      break;
+    }
+    case 'choreography': {
+      const strength = p.setup.choreographyStrength;
+      if (strength <= 0) {
+        outcome = 'failed';
+        delta = cfg.choreography.failedLaunchDelta;
+      } else delta = a.delta * cfg.choreography.launchBoost * strength;
+      commit.push(() => {
+        p.choreographyLaunched = true;
+      });
+      break;
+    }
+    case 'flags': {
+      const share = cfg.panel.flagBaseShare;
+      delta = a.delta * (share + (1 - share) * p.setup.flagSkill);
+      break;
+    }
+    case 'answer':
+      delta = a.delta + cfg.panel.answerBonus;
+      commit.push(() => {
+        p.answered = true;
+      });
+      break;
+    case 'pyro':
+      delta = a.delta * cfg.items.pyro.impact;
+      heat = cfg.items.pyro.heatOnUse;
+      if (rng.float() < cfg.panel.pyroStewardChance) {
+        outcome = 'failed';
+        delta = 0;
+      }
+      commit.push(() => {
+        p.summary.pyroUsed += 1;
+      });
+      break;
+    case 'banner': {
+      const check = checkBannerText(data, input.text ?? '');
+      if (!check.ok) return fail(`banner.${check.reason}`);
+      const topic = input.topic ?? 'support';
+      const t = cfg.banners.topics[topic];
+      const shown = rng.float() >= cfg.banners.liveStopChance;
+      commit.push(() => p.summary.banners.push({ text: check.text, topic, shown }));
+      if (!shown) {
+        outcome = 'failed';
+        delta = 0;
+      } else {
+        heat += t.heat;
+        if (t.sanctionRisk > 0) risks.push(t.sanctionRisk);
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  // Real cost known: check it before touching anything.
+  const block = actionBlock(cfg, s, input.action, energy);
+  if (block) return fail(block);
+  if (!nudgeCurva(own, delta, energy)) return fail('panel.noEnergy');
+  for (const apply of commit) apply();
+  p.rng = rng.getState();
+  p.cooldowns[input.action] = s.minutesPlayed + a.cooldown;
+  p.tension = clamp(p.tension + a.tension, 0, 100);
+  p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
+  p.summary.heat += heat;
+  p.summary.protestPoints += protestPoints;
+  for (const r of risks) addRisk(p, r);
+  p.summary.actions[input.action] = (p.summary.actions[input.action] ?? 0) + 1;
+  emit({ kind: 'curvaAction', side: p.side, action: input.action, chantId, outcome, weight: 2 });
+  return { ok: true };
+}

@@ -50,13 +50,16 @@ export function playbackReducer(state: PlaybackState, action: PlaybackAction): P
     case 'load':
       // History of a match already in progress / a report: shown at once.
       return { ...state, shown: action.lines, queue: [], lastSeq: action.lastSeq, finished: action.finished };
-    case 'enqueue':
+    case 'enqueue': {
+      // Lines of events already fetched (e.g. by a refresh after a curva action) are not queued twice.
+      const fresh = action.lines.filter((l) => l.seq > state.lastSeq);
       return {
         ...state,
-        queue: [...state.queue, ...action.lines],
+        queue: [...state.queue, ...fresh],
         lastSeq: Math.max(state.lastSeq, action.lastSeq),
         finished: action.finished,
       };
+    }
     case 'next': {
       const [line, ...rest] = state.queue;
       return line ? { ...state, shown: [...state.shown, line], queue: rest } : state;

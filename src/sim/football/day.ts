@@ -14,6 +14,7 @@ import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { supportIndexForMatch } from '@/sim/support';
+import { panelSetupFor, sealPrematch, storeLiveSummary } from '@/sim/support/matchday';
 import { advanceCup } from './cup';
 import {
   liveResult,
@@ -31,7 +32,7 @@ import { allMatches, clubState, findMatch, type MatchLocation } from './state';
 import type { Match, MatchResult } from './types';
 
 export function engineConfig(data: GameData): EngineConfig {
-  return { football: data.balance.football, support: data.balance.support };
+  return { football: data.balance.football, support: data.balance.support, matchday: data.balance.matchday };
 }
 
 /** Pre-match support index (IT) of the two curve (sez. 16.4, sim/support). */
@@ -56,6 +57,8 @@ export function liveSetupFor(
     const po = world.football.playoffs.find((p) => p.leagueId === loc.competitionId);
     if (po) drawWinner = playoffDrawWinner(po, match.home, match.away) ?? null;
   }
+  // Kick-off of the followed club: the match plan is sealed (gate checks, choreography) before the IT is read.
+  if (isFollowedMatch(world, match)) sealPrematch(world, data, match);
   const support = supportIndexFor(world, data, match);
   const side = (clubId: string, it: number) => {
     const club = clubState(world, clubId);
@@ -80,6 +83,7 @@ export function liveSetupFor(
     knockout: loc.kind !== 'league',
     drawWinner,
     detailed,
+    panel: detailed ? panelSetupFor(world, data, match) : null,
     seed: matchSeed(world.seed, match.id),
     home: side(match.home, support.home),
     away: side(match.away, support.away),
@@ -137,7 +141,10 @@ export function recordLiveMatch(
 ): void {
   const result = liveResult(s);
   recordResultAt(world, data, rng, loc, result, { home: s.home.scorers, away: s.away.scorers });
-  if (s.detailed) storeReport(world, data, buildReport(s, played));
+  if (s.detailed) {
+    storeReport(world, data, buildReport(s, played));
+    storeLiveSummary(world, s);
+  }
 }
 
 function recordResultAt(

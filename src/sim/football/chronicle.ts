@@ -266,6 +266,16 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
         family: `${NS}.crowd.${e.delta >= 0 ? 'up' : 'down'}.${perspective(ctx, e.side)}`,
         params: baseParams(ctx, e, e.side),
       };
+    case 'curvaAction':
+      return {
+        family: `${NS}.curvaAction.${e.action}.${e.outcome}`,
+        params: {
+          ...baseParams(ctx, e, e.side),
+          chant: e.chantId ? `$t(chant.${e.chantId}.name)` : '',
+        },
+      };
+    case 'curvaIncident':
+      return { family: `${NS}.curvaIncident.${e.incident}`, params: baseParams(ctx, e, e.side) };
     case 'shootoutKick': {
       const own = ctx.followedSide === 'home' ? e.pens[0] : e.pens[1];
       const rival = ctx.followedSide === 'home' ? e.pens[1] : e.pens[0];

@@ -1,0 +1,181 @@
+/**
+ * Match plan commands (sez. 16.1). One command edits the plan of a followed-club match:
+ *
+ *   { type: 'updateMatchdayPlan', matchId, patch: {
+ *       choreographyId?: id | null, choreographyCustom?: { design, colours, text },
+ *       chantSetlist?: id[], banners?: { kind: 'group' | 'message', text?, topic? }[],
+ *       assignments?: { flagWavers?: id[], drummers?: id[], stewards?: id[] },
+ *       protest?: 'silence' | 'strike' | 'walkout' | null, arrival?: 'early' | 'normal' | 'late' } }
+ *
+ * Every part of the patch replaces what the plan had for that field. All parts are
+ * validated first: nothing is applied when one fails. Errors are i18n keys:
+ *   error.matchday.plan.{notFound|notFollowed|alreadyPlayed|locked|tooFar|noGroup|forbidden}
+ *   error.matchday.plan.{unknownChoreography|unknownChant|tooManyChants|duplicate|unknownMember|tooManyAssigned}
+ *   error.matchday.banner.{empty|tooLong|vulgar|insult|discriminatory|tooMany|tooManyMessages|duplicateGroup}
+ * `locked`: the match started (the plan is sealed at kick-off). `forbidden`: the
+ * protagonist's career level is below balance matchday.access for that part.
+ */
+import { z } from 'zod';
+import type { CommandResult } from '@/core/commands';
+import type { SimContext } from '@/core/system';
+import { idSchema } from '@/data/schemas/common';
+import { BANNER_TOPICS, PROTEST_TYPES } from '@/data/schemas/matchdayBalance';
+import { findMatch } from '@/sim/football/state';
+import { memberLevel } from '@/sim/career/roles';
+import { getProtagonist } from '@/sim/members/people';
+import { checkBannerText } from './banners';
+import { chantDef } from './chants';
+import { choreographyDef } from './choreography';
+import { daysBetween, isFollowedClub, planOf, plannerGroup } from './planBase';
+import { ARRIVALS, ASSIGNMENT_ROLES, type BannerEntry, type MatchdayPlan } from './types';
+
+const bannerInputSchema = z.object({
+  kind: z.enum(['group', 'message']),
+  text: z.string().max(400).optional(),
+  topic: z.enum(BANNER_TOPICS).optional(),
+});
+
+export const updateMatchdayPlanSchema = z.object({
+  type: z.literal('updateMatchdayPlan'),
+  matchId: z.string().min(1),
+  patch: z.object({
+    choreographyId: idSchema.nullable().optional(),
+    choreographyCustom: z
+      .object({
+        design: z.string().max(200).nullable(),
+        colours: z.tuple([z.string().max(20), z.string().max(20)]).nullable(),
+        text: z.string().max(100).nullable(),
+      })
+      .optional(),
+    chantSetlist: z.array(idSchema).optional(),
+    banners: z.array(bannerInputSchema).optional(),
+    assignments: z.partialRecord(z.enum(ASSIGNMENT_ROLES), z.array(z.string().min(1))).optional(),
+    protest: z.enum(PROTEST_TYPES).nullable().optional(),
+    arrival: z.enum(ARRIVALS).optional(),
+  }),
+});
+
+type Patch = z.infer<typeof updateMatchdayPlanSchema>['patch'];
+
+export const MATCHDAY_COMMAND_SCHEMAS = [updateMatchdayPlanSchema] as const;
+
+const fail = (key: string): CommandResult => ({ ok: false, errorKey: `error.matchday.${key}` });
+
+/** The plan cannot change any more: the match is on, or its pre-match checks are done. */
+export function isPlanLocked(ctx: Pick<SimContext, 'world'>, matchId: string): boolean {
+  const { world } = ctx;
+  return world.liveMatch?.matchId === matchId || (world.matchdayPlans[matchId]?.prematch ?? null) !== null;
+}
+
+/** Career level of the protagonist (highest role). */
+export function protagonistLevel(ctx: Pick<SimContext, 'world' | 'data'>): number {
+  return memberLevel(ctx.data, getProtagonist(ctx.world));
+}
+
+export type PlanPart = 'choreography' | 'setlist' | 'banners' | 'assignments' | 'protest';
+
+export function canEditPart(ctx: Pick<SimContext, 'world' | 'data'>, part: PlanPart): boolean {
+  return protagonistLevel(ctx) >= ctx.data.balance.matchday.access[part];
+}
+
+function buildBanners(
+  ctx: SimContext,
+  matchId: string,
+  input: NonNullable<Patch['banners']>,
+): BannerEntry[] | CommandResult {
+  const cfg = ctx.data.balance.matchday.plan;
+  if (input.length > cfg.maxBanners) return fail('banner.tooMany');
+  const out: BannerEntry[] = [];
+  let messages = 0;
+  let group = 0;
+  for (const [i, b] of input.entries()) {
+    const id = `${matchId}-b${i + 1}`;
+    if (b.kind === 'group') {
+      group += 1;
+      if (group > 1) return fail('banner.duplicateGroup');
+      out.push({ id, kind: 'group', text: null, topic: null });
+      continue;
+    }
+    messages += 1;
+    if (messages > cfg.maxMessageBanners) return fail('banner.tooManyMessages');
+    const check = checkBannerText(ctx.data, b.text ?? '');
+    if (!check.ok) return fail(`banner.${check.reason}`);
+    out.push({ id, kind: 'message', text: check.text, topic: b.topic ?? 'support' });
+  }
+  return out;
+}
+
+export function updatePlan(ctx: SimContext, matchId: string, patch: Patch): CommandResult {
+  const { world, data } = ctx;
+  const cfg = data.balance.matchday;
+  const loc = findMatch(world, matchId);
+  if (!loc) return fail('plan.notFound');
+  if (!isFollowedClub(world, loc.match)) return fail('plan.notFollowed');
+  if (loc.match.result !== null) return fail('plan.alreadyPlayed');
+  if (isPlanLocked(ctx, matchId)) return fail('plan.locked');
+  if (daysBetween(world.date, loc.match.date) > cfg.plan.horizonDays) return fail('plan.tooFar');
+  const group = plannerGroup(world);
+  if (!group) return fail('plan.noGroup');
+
+  const parts: [PlanPart, boolean][] = [
+    ['choreography', patch.choreographyId !== undefined || patch.choreographyCustom !== undefined],
+    ['setlist', patch.chantSetlist !== undefined],
+    ['banners', patch.banners !== undefined],
+    ['assignments', patch.assignments !== undefined],
+    ['protest', patch.protest !== undefined],
+  ];
+  for (const [part, touched] of parts) if (touched && !canEditPart(ctx, part)) return fail('plan.forbidden');
+
+  // Validate everything before touching the plan.
+  if (patch.choreographyId && !choreographyDef(data, patch.choreographyId)) return fail('plan.unknownChoreography');
+  if (patch.chantSetlist) {
+    if (patch.chantSetlist.length > cfg.plan.maxSetlist) return fail('plan.tooManyChants');
+    if (new Set(patch.chantSetlist).size !== patch.chantSetlist.length) return fail('plan.duplicate');
+    for (const id of patch.chantSetlist) if (!chantDef(data, id)) return fail('plan.unknownChant');
+  }
+  let banners: BannerEntry[] | undefined;
+  if (patch.banners) {
+    const built = buildBanners(ctx, matchId, patch.banners);
+    if (!Array.isArray(built)) return built;
+    banners = built;
+  }
+  if (patch.assignments) {
+    const seen = new Set<string>();
+    for (const role of ASSIGNMENT_ROLES) {
+      const ids = patch.assignments[role];
+      if (!ids) continue;
+      if (ids.length > cfg.plan.assignmentLimits[role]) return fail('plan.tooManyAssigned');
+      for (const id of ids) {
+        if (!group.memberIds.includes(id) || !world.members[id]) return fail('plan.unknownMember');
+        if (seen.has(`${role}:${id}`)) return fail('plan.duplicate');
+        seen.add(`${role}:${id}`);
+      }
+    }
+  }
+
+  const plan: MatchdayPlan = planOf(world, matchId);
+  if (patch.choreographyId !== undefined) {
+    if (patch.choreographyId !== plan.choreographyId)
+      plan.choreographySetOn = patch.choreographyId === null ? null : world.date;
+    plan.choreographyId = patch.choreographyId;
+  }
+  if (patch.choreographyCustom) plan.choreographyCustom = patch.choreographyCustom;
+  if (patch.chantSetlist) plan.chantSetlist = [...patch.chantSetlist];
+  if (banners) plan.banners = banners;
+  if (patch.assignments) {
+    for (const role of ASSIGNMENT_ROLES) {
+      const ids = patch.assignments[role];
+      if (ids) plan.assignments[role] = [...ids];
+    }
+  }
+  if (patch.protest !== undefined) plan.protest = patch.protest;
+  if (patch.arrival) plan.arrival = patch.arrival;
+  plan.updatedOn = world.date;
+  return { ok: true };
+}
+
+export const MATCHDAY_COMMAND_HANDLERS = {
+  updateMatchdayPlan(ctx: SimContext, cmd: z.infer<typeof updateMatchdayPlanSchema>): CommandResult {
+    return updatePlan(ctx, cmd.matchId, cmd.patch);
+  },
+};

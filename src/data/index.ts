@@ -10,6 +10,10 @@ import ideologyBalance from './balance/ideology.json';
 import groupBalance from './balance/group.json';
 import supportBalance from './balance/support.json';
 import chronicleBalance from './balance/chronicle.json';
+import matchdayBalance from './balance/matchday.json';
+import chants from './content/chants.json';
+import choreographies from './content/choreographies.json';
+import bannerFilter from './content/banner-filter.json';
 import groups from './world/groups.json';
 import roles from './content/roles.json';
 import textIt from '@/i18n/it.json';
@@ -38,6 +42,7 @@ export const rawGameData: RawGameData = {
     group: groupBalance,
     support: supportBalance,
     chronicle: chronicleBalance,
+    matchday: matchdayBalance,
   },
   world: {
     leagues,
@@ -50,6 +55,9 @@ export const rawGameData: RawGameData = {
   },
   content: {
     roles,
+    chants,
+    choreographies,
+    bannerFilter,
   },
   events: eventFiles,
   tasks: taskFiles,

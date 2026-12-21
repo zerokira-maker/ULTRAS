@@ -43,6 +43,13 @@ export function MatchPlanList({ limit }: { limit: number }) {
               })}
             </span>
           </span>
+          <FocusButton
+            disabled={busy}
+            aria-label={t('matchday.openPlanFor', { opponent: m.opponentName })}
+            onPress={() => uiStore.getState().openMatchPlan(m.matchId)}
+          >
+            {t('matchday.openPlan')}
+          </FocusButton>
           {m.date === snapshot?.date && (
             <>
               <FocusButton

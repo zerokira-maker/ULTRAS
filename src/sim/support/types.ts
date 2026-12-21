@@ -1,0 +1,152 @@
+/**
+ * Matchday state (sez. 16, 20, 27): the match plan of the followed club
+ * (world.matchdayPlans, one entry per match) and the live curva panel state
+ * (LiveMatchState.panel). Plain JSON, saved with the game.
+ *
+ * Lifecycle of a plan: created on the first edit (updateMatchdayPlan) -> sealed at
+ * kick-off (prematch: choreography result, gate checks, cost paid) -> `live`
+ * summary written when the match is recorded -> settled the same day (consequences
+ * applied) -> pruned weeks later.
+ */
+import type { GameDate } from '@/core/date';
+import type { RngState } from '@/core/rng';
+import type {
+  BannerTopic,
+  PanelAction,
+  PanelIncident,
+  ProtestType,
+} from '@/data/schemas/matchdayBalance';
+
+type ID = string;
+
+export type { BannerTopic, PanelAction, PanelIncident, ProtestType };
+
+export const ASSIGNMENT_ROLES = ['flagWavers', 'drummers', 'stewards'] as const;
+export type AssignmentRole = (typeof ASSIGNMENT_ROLES)[number];
+
+export const ARRIVALS = ['early', 'normal', 'late'] as const;
+export type Arrival = (typeof ARRIVALS)[number];
+
+/**
+ * A banner of the plan. kind 'group' = the group's historic banner (pezza),
+ * 'message' = free text with a topic (checked by the filter, banners.ts).
+ */
+export interface BannerEntry {
+  id: ID;
+  kind: 'group' | 'message';
+  /** Message banners only. */
+  text: string | null;
+  topic: BannerTopic | null;
+}
+
+/** Reserved for the future choreography editor (sez. 20.1, 30.3): stored, not used yet. */
+export interface ChoreographyCustom {
+  design: string | null;
+  colours: [string, string] | null;
+  text: string | null;
+}
+
+export type ChoreographyResult = 'success' | 'partial' | 'failed';
+export type ChoreographyCause = 'ok' | 'denied' | 'confiscated' | 'weather' | 'staff' | 'preparation' | 'materials';
+
+export interface ChoreographyOutcome {
+  id: ID;
+  result: ChoreographyResult;
+  cause: ChoreographyCause;
+  /** quality * result factor, 0-1: IT choreography term = def.itImpact * strength. */
+  strength: number;
+  /** Euro actually spent. */
+  paid: number;
+}
+
+export interface BannerOutcome {
+  entryId: ID;
+  shown: boolean;
+}
+
+/** Sealed at kick-off (resolvePrematch). */
+export interface PrematchOutcome {
+  choreography: ChoreographyOutcome | null;
+  banners: BannerOutcome[];
+  /** Part of the curva missed the start (gate delay). */
+  delayed: boolean;
+  /** Chants of the setlist, copied (the plan is locked from now on). */
+  setlist: ID[];
+}
+
+/** What the panel did during the match, kept after it ends. */
+export interface LivePanelSummary {
+  actions: Partial<Record<PanelAction, number>>;
+  incidents: Partial<Record<PanelIncident, number>>;
+  chantsUsed: ID[];
+  /** Improvised banners that reached the pitch side. */
+  banners: { text: string; topic: BannerTopic; shown: boolean }[];
+  protestPoints: number;
+  pyroUsed: number;
+  /** Independent sanction risks (0-1 each) collected in the match. */
+  sanctionRisks: number[];
+  heat: number;
+  /** Highest tension reached (0-100). */
+  peakTension: number;
+}
+
+/** Plan of one followed-club match. */
+export interface MatchdayPlan {
+  matchId: ID;
+  /** Last edit. */
+  updatedOn: GameDate;
+  choreographyId: ID | null;
+  /** Day the choreography was chosen (preparation time counts from here). */
+  choreographySetOn: GameDate | null;
+  choreographyCustom: ChoreographyCustom;
+  /** Chant ids in singing order. */
+  chantSetlist: ID[];
+  banners: BannerEntry[];
+  /** Member ids per slot. */
+  assignments: Record<AssignmentRole, ID[]>;
+  protest: ProtestType | null;
+  arrival: Arrival;
+  /** M5: travel plan. */
+  travel: null;
+  prematch: PrematchOutcome | null;
+  live: LivePanelSummary | null;
+  /** Consequences applied (post-match). */
+  settled: boolean;
+}
+
+/** Everything the live panel needs, decided before kick-off. Part of LiveSideSetup of the followed side. */
+export interface PanelSetup {
+  side: 'home' | 'away';
+  setlist: ID[];
+  /** 0-1 strength of the choreography that can be launched (0 = none / failed). */
+  choreographyStrength: number;
+  choreographyId: ID | null;
+  /** Planned protest (starts at kick-off). */
+  protest: ProtestType | null;
+  /** 0-1 coverage x skill of the assigned flag wavers / stewards. */
+  flagSkill: number;
+  stewardCover: number;
+  /** Gate delay: a start penalty. */
+  delayed: boolean;
+}
+
+/** Live curva panel of the followed side (LiveMatchState.panel). */
+export interface PanelState {
+  /** Dedicated stream (match seed + salt): intervening never shifts the match stream. */
+  rng: RngState;
+  side: 'home' | 'away';
+  setup: PanelSetup;
+  /** Next setlist position. */
+  setlistIndex: number;
+  /** minutesPlayed at which each action is available again. */
+  cooldowns: Partial<Record<PanelAction, number>>;
+  /** 0-100. */
+  tension: number;
+  choreographyLaunched: boolean;
+  /** minutesPlayed until which a rival chant is being sung (null = none). */
+  rivalChantUntil: number | null;
+  answered: boolean;
+  /** Active protest: type and the minutesPlayed it ends. */
+  protest: { type: ProtestType; until: number } | null;
+  summary: LivePanelSummary;
+}

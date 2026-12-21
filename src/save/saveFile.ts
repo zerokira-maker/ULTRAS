@@ -96,6 +96,9 @@ const worldCoreSchema = z
       .looseObject({ matchId: z.string(), period: z.string(), rng: z.array(uint32).length(4) })
       .nullable(),
     matchReports: z.array(z.looseObject({ matchId: z.string(), events: z.array(z.unknown()) })),
+    // v6 (M4b): match plans and chant knowledge.
+    matchdayPlans: z.record(z.string(), z.looseObject({ matchId: z.string(), settled: z.boolean() })),
+    chantKnowledge: z.record(z.string(), z.number()),
   })
   .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' });
 

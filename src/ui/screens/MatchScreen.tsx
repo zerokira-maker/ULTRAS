@@ -23,6 +23,7 @@ import {
   type Speed,
 } from './match/logic';
 import { startPlay, startSimulate } from './match/actions';
+import { CurvaPanel } from './match/CurvaPanel';
 import styles from './screens.module.css';
 import mstyles from './match/match.module.css';
 
@@ -141,6 +142,20 @@ function MatchPlayer({ initial, onFinished }: { initial: MatchChronicleView; onF
     }
   }, [state, actions, onFinished]);
 
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  // After a curva action: fetch the lines it produced (no minute is simulated), also while paused.
+  const fetchActionLines = useCallback(() => {
+    void getSimClient()
+      .getMatchChronicle(matchId, stateRef.current.lastSeq)
+      .then((view) => {
+        if (!mounted.current || !view) return;
+        setCentre(view.centre);
+        dispatch({ type: 'enqueue', lines: view.lines, lastSeq: view.lastSeq, finished: !view.centre.live });
+      })
+      .catch(() => undefined);
+  }, [matchId]);
+
   const clock = clockOf(state.shown);
   const { goals, cards } = tabellinoOf(state.shown);
   const done = isDone(state);
@@ -241,6 +256,10 @@ function MatchPlayer({ initial, onFinished }: { initial: MatchChronicleView; onF
               <p className={styles.dim}>{t('liveMatch.energy', { value: Math.round(ownEnergy) })}</p>
             )}
           </div>
+
+          {centre.live && (
+            <CurvaPanel refreshKey={`${clock.minute}.${clock.added}.${state.shown.length}`} onActed={fetchActionLines} />
+          )}
 
           <div className={styles.panel}>
             <h2>{t('liveMatch.goalsTitle')}</h2>

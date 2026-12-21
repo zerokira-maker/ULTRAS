@@ -44,6 +44,8 @@ import * as football from '@/sim/football/queries';
 import * as liveViews from '@/sim/football/liveViews';
 import type { MatchCentreView } from '@/sim/football/liveViews';
 import * as chronicleViews from '@/sim/football/chronicleView';
+import * as supportViews from '@/sim/support/views';
+import type { CurvaPanelView, MatchdayPlanView } from '@/sim/support/views';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type {
   ClubDetailView,
@@ -172,6 +174,15 @@ export interface SimWorkerApi {
   getMatchChronicle(matchId?: string, sinceSeq?: number): Promise<MatchChronicleView | null>;
   /** Stored followed-club reports, newest first. */
   listMatchReports(): Promise<ReturnType<typeof liveViews.listMatchReports>>;
+
+  /*
+   * Matchday (M4b). View models: src/sim/support/views.ts. Actions via dispatch():
+   *   updateMatchdayPlan, curvaAction (sim/support/commands.ts).
+   */
+  /** Plan of a followed-club match (default: the next one) with options, limits and IT preview. */
+  getMatchdayPlan(matchId?: string): Promise<MatchdayPlanView>;
+  /** Panel of the match being played live (available: false otherwise). */
+  getCurvaPanel(): Promise<CurvaPanelView>;
 }
 
 export interface SimServiceDeps {
@@ -346,6 +357,12 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async listMatchReports() {
       return query((w) => liveViews.listMatchReports(w));
+    },
+    async getMatchdayPlan(matchId) {
+      return query((w, d) => supportViews.getMatchdayPlanView(w, d, matchId));
+    },
+    async getCurvaPanel() {
+      return query((w, d) => supportViews.getCurvaPanelView(w, d));
     },
   };
 }

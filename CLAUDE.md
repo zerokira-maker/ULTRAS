@@ -725,7 +725,7 @@ Le piccole correzioni fuori fase si fanno nella sessione normale (Sonnet), rispe
 | M2 | completata |
 | M3 | completata |
 | M4a | completata |
-| M4b | da iniziare |
+| M4b | completata |
 | M5 | da iniziare |
 | M6 | da iniziare |
 | M7 | da iniziare |

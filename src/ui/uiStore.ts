@@ -15,6 +15,7 @@ export const SCREENS = [
   'results',
   'fixtures',
   'match',
+  'matchplan',
   'cup',
   'honours',
   'club',
@@ -39,6 +40,8 @@ export interface UiState {
   returnScreen: Screen;
   /** Match shown by the match screen; null = the live match, else today's. */
   matchId: string | null;
+  /** Match whose plan the plan screen shows; null = the next one. */
+  planMatchId: string | null;
   /** Inbox message to open next (set from Home), consumed by the inbox screen. */
   openMessageId: string | null;
   setScreen(screen: Screen): void;
@@ -48,6 +51,8 @@ export interface UiState {
   openMember(memberId: string, groupId?: string | null): void;
   /** Opens the match screen on a match (live, report), null = default. */
   openMatch(matchId: string | null): void;
+  /** Opens the match plan screen on a match (null = the next one). */
+  openMatchPlan(matchId: string | null): void;
   /** Opens the inbox on a given message. */
   openMessage(messageId: string): void;
   /** Opens the club screen on a given club (from a table row). */
@@ -68,8 +73,11 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   returnScreen: 'home',
   openMessageId: null,
   matchId: null,
-  setScreen: (screen) => set({ screen, clubId: null, groupId: null, memberId: null, matchId: null }),
+  planMatchId: null,
+  setScreen: (screen) =>
+    set({ screen, clubId: null, groupId: null, memberId: null, matchId: null, planMatchId: null }),
   openMatch: (matchId) => set({ screen: 'match', clubId: null, matchId }),
+  openMatchPlan: (planMatchId) => set({ screen: 'matchplan', clubId: null, planMatchId }),
   openGroup: (groupId) => set({ screen: 'group', clubId: null, groupId }),
   openMember: (memberId, groupId = null) => set({ screen: 'members', clubId: null, memberId, groupId }),
   openMessage: (messageId) => set({ screen: 'inbox', clubId: null, openMessageId: messageId }),
@@ -82,6 +90,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
     set({
       screen: SCREENS[(i + step + SCREENS.length) % SCREENS.length] as Screen,
       matchId: null,
+      planMatchId: null,
       clubId: null,
       groupId: null,
       memberId: null,

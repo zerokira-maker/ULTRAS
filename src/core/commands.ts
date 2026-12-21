@@ -2,7 +2,8 @@
  * Commands: the only way the UI changes the World. Each command is a zod schema
  * in the discriminated union below plus a handler in COMMAND_HANDLERS.
  * Domain commands live in their sim module and are spread in here
- * (sim/career/commands.ts, sim/group/commands.ts, sim/events/commands.ts, sim/football/live.ts).
+ * (sim/career/commands.ts, sim/group/commands.ts, sim/events/commands.ts, sim/football/live.ts,
+ * sim/support/commands.ts).
  *
  * To add a command (any phase):
  * 1. define its schema (in the sim module that owns it, or here) and add it to commandSchema
@@ -18,6 +19,7 @@ import { CAREER_COMMAND_HANDLERS, CAREER_COMMAND_SCHEMAS } from '@/sim/career/co
 import { GROUP_COMMAND_HANDLERS, GROUP_COMMAND_SCHEMAS } from '@/sim/group/commands';
 import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/commands';
 import { FOOTBALL_COMMAND_HANDLERS, FOOTBALL_COMMAND_SCHEMAS } from '@/sim/football/live';
+import { SUPPORT_COMMAND_HANDLERS, SUPPORT_COMMAND_SCHEMAS } from '@/sim/support/commands';
 
 export const markMessageReadSchema = z.object({
   type: z.literal('markMessageRead'),
@@ -39,6 +41,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...GROUP_COMMAND_SCHEMAS,
   ...EVENT_COMMAND_SCHEMAS,
   ...FOOTBALL_COMMAND_SCHEMAS,
+  ...SUPPORT_COMMAND_SCHEMAS,
 ]);
 
 export type Command = z.infer<typeof commandSchema>;
@@ -73,6 +76,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...GROUP_COMMAND_HANDLERS,
   ...EVENT_COMMAND_HANDLERS,
   ...FOOTBALL_COMMAND_HANDLERS,
+  ...SUPPORT_COMMAND_HANDLERS,
 };
 
 /** Validates an untrusted command and runs it. */

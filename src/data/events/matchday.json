@@ -1,0 +1,1546 @@
+{
+  "events": [
+    {
+      "id": "matchday-gathering",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [{ "type": "matchday", "value": true }],
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            { "type": "flag", "key": "mday.gathering.late", "op": "set", "value": 1 },
+            { "type": "stat", "key": "respect", "delta": 1 },
+            { "type": "message", "key": "event.matchday-gathering.outcome.wait" }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [{ "type": "practice", "key": "discipline", "amount": 2 }]
+        },
+        {
+          "id": "shortcut",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["composure", "discipline"],
+              "difficulty": 11,
+              "success": [{ "type": "practice", "key": "composure", "amount": 3 }],
+              "failure": [
+                { "type": "flag", "key": "mday.gate.heated", "op": "set", "value": 1 },
+                { "type": "stat", "key": "heat", "delta": 3 },
+                { "type": "message", "key": "event.matchday-gathering.outcome.shortcutBad" }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "matchday-gate",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 28,
+      "conditions": [{ "type": "matchday", "value": true }, { "type": "level", "min": 1 }],
+      "choices": [
+        {
+          "id": "show",
+          "riskHint": "low",
+          "effects": [{ "type": "practice", "key": "discretion", "amount": 2 }]
+        },
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["communication", "composure"],
+              "difficulty": 12,
+              "success": [
+                { "type": "stat", "key": "respect", "delta": 1 },
+                { "type": "message", "key": "event.matchday-gate.outcome.argueOk" }
+              ],
+              "failure": [
+                { "type": "flag", "key": "mday.gate.heated", "op": "set", "value": 1 },
+                { "type": "stat", "key": "heat", "delta": 3 },
+                { "type": "message", "key": "event.matchday-gate.outcome.argueBad" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "riskHint": "low",
+          "effects": [
+            { "type": "stat", "key": "morale", "delta": -1 },
+            { "type": "practice", "key": "organization", "amount": 2 }
+          ]
+        }
+      ],
+      "defaultChoice": "show"
+    },
+    {
+      "id": "matchday-outflow",
+      "phase": "evening",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "weightMods": [{ "when": [{ "type": "flag", "key": "mday.tension", "min": 1 }], "factor": 4 }],
+      "conditions": [{ "type": "flag", "key": "mday.played", "set": true }],
+      "choices": [
+        {
+          "id": "withGroup",
+          "riskHint": "low",
+          "effects": [{ "type": "stat", "key": "respect", "delta": 1 }]
+        },
+        {
+          "id": "otherStreet",
+          "riskHint": "low",
+          "effects": [{ "type": "practice", "key": "discretion", "amount": 2 }]
+        },
+        {
+          "id": "linger",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["composure", "courage"],
+              "difficulty": 13,
+              "success": [
+                { "type": "stat", "key": "respect", "delta": 2 },
+                { "type": "message", "key": "event.matchday-outflow.outcome.lingerOk" }
+              ],
+              "failure": [
+                { "type": "stat", "key": "heat", "delta": 5 },
+                { "type": "message", "key": "event.matchday-outflow.outcome.lingerBad" }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "withGroup"
+    },
+    {
+      "id": "matchday-club-call",
+      "phase": "evening",
+      "weight": 40,
+      "repeatable": true,
+      "cooldownDays": 20,
+      "conditions": [{ "type": "flag", "key": "mday.sanctioned", "set": true }],
+      "choices": [
+        {
+          "id": "explain",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "communication"],
+              "difficulty": 11,
+              "success": [
+                { "type": "stat", "key": "respect", "delta": 1 },
+                { "type": "message", "key": "event.matchday-club-call.outcome.explainOk" }
+              ],
+              "failure": [
+                { "type": "stat", "key": "morale", "delta": -2 },
+                { "type": "message", "key": "event.matchday-club-call.outcome.explainBad" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stayOut",
+          "riskHint": "low",
+          "effects": [{ "type": "stat", "key": "morale", "delta": -1 }]
+        }
+      ],
+      "defaultChoice": "stayOut"
+    },
+    {
+      "id": "matchday-meeting-point-change",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "follow",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "oldPlace",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "mday.gathering.late",
+              "op": "set",
+              "value": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.matchday-meeting-point-change.outcome.oldPlace"
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "contacts"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-meeting-point-change.outcome.callOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "flag",
+                  "key": "mday.gathering.late",
+                  "op": "set",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-meeting-point-change.outcome.callBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "follow"
+    },
+    {
+      "id": "matchday-march-escort",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "keepRoute",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 13,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-march-escort.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "flag",
+                  "key": "mday.gate.heated",
+                  "op": "set",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-march-escort.outcome.askBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dropBack",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keepRoute"
+    },
+    {
+      "id": "matchday-pole-check",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-pole-check.outcome.argueOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "key": "mday.gate.heated",
+                  "op": "set",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-pole-check.outcome.argueBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shorten",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "matchday-ticket-shortage",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "share",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "club",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "contacts"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-ticket-shortage.outcome.clubOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-ticket-shortage.outcome.clubBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buy",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "share"
+    },
+    {
+      "id": "matchday-drum-stuck",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "mday.gathering.late",
+              "op": "set",
+              "value": 1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            }
+          ]
+        },
+        {
+          "id": "without",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "rhythm",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "fetch",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "fitness",
+                "pace"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-drum-stuck.outcome.fetchOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "flag",
+                  "key": "mday.gathering.late",
+                  "op": "set",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-drum-stuck.outcome.fetchBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "without"
+    },
+    {
+      "id": "matchday-visiting-bus",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "temperament"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "key": "mday.gate.heated",
+                  "op": "set",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-visiting-bus.outcome.answerBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "matchday-slo-message",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "min": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "comply",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "negotiate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-slo-message.outcome.negotiateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-slo-message.outcome.negotiateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "flag",
+              "key": "mday.gate.heated",
+              "op": "set",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "comply"
+    },
+    {
+      "id": "matchday-forbidden-offer",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 1
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": []
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.matchday-forbidden-offer.outcome.ignoreBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 4
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 8
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.matchday-forbidden-offer.outcome.joinBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "matchday-newcomer-lost",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "help",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "point",
+          "riskHint": "low",
+          "effects": []
+        },
+        {
+          "id": "take",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "point"
+    },
+    {
+      "id": "matchday-cold-queue",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 25,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "month",
+          "months": [
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "temperament",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "flag",
+                  "key": "mday.gate.heated",
+                  "op": "set",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-cold-queue.outcome.pushBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "otherGate",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "matchday-chant-rehearsal",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "join",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "voice",
+              "amount": 2
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "id": "friends",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "listen"
+    },
+    {
+      "id": "matchday-win-celebration",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "win"
+          ],
+          "withinDays": 0
+        }
+      ],
+      "choices": [
+        {
+          "id": "bar",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 12
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -12
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "hub",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "home"
+    },
+    {
+      "id": "matchday-loss-argument",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "loss"
+          ],
+          "withinDays": 0
+        }
+      ],
+      "choices": [
+        {
+          "id": "mediate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-loss-argument.outcome.mediateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-loss-argument.outcome.mediateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "matchday-id-check",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 15
+        }
+      ],
+      "choices": [
+        {
+          "id": "comply",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-id-check.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-id-check.outcome.askBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.matchday-id-check.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "comply"
+    },
+    {
+      "id": "matchday-questura-talk",
+      "phase": "evening",
+      "weight": 30,
+      "repeatable": true,
+      "cooldownDays": 25,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.tension",
+          "min": 1
+        },
+        {
+          "type": "level",
+          "min": 2
+        }
+      ],
+      "choices": [
+        {
+          "id": "attend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-questura-talk.outcome.attendOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.matchday-questura-talk.outcome.attendBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sendOther",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "sendOther"
+    },
+    {
+      "id": "matchday-banner-damaged",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "repair",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "craft",
+              "amount": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "replace",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -40
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    }
+  ]
+}

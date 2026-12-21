@@ -19,6 +19,7 @@ import type { RngState } from '@/core/rng';
 import type { GameDate } from '@/core/date';
 import type { Position } from '@/data/schemas/footballBalance';
 import type { CurvaLive } from '@/sim/support/barometer';
+import type { PanelAction, PanelIncident, PanelState } from '@/sim/support/types';
 import type { ShootoutTally } from './matchEngine';
 import type { CompetitionKind } from './state';
 import type { MatchResult } from './types';
@@ -76,6 +77,14 @@ export type LiveEvent = EventBase &
     | { kind: 'penaltyAwarded'; side: Side }
     /** Barometer moved by `delta` (signed) since the last crowd event; `level` = new barometer. */
     | { kind: 'crowd'; side: Side; level: number; delta: number }
+    /**
+     * M4b curva panel (followed side only): an action of the protagonist's curva. outcome 'failed' =
+     * stopped or fizzled (choreography that failed, pyro stopped by the stewards, banner removed).
+     * chantId only for 'chant' (the chronicle names it).
+     */
+    | { kind: 'curvaAction'; side: Side; action: PanelAction; chantId: string | null; outcome: 'ok' | 'failed' }
+    /** M4b: something happens in the stand (tension with the away sector, objects, stewards, malaise, rival chant). */
+    | { kind: 'curvaIncident'; side: Side; incident: PanelIncident }
     | { kind: 'shootoutKick'; side: Side; footballerId: ID | null; scored: boolean; pens: [number, number] }
     | { kind: 'fullTime'; side: null; winnerId: ID | null }
   );
@@ -147,6 +156,8 @@ export interface LiveMatchState {
   /** Detailed only. */
   events: LiveEvent[];
   seq: number;
+  /** Detailed matches of the followed club: the curva panel (M4b). Absent in matches saved before it. */
+  panel?: PanelState;
   /** Detailed only: [minute, home barometer, away barometer] every traceEvery minutes. */
   trace: [number, number, number][];
   /** Set at FT. */

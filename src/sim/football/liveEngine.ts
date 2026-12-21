@@ -23,7 +23,10 @@ import { cyrb53 } from '@/core/hash';
 import { Rng } from '@/core/rng';
 import type { FootballBalance, Position } from '@/data/schemas/footballBalance';
 import type { SupportBalance } from '@/data/schemas/supportBalance';
+import type { MatchdayBalance } from '@/data/schemas/matchdayBalance';
 import { curvaGoal, curvaMinute, crowdShift, initCurva } from '@/sim/support/barometer';
+import { initPanel, panelMinute } from '@/sim/support/panel';
+import type { PanelSetup } from '@/sim/support/types';
 import type {
   CardColor,
   EventWeight,
@@ -44,6 +47,7 @@ import type { MatchResult } from './types';
 export interface EngineConfig {
   football: FootballBalance;
   support: SupportBalance;
+  matchday: MatchdayBalance;
 }
 
 export interface LiveSideSetup {
@@ -67,6 +71,8 @@ export interface LiveMatchSetup {
   knockout: boolean;
   drawWinner: Side | null;
   detailed: boolean;
+  /** Curva panel of the followed side (M4b); detailed matches only, null = none. */
+  panel?: PanelSetup | null;
   /** matchSeed(world.seed, matchId). */
   seed: number;
   home: LiveSideSetup;
@@ -81,7 +87,7 @@ const ET_HALF = 15;
 /** Shoot-out takers cycle over a full side. */
 const SIDE_SIZE = 11;
 
-type NewEvent = LiveEvent extends infer E
+export type NewEvent = LiveEvent extends infer E
   ? E extends LiveEvent
     ? Omit<E, 'seq' | 'period' | 'minute' | 'added' | 'score'>
     : never
@@ -128,7 +134,7 @@ export function createLiveMatch(cfg: EngineConfig, setup: LiveMatchSetup): LiveM
     ET1: rng.int(st.extraTimeHalf.min, st.extraTimeHalf.max),
     ET2: rng.int(st.extraTimeHalf.min, st.extraTimeHalf.max),
   };
-  return {
+  const state: LiveMatchState = {
     matchId: setup.matchId,
     date: setup.date,
     kickoff: setup.kickoff,
@@ -153,6 +159,8 @@ export function createLiveMatch(cfg: EngineConfig, setup: LiveMatchSetup): LiveM
     trace: [],
     result: null,
   };
+  if (setup.detailed && setup.panel) state.panel = initPanel(cfg.matchday, setup.seed, setup.panel);
+  return state;
 }
 
 export function isFinished(s: LiveMatchState): boolean {
@@ -414,6 +422,7 @@ function playMinute(cfg: EngineConfig, s: LiveMatchState, rng: Rng, phase: Playi
         weight: 1,
       });
   }
+  panelMinute(cfg.matchday, s, (e) => emit(s, e));
   if (s.detailed && s.minutesPlayed % cfg.football.liveMatch.traceEvery === 0)
     s.trace.push([s.minute + s.added, s.home.curva.level, s.away.curva.level]);
 }
@@ -595,7 +604,7 @@ function kick(cfg: EngineConfig, s: LiveMatchState, rng: Rng): void {
 
 /* ----------------------------------------------------------------- events */
 
-function emit(s: LiveMatchState, e: NewEvent): void {
+export function emit(s: LiveMatchState, e: NewEvent): void {
   if (!s.detailed) return;
   s.seq += 1;
   s.events.push({

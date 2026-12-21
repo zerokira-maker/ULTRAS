@@ -120,6 +120,46 @@
         "title": "Assemblea di fine stagione",
         "body": "Il gruppo {group} si è riunito per l'assemblea. Alla guida c'è {leader}."
       }
+    },
+    "matchday": {
+      "choreography": {
+        "success": {
+          "title": "Coreografia riuscita",
+          "body": "La coreografia «{choreography}» è andata bene: la curva del {club} ha fatto un bel colpo d’occhio e il gruppo ne esce rafforzato."
+        },
+        "partial": {
+          "title": "Coreografia a metà",
+          "body": "La coreografia «{choreography}» è riuscita solo in parte: qualche settore è rimasto indietro, ma il segno si è visto."
+        },
+        "failed": {
+          "title": "Coreografia fallita",
+          "body": "La coreografia «{choreography}» non è andata: il lavoro di giorni è finito male e in sede il morale è basso."
+        }
+      },
+      "sanction": {
+        "fine": {
+          "title": "Multa alla società",
+          "body": "Dopo la partita la giustizia sportiva ha multato il {club} per {amount} euro per il comportamento della curva. La società non l’ha presa bene."
+        },
+        "closure": {
+          "title": "Settore chiuso",
+          "body": "Il giudice sportivo ha chiuso il settore del {club} per {matches} partita. Il rapporto con la società ne risente."
+        }
+      },
+      "clubReaction": {
+        "pleased": {
+          "title": "La società apprezza",
+          "body": "Dalla dirigenza del {club} arriva un segnale positivo dopo la partita di oggi."
+        },
+        "angry": {
+          "title": "La società è irritata",
+          "body": "La dirigenza del {club} ha fatto sapere di non aver gradito quanto visto in curva oggi."
+        }
+      },
+      "questura": {
+        "title": "Segnalazione della questura",
+        "body": "La questura ha segnalato il gruppo dopo la partita del {club}: i controlli sulle prossime gare saranno più stretti."
+      }
     }
   },
   "interrupt": {
@@ -254,6 +294,44 @@
       "motionCooldown": "Hai già presentato una mozione da poco.",
       "targetTooHigh": "Non puoi farlo con chi ha un ruolo pari o superiore al tuo.",
       "nothingToDemote": "Non ha un ruolo da togliere."
+    },
+    "matchday": {
+      "plan": {
+        "notFound": "Partita non trovata.",
+        "notFollowed": "Puoi pianificare solo le partite della tua squadra.",
+        "alreadyPlayed": "La partita è già stata giocata.",
+        "locked": "La partita è cominciata: il piano non si può più cambiare.",
+        "tooFar": "È troppo presto per pianificare questa partita.",
+        "noGroup": "Non hai un gruppo con cui pianificare.",
+        "forbidden": "Con il tuo ruolo non puoi modificare questa parte.",
+        "unknownChoreography": "Coreografia sconosciuta.",
+        "unknownChant": "Coro sconosciuto.",
+        "tooManyChants": "La scaletta è già al massimo.",
+        "duplicate": "Elemento ripetuto.",
+        "unknownMember": "Persona non trovata nel gruppo.",
+        "tooManyAssigned": "Troppe persone assegnate a questo compito."
+      },
+      "banner": {
+        "empty": "Scrivi il testo dello striscione.",
+        "tooLong": "Il testo dello striscione è troppo lungo.",
+        "vulgar": "Il testo contiene volgarità: non verrebbe mai esposto.",
+        "insult": "Il testo contiene insulti: non verrebbe mai esposto.",
+        "discriminatory": "Il testo contiene espressioni discriminatorie: non verrebbe mai esposto.",
+        "tooMany": "Troppi striscioni nel piano.",
+        "tooManyMessages": "Troppi striscioni con un messaggio.",
+        "duplicateGroup": "La pezza del gruppo è già nel piano."
+      },
+      "panel": {
+        "unavailable": "Il pannello della curva non è disponibile per questa partita.",
+        "notPlaying": "La curva può agire solo a gioco in corso.",
+        "cooldown": "Azione appena usata: aspetta qualche minuto.",
+        "noEnergy": "La curva non ha abbastanza energia.",
+        "noChoreography": "Non c’è nessuna coreografia da avviare.",
+        "alreadyLaunched": "La coreografia è già stata avviata.",
+        "nothingToAnswer": "Nessun coro avversario a cui rispondere.",
+        "noChant": "La scaletta è vuota: scegli un coro dalla libreria.",
+        "forbidden": "Con il tuo ruolo non guidi la curva."
+      }
     }
   },
   "common": {
@@ -284,7 +362,8 @@
     "members": "Membri",
     "orgchart": "Organigramma",
     "curva": "Curva",
-    "news": "Notizie"
+    "news": "Notizie",
+    "matchplan": "Piano partita"
   },
   "start": {
     "subtitle": "Gestionale della curva",
@@ -5127,6 +5206,451 @@
         "v1": "È passato un anno da quando hai iniziato ad andare in curva sul serio. Alcuni volti sono cambiati, altri no.",
         "v2": "Ricordi cos'era il {group} per te un anno fa? Meno di adesso, forse."
       }
+    },
+    "matchday-gathering": {
+      "title": "Il raduno prima della partita",
+      "body": "Il gruppo si ritrova al solito punto. Manca ancora qualcuno e il corteo verso lo stadio dovrebbe partire a momenti.",
+      "choice": {
+        "wait": "Aspetta i ritardatari",
+        "leave": "Parti con chi c’è",
+        "shortcut": "Taglia per le vie secondarie"
+      },
+      "outcome": {
+        "wait": {
+          "title": "Si parte uniti",
+          "body": "Aspettate. Il gruppo si presenta compatto allo stadio, ma si arriva tardi ai varchi."
+        },
+        "shortcutBad": {
+          "title": "Corteo notato",
+          "body": "La scorciatoia passa vicino a un locale pieno di tifosi avversari. Qualche parola di troppo, la polizia segue il corteo da vicino."
+        }
+      }
+    },
+    "matchday-gate": {
+      "title": "I controlli con il materiale del gruppo",
+      "body": "Ai varchi gli steward controllano ogni borsone. Con aste, tamburi e striscioni al seguito, la fila avanza a rilento.",
+      "choice": {
+        "show": "Mostra tutto e aspetta",
+        "argue": "Discuti con il responsabile dei controlli",
+        "split": "Dividi il materiale e entra a gruppi"
+      },
+      "outcome": {
+        "argueOk": {
+          "title": "Si passa",
+          "body": "Il responsabile dei controlli guarda le autorizzazioni, annuisce e fa aprire un varco per il materiale."
+        },
+        "argueBad": {
+          "title": "Controlli più duri",
+          "body": "La discussione si scalda. Gli steward chiamano la polizia e i controlli diventano più severi per tutto il gruppo."
+        }
+      }
+    },
+    "matchday-outflow": {
+      "title": "Il deflusso",
+      "body": "Fischio finale. Fuori dai cancelli la polizia ha chiuso un paio di strade e il deflusso si trascina tra le transenne.",
+      "choice": {
+        "withGroup": "Resta con il gruppo fino alle macchine",
+        "otherStreet": "Prendi una strada secondaria",
+        "linger": "Resta vicino ai cancelli del settore ospite"
+      },
+      "outcome": {
+        "lingerOk": {
+          "title": "Nessun problema",
+          "body": "Resti il tempo di farti vedere. Passa qualche battuta e poi si scioglie tutto: c’è chi nota che non ti sei mosso."
+        },
+        "lingerBad": {
+          "title": "Segnalato dalla polizia",
+          "body": "Gli agenti ti fanno spostare e annotano i tuoi dati. Rimani nel loro elenco."
+        }
+      }
+    },
+    "matchday-club-call": {
+      "title": "La società chiede spiegazioni",
+      "body": "L’SLO ti chiama dopo la sanzione al club: la società vuole capire cosa è successo in curva e come evitare che si ripeta.",
+      "choice": {
+        "explain": "Vai all’incontro e spiega",
+        "stayOut": "Lascia perdere"
+      },
+      "outcome": {
+        "explainOk": {
+          "title": "Chiarimento utile",
+          "body": "L’incontro è teso ma si chiude con una stretta di mano. La società ha capito la posizione del gruppo."
+        },
+        "explainBad": {
+          "title": "Incontro andato male",
+          "body": "L’SLO si aspettava altro: l’incontro finisce in fretta e in sede se ne parla per giorni."
+        }
+      }
+    },
+    "matchday-meeting-point-change": {
+      "title": "Il ritrovo è cambiato",
+      "body": "La polizia ha chiuso la piazza del solito ritrovo e il gruppo è stato dirottato in una via laterale, più lontana dallo stadio. Qualcuno non ha ricevuto l’avviso.",
+      "choice": {
+        "follow": "Vai al nuovo punto",
+        "oldPlace": "Resta dove ci si trova sempre",
+        "call": "Chiama chi coordina e fai girare l’avviso"
+      },
+      "outcome": {
+        "oldPlace": {
+          "title": "Arrivi sparsi",
+          "body": "Chi è rimasto al vecchio punto raggiunge il corteo a pezzi. Si arriva allo stadio in ritardo e senza ordine."
+        },
+        "callOk": {
+          "title": "Avviso girato",
+          "body": "Qualche chiamata, due messaggi, e il gruppo si ritrova quasi per intero nel posto giusto. Se ne accorgono."
+        },
+        "callBad": {
+          "title": "Il telefono non risponde",
+          "body": "Il tempo passa e metà dei contatti non risponde. Si parte senza aver ricomposto il gruppo."
+        }
+      }
+    },
+    "matchday-march-escort": {
+      "title": "La scorta e il percorso",
+      "body": "Il corteo verso lo stadio è accompagnato da due cordoni di agenti. Il percorso indicato è più lungo del solito e taglia fuori la strada che il gruppo fa da anni.",
+      "choice": {
+        "keepRoute": "Segui il percorso della polizia",
+        "ask": "Chiedi al funzionario di cambiare strada",
+        "dropBack": "Resta in coda e non farti notare"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Si cambia strada",
+          "body": "Il funzionario ascolta, consulta la radio e concede la deviazione. In testa al corteo qualcuno ti riconosce il merito."
+        },
+        "askBad": {
+          "title": "Richiesta respinta",
+          "body": "La risposta è secca e il tono si alza. Il corteo prosegue, ma con gli agenti più vicini del necessario."
+        }
+      }
+    },
+    "matchday-pole-check": {
+      "title": "Le aste troppo lunghe",
+      "body": "Ai varchi gli steward misurano le aste dei bandieroni e ne scartano un paio: sono oltre il limite del regolamento dello stadio. Dietro di te la fila si allunga.",
+      "choice": {
+        "leave": "Lascia le aste fuori",
+        "argue": "Contesta la misura",
+        "shorten": "Accorcia le aste e paga la riparazione"
+      },
+      "outcome": {
+        "argueOk": {
+          "title": "Misura ricontrollata",
+          "body": "Lo steward richiama il responsabile, che rimisura e le lascia passare. Nessuno ci fa caso, ma il materiale entra."
+        },
+        "argueBad": {
+          "title": "Discussione ai varchi",
+          "body": "Il tono sale e gli steward chiamano rinforzi. Le aste restano fuori e il gruppo viene guardato con sospetto."
+        }
+      }
+    },
+    "matchday-ticket-shortage": {
+      "title": "Mancano dei biglietti",
+      "body": "Il blocco di tagliandi riservato al gruppo è più piccolo del previsto: per via del conteggio dei presenti, quattro persone restano fuori.",
+      "choice": {
+        "share": "Organizza i turni d’ingresso",
+        "club": "Chiedi all’SLO un blocco in più",
+        "buy": "Compra tu i biglietti mancanti"
+      },
+      "outcome": {
+        "clubOk": {
+          "title": "Biglietti in più",
+          "body": "L’SLO controlla la disponibilità e libera una ventina di posti nel settore. Il gruppo entra per intero."
+        },
+        "clubBad": {
+          "title": "Nessun margine",
+          "body": "L’SLO non può aggiungere niente, il settore è già pieno. Chi resta fuori se la prende con chi ha fatto i conti."
+        }
+      }
+    },
+    "matchday-drum-stuck": {
+      "title": "Il tamburo grande è bloccato",
+      "body": "Il furgone con il tamburo grande è fermo nel traffico due chilometri prima dello stadio. {mate} avvisa che ci vorrà almeno mezz’ora.",
+      "choice": {
+        "wait": "Aspetta il furgone al ritrovo",
+        "without": "Entra senza il tamburo grande",
+        "fetch": "Vai a prenderlo a piedi"
+      },
+      "outcome": {
+        "fetchOk": {
+          "title": "Tamburo portato in tempo",
+          "body": "Una corsa lungo i viali, il tamburo caricato in spalla e si entra con il gruppo. {mate} se lo ricorderà."
+        },
+        "fetchBad": {
+          "title": "Troppa strada",
+          "body": "Il traffico è peggio del previsto e il furgone arriva ai varchi quando il corteo è già dentro. Si entra a rilento."
+        }
+      }
+    },
+    "matchday-visiting-bus": {
+      "title": "Il pullman ospite",
+      "body": "Prima dei varchi, un pullman con i colori del {opponent} attraversa il piazzale in mezzo a due auto della polizia. Dal finestrino qualcuno guarda fuori e fa un gesto.",
+      "choice": {
+        "ignore": "Lascialo passare",
+        "note": "Annota ora e direzione e vai avanti",
+        "answer": "Rispondi dal marciapiede insieme agli altri"
+      },
+      "outcome": {
+        "answerBad": {
+          "title": "Notati dalla polizia",
+          "body": "Il gruppo si addensa sul marciapiede e un funzionario segna chi c’era. Ai varchi i controlli saranno meno cortesi."
+        }
+      }
+    },
+    "matchday-slo-message": {
+      "title": "L’SLO prima dei varchi",
+      "body": "L’SLO ti ferma poco prima dei controlli: la società ha visto il materiale dello striscione a messaggio e chiede di sapere cosa verrà esposto.",
+      "choice": {
+        "comply": "Mostra il testo e accetta le correzioni",
+        "negotiate": "Tratta: mostri il testo ma non cambi niente",
+        "refuse": "Rifiuta e ne parlate dopo la partita"
+      },
+      "outcome": {
+        "negotiateOk": {
+          "title": "Testo approvato",
+          "body": "L’SLO legge, ci pensa un momento e dà il via libera. Non era scontato, e il gruppo lo sa."
+        },
+        "negotiateBad": {
+          "title": "Nessun accordo",
+          "body": "L’SLO vuole due modifiche e ti dice che altrimenti il telo resta fuori. Il gruppo mugugna."
+        }
+      }
+    },
+    "matchday-forbidden-offer": {
+      "title": "Una proposta che non va",
+      "body": "{mate} ti prende da parte prima dei varchi: dice che per aprire la partita si potrebbe far arrivare in settore del materiale vietato, «per fare scena». Nessun dettaglio, solo la proposta.",
+      "choice": {
+        "refuse": "Rifiuta e chiudi il discorso",
+        "ignore": "Fai finta di non aver sentito",
+        "report": "Riferisci a chi guida il gruppo",
+        "join": "Ci stai"
+      },
+      "outcome": {
+        "ignoreBad": {
+          "title": "Qualcuno ha sentito",
+          "body": "Non hai detto di sì, ma non hai detto no. Un paio di persone vicino a voi hanno sentito tutto."
+        },
+        "joinBad": {
+          "title": "Notato in anticipo",
+          "body": "L’accordo non resta segreto: alla fine il tuo nome gira tra chi tiene d’occhio la curva."
+        }
+      }
+    },
+    "matchday-newcomer-lost": {
+      "title": "Un ragazzo smarrito",
+      "body": "Alle scale del settore un ragazzo con la sciarpa nuova guarda i numeri dei gradoni senza sapere dove andare. È chiaramente la sua prima volta in curva.",
+      "choice": {
+        "help": "Accompagnalo e spiegagli come funziona",
+        "point": "Indicagli il settore e vai avanti",
+        "take": "Portalo con te vicino ai tamburi"
+      }
+    },
+    "matchday-cold-queue": {
+      "title": "La coda al freddo",
+      "body": "Ai cancelli la coda non si muove da venti minuti. Fa freddo, i varchi aperti sono la metà del previsto e qualcuno comincia a spingere.",
+      "choice": {
+        "wait": "Aspetta il tuo turno",
+        "push": "Spingi con gli altri verso il varco",
+        "otherGate": "Cerca un altro cancello"
+      },
+      "outcome": {
+        "pushBad": {
+          "title": "Ressa ai varchi",
+          "body": "La spinta diventa ressa e gli steward chiudono un varco. La polizia prende nota di chi era in prima fila."
+        }
+      }
+    },
+    "matchday-chant-rehearsal": {
+      "title": "La prova del coro nuovo",
+      "body": "Prima dei cancelli {leader} raduna una decina di persone: c’è un coro nuovo da provare due volte, altrimenti in curva nessuno lo seguirà.",
+      "choice": {
+        "join": "Unisciti e impara le strofe",
+        "listen": "Ascolta da lontano",
+        "friends": "Resta con i tuoi amici"
+      }
+    },
+    "matchday-win-celebration": {
+      "title": "Dopo la vittoria",
+      "body": "Il {club} ha vinto e fuori dallo stadio nessuno ha fretta di tornare a casa. C’è chi propone il bar vicino alla sede, chi vuole solo sistemare il materiale.",
+      "choice": {
+        "bar": "Vai al bar con il gruppo",
+        "home": "Torna a casa, è stata una buona giornata",
+        "hub": "Passa dalla sede a sistemare il materiale"
+      }
+    },
+    "matchday-loss-argument": {
+      "title": "Dopo la sconfitta",
+      "body": "Il {club} ha perso e fuori dai cancelli {mate} se la prende con chi ha scelto la scaletta dei cori. Le voci si alzano e il gruppo si divide.",
+      "choice": {
+        "mediate": "Prova a calmare la discussione",
+        "side": "Dagli ragione",
+        "leave": "Allontanati e lascia che si sfoghino"
+      },
+      "outcome": {
+        "mediateOk": {
+          "title": "Discussione rientrata",
+          "body": "Ascolti entrambi, abbassi il tono e riporti il discorso alla partita. Nessuno ha cambiato idea, ma si smette di urlare."
+        },
+        "mediateBad": {
+          "title": "Non basta",
+          "body": "Provi a metterti in mezzo ma nessuno ha voglia di ascoltare. {mate} ti guarda male e il gruppo si scioglie a pezzi."
+        }
+      }
+    },
+    "matchday-id-check": {
+      "title": "Controllo dei documenti",
+      "body": "Lontano dai cancelli una pattuglia ferma chi ha la sciarpa del gruppo e chiede i documenti. Il tuo nome è già in qualche elenco.",
+      "choice": {
+        "comply": "Mostra i documenti senza commentare",
+        "ask": "Chiedi il motivo del controllo",
+        "refuse": "Rifiuta di mostrarli"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Controllo spiegato",
+          "body": "L’agente risponde con calma: controllo di routine dopo la partita. Si chiude in due minuti e senza altro."
+        },
+        "askBad": {
+          "title": "Tono sbagliato",
+          "body": "La domanda viene presa male e l’agente allunga il controllo. Ti segnano con una nota in più."
+        },
+        "refuse": {
+          "title": "Rifiuto messo a verbale",
+          "body": "Arrivano altri agenti e il tuo rifiuto finisce a verbale. Tra chi ha visto la scena ti guadagni rispetto, ma anche attenzione."
+        }
+      }
+    },
+    "matchday-questura-talk": {
+      "title": "La questura chiede un colloquio",
+      "body": "Dopo la tensione in settore, un funzionario della questura chiama i responsabili del gruppo per un colloquio informale. Non è una convocazione, ma sembra proprio quello.",
+      "choice": {
+        "attend": "Vai al colloquio",
+        "sendOther": "Manda un altro responsabile",
+        "ignore": "Non rispondere"
+      },
+      "outcome": {
+        "attendOk": {
+          "title": "Colloquio utile",
+          "body": "Il funzionario prende nota, ma il clima è sereno. Esci con la sensazione di aver chiarito più di quanto temevi."
+        },
+        "attendBad": {
+          "title": "Colloquio in salita",
+          "body": "Le domande sono sempre le stesse e le risposte non bastano. Ne esci con la certezza di essere sotto osservazione."
+        }
+      }
+    },
+    "matchday-banner-damaged": {
+      "title": "Il telo strappato",
+      "body": "Nella ressa del deflusso uno dei teli del gruppo si è impigliato in una transenna e si è strappato per un metro. Non è un danno grave, ma va sistemato prima della prossima partita.",
+      "choice": {
+        "repair": "Portalo a casa e rattoppalo tu",
+        "replace": "Ordina un telo nuovo con la cassa",
+        "leave": "Lascialo in magazzino così com’è"
+      }
+    },
+    "msg-matchday-material-list": {
+      "title": "Il materiale per oggi",
+      "body": {
+        "v1": "Dal gruppo: tamburi, aste e teli vanno portati al ritrovo entro un’ora prima dell’ingresso. {leader} controlla la lista di persona.",
+        "v2": "Promemoria per {club}-{opponent}: il materiale parte dalla sede un’ora prima del corteo. Chi non c’è, non ha un secondo giro."
+      }
+    },
+    "msg-matchday-steward-notice": {
+      "title": "Avviso dagli steward",
+      "body": {
+        "v1": "La società ricorda che per {club}-{opponent} i controlli ai varchi saranno più lenti: chi ha il materiale deve presentarsi presto.",
+        "v2": "Comunicazione dello stadio: oggi nel settore si entra con i controlli completi. Meglio arrivare in anticipo."
+      }
+    },
+    "msg-matchday-setlist-reminder": {
+      "title": "Scaletta dei cori",
+      "body": {
+        "v1": "{leader} ti ricorda di controllare la scaletta: dopo gli ultimi cori nuovi, il settore ha bisogno di un ordine chiaro.",
+        "v2": "Messaggio da {leader}: la scaletta di oggi è nel piano partita. Se vuoi cambiare qualcosa, è l’ultima occasione."
+      }
+    },
+    "msg-matchday-early-gate": {
+      "title": "Cancelli aperti presto",
+      "body": {
+        "v1": "Per {club}-{opponent} i cancelli aprono due ore prima del fischio. Chi vuole un buon posto in curva farebbe bene a non aspettare.",
+        "v2": "Oggi i varchi aprono presto. In settore si dice che chi arriva tardi trova le scale già piene."
+      }
+    },
+    "msg-matchday-after-win": {
+      "title": "Una buona giornata",
+      "body": {
+        "v1": "{club} ha battuto {opponent} e il settore è uscito soddisfatto. In sede si parla già della prossima partita.",
+        "v2": "Vittoria contro {opponent}. Nel deflusso si cantava ancora e per una volta nessuno aveva fretta di andare via."
+      }
+    },
+    "msg-matchday-after-loss": {
+      "title": "Una domenica storta",
+      "body": {
+        "v1": "La sconfitta contro {opponent} pesa. In curva si è cantato fino alla fine, ma all’uscita nessuno aveva voglia di parlare.",
+        "v2": "{club} ha perso. Nelle chat del gruppo c’è già chi chiede conto di scelte e scalette."
+      }
+    },
+    "msg-matchday-after-draw": {
+      "title": "Un pareggio",
+      "body": {
+        "v1": "Contro {opponent} è finita pari. In settore i giudizi sono divisi: chi parla di occasione persa e chi di punto utile.",
+        "v2": "Il pareggio con {opponent} lascia l’amaro in bocca. Il gruppo però ha tenuto il ritmo fino alla fine."
+      }
+    },
+    "msg-matchday-material-return": {
+      "title": "Il materiale da riportare",
+      "body": {
+        "v1": "Dopo la partita il materiale va riportato in sede e controllato: {leader} chiede di non lasciare niente nei furgoni.",
+        "v2": "Promemoria dalla sede: aste, tamburi e teli rientrano stasera. Chi li ha in macchina li porti entro domani."
+      }
+    },
+    "msg-matchday-photos": {
+      "title": "Le foto della curva",
+      "body": {
+        "v1": "Girano le prime foto di {club}-{opponent} dal settore. Dall’alto la curva sembra più piena di quanto sembrasse da dentro.",
+        "v2": "Qualcuno ha caricato le immagini della partita: si vedono le sciarpe, i teli, e il fondo del settore ancora in piedi."
+      }
+    },
+    "msg-matchday-club-notice": {
+      "title": "Comunicato della società",
+      "body": {
+        "v1": "La società invita i gruppi a rispettare le indicazioni ai varchi per {club}-{opponent}. Il tono è formale, ma si legge tra le righe.",
+        "v2": "In vista della partita la società ricorda le norme sul materiale ammesso nel settore. Nessuna novità, ma conviene rileggerle."
+      }
+    },
+    "msg-matchday-tension-note": {
+      "title": "Tensione in settore",
+      "body": {
+        "v1": "Durante {club}-{opponent} in curva c’è stata più tensione del solito. In sede si cerca di capire come è partita e chi c’era.",
+        "v2": "Gli steward hanno seguito il settore da vicino per tutta la partita. Per qualcuno, questa storia non finisce stasera."
+      }
+    },
+    "msg-matchday-sanction-talk": {
+      "title": "Si parla della sanzione",
+      "body": {
+        "v1": "La notizia della sanzione al {club} è arrivata in sede prima di chiunque. {leader} convoca una riunione ristretta.",
+        "v2": "Dopo la sanzione, il gruppo è diviso: c’è chi dà la colpa a un singolo episodio e chi alla linea tenuta in curva."
+      }
+    },
+    "msg-matchday-next-opponent": {
+      "title": "La prossima partita",
+      "body": {
+        "v1": "Tra pochi giorni si gioca contro {opponent}. In sede la scaletta e il materiale per la partita sono già sul tavolo.",
+        "v2": "Si avvicina la partita con {opponent}. Chi può è invitato in sede per preparare il settore."
+      }
+    },
+    "msg-matchday-leader-briefing": {
+      "title": "Indicazioni di {leader}",
+      "body": {
+        "v1": "{leader} manda poche righe: oggi si canta dall’inizio, senza aspettare di vedere come va la partita.",
+        "v2": "Messaggio del gruppo: per {club}-{opponent} {leader} chiede compattezza in settore e rispetto delle indicazioni degli steward."
+      }
+    },
+    "msg-matchday-tickets-ready": {
+      "title": "Biglietti pronti",
+      "body": {
+        "v1": "Chi non ha l’abbonamento può ritirare il biglietto per {club}-{opponent} ai punti vendita fino a due ore prima del fischio.",
+        "v2": "Per oggi i biglietti del settore sono ancora disponibili. In coda c’è più gente del solito."
+      }
     }
   },
   "newGame": {
@@ -6217,7 +6741,49 @@
         "v10": "Con la pioggia i tamburi suonano più sordi."
       }
     },
-    "anonymousFootballer": "un giocatore"
+    "anonymousFootballer": "un giocatore",
+    "curvaAction": {
+      "chant": {
+        "ok": {
+          "v1": "Il lanciacori alza il megafono e parte «{chant}»: la curva risponde.",
+          "v2": "Parte «{chant}» da tutto il settore."
+        }
+      },
+      "choreography": {
+        "ok": "La coreografia si apre davanti allo stadio: la curva è un colpo d’occhio.",
+        "failed": "La coreografia non riesce: pezzi fuori posto, il disegno non si legge."
+      },
+      "flags": {
+        "ok": "Le bandiere salgono sopra le teste, la curva è un muro di colori."
+      },
+      "clap": {
+        "ok": "Battimani cadenzato dal settore, i tamburi tengono il ritmo."
+      },
+      "silence": {
+        "ok": "La curva si ferma: silenzio di protesta, gli spalti si sentono vuoti."
+      },
+      "protest": {
+        "ok": "Dalla curva parte la contestazione verso la società."
+      },
+      "answer": {
+        "ok": "La curva risponde al settore ospite con un coro più forte."
+      },
+      "pyro": {
+        "ok": "Dalla curva si accende la pirotecnica: fumo e luce, lo stadio guarda.",
+        "failed": "La pirotecnica viene fermata subito dagli steward."
+      },
+      "banner": {
+        "ok": "Compare uno striscione in curva, il messaggio si legge dal campo.",
+        "failed": "Gli steward fanno togliere lo striscione prima che si legga."
+      }
+    },
+    "curvaIncident": {
+      "tension": "Tensione con il settore ospite: qualche gesto, la polizia si avvicina.",
+      "objects": "Dalla curva volano oggetti verso il campo: l’arbitro guarda l’assistente.",
+      "steward": "Gli steward entrano nel settore e fermano qualcuno vicino alle scale.",
+      "malaise": "Un malore tra i gradoni: qualcuno viene portato fuori, il coro rallenta.",
+      "rivalChant": "Dal settore ospite parte un coro che copre la curva."
+    }
   },
   "news": {
     "win-home": {
@@ -6781,6 +7347,24 @@
           "v3": "L'espulsione pesa sull'esito. In settore resta la sensazione di un episodio che ha cambiato tutto."
         }
       }
+    },
+    "matchday": {
+      "choreography": {
+        "success": {
+          "title": "Bella coreografia in curva",
+          "body": "Applausi per la curva del {club}: la coreografia «{choreography}» ha riempito gli occhi dello stadio."
+        }
+      },
+      "sanction": {
+        "fine": {
+          "title": "Multa per la curva",
+          "body": "Il giudice sportivo ha multato il {club} per {amount} euro dopo i fatti della curva."
+        },
+        "closure": {
+          "title": "Settore chiuso",
+          "body": "Il giudice sportivo ha disposto la chiusura del settore della curva del {club} per {matches} partita."
+        }
+      }
     }
   },
   "faction": {
@@ -6821,6 +7405,336 @@
       "split": "Scissione",
       "switched": "Cambio di gruppo",
       "dissolved": "Gruppo sciolto"
+    }
+  },
+  "matchday": {
+    "title": "Piano partita",
+    "noMatch": "Non ci sono partite da preparare nei prossimi giorni.",
+    "matchSelect": "Partita",
+    "locked": {
+      "locked": "La partita è cominciata: il piano non si può più cambiare.",
+      "noGroup": "Senza un gruppo non c’è niente da pianificare: frequenta una sede o tesserati.",
+      "tooFar": "Troppo presto: il piano si prepara nelle ultime settimane prima della partita."
+    },
+    "previewTitle": "Previsione",
+    "preview": "Indice di tifo atteso: {base} senza piano, {planned} con il piano attuale.",
+    "standing": "Rapporto con la società: {relation} · Attenzione sul gruppo: {heat}",
+    "noAccess": "Con il tuo ruolo attuale non puoi modificare questa parte.",
+    "openPlan": "Piano",
+    "openPlanFor": "Piano partita contro {opponent}",
+    "hint": {
+      "low": "basso",
+      "medium": "medio",
+      "high": "alto"
+    },
+    "authorization": {
+      "none": "nessuna autorizzazione",
+      "club": "autorizza la società",
+      "questura": "autorizza la questura",
+      "both": "società e questura"
+    },
+    "choreography": {
+      "title": "Coreografia",
+      "none": "Nessuna coreografia",
+      "facts": "{cost} · {people} persone · {days} giorni di preparazione · {auth} · +{gain} IT attesi",
+      "risk": "Rischio di fallimento: {risk}",
+      "illegal": "materiale vietato"
+    },
+    "chantType": {
+      "support": "sostegno",
+      "against": "contro gli avversari",
+      "protest": "protesta",
+      "memory": "ricordo",
+      "historic": "storico"
+    },
+    "setlist": {
+      "title": "Scaletta dei cori ({count}/{max})",
+      "up": "Sposta in alto {chant}",
+      "down": "Sposta in basso {chant}",
+      "upShort": "Su",
+      "downShort": "Giù",
+      "library": "Libreria",
+      "facts": "{type} · conosciuto al {knowledge}% · difficoltà {difficulty} · energia {energy}",
+      "offensive": "categoria sanzionabile"
+    },
+    "topic": {
+      "support": "Sostegno",
+      "club": "Verso la società",
+      "rival": "Verso i rivali",
+      "tribute": "Ricordo",
+      "political": "Politico"
+    },
+    "banners": {
+      "title": "Striscioni ({count}/{max})",
+      "group": "Pezza del gruppo",
+      "remove": "Togli",
+      "text": "Testo dello striscione (max {max} caratteri)",
+      "topic": "Tema",
+      "add": "Aggiungi striscione"
+    },
+    "assignments": {
+      "title": "Assegnazioni",
+      "flagWavers": "Sbandieratori ({count}/{max})",
+      "flagWaversLabel": "Candidati sbandieratori",
+      "drummers": "Tamburi ({count}/{max})",
+      "drummersLabel": "Candidati tamburini",
+      "stewards": "Servizio d’ordine ({count}/{max})",
+      "stewardsLabel": "Candidati servizio d’ordine"
+    },
+    "protest": {
+      "title": "Contestazione",
+      "none": "Nessuna",
+      "silence": "Silenzio iniziale",
+      "strike": "Sciopero del tifo",
+      "walkout": "Abbandono dello stadio"
+    },
+    "arrival": {
+      "title": "Piano di arrivo",
+      "early": "In anticipo",
+      "normal": "Normale",
+      "late": "All’ultimo"
+    },
+    "panel": {
+      "title": "Pannello della curva",
+      "status": "Energia {energy} · Barometro {level} · Tensione {tension}",
+      "rivalChant": "Il settore ospite sta cantando: puoi rispondere.",
+      "action": {
+        "chant": "Lancia coro",
+        "choreography": "Avvia coreografia",
+        "flags": "Sbandierata",
+        "clap": "Battimani",
+        "silence": "Silenzio di protesta",
+        "protest": "Contestazione",
+        "answer": "Rispondi ai cori avversari",
+        "pyro": "Pirotecnica",
+        "banner": "Striscione estemporaneo"
+      },
+      "energyCost": "energia {value}",
+      "cooldown": "tra {minutes}′",
+      "library": "Altri cori",
+      "knowledge": "noto al {value}%",
+      "bannerText": "Testo dello striscione",
+      "bannerSend": "Esponi",
+      "risk": "rischio {risk}"
+    }
+  },
+  "chant": {
+    "never-alone": {
+      "name": "Non siamo mai soli",
+      "text": "Non siamo mai soli, noi siamo qui da sempre: ovunque giochi la squadra, la curva è presente."
+    },
+    "all-the-way": {
+      "name": "Fino alla fine",
+      "text": "Fino alla fine, fino all’ultimo respiro, da novanta minuti cantiamo senza voltarci mai."
+    },
+    "against-the-silence": {
+      "name": "Contro il silenzio",
+      "text": "Se tacete voi, noi cantiamo più forte: questa curva non si spegne, questa curva vi risponde."
+    },
+    "rival-category": {
+      "name": "Coro offensivo (categoria sanzionabile)"
+    },
+    "colours-on-the-chest": {
+      "name": "I colori sul petto",
+      "text": "Questi colori sul petto non si tolgono mai: li portiamo in curva, li portiamo ovunque, con orgoglio."
+    },
+    "every-sunday": {
+      "name": "Ogni domenica",
+      "text": "Ogni domenica, con la pioggia o col sole, il cancello si apre e noi siamo già qui."
+    },
+    "voice-of-the-curva": {
+      "name": "La voce della curva",
+      "text": "Una sola voce da un capo all’altro del settore, e anche chi sta lontano sente che parliamo per lui."
+    },
+    "wherever-you-go": {
+      "name": "Dovunque tu vada",
+      "text": "Dovunque tu vada, squadra mia, trovi sempre qualcuno che ti aspetta in piedi, con la sciarpa al collo."
+    },
+    "hands-up": {
+      "name": "Mani in alto",
+      "text": "Mani in alto, tutti insieme, e il ritmo lo dà il tamburo: un battito solo, finché dura la partita."
+    },
+    "one-more-time": {
+      "name": "Ancora una volta",
+      "text": "Ancora una volta, ancora una spinta: il tempo è poco ma il fiato c’è ancora, e lo mettiamo tutto qui."
+    },
+    "the-whole-ninety": {
+      "name": "Novanta minuti",
+      "text": "In piedi dal primo all’ultimo minuto, senza sedersi, senza fermarsi: il canto lo spegne solo il fischio finale."
+    },
+    "stand-up-curva": {
+      "name": "In piedi, curva",
+      "text": "In piedi, curva, in piedi: chi è seduto si alzi, che oggi la squadra ha bisogno di tutti."
+    },
+    "city-and-shirt": {
+      "name": "La città e la maglia",
+      "text": "La città e la maglia, una cosa sola: chi nasce qui lo sa fin da bambino."
+    },
+    "heart-and-lungs": {
+      "name": "Cuore e polmoni",
+      "text": "Cuore e polmoni, tutto quel che abbiamo: se non basta il fiato, ci mettiamo la testa."
+    },
+    "after-the-whistle": {
+      "name": "Dopo il fischio",
+      "text": "Dopo il fischio cantiamo ancora, perché la squadra torna negli spogliatoi e deve sentirci fin là."
+    },
+    "scarves-high": {
+      "name": "Sciarpe al cielo",
+      "text": "Sciarpe al cielo, colori al vento: guardateci, siamo tutti qui, e canta anche chi non ha voce."
+    },
+    "visitors-welcome": {
+      "name": "Benvenuti, ospiti",
+      "text": "Benvenuti in casa nostra, accomodatevi pure: il settore è piccolo, ma noi cantiamo per tutto lo stadio."
+    },
+    "count-the-seats": {
+      "name": "Contate i posti",
+      "text": "Contate i vostri posti, noi contiamo le voci: a fine partita vediamo chi ha cantato di più."
+    },
+    "we-are-home": {
+      "name": "Qui siamo a casa",
+      "text": "Qui siamo a casa e si sente: ogni gradino lo conosciamo, ogni angolo ha il suo coro."
+    },
+    "empty-away-end": {
+      "name": "Il settore ospiti",
+      "text": "Dov’è il vostro coro? Lo abbiamo cercato per tutto il primo tempo, forse è rimasto in autostrada."
+    },
+    "second-half-noise": {
+      "name": "Il rumore del secondo tempo",
+      "text": "Nel secondo tempo si alza il rumore, e quello è nostro: non lo abbassiamo finché non si va a casa."
+    },
+    "remember-the-road": {
+      "name": "Ricordatevi la strada",
+      "text": "Non è la prima volta che passate di qui: ricordatevi la strada, da noi si esce sempre con la testa piena di rumore."
+    },
+    "answer-us": {
+      "name": "Rispondeteci",
+      "text": "Rispondeteci, una volta soltanto: dove va la squadra che dite di costruire da anni?"
+    },
+    "enough-promises": {
+      "name": "Basta promesse",
+      "text": "Basta promesse, vogliamo i fatti: la maglia non si difende con i comunicati."
+    },
+    "wake-up-board": {
+      "name": "Svegliatevi, dirigenti",
+      "text": "Svegliatevi, dirigenti: la stagione scorre, il mercato è passato e noi siamo ancora qui a chiedere."
+    },
+    "play-for-the-shirt": {
+      "name": "Giocate per la maglia",
+      "text": "Quella maglia pesa, e chi la veste deve sudarla: giocate, correte, o lasciatela a chi la ama."
+    },
+    "the-curva-is-not-for-sale": {
+      "name": "La curva non si vende",
+      "text": "La curva non si compra e non si zittisce: potete cambiare i prezzi, ma non il posto dove stiamo."
+    },
+    "we-stay-outside": {
+      "name": "Fuori dai cancelli",
+      "text": "Fuori dai cancelli finché non ci ascoltate: il biglietto lo abbiamo, la pazienza no."
+    },
+    "for-those-who-are-gone": {
+      "name": "Per chi non c’è più",
+      "text": "Per chi non c’è più, e ogni domenica è qui lo stesso: un canto piano, perché in curva il posto resta."
+    },
+    "an-empty-place": {
+      "name": "Un posto vuoto",
+      "text": "C’è un posto vuoto in terza fila e nessuno lo occupa: oggi cantiamo anche per lui."
+    },
+    "the-old-friend": {
+      "name": "Il vecchio amico",
+      "text": "Cantava sempre l’ultimo coro, quello che non finiva mai: oggi lo finiamo noi, per lui."
+    },
+    "light-in-the-dark": {
+      "name": "Una luce nel buio",
+      "text": "Una luce nel buio, un nome sulle labbra: nessuno qui dimentica, e la curva canta più piano."
+    },
+    "founding-year": {
+      "name": "Anno di fondazione",
+      "text": "Da quell’anno a oggi, sempre in questo settore: gli striscioni cambiano, la voce no."
+    },
+    "the-banner-never-falls": {
+      "name": "La pezza non cade",
+      "text": "La pezza resta su, la pezza non cade: chi la porta oggi la riceve da chi l’ha portata ieri."
+    },
+    "since-the-first-day": {
+      "name": "Dal primo giorno",
+      "text": "Dal primo giorno, con un tamburo e due bandiere: la storia di questo gruppo è fatta di domeniche."
+    },
+    "the-old-corner": {
+      "name": "Il vecchio angolo",
+      "text": "Il vecchio angolo della curva lo ricordiamo tutti: era stretto, sporco e nostro, e oggi lo portiamo dentro."
+    },
+    "group-hymn": {
+      "name": "L’inno del gruppo",
+      "text": "Gruppo mio, da sempre in curva, nelle buone e nelle cattive: finché ci siamo noi il canto non muore."
+    },
+    "club-category": {
+      "name": "Coro offensivo verso la società (categoria sanzionabile)"
+    },
+    "derby-category": {
+      "name": "Coro offensivo di derby (categoria sanzionabile)"
+    },
+    "discriminatory-category": {
+      "name": "Coro discriminatorio (categoria sanzionabile)"
+    }
+  },
+  "choreography": {
+    "scarf-wall": {
+      "name": "Sciarpata",
+      "description": "Tutto il settore alza la sciarpa nei colori sociali durante il coro d’ingresso."
+    },
+    "card-mosaic": {
+      "name": "Mosaico di cartoncini",
+      "description": "Centinaia di cartoncini colorati compongono il disegno del gruppo sul fondo della curva."
+    },
+    "big-flags": {
+      "name": "Bandieroni",
+      "description": "Una fila di bandieroni sventola sopra la curva mentre parte il coro."
+    },
+    "multi-level-show": {
+      "name": "Scenografia a più livelli",
+      "description": "Telone, cartoncini e stoffe lavorano insieme su tre livelli, dall’ultimo anello al parterre."
+    },
+    "mini-flags": {
+      "name": "Mare di bandierine",
+      "description": "Centinaia di bandierine nei colori sociali agitate insieme sul coro d’ingresso: dal campo sembra un’onda."
+    },
+    "sector-flags": {
+      "name": "Bandiere a settore",
+      "description": "Il settore si divide in fasce di colore e le bandiere si alzano a ondate, da sinistra a destra."
+    },
+    "sector-tarp": {
+      "name": "Telone di settore",
+      "description": "Un telone dipinto copre l’intero settore e scende dall’ultimo anello fino ai primi gradoni."
+    },
+    "anniversary-tarp": {
+      "name": "Telone per l’anniversario",
+      "description": "Un telone con la data di fondazione e il simbolo del gruppo, preparato per settimane in sede."
+    },
+    "giant-banner": {
+      "name": "Striscione gigante",
+      "description": "Un unico striscione largo quanto il settore, srotolato dall’alto durante il coro d’ingresso."
+    },
+    "tribute-banner": {
+      "name": "Striscione di ricordo",
+      "description": "Uno striscione per chi non c’è più, srotolato in silenzio mentre la curva abbassa la voce."
+    },
+    "two-colour-mosaic": {
+      "name": "Mosaico a due colori",
+      "description": "Cartoncini nei due colori sociali formano una scritta semplice, leggibile dal lato opposto dello stadio."
+    },
+    "smoke-show": {
+      "name": "Fumogeni colorati",
+      "description": "Una cortina di colore sale dal settore in apertura. Materiale vietato: il rischio di sanzione è alto."
+    },
+    "material": {
+      "cards": "cartoncini",
+      "flagpoles": "aste",
+      "cloth": "stoffa",
+      "tarp": "telone",
+      "small-flags": "bandierine",
+      "paint": "vernice",
+      "ropes": "corde",
+      "banner-cloth": "stoffa per striscioni",
+      "smoke-units": "fumogeni colorati"
     }
   }
 }

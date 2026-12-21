@@ -1,0 +1,375 @@
+/**
+ * View models of the matchday (read-only, never draw RNG): the match plan screen and
+ * the live curva panel.
+ *
+ *   getMatchdayPlanView(world, data, matchId?)   default: next followed-club match within the horizon
+ *   getCurvaPanelView(world, data)               the panel of the match being played live
+ */
+import type { World } from '@/core/world';
+import type { GameData } from '@/data/loader';
+import type { BannerTopic, PanelAction, ProtestType } from '@/data/schemas/matchdayBalance';
+import { BANNER_TOPICS, PANEL_ACTIONS, PROTEST_TYPES } from '@/data/schemas/matchdayBalance';
+import type { ChantType, ChoreographyKind, Authorization } from '@/data/schemas/matchday';
+import { clubDef } from '@/sim/football/defs';
+import { allMatches } from '@/sim/football/state';
+import { memberLevel } from '@/sim/career/roles';
+import { fullName } from '@/sim/members/people';
+import { computeSupportIndex, supportTermsFor, baseSupportTerms } from './index';
+import { bannerRiskHint } from './banners';
+import { chantDef, knowledgeOf } from './chants';
+import { choreographyOdds, readyBy } from './choreography';
+import { actionBlock } from './panel';
+import { daysBetween, clubRelation, followedSideOf, isFollowedClub, plannerGroup } from './planBase';
+import { canEditPart, isPlanLocked, type PlanPart } from './plan';
+import { ARRIVALS, type Arrival, type AssignmentRole, type BannerEntry, type PrematchOutcome } from './types';
+
+type Hint = 'low' | 'medium' | 'high';
+
+export interface PlanMatchRef {
+  matchId: string;
+  date: string;
+  kickoff: string;
+  opponentName: string;
+  home: boolean;
+}
+
+export interface ChoreographyOption {
+  id: string;
+  kind: ChoreographyKind;
+  cost: number;
+  people: number;
+  prepDays: number;
+  readyBy: string;
+  authorization: Authorization;
+  illegal: boolean;
+  materials: { id: string; qty: number }[];
+  /** Failure risk hint and the factors behind it (0-1). */
+  risk: Hint;
+  staff: number;
+  readiness: number;
+  materialsCover: number;
+  authorized: number;
+  /** Expected IT points added by the choreography term. */
+  itGain: number;
+}
+
+export interface ChantOption {
+  id: string;
+  type: ChantType;
+  offensive: boolean;
+  difficulty: number;
+  energy: number;
+  /** 0-100. */
+  knowledge: number;
+  /** 1-based position in the setlist, null = not in it. */
+  position: number | null;
+}
+
+export interface CandidateRef {
+  id: string;
+  name: string;
+  flagWaving: number;
+  rhythm: number;
+  physique: number;
+  discipline: number;
+  /** Highest level among its roles. */
+  level: number;
+}
+
+export interface MatchdayPlanView {
+  /** Matches that can be planned (followed club, unplayed, within the horizon), soonest first. */
+  matches: PlanMatchRef[];
+  match: PlanMatchRef | null;
+  /** Why the plan cannot be edited, null = editable. */
+  lockedReason: 'locked' | 'noGroup' | 'tooFar' | null;
+  /** Which parts the protagonist may edit (balance matchday.access). */
+  access: Record<PlanPart, boolean>;
+  plan: {
+    choreographyId: string | null;
+    chantSetlist: string[];
+    banners: BannerEntry[];
+    assignments: Record<AssignmentRole, string[]>;
+    protest: ProtestType | null;
+    arrival: Arrival;
+  };
+  choreographies: ChoreographyOption[];
+  chants: ChantOption[];
+  candidates: CandidateRef[];
+  limits: {
+    setlist: number;
+    banners: number;
+    messageBanners: number;
+    bannerLength: number;
+    assignments: Record<AssignmentRole, number>;
+    needed: { flagWavers: number; stewards: number };
+  };
+  topics: { topic: BannerTopic; risk: Hint }[];
+  protests: ProtestType[];
+  arrivals: readonly Arrival[];
+  /** IT preview (0-100): without the plan and with it. */
+  it: { base: number; planned: number };
+  clubRelation: number;
+  groupHeat: number;
+  prematch: PrematchOutcome | null;
+}
+
+function matchRef(world: World, data: GameData, m: { id: string; date: string; kickoff: string; home: string; away: string }): PlanMatchRef {
+  const home = m.home === world.followedClubId;
+  return {
+    matchId: m.id,
+    date: m.date,
+    kickoff: m.kickoff,
+    opponentName: clubDef(data, home ? m.away : m.home).name,
+    home,
+  };
+}
+
+export function getMatchdayPlanView(world: World, data: GameData, matchId?: string): MatchdayPlanView {
+  const cfg = data.balance.matchday;
+  const found = [...allMatches(world)]
+    .filter(({ match: m }) => m.result === null && m.date >= world.date && isFollowedClub(world, m))
+    .map(({ match }) => match)
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1));
+  const horizon = found.filter((m) => daysBetween(world.date, m.date) <= cfg.plan.horizonDays);
+  const target = (matchId ? found.find((m) => m.id === matchId) : undefined) ?? horizon[0] ?? found[0];
+  const group = plannerGroup(world);
+  const ctx = { world, data };
+  const access = {
+    choreography: canEditPart(ctx, 'choreography'),
+    setlist: canEditPart(ctx, 'setlist'),
+    banners: canEditPart(ctx, 'banners'),
+    assignments: canEditPart(ctx, 'assignments'),
+    protest: canEditPart(ctx, 'protest'),
+  };
+  const plan = target ? world.matchdayPlans[target.id] : undefined;
+  const empty = {
+    choreographyId: null,
+    chantSetlist: [] as string[],
+    banners: [] as BannerEntry[],
+    assignments: { flagWavers: [], drummers: [], stewards: [] } as Record<AssignmentRole, string[]>,
+    protest: null,
+    arrival: 'normal' as Arrival,
+  };
+  const lockedReason: MatchdayPlanView['lockedReason'] = !target
+    ? 'tooFar'
+    : isPlanLocked(ctx, target.id)
+      ? 'locked'
+      : !group
+        ? 'noGroup'
+        : daysBetween(world.date, target.date) > cfg.plan.horizonDays
+          ? 'tooFar'
+          : null;
+
+  const side = target ? followedSideOf(world, target) : 'home';
+  const base = target ? baseSupportTerms(world, data, target, side) : null;
+  const present = base?.present ?? 0;
+  const choreographies: ChoreographyOption[] = [];
+  if (target) {
+    const probe = plan ?? {
+      ...empty,
+      matchId: target.id,
+      updatedOn: world.date,
+      choreographySetOn: null,
+      choreographyCustom: { design: null, colours: null, text: null },
+      travel: null,
+      prematch: null,
+      live: null,
+      settled: false,
+    };
+    for (const def of data.content.choreographies.choreographies) {
+      // Preparation counts from today for a choreography not chosen yet.
+      const asChosen = probe.choreographyId === def.id ? probe : { ...probe, choreographySetOn: world.date };
+      const o = choreographyOdds(world, data, target, asChosen, def, present);
+      choreographies.push({
+        id: def.id,
+        kind: def.kind,
+        cost: def.cost,
+        people: def.people,
+        prepDays: def.prepDays,
+        readyBy: readyBy(def, target.date),
+        authorization: def.authorization,
+        illegal: def.illegal,
+        materials: def.materials,
+        risk: o.hint,
+        staff: o.staff,
+        readiness: o.readiness,
+        materialsCover: o.materials,
+        authorized: o.pAuthorized,
+        itGain: Math.round(def.itImpact * o.expected * data.balance.support.weights.choreography * 10) / 10,
+      });
+    }
+  }
+  const setlist = plan?.chantSetlist ?? [];
+  const chants: ChantOption[] = data.content.chants.chants.map((c) => ({
+    id: c.id,
+    type: c.type,
+    offensive: c.category === 'offensive',
+    difficulty: c.difficulty,
+    energy: c.energy,
+    knowledge: Math.round(knowledgeOf(world, data, c.id)),
+    position: setlist.includes(c.id) ? setlist.indexOf(c.id) + 1 : null,
+  }));
+  const candidates: CandidateRef[] = (group?.memberIds ?? [])
+    .map((id) => world.members[id])
+    .filter((m) => m !== undefined)
+    .map((m) => ({
+      id: m.id,
+      name: fullName(m),
+      flagWaving: m.attributes.flagWaving,
+      rhythm: m.attributes.rhythm,
+      physique: m.attributes.physique,
+      discipline: m.attributes.discipline,
+      level: memberLevel(data, m),
+    }))
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
+  let it = { base: 0, planned: 0 };
+  if (target) {
+    const sup = data.balance.support;
+    const planned = supportTermsFor(world, data, target, side);
+    it = {
+      base: computeSupportIndex(sup, { ...planned, choreography: 0, coordination: base?.coordination ?? 0, presence: base?.presence ?? 0 }),
+      planned: computeSupportIndex(sup, planned),
+    };
+  }
+
+  return {
+    matches: horizon.map((m) => matchRef(world, data, m)),
+    match: target ? matchRef(world, data, target) : null,
+    lockedReason,
+    access,
+    plan: plan
+      ? {
+          choreographyId: plan.choreographyId,
+          chantSetlist: plan.chantSetlist,
+          banners: plan.banners,
+          assignments: plan.assignments,
+          protest: plan.protest,
+          arrival: plan.arrival,
+        }
+      : empty,
+    choreographies,
+    chants,
+    candidates,
+    limits: {
+      setlist: cfg.plan.maxSetlist,
+      banners: cfg.plan.maxBanners,
+      messageBanners: cfg.plan.maxMessageBanners,
+      bannerLength: cfg.plan.bannerMaxLength,
+      assignments: cfg.plan.assignmentLimits,
+      needed: cfg.plan.assignmentNeeded,
+    },
+    topics: BANNER_TOPICS.map((topic) => ({ topic, risk: bannerRiskHint(data, topic) })),
+    protests: [...PROTEST_TYPES],
+    arrivals: ARRIVALS,
+    it,
+    clubRelation: group ? Math.round(clubRelation(world, group.id)) : 0,
+    groupHeat: group ? Math.round(group.stats.heat) : 0,
+    prematch: plan?.prematch ?? null,
+  };
+}
+
+/* --------------------------------------------------------------------- panel */
+
+export interface PanelActionView {
+  action: PanelAction;
+  energy: number;
+  /** Minutes before it can be used again (0 = ready). */
+  cooldown: number;
+  /** i18n error key if it cannot be used now, else null. */
+  blocked: string | null;
+  risk: Hint;
+}
+
+export interface CurvaPanelView {
+  /** False when there is no live match or the panel is not available for it (old save, no plan group). */
+  available: boolean;
+  /** Protagonist level too low (balance matchday.access.panel). */
+  forbidden: boolean;
+  side: 'home' | 'away';
+  energy: number;
+  level: number;
+  /** 0-100. */
+  tension: number;
+  actions: PanelActionView[];
+  /** Chants: setlist first (in order), then the rest of the library. */
+  chants: (ChantOption & { next: boolean; /** i18n error key if this chant cannot be launched now. */ blocked: string | null })[];
+  rivalChantActive: boolean;
+  choreography: { id: string; launched: boolean; failed: boolean } | null;
+  topics: { topic: BannerTopic; risk: Hint }[];
+  /** Counters for the summary strip. */
+  used: { pyro: number; protestPoints: number };
+  /** Max characters of an improvised banner. */
+  bannerLength: number;
+}
+
+export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView {
+  const cfg = data.balance.matchday;
+  const s = world.liveMatch;
+  const p = s?.panel;
+  const forbidden = memberLevel(data, world.members[world.protagonistId] ?? { roles: [] }) < cfg.access.panel;
+  if (!s || !p) {
+    return {
+      available: false,
+      forbidden,
+      side: 'home',
+      energy: 0,
+      level: 0,
+      tension: 0,
+      actions: [],
+      chants: [],
+      rivalChantActive: false,
+      choreography: null,
+      topics: [],
+      used: { pyro: 0, protestPoints: 0 },
+      bannerLength: cfg.plan.bannerMaxLength,
+    };
+  }
+  const own = s[p.side].curva;
+  const actions: PanelActionView[] = PANEL_ACTIONS.map((action) => {
+    const a = cfg.panel.actions[action];
+    const cd = Math.max(0, (p.cooldowns[action] ?? 0) - s.minutesPlayed);
+    const energy =
+      action === 'chant'
+        ? (chantDef(data, p.setup.setlist[p.setlistIndex % Math.max(1, p.setup.setlist.length)] ?? '')?.energy ?? a.energy)
+        : a.energy;
+    return {
+      action,
+      energy,
+      cooldown: cd,
+      blocked: actionBlock(cfg, s, action, energy),
+      risk: cfg.panel.actionRisk[action],
+    };
+  });
+  const nextId = p.setup.setlist.length > 0 ? p.setup.setlist[p.setlistIndex % p.setup.setlist.length] : null;
+  const inList = new Set(p.setup.setlist);
+  const options = data.content.chants.chants.map((c) => ({
+    id: c.id,
+    type: c.type,
+    offensive: c.category === 'offensive',
+    difficulty: c.difficulty,
+    energy: c.energy,
+    knowledge: Math.round(knowledgeOf(world, data, c.id)),
+    position: inList.has(c.id) ? p.setup.setlist.indexOf(c.id) + 1 : null,
+    next: c.id === nextId,
+    blocked: actionBlock(cfg, s, 'chant', c.energy),
+  }));
+  options.sort((a, b) => (a.position ?? 999) - (b.position ?? 999));
+  return {
+    available: true,
+    forbidden,
+    side: p.side,
+    energy: Math.round(own.energy),
+    level: Math.round(own.level),
+    tension: Math.round(p.tension),
+    actions,
+    chants: options,
+    rivalChantActive: p.rivalChantUntil !== null && p.rivalChantUntil >= s.minutesPlayed && !p.answered,
+    choreography: p.setup.choreographyId
+      ? { id: p.setup.choreographyId, launched: p.choreographyLaunched, failed: p.setup.choreographyStrength <= 0 }
+      : null,
+    topics: BANNER_TOPICS.map((topic) => ({ topic, risk: bannerRiskHint(data, topic) })),
+    used: { pyro: p.summary.pyroUsed, protestPoints: p.summary.protestPoints },
+    bannerLength: cfg.plan.bannerMaxLength,
+  };
+}

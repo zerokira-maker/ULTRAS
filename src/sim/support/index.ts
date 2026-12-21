@@ -10,7 +10,7 @@
  *   presence      expected headcount / reference (tier; away sector = reference * awayReferenceShare)
  *   vocal         (mean(Voice, Stamina) of the present - 1) / 19
  *   coordination  chant leader (Leadership, Voice) and drummers (Rhythm, count)
- *   choreography  M4b (match plan), 0 for now
+ *   choreography  match plan (planModifiers: choreography.ts), 0 without a plan
  *   morale        mean morale of the present / 100
  *   weather       signed IT points, M8 (weather system), 0 for now
  *   moment        signed IT points, live only (sim/support/barometer.ts)
@@ -27,6 +27,9 @@ import type { SupportInput } from '@/sim/football/matchEngine';
 import { tierOfClub } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { isInjured } from '@/sim/members/people';
+import { drummerBonus, setlistBonus } from './chants';
+import { choreographyTerm } from './choreography';
+import { followedSideOf, isFollowedClub } from './planBase';
 import type { Member } from '@/sim/members/types';
 import type { Group } from '@/sim/group/types';
 
@@ -212,30 +215,52 @@ function aggregateTerms(
 }
 
 /**
- * Pre-match modifiers of the followed curva that come from other systems.
- * M4b: choreography of the match plan (0-1, quality * success). M8: weather (IT points).
+ * Pre-match modifiers of the followed curva that come from other systems:
+ *   choreography  match plan (sealed result at kick-off, else the expectation), 0-1 (choreography.ts)
+ *   coordination  base + setlist bonus (chants.ts)
+ *   presence      minus the gate delay penalty once sealed (matchday.ts)
+ *   weather       IT points, M8 (weather system), 0 for now
+ * Pure: reads the plan, never draws RNG. Other curve and matches without a plan: choreography 0.
  */
 export function planModifiers(
-  _world: World,
-  _data: GameData,
-  _match: Match,
-  _side: CurvaSide,
-): Pick<SupportTerms, 'choreography' | 'weather'> {
-  return { choreography: 0, weather: 0 };
+  world: World,
+  data: GameData,
+  match: Match,
+  side: CurvaSide,
+  base: SupportTerms,
+): Pick<SupportTerms, 'choreography' | 'weather' | 'coordination' | 'presence'> {
+  const none = { choreography: 0, weather: 0, coordination: base.coordination, presence: base.presence };
+  // Optional chaining: old saves replay matches in migrations before the v6 field exists.
+  const plan = world.matchdayPlans?.[match.id];
+  if (!plan || side !== followedSideOf(world, match) || !isFollowedClub(world, match)) return none;
+  const mod = data.balance.matchday;
+  const bonus = setlistBonus(world, data, plan.prematch ? plan.prematch.setlist : plan.chantSetlist);
+  const delay =
+    plan.prematch?.delayed === true ? mod.gate.delayPenalty / Math.max(1, data.balance.support.weights.presence) : 0;
+  return {
+    choreography: choreographyTerm(world, data, match, plan, base.present),
+    weather: 0,
+    coordination: clamp(base.coordination + bonus + drummerBonus(world, data, plan), 0, 1),
+    presence: clamp(base.presence - delay, 0, 1),
+  };
 }
 
-/** IT terms of one curva for a match (moment = 0: pre-match). */
-export function supportTermsFor(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
+/** IT terms of one curva before the match plan (moment = 0). */
+export function baseSupportTerms(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
   const clubId = side === 'home' ? match.home : match.away;
   const travelling = match.neutral || side === 'away';
   const turnout = turnoutFor(data, match, side);
   const reference = referenceFor(world, data, clubId, travelling);
   const groups = detailedGroups(world, clubId);
-  const terms =
-    groups.length > 0
-      ? detailedTerms(world, data, groups, match.date, turnout, reference)
-      : aggregateTerms(world, data, clubId, turnout, reference);
-  return { ...terms, ...planModifiers(world, data, match, side) };
+  return groups.length > 0
+    ? detailedTerms(world, data, groups, match.date, turnout, reference)
+    : aggregateTerms(world, data, clubId, turnout, reference);
+}
+
+/** IT terms of one curva for a match (moment = 0: pre-match). */
+export function supportTermsFor(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
+  const terms = baseSupportTerms(world, data, match, side);
+  return { ...terms, ...planModifiers(world, data, match, side, terms) };
 }
 
 /** Pre-match IT of both curve. */

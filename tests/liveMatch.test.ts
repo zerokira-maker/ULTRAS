@@ -338,7 +338,7 @@ describe('save v4 -> v5', () => {
     delete w.liveMatch;
     delete w.matchReports;
     const file = parseSaveFile({ format: 'ultras-save', version: 4, world: w });
-    expect(CURRENT_SAVE_VERSION).toBe(5);
+    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(5);
     expect(file.world.liveMatch).toBeNull();
     expect(file.world.matchReports).toEqual([]);
     // The migrated save plays on.

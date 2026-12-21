@@ -16,8 +16,8 @@
  * emitted. If the day ends with a live match still running, the football system
  * finishes it (day.ts finishPendingLiveMatch). Read it with liveViews.ts.
  *
- * M4b (curva panel): add commands here that call nudgeCurva() (sim/support/barometer.ts)
- * on world.liveMatch.home/away.curva before advancing.
+ * Curva panel (M4b): the curvaAction command lives in sim/support/commands.ts (it calls
+ * performPanelAction on world.liveMatch.panel); events are curvaAction / curvaIncident.
  */
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';

@@ -480,6 +480,250 @@
           "max": 380
         }
       ]
+    },
+    {
+      "id": "msg-matchday-material-list",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-steward-notice",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 28,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-setlist-reminder",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 2
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-early-gate",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-after-win",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "win"
+          ],
+          "withinDays": 0
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-after-loss",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "loss"
+          ],
+          "withinDays": 0
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-after-draw",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "draw"
+          ],
+          "withinDays": 0
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-material-return",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-photos",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.played",
+          "set": true
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-club-notice",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-tension-note",
+      "phase": "evening",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 10,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.tension",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-sanction-talk",
+      "phase": "evening",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "mday.sanctioned",
+          "set": true
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-next-opponent",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-leader-briefing",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 28,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "id": "msg-matchday-tickets-ready",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 21,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "seasonTicket",
+          "value": false
+        }
+      ]
     }
   ]
 }

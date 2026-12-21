@@ -120,6 +120,46 @@
         "title": "End of season assembly",
         "body": "{group} held its assembly. {leader} leads the group."
       }
+    },
+    "matchday": {
+      "choreography": {
+        "success": {
+          "title": "Choreography came off",
+          "body": "The choreography “{choreography}” went well: the {club} curva looked great and the group comes out stronger."
+        },
+        "partial": {
+          "title": "Choreography half done",
+          "body": "The choreography “{choreography}” only partly worked: some sectors fell behind, but the message was seen."
+        },
+        "failed": {
+          "title": "Choreography failed",
+          "body": "The choreography “{choreography}” failed: days of work ended badly and morale at the hub is low."
+        }
+      },
+      "sanction": {
+        "fine": {
+          "title": "Fine for the club",
+          "body": "After the match the sporting justice fined {club} {amount} euros for the behaviour of the curva. The club did not take it well."
+        },
+        "closure": {
+          "title": "Sector closed",
+          "body": "The sporting judge closed the {club} sector for {matches} match. The relation with the club suffers."
+        }
+      },
+      "clubReaction": {
+        "pleased": {
+          "title": "The club approves",
+          "body": "A positive signal from the {club} board after today’s match."
+        },
+        "angry": {
+          "title": "The club is annoyed",
+          "body": "The {club} board let it be known that it did not like what it saw in the curva today."
+        }
+      },
+      "questura": {
+        "title": "Police report",
+        "body": "The police reported the group after the {club} match: checks at the next games will be tighter."
+      }
     }
   },
   "interrupt": {
@@ -254,6 +294,44 @@
       "motionCooldown": "You have just put forward a motion.",
       "targetTooHigh": "You cannot do that to someone of your own rank or higher.",
       "nothingToDemote": "They have no role to take away."
+    },
+    "matchday": {
+      "plan": {
+        "notFound": "Match not found.",
+        "notFollowed": "You can only plan your own team’s matches.",
+        "alreadyPlayed": "The match has already been played.",
+        "locked": "The match has started: the plan can no longer be changed.",
+        "tooFar": "It is too early to plan this match.",
+        "noGroup": "You have no group to plan with.",
+        "forbidden": "With your role you cannot change this part.",
+        "unknownChoreography": "Unknown choreography.",
+        "unknownChant": "Unknown chant.",
+        "tooManyChants": "The setlist is already full.",
+        "duplicate": "Repeated item.",
+        "unknownMember": "Person not found in the group.",
+        "tooManyAssigned": "Too many people assigned to this task."
+      },
+      "banner": {
+        "empty": "Write the banner text.",
+        "tooLong": "The banner text is too long.",
+        "vulgar": "The text contains vulgar language: it would never be displayed.",
+        "insult": "The text contains insults: it would never be displayed.",
+        "discriminatory": "The text contains discriminatory language: it would never be displayed.",
+        "tooMany": "Too many banners in the plan.",
+        "tooManyMessages": "Too many banners with a message.",
+        "duplicateGroup": "The group banner is already in the plan."
+      },
+      "panel": {
+        "unavailable": "The curva panel is not available for this match.",
+        "notPlaying": "The curva can only act while the ball is in play.",
+        "cooldown": "Action just used: wait a few minutes.",
+        "noEnergy": "The curva does not have enough energy.",
+        "noChoreography": "There is no choreography to start.",
+        "alreadyLaunched": "The choreography has already been started.",
+        "nothingToAnswer": "No rival chant to answer.",
+        "noChant": "The setlist is empty: pick a chant from the library.",
+        "forbidden": "With your role you do not lead the curva."
+      }
     }
   },
   "common": {
@@ -284,7 +362,8 @@
     "members": "Members",
     "orgchart": "Org chart",
     "curva": "Curva",
-    "news": "News"
+    "news": "News",
+    "matchplan": "Match plan"
   },
   "start": {
     "subtitle": "Terrace management",
@@ -5127,6 +5206,451 @@
         "v1": "È passato un anno da quando hai iniziato ad andare in curva sul serio. Alcuni volti sono cambiati, altri no.",
         "v2": "Ricordi cos'era il {group} per te un anno fa? Meno di adesso, forse."
       }
+    },
+    "matchday-gathering": {
+      "title": "The gathering before the match",
+      "body": "The group meets at the usual spot. Someone is still missing and the march to the stadium should start any minute.",
+      "choice": {
+        "wait": "Wait for the latecomers",
+        "leave": "Leave with whoever is here",
+        "shortcut": "Cut through the side streets"
+      },
+      "outcome": {
+        "wait": {
+          "title": "Leaving together",
+          "body": "You wait. The group reaches the stadium compact, but late at the gates."
+        },
+        "shortcutBad": {
+          "title": "March noticed",
+          "body": "The shortcut passes a bar full of away fans. A few words too many, and the police follow the march closely."
+        }
+      }
+    },
+    "matchday-gate": {
+      "title": "Checks on the group’s material",
+      "body": "At the gates the stewards check every bag. With poles, drums and banners in tow, the queue crawls.",
+      "choice": {
+        "show": "Show everything and wait",
+        "argue": "Argue with the head of the checks",
+        "split": "Split the material and go in by groups"
+      },
+      "outcome": {
+        "argueOk": {
+          "title": "Through",
+          "body": "The head of the checks looks at the authorizations, nods and has a gate opened for the material."
+        },
+        "argueBad": {
+          "title": "Tougher checks",
+          "body": "The argument heats up. The stewards call the police and the checks get stricter for the whole group."
+        }
+      }
+    },
+    "matchday-outflow": {
+      "title": "The outflow",
+      "body": "Final whistle. Outside the gates the police have closed a couple of streets and the crowd crawls between the barriers.",
+      "choice": {
+        "withGroup": "Stay with the group until the cars",
+        "otherStreet": "Take a side street",
+        "linger": "Stay near the away sector gates"
+      },
+      "outcome": {
+        "lingerOk": {
+          "title": "No trouble",
+          "body": "You stay long enough to be seen. A few words are exchanged, then it all dissolves: some notice you did not move."
+        },
+        "lingerBad": {
+          "title": "Reported by the police",
+          "body": "Officers move you on and write down your details. You stay on their list."
+        }
+      }
+    },
+    "matchday-club-call": {
+      "title": "The club wants explanations",
+      "body": "The SLO calls you after the club’s sanction: the club wants to understand what happened in the curva and how to avoid a repeat.",
+      "choice": {
+        "explain": "Go to the meeting and explain",
+        "stayOut": "Let it go"
+      },
+      "outcome": {
+        "explainOk": {
+          "title": "A useful clarification",
+          "body": "The meeting is tense but ends with a handshake. The club understood the group’s position."
+        },
+        "explainBad": {
+          "title": "The meeting went badly",
+          "body": "The SLO expected something else: the meeting ends quickly and it is the talk of the hub for days."
+        }
+      }
+    },
+    "matchday-meeting-point-change": {
+      "title": "The meeting point has changed",
+      "body": "The police closed the square of the usual meeting point and the group was redirected to a side street, further from the stadium. Some did not get the word.",
+      "choice": {
+        "follow": "Go to the new spot",
+        "oldPlace": "Stay where you always meet",
+        "call": "Call the coordinator and pass the word on"
+      },
+      "outcome": {
+        "oldPlace": {
+          "title": "Scattered arrivals",
+          "body": "Those who stayed at the old spot join the march in bits. You reach the stadium late and in disorder."
+        },
+        "callOk": {
+          "title": "Word passed on",
+          "body": "A few calls, two messages, and almost the whole group meets at the right place. People notice."
+        },
+        "callBad": {
+          "title": "Nobody answers",
+          "body": "Time goes by and half the contacts do not answer. You set off without having put the group back together."
+        }
+      }
+    },
+    "matchday-march-escort": {
+      "title": "The escort and the route",
+      "body": "The march towards the stadium is accompanied by two lines of officers. The route they gave is longer than usual and cuts out the street the group has used for years.",
+      "choice": {
+        "keepRoute": "Follow the police route",
+        "ask": "Ask the officer in charge to change the route",
+        "dropBack": "Stay at the back and keep a low profile"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "The route changes",
+          "body": "The officer listens, checks the radio and grants the detour. At the head of the march someone gives you the credit."
+        },
+        "askBad": {
+          "title": "Request refused",
+          "body": "The answer is curt and voices rise. The march goes on, with the officers closer than necessary."
+        }
+      }
+    },
+    "matchday-pole-check": {
+      "title": "The poles are too long",
+      "body": "At the gates the stewards measure the flag poles and reject a couple: they are over the stadium regulation limit. The queue behind you grows.",
+      "choice": {
+        "leave": "Leave the poles outside",
+        "argue": "Contest the measurement",
+        "shorten": "Shorten the poles and pay for the repair"
+      },
+      "outcome": {
+        "argueOk": {
+          "title": "Measurement checked again",
+          "body": "The steward calls the supervisor, who measures again and lets them through. Nobody makes a fuss, but the material gets in."
+        },
+        "argueBad": {
+          "title": "Argument at the gates",
+          "body": "Voices rise and the stewards call for backup. The poles stay outside and the group is watched with suspicion."
+        }
+      }
+    },
+    "matchday-ticket-shortage": {
+      "title": "Tickets are missing",
+      "body": "The block of tickets reserved for the group is smaller than expected: because of the headcount, four people are left out.",
+      "choice": {
+        "share": "Organise entry in shifts",
+        "club": "Ask the SLO for an extra block",
+        "buy": "Buy the missing tickets yourself"
+      },
+      "outcome": {
+        "clubOk": {
+          "title": "Extra tickets",
+          "body": "The SLO checks availability and frees about twenty seats in the sector. The whole group gets in."
+        },
+        "clubBad": {
+          "title": "No margin",
+          "body": "The SLO cannot add anything, the sector is already full. Those left outside blame whoever did the count."
+        }
+      }
+    },
+    "matchday-drum-stuck": {
+      "title": "The big drum is stuck",
+      "body": "The van with the big drum is stopped in traffic two kilometres from the stadium. {mate} says it will take at least half an hour.",
+      "choice": {
+        "wait": "Wait for the van at the meeting point",
+        "without": "Go in without the big drum",
+        "fetch": "Go and get it on foot"
+      },
+      "outcome": {
+        "fetchOk": {
+          "title": "Drum delivered in time",
+          "body": "A run along the avenues, the drum on your shoulder and you go in with the group. {mate} will remember it."
+        },
+        "fetchBad": {
+          "title": "Too far",
+          "body": "The traffic is worse than expected and the van reaches the gates when the march is already inside. Entry is slow."
+        }
+      }
+    },
+    "matchday-visiting-bus": {
+      "title": "The away bus",
+      "body": "Before the gates, a bus in {opponent} colours crosses the square between two police cars. Someone looks out of the window and makes a gesture.",
+      "choice": {
+        "ignore": "Let it pass",
+        "note": "Note the time and direction and move on",
+        "answer": "Answer from the pavement along with the others"
+      },
+      "outcome": {
+        "answerBad": {
+          "title": "Noticed by the police",
+          "body": "The group bunches up on the pavement and an officer notes who was there. At the gates the checks will be less courteous."
+        }
+      }
+    },
+    "matchday-slo-message": {
+      "title": "The SLO before the gates",
+      "body": "The SLO stops you just before the checks: the club saw the material for the message banner and wants to know what will be displayed.",
+      "choice": {
+        "comply": "Show the text and accept the corrections",
+        "negotiate": "Negotiate: show the text but change nothing",
+        "refuse": "Refuse and discuss it after the match"
+      },
+      "outcome": {
+        "negotiateOk": {
+          "title": "Text approved",
+          "body": "The SLO reads it, thinks for a moment and gives the go-ahead. It was not a given, and the group knows it."
+        },
+        "negotiateBad": {
+          "title": "No agreement",
+          "body": "The SLO wants two changes and says that otherwise the banner stays outside. The group grumbles."
+        }
+      }
+    },
+    "matchday-forbidden-offer": {
+      "title": "A proposal that is wrong",
+      "body": "{mate} takes you aside before the gates: says that to open the match some banned material could be brought into the sector, “to make a show”. No details, just the proposal.",
+      "choice": {
+        "refuse": "Refuse and close the subject",
+        "ignore": "Pretend you did not hear",
+        "report": "Tell whoever leads the group",
+        "join": "You are in"
+      },
+      "outcome": {
+        "ignoreBad": {
+          "title": "Someone heard",
+          "body": "You did not say yes, but you did not say no. A couple of people near you heard everything."
+        },
+        "joinBad": {
+          "title": "Noticed in advance",
+          "body": "The agreement does not stay secret: in the end your name goes around among those who watch the curva."
+        }
+      }
+    },
+    "matchday-newcomer-lost": {
+      "title": "A lost kid",
+      "body": "At the sector stairs a kid with a brand new scarf looks at the step numbers without knowing where to go. It is clearly his first time in the curva.",
+      "choice": {
+        "help": "Take him up and explain how it works",
+        "point": "Point him to the sector and move on",
+        "take": "Bring him with you near the drums"
+      }
+    },
+    "matchday-cold-queue": {
+      "title": "The queue in the cold",
+      "body": "At the gates the queue has not moved for twenty minutes. It is cold, half the planned gates are open and someone starts pushing.",
+      "choice": {
+        "wait": "Wait for your turn",
+        "push": "Push with the others towards the gate",
+        "otherGate": "Look for another gate"
+      },
+      "outcome": {
+        "pushBad": {
+          "title": "Crush at the gates",
+          "body": "The pushing turns into a crush and the stewards close a gate. The police note who was in the front row."
+        }
+      }
+    },
+    "matchday-chant-rehearsal": {
+      "title": "Rehearsing the new chant",
+      "body": "Before the gates {leader} gathers about ten people: there is a new chant to try twice, otherwise nobody in the curva will follow it.",
+      "choice": {
+        "join": "Join in and learn the verses",
+        "listen": "Listen from a distance",
+        "friends": "Stay with your friends"
+      }
+    },
+    "matchday-win-celebration": {
+      "title": "After the win",
+      "body": "{club} won and outside the stadium nobody is in a hurry to go home. Some suggest the bar near the hub, others just want to put the material away.",
+      "choice": {
+        "bar": "Go to the bar with the group",
+        "home": "Go home, it was a good day",
+        "hub": "Stop by the hub to put the material away"
+      }
+    },
+    "matchday-loss-argument": {
+      "title": "After the defeat",
+      "body": "{club} lost and outside the gates {mate} lays into whoever chose the chant setlist. Voices rise and the group splits.",
+      "choice": {
+        "mediate": "Try to calm the argument",
+        "side": "Side with them",
+        "leave": "Walk away and let them vent"
+      },
+      "outcome": {
+        "mediateOk": {
+          "title": "The argument dies down",
+          "body": "You listen to both, lower the tone and bring the talk back to the match. Nobody changed their mind, but the shouting stops."
+        },
+        "mediateBad": {
+          "title": "Not enough",
+          "body": "You try to step in but nobody wants to listen. {mate} gives you a look and the group breaks up in pieces."
+        }
+      }
+    },
+    "matchday-id-check": {
+      "title": "Document check",
+      "body": "Away from the gates a patrol stops anyone with the group scarf and asks for documents. Your name is already on some list.",
+      "choice": {
+        "comply": "Show your documents without comment",
+        "ask": "Ask the reason for the check",
+        "refuse": "Refuse to show them"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Check explained",
+          "body": "The officer answers calmly: routine check after the match. It is over in two minutes and nothing more."
+        },
+        "askBad": {
+          "title": "Wrong tone",
+          "body": "The question is badly received and the officer drags the check out. You get an extra note on your record."
+        },
+        "refuse": {
+          "title": "Refusal on record",
+          "body": "More officers arrive and your refusal is put on record. Among those who saw it you earn respect, but also attention."
+        }
+      }
+    },
+    "matchday-questura-talk": {
+      "title": "The questura asks for a talk",
+      "body": "After the tension in the sector, an officer of the questura calls the group’s leaders for an informal talk. It is not a summons, but it looks exactly like one.",
+      "choice": {
+        "attend": "Go to the talk",
+        "sendOther": "Send another leader",
+        "ignore": "Do not answer"
+      },
+      "outcome": {
+        "attendOk": {
+          "title": "A useful talk",
+          "body": "The officer takes notes, but the atmosphere is calm. You leave feeling you cleared up more than you feared."
+        },
+        "attendBad": {
+          "title": "An uphill talk",
+          "body": "The questions are always the same and the answers are not enough. You leave certain you are being watched."
+        }
+      }
+    },
+    "matchday-banner-damaged": {
+      "title": "The torn banner",
+      "body": "In the crush of the outflow one of the group’s banners caught on a barrier and tore by a metre. It is not serious damage, but it has to be fixed before the next match.",
+      "choice": {
+        "repair": "Take it home and patch it yourself",
+        "replace": "Order a new banner from the treasury",
+        "leave": "Leave it in storage as it is"
+      }
+    },
+    "msg-matchday-material-list": {
+      "title": "Today’s material",
+      "body": {
+        "v1": "From the group: drums, poles and banners must be at the meeting point one hour before entry. {leader} checks the list personally.",
+        "v2": "Reminder for {club}-{opponent}: the material leaves the hub one hour before the march. Whoever is not there does not get a second round."
+      }
+    },
+    "msg-matchday-steward-notice": {
+      "title": "Notice from the stewards",
+      "body": {
+        "v1": "The club reminds that for {club}-{opponent} the checks at the gates will be slower: those with material must show up early.",
+        "v2": "Stadium notice: today the sector is entered with full checks. Better to arrive early."
+      }
+    },
+    "msg-matchday-setlist-reminder": {
+      "title": "Chant setlist",
+      "body": {
+        "v1": "{leader} reminds you to check the setlist: after the latest new chants, the sector needs a clear order.",
+        "v2": "Message from {leader}: today’s setlist is in the match plan. If you want to change something, this is your last chance."
+      }
+    },
+    "msg-matchday-early-gate": {
+      "title": "Gates open early",
+      "body": {
+        "v1": "For {club}-{opponent} the gates open two hours before kick-off. Anyone who wants a good spot in the curva should not wait.",
+        "v2": "Today the gates open early. In the sector they say latecomers find the stairs already full."
+      }
+    },
+    "msg-matchday-after-win": {
+      "title": "A good day",
+      "body": {
+        "v1": "{club} beat {opponent} and the sector left satisfied. At the hub they are already talking about the next match.",
+        "v2": "A win over {opponent}. During the outflow people were still singing and for once nobody was in a hurry to leave."
+      }
+    },
+    "msg-matchday-after-loss": {
+      "title": "A bad Sunday",
+      "body": {
+        "v1": "The defeat against {opponent} weighs heavy. The curva sang to the end, but at the exit nobody felt like talking.",
+        "v2": "{club} lost. In the group chats someone is already asking for an account of choices and setlists."
+      }
+    },
+    "msg-matchday-after-draw": {
+      "title": "A draw",
+      "body": {
+        "v1": "Against {opponent} it ended level. In the sector opinions are split: some talk of a lost chance, some of a useful point.",
+        "v2": "The draw with {opponent} leaves a bitter taste. The group did keep the rhythm until the end, though."
+      }
+    },
+    "msg-matchday-material-return": {
+      "title": "Material to bring back",
+      "body": {
+        "v1": "After the match the material has to go back to the hub and be checked: {leader} asks that nothing be left in the vans.",
+        "v2": "Reminder from the hub: poles, drums and banners come back tonight. Whoever has them in the car brings them by tomorrow."
+      }
+    },
+    "msg-matchday-photos": {
+      "title": "Photos of the curva",
+      "body": {
+        "v1": "The first photos of {club}-{opponent} from the sector are going around. From above the curva looks fuller than it felt from inside.",
+        "v2": "Someone uploaded the pictures of the match: you can see the scarves, the banners, and the back of the sector still on its feet."
+      }
+    },
+    "msg-matchday-club-notice": {
+      "title": "Notice from the club",
+      "body": {
+        "v1": "The club invites the groups to follow the indications at the gates for {club}-{opponent}. The tone is formal, but you can read between the lines.",
+        "v2": "Ahead of the match the club reminds the rules on material allowed in the sector. Nothing new, but worth reading again."
+      }
+    },
+    "msg-matchday-tension-note": {
+      "title": "Tension in the sector",
+      "body": {
+        "v1": "During {club}-{opponent} there was more tension than usual in the curva. At the hub they are trying to work out how it started and who was there.",
+        "v2": "The stewards followed the sector closely all through the match. For some, this story does not end tonight."
+      }
+    },
+    "msg-matchday-sanction-talk": {
+      "title": "The sanction is the talk of the hub",
+      "body": {
+        "v1": "News of the sanction on {club} reached the hub before anyone else. {leader} calls a small meeting.",
+        "v2": "After the sanction the group is divided: some blame a single episode, others the line held in the curva."
+      }
+    },
+    "msg-matchday-next-opponent": {
+      "title": "The next match",
+      "body": {
+        "v1": "In a few days there is the match against {opponent}. At the hub the setlist and the material for the match are already on the table.",
+        "v2": "The match against {opponent} is getting close. Whoever can is invited to the hub to prepare the sector."
+      }
+    },
+    "msg-matchday-leader-briefing": {
+      "title": "Instructions from {leader}",
+      "body": {
+        "v1": "{leader} sends a few lines: today we sing from the start, without waiting to see how the match goes.",
+        "v2": "Message from the group: for {club}-{opponent} {leader} asks for cohesion in the sector and respect for the stewards’ instructions."
+      }
+    },
+    "msg-matchday-tickets-ready": {
+      "title": "Tickets ready",
+      "body": {
+        "v1": "Those without a season ticket can pick up their ticket for {club}-{opponent} at the sales points until two hours before kick-off.",
+        "v2": "For today, sector tickets are still available. The queue is longer than usual."
+      }
     }
   },
   "newGame": {
@@ -6217,7 +6741,49 @@
         "v10": "In the rain the drums sound duller."
       }
     },
-    "anonymousFootballer": "a player"
+    "anonymousFootballer": "a player",
+    "curvaAction": {
+      "chant": {
+        "ok": {
+          "v1": "The chant leader raises the megaphone and “{chant}” starts: the curva answers.",
+          "v2": "“{chant}” starts from the whole sector."
+        }
+      },
+      "choreography": {
+        "ok": "The choreography opens in front of the stadium: the curva is a sight to see.",
+        "failed": "The choreography fails: pieces out of place, the design cannot be read."
+      },
+      "flags": {
+        "ok": "Flags rise over the heads, the curva is a wall of colours."
+      },
+      "clap": {
+        "ok": "Steady clapping from the sector, the drums keep the rhythm."
+      },
+      "silence": {
+        "ok": "The curva stops: a protest silence, the stands sound empty."
+      },
+      "protest": {
+        "ok": "The protest against the club starts from the curva."
+      },
+      "answer": {
+        "ok": "The curva answers the away sector with a louder chant."
+      },
+      "pyro": {
+        "ok": "Pyrotechnics are lit in the curva: smoke and light, the whole stadium looks.",
+        "failed": "The stewards stop the pyrotechnics right away."
+      },
+      "banner": {
+        "ok": "A banner appears in the curva, the message can be read from the pitch.",
+        "failed": "The stewards have the banner taken down before it can be read."
+      }
+    },
+    "curvaIncident": {
+      "tension": "Tension with the away sector: a few gestures, police move closer.",
+      "objects": "Objects fly from the curva towards the pitch: the referee looks at his assistant.",
+      "steward": "Stewards walk into the sector and stop someone near the stairs.",
+      "malaise": "Someone feels unwell on the steps: carried out, the chant slows down.",
+      "rivalChant": "A chant from the away sector covers the curva."
+    }
   },
   "news": {
     "win-home": {
@@ -6781,6 +7347,24 @@
           "v3": "The sending-off weighs on the outcome. In the sector there is a sense of one incident that changed everything."
         }
       }
+    },
+    "matchday": {
+      "choreography": {
+        "success": {
+          "title": "Fine choreography in the curva",
+          "body": "Applause for the {club} curva: the choreography “{choreography}” filled the eyes of the stadium."
+        }
+      },
+      "sanction": {
+        "fine": {
+          "title": "Fine for the curva",
+          "body": "The sporting judge fined {club} {amount} euros after the events in the curva."
+        },
+        "closure": {
+          "title": "Sector closed",
+          "body": "The sporting judge ordered the closure of the {club} curva sector for {matches} match."
+        }
+      }
     }
   },
   "faction": {
@@ -6821,6 +7405,336 @@
       "split": "Split",
       "switched": "Switched group",
       "dissolved": "Group dissolved"
+    }
+  },
+  "matchday": {
+    "title": "Match plan",
+    "noMatch": "There are no matches to prepare in the coming days.",
+    "matchSelect": "Match",
+    "locked": {
+      "locked": "The match has started: the plan can no longer be changed.",
+      "noGroup": "Without a group there is nothing to plan: visit a hub or get a membership card.",
+      "tooFar": "Too early: the plan is prepared in the last weeks before the match."
+    },
+    "previewTitle": "Forecast",
+    "preview": "Expected support index: {base} without a plan, {planned} with the current plan.",
+    "standing": "Relation with the club: {relation} · Heat on the group: {heat}",
+    "noAccess": "With your current role you cannot change this part.",
+    "openPlan": "Plan",
+    "openPlanFor": "Match plan against {opponent}",
+    "hint": {
+      "low": "low",
+      "medium": "medium",
+      "high": "high"
+    },
+    "authorization": {
+      "none": "no authorization needed",
+      "club": "club approval",
+      "questura": "police approval",
+      "both": "club and police"
+    },
+    "choreography": {
+      "title": "Choreography",
+      "none": "No choreography",
+      "facts": "{cost} · {people} people · {days} days of preparation · {auth} · +{gain} IT expected",
+      "risk": "Risk of failure: {risk}",
+      "illegal": "banned material"
+    },
+    "chantType": {
+      "support": "support",
+      "against": "against the opponents",
+      "protest": "protest",
+      "memory": "remembrance",
+      "historic": "historic"
+    },
+    "setlist": {
+      "title": "Chant setlist ({count}/{max})",
+      "up": "Move {chant} up",
+      "down": "Move {chant} down",
+      "upShort": "Up",
+      "downShort": "Down",
+      "library": "Library",
+      "facts": "{type} · {knowledge}% known · difficulty {difficulty} · energy {energy}",
+      "offensive": "sanctionable category"
+    },
+    "topic": {
+      "support": "Support",
+      "club": "Towards the club",
+      "rival": "Towards the rivals",
+      "tribute": "Remembrance",
+      "political": "Political"
+    },
+    "banners": {
+      "title": "Banners ({count}/{max})",
+      "group": "Group banner (pezza)",
+      "remove": "Remove",
+      "text": "Banner text (max {max} characters)",
+      "topic": "Topic",
+      "add": "Add banner"
+    },
+    "assignments": {
+      "title": "Assignments",
+      "flagWavers": "Flag wavers ({count}/{max})",
+      "flagWaversLabel": "Flag waver candidates",
+      "drummers": "Drummers ({count}/{max})",
+      "drummersLabel": "Drummer candidates",
+      "stewards": "Internal security ({count}/{max})",
+      "stewardsLabel": "Internal security candidates"
+    },
+    "protest": {
+      "title": "Protest",
+      "none": "None",
+      "silence": "Opening silence",
+      "strike": "Support strike",
+      "walkout": "Leave the stadium"
+    },
+    "arrival": {
+      "title": "Arrival plan",
+      "early": "Early",
+      "normal": "Normal",
+      "late": "Last minute"
+    },
+    "panel": {
+      "title": "Curva panel",
+      "status": "Energy {energy} · Barometer {level} · Tension {tension}",
+      "rivalChant": "The away sector is singing: you can answer.",
+      "action": {
+        "chant": "Start a chant",
+        "choreography": "Start the choreography",
+        "flags": "Flag display",
+        "clap": "Clapping",
+        "silence": "Protest silence",
+        "protest": "Protest",
+        "answer": "Answer the rival chants",
+        "pyro": "Pyrotechnics",
+        "banner": "Improvised banner"
+      },
+      "energyCost": "energy {value}",
+      "cooldown": "in {minutes}′",
+      "library": "More chants",
+      "knowledge": "{value}% known",
+      "bannerText": "Banner text",
+      "bannerSend": "Display",
+      "risk": "{risk} risk"
+    }
+  },
+  "chant": {
+    "never-alone": {
+      "name": "We are never alone",
+      "text": "We are never alone, we have been here forever: wherever the team plays, the curva is there."
+    },
+    "all-the-way": {
+      "name": "All the way",
+      "text": "All the way, to the last breath, for ninety minutes we sing and never look back."
+    },
+    "against-the-silence": {
+      "name": "Against the silence",
+      "text": "If you stay quiet we sing louder: this curva does not go out, this curva answers you."
+    },
+    "rival-category": {
+      "name": "Offensive chant (sanctionable category)"
+    },
+    "colours-on-the-chest": {
+      "name": "Colours on the chest",
+      "text": "We never take these colours off: we wear them in the curva, we wear them everywhere, with pride."
+    },
+    "every-sunday": {
+      "name": "Every Sunday",
+      "text": "Every Sunday, rain or shine, the gate opens and we are already here."
+    },
+    "voice-of-the-curva": {
+      "name": "The voice of the curva",
+      "text": "One single voice from one end of the sector to the other, and even those far away feel we speak for them."
+    },
+    "wherever-you-go": {
+      "name": "Wherever you go",
+      "text": "Wherever you go, my team, there is always someone waiting for you on their feet, scarf around the neck."
+    },
+    "hands-up": {
+      "name": "Hands up",
+      "text": "Hands up, all together, and the drum sets the rhythm: one beat, for as long as the match lasts."
+    },
+    "one-more-time": {
+      "name": "One more time",
+      "text": "One more time, one more push: time is short but we still have breath, and we put all of it here."
+    },
+    "the-whole-ninety": {
+      "name": "Ninety minutes",
+      "text": "On our feet from the first minute to the last, never sitting, never stopping: only the final whistle ends the song."
+    },
+    "stand-up-curva": {
+      "name": "On your feet, curva",
+      "text": "On your feet, curva, on your feet: whoever is sitting stand up, the team needs everyone today."
+    },
+    "city-and-shirt": {
+      "name": "The city and the shirt",
+      "text": "The city and the shirt, one thing only: whoever is born here knows it from childhood."
+    },
+    "heart-and-lungs": {
+      "name": "Heart and lungs",
+      "text": "Heart and lungs, all we have: if breath is not enough, we put in our heads."
+    },
+    "after-the-whistle": {
+      "name": "After the whistle",
+      "text": "After the whistle we keep singing, because the team goes back to the dressing room and has to hear us even there."
+    },
+    "scarves-high": {
+      "name": "Scarves to the sky",
+      "text": "Scarves to the sky, colours in the wind: look at us, we are all here, and even those without a voice sing."
+    },
+    "visitors-welcome": {
+      "name": "Welcome, guests",
+      "text": "Welcome to our house, make yourselves comfortable: your sector is small, but we sing for the whole stadium."
+    },
+    "count-the-seats": {
+      "name": "Count the seats",
+      "text": "Count your seats, we count the voices: at the end of the match we see who sang the most."
+    },
+    "we-are-home": {
+      "name": "We are at home here",
+      "text": "We are at home here and you can tell: we know every step, every corner has its own chant."
+    },
+    "empty-away-end": {
+      "name": "The away end",
+      "text": "Where is your chant? We looked for it all through the first half, maybe it stayed on the motorway."
+    },
+    "second-half-noise": {
+      "name": "The second-half noise",
+      "text": "In the second half the noise rises, and it is ours: we do not turn it down until we all go home."
+    },
+    "remember-the-road": {
+      "name": "Remember the road",
+      "text": "It is not the first time you come through here: remember the road, from us you always leave with your head full of noise."
+    },
+    "answer-us": {
+      "name": "Answer us",
+      "text": "Answer us, just once: where is the team you say you have been building for years going?"
+    },
+    "enough-promises": {
+      "name": "Enough promises",
+      "text": "Enough promises, we want facts: the shirt is not defended with press releases."
+    },
+    "wake-up-board": {
+      "name": "Wake up, board",
+      "text": "Wake up, board: the season goes by, the transfer window has closed and we are still here asking."
+    },
+    "play-for-the-shirt": {
+      "name": "Play for the shirt",
+      "text": "That shirt is heavy, and whoever wears it must earn it: play, run, or leave it to those who love it."
+    },
+    "the-curva-is-not-for-sale": {
+      "name": "The curva is not for sale",
+      "text": "The curva is not bought and not silenced: you can change the prices, but not the place where we stand."
+    },
+    "we-stay-outside": {
+      "name": "Outside the gates",
+      "text": "Outside the gates until you listen to us: we have the ticket, we no longer have the patience."
+    },
+    "for-those-who-are-gone": {
+      "name": "For those who are gone",
+      "text": "For those who are gone, and are here every Sunday just the same: a quiet song, because in the curva the place stays."
+    },
+    "an-empty-place": {
+      "name": "An empty place",
+      "text": "There is an empty place in the third row and nobody takes it: today we sing for him too."
+    },
+    "the-old-friend": {
+      "name": "The old friend",
+      "text": "He always sang the last chant, the one that never ended: today we finish it, for him."
+    },
+    "light-in-the-dark": {
+      "name": "A light in the dark",
+      "text": "A light in the dark, a name on our lips: nobody here forgets, and the curva sings more softly."
+    },
+    "founding-year": {
+      "name": "Founding year",
+      "text": "From that year to today, always in this sector: the banners change, the voice does not."
+    },
+    "the-banner-never-falls": {
+      "name": "The banner never falls",
+      "text": "The banner stays up, the banner never falls: whoever carries it today received it from whoever carried it yesterday."
+    },
+    "since-the-first-day": {
+      "name": "Since the first day",
+      "text": "Since the first day, with one drum and two flags: the history of this group is made of Sundays."
+    },
+    "the-old-corner": {
+      "name": "The old corner",
+      "text": "We all remember the old corner of the curva: it was narrow, dirty and ours, and today we carry it inside."
+    },
+    "group-hymn": {
+      "name": "The group hymn",
+      "text": "My group, always in the curva, in good times and bad: as long as we are here the song does not die."
+    },
+    "club-category": {
+      "name": "Offensive chant towards the club (sanctionable category)"
+    },
+    "derby-category": {
+      "name": "Offensive derby chant (sanctionable category)"
+    },
+    "discriminatory-category": {
+      "name": "Discriminatory chant (sanctionable category)"
+    }
+  },
+  "choreography": {
+    "scarf-wall": {
+      "name": "Scarf display",
+      "description": "The whole sector raises the scarf in the club colours during the opening chant."
+    },
+    "card-mosaic": {
+      "name": "Card mosaic",
+      "description": "Hundreds of coloured cards draw the group emblem across the back of the curva."
+    },
+    "big-flags": {
+      "name": "Big flags",
+      "description": "A row of big flags waves over the curva as the chant starts."
+    },
+    "multi-level-show": {
+      "name": "Multi-level show",
+      "description": "Tarp, cards and cloth work together on three levels, from the top tier to the front."
+    },
+    "mini-flags": {
+      "name": "Sea of small flags",
+      "description": "Hundreds of small flags in the club colours waved together on the opening chant: from the pitch it looks like a wave."
+    },
+    "sector-flags": {
+      "name": "Sector flags",
+      "description": "The sector splits into bands of colour and the flags rise in waves, from left to right."
+    },
+    "sector-tarp": {
+      "name": "Sector tarp",
+      "description": "A painted tarp covers the whole sector and drops from the top tier down to the first steps."
+    },
+    "anniversary-tarp": {
+      "name": "Anniversary tarp",
+      "description": "A tarp with the founding date and the group’s symbol, prepared for weeks at the hub."
+    },
+    "giant-banner": {
+      "name": "Giant banner",
+      "description": "A single banner as wide as the sector, unrolled from the top during the opening chant."
+    },
+    "tribute-banner": {
+      "name": "Tribute banner",
+      "description": "A banner for those who are gone, unrolled in silence while the curva lowers its voice."
+    },
+    "two-colour-mosaic": {
+      "name": "Two-colour mosaic",
+      "description": "Cards in the two club colours form a simple lettering, readable from the other side of the stadium."
+    },
+    "smoke-show": {
+      "name": "Coloured smoke",
+      "description": "A curtain of colour rises from the sector at the opening. Banned material: the risk of a sanction is high."
+    },
+    "material": {
+      "cards": "cards",
+      "flagpoles": "poles",
+      "cloth": "cloth",
+      "tarp": "tarp",
+      "small-flags": "small flags",
+      "paint": "paint",
+      "ropes": "ropes",
+      "banner-cloth": "banner cloth",
+      "smoke-units": "coloured smoke"
     }
   }
 }

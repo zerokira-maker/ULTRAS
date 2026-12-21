@@ -2,6 +2,14 @@ import type { z } from 'zod';
 import { balanceSchema, type Balance } from './schemas/balance';
 import { cupSize } from './schemas/footballBalance';
 import { groupsFileSchema, rolesFileSchema, type GroupsFile, type RolesFile } from './schemas/content';
+import {
+  bannerFilterFileSchema,
+  chantsFileSchema,
+  choreographiesFileSchema,
+  type BannerFilterFile,
+  type ChantsFile,
+  type ChoreographiesFile,
+} from './schemas/matchday';
 import { eventsFileSchema, type EventDef } from './schemas/events';
 import { tasksFileSchema, type TaskDef } from './schemas/tasks';
 import { buildTextCatalog, type TextCatalog } from './textCatalog';
@@ -32,6 +40,9 @@ export interface GameData {
   };
   content: {
     roles: RolesFile;
+    chants: ChantsFile;
+    choreographies: ChoreographiesFile;
+    bannerFilter: BannerFilterFile;
   };
   /** All events of src/data/events/*.json, in file then array order. */
   events: EventDef[];
@@ -153,9 +164,18 @@ export function loadGameData(raw: RawGameData): GameData {
     group: check('balance/group.json', balanceShape.group, raw.balance.group, issues),
     support: check('balance/support.json', balanceShape.support, raw.balance.support, issues),
     chronicle: check('balance/chronicle.json', balanceShape.chronicle, raw.balance.chronicle, issues),
+    matchday: check('balance/matchday.json', balanceShape.matchday, raw.balance.matchday, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
   const roles = check('content/roles.json', rolesFileSchema, raw.content.roles, issues);
+  const chants = check('content/chants.json', chantsFileSchema, raw.content.chants, issues);
+  const choreographies = check(
+    'content/choreographies.json',
+    choreographiesFileSchema,
+    raw.content.choreographies,
+    issues,
+  );
+  const bannerFilter = check('content/banner-filter.json', bannerFilterFileSchema, raw.content.bannerFilter, issues);
   const sortedFiles = (files: Record<string, unknown>) => Object.keys(files).sort();
   const events = sortedFiles(raw.events).flatMap(
     (file) => check(file, eventsFileSchema, raw.events[file], issues)?.events ?? [],
@@ -172,7 +192,7 @@ export function loadGameData(raw: RawGameData): GameData {
     balance,
     world: { leagues, clubs, groups },
     names: { it, foreign },
-    content: { roles },
+    content: { roles, chants, choreographies, bannerFilter },
     events,
     tasks,
     text: buildTextCatalog(raw.text.it),

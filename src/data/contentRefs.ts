@@ -149,5 +149,25 @@ export function contentTextKeys(data: GameData): string[] {
   for (const e of data.events) keys.push(...eventTextKeys(e));
   for (const t of data.tasks) keys.push(...taskTextKeys(t));
   for (const r of data.content.roles.roles) keys.push(`role.${r.id}.name`);
+  keys.push(...matchdayTextKeys(data));
+  return keys;
+}
+
+/**
+ * i18n keys of the matchday content (see schemas/matchday.ts): chant names and lyrics
+ * (offensive chants have a name only, never a text), choreography names, descriptions, materials.
+ */
+export function matchdayTextKeys(data: GameData): string[] {
+  const keys: string[] = [];
+  for (const c of data.content.chants.chants) {
+    keys.push(`chant.${c.id}.name`);
+    if (c.category === 'standard') keys.push(`chant.${c.id}.text`);
+  }
+  const materials = new Set<string>();
+  for (const c of data.content.choreographies.choreographies) {
+    keys.push(`choreography.${c.id}.name`, `choreography.${c.id}.description`);
+    for (const m of c.materials) materials.add(m.id);
+  }
+  for (const m of materials) keys.push(`choreography.material.${m}`);
   return keys;
 }

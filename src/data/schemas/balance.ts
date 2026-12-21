@@ -5,6 +5,7 @@ import { footballBalanceSchema } from './footballBalance';
 import { groupBalanceSchema } from './groupBalance';
 import { supportBalanceSchema } from './supportBalance';
 import { chronicleBalanceSchema } from './chronicleBalance';
+import { matchdayBalanceSchema } from './matchdayBalance';
 import {
   careerBalanceSchema,
   eventsBalanceSchema,
@@ -104,6 +105,7 @@ export const balanceSchema = z.object({
   group: groupBalanceSchema,
   support: supportBalanceSchema,
   chronicle: chronicleBalanceSchema,
+  matchday: matchdayBalanceSchema,
 });
 
 export type TimeBalance = z.infer<typeof timeBalanceSchema>;
@@ -114,6 +116,7 @@ export type { FootballBalance } from './footballBalance';
 export type { GroupBalance } from './groupBalance';
 export type { SupportBalance } from './supportBalance';
 export type { ChronicleBalance } from './chronicleBalance';
+export type { MatchdayBalance } from './matchdayBalance';
 export type {
   CareerBalance,
   EventsBalance,

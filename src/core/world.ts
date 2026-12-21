@@ -7,6 +7,7 @@
  * types in sim/football/types.ts). M2: people (members, protagonistId, groups;
  * sim/members, sim/group), news, flags, events (sim/events), textMemory (core/text).
  * M4a: liveMatch, matchReports (sim/football/liveTypes.ts).
+ * M4b: matchdayPlans, chantKnowledge (sim/support/types.ts).
  * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
@@ -25,6 +26,7 @@ import type { Member } from '@/sim/members/types';
 import type { Faction, Group } from '@/sim/group/types';
 import type { RelationEdge } from '@/sim/members/relations';
 import type { Fanbase } from '@/sim/curva/types';
+import type { MatchdayPlan } from '@/sim/support/types';
 import type { NewsItem } from '@/sim/media/news';
 import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
@@ -123,6 +125,10 @@ export interface World {
   liveMatch: LiveMatchState | null;
   /** Last followed-club match reports (events, tabellino), newest last (sim/football/report.ts). */
   matchReports: MatchReport[];
+  /** Match plan of the followed club per match id (sim/support/plan.ts), pruned after the match. */
+  matchdayPlans: Record<ID, MatchdayPlan>;
+  /** How well the curva knows each chant, 0-100 (sim/support/chants.ts); missing = chant.initialKnowledge. */
+  chantKnowledge: Record<ID, number>;
 }
 
 /** Choices made on the new game screen. Every field has a default (tests, old saves). */
@@ -184,6 +190,8 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     textMemory: {},
     liveMatch: null,
     matchReports: [],
+    matchdayPlans: {},
+    chantKnowledge: {},
   };
   generateFootballWorld(world, data, setup.followedClubId);
   generatePeopleWorld(world, data, setup.protagonist);
