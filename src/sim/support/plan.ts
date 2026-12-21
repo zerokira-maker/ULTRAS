@@ -72,7 +72,7 @@ export function protagonistLevel(ctx: Pick<SimContext, 'world' | 'data'>): numbe
   return memberLevel(ctx.data, getProtagonist(ctx.world));
 }
 
-export type PlanPart = 'choreography' | 'setlist' | 'banners' | 'assignments' | 'protest';
+export type PlanPart = 'choreography' | 'setlist' | 'banners' | 'assignments' | 'protest' | 'carried';
 
 export function canEditPart(ctx: Pick<SimContext, 'world' | 'data'>, part: PlanPart): boolean {
   return protagonistLevel(ctx) >= ctx.data.balance.matchday.access[part];

@@ -32,6 +32,11 @@ export function DecisionPanel({ message }: { message: InboxMessage }) {
   }
   return (
     <div data-testid="decision-choices">
+      {d.eventId.startsWith('clash.') && (
+        <p className={styles.notice} data-testid="clash-facts">
+          {t(`inboxExt.clashFacts.${d.eventId.slice('clash.'.length)}`, d.params)}
+        </p>
+      )}
       {d.expiresOn && <p className={styles.dim}>{t('inboxExt.expires', { date: formatDate(d.expiresOn, language, false) })}</p>}
       <ul className={styles.list}>
         {d.choices.map((c) => (

@@ -1,0 +1,592 @@
+{
+  "rivalries": [
+    {
+      "a": "lazium",
+      "b": "romula",
+      "type": "hatred",
+      "value": -88
+    },
+    {
+      "a": "intra-milano",
+      "b": "milano-rossonera",
+      "type": "rival",
+      "value": -55
+    },
+    {
+      "a": "iuventas",
+      "b": "taurino",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "genuense",
+      "b": "sampdorina",
+      "type": "rival",
+      "value": -58
+    },
+    {
+      "a": "neapolis",
+      "b": "romula",
+      "type": "hatred",
+      "value": -85
+    },
+    {
+      "a": "neapolis",
+      "b": "iuventas",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "neapolis",
+      "b": "salerna",
+      "type": "hatred",
+      "value": -90
+    },
+    {
+      "a": "neapolis",
+      "b": "avellina",
+      "type": "hatred",
+      "value": -75
+    },
+    {
+      "a": "neapolis",
+      "b": "casertina",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "neapolis",
+      "b": "giulianese",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "fiorentia",
+      "b": "iuventas",
+      "type": "hatred",
+      "value": -88
+    },
+    {
+      "a": "fiorentia",
+      "b": "pisana",
+      "type": "hatred",
+      "value": -85
+    },
+    {
+      "a": "fiorentia",
+      "b": "bolognia",
+      "type": "hatred",
+      "value": -75
+    },
+    {
+      "a": "fiorentia",
+      "b": "senese",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "fiorentia",
+      "b": "empolia",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "pisana",
+      "b": "livornese",
+      "type": "hatred",
+      "value": -90
+    },
+    {
+      "a": "pisana",
+      "b": "lucchesa",
+      "type": "rival",
+      "value": -55
+    },
+    {
+      "a": "pisana",
+      "b": "pontederese",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "pisana",
+      "b": "empolia",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "livornese",
+      "b": "lucchesa",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "livornese",
+      "b": "senese",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "aretina",
+      "b": "senese",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "aretina",
+      "b": "pistoiana",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "carrarina",
+      "b": "spetia",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "carrarina",
+      "b": "lucchesa",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "sampdorina",
+      "b": "spetia",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "bolognia",
+      "b": "modenese",
+      "type": "rival",
+      "value": -55
+    },
+    {
+      "a": "modenese",
+      "b": "reggiano",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "modenese",
+      "b": "parmense",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "modenese",
+      "b": "carpense",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "reggiano",
+      "b": "parmense",
+      "type": "hatred",
+      "value": -78
+    },
+    {
+      "a": "cesenate",
+      "b": "forlivese",
+      "type": "hatred",
+      "value": -75
+    },
+    {
+      "a": "cesenate",
+      "b": "arimino",
+      "type": "hatred",
+      "value": -72
+    },
+    {
+      "a": "arimino",
+      "b": "ravennate",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "vis-pisauro",
+      "b": "arimino",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "vis-pisauro",
+      "b": "anconitana",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "anconitana",
+      "b": "ascolana",
+      "type": "rival",
+      "value": -60
+    },
+    {
+      "a": "sanbenedettina",
+      "b": "ascolana",
+      "type": "hatred",
+      "value": -75
+    },
+    {
+      "a": "pinetana",
+      "b": "pescarese",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "perusia",
+      "b": "ternina",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "perusia",
+      "b": "eugubina",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "atalanda",
+      "b": "brixiano",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "atalanda",
+      "b": "milano-rossonera",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "atalanda",
+      "b": "intra-milano",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "brixiano",
+      "b": "cremonenze",
+      "type": "rival",
+      "value": -55
+    },
+    {
+      "a": "brixiano",
+      "b": "lumezzana",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "brixiano",
+      "b": "feralpina-salo",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "cremonenze",
+      "b": "pergolese",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "comasca",
+      "b": "lecchese",
+      "type": "rival",
+      "value": -60
+    },
+    {
+      "a": "comasca",
+      "b": "monzese",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "monzese",
+      "b": "lecchese",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "monzese",
+      "b": "giana-erminia",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "novarese",
+      "b": "pro-vercellese",
+      "type": "hatred",
+      "value": -75
+    },
+    {
+      "a": "novarese",
+      "b": "pro-patriae",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "vicentia",
+      "b": "ellas-verona",
+      "type": "hatred",
+      "value": -85
+    },
+    {
+      "a": "vicentia",
+      "b": "patavium",
+      "type": "hatred",
+      "value": -72
+    },
+    {
+      "a": "vicentia",
+      "b": "arzignana",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "patavium",
+      "b": "venetia",
+      "type": "rival",
+      "value": -55
+    },
+    {
+      "a": "patavium",
+      "b": "citadella",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "ellas-verona",
+      "b": "virtus-veronese",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "triestinia",
+      "b": "udinesa",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "udinesa",
+      "b": "venetia",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "tridentina",
+      "b": "alpenland-bolzano",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "catana",
+      "b": "messana",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "catana",
+      "b": "panormo",
+      "type": "hatred",
+      "value": -85
+    },
+    {
+      "a": "messana",
+      "b": "panormo",
+      "type": "hatred",
+      "value": -78
+    },
+    {
+      "a": "panormo",
+      "b": "drepana",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "cosentina",
+      "b": "catanzara",
+      "type": "hatred",
+      "value": -82
+    },
+    {
+      "a": "catanzara",
+      "b": "crotoniate",
+      "type": "hatred",
+      "value": -78
+    },
+    {
+      "a": "cosentina",
+      "b": "crotoniate",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "barri",
+      "b": "leccese",
+      "type": "hatred",
+      "value": -85
+    },
+    {
+      "a": "barri",
+      "b": "foggiana",
+      "type": "hatred",
+      "value": -78
+    },
+    {
+      "a": "foggiana",
+      "b": "leccese",
+      "type": "hatred",
+      "value": -70
+    },
+    {
+      "a": "leccese",
+      "b": "tarantina",
+      "type": "hatred",
+      "value": -75
+    },
+    {
+      "a": "leccese",
+      "b": "casaranese",
+      "type": "rival",
+      "value": -45
+    },
+    {
+      "a": "barri",
+      "b": "tarantina",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "barri",
+      "b": "altamurana",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "foggiana",
+      "b": "cerignolana",
+      "type": "rival",
+      "value": -55
+    },
+    {
+      "a": "foggiana",
+      "b": "tarantina",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "salerna",
+      "b": "avellina",
+      "type": "hatred",
+      "value": -85
+    },
+    {
+      "a": "salerna",
+      "b": "beneventana",
+      "type": "hatred",
+      "value": -80
+    },
+    {
+      "a": "avellina",
+      "b": "beneventana",
+      "type": "hatred",
+      "value": -82
+    },
+    {
+      "a": "salerna",
+      "b": "cavense",
+      "type": "hatred",
+      "value": -72
+    },
+    {
+      "a": "cavense",
+      "b": "surrentina",
+      "type": "rival",
+      "value": -40
+    },
+    {
+      "a": "iuve-stabiae",
+      "b": "surrentina",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "casertina",
+      "b": "beneventana",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "potentina",
+      "b": "picernese",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "calliari",
+      "b": "turres",
+      "type": "rival",
+      "value": -50
+    },
+    {
+      "a": "genuense",
+      "b": "neapolis",
+      "type": "twinned",
+      "value": 85
+    },
+    {
+      "a": "genuense",
+      "b": "atalanda",
+      "type": "twinned",
+      "value": 80
+    },
+    {
+      "a": "ellas-verona",
+      "b": "brixiano",
+      "type": "twinned",
+      "value": 85
+    },
+    {
+      "a": "lazium",
+      "b": "triestinia",
+      "type": "friendly",
+      "value": 55
+    },
+    {
+      "a": "intra-milano",
+      "b": "lazium",
+      "type": "friendly",
+      "value": 50
+    },
+    {
+      "a": "milano-rossonera",
+      "b": "genuense",
+      "type": "friendly",
+      "value": 50
+    },
+    {
+      "a": "fiorentia",
+      "b": "genuense",
+      "type": "friendly",
+      "value": 45
+    },
+    {
+      "a": "catana",
+      "b": "neapolis",
+      "type": "friendly",
+      "value": 52
+    },
+    {
+      "a": "cremonenze",
+      "b": "atalanda",
+      "type": "friendly",
+      "value": 45
+    },
+    {
+      "a": "lecchese",
+      "b": "atalanda",
+      "type": "friendly",
+      "value": 40
+    }
+  ]
+}

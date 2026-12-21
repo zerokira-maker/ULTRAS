@@ -1,0 +1,67 @@
+{
+  "power": {
+    "weights": { "physicality": 0.4, "courage": 0.25, "cohesion": 0.2, "organization": 0.15 },
+    "exponent": 0.8,
+    "morale": { "min": 0.8, "max": 1.2 },
+    "terrain": { "home": 1.08, "away": 0.94, "neutral": 1 },
+    "surprise": { "ambush": 1.3, "caughtOff": 0.85 },
+    "items": { "perImpact": 0.6, "cap": 0.3, "opponent": 1.05 },
+    "baseAttribute": 10,
+    "selection": { "byScore": 0.5 }
+  },
+  "resolution": {
+    "slope": 2.0,
+    "noiseSd": 0.9,
+    "bands": { "decisiveWin": 0.85, "win": 0.6, "draw": 0.4, "defeat": 0.15 }
+  },
+  "police": { "escort": 0.25, "heatWeight": 0.15, "ambush": -0.08, "max": 0.85 },
+  "places": {
+    "station": { "turnout": 0.45, "opponentTurnout": 0.5, "police": 0.35, "avoid": 0.5 },
+    "serviceArea": { "turnout": 0.3, "opponentTurnout": 0.3, "police": 0.15, "avoid": 0.7 },
+    "march": { "turnout": 0.7, "opponentTurnout": 0.4, "police": 0.45, "avoid": 0.4 },
+    "prematch": { "turnout": 0.4, "opponentTurnout": 0.4, "police": 0.4, "avoid": 0.55 },
+    "outflow": { "turnout": 0.5, "opponentTurnout": 0.5, "police": 0.5, "avoid": 0.6 },
+    "city": { "turnout": 0.2, "opponentTurnout": 0.2, "police": 0.2, "avoid": 0.6 }
+  },
+  "opponent": {
+    "awayShare": 0.3,
+    "ownAwayShare": 0.4,
+    "fallbackNumbers": 40,
+    "attrMin": 6,
+    "attrMax": 15,
+    "strengthWeight": 0.05,
+    "trackShare": 0.5,
+    "morale": 1
+  },
+  "choices": {
+    "avoidEscortBonus": 0.2,
+    "negotiate": { "difficulty": 12, "slope": 0.3, "rivalryWeight": 0.02 },
+    "curvaShare": 0.15,
+    "curvaMinRelation": 20,
+    "ambushHeat": 6
+  },
+  "ai": { "confrontRatio": 1.15, "avoidRatio": 0.7, "aggressionWeight": 0.03, "keepLoot": 0.5, "negotiateChance": 0.5 },
+  "decision": { "groupLevel": 4, "lootLevel": 0, "expiryDays": 1, "hintMedium": 0.35, "hintHigh": 0.6 },
+  "outcomes": {
+    "decisiveWin": { "respect": 8, "reputation": 6, "publicImage": -6, "cohesion": 4, "morale": 8, "groupHeat": 10, "memberHeat": 8, "injury": 0.05, "stop": 0.05, "arrest": 0.02, "loot": 0.7, "materialLoss": 0, "pezzaLoss": 0, "pezzaCapture": 0.12, "rivalry": 1, "incident": 0.5 },
+    "win": { "respect": 5, "reputation": 3, "publicImage": -5, "cohesion": 2, "morale": 5, "groupHeat": 8, "memberHeat": 6, "injury": 0.08, "stop": 0.05, "arrest": 0.02, "loot": 0.4, "materialLoss": 0.05, "pezzaLoss": 0, "pezzaCapture": 0.02, "rivalry": 0.8, "incident": 0.4 },
+    "draw": { "respect": 1, "reputation": 0, "publicImage": -5, "cohesion": 0, "morale": 0, "groupHeat": 7, "memberHeat": 5, "injury": 0.12, "stop": 0.06, "arrest": 0.02, "loot": 0.1, "materialLoss": 0.1, "pezzaLoss": 0.01, "pezzaCapture": 0, "rivalry": 0.6, "incident": 0.4 },
+    "defeat": { "respect": -5, "reputation": -4, "publicImage": -5, "cohesion": -3, "morale": -6, "groupHeat": 7, "memberHeat": 5, "injury": 0.2, "stop": 0.05, "arrest": 0.02, "loot": 0, "materialLoss": 0.4, "pezzaLoss": 0.08, "pezzaCapture": 0, "rivalry": 0.8, "incident": 0.4 },
+    "flight": { "respect": -9, "reputation": -7, "publicImage": -3, "cohesion": -6, "morale": -10, "groupHeat": 5, "memberHeat": 4, "injury": 0.15, "stop": 0.03, "arrest": 0.01, "loot": 0, "materialLoss": 0.7, "pezzaLoss": 0.25, "pezzaCapture": 0, "rivalry": 0.6, "incident": 0.3 },
+    "police": { "respect": 1, "reputation": 0, "publicImage": -8, "cohesion": 0, "morale": -2, "groupHeat": 15, "memberHeat": 10, "injury": 0.06, "stop": 0.25, "arrest": 0.1, "loot": 0, "materialLoss": 0.15, "pezzaLoss": 0, "pezzaCapture": 0, "rivalry": 0.4, "incident": 1 },
+    "avoided": { "respect": -1, "reputation": 0, "publicImage": 1, "cohesion": 0, "morale": -1, "groupHeat": 0, "memberHeat": 0, "injury": 0, "stop": 0, "arrest": 0, "loot": 0, "materialLoss": 0, "pezzaLoss": 0, "pezzaCapture": 0, "rivalry": 0, "incident": 0 },
+    "withdrawn": { "respect": -4, "reputation": -3, "publicImage": 1, "cohesion": -2, "morale": -4, "groupHeat": 0, "memberHeat": 0, "injury": 0, "stop": 0, "arrest": 0, "loot": 0, "materialLoss": 0, "pezzaLoss": 0, "pezzaCapture": 0, "rivalry": 0, "incident": 0 },
+    "negotiated": { "respect": 0, "reputation": 1, "publicImage": 2, "cohesion": 0, "morale": 0, "groupHeat": 0, "memberHeat": 0, "injury": 0, "stop": 0, "arrest": 0, "loot": 0, "materialLoss": 0, "pezzaLoss": 0, "pezzaCapture": 0, "rivalry": 0, "incident": 0 }
+  },
+  "stances": {
+    "front": { "injury": 1.8, "arrest": 1.6, "respect": 4, "relation": 3 },
+    "rear": { "injury": 0.7, "arrest": 0.8, "respect": 0, "relation": 0 },
+    "protect": { "injury": 1.3, "arrest": 1.1, "respect": 2, "relation": 1 },
+    "flee": { "injury": 0.3, "arrest": 0.5, "respect": -8, "relation": -4 }
+  },
+  "protectBonus": 6,
+  "injuryDays": { "min": 3, "max": 45 },
+  "loot": { "minQuantity": 1, "maxQuantity": 4 },
+  "pezza": { "respect": -30, "reputation": -20, "cohesion": -25, "morale": -25, "captureRespect": 12, "captureReputation": 15 },
+  "maxHistory": 30
+}

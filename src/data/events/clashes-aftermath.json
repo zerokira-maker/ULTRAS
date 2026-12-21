@@ -1,0 +1,708 @@
+{
+  "events": [
+    {
+      "id": "cl-found-material",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "discard",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-found-material.outcome.discard"
+            }
+          ]
+        },
+        {
+          "id": "keepSome",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "item",
+              "itemType": "smoke",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.cl-found-material.outcome.keepSome"
+            }
+          ]
+        },
+        {
+          "id": "keepAll",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "item",
+              "itemType": "smoke",
+              "delta": 2
+            },
+            {
+              "type": "item",
+              "itemType": "firecracker",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-found-material.outcome.keepAll"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "discard"
+    },
+    {
+      "id": "cl-pezza-lost",
+      "weight": 20,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "pezza",
+          "state": "lost"
+        },
+        {
+          "type": "flag",
+          "key": "clash.pezzaLost",
+          "set": true
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "allowEarly": true,
+      "choices": [
+        {
+          "id": "blame",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -3
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 6
+            },
+            {
+              "type": "flag",
+              "key": "clash.pezzaLost",
+              "op": "clear",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-pezza-lost.outcome.blame"
+            }
+          ]
+        },
+        {
+          "id": "oath",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "flag",
+              "key": "pezza.oath",
+              "op": "set",
+              "value": 1
+            },
+            {
+              "type": "flag",
+              "key": "clash.pezzaLost",
+              "op": "clear",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-pezza-lost.outcome.oath"
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "flag",
+              "key": "clash.pezzaLost",
+              "op": "clear",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-pezza-lost.outcome.silence"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silence"
+    },
+    {
+      "id": "cl-hurt-friend",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact"
+        }
+      },
+      "choices": [
+        {
+          "id": "visit",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-hurt-friend.outcome.visit"
+            }
+          ]
+        },
+        {
+          "id": "phone",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "charisma"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-hurt-friend.outcome.collectOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-hurt-friend.outcome.collectBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "phone"
+    },
+    {
+      "id": "cl-legal-fund",
+      "phase": "evening",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "give",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.cl-legal-fund.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "organize",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 120
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-legal-fund.outcome.orgOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "money",
+                  "delta": -10
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-legal-fund.outcome.orgBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "cl-revenge-talk",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "maxRelation": 40
+        }
+      },
+      "choices": [
+        {
+          "id": "support",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "rivalry",
+              "kind": "insult",
+              "scale": 0.5
+            }
+          ]
+        },
+        {
+          "id": "calm",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "charisma"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "hothead",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-revenge-talk.outcome.calmOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "hothead",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-revenge-talk.outcome.calmBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-revenge-talk.outcome.later"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "later"
+    },
+    {
+      "id": "cl-truce-message",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 50,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        },
+        {
+          "type": "level",
+          "min": 2
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "truce",
+              "scale": 1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-truce-message.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-truce-message.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "counter",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "rivalry",
+                  "kind": "truce",
+                  "scale": 1.5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-truce-message.outcome.counterOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.cl-truce-message.outcome.counterBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "cl-footage-id",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "clash.today",
+          "set": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "lawyer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -60
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.cl-footage-id.outcome.lawyer"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 60,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.cl-footage-id.outcome.waitOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 40,
+                  "effects": [
+                    {
+                      "type": "daspo",
+                      "gravity": 0.35
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.cl-footage-id.outcome.waitBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "away",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.cl-footage-id.outcome.away"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    }
+  ]
+}

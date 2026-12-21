@@ -10,6 +10,7 @@
  */
 import type { GameDate } from '@/core/date';
 import type { RngState } from '@/core/rng';
+import type { TripPlan } from '@/sim/trips/types';
 import type {
   BannerTopic,
   PanelAction,
@@ -64,6 +65,16 @@ export interface BannerOutcome {
   shown: boolean;
 }
 
+/** A carried stack after the gate check (sim/support/carried.ts). */
+export interface CarriedOutcome {
+  itemId: ID;
+  type: string;
+  /** Units brought (capped by the stock at kick-off). */
+  quantity: number;
+  /** Stopped at the gate: the units are lost. */
+  confiscated: boolean;
+}
+
 /** Sealed at kick-off (resolvePrematch). */
 export interface PrematchOutcome {
   choreography: ChoreographyOutcome | null;
@@ -72,6 +83,8 @@ export interface PrematchOutcome {
   delayed: boolean;
   /** Chants of the setlist, copied (the plan is locked from now on). */
   setlist: ID[];
+  /** M5: material brought to the match, after the gate check (sorted by item id). */
+  carried: CarriedOutcome[];
 }
 
 /** What the panel did during the match, kept after it ends. */
@@ -83,6 +96,8 @@ export interface LivePanelSummary {
   banners: { text: string; topic: BannerTopic; shown: boolean }[];
   protestPoints: number;
   pyroUsed: number;
+  /** M5: units of carried items used (item id -> units), removed from the stock at the settlement. */
+  itemsUsed: Record<ID, number>;
   /** Independent sanction risks (0-1 each) collected in the match. */
   sanctionRisks: number[];
   heat: number;
@@ -106,8 +121,10 @@ export interface MatchdayPlan {
   assignments: Record<AssignmentRole, ID[]>;
   protest: ProtestType | null;
   arrival: Arrival;
-  /** M5: travel plan. */
-  travel: null;
+  /** M5: material brought to the match (item id of the group stock -> units). setCarried command. */
+  carried: Record<ID, number>;
+  /** M5: away trip plan (sim/trips, Sonnet). null = no trip planned / home match. */
+  travel: TripPlan | null;
   prematch: PrematchOutcome | null;
   live: LivePanelSummary | null;
   /** Consequences applied (post-match). */
@@ -128,6 +145,17 @@ export interface PanelSetup {
   stewardCover: number;
   /** Gate delay: a start penalty. */
   delayed: boolean;
+  /** M5: carried items that passed the gate and can be used by the 'pyro' action, in order of use. */
+  items: PanelItem[];
+}
+
+/** A pyro-usable stack available to the live panel (copied stats: the stock may change later). */
+export interface PanelItem {
+  itemId: ID;
+  type: string;
+  quantity: number;
+  impact: number;
+  heatOnUse: number;
 }
 
 /** Live curva panel of the followed side (LiveMatchState.panel). */

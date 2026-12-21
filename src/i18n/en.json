@@ -1,4 +1,86 @@
 {
+  "clash": {
+    "place": {
+      "station": "at the station",
+      "serviceArea": "at a service area",
+      "march": "during the march",
+      "prematch": "before the match",
+      "outflow": "at the outflow",
+      "city": "in the city"
+    },
+    "choice": {
+      "confront": "Confront them",
+      "avoid": "Avoid the meeting",
+      "withdraw": "Pull back",
+      "negotiate": "Negotiate",
+      "reinforcements": "Call for reinforcements",
+      "ambush": "Set an ambush"
+    },
+    "stance": {
+      "front": "On the front line",
+      "rear": "In the rear",
+      "protect": "Protect a comrade",
+      "flee": "Run"
+    },
+    "loot": {
+      "keep": "Keep the material",
+      "discard": "Throw it away"
+    },
+    "resolution": {
+      "decisiveWin": "Clear win",
+      "win": "Win",
+      "draw": "Draw",
+      "defeat": "Defeat",
+      "flight": "Flight",
+      "police": "Police intervention",
+      "avoided": "Meeting avoided",
+      "withdrawn": "Withdrawal",
+      "negotiated": "Negotiation"
+    }
+  },
+  "item": {
+    "type": {
+      "flag": "Flag",
+      "drum": "Drum",
+      "megaphone": "Megaphone",
+      "section-banner": "Section banner",
+      "flare": "Flare",
+      "smoke": "Smoke",
+      "firecracker": "Firecracker"
+    },
+    "storage": {
+      "hq": "At the hub",
+      "home": "At home"
+    }
+  },
+  "rivalry": {
+    "type": {
+      "twinned": "Twinning",
+      "friendly": "Friendship",
+      "neutral": "Neutral",
+      "rival": "Rivalry",
+      "hatred": "Historic hatred"
+    },
+    "event": {
+      "clashWon": "Clash won",
+      "clashLost": "Clash lost",
+      "clashDraw": "Clash drawn",
+      "bannerStolen": "Pezza taken",
+      "favour": "Favour done",
+      "solidarity": "Solidarity",
+      "insult": "Insult",
+      "truce": "Truce"
+    }
+  },
+  "law": {
+    "case": {
+      "stop": "Stop",
+      "arrest": "Arrest",
+      "daspo": "DASPO",
+      "search": "Search",
+      "convocation": "Summons at the questura"
+    }
+  },
   "app": {
     "title": "ULTRAS",
     "newGame": "New game",
@@ -8,6 +90,154 @@
     "unread": "Unread messages: {count}"
   },
   "inbox": {
+    "clash": {
+      "decision": {
+        "group": {
+          "title": "Meeting with {opponent}",
+          "body": "{opponent} are in front of you, {place}. You are about {ownNumbers}, they are about {opponentNumbers}. The group waits for a decision."
+        },
+        "stance": {
+          "title": "Your place in the clash",
+          "body": "The group line: {choice}. You are about {ownNumbers}, they are {opponentNumbers}, {place}. It is up to you to decide where to stand."
+        },
+        "loot": {
+          "title": "The material taken from the others",
+          "body": "Among the spoils there are {items} pieces that should not be circulating. They can be kept in the inventory, with the risk that brings, or thrown away at once."
+        }
+      },
+      "result": {
+        "decisiveWin": {
+          "title": {
+            "v1": "A clear win over {opponent}",
+            "v2": "{opponent} forced back"
+          },
+          "body": {
+            "v1": "{place}, {group} take control of the situation and {opponent} scatter. Injured: {injured}. Stopped or arrested: {arrested}.",
+            "v2": "{place}, {group} keep control and {opponent} leave the ground. Injured: {injured}. Stopped or arrested: {arrested}."
+          }
+        },
+        "win": {
+          "title": {
+            "v1": "Clash with {opponent}: the group held",
+            "v2": "Clash with {opponent}: the group holds"
+          },
+          "body": {
+            "v1": "{place}, {group} stay on their feet and {opponent} pull back. Injured: {injured}. Stopped or arrested: {arrested}.",
+            "v2": "{place}, {group} withstand the contact and {opponent} fall back. Injured: {injured}. Stopped or arrested: {arrested}."
+          }
+        },
+        "draw": {
+          "title": {
+            "v1": "Clash with {opponent}: no winner",
+            "v2": "Clash with {opponent}: open outcome"
+          },
+          "body": {
+            "v1": "{place}, neither side prevails. Everything stays open. Injured: {injured}. Stopped or arrested: {arrested}.",
+            "v2": "{place}, the contact with {opponent} settles nothing. Injured: {injured}. Stopped or arrested: {arrested}."
+          }
+        },
+        "defeat": {
+          "title": {
+            "v1": "Defeat against {opponent}",
+            "v2": "{group} give way to {opponent}"
+          },
+          "body": {
+            "v1": "{place}, {opponent} get the better of it and {group} have to give ground. Injured: {injured}. Stopped or arrested: {arrested}.",
+            "v2": "{place}, {group} cannot hold against {opponent}. Injured: {injured}. Stopped or arrested: {arrested}."
+          }
+        },
+        "flight": {
+          "title": {
+            "v1": "Flight in front of {opponent}",
+            "v2": "The group leaves the ground to {opponent}"
+          },
+          "body": {
+            "v1": "{place}, the group scatters without holding the impact. Injured: {injured}. Stopped or arrested: {arrested}.",
+            "v2": "{place}, faced with {opponent} the group breaks ranks. Injured: {injured}. Stopped or arrested: {arrested}."
+          }
+        },
+        "police": {
+          "title": {
+            "v1": "The police separate the groups",
+            "v2": "Officers split the groups"
+          },
+          "body": {
+            "v1": "{place}, before anything is settled the officers arrive and split {group} and {opponent}. Injured: {injured}. Stopped or arrested: {arrested}.",
+            "v2": "{place}, the police step between {group} and {opponent} before any contact. Injured: {injured}. Stopped or arrested: {arrested}."
+          }
+        },
+        "avoided": {
+          "title": {
+            "v1": "Meeting avoided",
+            "v2": "No contact with {opponent}"
+          },
+          "body": {
+            "v1": "{place}, the group manages not to cross {opponent}. Nobody gets hurt, nobody is stopped.",
+            "v2": "{place}, {group} and {opponent} do not meet. Nobody hurt, nobody stopped."
+          }
+        },
+        "withdrawn": {
+          "title": {
+            "v1": "The group pulls back",
+            "v2": "A choice not to fight"
+          },
+          "body": {
+            "v1": "{place}, the choice is not to accept the clash with {opponent}. The group moves off without trouble, but in the stand the decision is discussed.",
+            "v2": "{place}, {group} decide not to accept the confrontation with {opponent} and move away. It is discussed in the stand."
+          }
+        },
+        "negotiated": {
+          "title": {
+            "v1": "An agreement with {opponent}",
+            "v2": "Talks with {opponent}"
+          },
+          "body": {
+            "v1": "{place}, two representatives talk and the groups separate without contact. For the moment nobody has lost face.",
+            "v2": "{place}, the representatives talk and the groups separate without contact."
+          }
+        }
+      },
+      "pezzaLost": {
+        "title": "The pezza has been lost",
+        "body": "In the clash with {opponent} the {group} pezza ended up in the hands of {holder}. The group's Respect drops and the atmosphere at the hub is heavy."
+      },
+      "pezzaTaken": {
+        "title": "Their pezza is ours",
+        "body": "In the clash with {opponent} {group} took away the pezza of {holder}. It weighs on reputation and on the hostility of those who lost it."
+      }
+    },
+    "law": {
+      "stop": {
+        "title": "Stopped by the police",
+        "body": "You are identified and held for checks. Legal costs come to {cost} €. Your position on file gets worse."
+      },
+      "arrest": {
+        "title": "Arrested",
+        "body": "You spend the night in a holding cell. Legal costs come to {cost} €. The proceedings are open and will weigh on everything you do in the coming months."
+      },
+      "daspo": {
+        "title": "DASPO served",
+        "body": "The order lasts {months} months, until {until}. During this period you cannot enter stadiums. Check your profile to see whether signing in is required."
+      },
+      "daspoExpired": {
+        "title": "The DASPO has expired",
+        "body": "The ban period is over and you can return to the stadium. Bear in mind that a new report would weigh more than the first."
+      },
+      "convocation": {
+        "title": "Summons at the questura",
+        "body": "The questura asks you to report for enquiries. The reason is not stated."
+      },
+      "search": {
+        "found": {
+          "title": "Search: material seized",
+          "body": "Search, place: {place}. {count} pieces of forbidden material were seized. The group is flagged and the legal fund feels it."
+        },
+        "clean": {
+          "title": "Search: nothing seized",
+          "body": "Search, place: {place}. The officers find nothing forbidden and leave. Attention stays high, though."
+        }
+      }
+    },
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
       "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}."
@@ -82,6 +312,7 @@
       "missedMatch": {
         "title": "Match missed",
         "body": {
+          "daspo": "You are under DASPO until {until}: you cannot enter the stadium.",
           "unavailable": "You were in no condition to go to the stadium.",
           "money": "You did not have the {cost} € for the ticket."
         }
@@ -205,6 +436,33 @@
     "pool": "Group {label}"
   },
   "error": {
+    "trips": {
+      "notFound": "Match not found.",
+      "notAway": "This is not an away match.",
+      "alreadyPlayed": "The match has already been played.",
+      "locked": "The match has started: the plan is closed.",
+      "tooFar": "It is too early to organise the trip.",
+      "noGroup": "You do not follow any group.",
+      "forbidden": "Your role is not enough to organise trips.",
+      "banned": "The questura banned the trip.",
+      "departed": "The group has already left.",
+      "transportUnavailable": "This transport does not suit this trip.",
+      "tooMany": "Too many people for this transport, the guest sector or the prescriptions.",
+      "tooFew": "At least one person is needed."
+    },
+    "inventory": {
+      "noGroup": "You do not follow any group.",
+      "forbidden": "Your role is not enough to manage the material.",
+      "unknownItem": "Material not found.",
+      "invalidQuantity": "Invalid quantity.",
+      "noHq": "The group has no headquarters.",
+      "sameStorage": "The material is already there.",
+      "tooMany": "There is not enough."
+    },
+    "clash": {
+      "noGroup": "You need a group to take part in a clash.",
+      "unknownOpponent": "Unknown opposing fanbase."
+    },
     "noGame": "No game in progress.",
     "generic": "Something went wrong.",
     "command": {
@@ -296,6 +554,10 @@
       "nothingToDemote": "They have no role to take away."
     },
     "matchday": {
+      "carried": {
+        "unknownItem": "Material not in the inventory.",
+        "tooMany": "You chose more pieces than are available or allowed for the match."
+      },
       "plan": {
         "notFound": "Match not found.",
         "notFollowed": "You can only plan your own team’s matches.",
@@ -322,6 +584,7 @@
         "duplicateGroup": "The group banner is already in the plan."
       },
       "panel": {
+        "noPyro": "You have no pyrotechnics among the material brought to the stadium.",
         "unavailable": "The curva panel is not available for this match.",
         "notPlaying": "The curva can only act while the ball is in play.",
         "cooldown": "Action just used: wait a few minutes.",
@@ -343,8 +606,232 @@
     "back": "Back",
     "dismiss": "Dismiss"
   },
+  "trips": {
+    "title": "Away trips",
+    "funds": "Group treasury: {treasury} · Personal money: {money}",
+    "noGroup": "You do not follow any group: there is no trip to organise.",
+    "noAccess": "Trips are organised by someone with a role of level {level} or higher. You can still read the plan.",
+    "noMatch": "No away match scheduled.",
+    "matchSelect": "Match",
+    "matchTitle": "Away at {opponent}",
+    "matchFacts": "{date} · {kickoff} · {km} km · in {days} days · relation: {rivalry}",
+    "status": {
+      "planned": "Organised",
+      "departed": "On the road",
+      "done": "Completed",
+      "banned": "Banned by the questura",
+      "cancelled": "Cancelled",
+      "unplanned": "Not organised yet"
+    },
+    "locked": {
+      "banned": "The questura banned the trip: the plan cannot be changed.",
+      "departed": "The group has already left.",
+      "tooFar": "The group organises the trip in the days before: there is no plan yet.",
+      "locked": "The match has started: the plan is closed."
+    },
+    "prescriptions": {
+      "title": "Questura prescriptions",
+      "decided": "Final.",
+      "provisional": "Provisional: the questura decides a few days before the match.",
+      "banned": "Away ban",
+      "residentsBan": "Residents ban",
+      "escort": "Police escort",
+      "mandatoryRoute": "Mandatory route",
+      "fixedSchedule": "Fixed schedule",
+      "none": "No prescriptions."
+    },
+    "plan": {
+      "title": "Plan",
+      "summary": "{transport}: {participants} people, {vehicles} vehicles · cost {cost}, {group} from the treasury · each pays {perHead}",
+      "none": "No trip organised by the group.",
+      "auto": "group proposal",
+      "notYet": "The group has not prepared anything yet."
+    },
+    "sector": "Guest sector: {seats} seats at {price} · the group counts {size} people.",
+    "column": {
+      "transport": "Transport",
+      "capacity": "Capacity",
+      "max": "Maximum",
+      "cost": "Cost",
+      "group": "From treasury",
+      "perHead": "Each",
+      "note": "Notes"
+    },
+    "block": {
+      "distanceShort": "Distance too short",
+      "distanceLong": "Distance too long",
+      "sea": "Cannot cross the sea"
+    },
+    "participants": "Participants: {count}",
+    "yourCost": "For you: {cost}",
+    "save": "Confirm plan",
+    "cancel": "No organised trip",
+    "history": {
+      "title": "History",
+      "empty": "No trips yet.",
+      "date": "Date",
+      "opponent": "Opponent",
+      "participants": "Present",
+      "paid": "Paid by treasury",
+      "reputation": "Reputation",
+      "events": "Events",
+      "hosted": "hosted by {club}"
+    },
+    "msg": {
+      "banned": {
+        "title": "Away ban",
+        "body": "The questura banned the trip to {opponent}. Nobody travels."
+      },
+      "prescriptions": {
+        "title": "Trip prescriptions",
+        "body": "Trip to {opponent}: {measures}. Expected participants: {participants}."
+      },
+      "noFunds": {
+        "title": "Not enough funds",
+        "body": "The treasury cannot cover the trip to {opponent}: {participants} people travel."
+      },
+      "departed": {
+        "title": "Departure",
+        "body": "We leave for {opponent}: {participants} people, {transport}. The treasury pays {cost}."
+      },
+      "breakdown": {
+        "title": "Breakdown",
+        "body": "The vehicle ({transport}) breaks down on the way. Time is lost."
+      },
+      "delay": {
+        "title": "Delay",
+        "body": "Delays on the way ({transport}): we will arrive later than planned."
+      },
+      "check": {
+        "found": {
+          "title": "Check with seizure",
+          "body": "Stopped for a check on the way to {opponent}: {count} units of material seized."
+        },
+        "clean": {
+          "title": "Check",
+          "body": "Police check on the way to {opponent}: they find nothing."
+        }
+      },
+      "hospitality": {
+        "title": "Friendly meeting",
+        "body": "We meet the {club} fans ({place}): a drink together and stronger ties."
+      },
+      "returned": {
+        "title": "Back from the trip",
+        "body": "Back from {opponent}: {participants} presences. Reputation +{reputation}."
+      },
+      "missedBanned": {
+        "body": "The trip to {opponent} was banned by the questura: you did not travel."
+      }
+    }
+  },
+  "trip": {
+    "transport": {
+      "coach": "Coach",
+      "minivan": "Minivan",
+      "car": "Car",
+      "train": "Train",
+      "plane": "Plane"
+    }
+  },
+  "justice": {
+    "title": "Questura and justice",
+    "you": {
+      "title": "Your position"
+    },
+    "heat": "Law enforcement attention on you: {heat}/100",
+    "daspo": {
+      "active": "DASPO until {until} ({days} days)",
+      "reporting": "with reporting obligation",
+      "none": "No active DASPO."
+    },
+    "convocation": "Last summons to the questura: {date}",
+    "money": "Personal money: {money}",
+    "group": {
+      "title": "The group",
+      "heat": "{name}: attention {heat}/100",
+      "legalFund": "Legal fund: {amount}",
+      "strict": "Stricter checks at the gates (attention above {threshold}).",
+      "normal": "Ordinary checks at the gates (stricter above {threshold}).",
+      "lastSearch": "Last search: {date}",
+      "noSearch": "No recent search (possible above {threshold} attention).",
+      "none": "You do not follow any group."
+    },
+    "questore": {
+      "title": "The questore",
+      "severity": "Severity {value} (scale {min}-{max})",
+      "since": "Assessment updated on {date}"
+    },
+    "record": {
+      "title": "Record",
+      "empty": "No record.",
+      "date": "Date",
+      "kind": "Measure",
+      "status": "Status",
+      "months": "Months"
+    },
+    "status": {
+      "open": "Ongoing",
+      "closed": "Closed"
+    },
+    "members": {
+      "title": "Members under watch",
+      "empty": "No member with high attention or DASPO.",
+      "name": "Member",
+      "heat": "Attention",
+      "daspo": "DASPO",
+      "until": "until {date}"
+    }
+  },
+  "inventory": {
+    "title": "Inventory",
+    "noGroup": "You do not follow any group: there is no store.",
+    "hq": "Headquarters: {level}",
+    "noHq": "No headquarters: the material is kept at the members' homes.",
+    "hqLevel": {
+      "garage": "garage",
+      "small": "small room",
+      "full": "full headquarters"
+    },
+    "totals": "Legal material: {legal} · illegal: {illegal}",
+    "searchInfo": "Group attention {heat}/100: searches can happen above {threshold}.",
+    "lastSearch": "last search on {date}",
+    "noAccess": "Only someone with a role in the group can move or throw away the material.",
+    "empty": "The store is empty.",
+    "column": {
+      "item": "Material",
+      "storage": "Kept at",
+      "quantity": "Quantity",
+      "impact": "Impact",
+      "risk": "Search risk",
+      "actions": "Actions"
+    },
+    "illegal": "illegal",
+    "moveOne": "Move one {item} to: {storage}",
+    "moveOneShort": "Move 1 → {storage}",
+    "moveAll": "Move all {item} to: {storage}",
+    "moveAllShort": "All → {storage}",
+    "discardOne": "Throw away one {item}",
+    "discardOneShort": "Throw 1",
+    "discardAll": "Throw away all {item}",
+    "discardAllShort": "Throw all",
+    "carried": {
+      "title": "What to bring",
+      "hint": "Choose what to bring to the stadium (at most {max} per type). Illegal material can be stopped at the checks.",
+      "stock": "{storage}: {quantity}",
+      "gateRisk": "gate risk: {risk}",
+      "less": "Bring less: {item}",
+      "more": "Bring more: {item}",
+      "gateTitle": "Gate checks",
+      "confiscated": "{item} x{quantity}: confiscated",
+      "passed": "{item} x{quantity}: got in"
+    }
+  },
   "nav": {
     "label": "Navigation",
+    "trips": "Away trips",
+    "inventory": "Inventory",
+    "justice": "Questura",
     "home": "Home",
     "inbox": "Inbox",
     "settings": "Settings",
@@ -1841,6 +2328,774 @@
     }
   },
   "event": {
+    "tr-coach-breakdown": {
+      "title": "Coach stopped in a lay-by",
+      "body": {
+        "v1": "Halfway there the {group} coach slows down and pulls into a lay-by. The driver gets out, opens the engine bay and shakes his head. {leader} walks down the aisle: it will take an hour at least, maybe more.",
+        "v2": "A smell of burning, then smoke from under the bonnet. The driver pulls over just in time. The road to {opponent} is still long and nobody knows if they will set off again."
+      },
+      "choice": {
+        "wait": "Wait with the others by the roadside",
+        "help": "Give the driver a hand",
+        "sub": "Look for a replacement vehicle with the leader"
+      },
+      "outcome": {
+        "helpOk": {
+          "title": "Back on the road",
+          "body": "Between you and the driver the fault is fixed faster than expected. Climbing back on, someone pats you on the shoulder."
+        },
+        "helpBad": {
+          "title": "Dirty hands and nothing else",
+          "body": "You scrape your knuckles on a bolt and the driver finishes alone. You set off late, your hand throbbing."
+        },
+        "subOk": {
+          "title": "A second vehicle",
+          "body": "One call to an acquaintance in a section and half an hour later a replacement coach shows up. It costs, but you get there."
+        },
+        "subBad": {
+          "title": "No vehicle",
+          "body": "None of the calls lead anywhere. In the end you leave with the original coach, late and in a foul mood."
+        }
+      }
+    },
+    "tr-motorway-jam": {
+      "title": "Motorway tailback",
+      "body": {
+        "v1": "An accident ahead has closed two lanes. You crawl along, and kick-off against {opponent} is approaching faster than the traffic moves.",
+        "v2": "Stuck in the queue for forty minutes. Through the windows you can see other scarves, other coaches. Someone suggests leaving at the next exit and taking the main road."
+      },
+      "choice": {
+        "wait": "Stay in the queue",
+        "push": "Persuade the driver to leave at the first exit",
+        "switch": "Get off and take the train from the nearby station"
+      },
+      "outcome": {
+        "pushOk": {
+          "title": "The main road is clear",
+          "body": "The driver gives in and the detour works: you skip the motorway chaos and arrive in time for the march."
+        },
+        "pushBad": {
+          "title": "Wrong road",
+          "body": "The driver gets rattled, misses the exit and the traffic police note the coach. You arrive late and already on record."
+        },
+        "switch": {
+          "title": "By train",
+          "body": "Twenty-five euros and a run to the platform. You reach the city an hour ahead of the others and with nobody around you."
+        }
+      }
+    },
+    "tr-route-checkpoint": {
+      "title": "Checkpoint at the toll booth",
+      "body": {
+        "v1": "At the toll booth two police cars pull up beside the coach. An officer boards, walks down the aisle and asks half of those on board for their papers. The rest wait in silence.",
+        "v2": "The escort stops you at the exit and makes you pull over. Papers, a check of the boot, questions about the material. A small queue builds up behind you."
+      },
+      "choice": {
+        "cooperate": "Cooperate and wait",
+        "protest": "Challenge the check",
+        "quiet": "Say nothing about the material"
+      },
+      "outcome": {
+        "protestOk": {
+          "title": "The officer relents",
+          "body": "You keep your voice low and your words right: the check gets shorter and someone on board nods."
+        },
+        "protestBad": {
+          "title": "Taken down",
+          "body": "Voices rise, the officer stiffens and your name ends up on a sheet. You leave twenty minutes late."
+        },
+        "quietOk": {
+          "title": "No questions asked",
+          "body": "The check stops at the papers. The coach moves off and nobody says a word for a few kilometres."
+        },
+        "quietBad": {
+          "title": "Material found",
+          "body": "An officer opens the right compartment. Part of the material is seized and the group goes into the escort's report."
+        }
+      }
+    },
+    "tr-service-area-stop": {
+      "title": "Stop at the service area",
+      "body": {
+        "v1": "The driver stops at the service area: twenty minutes to eat and refuel. There are other vehicles in the car park, some with the curtains drawn.",
+        "v2": "A compulsory stop before the longest stretch. The forecourt is full and the air is that of away Sundays: everyone looks at everyone else's scarves before looking at the menu."
+      },
+      "choice": {
+        "stay": "Stay on the coach",
+        "getoff": "Get off with the others",
+        "scout": "Walk round the forecourt before everyone gets off"
+      },
+      "outcome": {
+        "quiet": {
+          "title": "A sandwich and off",
+          "body": "No meetings, no trouble. Twenty minutes in the queue at the till and the coach sets off in a better mood than before."
+        },
+        "scoutOk": {
+          "title": "Forecourt clear",
+          "body": "The walk reveals nothing. You get back on board and signal that it is fine to get off: everyone eats in peace."
+        }
+      }
+    },
+    "tr-train-station-wait": {
+      "title": "The train home",
+      "body": {
+        "v1": "After the final whistle the police take you to the station. The train leaves in more than an hour and the platform is cordoned off. Anyone who wants can try to catch the earlier one.",
+        "v2": "At the station you wait among cordons and vans. The board shows a nearer regional train: nobody forbids you from taking it, but you would be alone."
+      },
+      "choice": {
+        "together": "Wait with the group under escort",
+        "early": "Take the earlier train, alone",
+        "taxi": "Call a taxi towards home"
+      },
+      "outcome": {
+        "earlyOk": {
+          "title": "A quiet journey",
+          "body": "The regional train is half empty and you are home before everyone else. Nobody noticed you."
+        },
+        "taxi": {
+          "title": "The taxi fare",
+          "body": "Thirty euros for a long ride. You stop twice, but you arrive in peace."
+        }
+      }
+    },
+    "tr-twin-welcome": {
+      "title": "Who is waiting on arrival",
+      "body": {
+        "v1": "In the away car park a small group from {opponent} is waiting for {group}. {leader} stops to talk with their people; then someone hands you a beer and asks how the journey went.",
+        "v2": "A local delegation welcomes you with a makeshift table and a few trays. They talk about old away days, mutual friends, a match from years ago."
+      },
+      "choice": {
+        "accept": "Stay with them until the gates",
+        "polite": "Thank them and rejoin the rest of the group"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Hospitality",
+          "body": "You talk about chants and hubs until the time for the march. When you leave, someone will say they treat people well over there."
+        }
+      }
+    },
+    "tr-away-tickets-missing": {
+      "title": "The tickets are not there",
+      "body": {
+        "v1": "At the away-sector gate the {group} list is incomplete: about twenty names are missing. The stewards look at the sheet, then at their phones, then do not answer.",
+        "v2": "The ticket officer handed in the list two days ago, but at the gate there is no trace. The stewards call control. Meanwhile the queue gets longer."
+      },
+      "choice": {
+        "wait": "Wait for control to answer",
+        "negotiate": "Talk to the host club's security manager",
+        "pay": "Buy a ticket for another sector"
+      },
+      "outcome": {
+        "wait": {
+          "title": "In after kick-off",
+          "body": "Control answers after a quarter of an hour. You get in after kick-off, throat already dry."
+        },
+        "negOk": {
+          "title": "The list turns up",
+          "body": "You speak calmly, the manager finds the sheet and has the gate opened. The others watch you go in."
+        },
+        "negBad": {
+          "title": "Door in the face",
+          "body": "The manager will not listen and calls a colleague in uniform. You stay outside a while longer, marked."
+        },
+        "pay": {
+          "title": "Another sector",
+          "body": "You pay and watch the match from a side sector, away from the group. The chants reach you in bursts."
+        }
+      }
+    },
+    "tr-late-return": {
+      "title": "Back in the dead of night",
+      "body": {
+        "v1": "The coach gets back at three. Work in the morning and in a couple of hours you will have to get up. Some sleep, others talk quietly about the match.",
+        "v2": "The return drags on with roadworks and an unplanned stop. At this hour the only ones awake are the driver and three or four diehards at the back."
+      },
+      "choice": {
+        "stay": "Stay with the others until arrival",
+        "call": "Message work that you will be late",
+        "train": "Get off at the first station and take a night train"
+      },
+      "outcome": {
+        "callOk": {
+          "title": "Message well received",
+          "body": "The tone is right and the answer comes at once: fine, come in at ten. You get two more hours of sleep."
+        },
+        "callBad": {
+          "title": "A curt answer",
+          "body": "No answer until the morning, then one line: if it happens again we will talk about it. Not a good sign."
+        },
+        "train": {
+          "title": "A night train and a seat",
+          "body": "Forty euros in tickets and changes. You get home at one, sleep four hours and show up for work."
+        }
+      }
+    },
+    "tr-escort-rules": {
+      "title": "The escort's rules",
+      "body": {
+        "v1": "Before setting off the escort officer lays down the rules: mandatory route, no unscheduled stops, entry to the away sector at an exact time. {leader} listens with arms crossed, then looks your way.",
+        "v2": "The questura has decided: early arrival, late exit, no detours. {group} talks it over on the coach and the tone is not that of people accepting in silence."
+      },
+      "choice": {
+        "follow": "Urge those near you to follow the rules",
+        "grumble": "Grumble with the others without standing out",
+        "official": "Back a formal protest"
+      },
+      "outcome": {
+        "official": {
+          "title": "The statement",
+          "body": "The group sends a formal note to the questura. It will change nothing today, but it stays on file."
+        }
+      }
+    },
+    "tr-summer-retreat": {
+      "title": "The summer training camp",
+      "body": {
+        "v1": "{club} are at their summer camp in the mountains for a few days. A few people are organising a day trip to see them. It costs little and it is not a match, but it is the only way to see the team up close.",
+        "v2": "In high summer the season still feels far off. Some set off for the {club} camp with a car full of flags, others stay home waiting for the opener."
+      },
+      "choice": {
+        "go": "Go with the others (30 €)",
+        "skip": "Stay at home"
+      },
+      "outcome": {
+        "go": {
+          "title": "Under the mountains",
+          "body": "Two hours of open training, a few timid chants and a photo with a footballer. Back home you feel already more into the season."
+        }
+      }
+    },
+    "en-station-crossing": {
+      "title": "On the opposite platform",
+      "body": {
+        "v1": "While you wait for the train you notice a group in {opponent} colours on the other side of the tracks. They outnumber you and have seen you: one says something and the others turn round. Your group, {group}, is spread out.",
+        "v2": "In the underpass you hear a chant that is not yours. At the bottom of the stairs a {opponent} group is coming up towards your platform and {group} is strung out all along it."
+      },
+      "choice": {
+        "face": "Stand your ground and close ranks with the others",
+        "avoid": "Try to slip away towards the end of the platform",
+        "police": "Go to the escort officers"
+      },
+      "outcome": {
+        "avoidOk": {
+          "title": "It passes and nothing happens",
+          "body": "You stay behind a pillar until they leave. The train arrives and the two groups have not touched."
+        },
+        "police": {
+          "title": "Behind the cordon",
+          "body": "The officers make room for you behind the cordon. Someone in your group looks at you oddly: they did not like it."
+        }
+      }
+    },
+    "en-servicearea-rivals": {
+      "title": "A {opponent} coach at the service area",
+      "body": {
+        "v1": "In the car park there is a vehicle in {opponent} colours: many are getting off and looking around. {leader} signals the {group} people to stay together and not move.",
+        "v2": "Two coaches, one forecourt. From the bar you see a {opponent} group staring at your scarves. Nobody speaks, but everyone has stopped eating."
+      },
+      "choice": {
+        "stand": "Stay with the group in front of the bar",
+        "back": "Get back on the coach without drawing attention",
+        "call": "Tell the leader: a decision is needed now"
+      },
+      "outcome": {
+        "backOk": {
+          "title": "On the coach",
+          "body": "You are back in a few steps and the doors close. The coach moves off as soon as the others are aboard."
+        },
+        "call": {
+          "title": "The leader decides",
+          "body": "{leader} listens, looks at the forecourt and orders the departure. Nobody argues."
+        }
+      }
+    },
+    "en-march-provocation": {
+      "title": "Provocation on the march",
+      "body": {
+        "v1": "The {group} march heads for the stadium when whistles and a couple of bottles come from a side junction. Down the road you can make out {opponent} scarves, held back by the police.",
+        "v2": "A smoke bomb flies from behind the police cordon, then another. The march slows and the word comes from the front rows: who from {opponent} has come this way?"
+      },
+      "choice": {
+        "march": "Keep walking with the others",
+        "answer": "Answer from the head of the march",
+        "cordon": "Ask the escort to widen the cordon"
+      },
+      "outcome": {
+        "answerOk": {
+          "title": "A chant and no more",
+          "body": "You answer with your voices, nobody leaves the march. The police photographs are plenty, though."
+        },
+        "cordonOk": {
+          "title": "The cordon widens",
+          "body": "An officer listens to you and has two vans moved. The junction clears and the march goes through."
+        },
+        "cordonBad": {
+          "title": "Nobody listens",
+          "body": "The escort ignores you and an officer takes your name. The march gets through with difficulty, amid shouting and jibes."
+        }
+      }
+    },
+    "en-outflow-rumor": {
+      "title": "Rumours about the outflow",
+      "body": {
+        "v1": "During the second half a rumour goes round the terraces: the {opponent} people are said to have left the away sector to wait for yours at the exit. Nobody knows who said it, but {leader} has already made a round of calls.",
+        "v2": "Ten minutes from the end some are watching the gates more than the pitch. It is said that a group of {opponent} is outside the away sector, without escort. It could be true."
+      },
+      "choice": {
+        "wait": "Stay inside until the police open the exits",
+        "group": "Leave with the group, together",
+        "warn": "Warn the escort through the leader"
+      },
+      "outcome": {
+        "wait": {
+          "title": "Out later",
+          "body": "You leave when the last ones are already in the street. There is nobody, but they saw you stay behind."
+        },
+        "groupOk": {
+          "title": "An outflow without trouble",
+          "body": "You walk close together, in silence. At the exit there are only two cordons of officers and a line of buses."
+        },
+        "warnOk": {
+          "title": "Taken seriously",
+          "body": "The escort changes the exit route and the rumour dies by itself. The leader gives you a nod."
+        },
+        "warnBad": {
+          "title": "No confirmation",
+          "body": "The escort listens, notes it down and changes nothing. You leave with the others, a little more nervous."
+        }
+      }
+    },
+    "en-agreed-meeting": {
+      "title": "An appointment with {opponent}",
+      "body": {
+        "v1": "{contact} tells you that an acquaintance from {opponent} has passed word that they would like to «meet» before the match: a place and a time, without the police in between. Nobody has answered yet.",
+        "v2": "A proposal comes by phone from {opponent}: a meeting before the match, somewhere far from the stadiums. {contact} says the number is the right one. Somebody has to answer."
+      },
+      "choice": {
+        "accept": "Answer that you will be there",
+        "refuse": "Answer no, without beating about the bush",
+        "leader": "Pass the proposal to the group leader"
+      },
+      "outcome": {
+        "refuse": {
+          "title": "A negative answer",
+          "body": "The other side takes note. At the hub some think it could have been a yes, others that it was right."
+        },
+        "leader": {
+          "title": "The leader takes it",
+          "body": "{leader} listens, does not answer straight away and makes it clear that line stays with the leader. The weight is no longer yours."
+        }
+      }
+    },
+    "en-night-in-town": {
+      "title": "After the match, in the centre",
+      "body": {
+        "v1": "After the match someone suggests stopping at a bar in the centre. Here and there there are still {opponent} scarves: the police are moving them on, but not all of them.",
+        "v2": "It is still early and the city is full. The group stops at a bar near the square, two streets away the last away buses go by. You have to choose: stay or go home."
+      },
+      "choice": {
+        "home": "Go home",
+        "bar": "Stay with the others in the square"
+      },
+      "outcome": {
+        "home": {
+          "title": "An ordinary evening",
+          "body": "You get home with the final whistle still in your head. Tomorrow you will hear how it went."
+        },
+        "barOk": {
+          "title": "A beer in the square",
+          "body": "You talk about the match, who is missing, the next away trip. No meetings and no trouble."
+        }
+      }
+    },
+    "en-banner-in-sight": {
+      "title": "Their pezza",
+      "body": {
+        "v1": "In the coach car park the locals have hung their historic pezza on the fence, in plain view. Two lads from {group} look at it, then look at {leader}. There are few officers around and many onlookers.",
+        "v2": "A {opponent} lad waves his group's pezza in front of you, then takes it back. Someone in your group clenches fists, someone else looks for the leader."
+      },
+      "choice": {
+        "go": "Move with the others towards the pezza",
+        "refuse": "Say it is not the time",
+        "plan": "Suggest regrouping calmly and deciding later"
+      },
+      "outcome": {
+        "refuse": {
+          "title": "Not the time",
+          "body": "The group listens, but some huff. The pezza stays where it is."
+        },
+        "plan": {
+          "title": "We talk later",
+          "body": "{leader} nods: you will talk again once things have cooled. The idea is not closed, but for now you go to the sector."
+        }
+      }
+    },
+    "en-away-sector-tension": {
+      "title": "Tension in the away sector",
+      "body": {
+        "v1": "In the second half chants against you start from the home sector, picked up from the opposite side. A steward approaches the fence and signals to lower the tone. Many look at you.",
+        "v2": "The {opponent} banner moves on the opposite side and a chant comes from their sector. In yours the youngest would like to answer. Behind you an older man shakes his head."
+      },
+      "choice": {
+        "calm": "Let it go and stay in your place",
+        "chant": "Answer with a chant from the sector",
+        "steward": "Talk to the steward to calm things down"
+      },
+      "outcome": {
+        "stewardOk": {
+          "title": "The steward is grateful",
+          "body": "You keep a level tone and the steward nods. The rest of the sector respects the gesture."
+        },
+        "stewardBad": {
+          "title": "Words in the wind",
+          "body": "The steward shrugs: it is not up to him. You are left with one look too many on you."
+        }
+      }
+    },
+    "cl-found-material": {
+      "title": "The others' material",
+      "body": {
+        "v1": "When things calm down, {friend} comes to you with a bag picked up in the confusion. Inside there is material that is not yours and that nobody should be carrying. Nobody around is watching.",
+        "v2": "{friend} holds a bag and does not know what to do with it. Out of the police circle there is time to decide, but not much. The bag is heavy, and not only because of what it holds."
+      },
+      "choice": {
+        "discard": "Throw it away, no discussion",
+        "keepSome": "Keep part of it for the hub",
+        "keepAll": "Keep everything: it may come in useful"
+      },
+      "outcome": {
+        "discard": {
+          "title": "Gone",
+          "body": "The bag ends up where nobody will find it. {friend} nods: it was the most sensible thing."
+        },
+        "keepSome": {
+          "title": "In stock",
+          "body": "Part of the material goes into the group inventory. One bad search will be enough to remind you of it."
+        },
+        "keepAll": {
+          "title": "All in inventory",
+          "body": "All the material ends up at the hub. More impact later, more risk at every check. Some in the group disagree."
+        }
+      }
+    },
+    "cl-pezza-lost": {
+      "title": "The pezza is no longer ours",
+      "body": {
+        "v1": "Nobody speaks at the hub. {leader} stays standing in front of the wall where the {group} pezza used to hang: now there are four nails and a lighter rectangle. {leader} waits for someone to say something.",
+        "v2": "The day after the news is everywhere. At the hub they look for someone to blame and someone to ask what to do. {leader} has called everybody in, but the eyes fall on those who were there."
+      },
+      "choice": {
+        "blame": "Take part of the blame on yourself",
+        "oath": "Swear in front of everyone to bring it home",
+        "silence": "Listen and say nothing"
+      },
+      "outcome": {
+        "blame": {
+          "title": "A responsibility",
+          "body": "Your words do not return the pezza, but {leader} will remember them. Others look at you with less respect than before."
+        },
+        "oath": {
+          "title": "A heavy oath",
+          "body": "Nobody stops you. From today a promise weighs on you that will have to be kept, sooner or later."
+        },
+        "silence": {
+          "title": "A long evening",
+          "body": "You argue until late. You leave without a decision and with more distrust than before."
+        }
+      }
+    },
+    "cl-hurt-friend": {
+      "title": "{friend} in hospital",
+      "body": {
+        "v1": "{friend} has ended up at A&E with a cut above the eye and two cracked ribs. Nothing serious, the doctors say, but out of action for a few days. The group asks if anyone is going to stop by the hospital.",
+        "v2": "The news spreads in the group: Taken away by ambulance after what happened, {friend} spoke to the police and gave no names. A visit is awaited."
+      },
+      "choice": {
+        "visit": "Go to the hospital with a bit of money",
+        "phone": "Call and promise to drop by",
+        "collect": "Organise a whip-round among the lads"
+      },
+      "outcome": {
+        "visit": {
+          "title": "A visit",
+          "body": "You spend an hour by the bed. You do not talk about the clash, only about the next match. When you leave, you know the visit will not be forgotten."
+        },
+        "collectOk": {
+          "title": "The whip-round works",
+          "body": "You raise quite a bit in a few hours and take it to the hospital. In the group they say you can be counted on."
+        },
+        "collectBad": {
+          "title": "A weak whip-round",
+          "body": "Few respond. You bring what you have and take the look of those who expected more."
+        }
+      }
+    },
+    "cl-legal-fund": {
+      "title": "For the legal fund",
+      "body": {
+        "v1": "Among tonight's detainees there are lads without a lawyer. {leader} asks for a contribution to the legal fund: nobody is forced, but a list is kept in mind.",
+        "v2": "The hub phone has been ringing for two hours: relatives, a duty lawyer, someone from the questura. The legal fund is low and {leader} asks for a hand from those who can."
+      },
+      "choice": {
+        "give": "Pay your share (30 €)",
+        "organize": "Organise a collection among the members",
+        "skip": "Not this time"
+      },
+      "outcome": {
+        "give": {
+          "title": "Paid in",
+          "body": "You put the money on the table and {leader} writes down the name without a word. In the group these things are remembered."
+        },
+        "orgOk": {
+          "title": "The collection works",
+          "body": "An evening on the phone and at the counter and the fund fills up. Somebody says you have what it takes to organise."
+        },
+        "orgBad": {
+          "title": "Few takers",
+          "body": "Few reply and mostly with excuses. You add something from your own pocket so as not to look bad."
+        }
+      }
+    },
+    "cl-revenge-talk": {
+      "title": "Talk of revenge",
+      "body": {
+        "v1": "In the bar next to the hub {hothead} cannot keep still: he repeats that what happened cannot stay like that and wants to know who is in. Some nod, others look at their glass.",
+        "v2": "After hours of phone calls, {hothead} keeps repeating the same sentence: we have to answer. He has no plan, just a date in mind. At the hub the argument heats up and everyone looks at those who have not yet spoken."
+      },
+      "choice": {
+        "support": "Back the hard line",
+        "calm": "Try to calm things down",
+        "later": "Put the discussion off to another time"
+      },
+      "outcome": {
+        "calmOk": {
+          "title": "The tone drops",
+          "body": "Your words weigh more than you thought. {hothead} catches his breath and the evening closes without further names."
+        },
+        "calmBad": {
+          "title": "No way",
+          "body": "{hothead} answers that those who are not in have no right to speak. You are left with a colder relationship than before."
+        },
+        "later": {
+          "title": "Postponed",
+          "body": "The evening ends without a decision. The issue will return, perhaps with less calm."
+        }
+      }
+    },
+    "cl-truce-message": {
+      "title": "A message from the other side",
+      "body": {
+        "v1": "Late in the evening {leader} receives a message from a {opponent} contact: after what happened, nobody has an interest in getting hurt again. It is not an apology, it is an attempt to put a full stop. {leader} asks what you think.",
+        "v2": "By roundabout ways a proposal comes from {opponent}: to leave it alone before there are more scuffles to count. {leader} has not answered yet and waits to hear who on the board sees it the same way."
+      },
+      "choice": {
+        "accept": "Advise accepting the truce",
+        "refuse": "Advise refusing: it is not over yet",
+        "counter": "Suggest answering with a condition"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Truce accepted",
+          "body": "The answer is that for now that is fine. In the stand some see it as weak, others as wise."
+        },
+        "refuse": {
+          "title": "No answer",
+          "body": "{leader} leaves the message unanswered. The matter stays open and everybody knows it."
+        },
+        "counterOk": {
+          "title": "The condition goes through",
+          "body": "The other side accepts your wording. The tension drops, and the group's name comes out stronger from the talks."
+        },
+        "counterBad": {
+          "title": "Talks closed",
+          "body": "The other side rejects the condition and the thing closes without an agreement. Someone on the board looks at you askance."
+        }
+      }
+    },
+    "cl-footage-id": {
+      "title": "The questura's footage",
+      "body": {
+        "v1": "A friend sends you word: the questura is going through the camera footage of the clash and has already frozen a few frames. You are in some of them, or at least someone like you.",
+        "v2": "At the end of the evening an anonymous call warns you: investigators are comparing faces and jackets. You do not know if it is your turn, but it is better not to find out from the police first."
+      },
+      "choice": {
+        "lawyer": "Find a lawyer straight away (60 €)",
+        "wait": "Wait and do not change your habits",
+        "away": "Disappear for a few days"
+      },
+      "outcome": {
+        "lawyer": {
+          "title": "The lawyer",
+          "body": "The lawyer studies the case and tells you not to answer any calls. Your position, for now, is clearer."
+        },
+        "waitOk": {
+          "title": "No call",
+          "body": "The days pass and nobody looks for you. You avoided trouble, but the doubt stays."
+        },
+        "waitBad": {
+          "title": "Notification",
+          "body": "A patrol rings at your door. The order is already drawn up: you know what it means."
+        },
+        "away": {
+          "title": "Out of town",
+          "body": "A few days at a relative's in the province. On return nobody has asked for you and the phone is silent."
+        }
+      }
+    },
+    "lw-questura-convocation": {
+      "title": "Summons at the questura",
+      "body": {
+        "v1": "You receive a message: you must report to the questura within three days. They do not say why. Those who have been through it tell you not to go empty-handed and not to talk at random.",
+        "v2": "A registered letter at the porter's: summons. The stamp is the questura's, the subject says «enquiries». Someone at home has already put glasses on it."
+      },
+      "choice": {
+        "lawyer": "Attend with a lawyer (60 €)",
+        "alone": "Go alone, without a lawyer",
+        "ignore": "Do not show up"
+      },
+      "outcome": {
+        "lawyer": {
+          "title": "Accompanied",
+          "body": "The lawyer answers the more awkward questions for you. You are out in an hour and know what is already on file."
+        },
+        "aloneOk": {
+          "title": "A dry interview",
+          "body": "You answer only what is needed, calmly. The officer notes it down and dismisses you without pressing."
+        },
+        "aloneBad": {
+          "title": "Three hours in a room",
+          "body": "The questions are insistent and at some point one sentence too many slips out. You leave with the report in your pocket and a heavy head."
+        },
+        "ignoreOk": {
+          "title": "No consequences, for now",
+          "body": "Nobody looks for you again. But you know your name is now underlined at the questura."
+        },
+        "ignoreBad": {
+          "title": "The questura's reply",
+          "body": "A patrol comes looking for you. The measure for the absence arrives within hours."
+        }
+      }
+    },
+    "lw-daspo-outside": {
+      "title": "Outside the gates",
+      "body": {
+        "v1": "It is matchday and the DASPO applies to you. Your place in the stand is empty and by two in the afternoon you have already looked at the clock three times. The hub is open, and the stadium ten minutes away.",
+        "v2": "From the balcony you already hear the stadium loudspeakers. Your team's ticket is in the drawer, useless. You cannot go in, but nobody stops you being somewhere."
+      },
+      "choice": {
+        "hub": "Follow the match with the others at the hub",
+        "home": "Stay at home",
+        "outside": "Go to the stadium, outside the gates"
+      },
+      "outcome": {
+        "hub": {
+          "title": "Radio and hub",
+          "body": "At the hub the match is watched on an old screen and the chant can be heard from the end of the street. It is not the stand, but it comes close."
+        },
+        "home": {
+          "title": "A long Sunday",
+          "body": "On the radio you hear the goals, but it is not the same. At six you are still in the armchair and not in the mood to talk."
+        },
+        "outsideOk": {
+          "title": "Near the chant",
+          "body": "You stay near the gates among the onlookers. You hear the roar of the goal from there. Nobody notices you, apart from those who know."
+        },
+        "outsideBad": {
+          "title": "Spotted by the police",
+          "body": "An officer recognises you and asks for your papers. The violation costs dear: the DASPO is made heavier."
+        }
+      }
+    },
+    "lw-daspo-job": {
+      "title": "The DASPO at work",
+      "body": {
+        "v1": "Your supervisor stops you at the coffee machine: he has been told you have an order against you. He does not raise his voice, he waits for you to say how things stand.",
+        "v2": "A colleague shows you a local news piece. Your name is not in it, only the district and age. The boss, in the office, has already talked about it twice with someone."
+      },
+      "choice": {
+        "tell": "Tell him how things stand yourself",
+        "silent": "Deny or play it down and wait"
+      },
+      "outcome": {
+        "tellOk": {
+          "title": "Plain talk",
+          "body": "You explain calmly. The boss listens, does not approve but appreciates that it came from you. The job, for now, is safe."
+        },
+        "tellBad": {
+          "title": "It is not enough",
+          "body": "The boss listens to the end, then says he will talk to the people who need to hear it. From that day they look at you differently."
+        },
+        "silentOk": {
+          "title": "It all blows over",
+          "body": "Nobody pushes and the story seems to end there. The unease, though, stays in your pocket."
+        },
+        "silentBad": {
+          "title": "Found out",
+          "body": "Two days later the owner finds the rest of the story online. Your standing in the firm comes out much weaker."
+        }
+      }
+    },
+    "lw-home-search": {
+      "title": "A search at dawn",
+      "body": {
+        "v1": "At six in the morning the intercom rings. Four officers with a warrant in hand and a dog. They ask you to open the wardrobes and not to touch your phone. The neighbour is already on the landing.",
+        "v2": "A search of the house, without warning. Your family sits in the kitchen in pyjamas, the officers move from one room to the next in gloves. The order speaks of forbidden material."
+      },
+      "choice": {
+        "cooperate": "Cooperate and let them get on with it",
+        "lawyer": "Call the lawyer at once (50 €)",
+        "refuse": "Challenge the warrant"
+      },
+      "outcome": {
+        "coopOk": {
+          "title": "Nothing relevant",
+          "body": "The officers open, look, close. After an hour they leave with a few notes and without seizures."
+        },
+        "coopBad": {
+          "title": "Material seized",
+          "body": "An officer opens a drawer you had forgotten. He leaves with a bag and a report. At the hub they will know by evening."
+        },
+        "lawyer": {
+          "title": "The lawyer on the phone",
+          "body": "With the lawyer on the line the officers become more formal. The search is shorter and the report is briefer."
+        },
+        "refuseOk": {
+          "title": "The warrant is in order",
+          "body": "You ask to read every page calmly. The officers do not flinch: you have gained nothing, but not made it worse."
+        },
+        "refuseBad": {
+          "title": "Tension in the corridor",
+          "body": "The tone rises, an officer pins you against the wall. The report also notes the resistance, and at home the air turns heavy."
+        }
+      }
+    },
+    "lw-questore-order": {
+      "title": "The questore's order",
+      "body": {
+        "v1": "The questura has issued the rules for the match against {opponent}: earlier entry times, one gate closed, a ban on material in the stand. {leader} reads them out loud and waits for a comment.",
+        "v2": "On the sheet circulating at the hub is the questore's signature: for the match against {opponent} the checks will be tighter and the material reduced. The tone of the document is not that of a proposal."
+      },
+      "choice": {
+        "accept": "Take note and organise the entry",
+        "contest": "Suggest formally challenging the order",
+        "silence": "Suggest silence in the stand for the first minutes"
+      },
+      "outcome": {
+        "contestOk": {
+          "title": "One more gate",
+          "body": "The questura softens one rule: the requests arrived in the right way and nobody was offended."
+        },
+        "contestBad": {
+          "title": "A negative answer",
+          "body": "The questura changes nothing and notes the challenge. Your name appears in the report on the group."
+        },
+        "silence": {
+          "title": "The silence",
+          "body": "For the first minutes the stand stays mute. In the stadium you can hear only the pitch, and from outside the protest comes across as a signal."
+        }
+      }
+    },
     "gr-assembly-agenda": {
       "title": "Agenda",
       "body": {
@@ -5853,6 +7108,11 @@
     "personalMoney": "Personal money: {amount}"
   },
   "inboxExt": {
+    "clashFacts": {
+      "group": "{opponent} · {place} · us {ownNumbers}, them {opponentNumbers}.",
+      "stance": "{opponent} · {place} · us {ownNumbers}, them {opponentNumbers}. It comes to a fight: how do you act?",
+      "loot": "Illegal material taken from {opponent}: {items} units. Do you keep it or throw it away?"
+    },
     "autoResolved": "You did not decide in time. Outcome: {choice}",
     "resolved": "You chose: {choice}",
     "resolvedNoChoice": "Decision closed.",
@@ -6786,6 +8046,256 @@
     }
   },
   "news": {
+    "away-turnout": {
+      "title": {
+        "v1": "Away at {opponent}: {club} do not travel alone",
+        "v2": "{club}'s following at {opponent}"
+      },
+      "body": {
+        "v1": "Banners and flags were seen in the away sector from early afternoon. L'Eco del Gradone speaks of an attendance «above expectations» for a midweek away day.",
+        "v2": "{club}'s curva filled the away sector at {opponent}. According to La Voce dello Stadio the chants continued even once the result was settled, with the escort looking on."
+      }
+    },
+    "away-escort": {
+      "title": {
+        "v1": "Escorted arrival for {club} supporters",
+        "v2": "Security operation at {opponent}"
+      },
+      "body": {
+        "v1": "{club} supporters arrived at {opponent} with a police escort, a mandatory route and tight timings. The questore speaks of a «proportionate» operation. The groups make no comment.",
+        "v2": "Police cars in front of and behind the coaches, a helicopter above the stadium. Il Corriere della Piazza reports an arrival without incident but with delays for those who stayed in the queue."
+      }
+    },
+    "away-restrictions": {
+      "title": {
+        "v1": "Away at {opponent}: restrictions under study",
+        "v2": "Towards {opponent}, talks at the questura"
+      },
+      "body": {
+        "v1": "The public order committee is weighing limits for the trip to {opponent}: tickets for residents only, single coaches, fixed times. The {club} groups await the decision.",
+        "v2": "The table at the questura for the match with {opponent} closes without a decision. There is talk of harsher rules if reports arrive in the coming days."
+      }
+    },
+    "away-coach-delay": {
+      "title": {
+        "v1": "Delays and checks on the road to {opponent}",
+        "v2": "A complicated day for the {club} coaches"
+      },
+      "body": {
+        "v1": "{club} supporters' coaches were held for hours by checks and queues. They arrived at {opponent} after the match had already started.",
+        "v2": "A breakdown, an accident, a checkpoint: the away trip to {opponent} was an obstacle course. In the stand, though, the chants did not stop."
+      }
+    },
+    "clash-city-night": {
+      "title": {
+        "v1": "Tension in the city after the match with {opponent}",
+        "v2": "Moments of tension after {club}-{opponent}"
+      },
+      "body": {
+        "v1": "After the match contact between groups of fans, intervention by the police and a few streets closed for an hour. No official comment from the fans.",
+        "v2": "Frantic scenes around the stadium at the end of the match. The police separated the groups and ordered checks. La Voce dello Stadio reports «an isolated episode» but the questura is reviewing the footage."
+      }
+    },
+    "clash-denunce": {
+      "title": {
+        "v1": "Reports and measures after yesterday's events",
+        "v2": "The questura identifies those responsible"
+      },
+      "body": {
+        "v1": "{club} distance themselves from the episodes with a dry statement. Detentions and reports are under way after the clashes. The questura has started identifications.",
+        "v2": "The list of people reported after yesterday's events grows longer. Coming, according to sources close to the questura, are banning orders for some of those involved."
+      }
+    },
+    "clash-hospital": {
+      "title": {
+        "v1": "A few injured after the fan incidents",
+        "v2": "A&E after the clashes"
+      },
+      "body": {
+        "v1": "A few fans were treated at A&E, none seriously. The respective clubs call for calm and ask the questura to clarify what happened.",
+        "v2": "After yesterday's incidents, A&E registered a few admissions. The mayor condemns and announces a meeting with the clubs."
+      }
+    },
+    "daspo-wave": {
+      "title": {
+        "v1": "New wave of DASPO across Italy",
+        "v2": "A flurry of orders against fans"
+      },
+      "body": {
+        "v1": "After a weekend of reports, questure have signed dozens of new DASPO. Fan associations denounce «blanket measures» and ask for clearer criteria.",
+        "v2": "The list of banned fans grows across Italy. The ministry speaks of a «firm line» towards those who disrupt matches; the curve respond with a protest silence in several stadiums."
+      }
+    },
+    "questore-meeting": {
+      "title": {
+        "v1": "The questore meets clubs and group representatives",
+        "v2": "Security table ahead of the next stretch"
+      },
+      "body": {
+        "v1": "Meeting at the questura with {club} management and group representatives. Topics include entries, material in the stand, coach routes. Those present describe a «frank» atmosphere.",
+        "v2": "The questore has called in the {club} fan representatives. Nobody is asked to give up their colours, but everyone to respect the rules. To be seen at the next home match."
+      }
+    },
+    "pezza-lost": {
+      "title": {
+        "v1": "The {group} pezza has been taken",
+        "v2": "Pezza taken: the blow that weighs on {club}"
+      },
+      "body": {
+        "v1": "Images of the {group} pezza displayed by another group circulate online. No official confirmation from the group; the silence at the hub says more than a statement.",
+        "v2": "For a historic group it is the deepest wound. The {group} pezza, taken in recent days, is now somebody else's trophy. In the stand a response is awaited; the rest of {club}'s support watches."
+      }
+    },
+    "pezza-exhibit": {
+      "title": {
+        "v1": "The historic {group} pezza on show",
+        "v2": "At the hub, the {group} pezza for the anniversary"
+      },
+      "body": {
+        "v1": "For the group's anniversary, the historic pezza has been shown at the hub to members and guests. A sober ceremony, a witness reports, with a few old supporters moved.",
+        "v2": "Exhibition of historic material at the hub in {city}: photos, scarves and the {group} pezza. Visitors also from the rest of {club}'s curva."
+      }
+    },
+    "security-plan": {
+      "title": {
+        "v1": "Security plan for {opponent}",
+        "v2": "{club}-{opponent}: what changes for fans"
+      },
+      "body": {
+        "v1": "The questura has set the plan for the match with {opponent}: separate gates, reinforced checks and mobile units in some areas. All confirmed, for now, a few days before kick-off.",
+        "v2": "A moderate-risk match, the local press writes. For {club}-{opponent} restrictions on material at the gates and a staggered outflow are planned."
+      }
+    },
+    "away-sold-out": {
+      "title": {
+        "v1": "Away sector sold out at {opponent}",
+        "v2": "{club} bring many to {opponent}"
+      },
+      "body": {
+        "v1": "Sold out in the away sector. Some {club} fans were left outside because of the limited capacity, with a few protests at the gates.",
+        "v2": "Many banners in the away sector, no free places. {club} brought more people than {opponent} had expected."
+      }
+    },
+    "pyro-line": {
+      "title": {
+        "v1": "Hard line on pyrotechnics in stadiums",
+        "v2": "Clampdown on flares: more checks at the gates"
+      },
+      "body": {
+        "v1": "The ministry invites questure to carry out more thorough checks at the gates after a series of episodes in several stadiums. The curve, for now, make no comment.",
+        "v2": "Heavier penalties for clubs if flares go off in the stand. It is the line announced after Sunday's events; organised fans speak of a «one-sided» choice."
+      }
+    },
+    "material-seized": {
+      "title": {
+        "v1": "Material seized before {club}-{opponent}",
+        "v2": "Checks at the gates: seizures before the match"
+      },
+      "body": {
+        "v1": "At the stadium gates stewards seized unauthorised material from several fans. The police speak of routine checks; the groups, of excess of zeal.",
+        "v2": "Before {club}-{opponent}, checks at the gates led to several seizures. Some protests in the queue, no incidents."
+      }
+    },
+    "clash": {
+      "decisiveWin": {
+        "title": {
+          "v1": "Clashes with {opponent}: the {group} side comes out on top",
+          "v2": "{group} prevail over {opponent} {place}"
+        },
+        "body": {
+          "v1": "Moments of tension {place} between fan groups of {opponent} and {group}. Local sources report a clear prevalence of the latter. Injured: {injured}, stopped: {arrested}.",
+          "v2": "Tension {place} between {opponent} and {group} fans. According to early reports the latter prevailed. Injured: {injured}, stopped: {arrested}."
+        }
+      },
+      "win": {
+        "title": {
+          "v1": "Contact {place} between {opponent} and {group} fans",
+          "v2": "Contact {place}: {group} hold"
+        },
+        "body": {
+          "v1": "Contact was recorded between groups of fans. According to La Voce dello Stadio the home group held its ground. Injured: {injured}, stopped: {arrested}.",
+          "v2": "Brief contact between {opponent} and {group} fans. The home group reportedly kept its position. Injured: {injured}, stopped: {arrested}."
+        }
+      },
+      "draw": {
+        "title": {
+          "v1": "Tension {place}: no winner",
+          "v2": "{place}, contact without outcome"
+        },
+        "body": {
+          "v1": "A brief contact between {opponent} and {group} fans, with no clear outcome. Injured: {injured}, stopped: {arrested}. The questura is reviewing the footage.",
+          "v2": "Contact between {opponent} and {group}, neither side prevails. Injured: {injured}, stopped: {arrested}. Officers are collecting statements."
+        }
+      },
+      "defeat": {
+        "title": {
+          "v1": "A bad evening for {group}",
+          "v2": "{group} in trouble {place}"
+        },
+        "body": {
+          "v1": "According to first reconstructions, {place} {opponent} supporters got the better of the group. Injured: {injured}, stopped: {arrested}. The group makes no comment.",
+          "v2": "According to early reports, {place} {opponent} supporters took the upper hand over {group}. Injured: {injured}, stopped: {arrested}. No statement."
+        }
+      },
+      "flight": {
+        "title": {
+          "v1": "{group} scatter {place}",
+          "v2": "{group} leave the area {place}"
+        },
+        "body": {
+          "v1": "In front of {opponent} supporters the group chose not to hold the impact. Injured: {injured}, stopped: {arrested}. In town the talk is above all about the pezza.",
+          "v2": "Faced with {opponent} supporters the group scattered. Injured: {injured}, stopped: {arrested}. The question of the pezza remains open."
+        }
+      },
+      "police": {
+        "title": {
+          "v1": "Police step in {place}",
+          "v2": "Officers between the groups {place}"
+        },
+        "body": {
+          "v1": "Groups of {opponent} and {group} fans were separated by officers before the situation got out of hand. Injured: {injured}, stopped: {arrested}.",
+          "v2": "Officers separated {opponent} and {group} fans before contact. Injured: {injured}, stopped: {arrested}."
+        }
+      },
+      "avoided": {
+        "title": {
+          "v1": "Meeting avoided {place}",
+          "v2": "No contact {place}"
+        },
+        "body": {
+          "v1": "No contact between {group} and {opponent}. The questura confirms a day without incidents.",
+          "v2": "{group} and {opponent} did not meet. For the questura, a day without incidents."
+        }
+      },
+      "withdrawn": {
+        "title": {
+          "v1": "{group} move away, no contact",
+          "v2": "{group} avoid {opponent}"
+        },
+        "body": {
+          "v1": "The group left the area before {opponent} arrived. No incident to report {place}.",
+          "v2": "The group left the area before {opponent} arrived. No incident {place}."
+        }
+      },
+      "negotiated": {
+        "title": {
+          "v1": "Understanding between {opponent} and {group} fans",
+          "v2": "No meeting between {opponent} and {group}"
+        },
+        "body": {
+          "v1": "A talk between the representatives avoided a meeting {place}. The questura takes note and reports no episodes.",
+          "v2": "The representatives agreed to avoid contact {place}. No episodes reported."
+        }
+      },
+      "pezzaLost": {
+        "title": "Pezza of {group} taken",
+        "body": "After the clash with {opponent} the {group} pezza has passed to {holder}. No comment from the group; in the stand a response is awaited."
+      },
+      "pezzaTaken": {
+        "title": "Trophy for {group}: the pezza of {holder} taken",
+        "body": "After the clash with {opponent} the pezza of {holder} is in the hands of {group}. For the opposing fans it is an open wound: consequences are expected."
+      }
+    },
     "win-home": {
       "title": {
         "v1": "{club}, tre punti davanti al proprio pubblico",

@@ -19,6 +19,8 @@ const accessSchema = z.object({
   protest: level,
   /** Curva panel during the match. */
   panel: level,
+  /** Material carried to the match (setCarried command, M5). */
+  carried: level,
 });
 
 export const PROTEST_TYPES = ['silence', 'strike', 'walkout'] as const;
@@ -205,14 +207,6 @@ export const matchdayBalanceSchema = z.object({
     strike: protestSchema,
     walkout: protestSchema,
   }),
-  items: z.object({
-    /** Abstract illegal item (sez. 3, 18.5): game statistics only. */
-    pyro: z.object({
-      impact: prob,
-      searchRisk: prob,
-      heatOnUse: num,
-    }),
-  }),
   panel: z.object({
     actions: z.object({
       chant: actionSchema,
@@ -250,7 +244,8 @@ export const matchdayBalanceSchema = z.object({
     rivalChantPenalty: num,
     /** Barometer bonus of a rival chant that is answered in time (on top of the action delta). */
     answerBonus: num,
-    /** Probability that a pyro use is stopped right away (steward incident). */
+    /** Probability that a pyro use is stopped right away (steward incident). The item (balance items.json,
+     *  use 'pyro') must have been carried and passed the gate: impact and heatOnUse come from it. */
     pyroStewardChance: prob,
   }),
   sanctions: z.object({

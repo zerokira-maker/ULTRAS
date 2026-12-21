@@ -16,7 +16,8 @@
  *   silence       protest silence: the barometer drops, energy comes back, protest points
  *   protest       contestation towards the club: protest points, small drop, tension
  *   answer        answers a rival chant (only while it is being sung)
- *   pyro          abstract illegal item: big boost, tension, heat, sanction risk, may be stopped
+ *   pyro          needs a carried pyro item (M5, carried.ts): consumes one unit; boost = delta * item.impact,
+ *                 heat = item.heatOnUse; tension, sanction risk, may be stopped by the stewards
  *   banner        improvised message banner (same filter as the plan)
  * Every action costs energy (nudgeCurva), has a cooldown in match minutes and leaves a
  * `curvaAction` event; incidents leave `curvaIncident` events.
@@ -33,6 +34,7 @@ import { nudgeCurva } from './barometer';
 import { checkBannerText } from './banners';
 import { chantDef, chantSkill } from './chants';
 import { plannerGroup } from './planBase';
+import { nextPyroItem } from './carried';
 import type { BannerTopic, LivePanelSummary, PanelAction, PanelSetup, PanelState } from './types';
 
 /** Floats drawn by every panel minute. */
@@ -48,6 +50,7 @@ export function emptySummary(): LivePanelSummary {
     banners: [],
     protestPoints: 0,
     pyroUsed: 0,
+    itemsUsed: {},
     sanctionRisks: [],
     heat: 0,
     peakTension: 0,
@@ -143,6 +146,8 @@ export interface PanelActionInput {
   chantId?: string | undefined;
   text?: string | undefined;
   topic?: BannerTopic | undefined;
+  /** 'pyro': carried stack to use (default: the first with units left). */
+  itemId?: string | undefined;
 }
 
 export type PanelActionResult = { ok: true } | { ok: false; errorKey: string };
@@ -182,6 +187,7 @@ export function actionBlock(
   }
   if (action === 'answer' && (p.rivalChantUntil === null || p.rivalChantUntil < s.minutesPlayed || p.answered))
     return 'panel.nothingToAnswer';
+  if (action === 'pyro' && nextPyroItem(p) === null) return 'panel.noPyro';
   if (s[p.side].curva.energy < Math.max(0, energyCost ?? cfg.panel.actions[action].energy)) return 'panel.noEnergy';
   return null;
 }
@@ -252,17 +258,25 @@ export function performPanelAction(
         p.answered = true;
       });
       break;
-    case 'pyro':
-      delta = a.delta * cfg.items.pyro.impact;
-      heat = cfg.items.pyro.heatOnUse;
+    case 'pyro': {
+      // M5: a carried item (balance items.json, use 'pyro') is needed and consumed, even when stopped.
+      const item = input.itemId
+        ? (p.setup.items ?? []).find((it) => it.itemId === input.itemId && (p.summary.itemsUsed?.[it.itemId] ?? 0) < it.quantity)
+        : nextPyroItem(p);
+      if (!item) return fail('panel.noPyro');
+      delta = a.delta * item.impact;
+      heat = item.heatOnUse;
       if (rng.float() < cfg.panel.pyroStewardChance) {
         outcome = 'failed';
         delta = 0;
       }
       commit.push(() => {
         p.summary.pyroUsed += 1;
+        p.summary.itemsUsed ??= {};
+        p.summary.itemsUsed[item.itemId] = (p.summary.itemsUsed[item.itemId] ?? 0) + 1;
       });
       break;
+    }
     case 'banner': {
       const check = checkBannerText(data, input.text ?? '');
       if (!check.ok) return fail(`banner.${check.reason}`);

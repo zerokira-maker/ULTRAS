@@ -26,6 +26,7 @@ import { newId } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
 import { getProtagonist } from '@/sim/members/people';
+import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
 import { bindActors, buildParams, missingParams, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
@@ -255,6 +256,8 @@ export function resolveDecision(
   if (msg.resolved) return { ok: false, errorKey: 'error.events.alreadyResolved' };
   const i = world.events.pending.findIndex((d) => d.id === msg.refId);
   const pending = world.events.pending[i];
+  // M5: clash decisions share the inbox decision flow (sim/clashes/decision.ts).
+  if (!pending && pendingClashOf(world, msg)) return resolveClashDecision(ctx, msg, choiceId, auto);
   if (!pending) return { ok: false, errorKey: 'error.events.decisionNotFound' };
   const def = eventDef(data, pending.eventId);
   if (!def) {

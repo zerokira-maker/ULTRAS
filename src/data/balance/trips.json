@@ -1,0 +1,55 @@
+{
+  "transports": {
+    "coach": { "pricing": "unit", "capacity": 50, "maxUnits": 8, "baseCost": 200, "costPerKm": 1.2, "minKm": 0, "maxKm": 1100, "overSea": false, "places": { "station": 0, "serviceArea": 0.35 }, "breakdown": 0.05, "delay": 0.08, "check": 0.3 },
+    "minivan": { "pricing": "unit", "capacity": 8, "maxUnits": 10, "baseCost": 60, "costPerKm": 0.45, "minKm": 0, "maxKm": 900, "overSea": false, "places": { "station": 0, "serviceArea": 0.3 }, "breakdown": 0.04, "delay": 0.06, "check": 0.2 },
+    "car": { "pricing": "unit", "capacity": 4, "maxUnits": 15, "baseCost": 0, "costPerKm": 0.25, "minKm": 0, "maxKm": 800, "overSea": false, "places": { "station": 0, "serviceArea": 0.2 }, "breakdown": 0.03, "delay": 0.05, "check": 0.1 },
+    "train": { "pricing": "person", "capacity": 400, "maxUnits": 1, "baseCost": 8, "costPerKm": 0.09, "minKm": 80, "maxKm": 2000, "overSea": false, "places": { "station": 0.45, "serviceArea": 0 }, "breakdown": 0.02, "delay": 0.15, "check": 0.35 },
+    "plane": { "pricing": "person", "capacity": 180, "maxUnits": 2, "baseCost": 60, "costPerKm": 0.12, "minKm": 450, "maxKm": 3000, "overSea": true, "places": { "station": 0.15, "serviceArea": 0 }, "breakdown": 0.01, "delay": 0.12, "check": 0.3 }
+  },
+  "guestSector": {
+    "capacityByTier": [1800, 900, 450],
+    "ticketPriceByTier": [28, 18, 12]
+  },
+  "plan": {
+    "horizonDays": 10,
+    "minLevel": 2,
+    "baseTurnout": 0.45,
+    "turnoutFalloffKm": 900,
+    "minDistanceFactor": 0.35,
+    "groupShare": 0.5
+  },
+  "prescriptions": {
+    "decideDays": 3,
+    "hostility": { "twinned": 0, "friendly": 0, "neutral": 0.15, "rival": 0.6, "hatred": 1 },
+    "totalBan": { "base": 0.01, "perHostility": 0.12, "heatWeight": 0.1, "max": 0.4 },
+    "residentsBan": { "base": 0.03, "perHostility": 0.2, "heatWeight": 0.15, "max": 0.6 },
+    "escort": { "base": 0.1, "perHostility": 0.6, "heatWeight": 0.2, "max": 0.95 },
+    "mandatoryRoute": { "base": 0.05, "perHostility": 0.5, "heatWeight": 0.2, "max": 0.9 },
+    "schedule": { "base": 0.1, "perHostility": 0.5, "heatWeight": 0.1, "max": 0.9 },
+    "residentsFactor": 0.25
+  },
+  "journey": {
+    "escortFactor": 0.5,
+    "routeFactor": 0.4,
+    "scheduleFactor": 0.7,
+    "prematch": { "base": 0.25, "early": 1.4, "normal": 1, "late": 0.6 },
+    "march": 0.35,
+    "outflow": { "base": 0.2, "tensionFactor": 1.6 },
+    "returnFactor": 0.6,
+    "hostilityWeight": 1,
+    "road": { "rivalPool": 3, "opponentWeight": 2, "rivalWeight": 2, "twinnedWeight": 1 },
+    "check": { "heatWeight": 0.8, "searchFactor": 1 },
+    "breakdownMorale": -2,
+    "delayMorale": -1,
+    "maxClashes": 2,
+    "pezzaMinParticipants": 60,
+    "hospitality": { "respect": 0.5, "morale": 2, "rivalryScale": 1 }
+  },
+  "away": {
+    "reputationPerPresence": 0.01,
+    "distanceBonusPerKm": 0.0006,
+    "reputationCap": 3,
+    "respectPerTrip": 0.5
+  },
+  "maxHistory": 40
+}

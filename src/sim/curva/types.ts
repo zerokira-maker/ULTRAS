@@ -25,6 +25,8 @@ export interface AggregateGroup {
   stats: GroupStats;
   ideology: Ideology;
   ideologyPosition: number;
+  /** M5: false once its pezza was taken (sim/clashes). */
+  bannerHeld: boolean;
 }
 
 /** Labels: curva.relation.<type>. Derived from value by balance group.curva.relations.thresholds. */

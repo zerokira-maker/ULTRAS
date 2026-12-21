@@ -47,6 +47,7 @@ export function emptyPlan(world: World, matchId: string): MatchdayPlan {
     assignments: { flagWavers: [], drummers: [], stewards: [] },
     protest: null,
     arrival: 'normal',
+    carried: {},
     travel: null,
     prematch: null,
     live: null,

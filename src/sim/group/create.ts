@@ -15,6 +15,7 @@ import type { GameData } from '@/data/loader';
 import type { Ideology } from '@/data/schemas/people';
 import { addGroupToFanbase } from '@/sim/curva/create';
 import { axisPosition } from '@/sim/ideology/math';
+import { startingInventory } from './inventory';
 import type { Group, GroupStats, Headquarters } from './types';
 
 export interface NewGroupInit {
@@ -61,7 +62,11 @@ export function createGroup(world: World, data: GameData, init: NewGroupInit): G
     lastSplitOn: null,
     lastAssemblyOn: null,
     dissolvedOn: null,
+    inventory: [],
+    historicBanner: { state: 'held', holder: null, since: null },
+    capturedBanners: [],
   };
+  group.inventory = startingInventory(data, group);
   world.groups[group.id] = group;
   addGroupToFanbase(world, data, init.clubId, group.id);
   return group;

@@ -83,6 +83,8 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
         for (const k of c.kinds) if (!occupations.has(k)) issues.push(`${where}: unknown occupation ${k}`);
       if (c.type === 'relation') actor(c.actor);
       if (c.type === 'attribute') actor(c.target);
+      if (c.type === 'item' && !(c.itemType in data.balance.items.types))
+        issues.push(`${where}: unknown item type ${c.itemType}`);
     });
     walkEffects(effects, (e) => {
       if (e.type === 'chain' && !eventIds.has(e.eventId)) issues.push(`${where}: unknown event ${e.eventId}`);
@@ -90,6 +92,8 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
       if (e.type === 'role' && !roleIds.has(e.role)) issues.push(`${where}: unknown role ${e.role}`);
       if (e.type === 'relation') actor(e.actor);
       if (e.type === 'attribute' || e.type === 'stat' || e.type === 'check') actor(e.target);
+      if (e.type === 'item' && !(e.itemType in data.balance.items.types))
+        issues.push(`${where}: unknown item type ${e.itemType}`);
     });
   };
 

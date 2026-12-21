@@ -1,0 +1,18 @@
+{
+  "thresholds": { "twinned": 70, "friendly": 30, "rival": -30, "hatred": -70 },
+  "typeValues": { "twinned": 85, "friendly": 45, "neutral": 0, "rival": -50, "hatred": -85 },
+  "baseline": { "ideologyWeight": 30, "sameCity": -45, "nearValue": -20, "nearKm": 120, "cap": 50 },
+  "driftRate": 0.05,
+  "events": {
+    "clashWon": { "value": -12, "base": -4 },
+    "clashLost": { "value": -12, "base": -4 },
+    "clashDraw": { "value": -8, "base": -2 },
+    "bannerStolen": { "value": -35, "base": -20 },
+    "favour": { "value": 10, "base": 3 },
+    "solidarity": { "value": 15, "base": 5 },
+    "insult": { "value": -6, "base": -1 },
+    "truce": { "value": 4, "base": 0 }
+  },
+  "maxHistory": 12,
+  "reinforcementShare": 0.15
+}

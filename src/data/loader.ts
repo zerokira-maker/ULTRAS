@@ -11,6 +11,7 @@ import {
   type ChoreographiesFile,
 } from './schemas/matchday';
 import { eventsFileSchema, type EventDef } from './schemas/events';
+import { rivalriesFileSchema, type RivalriesFile } from './schemas/rivalsBalance';
 import { tasksFileSchema, type TaskDef } from './schemas/tasks';
 import { buildTextCatalog, type TextCatalog } from './textCatalog';
 import { validateContentRefs } from './contentRefs';
@@ -33,6 +34,7 @@ export interface GameData {
     leagues: LeaguesFile;
     clubs: ClubsFile;
     groups: GroupsFile;
+    rivalries: RivalriesFile;
   };
   names: {
     it: NamePool[];
@@ -141,6 +143,20 @@ function crossValidate(data: GameData, issues: string[]): void {
     );
   }
 
+  // Rivalry seed: known clubs, no self pairs, no duplicates.
+  const clubIds = new Set(clubs.map((c) => c.id));
+  const seen = new Set<string>();
+  for (const r of data.world.rivalries.rivalries) {
+    for (const id of [r.a, r.b]) if (!clubIds.has(id)) issues.push(`world/rivalries.json: unknown club ${id}`);
+    if (r.a === r.b) issues.push(`world/rivalries.json: ${r.a} paired with itself`);
+    const key = r.a < r.b ? `${r.a}|${r.b}` : `${r.b}|${r.a}`;
+    if (seen.has(key)) issues.push(`world/rivalries.json: duplicate pair ${key}`);
+    seen.add(key);
+  }
+  // Items: starting inventory uses known types.
+  for (const s of data.balance.items.startingInventory)
+    if (!(s.type in data.balance.items.types)) issues.push(`balance/items.json: unknown startingInventory type ${s.type}`);
+
   // Names: one Italian pool, unique nationality codes.
   const codes = [...data.names.it, ...data.names.foreign].map((p) => p.nationality);
   if (new Set(codes).size !== codes.length) issues.push('names: duplicate nationality code');
@@ -165,8 +181,14 @@ export function loadGameData(raw: RawGameData): GameData {
     support: check('balance/support.json', balanceShape.support, raw.balance.support, issues),
     chronicle: check('balance/chronicle.json', balanceShape.chronicle, raw.balance.chronicle, issues),
     matchday: check('balance/matchday.json', balanceShape.matchday, raw.balance.matchday, issues),
+    items: check('balance/items.json', balanceShape.items, raw.balance.items, issues),
+    clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
+    law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),
+    rivals: check('balance/rivals.json', balanceShape.rivals, raw.balance.rivals, issues),
+    trips: check('balance/trips.json', balanceShape.trips, raw.balance.trips, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
+  const rivalries = check('world/rivalries.json', rivalriesFileSchema, raw.world.rivalries, issues);
   const roles = check('content/roles.json', rolesFileSchema, raw.content.roles, issues);
   const chants = check('content/chants.json', chantsFileSchema, raw.content.chants, issues);
   const choreographies = check(
@@ -190,7 +212,7 @@ export function loadGameData(raw: RawGameData): GameData {
   if (issues.length > 0) throw new DataValidationError(issues);
   const data: GameData = {
     balance,
-    world: { leagues, clubs, groups },
+    world: { leagues, clubs, groups, rivalries },
     names: { it, foreign },
     content: { roles, chants, choreographies, bannerFilter },
     events,

@@ -17,7 +17,7 @@ import { clamp, round1 } from '@/sim/football/math';
 import { findMatch, tierOfClub, type MatchLocation } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { practice } from '@/sim/members/growth';
-import { getProtagonist, isInjured } from '@/sim/members/people';
+import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import type { Protagonist } from '@/sim/members/types';
 import { matchSlot, rollAbsence } from './job';
@@ -48,6 +48,10 @@ export function matchCost(world: World, data: GameData, p: Protagonist, m: Match
     const tier = tierOfClub(world, data, world.followedClubId);
     return cfg.homePriceByTier[tier - 1] ?? cfg.homePriceByTier[cfg.homePriceByTier.length - 1] ?? 0;
   }
+  // M5: with a group trip the protagonist pays his share (ticket + part of the transport).
+  const travel = world.matchdayPlans?.[m.id]?.travel;
+  if (travel?.transport && (travel.status === 'planned' || travel.status === 'departed' || travel.status === 'done'))
+    return travel.perHead;
   const other = m.home === world.followedClubId ? m.away : m.home;
   return Math.round(cfg.awayBase + cfg.awayPerKm * clubDistanceKm(data, world.followedClubId, other));
 }
@@ -92,12 +96,28 @@ export function processFollowedMatch(ctx: SimContext): void {
 
   if (plansToAttend(world, p, m)) {
     const cost = matchCost(world, data, p, m);
-    if (isInjured(p, world.date) || p.status.daspo) {
+    // DASPO (sez. 19): no stadium; the protagonist can still work behind the scenes.
+    if (hasActiveDaspo(p, world.date)) {
+      pushMessage(ctx, {
+        kind: 'info',
+        titleKey: 'inbox.career.missedMatch.title',
+        bodyKey: 'inbox.career.missedMatch.body.daspo',
+        params: { until: p.status.daspo?.until ?? '', reporting: p.status.daspo?.reporting ? 1 : 0 },
+      });
+    } else if (isInjured(p, world.date)) {
       pushMessage(ctx, {
         kind: 'info',
         titleKey: 'inbox.career.missedMatch.title',
         bodyKey: 'inbox.career.missedMatch.body.unavailable',
         params: {},
+      });
+    } else if (!home && world.matchdayPlans?.[m.id]?.travel?.status === 'banned') {
+      // Away ban (questura, sez. 17): no trip for anyone.
+      pushMessage(ctx, {
+        kind: 'info',
+        titleKey: 'inbox.career.missedMatch.title',
+        bodyKey: 'trips.msg.missedBanned.body',
+        params: { opponent: clubDef(data, m.home).name },
       });
     } else if (p.personalMoney < cost) {
       pushMessage(ctx, {

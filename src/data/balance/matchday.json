@@ -1,5 +1,5 @@
 {
-  "access": { "choreography": 3, "setlist": 2, "banners": 2, "assignments": 2, "protest": 3, "panel": 2 },
+  "access": { "choreography": 3, "setlist": 2, "banners": 2, "assignments": 2, "protest": 3, "panel": 2, "carried": 1 },
   "plan": {
     "horizonDays": 21,
     "maxSetlist": 8,
@@ -67,9 +67,6 @@
     "silence": { "minutes": 10, "levelPerMinute": -1.5, "clubRelation": -3, "respect": 1, "reputation": 0.5, "publicImage": 0, "heat": 0, "sanctionRisk": 0 },
     "strike": { "minutes": 25, "levelPerMinute": -1.2, "clubRelation": -6, "respect": 2, "reputation": 1, "publicImage": -0.5, "heat": 1, "sanctionRisk": 0 },
     "walkout": { "minutes": 35, "levelPerMinute": -1.8, "clubRelation": -9, "respect": 2.5, "reputation": 1.5, "publicImage": -1, "heat": 2, "sanctionRisk": 0.03 }
-  },
-  "items": {
-    "pyro": { "impact": 0.8, "searchRisk": 0.5, "heatOnUse": 6 }
   },
   "panel": {
     "actions": {

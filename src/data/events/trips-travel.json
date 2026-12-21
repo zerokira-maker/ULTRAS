@@ -1,0 +1,905 @@
+{
+  "events": [
+    {
+      "id": "tr-coach-breakdown",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "help",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "physique",
+                "craft"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "leader",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-coach-breakdown.outcome.helpOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-coach-breakdown.outcome.helpBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sub",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "negotiation"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "leader",
+                  "delta": 5
+                },
+                {
+                  "type": "treasury",
+                  "delta": -80
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-coach-breakdown.outcome.subOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-coach-breakdown.outcome.subBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "tr-motorway-jam",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "determination",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-motorway-jam.outcome.pushOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-motorway-jam.outcome.pushBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "switch",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "message",
+              "key": "event.tr-motorway-jam.outcome.switch"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "tr-route-checkpoint",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "cooperate",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "protest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-route-checkpoint.outcome.protestOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 5
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-route-checkpoint.outcome.protestBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "high",
+          "requires": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "item",
+                  "itemType": "flare",
+                  "min": 1
+                },
+                {
+                  "type": "item",
+                  "itemType": "smoke",
+                  "min": 1
+                },
+                {
+                  "type": "item",
+                  "itemType": "firecracker",
+                  "min": 1
+                }
+              ]
+            }
+          ],
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 55,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.tr-route-checkpoint.outcome.quietOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 45,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 6
+                    },
+                    {
+                      "type": "item",
+                      "itemType": "flare",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.tr-route-checkpoint.outcome.quietBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cooperate"
+    },
+    {
+      "id": "tr-service-area-stop",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 30,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "getoff",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 60,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.tr-service-area-stop.outcome.quiet"
+                    }
+                  ]
+                },
+                {
+                  "weight": 40,
+                  "effects": [
+                    {
+                      "type": "chain",
+                      "eventId": "en-servicearea-rivals"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scout",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "discretion",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "practice",
+                  "key": "discretion",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-service-area-stop.outcome.scoutOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "chain",
+                  "eventId": "en-servicearea-rivals"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "tr-train-station-wait",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        }
+      ],
+      "choices": [
+        {
+          "id": "together",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 65,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.tr-train-station-wait.outcome.earlyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 35,
+                  "effects": [
+                    {
+                      "type": "chain",
+                      "eventId": "en-station-crossing"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "taxi",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "message",
+              "key": "event.tr-train-station-wait.outcome.taxi"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "together"
+    },
+    {
+      "id": "tr-twin-welcome",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "scale": 0.5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.tr-twin-welcome.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "polite",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "polite"
+    },
+    {
+      "id": "tr-away-tickets-missing",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.tr-away-tickets-missing.outcome.wait"
+            }
+          ]
+        },
+        {
+          "id": "negotiate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-away-tickets-missing.outcome.negOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-away-tickets-missing.outcome.negBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -35
+            },
+            {
+              "type": "message",
+              "key": "event.tr-away-tickets-missing.outcome.pay"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "tr-late-return",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        },
+        {
+          "type": "weekday",
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -4
+            },
+            {
+              "type": "practice",
+              "key": "stamina",
+              "amount": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "discretion"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-late-return.outcome.callOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.tr-late-return.outcome.callBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "train",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -40
+            },
+            {
+              "type": "message",
+              "key": "event.tr-late-return.outcome.train"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "tr-escort-rules",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "follow",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "grumble",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "official",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.tr-escort-rules.outcome.official"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "follow"
+    },
+    {
+      "id": "tr-summer-retreat",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            7
+          ]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "passion",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.tr-summer-retreat.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    }
+  ]
+}

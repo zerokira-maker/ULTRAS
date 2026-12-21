@@ -8,10 +8,11 @@ import type { SimContext } from '@/core/system';
 import type { Condition } from '@/data/schemas/events';
 import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
-import { getProtagonist, isInjured } from '@/sim/members/people';
+import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
+import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
-import { nextMatch, statValue, todaysMatch } from './context';
+import { affiliatedGroup, nextMatch, statValue, todaysMatch } from './context';
 import type { EffectScope } from './types';
 
 function inRange(v: number, min?: number, max?: number): boolean {
@@ -89,6 +90,14 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return (p.career.seasonTicketSeason === world.season) === c.value;
     case 'injured':
       return isInjured(p, world.date) === c.value;
+    case 'item': {
+      const g = affiliatedGroup(world);
+      return inRange(g ? stockOf(g, c.itemType) : 0, c.min, c.max);
+    }
+    case 'daspo':
+      return hasActiveDaspo(p, world.date) === c.value;
+    case 'pezza':
+      return affiliatedGroup(world)?.historicBanner.state === c.state;
     case 'activityToday':
       return c.activity === 'hub'
         ? p.career.hubVisits.lastOn === world.date

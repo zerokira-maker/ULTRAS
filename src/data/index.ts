@@ -11,6 +11,12 @@ import groupBalance from './balance/group.json';
 import supportBalance from './balance/support.json';
 import chronicleBalance from './balance/chronicle.json';
 import matchdayBalance from './balance/matchday.json';
+import itemsBalance from './balance/items.json';
+import clashesBalance from './balance/clashes.json';
+import lawBalance from './balance/law.json';
+import rivalsBalance from './balance/rivals.json';
+import tripsBalance from './balance/trips.json';
+import rivalries from './world/rivalries.json';
 import chants from './content/chants.json';
 import choreographies from './content/choreographies.json';
 import bannerFilter from './content/banner-filter.json';
@@ -43,11 +49,17 @@ export const rawGameData: RawGameData = {
     support: supportBalance,
     chronicle: chronicleBalance,
     matchday: matchdayBalance,
+    items: itemsBalance,
+    clashes: clashesBalance,
+    law: lawBalance,
+    rivals: rivalsBalance,
+    trips: tripsBalance,
   },
   world: {
     leagues,
     clubs,
     groups,
+    rivalries,
   },
   names: {
     it: namesIt,

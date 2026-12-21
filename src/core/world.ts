@@ -8,6 +8,7 @@
  * sim/members, sim/group), news, flags, events (sim/events), textMemory (core/text).
  * M4a: liveMatch, matchReports (sim/football/liveTypes.ts).
  * M4b: matchdayPlans, chantKnowledge (sim/support/types.ts).
+ * M5: rivalries (sim/rivals), clashes (sim/clashes), law (sim/law), trips (sim/trips).
  * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
@@ -30,6 +31,11 @@ import type { MatchdayPlan } from '@/sim/support/types';
 import type { NewsItem } from '@/sim/media/news';
 import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
+import type { Rivalry } from '@/sim/rivals/types';
+import { seedRivalries } from '@/sim/rivals/relations';
+import { emptyClashesState, type ClashesState } from '@/sim/clashes/types';
+import { emptyLawState, type LawState } from '@/sim/law/types';
+import { emptyTripsState, type TripsState } from '@/sim/trips/types';
 
 export type ID = string;
 
@@ -129,6 +135,14 @@ export interface World {
   matchdayPlans: Record<ID, MatchdayPlan>;
   /** How well the curva knows each chant, 0-100 (sim/support/chants.ts); missing = chant.initialKnowledge. */
   chantKnowledge: Record<ID, number>;
+  /** Sparse fanbase relations: pairKey(clubA, clubB) -> rivalry (sim/rivals). Missing = baseline. */
+  rivalries: Record<string, Rivalry>;
+  /** Pending clash decisions and recent clashes (sim/clashes). */
+  clashes: ClashesState;
+  /** Questore, searches, convocations (sim/law). */
+  law: LawState;
+  /** Away trips (sim/trips, Sonnet). */
+  trips: TripsState;
 }
 
 /** Choices made on the new game screen. Every field has a default (tests, old saves). */
@@ -192,8 +206,13 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     matchReports: [],
     matchdayPlans: {},
     chantKnowledge: {},
+    rivalries: {},
+    clashes: emptyClashesState(),
+    law: emptyLawState(time.startDate, data.balance.law.questore.initial),
+    trips: emptyTripsState(),
   };
   generateFootballWorld(world, data, setup.followedClubId);
   generatePeopleWorld(world, data, setup.protagonist);
+  seedRivalries(world, data);
   return world;
 }

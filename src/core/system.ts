@@ -14,6 +14,7 @@ import type { InboxMessage, World } from './world';
 import type { GameData } from '@/data/loader';
 import type { LifeEventKind } from '@/data/schemas/people';
 import type { LeaveReason } from '@/sim/group/membership';
+import type { ClashResolution } from '@/data/schemas/clashesBalance';
 
 /** Events emitted on ctx.bus. Add new events here with their payload type. */
 export interface SimEvents {
@@ -49,6 +50,14 @@ export interface SimEvents {
   'group:founded': { groupId: string; founderId: string; splitFrom: string | null };
   'group:dissolved': { groupId: string };
   'curva:hegemonyChanged': { clubId: string; from: string | null; to: string | null };
+  /* M5: clashes and law. */
+  /** A clash ended (after the loot choice, if any): sim/clashes/consequences.ts finalizeClash. */
+  'clash:resolved': { clashId: string; resolution: ClashResolution; opponentClubId: string };
+  /** A member was stopped or arrested (sim/law/justice.ts). */
+  'law:case': { memberId: string; kind: 'stop' | 'arrest' };
+  'law:daspo': { memberId: string; months: number; reporting: boolean };
+  /** Stored or carried material searched (units = illegal units confiscated). */
+  'law:search': { groupId: string; units: number };
 }
 
 /** Long-lived context shared by all systems of one engine instance. */

@@ -1,0 +1,271 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { TRANSPORTS, type Transport } from '@/sim/trips/types';
+import type { TripMatchView } from '@/sim/trips/views';
+import { useGameActions, useGameStore } from '../store/gameStore';
+import { useSimQuery } from '../sim/useSimQuery';
+import { FocusButton } from '../components/FocusButton';
+import { OptionGroup } from '../components/OptionGroup';
+import { formatCurrency, formatShortDate } from '../format';
+import { QueryView } from './football/common';
+import { useLanguage } from './shared';
+import styles from './screens.module.css';
+import gstyles from './group/group.module.css';
+
+const STEPS = [-10, -1, 1, 10] as const;
+
+/** Away trips (sez. 17): plan of the next away matches, questura prescriptions, history. */
+export function TripsScreen() {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const actions = useGameActions();
+  const snapshot = useGameStore((s) => s.snapshot);
+  const busy = useGameStore((s) => s.busy);
+  const [version, setVersion] = useState(0);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [transport, setTransport] = useState<Transport | null>(null);
+  const [people, setPeople] = useState(0);
+  const q = useSimQuery((c) => c.getTrips(), [snapshot?.date, version]);
+  const view = q.data;
+  const match: TripMatchView | null = view?.matches.find((m) => m.matchId === selected) ?? view?.matches[0] ?? null;
+
+  // Local draft follows the stored plan (or the suggestion) whenever it changes.
+  const draftKey = match ? `${match.matchId}|${match.plan?.transport}|${match.plan?.participants}|${match.status}` : '';
+  useEffect(() => {
+    if (!match) return;
+    setTransport(match.plan?.transport ?? null);
+    setPeople(match.plan && match.plan.participants > 0 ? match.plan.participants : match.suggested);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftKey]);
+
+  const save = async (next: Transport | null, count: number): Promise<void> => {
+    if (!match) return;
+    await actions.dispatch({ type: 'setTripPlan', matchId: match.matchId, transport: next, participants: count });
+    setVersion((v) => v + 1);
+  };
+
+  const editable = match !== null && match.lockedReason === null && !busy;
+  const chosen = match?.options.find((o) => o.transport === transport) ?? null;
+  const maxPeople = chosen?.max ?? 0;
+  const quoteCost = chosen ? chosen.perHead : 0;
+
+  return (
+    <section className={styles.screen} aria-labelledby="trips-title">
+      <h1 id="trips-title">{t('trips.title')}</h1>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null}>
+        {view && (
+          <>
+            <p className={styles.dim}>
+              {t('trips.funds', {
+                treasury: formatCurrency(view.treasury, language),
+                money: formatCurrency(view.personalMoney, language),
+              })}
+            </p>
+            {!view.hasGroup && <p className={styles.notice}>{t('trips.noGroup')}</p>}
+            {view.hasGroup && !view.canEdit && (
+              <p className={styles.notice} role="status">
+                {t('trips.noAccess', { level: view.minLevel })}
+              </p>
+            )}
+            {view.matches.length === 0 && <p className={styles.dim}>{t('trips.noMatch')}</p>}
+            {view.matches.length > 1 && match && (
+              <OptionGroup<string>
+                label={t('trips.matchSelect')}
+                options={view.matches.map((m) => ({
+                  value: m.matchId,
+                  label: `${formatShortDate(m.date, language)} · ${m.opponentName}`,
+                }))}
+                value={match.matchId}
+                onChange={setSelected}
+              />
+            )}
+            {match && (
+              <div className={styles.panel} data-testid="trip-match">
+                <h2>{t('trips.matchTitle', { opponent: match.opponentName })}</h2>
+                <p className={styles.dim}>
+                  {t('trips.matchFacts', {
+                    date: formatShortDate(match.date, language),
+                    kickoff: match.kickoff,
+                    km: match.km,
+                    days: match.daysLeft,
+                    rivalry: t(`rivalry.type.${match.rivalry}`),
+                  })}
+                </p>
+                <p data-testid="trip-status">{t(`trips.status.${match.status}`)}</p>
+                {match.lockedReason && match.lockedReason !== 'level' && (
+                  <p className={styles.notice} role="status">
+                    {t(`trips.locked.${match.lockedReason}`)}
+                  </p>
+                )}
+                <h3>{t('trips.prescriptions.title')}</h3>
+                <p className={styles.dim}>
+                  {match.prescriptions.decided ? t('trips.prescriptions.decided') : t('trips.prescriptions.provisional')}
+                </p>
+                <ul className={styles.list} data-testid="trip-prescriptions">
+                  {match.prescriptions.banned && <li>{t('trips.prescriptions.banned')}</li>}
+                  {match.prescriptions.residentsBan && <li>{t('trips.prescriptions.residentsBan')}</li>}
+                  {match.prescriptions.escort && <li>{t('trips.prescriptions.escort')}</li>}
+                  {match.prescriptions.mandatoryRoute && <li>{t('trips.prescriptions.mandatoryRoute')}</li>}
+                  {match.prescriptions.fixedSchedule && <li>{t('trips.prescriptions.fixedSchedule')}</li>}
+                  {!match.prescriptions.banned &&
+                    !match.prescriptions.residentsBan &&
+                    !match.prescriptions.escort &&
+                    !match.prescriptions.mandatoryRoute &&
+                    !match.prescriptions.fixedSchedule && <li className={styles.dim}>{t('trips.prescriptions.none')}</li>}
+                </ul>
+                <h3>{t('trips.plan.title')}</h3>
+                {match.plan ? (
+                  <p data-testid="trip-plan">
+                    {match.plan.transport
+                      ? t('trips.plan.summary', {
+                          transport: t(`trip.transport.${match.plan.transport}`),
+                          participants: match.plan.participants,
+                          vehicles: match.plan.vehicles,
+                          cost: formatCurrency(match.plan.cost, language),
+                          group: formatCurrency(match.plan.groupPays, language),
+                          perHead: formatCurrency(match.plan.perHead, language),
+                        })
+                      : t('trips.plan.none')}
+                    {match.plan.auto ? ` · ${t('trips.plan.auto')}` : ''}
+                  </p>
+                ) : (
+                  <p className={styles.dim}>{t('trips.plan.notYet')}</p>
+                )}
+                <p className={styles.dim}>
+                  {t('trips.sector', {
+                    seats: match.guestSeats,
+                    price: formatCurrency(match.ticketPrice, language),
+                    size: match.groupSize,
+                  })}
+                </p>
+                <div className={gstyles.tableWrap}>
+                  <table className={gstyles.dense} data-testid="trip-options">
+                    <thead>
+                      <tr>
+                        <th scope="col" className={gstyles.left}>
+                          {t('trips.column.transport')}
+                        </th>
+                        <th scope="col">{t('trips.column.capacity')}</th>
+                        <th scope="col">{t('trips.column.max')}</th>
+                        <th scope="col">{t('trips.column.cost')}</th>
+                        <th scope="col">{t('trips.column.group')}</th>
+                        <th scope="col">{t('trips.column.perHead')}</th>
+                        <th scope="col" className={gstyles.left}>
+                          {t('trips.column.note')}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {TRANSPORTS.map((kind) => {
+                        const o = match.options.find((x) => x.transport === kind);
+                        if (!o) return null;
+                        return (
+                          <tr key={kind}>
+                            <td className={gstyles.left}>
+                              <FocusButton
+                                role="radio"
+                                aria-checked={transport === kind}
+                                selected={transport === kind}
+                                disabled={!editable || o.block !== null}
+                                onPress={() => {
+                                  setTransport(kind);
+                                  setPeople((p) => Math.min(Math.max(1, p), Math.max(1, o.max)));
+                                }}
+                              >
+                                {t(`trip.transport.${kind}`)}
+                              </FocusButton>
+                            </td>
+                            <td>{o.capacity}</td>
+                            <td>{o.max}</td>
+                            <td>{formatCurrency(o.cost, language)}</td>
+                            <td>{formatCurrency(o.groupPays, language)}</td>
+                            <td>{formatCurrency(o.perHead, language)}</td>
+                            <td className={gstyles.left}>{o.block ? t(`trips.block.${o.block}`) : ''}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <div className={styles.actions} role="group" aria-label={t('trips.participants', { count: people })}>
+                  <span data-testid="trip-people">{t('trips.participants', { count: people })}</span>
+                  {STEPS.map((step) => (
+                    <FocusButton
+                      key={step}
+                      disabled={!editable || transport === null}
+                      onPress={() => setPeople((p) => Math.min(Math.max(1, p + step), Math.max(1, maxPeople)))}
+                    >
+                      {step > 0 ? `+${step}` : `${step}`}
+                    </FocusButton>
+                  ))}
+                  <span className={styles.dim}>{t('trips.yourCost', { cost: formatCurrency(quoteCost, language) })}</span>
+                </div>
+                <div className={styles.actions}>
+                  <FocusButton
+                    variant="primary"
+                    disabled={!editable || transport === null || people < 1}
+                    onPress={() => void save(transport, people)}
+                  >
+                    {t('trips.save')}
+                  </FocusButton>
+                  <FocusButton variant="danger" disabled={!editable} onPress={() => void save(null, 0)}>
+                    {t('trips.cancel')}
+                  </FocusButton>
+                </div>
+              </div>
+            )}
+            <h2>{t('trips.history.title')}</h2>
+            {view.history.length === 0 ? (
+              <p className={styles.dim}>{t('trips.history.empty')}</p>
+            ) : (
+              <div className={gstyles.tableWrap}>
+                <table className={gstyles.dense} data-testid="trip-history">
+                  <thead>
+                    <tr>
+                      <th scope="col" className={gstyles.left}>
+                        {t('trips.history.date')}
+                      </th>
+                      <th scope="col" className={gstyles.left}>
+                        {t('trips.history.opponent')}
+                      </th>
+                      <th scope="col" className={gstyles.left}>
+                        {t('trips.column.transport')}
+                      </th>
+                      <th scope="col">{t('trips.history.participants')}</th>
+                      <th scope="col">{t('trips.history.paid')}</th>
+                      <th scope="col">{t('trips.history.reputation')}</th>
+                      <th scope="col" className={gstyles.left}>
+                        {t('trips.history.events')}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {view.history.map((h) => (
+                      <tr key={h.matchId}>
+                        <td className={gstyles.left}>{formatShortDate(h.date, language)}</td>
+                        <td className={gstyles.left}>
+                          {h.opponentName}
+                          {h.status !== 'done' && <span className={gstyles.badge}>{t(`trips.status.${h.status}`)}</span>}
+                        </td>
+                        <td className={gstyles.left}>{h.transport ? t(`trip.transport.${h.transport}`) : '—'}</td>
+                        <td>{h.participants}</td>
+                        <td>{formatCurrency(h.paidByGroup, language)}</td>
+                        <td>{h.reputation}</td>
+                        <td className={gstyles.left}>
+                          {[
+                            ...h.clashes.map((c) => t(`clash.resolution.${c.resolution}`)),
+                            ...h.hospitality.map((club) => t('trips.history.hosted', { club })),
+                          ].join(' · ') || '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        )}
+      </QueryView>
+    </section>
+  );
+}

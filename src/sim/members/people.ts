@@ -28,3 +28,8 @@ export function fullName(m: Pick<Member, 'firstName' | 'lastName'>): string {
 export function isInjured(m: Member, date: string): boolean {
   return m.status.injuryUntil !== null && m.status.injuryUntil >= date;
 }
+
+/** True while a DASPO covers `date` (sez. 19): no stadium, behind-the-scenes work only. */
+export function hasActiveDaspo(m: Pick<Member, 'status'>, date: string): boolean {
+  return m.status.daspo !== null && m.status.daspo.from <= date && m.status.daspo.until >= date;
+}

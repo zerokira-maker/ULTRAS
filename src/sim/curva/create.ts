@@ -72,6 +72,7 @@ export function createAggregateGroup(
     stats: { ...init.stats },
     ideology: { ...init.ideology },
     ideologyPosition: axisPosition(init.ideology.axis),
+    bannerHeld: true,
   };
   for (const other of fanbaseGroupIds(fb))
     setCurvaRelation(world, data, clubId, group.id, other, data.balance.group.curva.relations.base);

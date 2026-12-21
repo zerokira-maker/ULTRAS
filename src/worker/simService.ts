@@ -46,6 +46,10 @@ import type { MatchCentreView } from '@/sim/football/liveViews';
 import * as chronicleViews from '@/sim/football/chronicleView';
 import * as supportViews from '@/sim/support/views';
 import type { CurvaPanelView, MatchdayPlanView } from '@/sim/support/views';
+import * as tripViews from '@/sim/trips/views';
+import type { TripsView } from '@/sim/trips/views';
+import { getJusticeView, type JusticeView } from '@/sim/law/views';
+import { getInventoryView, type InventoryView } from '@/sim/group/inventoryViews';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type {
   ClubDetailView,
@@ -183,6 +187,15 @@ export interface SimWorkerApi {
   getMatchdayPlan(matchId?: string): Promise<MatchdayPlanView>;
   /** Panel of the match being played live (available: false otherwise). */
   getCurvaPanel(): Promise<CurvaPanelView>;
+
+  /*
+   * Trips, justice, inventory (M5). View models: sim/trips/views.ts, sim/law/views.ts,
+   * sim/group/inventoryViews.ts. Actions via dispatch(): setTripPlan, moveItems, discardItems,
+   * setCarried (the match plan screen).
+   */
+  getTrips(): Promise<TripsView>;
+  getJustice(): Promise<JusticeView>;
+  getInventory(): Promise<InventoryView>;
 }
 
 export interface SimServiceDeps {
@@ -363,6 +376,15 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getCurvaPanel() {
       return query((w, d) => supportViews.getCurvaPanelView(w, d));
+    },
+    async getTrips() {
+      return query((w, d) => tripViews.getTripsView(w, d));
+    },
+    async getJustice() {
+      return query((w, d) => getJusticeView(w, d));
+    },
+    async getInventory() {
+      return query((w, d) => getInventoryView(w, d));
     },
   };
 }

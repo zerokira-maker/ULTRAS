@@ -31,7 +31,10 @@ function open(mutate: (d: ReturnType<typeof realData>) => void = () => undefined
     mutate(d);
   });
 }
-const data = open();
+/** M5: pyro needs a carried item; flares always pass the gate in these tests. */
+const data = open((d) => {
+  d.balance.items.types.flare!.gateRisk = 0;
+});
 
 /** Advances until the next followed match is within the planning horizon; returns its id. */
 function nearMatch(engine: GameEngine, daysBefore = 12): string {
@@ -55,6 +58,11 @@ function toKickoff(engine: GameEngine, matchId: string): void {
 const act = (e: GameEngine, input: Record<string, unknown>) => e.dispatch({ type: 'curvaAction', ...input });
 const plan = (engine: GameEngine, matchId: string, patch: Record<string, unknown>) =>
   engine.dispatch({ type: 'updateMatchdayPlan', matchId, patch });
+/** M5: brings one flare of the group stock to the match. */
+const carryFlare = (engine: GameEngine, matchId: string) => {
+  const flare = plannerGroup(engine.world)!.inventory.find((i) => i.type === 'flare')!;
+  expect(engine.dispatch({ type: 'setCarried', matchId, carried: { [flare.id]: 1 } })).toEqual({ ok: true });
+};
 
 describe('banner filter', () => {
   it('accepts ordinary messages and trims them', () => {
@@ -225,10 +233,11 @@ describe('support index and choreography', () => {
 });
 
 describe('curva panel', () => {
-  function liveEngine(seed: number, patch: Record<string, unknown> = {}) {
+  function liveEngine(seed: number, patch: Record<string, unknown> = {}, flare = false) {
     const engine = GameEngine.newGame(seed, data);
     const matchId = nearMatch(engine, 14);
     plan(engine, matchId, { chantSetlist: ['never-alone', 'all-the-way'], choreographyId: 'scarf-wall', ...patch });
+    if (flare) carryFlare(engine, matchId);
     toKickoff(engine, matchId);
     expect(engine.dispatch({ type: 'startLiveMatch', matchId })).toEqual({ ok: true });
     return { engine, matchId };
@@ -253,7 +262,7 @@ describe('curva panel', () => {
   });
 
   it('answer needs a rival chant; pyro records risk and heat; no energy blocks', () => {
-    const { engine } = liveEngine(42);
+    const { engine } = liveEngine(42, {}, true);
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 5 });
     const s = engine.world.liveMatch!;
     s.panel!.rivalChantUntil = null;
@@ -363,9 +372,11 @@ describe('settlement', () => {
     const risky = open((d) => {
       d.balance.matchday.panel.actions.pyro.sanctionRisk = 1;
       d.balance.matchday.panel.pyroStewardChance = 0;
+      d.balance.items.types.flare!.gateRisk = 0;
     });
     const engine = GameEngine.newGame(52, risky);
     const matchId = nearMatch(engine, 14);
+    carryFlare(engine, matchId);
     toKickoff(engine, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 8 });

@@ -1,0 +1,575 @@
+{
+  "events": [
+    {
+      "id": "lw-questura-convocation",
+      "weight": 25,
+      "repeatable": true,
+      "cooldownDays": 14,
+      "conditions": [
+        {
+          "type": "flag",
+          "key": "law.convoked",
+          "set": true
+        }
+      ],
+      "allowEarly": true,
+      "choices": [
+        {
+          "id": "lawyer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -60
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -5
+            },
+            {
+              "type": "flag",
+              "key": "law.convoked",
+              "op": "clear",
+              "value": 1
+            },
+            {
+              "type": "message",
+              "key": "event.lw-questura-convocation.outcome.lawyer"
+            }
+          ]
+        },
+        {
+          "id": "alone",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "law.convoked",
+              "op": "clear",
+              "value": 1
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "pressureResistance"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-questura-convocation.outcome.aloneOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 5
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-questura-convocation.outcome.aloneBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "law.convoked",
+              "op": "clear",
+              "value": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 8
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 70,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.lw-questura-convocation.outcome.ignoreOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 30,
+                  "effects": [
+                    {
+                      "type": "daspo",
+                      "gravity": 0.4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.lw-questura-convocation.outcome.ignoreBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "alone"
+    },
+    {
+      "id": "lw-daspo-outside",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": true
+        },
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "hub",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.lw-daspo-outside.outcome.hub"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.lw-daspo-outside.outcome.home"
+            }
+          ]
+        },
+        {
+          "id": "outside",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 70,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.lw-daspo-outside.outcome.outsideOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 30,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 6
+                    },
+                    {
+                      "type": "daspo",
+                      "gravity": 0.6,
+                      "months": 6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.lw-daspo-outside.outcome.outsideBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "home"
+    },
+    {
+      "id": "lw-daspo-job",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": true
+        },
+        {
+          "type": "occupation",
+          "kinds": [
+            "worker",
+            "shift-worker",
+            "self-employed"
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "tell",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "honesty"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-daspo-job.outcome.tellOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "jobStanding",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-daspo-job.outcome.tellBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 60,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.lw-daspo-job.outcome.silentOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 40,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "jobStanding",
+                      "delta": -6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.lw-daspo-job.outcome.silentBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "lw-home-search",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 45
+        }
+      ],
+      "choices": [
+        {
+          "id": "cooperate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 60,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.lw-home-search.outcome.coopOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 40,
+                  "effects": [
+                    {
+                      "type": "item",
+                      "itemType": "flare",
+                      "delta": -1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.lw-home-search.outcome.coopBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lawyer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -50
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.lw-home-search.outcome.lawyer"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "pressureResistance"
+              ],
+              "difficulty": 13,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-home-search.outcome.refuseOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 8
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-home-search.outcome.refuseBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cooperate"
+    },
+    {
+      "id": "lw-questore-order",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4
+        },
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 25
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "contest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "leader",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-questore-order.outcome.contestOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.lw-questore-order.outcome.contestBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.lw-questore-order.outcome.silence"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "accept"
+    }
+  ]
+}

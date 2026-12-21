@@ -28,6 +28,8 @@ function listSources(dir: string): string[] {
 
 const itKeys = flatten(it_ as Tree);
 const enKeys = flatten(en as Tree);
+// World flags that share a namespace prefix with i18n keys (clash.*, law.*): not texts.
+const FLAG_LITERALS = new Set(['clash.today', 'clash.pezzaLost', 'law.convoked']);
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe('i18n', () => {
@@ -52,7 +54,7 @@ describe('i18n', () => {
       for (const m of readFileSync(file, 'utf8').matchAll(re)) {
         const key = m[1] as string;
         found += 1;
-        if (!key.endsWith('.') && !itKeys.has(key)) missing.push(`${file}: ${key}`);
+        if (!key.endsWith('.') && !FLAG_LITERALS.has(key) && !itKeys.has(key)) missing.push(`${file}: ${key}`);
       }
     }
     expect(found).toBeGreaterThan(5);

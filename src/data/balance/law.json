@@ -1,0 +1,27 @@
+{
+  "heat": { "weeklyDecayMember": 1.5, "weeklyDecayGroup": 1.5 },
+  "thresholds": { "strictChecks": 50, "convocation": 60, "search": 55 },
+  "convocation": { "weeklyChance": 0.2, "minDaysBetween": 45 },
+  "search": { "weeklyChance": 0.12, "minDaysBetween": 60, "heatPerUnit": 2, "costPerStack": 250, "hqShare": 0.5 },
+  "daspo": {
+    "minMonths": 12,
+    "maxMonths": 60,
+    "severityShare": 0.4,
+    "repeatFactor": 1.5,
+    "capMonths": 96,
+    "reportingBase": 0.3,
+    "reportingPerGravity": 0.5
+  },
+  "stop": { "heat": 8, "daspoChance": 0.15, "legalCost": 300, "gravity": 0.3 },
+  "arrest": { "heat": 20, "daspoChance": 0.7, "legalCost": 1500, "gravity": 0.8 },
+  "questore": {
+    "initial": 50,
+    "min": 15,
+    "max": 95,
+    "mean": 50,
+    "reversion": 0.08,
+    "noise": 4,
+    "perIncident": 6,
+    "effect": 0.4
+  }
+}

@@ -1,0 +1,92 @@
+import { useTranslation } from 'react-i18next';
+import type { MatchdayPlanView } from '@/sim/support/views';
+import { FocusButton } from '../../components/FocusButton';
+import styles from '../screens.module.css';
+import pstyles from './matchplan.module.css';
+
+/** "What to bring" (sez. 18.5): units of the group stock carried to the stadium, with the gate risk. */
+export function CarriedPanel({
+  view,
+  editable,
+  maxCarried,
+  onSet,
+}: {
+  view: MatchdayPlanView;
+  editable: boolean;
+  maxCarried: number;
+  /** Replaces the whole selection (setCarried). */
+  onSet: (carried: Record<string, number>) => void;
+}) {
+  const { t } = useTranslation();
+  const carried = view.plan.carried;
+  const hintClass = (h: 'low' | 'medium' | 'high') => (h === 'low' ? pstyles.hintLow : h === 'high' ? pstyles.hintHigh : '');
+  const change = (itemId: string, delta: number, stock: number): void => {
+    const next = { ...carried };
+    const value = Math.min(Math.min(stock, maxCarried), Math.max(0, (next[itemId] ?? 0) + delta));
+    if (value <= 0) delete next[itemId];
+    else next[itemId] = value;
+    onSet(next);
+  };
+  return (
+    <div className={styles.panel} data-testid="carried-panel">
+      <h2>{t('inventory.carried.title')}</h2>
+      {!view.access.carried && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+      <p className={styles.dim}>{t('inventory.carried.hint', { max: maxCarried })}</p>
+      {view.stock.length === 0 ? (
+        <p className={styles.dim}>{t('inventory.empty')}</p>
+      ) : (
+        <ul className={styles.list}>
+          {view.stock.map((s) => {
+            const n = carried[s.itemId] ?? 0;
+            return (
+              <li key={s.itemId} className={pstyles.inline}>
+                <span className={pstyles.grow}>
+                  <strong>{t(`item.type.${s.type}`)}</strong>{' '}
+                  <span className={styles.dim}>
+                    {t('inventory.carried.stock', { storage: t(`item.storage.${s.storage}`), quantity: s.quantity })}
+                  </span>
+                  {s.illegal && (
+                    <span className={hintClass(s.risk)}>
+                      {' · '}
+                      {t('inventory.carried.gateRisk', { risk: t(`matchday.hint.${s.risk}`) })}
+                    </span>
+                  )}
+                </span>
+                <FocusButton
+                  aria-label={t('inventory.carried.less', { item: t(`item.type.${s.type}`) })}
+                  disabled={!editable || n <= 0}
+                  onPress={() => change(s.itemId, -1, s.quantity)}
+                >
+                  −
+                </FocusButton>
+                <span data-testid={`carried-${s.itemId}`}>{n}</span>
+                <FocusButton
+                  aria-label={t('inventory.carried.more', { item: t(`item.type.${s.type}`) })}
+                  disabled={!editable || n >= Math.min(s.quantity, maxCarried)}
+                  onPress={() => change(s.itemId, 1, s.quantity)}
+                >
+                  +
+                </FocusButton>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {view.prematch && view.prematch.carried.length > 0 && (
+        <>
+          <h3>{t('inventory.carried.gateTitle')}</h3>
+          <ul className={styles.list} data-testid="carried-gate">
+            {view.prematch.carried.map((c) => (
+              <li key={c.itemId} className={c.confiscated ? pstyles.hintHigh : ''}>
+                {t(c.confiscated ? 'inventory.carried.confiscated' : 'inventory.carried.passed', {
+                  item: t(`item.type.${c.type}`),
+                  quantity: c.quantity,
+                })}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}

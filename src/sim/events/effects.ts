@@ -15,7 +15,11 @@ import { clamp, round1 } from '@/sim/football/math';
 import { shiftIdeology } from '@/sim/ideology/shift';
 import { pushNews } from '@/sim/media/news';
 import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
-import { affiliatedGroup } from './context';
+import { affiliatedGroup, resolveOpponent, todaysMatch } from './context';
+import { openClash } from '@/sim/clashes/open';
+import { addItems, removeItems } from '@/sim/group/inventory';
+import { assignDaspo } from '@/sim/law/justice';
+import { changeRivalry, strongestRival } from '@/sim/rivals/relations';
 import { getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import type { Member } from '@/sim/members/types';
@@ -30,6 +34,12 @@ function target(ctx: SimContext, scope: EffectScope, name?: string): Member | nu
   if (!name || name === 'protagonist') return getProtagonist(ctx.world);
   const id = scope.actors[name];
   return id ? (ctx.world.members[id] ?? null) : null;
+}
+
+/** Opponent fanbase of an M5 effect: the match opponent (default) or the worst rival. */
+function effectOpponent(ctx: SimContext, which: 'match' | 'rival' | undefined): string | null {
+  if (which === 'rival') return strongestRival(ctx.world, ctx.world.followedClubId);
+  return resolveOpponent(ctx.world, ctx.data, 'auto');
 }
 
 /** Schedules effects to run on date + days (onDayStart of the events system). */
@@ -159,5 +169,47 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'ideology':
       shiftIdeology(data, p, e.shift ?? 0, e.intensity ?? 0);
       return;
+    case 'item': {
+      const group = affiliatedGroup(world);
+      if (!group) return;
+      if (e.delta > 0) addItems(data, group, e.itemType, e.delta, e.storage);
+      else {
+        let left = -e.delta;
+        for (const item of group.inventory.filter((i) => i.type === e.itemType))
+          if (left > 0) left -= removeItems(group, item.id, left);
+      }
+      return;
+    }
+    case 'clash': {
+      const opponent = effectOpponent(ctx, e.opponent);
+      if (!opponent) return;
+      openClash(ctx, {
+        place: e.place,
+        opponentClubId: opponent,
+        matchId: todaysMatch(world, data)?.matchId ?? null,
+        ...(e.escort !== undefined ? { escort: e.escort } : {}),
+        ...(e.ambushed !== undefined ? { ambushed: e.ambushed } : {}),
+        ...(e.canAmbush !== undefined ? { canAmbush: e.canAmbush } : {}),
+        ...(e.pezzaPresent !== undefined ? { pezzaPresent: e.pezzaPresent } : {}),
+      });
+      return;
+    }
+    case 'daspo':
+      assignDaspo(
+        ctx,
+        p.id,
+        {
+          gravity: e.gravity ?? 0.5,
+          ...(e.months !== undefined ? { months: e.months } : {}),
+          ...(e.reporting !== undefined ? { reporting: e.reporting } : {}),
+        },
+        () => ctx.rng.float(),
+      );
+      return;
+    case 'rivalry': {
+      const opponent = effectOpponent(ctx, e.opponent);
+      if (opponent) changeRivalry(world, data, world.followedClubId, opponent, e.kind, e.scale ?? 1);
+      return;
+    }
   }
 }

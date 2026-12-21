@@ -20,6 +20,8 @@ import { GROUP_COMMAND_HANDLERS, GROUP_COMMAND_SCHEMAS } from '@/sim/group/comma
 import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/commands';
 import { FOOTBALL_COMMAND_HANDLERS, FOOTBALL_COMMAND_SCHEMAS } from '@/sim/football/live';
 import { SUPPORT_COMMAND_HANDLERS, SUPPORT_COMMAND_SCHEMAS } from '@/sim/support/commands';
+import { INVENTORY_COMMAND_HANDLERS, INVENTORY_COMMAND_SCHEMAS } from '@/sim/group/inventoryCommands';
+import { TRIPS_COMMAND_HANDLERS, TRIPS_COMMAND_SCHEMAS } from '@/sim/trips/plan';
 
 export const markMessageReadSchema = z.object({
   type: z.literal('markMessageRead'),
@@ -42,6 +44,8 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...EVENT_COMMAND_SCHEMAS,
   ...FOOTBALL_COMMAND_SCHEMAS,
   ...SUPPORT_COMMAND_SCHEMAS,
+  ...INVENTORY_COMMAND_SCHEMAS,
+  ...TRIPS_COMMAND_SCHEMAS,
 ]);
 
 export type Command = z.infer<typeof commandSchema>;
@@ -77,6 +81,8 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...EVENT_COMMAND_HANDLERS,
   ...FOOTBALL_COMMAND_HANDLERS,
   ...SUPPORT_COMMAND_HANDLERS,
+  ...INVENTORY_COMMAND_HANDLERS,
+  ...TRIPS_COMMAND_HANDLERS,
 };
 
 /** Validates an untrusted command and runs it. */

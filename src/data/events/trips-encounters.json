@@ -1,0 +1,713 @@
+{
+  "events": [
+    {
+      "id": "en-station-crossing",
+      "phase": "chain",
+      "weight": 1,
+      "repeatable": true,
+      "choices": [
+        {
+          "id": "face",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clash",
+              "place": "station",
+              "opponent": "match",
+              "escort": false
+            }
+          ]
+        },
+        {
+          "id": "avoid",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "discretion",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "practice",
+                  "key": "discretion",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-station-crossing.outcome.avoidOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "clash",
+                  "place": "station",
+                  "opponent": "match",
+                  "ambushed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "police",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.en-station-crossing.outcome.police"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "police"
+    },
+    {
+      "id": "en-servicearea-rivals",
+      "phase": "chain",
+      "weight": 1,
+      "repeatable": true,
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "stand",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clash",
+              "place": "serviceArea",
+              "opponent": "match"
+            }
+          ]
+        },
+        {
+          "id": "back",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "discipline"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-servicearea-rivals.outcome.backOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "clash",
+                  "place": "serviceArea",
+                  "opponent": "match",
+                  "ambushed": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.en-servicearea-rivals.outcome.call"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "back"
+    },
+    {
+      "id": "en-march-provocation",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "march",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 55,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.en-march-provocation.outcome.answerOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 45,
+                  "effects": [
+                    {
+                      "type": "clash",
+                      "place": "march",
+                      "opponent": "match"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cordon",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-march-provocation.outcome.cordonOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-march-provocation.outcome.cordonBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "march"
+    },
+    {
+      "id": "en-outflow-rumor",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 40,
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        }
+      ],
+      "choices": [
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.en-outflow-rumor.outcome.wait"
+            }
+          ]
+        },
+        {
+          "id": "group",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 70,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.en-outflow-rumor.outcome.groupOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 30,
+                  "effects": [
+                    {
+                      "type": "clash",
+                      "place": "outflow",
+                      "opponent": "match",
+                      "ambushed": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "warn",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "leadership"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "leader",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-outflow-rumor.outcome.warnOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.en-outflow-rumor.outcome.warnBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "en-agreed-meeting",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 50,
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        },
+        "contact": {
+          "pick": "contact"
+        }
+      },
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clash",
+              "place": "city",
+              "opponent": "match",
+              "canAmbush": false
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "contact",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.en-agreed-meeting.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "leader",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.en-agreed-meeting.outcome.leader"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leader"
+    },
+    {
+      "id": "en-night-in-town",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        }
+      ],
+      "choices": [
+        {
+          "id": "home",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.en-night-in-town.outcome.home"
+            }
+          ]
+        },
+        {
+          "id": "bar",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 70,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 3
+                    },
+                    {
+                      "type": "practice",
+                      "key": "sociability",
+                      "amount": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.en-night-in-town.outcome.barOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 30,
+                  "effects": [
+                    {
+                      "type": "clash",
+                      "place": "city",
+                      "opponent": "match"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "home"
+    },
+    {
+      "id": "en-banner-in-sight",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clash",
+              "place": "prematch",
+              "opponent": "match",
+              "pezzaPresent": true,
+              "canAmbush": true
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.en-banner-in-sight.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.en-banner-in-sight.outcome.plan"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "plan"
+    },
+    {
+      "id": "en-away-sector-tension",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 35,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        }
+      ],
+      "choices": [
+        {
+          "id": "calm",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "chant",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "insult",
+              "scale": 0.5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            }
+          ]
+        },
+        {
+          "id": "steward",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-away-sector-tension.outcome.stewardOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.en-away-sector-tension.outcome.stewardBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "calm"
+    }
+  ]
+}

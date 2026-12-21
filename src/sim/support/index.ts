@@ -26,7 +26,7 @@ import { clamp, round1 } from '@/sim/football/math';
 import type { SupportInput } from '@/sim/football/matchEngine';
 import { tierOfClub } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
-import { isInjured } from '@/sim/members/people';
+import { hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { drummerBonus, setlistBonus } from './chants';
 import { choreographyTerm } from './choreography';
 import { followedSideOf, isFollowedClub } from './planBase';
@@ -96,7 +96,7 @@ function referenceFor(world: World, data: GameData, clubId: string, travelling: 
 export function memberPresence(cfg: SupportBalance, m: Member, date: string): number {
   if (isInjured(m, date)) return 0;
   if (m.life.illUntil !== null && m.life.illUntil >= date) return 0;
-  if (m.status.daspo && m.status.daspo.until >= date) return 0;
+  if (hasActiveDaspo(m, date)) return 0;
   const p = cfg.presence;
   return clamp(
     (m.status.availability / 100) * (p.passionBase + m.attributes.passion * p.passionPerPoint),

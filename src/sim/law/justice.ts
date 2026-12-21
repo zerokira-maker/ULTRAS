@@ -1,0 +1,172 @@
+/**
+ * Stops (fermi), arrests and DASPO (sez. 19). Balance: law.json stop / arrest / daspo.
+ *
+ *   stopMember(ctx, memberId, roll)    identification + heat + legal cost + DASPO chance
+ *   arrestMember(ctx, memberId, roll)  heavier version of the same
+ *   assignDaspo(ctx, memberId, { gravity, months?, reporting? }, roll)
+ *   expireDaspos(ctx)                  daily (law system)
+ *   daspoMonths(world, data, gravity, repeat)
+ * `roll` returns floats in [0, 1): pass `() => ctx.rng.float()` from commands and clash
+ * resolution, or a lot-based roller from pure flows. Every draw goes through it.
+ *
+ * Legal costs: the member's group legal fund pays first (cassa legale, sez. 21); the rest
+ * comes from the protagonist's money (protagonist) or the group treasury (NPC), never
+ * below zero. Protagonist cases go to his legalRecord and to the inbox.
+ * Text keys (content agent): inbox.law.{stop|arrest|daspo|daspoExpired}.{title|body}
+ *   params: {months} {until} {reporting} (0/1) {cost}.
+ */
+import { addDays, daysInMonth, parseDate, formatDate, type GameDate } from '@/core/date';
+import { pushMessage } from '@/core/inbox';
+import type { SimContext } from '@/core/system';
+import { newId, type World } from '@/core/world';
+import type { GameData } from '@/data/loader';
+import { clamp, round1 } from '@/sim/football/math';
+import { isProtagonist } from '@/sim/members/people';
+import type { Daspo, Member, Protagonist } from '@/sim/members/types';
+import { addMemberHeat, severityFactor } from './heat';
+
+export type Roll = () => number;
+
+const NS = ['inbox', 'law'].join('.');
+
+export function addMonths(date: GameDate, months: number): GameDate {
+  const { year, month, day } = parseDate(date);
+  const total = year * 12 + (month - 1) + months;
+  const y = Math.floor(total / 12);
+  const m = (total % 12) + 1;
+  return formatDate({ year: y, month: m, day: Math.min(day, daysInMonth(y, m)) });
+}
+
+function protagonistOf(world: World, m: Member): Protagonist | null {
+  return isProtagonist(world, m.id) ? (m as Protagonist) : null;
+}
+
+/** DASPO length in months for an incident of `gravity` 0-1. */
+export function daspoMonths(world: World, data: GameData, gravity: number, repeat: boolean): number {
+  const cfg = data.balance.law.daspo;
+  const s = (world.law?.questore.severity ?? data.balance.law.questore.initial) / 100;
+  const mix = cfg.severityShare * s + (1 - cfg.severityShare) * clamp(gravity, 0, 1);
+  let months = cfg.minMonths + (cfg.maxMonths - cfg.minMonths) * mix;
+  if (repeat) months *= cfg.repeatFactor;
+  return Math.round(clamp(months, cfg.minMonths, cfg.capMonths));
+}
+
+function hadDaspo(world: World, m: Member): boolean {
+  if (m.status.daspo) return true;
+  const p = protagonistOf(world, m);
+  return p !== null && p.legalRecord.some((c) => c.kind === 'daspo');
+}
+
+export interface DaspoInput {
+  gravity: number;
+  /** Override the computed length. */
+  months?: number;
+  /** Override the obbligo di firma draw. */
+  reporting?: boolean;
+}
+
+export interface AssignedDaspo {
+  daspo: Daspo;
+  /** Length of this decision (the stored DASPO may run longer if one was already active). */
+  months: number;
+}
+
+/** Assigns (or extends) a DASPO. */
+export function assignDaspo(ctx: SimContext, memberId: string, input: DaspoInput, roll: Roll): AssignedDaspo | null {
+  const { world, data } = ctx;
+  const m = world.members[memberId];
+  if (!m) return null;
+  const cfg = data.balance.law.daspo;
+  const months = input.months ?? daspoMonths(world, data, input.gravity, hadDaspo(world, m));
+  const reporting = input.reporting ?? roll() < cfg.reportingBase + cfg.reportingPerGravity * clamp(input.gravity, 0, 1);
+  const until = addDays(addMonths(world.date, months), -1);
+  const prev = m.status.daspo;
+  const daspo: Daspo = {
+    from: prev && prev.until >= world.date ? prev.from : world.date,
+    until: prev && prev.until > until ? prev.until : until,
+    reporting: reporting || (prev?.reporting ?? false),
+  };
+  m.status.daspo = daspo;
+  const p = protagonistOf(world, m);
+  if (p) {
+    p.legalRecord.push({ id: newId(world, 'case'), kind: 'daspo', openedOn: world.date, status: 'open', months, reporting });
+    pushMessage(ctx, {
+      kind: 'info',
+      titleKey: `${NS}.daspo.title`,
+      bodyKey: `${NS}.daspo.body`,
+      params: { months, until: daspo.until, reporting: reporting ? 1 : 0 },
+      important: true,
+    });
+  }
+  ctx.bus.emit('law:daspo', { memberId, months, reporting });
+  return { daspo, months };
+}
+
+/** Daily: DASPO past their end are lifted. */
+export function expireDaspos(ctx: SimContext): void {
+  const { world } = ctx;
+  for (const m of Object.values(world.members)) {
+    if (!m.status.daspo || m.status.daspo.until >= world.date) continue;
+    m.status.daspo = null;
+    const p = protagonistOf(world, m);
+    if (!p) continue;
+    for (const c of p.legalRecord) if (c.kind === 'daspo' && c.status === 'open') c.status = 'closed';
+    pushMessage(ctx, { kind: 'info', titleKey: `${NS}.daspoExpired.title`, bodyKey: `${NS}.daspoExpired.body`, params: {} });
+  }
+}
+
+/** Pays a legal cost: group legal fund, then protagonist money / group treasury (never below 0). */
+export function payLegalCost(world: World, m: Member, cost: number): number {
+  if (cost <= 0) return 0;
+  let left = cost;
+  const g = m.groupId ? world.groups[m.groupId] : undefined;
+  if (g) {
+    const fromFund = Math.min(Math.max(0, g.legalFund), left);
+    g.legalFund = round1(g.legalFund - fromFund);
+    left -= fromFund;
+  }
+  const p = protagonistOf(world, m);
+  if (left > 0 && p) {
+    const own = Math.min(Math.max(0, p.personalMoney), left);
+    p.personalMoney = round1(p.personalMoney - own);
+    left -= own;
+  } else if (left > 0 && g) {
+    const t = Math.min(Math.max(0, g.treasury), left);
+    g.treasury = round1(g.treasury - t);
+    left -= t;
+  }
+  return round1(cost - left);
+}
+
+export interface JusticeResult {
+  daspo: AssignedDaspo | null;
+  cost: number;
+}
+
+function process(ctx: SimContext, kind: 'stop' | 'arrest', memberId: string, roll: Roll): JusticeResult {
+  const { world, data } = ctx;
+  const m = world.members[memberId];
+  if (!m) return { daspo: null, cost: 0 };
+  const cfg = data.balance.law[kind];
+  addMemberHeat(m, cfg.heat);
+  const cost = payLegalCost(world, m, cfg.legalCost);
+  const p = protagonistOf(world, m);
+  if (p) {
+    p.legalRecord.push({ id: newId(world, 'case'), kind, openedOn: world.date, status: kind === 'arrest' ? 'open' : 'closed' });
+    pushMessage(ctx, { kind: 'info', titleKey: `${NS}.${kind}.title`, bodyKey: `${NS}.${kind}.body`, params: { cost }, important: true });
+  }
+  ctx.bus.emit('law:case', { memberId, kind });
+  const daspo =
+    roll() < clamp(cfg.daspoChance * severityFactor(world, data), 0, 1)
+      ? assignDaspo(ctx, memberId, { gravity: cfg.gravity }, roll)
+      : null;
+  return { daspo, cost };
+}
+
+export function stopMember(ctx: SimContext, memberId: string, roll: Roll): JusticeResult {
+  return process(ctx, 'stop', memberId, roll);
+}
+
+export function arrestMember(ctx: SimContext, memberId: string, roll: Roll): JusticeResult {
+  return process(ctx, 'arrest', memberId, roll);
+}

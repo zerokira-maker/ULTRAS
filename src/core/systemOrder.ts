@@ -12,6 +12,10 @@
  * career runs before events so that events see the day's attendance, tasks and results.
  * M4b: support (settles the matchday on football:matchPlayed) runs right after football.
  * M3: football -> members -> group -> curva -> ideology -> economy -> career -> events.
+ * M5: football -> support -> members -> group -> curva -> rivals -> ideology -> trips
+ *     -> clashes -> law -> economy -> career -> events.
+ *     trips (Sonnet) opens clashes on travel days; clashes expires unanswered decisions;
+ *     law lifts expired DASPO before career reads the day's attendance.
  */
 import type { SimSystem } from './system';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
@@ -23,6 +27,10 @@ import { membersSystem } from '@/sim/members/system';
 import { groupSystem } from '@/sim/group/system';
 import { curvaSystem } from '@/sim/curva/system';
 import { ideologySystem } from '@/sim/ideology/system';
+import { rivalsSystem } from '@/sim/rivals/system';
+import { tripsSystem } from '@/sim/trips/system';
+import { clashesSystem } from '@/sim/clashes/system';
+import { lawSystem } from '@/sim/law/system';
 
 export const SYSTEM_ORDER: readonly SimSystem[] = [
   footballSystem,
@@ -30,7 +38,11 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   membersSystem,
   groupSystem,
   curvaSystem,
+  rivalsSystem,
   ideologySystem,
+  tripsSystem,
+  clashesSystem,
+  lawSystem,
   monthlyReportSystem,
   careerSystem,
   eventsSystem,

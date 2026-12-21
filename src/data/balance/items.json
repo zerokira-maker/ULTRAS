@@ -1,0 +1,28 @@
+{
+  "types": {
+    "flag": { "illegal": false, "impact": 0.2, "searchRisk": 0, "heatOnUse": 0, "gateRisk": 0, "uses": ["support"], "lootWeight": 4 },
+    "drum": { "illegal": false, "impact": 0.2, "searchRisk": 0, "heatOnUse": 0, "gateRisk": 0, "uses": ["support"], "lootWeight": 1 },
+    "megaphone": { "illegal": false, "impact": 0.2, "searchRisk": 0, "heatOnUse": 0, "gateRisk": 0, "uses": ["support"], "lootWeight": 1 },
+    "section-banner": { "illegal": false, "impact": 0.3, "searchRisk": 0, "heatOnUse": 0, "gateRisk": 0, "uses": ["support"], "lootWeight": 3 },
+    "flare": { "illegal": true, "impact": 0.8, "searchRisk": 0.5, "heatOnUse": 6, "gateRisk": 0.3, "uses": ["pyro"], "lootWeight": 2 },
+    "smoke": { "illegal": true, "impact": 0.6, "searchRisk": 0.4, "heatOnUse": 4, "gateRisk": 0.25, "uses": ["pyro"], "lootWeight": 2 },
+    "firecracker": { "illegal": true, "impact": 1, "searchRisk": 0.7, "heatOnUse": 10, "gateRisk": 0.45, "uses": ["pyro", "clash"], "lootWeight": 2 }
+  },
+  "startingInventory": [
+    { "type": "flag", "quantity": 6 },
+    { "type": "drum", "quantity": 1 },
+    { "type": "megaphone", "quantity": 1 },
+    { "type": "flare", "quantity": 3 }
+  ],
+  "storage": { "hq": 1, "home": 1.6 },
+  "gate": {
+    "heatWeight": 1,
+    "relationWeight": 0.5,
+    "heatedFactor": 1.3,
+    "strictFactor": 1.4,
+    "max": 0.9,
+    "heatPerConfiscated": 2
+  },
+  "manageLevel": 1,
+  "maxCarried": 10
+}

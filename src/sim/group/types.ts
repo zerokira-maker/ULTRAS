@@ -7,10 +7,14 @@
  * a level >= 4 role); use sim/group/queries.ts helpers.
  *
  * Create groups ONLY with createGroup() (sim/group/create.ts): it fills every field.
- * Still to come (later phases): sections, inventory, pezza (M5/M8), hq functions (M8).
+ * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
+ * Still to come (later phases): sections, hq functions (M8).
  */
 import type { GameDate } from '@/core/date';
+import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
+
+export type { ItemStorage };
 
 type ID = string;
 
@@ -24,6 +28,52 @@ export interface GroupStats {
 
 export interface Headquarters {
   level: 'garage' | 'small' | 'full';
+}
+
+/**
+ * A stack of material in the group stock (sez. 12, 18.5, 27). One stack per (type, storage):
+ * id = `${type}@${storage}`. Stats are copied from balance items.json types when the stack
+ * is created. Illegal items are abstract game objects only (sez. 3).
+ * Change stocks only through sim/group/inventory.ts.
+ */
+export interface Item {
+  id: ID;
+  /** Key of balance items.json `types`. Labels: item.type.<type>. */
+  type: string;
+  illegal: boolean;
+  impact: number;
+  searchRisk: number;
+  heatOnUse: number;
+  quantity: number;
+  /** 'hq' needs group.hq; without one everything is kept at members' homes (riskier on searches). */
+  storage: ItemStorage;
+}
+
+/** Who holds a pezza taken from its group. groupId null = aggregate group without id match. */
+export interface BannerHolder {
+  clubId: ID;
+  groupId: ID | null;
+  groupName: string;
+}
+
+/**
+ * The pezza (sez. 12): 'held' by the group, 'captured' by another group (holder set; can be
+ * won back by events), 'lost' for good (destroyed, seized by the police).
+ */
+export interface HistoricBanner {
+  state: 'held' | 'lost' | 'captured';
+  holder: BannerHolder | null;
+  /** Date of the last state change (null = always held). */
+  since: GameDate | null;
+}
+
+/** A pezza taken from another group: a trophy (sez. 12). */
+export interface CapturedBanner {
+  fromClubId: ID;
+  /** AggregateGroup / Group id of the owner. */
+  fromGroupId: ID;
+  groupName: string;
+  capturedOn: GameDate;
 }
 
 /** Last computed cohesion terms, 0-100 each (balance group.cohesion), for the UI. */
@@ -77,6 +127,10 @@ export interface Group {
   lastAssemblyOn: GameDate | null;
   /** Set when the group dissolves (no members left); dissolved groups are skipped by every system. */
   dissolvedOn: GameDate | null;
+  /** Material stock (M5). Sorted by id. */
+  inventory: Item[];
+  historicBanner: HistoricBanner;
+  capturedBanners: CapturedBanner[];
 }
 
 /** Labels: faction.kind.<kind>. */

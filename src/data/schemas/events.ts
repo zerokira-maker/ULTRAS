@@ -16,6 +16,9 @@ import {
   type RiskHint,
   type StatKey,
 } from './people';
+import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
+import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
+import { RIVALRY_EVENT_KINDS, type RivalryEventKind } from './rivalsBalance';
 
 /**
  * Data-driven events (sez. 24): src/data/events/*.json, each file `{ "events": [EventDef...] }`.
@@ -54,8 +57,8 @@ import {
 
 /** Key in i18n (dots, letters, digits, dashes, underscores). */
 export const textKeySchema = z.string().regex(/^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$/, 'Expected an i18n key');
-/** Flag names: lowercase words separated by '-', '_' or '.'. */
-export const flagKeySchema = z.string().regex(/^[a-z0-9]+([-_.][a-z0-9]+)*$/, 'Expected a flag key');
+/** Flag names: words separated by '-', '_' or '.' (camelCase allowed after the first separator: clash.pezzaLost). */
+export const flagKeySchema = z.string().regex(/^[a-z0-9]+([-_.][A-Za-z0-9]+)*$/, 'Expected a flag key');
 /** Actor names are used as text params: camelCase identifiers. */
 export const actorNameSchema = z.string().regex(/^[a-z][A-Za-z0-9]*$/, 'Expected a camelCase actor name');
 /** 'protagonist' or an actor name declared in the event/task. */
@@ -106,6 +109,12 @@ export type Condition =
   | { type: 'injured'; value: boolean }
   /** The protagonist did this today: went to the match / visited the group's hub. */
   | { type: 'activityToday'; activity: 'match' | 'hub' }
+  /** M5: units of an item type (balance items.json) in the protagonist's group stock. */
+  | { type: 'item'; itemType: string; min?: number; max?: number }
+  /** M5: the protagonist has an active DASPO (true) / has none (false). */
+  | { type: 'daspo'; value: boolean }
+  /** M5: state of the protagonist's group pezza. */
+  | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /** Extra random gate (consumes the engine RNG). Use sparingly: prefer weight. */
   | { type: 'chance'; p: number }
   | { type: 'any'; conditions: Condition[] }
@@ -154,6 +163,9 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('seasonTicket'), value: z.boolean() }),
     z.object({ type: z.literal('injured'), value: z.boolean() }),
     z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub']) }),
+    z.object({ type: z.literal('item'), itemType: idSchema, ...range }),
+    z.object({ type: z.literal('daspo'), value: z.boolean() }),
+    z.object({ type: z.literal('pezza'), state: z.enum(['held', 'lost', 'captured']) }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
     z.object({ type: z.literal('not'), condition: conditionSchema }),
@@ -200,7 +212,29 @@ export type Effect =
   /** Implicit growth: experience points towards an attribute (sez. 10 "dinamica"). */
   | { type: 'practice'; key: AttributeKey; amount: number }
   /** Slow ideology change (sez. 14.1): shift < 0 towards left, > 0 towards right. */
-  | { type: 'ideology'; shift?: number; intensity?: number };
+  | { type: 'ideology'; shift?: number; intensity?: number }
+  /**
+   * M5: material of the protagonist's group (balance items.json types). delta > 0 adds to
+   * `storage` (default: hq if the group has one, else home); delta < 0 removes from any storage.
+   */
+  | { type: 'item'; itemType: string; delta: number; storage?: ItemStorage }
+  /**
+   * M5: opens a clash (sim/clashes/open.ts) with the opponent of the match ('match', default:
+   * today's / next opponent) or the followed club's worst rival ('rival'). Skipped if none.
+   */
+  | {
+      type: 'clash';
+      place: ClashPlace;
+      opponent?: 'match' | 'rival';
+      escort?: boolean;
+      ambushed?: boolean;
+      canAmbush?: boolean;
+      pezzaPresent?: boolean;
+    }
+  /** M5: DASPO for the protagonist (sim/law/justice.ts). gravity 0-1 sets the length unless months is given. */
+  | { type: 'daspo'; gravity?: number; months?: number; reporting?: boolean }
+  /** M5: event between the followed fanbase and the match opponent / worst rival (sim/rivals). */
+  | { type: 'rivalry'; kind: RivalryEventKind; opponent?: 'match' | 'rival'; scale?: number };
 
 const checkFields = {
   attributes: z.array(anyAttributeKeySchema).min(1),
@@ -268,6 +302,33 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({ type: z.literal('role'), role: idSchema }),
     z.object({ type: z.literal('practice'), key: attributeKeySchema, amount: z.number().positive() }),
     z.object({ type: z.literal('ideology'), shift: z.number().optional(), intensity: z.number().optional() }),
+    z.object({
+      type: z.literal('item'),
+      itemType: idSchema,
+      delta: z.number().int(),
+      storage: z.enum(ITEM_STORAGES).optional(),
+    }),
+    z.object({
+      type: z.literal('clash'),
+      place: z.enum(CLASH_PLACES),
+      opponent: z.enum(['match', 'rival']).optional(),
+      escort: z.boolean().optional(),
+      ambushed: z.boolean().optional(),
+      canAmbush: z.boolean().optional(),
+      pezzaPresent: z.boolean().optional(),
+    }),
+    z.object({
+      type: z.literal('daspo'),
+      gravity: z.number().min(0).max(1).optional(),
+      months: z.number().int().min(1).max(120).optional(),
+      reporting: z.boolean().optional(),
+    }),
+    z.object({
+      type: z.literal('rivalry'),
+      kind: z.enum(RIVALRY_EVENT_KINDS),
+      opponent: z.enum(['match', 'rival']).optional(),
+      scale: z.number().min(0).max(3).optional(),
+    }),
   ]),
 );
 

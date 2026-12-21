@@ -14,6 +14,7 @@ import { EventBus } from '@/core/eventBus';
 import type { TextParams } from '@/core/world';
 import { conditionsHold } from './conditions';
 import { choiceTextKey, eventDef } from './engine';
+import { clashChoices, pendingClashOf } from '@/sim/clashes/decision';
 
 export interface DecisionChoiceView {
   id: string;
@@ -66,6 +67,23 @@ export function getDecision(world: World, data: GameData, messageId: string): De
   const msg = world.inbox.find((m) => m.id === messageId);
   if (!msg || msg.kind !== 'decision') return null;
   const pending = world.events.pending.find((d) => d.id === msg.refId) ?? null;
+  const clash = pending ? null : pendingClashOf(world, msg);
+  if (clash) {
+    // M5: clash decision (sim/clashes/decision.ts); eventId = 'clash.<stage>'.
+    return {
+      messageId: msg.id,
+      eventId: `clash.${clash.stage}`,
+      titleKey: msg.titleKey,
+      bodyKey: msg.bodyKey,
+      params: { ...msg.params },
+      expiresOn: clash.expiresOn,
+      resolved: false,
+      chosenId: null,
+      chosenTextKey: null,
+      auto: false,
+      choices: clashChoices(world, data, clash),
+    };
+  }
   const eventId = pending?.eventId ?? null;
   const def = eventId ? eventDef(data, eventId) : null;
   const ctx = queryContext(world, data);

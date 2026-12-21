@@ -14,7 +14,8 @@
  *                       mday.gathering.late   the gathering ran late: arrival counts as late
  *                       mday.gate.heated      tension at the gate: banners are stopped more, heat
  *                     and flags set here for the evening events: mday.played, mday.tension.
- * Clashes (scontri) are M5: nothing here starts one.
+ * M5: carried material (carried.ts): gate check at sealPrematch, used units removed at the settlement.
+ * Clashes are opened by trips and events (sim/clashes/open.ts openClash), not here.
  */
 import { pushMessage } from '@/core/inbox';
 import { addDays } from '@/core/date';
@@ -28,6 +29,8 @@ import { pushNews } from '@/sim/media/news';
 import { baseSupportTerms } from './index';
 import { topicEffects, confiscationChance } from './banners';
 import { learnChant } from './chants';
+import { checkCarried, panelItems } from './carried';
+import { removeItems } from '@/sim/group/inventory';
 import { choreographyDef, resolveOutcome } from './choreography';
 import {
   addClubRelation,
@@ -73,7 +76,8 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
     group.treasury -= choreography.paid;
   }
   const delayed = lot(...key, 'delay') < cfg.gate.delayChance * arrivalFactor;
-  plan.prematch = { choreography, banners, delayed, setlist: [...plan.chantSetlist] };
+  const carried = checkCarried(world, data, plan, group, { relation, arrivalFactor, heated });
+  plan.prematch = { choreography, banners, delayed, setlist: [...plan.chantSetlist], carried };
   return plan.prematch;
 }
 
@@ -106,6 +110,7 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     flagSkill: clamp(flagSkill, 0, 1),
     stewardCover: clamp(stewards.length / need.stewards, 0, 1),
     delayed: plan.prematch.delayed,
+    items: panelItems(data, plannerGroup(world), plan.prematch.carried ?? []),
   };
 }
 
@@ -210,6 +215,10 @@ export function settleMatchday(ctx: SimContext, matchId: string): void {
     heat += live.heat;
     risks.push(...live.sanctionRisks);
   }
+
+  // Carried material: confiscated at the gate (already out of the stock), used in the stand.
+  for (const c of pre?.carried ?? []) if (c.confiscated) heat += data.balance.items.gate.heatPerConfiscated * c.quantity;
+  for (const [id, n] of Object.entries(live?.itemsUsed ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))) removeItems(group, id, n);
 
   // Chant knowledge: the setlist is rehearsed, the chants sung live are learned.
   for (const id of pre?.setlist ?? []) learnChant(world, data, id, cfg.chants.learnPerMatch);

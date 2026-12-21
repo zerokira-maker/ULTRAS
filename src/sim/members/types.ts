@@ -118,12 +118,19 @@ export interface PersonalLife {
   children: number;
 }
 
-/** Placeholder for M5 (processes, charges). */
+/** Labels: law.case.<kind>. Trials (processi) are post-MVP: cases are records for now. */
+export const LEGAL_CASE_KINDS = ['stop', 'arrest', 'daspo', 'search', 'convocation'] as const;
+export type LegalCaseKind = (typeof LEGAL_CASE_KINDS)[number];
+
+/** Entry of the protagonist's legal record (sim/law). */
 export interface LegalCase {
   id: ID;
-  kind: string;
+  kind: LegalCaseKind | string;
   openedOn: GameDate;
   status: 'open' | 'closed';
+  /** DASPO cases: months and obbligo di firma. */
+  months?: number;
+  reporting?: boolean;
 }
 
 /** Placeholder: personal goals (sez. 8.4), generated from M3. */

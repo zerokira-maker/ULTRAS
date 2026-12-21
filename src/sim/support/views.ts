@@ -19,6 +19,8 @@ import { bannerRiskHint } from './banners';
 import { chantDef, knowledgeOf } from './chants';
 import { choreographyOdds, readyBy } from './choreography';
 import { actionBlock } from './panel';
+import { itemConfiscationChance, pyroLeft } from './carried';
+import { strictChecks } from '@/sim/law/heat';
 import { daysBetween, clubRelation, followedSideOf, isFollowedClub, plannerGroup } from './planBase';
 import { canEditPart, isPlanLocked, type PlanPart } from './plan';
 import { ARRIVALS, type Arrival, type AssignmentRole, type BannerEntry, type PrematchOutcome } from './types';
@@ -76,6 +78,17 @@ export interface CandidateRef {
   level: number;
 }
 
+/** A stack of the group stock offered to the plan (labels item.type.<type>, item.storage.<storage>). */
+export interface StockOption {
+  itemId: string;
+  type: string;
+  quantity: number;
+  illegal: boolean;
+  storage: 'hq' | 'home';
+  /** Gate risk hint for illegal items at the current heat / relation (normal arrival). */
+  risk: Hint;
+}
+
 export interface MatchdayPlanView {
   /** Matches that can be planned (followed club, unplayed, within the horizon), soonest first. */
   matches: PlanMatchRef[];
@@ -91,7 +104,11 @@ export interface MatchdayPlanView {
     assignments: Record<AssignmentRole, string[]>;
     protest: ProtestType | null;
     arrival: Arrival;
+    /** M5: item id -> units brought (setCarried). */
+    carried: Record<string, number>;
   };
+  /** M5: the planner group's stock (what can be carried), sorted by id. */
+  stock: StockOption[];
   choreographies: ChoreographyOption[];
   chants: ChantOption[];
   candidates: CandidateRef[];
@@ -102,6 +119,8 @@ export interface MatchdayPlanView {
     bannerLength: number;
     assignments: Record<AssignmentRole, number>;
     needed: { flagWavers: number; stewards: number };
+    /** M5: most units of one stack that can be carried. */
+    maxCarried: number;
   };
   topics: { topic: BannerTopic; risk: Hint }[];
   protests: ProtestType[];
@@ -140,6 +159,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     banners: canEditPart(ctx, 'banners'),
     assignments: canEditPart(ctx, 'assignments'),
     protest: canEditPart(ctx, 'protest'),
+    carried: canEditPart(ctx, 'carried'),
   };
   const plan = target ? world.matchdayPlans[target.id] : undefined;
   const empty = {
@@ -149,6 +169,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     assignments: { flagWavers: [], drummers: [], stewards: [] } as Record<AssignmentRole, string[]>,
     protest: null,
     arrival: 'normal' as Arrival,
+    carried: {} as Record<string, number>,
   };
   const lockedReason: MatchdayPlanView['lockedReason'] = !target
     ? 'tooFar'
@@ -246,8 +267,21 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
           assignments: plan.assignments,
           protest: plan.protest,
           arrival: plan.arrival,
+          carried: { ...(plan.carried ?? {}) },
         }
       : empty,
+    stock: (group?.inventory ?? []).map((i) => {
+      const p = itemConfiscationChance(data, i, group?.stats.heat ?? 0, group ? clubRelation(world, group.id) : 0, 1, false, strictChecks(data, group ?? null));
+      const h = data.balance.matchday.banners;
+      return {
+        itemId: i.id,
+        type: i.type,
+        quantity: i.quantity,
+        illegal: i.illegal,
+        storage: i.storage,
+        risk: (p >= h.hintHigh ? 'high' : p >= h.hintMedium ? 'medium' : 'low') as Hint,
+      };
+    }),
     choreographies,
     chants,
     candidates,
@@ -258,6 +292,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
       bannerLength: cfg.plan.bannerMaxLength,
       assignments: cfg.plan.assignmentLimits,
       needed: cfg.plan.assignmentNeeded,
+      maxCarried: data.balance.items.maxCarried,
     },
     topics: BANNER_TOPICS.map((topic) => ({ topic, risk: bannerRiskHint(data, topic) })),
     protests: [...PROTEST_TYPES],
@@ -299,6 +334,8 @@ export interface CurvaPanelView {
   topics: { topic: BannerTopic; risk: Hint }[];
   /** Counters for the summary strip. */
   used: { pyro: number; protestPoints: number };
+  /** M5: units of carried pyro still available. */
+  pyroLeft: number;
   /** Max characters of an improvised banner. */
   bannerLength: number;
 }
@@ -322,6 +359,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
       choreography: null,
       topics: [],
       used: { pyro: 0, protestPoints: 0 },
+      pyroLeft: 0,
       bannerLength: cfg.plan.bannerMaxLength,
     };
   }
@@ -370,6 +408,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
       : null,
     topics: BANNER_TOPICS.map((topic) => ({ topic, risk: bannerRiskHint(data, topic) })),
     used: { pyro: p.summary.pyroUsed, protestPoints: p.summary.protestPoints },
+    pyroLeft: pyroLeft(p),
     bannerLength: cfg.plan.bannerMaxLength,
   };
 }

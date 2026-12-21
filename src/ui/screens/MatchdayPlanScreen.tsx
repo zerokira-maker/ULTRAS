@@ -10,6 +10,7 @@ import { FocusInput } from '../components/FocusInput';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
 import { useLanguage } from './shared';
+import { CarriedPanel } from './matchplan/CarriedPanel';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
 import styles from './screens.module.css';
 import pstyles from './matchplan/matchplan.module.css';
@@ -325,6 +326,15 @@ export function MatchdayPlanScreen() {
                 }}
               />
             </div>
+
+            <CarriedPanel
+              view={view}
+              editable={can('carried')}
+              maxCarried={limits.maxCarried}
+              onSet={(carried) => {
+                void actions.dispatch({ type: 'setCarried', matchId: view.match!.matchId, carried }).then(() => setVersion((v) => v + 1));
+              }}
+            />
           </div>
         </>
       )}
