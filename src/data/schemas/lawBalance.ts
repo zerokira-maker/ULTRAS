@@ -11,6 +11,8 @@ const prob = z.number().min(0).max(1);
 const heat = z.number().min(0).max(100);
 
 export const lawBalanceSchema = z.object({
+  /** The group treasury never pays more than this share of itself for one legal cost. */
+  maxTreasuryShare: prob,
   heat: z.object({
     /** Points lost every week (onWeekEnd). */
     weeklyDecayMember: z.number().min(0),

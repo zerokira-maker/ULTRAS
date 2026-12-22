@@ -130,9 +130,9 @@ describe('group cash (sez. 21)', () => {
   it('breakdown follows the balance and never drives the treasury below zero', () => {
     const ctx = testContext();
     const g = ctx.world.groups[protagonistGroupId(ctx.world)!]!;
-    const b = financeBreakdown(ctx.data, g, ctx.data.balance.economy.group.cardMonth);
+    const b = financeBreakdown(ctx.data, g, 8);
     expect(b.cards).toBeGreaterThan(0);
-    expect(financeBreakdown(ctx.data, g, 1).cards).toBe(0);
+    expect(financeBreakdown(ctx.data, g, 3).cards).toBe(0);
     expect(b.net).toBe(b.dues + b.bar + b.cards - b.rent - b.material);
     g.treasury = 0;
     g.hq = { level: 'full' };

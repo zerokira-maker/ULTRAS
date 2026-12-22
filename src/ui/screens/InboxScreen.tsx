@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
-import { formatDate, formatShortDate } from '../format';
+import { formatCurrency, formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel } from './InboxActions';
 import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
 import { useLanguage } from './shared';
@@ -64,6 +64,17 @@ export function InboxScreen() {
                   {formatDate(selected.date, language)} · {t(`inbox.kind.${selected.kind}`)}
                 </p>
                 <p>{t(selected.bodyKey, selected.params)}</p>
+                {selected.money && (
+                  <p data-testid="message-money">
+                    {(['group', 'personal'] as const)
+                      .filter((k) => selected.money?.[k])
+                      .map((k) => {
+                        const n = selected.money?.[k] ?? 0;
+                        return t(`inbox.money.${k}`, { amount: `${n > 0 ? '+' : ''}${formatCurrency(n, language)}` });
+                      })
+                      .join(' · ')}
+                  </p>
+                )}
                 {selected.kind === 'decision' && <DecisionPanel message={selected} />}
                 {selected.kind === 'task' && <TaskPanel message={selected} />}
                 {(selected.titleKey === PROPOSAL_TITLE_KEY || selected.titleKey === SPLIT_OFFER_TITLE_KEY) && (

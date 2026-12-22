@@ -86,8 +86,9 @@
     "newGame": "New game",
     "continue": "Continue",
     "loading": "Loading…",
-    "treasury": "Treasury: {amount}",
-    "unread": "Unread messages: {count}"
+    "treasury": "Group cash: {amount}",
+    "unread": "Unread messages: {count}",
+    "personalMoney": "Your money: {amount}"
   },
   "inbox": {
     "clash": {
@@ -240,7 +241,8 @@
     },
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
-      "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}."
+      "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}.",
+      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, material €{material}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. The group has €{treasury} in cash."
     },
     "title": "Inbox",
     "empty": "No messages.",
@@ -391,6 +393,14 @@
         "title": "Police report",
         "body": "The police reported the group after the {club} match: checks at the next games will be tighter."
       }
+    },
+    "cash": {
+      "title": "Cash movement",
+      "body": "The bill for something from the past few days has come in."
+    },
+    "money": {
+      "group": "Group cash: {amount}",
+      "personal": "Your money: {amount}"
     }
   },
   "interrupt": {
@@ -692,7 +702,7 @@
       },
       "departed": {
         "title": "Departure",
-        "body": "We leave for {opponent}: {participants} people, {transport}. The treasury pays {cost}."
+        "body": "We leave for {opponent}: {participants} people, {transport}. The group cash pays €{cost}."
       },
       "breakdown": {
         "title": "Breakdown",
@@ -722,6 +732,10 @@
       },
       "missedBanned": {
         "body": "The trip to {opponent} was banned by the questura: you did not travel."
+      },
+      "capped": {
+        "title": "The group cash does not cover it all",
+        "body": "For {opponent} the group puts in €{cost}. Those who travel pay the rest: €{perHead} each."
       }
     }
   },
@@ -7177,7 +7191,11 @@
       "cards": "Membership cards",
       "rent": "Rent",
       "material": "Materials",
-      "net": "Net"
+      "net": "Net",
+      "trips": "Away trips",
+      "legal": "Legal costs",
+      "choreography": "Choreographies",
+      "events": "Events and tasks"
     },
     "lineTitle": "Group line",
     "ideology": "{axis} · intensity {intensity}",
@@ -7240,7 +7258,9 @@
       "board": "board",
       "assembly": "assembly",
       "curva": "curva"
-    }
+    },
+    "cashMovements": "Cash movements",
+    "cashMonth": "{month}: balance {amount}"
   },
   "membersUi": {
     "title": "Members · {group}",

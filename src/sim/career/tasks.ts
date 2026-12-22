@@ -11,6 +11,8 @@
  *   decline      command declineTask: balance career.tasks.declinePenalty
  * Effects scope: actor 'supervisor' = who assigned the task.
  */
+import type { InboxMessage } from '@/core/world';
+import { withCashNotice } from '@/sim/economy/cashNotice';
 import { addDays, diffDays } from '@/core/date';
 import { addAgendaEntry } from '@/core/agenda';
 import type { CommandResult } from '@/core/commands';
@@ -226,8 +228,8 @@ export function declineTask(ctx: SimContext, taskId: string): CommandResult {
   return { ok: true };
 }
 
-function outcomeMessage(ctx: SimContext, baseKey: string, params: TextParams): void {
-  pushMessage(ctx, {
+function outcomeMessage(ctx: SimContext, baseKey: string, params: TextParams): InboxMessage {
+  return pushMessage(ctx, {
     kind: 'info',
     titleKey: resolveText(ctx, `${baseKey}.title`),
     bodyKey: resolveText(ctx, `${baseKey}.body`),
@@ -246,26 +248,28 @@ export function resolveDueTasks(ctx: SimContext): void {
     const approach = def?.approaches.find((a) => a.id === task.approachId);
     if (!def || !approach) {
       closeTask(ctx, task, 'ignored');
-      if (def?.ignoredKey) outcomeMessage(ctx, def.ignoredKey, scope.params);
-      else
-        pushMessage(ctx, {
-          kind: 'info',
-          titleKey: 'task.common.ignored.title',
-          bodyKey: 'task.common.ignored.body',
-          params: scope.params,
-        });
-      applyEffects(ctx, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), scope);
+      const notice = def?.ignoredKey
+        ? outcomeMessage(ctx, def.ignoredKey, scope.params)
+        : pushMessage(ctx, {
+            kind: 'info',
+            titleKey: 'task.common.ignored.title',
+            bodyKey: 'task.common.ignored.body',
+            params: scope.params,
+          });
+      withCashNotice(ctx, notice, () =>
+        applyEffects(ctx, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), scope),
+      );
       continue;
     }
     const { success } = rollCheck(ctx, p, approach.check);
     for (const [key, xp] of Object.entries(approach.practice))
       practice(data, p, key as AttributeKey, xp ?? 0);
     closeTask(ctx, task, success ? 'success' : 'failure');
-    outcomeMessage(
+    const notice = outcomeMessage(
       ctx,
       success ? (def.successKey ?? `task.${def.id}.success`) : (def.failureKey ?? `task.${def.id}.failure`),
       scope.params,
     );
-    applyEffects(ctx, success ? approach.success : approach.failure, scope);
+    withCashNotice(ctx, notice, () => applyEffects(ctx, success ? approach.success : approach.failure, scope));
   }
 }

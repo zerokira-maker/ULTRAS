@@ -27,6 +27,7 @@ import type { GameData } from '@/data/loader';
 import type { EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
+import { withCashNotice } from '@/sim/economy/cashNotice';
 import { bindActors, buildParams, missingParams, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
@@ -234,7 +235,7 @@ export function runScheduled(ctx: SimContext): void {
   const list = ctx.world.events.scheduled;
   while (list.length > 0 && (list[0]?.runOn ?? '') <= ctx.world.date) {
     const entry = list.shift();
-    if (entry) applyEffects(ctx, entry.effects, entry.scope);
+    if (entry) withCashNotice(ctx, null, () => applyEffects(ctx, entry.effects, entry.scope));
   }
 }
 
@@ -257,7 +258,13 @@ export function resolveDecision(
   const i = world.events.pending.findIndex((d) => d.id === msg.refId);
   const pending = world.events.pending[i];
   // M5: clash decisions share the inbox decision flow (sim/clashes/decision.ts).
-  if (!pending && pendingClashOf(world, msg)) return resolveClashDecision(ctx, msg, choiceId, auto);
+  if (!pending && pendingClashOf(world, msg)) {
+    let result: CommandResult = { ok: true };
+    withCashNotice(ctx, msg, () => {
+      result = resolveClashDecision(ctx, msg, choiceId, auto);
+    });
+    return result;
+  }
   if (!pending) return { ok: false, errorKey: 'error.events.decisionNotFound' };
   const def = eventDef(data, pending.eventId);
   if (!def) {
@@ -286,7 +293,7 @@ export function resolveDecision(
   msg.resolved = true;
   msg.read = true;
   msg.resolution = { choiceId: choice.id, textKey: choiceTextKey(def, choice), auto };
-  applyEffects(ctx, choice.effects, pending.scope);
+  withCashNotice(ctx, msg, () => applyEffects(ctx, choice.effects, pending.scope));
   ctx.bus.emit('events:decisionResolved', { eventId: def.id, choiceId: choice.id, auto });
   return { ok: true };
 }

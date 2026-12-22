@@ -61,20 +61,25 @@ export const economyBalanceSchema = z.object({
   startingTreasury: z.number().int().min(0),
   /** Group.legalFund (cassa legale, sez. 21) at the start of a new game. */
   startingLegalFund: z.number().int().min(0),
+  /** Months of group cash movements kept (Group.ledger). */
+  ledgerMonths: z.number().int().min(1),
   /**
    * Basic group cash (sez. 21), monthly per active detailed group (sim/economy/groupFinance.ts):
    *   income  = duesPerMember * collection * size            (quote)
    *           + bar[hq] * size                                (bar della sede)
-   *           + cardFee * size      in `cardMonth`            (tesseramenti)
+   *           + cardFee * size * cardShares[month]             (tesseramenti)
    *   expense = rent[hq] + materialPerMember * size           (affitto, materiale)
    * legalFundShare of the dues goes to the legal fund instead of the treasury. The
-   * treasury never goes below zero: unpaid expenses are simply not paid.
+   * treasury never goes below zero: unpaid expenses are simply not paid. cardShares:
+   * month (1-12) -> share of the yearly card fee collected at that month end.
    */
   group: z.object({
     duesPerMember: z.number().min(0),
     collection: z.number().min(0).max(1),
     cardFee: z.number().min(0),
-    cardMonth: z.number().int().min(1).max(12),
+    cardShares: z
+      .record(z.string().regex(/^([1-9]|1[0-2])$/), z.number().min(0).max(1))
+      .refine((s) => Math.abs(Object.values(s).reduce((a, b) => a + b, 0) - 1) < 1e-6, 'cardShares must add up to 1'),
     legalFundShare: z.number().min(0).max(1),
     materialPerMember: z.number().min(0),
     rent: z.object({

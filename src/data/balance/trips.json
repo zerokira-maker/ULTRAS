@@ -16,7 +16,8 @@
     "baseTurnout": 0.45,
     "turnoutFalloffKm": 900,
     "minDistanceFactor": 0.35,
-    "groupShare": 0.5
+    "groupShare": 0.25,
+    "maxTreasuryShare": 0.25
   },
   "prescriptions": {
     "decideDays": 3,

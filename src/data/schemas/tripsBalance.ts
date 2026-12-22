@@ -64,6 +64,8 @@ export const tripsBalanceSchema = z.object({
     minDistanceFactor: prob,
     /** Share of the transport cost paid by the group treasury; members pay the rest. */
     groupShare: prob,
+    /** The treasury never pays more than this share of itself for one trip. */
+    maxTreasuryShare: prob,
   }),
   prescriptions: z.object({
     /** Days before the match when the questura decides (the plan keeps the result). */

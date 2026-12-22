@@ -12,24 +12,40 @@ import { month, year } from '@/core/date';
 import type { SimSystem } from '@/core/system';
 import { protagonistGroupId, protagonistTreasury } from '@/sim/group/queries';
 import { applyGroupFinance } from './groupFinance';
+import { CASH_KINDS, type CashKind } from './ledger';
 
 export const monthlyReportSystem: SimSystem = {
   id: 'economy.monthlyReport',
   onMonthEnd(ctx) {
     const { world, data } = ctx;
-    const breakdowns = applyGroupFinance(world, data, month(world.date));
+    applyGroupFinance(world, data, month(world.date));
+    // Everything that moved the cash this month (trips, legal costs, events...), not only the fixed lines.
     const gid = protagonistGroupId(world);
-    const b = gid ? breakdowns[gid] : undefined;
+    const entry = gid ? world.groups[gid]?.ledger?.at(-1) : undefined;
+    const lines = entry && entry.month === world.date.slice(0, 7) ? entry.lines : {};
+    const net = {} as Record<CashKind, number>;
+    for (const kind of CASH_KINDS) net[kind] = Math.round(lines[kind] ?? 0);
+    const sum = (sign: 1 | -1): number =>
+      CASH_KINDS.reduce((total, kind) => total + Math.max(0, sign * net[kind]), 0);
     pushMessage(ctx, {
       kind: 'info',
       titleKey: 'inbox.monthlyReport.title',
-      bodyKey: 'inbox.monthlyReport.body',
+      bodyKey: 'inbox.monthlyReport.detail',
       params: {
         month: month(world.date),
         year: year(world.date),
-        treasury: protagonistTreasury(world),
-        income: b ? b.dues + b.bar + b.cards : 0,
-        expenses: b ? b.rent + b.material : 0,
+        treasury: Math.round(protagonistTreasury(world)),
+        income: sum(1),
+        expenses: sum(-1),
+        dues: net.dues,
+        cards: net.cards,
+        bar: net.bar,
+        rent: -net.rent,
+        material: -net.material,
+        trips: -net.trips,
+        legal: -net.legal,
+        choreography: -net.choreography,
+        events: net.events > 0 ? `+${net.events}` : String(net.events),
       },
       important: true,
     });

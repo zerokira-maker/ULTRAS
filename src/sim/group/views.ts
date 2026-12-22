@@ -8,6 +8,7 @@
  *   getOrgChart(world, data, groupId?)      roles by level with holders and vacancies
  *   getCurvaView(world, clubId?)      groups, hegemon, relations between groups
  */
+import type { LedgerMonth } from '@/sim/economy/ledger';
 import { diffDays, toDayNumber } from '@/core/date';
 import type { GameDate } from '@/core/date';
 import type { World } from '@/core/world';
@@ -123,7 +124,13 @@ export interface GroupDetailView {
   board: BoardEntryView[];
   factions: FactionView[];
   factionTension: number;
-  finance: { treasury: number; legalFund: number; monthly: FinanceBreakdown };
+  finance: {
+    treasury: number;
+    legalFund: number;
+    monthly: FinanceBreakdown;
+    /** Real cash movements, newest month first (this one and the previous). */
+    ledger: LedgerMonth[];
+  };
   permissions: PermissionsView;
   proposals: RoleProposalView[];
   splitOffer: SplitOfferView | null;
@@ -179,6 +186,7 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
       treasury: Math.round(group.treasury),
       legalFund: Math.round(group.legalFund),
       monthly: financeBreakdown(data, group, monthOf(world.date)),
+      ledger: (group.ledger ?? []).slice(-2).reverse(),
     },
     permissions: permissions(world, data, group),
     proposals: own || p.career.affiliatedGroupId === group.id

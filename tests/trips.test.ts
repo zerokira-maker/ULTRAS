@@ -84,6 +84,8 @@ describe('trip costs, capacity and availability (sez. 17)', () => {
     const host = upcomingAway(ctx.world, 1)[0]!.opponentId;
     const km = clubDistanceKm(real, ctx.world.followedClubId, host);
     const cfg = real.balance.trips;
+    const group = ctx.world.groups[protagonistGroupId(ctx.world)!]!;
+    group.treasury = 100_000; // rich enough: the share is not capped
     const coach = quote(ctx.world, real, 'coach', host, 60);
     expect(coach.vehicles).toBe(2);
     expect(coach.cost).toBeCloseTo(2 * (cfg.transports.coach.baseCost + cfg.transports.coach.costPerKm * km), 0);
@@ -267,15 +269,16 @@ describe('trip flow on the calendar', () => {
     expect(world.inbox.some((m) => m.bodyKey === 'inbox.career.missedMatch.body.daspo')).toBe(true);
   });
 
-  it('an empty treasury sends fewer people or cancels the trip', () => {
+  it('an empty treasury does not stop the trip: the members pay it all', () => {
     const { engine, world, id } = flow(25);
     const group = world.groups[protagonistGroupId(world)!]!;
     group.treasury = 0;
     runTo(engine, dateOf(world, id));
     const travel = world.matchdayPlans[id]!.travel!;
-    expect(travel.status).toBe('cancelled');
-    expect(world.inbox.some((m) => m.titleKey === 'trips.msg.noFunds.title')).toBe(true);
-    expect(world.trips.history.at(-1)).toMatchObject({ matchId: id, status: 'cancelled' });
+    expect(travel.status).toBe('departed');
+    expect(travel.paid).toBe(0);
+    expect(group.treasury).toBe(0);
+    expect(world.inbox.some((m) => m.titleKey === 'trips.msg.capped.title')).toBe(true);
   });
 
   it('is deterministic: same seed, same trips, clashes and messages', () => {
@@ -483,7 +486,7 @@ describe('trip texts exist', () => {
       ...['banned', 'departed', 'tooFar', 'locked'].map((b) => `trips.locked.${b}`),
       ...['open', 'closed'].map((s) => `justice.status.${s}`),
       ...['garage', 'small', 'full'].map((s) => `inventory.hqLevel.${s}`),
-      ...['banned', 'prescriptions', 'noFunds', 'departed', 'breakdown', 'delay', 'hospitality', 'returned'].flatMap((m) => [`trips.msg.${m}.title`, `trips.msg.${m}.body`]),
+      ...['banned', 'prescriptions', 'capped', 'departed', 'breakdown', 'delay', 'hospitality', 'returned'].flatMap((m) => [`trips.msg.${m}.title`, `trips.msg.${m}.body`]),
       'trips.msg.check.found.title',
       'trips.msg.check.clean.body',
       'trips.msg.missedBanned.body',

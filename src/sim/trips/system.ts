@@ -7,7 +7,7 @@
  *                reputation, TripRecord in world.trips.history.
  * Draws are pure lots keyed by (seed, match, ...): see journey.ts. Clashes opened on the road
  * are inbox decisions answered by the protagonist (clash flow, sim/clashes).
- * Message keys (trips.msg.*): banned, prescriptions, noFunds, departed, breakdown, delay,
+ * Message keys (trips.msg.*): banned, prescriptions, capped, departed, breakdown, delay,
  * check.{found|clean}, hospitality, returned, missedBanned.
  */
 import { pushMessage } from '@/core/inbox';
@@ -17,6 +17,7 @@ import { lotKey } from '@/core/lots';
 import { clamp, lot, round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { groupSize } from '@/sim/clashes/power';
+import { moveCash } from '@/sim/economy/ledger';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { plannerGroup } from '@/sim/support/planBase';
 import { homeward, outbound, type TripCtx } from './journey';
@@ -63,33 +64,19 @@ function depart(ctx: SimContext, matchId: string): void {
   }
   if (t.travel.status !== 'planned' || !t.travel.transport) return;
   const cfg = data.balance.trips;
-  const due = round1(t.travel.cost * cfg.plan.groupShare);
-  if (due > t.group.treasury) {
-    // The treasury cannot pay: only the share it covers goes, the rest stays home.
-    const ratio = Math.max(0, t.group.treasury) / due;
-    const people = Math.floor(t.travel.participants * ratio);
-    const q = people > 0 ? quote(world, data, t.travel.transport, t.opponentId, people) : null;
+  // The members pay what the treasury does not: the price per head follows the cash of today.
+  const q = quote(world, data, t.travel.transport, t.opponentId, t.travel.participants);
+  t.travel.perHead = q.perHead;
+  const paid = round1(-moveCash(world, data, t.group, 'trips', -q.groupPays));
+  t.travel.paid = paid;
+  if (paid < round1(t.travel.cost * cfg.plan.groupShare)) {
     pushMessage(ctx, {
       kind: 'info',
-      titleKey: `${MSG}.noFunds.title`,
-      bodyKey: `${MSG}.noFunds.body`,
-      params: { opponent: clubDef(data, t.opponentId).name, participants: people },
-      important: true,
+      titleKey: `${MSG}.capped.title`,
+      bodyKey: `${MSG}.capped.body`,
+      params: { opponent: clubDef(data, t.opponentId).name, cost: paid, perHead: q.perHead },
     });
-    if (!q) {
-      t.travel.status = 'cancelled';
-      t.travel.participants = 0;
-      record(ctx, t, 'cancelled', 0);
-      return;
-    }
-    t.travel.participants = people;
-    t.travel.vehicles = q.vehicles;
-    t.travel.cost = q.cost;
-    t.travel.perHead = q.perHead;
   }
-  const paid = round1(Math.min(Math.max(0, t.group.treasury), t.travel.cost * cfg.plan.groupShare));
-  t.group.treasury = round1(t.group.treasury - paid);
-  t.travel.paid = paid;
   t.travel.status = 'departed';
   pushMessage(ctx, {
     kind: 'info',

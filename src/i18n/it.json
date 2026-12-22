@@ -86,8 +86,9 @@
     "newGame": "Nuova partita",
     "continue": "Continua",
     "loading": "Caricamento…",
-    "treasury": "Cassa: {amount}",
-    "unread": "Messaggi non letti: {count}"
+    "treasury": "Cassa gruppo: {amount}",
+    "unread": "Messaggi non letti: {count}",
+    "personalMoney": "Soldi tuoi: {amount}"
   },
   "inbox": {
     "clash": {
@@ -240,7 +241,8 @@
     },
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
-      "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €."
+      "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
+      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale {material} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
     "empty": "Nessun messaggio.",
@@ -391,6 +393,14 @@
         "title": "Segnalazione della questura",
         "body": "La questura ha segnalato il gruppo dopo la partita del {club}: i controlli sulle prossime gare saranno più stretti."
       }
+    },
+    "cash": {
+      "title": "Movimento di cassa",
+      "body": "Arrivano i conti di una faccenda dei giorni scorsi."
+    },
+    "money": {
+      "group": "Cassa del gruppo: {amount}",
+      "personal": "Soldi tuoi: {amount}"
     }
   },
   "interrupt": {
@@ -692,7 +702,7 @@
       },
       "departed": {
         "title": "Partenza",
-        "body": "Si parte per {opponent}: {participants} persone, {transport}. Dalla cassa escono {cost}."
+        "body": "Si parte per {opponent}: {participants} persone, {transport}. Dalla cassa del gruppo escono {cost} €."
       },
       "breakdown": {
         "title": "Guasto",
@@ -722,6 +732,10 @@
       },
       "missedBanned": {
         "body": "Trasferta a {opponent} vietata dalla questura: non sei partito."
+      },
+      "capped": {
+        "title": "La cassa non copre tutto",
+        "body": "Per {opponent} la cassa mette {cost} €. Il resto lo paga chi parte: {perHead} € a testa."
       }
     }
   },
@@ -7177,7 +7191,11 @@
       "cards": "Tesseramenti",
       "rent": "Affitto",
       "material": "Materiale",
-      "net": "Saldo"
+      "net": "Saldo",
+      "trips": "Trasferte",
+      "legal": "Spese legali",
+      "choreography": "Coreografie",
+      "events": "Eventi e compiti"
     },
     "lineTitle": "Linea del gruppo",
     "ideology": "{axis} · intensità {intensity}",
@@ -7240,7 +7258,9 @@
       "board": "direttivo",
       "assembly": "assemblea",
       "curva": "curva"
-    }
+    },
+    "cashMovements": "Movimenti di cassa",
+    "cashMonth": "{month}: saldo {amount}"
   },
   "membersUi": {
     "title": "Membri · {group}",

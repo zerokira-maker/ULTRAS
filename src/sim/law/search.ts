@@ -12,6 +12,7 @@
  */
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
+import { moveCash } from '@/sim/economy/ledger';
 import { clamp, round1 } from '@/sim/football/math';
 import { protagonistGroupId } from '@/sim/group/queries';
 import { findItem, removeItems } from '@/sim/group/inventory';
@@ -35,7 +36,8 @@ function confiscate(ctx: SimContext, group: Group, finds: SearchFind[]): void {
   const cost = cfg.costPerStack * finds.length;
   const fromFund = Math.min(Math.max(0, group.legalFund), cost);
   group.legalFund = round1(group.legalFund - fromFund);
-  group.treasury = round1(Math.max(0, group.treasury - (cost - fromFund)));
+  const cap = Math.max(0, group.treasury) * ctx.data.balance.law.maxTreasuryShare;
+  moveCash(ctx.world, ctx.data, group, 'legal', -Math.min(cap, cost - fromFund));
   ctx.bus.emit('law:search', { groupId: group.id, units });
 }
 

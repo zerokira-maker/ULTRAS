@@ -150,8 +150,14 @@ export function getTripsView(world: World, data: GameData): TripsView {
             participants: travel.participants,
             vehicles: travel.vehicles,
             cost: travel.cost,
-            groupPays: Math.round(travel.cost * cfg.plan.groupShare * 10) / 10,
-            perHead: travel.perHead,
+            groupPays:
+              travel.status === 'departed' || travel.status === 'done' || !travel.transport
+                ? travel.paid
+                : quote(world, data, travel.transport, opponentId, travel.participants).groupPays,
+            perHead:
+              travel.status === 'planned' && travel.transport
+                ? quote(world, data, travel.transport, opponentId, travel.participants).perHead
+                : travel.perHead,
             auto: travel.auto,
             clashes: travel.clashIds.length,
           }

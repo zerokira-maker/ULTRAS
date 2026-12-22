@@ -5,12 +5,13 @@
  *   breakdown(world, data, group, month)   pure: the lines of one month (UI projection and the real run)
  *   applyGroupFinance(world, data)         month end: applies the breakdown to treasury/legalFund
  *
- * The treasury never goes negative: expenses are capped by what is available.
+ * The treasury never goes negative: expenses are capped by what is available (ledger.ts).
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { activeGroups } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
+import { moveCash } from './ledger';
 
 export interface FinanceBreakdown {
   dues: number;
@@ -36,7 +37,7 @@ export function financeBreakdown(data: GameData, group: Group, month: number): F
   const legalFund = allDues * cfg.legalFundShare;
   const dues = allDues - legalFund;
   const bar = cfg.bar[hq] * size;
-  const cards = month === cfg.cardMonth ? cfg.cardFee * size : 0;
+  const cards = cfg.cardFee * size * (cfg.cardShares[String(month)] ?? 0);
   const rent = cfg.rent[hq];
   const material = cfg.materialPerMember * size;
   const r = (x: number): number => Math.round(x);
@@ -58,9 +59,11 @@ export function applyGroupFinance(world: World, data: GameData, month: number): 
   const out: Record<string, FinanceBreakdown> = {};
   for (const group of activeGroups(world)) {
     const b = financeBreakdown(data, group, month);
-    const income = b.dues + b.bar + b.cards;
-    const expenses = Math.min(b.rent + b.material, group.treasury + income);
-    group.treasury = Math.max(0, group.treasury + income - expenses);
+    moveCash(world, data, group, 'dues', b.dues);
+    moveCash(world, data, group, 'bar', b.bar);
+    moveCash(world, data, group, 'cards', b.cards);
+    moveCash(world, data, group, 'rent', -b.rent);
+    moveCash(world, data, group, 'material', -b.material);
     group.legalFund += b.legalFund;
     out[group.id] = b;
   }

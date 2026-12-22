@@ -15,6 +15,7 @@
  * Text keys (content agent): inbox.law.{stop|arrest|daspo|daspoExpired}.{title|body}
  *   params: {months} {until} {reporting} (0/1) {cost}.
  */
+import { moveCash } from '@/sim/economy/ledger';
 import { addDays, daysInMonth, parseDate, formatDate, type GameDate } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
@@ -115,8 +116,11 @@ export function expireDaspos(ctx: SimContext): void {
   }
 }
 
-/** Pays a legal cost: group legal fund, then protagonist money / group treasury (never below 0). */
-export function payLegalCost(world: World, m: Member, cost: number): number {
+/**
+ * Pays a legal cost: group legal fund, then the protagonist's money or, for the others,
+ * the group treasury up to law.maxTreasuryShare (never below 0; the rest goes unpaid).
+ */
+export function payLegalCost(world: World, data: GameData, m: Member, cost: number): number {
   if (cost <= 0) return 0;
   let left = cost;
   const g = m.groupId ? world.groups[m.groupId] : undefined;
@@ -131,9 +135,8 @@ export function payLegalCost(world: World, m: Member, cost: number): number {
     p.personalMoney = round1(p.personalMoney - own);
     left -= own;
   } else if (left > 0 && g) {
-    const t = Math.min(Math.max(0, g.treasury), left);
-    g.treasury = round1(g.treasury - t);
-    left -= t;
+    const cap = Math.max(0, g.treasury) * data.balance.law.maxTreasuryShare;
+    left += moveCash(world, data, g, 'legal', -Math.min(cap, left));
   }
   return round1(cost - left);
 }
@@ -149,7 +152,7 @@ function process(ctx: SimContext, kind: 'stop' | 'arrest', memberId: string, rol
   if (!m) return { daspo: null, cost: 0 };
   const cfg = data.balance.law[kind];
   addMemberHeat(m, cfg.heat);
-  const cost = payLegalCost(world, m, cfg.legalCost);
+  const cost = payLegalCost(world, data, m, cfg.legalCost);
   const p = protagonistOf(world, m);
   if (p) {
     p.legalRecord.push({ id: newId(world, 'case'), kind, openedOn: world.date, status: kind === 'arrest' ? 'open' : 'closed' });

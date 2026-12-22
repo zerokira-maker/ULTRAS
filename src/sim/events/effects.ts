@@ -3,6 +3,7 @@
  * `scope` gives the bound actors and the text params of the source.
  * RNG draws happen in effect order (random, check, chained events...).
  */
+import { moveCash } from '@/sim/economy/ledger';
 import { addDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
@@ -86,13 +87,16 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       }
       return;
     }
-    case 'money':
-      p.personalMoney = round1(p.personalMoney + e.delta);
+    case 'money': {
+      // A cost takes at most what is in the pocket: events never create debts.
+      const floor = Math.min(p.personalMoney, 0);
+      p.personalMoney = round1(Math.max(floor, p.personalMoney + e.delta));
       return;
+    }
     case 'treasury': {
       // The protagonist's (affiliated) group cash (Group.treasury, M3).
       const group = affiliatedGroup(world);
-      if (group) group.treasury = round1(group.treasury + e.delta);
+      if (group) moveCash(world, data, group, 'events', e.delta);
       return;
     }
     case 'relation': {

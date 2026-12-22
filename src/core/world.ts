@@ -60,6 +60,8 @@ export interface InboxMessage {
   resolved?: boolean;
   /** Domain object: pending decision id (kind 'decision'), active task id (kind 'task'). */
   refId?: ID;
+  /** Money the message's event moved: group treasury and the protagonist's own (euro). */
+  money?: { group: number; personal: number };
   /** Kind 'decision', once answered: the choice taken and its label key. */
   resolution?: { choiceId: string; textKey: string; auto: boolean };
 }

@@ -84,6 +84,9 @@ export function Shell() {
           {formatDate(snapshot.date, language)}
         </span>
         <span data-testid="treasury">{t('app.treasury', { amount: formatCurrency(snapshot.treasury, language) })}</span>
+        <span data-testid="personal-money">
+          {t('app.personalMoney', { amount: formatCurrency(snapshot.protagonist.personalMoney, language) })}
+        </span>
         <span className={styles.spacer} />
         <FocusButton
           focusKey="continue"

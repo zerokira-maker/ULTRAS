@@ -109,6 +109,12 @@ export interface TripQuote {
   perHead: number;
 }
 
+/** What the treasury puts towards a transport: its share, but never too much of what is there. */
+export function groupContribution(data: GameData, treasury: number, cost: number): number {
+  const cfg = data.balance.trips.plan;
+  return round1(Math.min(cost * cfg.groupShare, Math.max(0, treasury) * cfg.maxTreasuryShare));
+}
+
 export function quote(world: World, data: GameData, kind: Transport, hostId: string, participants: number): TripQuote {
   const cfg = data.balance.trips;
   const t = cfg.transports[kind];
@@ -117,7 +123,7 @@ export function quote(world: World, data: GameData, kind: Transport, hostId: str
   const vehicles = t.pricing === 'unit' ? Math.max(1, Math.ceil(participants / t.capacity)) : 1;
   const cost = round1(t.pricing === 'unit' ? vehicles * price : participants * price);
   const ticket = ticketPrice(world, data, hostId);
-  const groupPays = round1(cost * cfg.plan.groupShare);
+  const groupPays = groupContribution(data, plannerGroup(world)?.treasury ?? 0, cost);
   const members = cost - groupPays + ticket * participants;
   return {
     vehicles,

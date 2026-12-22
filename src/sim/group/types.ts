@@ -10,6 +10,7 @@
  * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
  * Still to come (later phases): sections, hq functions (M8).
  */
+import type { LedgerMonth } from '@/sim/economy/ledger';
 import type { GameDate } from '@/core/date';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
@@ -108,6 +109,8 @@ export interface Group {
   baseMembers: number;
   /** Cassa del gruppo (euro, sez. 21). */
   treasury: number;
+  /** Monthly cash movements, oldest first (sim/economy/ledger.ts). Missing in older saves. */
+  ledger?: LedgerMonth[];
   /** Cassa legale (euro, sez. 21). */
   legalFund: number;
   /** sez. 14.1: derived monthly from influential members and history (sim/ideology/group.ts). */

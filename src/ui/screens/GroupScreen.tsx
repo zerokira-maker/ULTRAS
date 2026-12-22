@@ -1,3 +1,4 @@
+import { CASH_KINDS } from '@/sim/economy/ledger';
 import { useTranslation } from 'react-i18next';
 import type { GroupDetailView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
@@ -87,6 +88,35 @@ function Finance({ g }: { g: GroupDetailView }) {
           <dd>{money(m.net)}</dd>
         </div>
       </dl>
+      {g.finance.ledger.length > 0 && <CashMovements months={g.finance.ledger} />}
+    </div>
+  );
+}
+
+function CashMovements({ months }: { months: GroupDetailView['finance']['ledger'] }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const signed = (n: number) => `${n > 0 ? '+' : ''}${formatCurrency(n, language)}`;
+  return (
+    <div data-testid="cash-movements">
+      <h3>{t('groupUi.cashMovements')}</h3>
+      {months.map((entry) => {
+        const total = CASH_KINDS.reduce((sum, k) => sum + (entry.lines[k] ?? 0), 0);
+        const [year, month] = entry.month.split('-');
+        return (
+          <div key={entry.month}>
+            <p>{t('groupUi.cashMonth', { month: `${month}/${year}`, amount: signed(total) })}</p>
+            <dl className={cstyles.stats}>
+              {CASH_KINDS.filter((k) => entry.lines[k]).map((k) => (
+                <div key={k}>
+                  <dt>{t(`groupUi.finance.${k}`)}</dt>
+                  <dd>{signed(entry.lines[k] ?? 0)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        );
+      })}
     </div>
   );
 }

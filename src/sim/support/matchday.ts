@@ -17,6 +17,7 @@
  * M5: carried material (carried.ts): gate check at sealPrematch, used units removed at the settlement.
  * Clashes are opened by trips and events (sim/clashes/open.ts openClash), not here.
  */
+import { moveCash } from '@/sim/economy/ledger';
 import { pushMessage } from '@/core/inbox';
 import { addDays } from '@/core/date';
 import type { SimContext } from '@/core/system';
@@ -73,7 +74,7 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
   if (def && group) {
     const present = baseSupportTerms(world, data, match, followedSideOf(world, match)).present;
     choreography = resolveOutcome(world, data, match, plan, def, present);
-    group.treasury -= choreography.paid;
+    moveCash(world, data, group, 'choreography', -choreography.paid);
   }
   const delayed = lot(...key, 'delay') < cfg.gate.delayChance * arrivalFactor;
   const carried = checkCarried(world, data, plan, group, { relation, arrivalFactor, heated });
