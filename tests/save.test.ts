@@ -9,7 +9,7 @@ import { MIGRATIONS, migrateWorld } from '@/save/migrations';
 import { exampleMigration } from '@/save/migrations/example';
 import { CURRENT_SAVE_VERSION } from '@/save/version';
 import { createSimService } from '@/worker/simService';
-import { realData } from './helpers';
+import { dataWithContent, realData } from './helpers';
 
 let dbCounter = 0;
 function freshStore(): SaveStore {
@@ -107,7 +107,7 @@ describe('export / import', () => {
 describe('sim service (worker logic)', () => {
   it('runs a full game session: new, continue, autosave, save, load, export, import', async () => {
     const store = freshStore();
-    const service = createSimService({ loadData: realData, store, newSlotId: () => 'slot-1' });
+    const service = createSimService({ loadData: () => dataWithContent([]), store, newSlotId: () => 'slot-1' });
 
     await expect(service.continue()).rejects.toThrow('error.noGame');
     expect(await service.getSnapshot()).toBeNull();

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { answerPending, CONTINUE } from './helpers';
 
 /** Steps through the new game form: club (first one) -> character (defaults) -> orientation -> start. */
 async function finishCreation(page: Page): Promise<void> {
@@ -16,8 +17,9 @@ const FIRST_REPORT_DATE = 'sabato 1 agosto 2026';
  */
 async function continueUntilDate(page: Page, target: string, press?: () => Promise<void>): Promise<void> {
   const date = page.getByTestId('game-date');
-  const button = page.getByRole('button', { name: 'Continua' });
+  const button = page.getByRole('button', { name: CONTINUE });
   for (let i = 0; i < 40 && (await date.innerText()).trim() !== target; i++) {
+    await answerPending(page);
     const before = (await date.innerText()).trim();
     await (press ? press() : button.click());
     await expect(date).not.toHaveText(before);
@@ -96,6 +98,8 @@ test('inbox: mark as read; settings: language and interrupt toggle', async ({ pa
   await page.getByRole('button', { name: 'Impostazioni' }).click();
   await page.getByRole('radio', { name: 'English' }).click();
   await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+  // Decisions always stop Continue: there is no switch for them.
+  await expect(page.getByRole('switch', { name: 'Decision required' })).toHaveCount(0);
   await page.getByRole('switch', { name: 'Matchday' }).click();
   await expect(page.getByRole('switch', { name: 'Matchday' })).toHaveAttribute('aria-checked', 'false');
 });
@@ -220,12 +224,22 @@ test('a decision in the inbox can be answered', async ({ page }) => {
   await expect(page.getByTestId('game-date')).toBeVisible();
 
   // Continue (staying on Home) until a decision is pending (bounded).
+  const button = page.getByRole('button', { name: CONTINUE });
   for (let i = 0; i < 80 && (await page.getByTestId('pending-decisions').count()) === 0; i++) {
-    await page.getByRole('button', { name: 'Continua' }).click();
-    await expect(page.getByRole('button', { name: 'Continua' })).toBeEnabled();
+    await answerPending(page);
+    await button.click();
+    await expect(button).toBeEnabled();
   }
-  await page.getByTestId('pending-decisions').getByRole('button').first().click();
+  await expect(page.getByTestId('pending-decisions')).toBeVisible();
+
+  // A decision is waiting: Continue (here the C key) shows it and time stands still.
+  await expect(button).toHaveText('Devi decidere');
+  const date = await page.getByTestId('game-date').innerText();
+  await page.keyboard.press('c');
+  await expect(page.getByTestId('decision-required')).toBeVisible();
   await expect(page.getByTestId('decision-choices')).toBeVisible();
+  await expect(page.getByTestId('game-date')).toHaveText(date);
   await page.getByTestId('decision-choices').getByRole('button').first().click();
   await expect(page.getByTestId('decision-resolved')).toBeVisible();
+  await expect(button).toHaveText('Continua');
 });

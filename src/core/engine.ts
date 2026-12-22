@@ -8,6 +8,7 @@
 import { EventBus } from './eventBus';
 import { executeCommand, type CommandResult } from './commands';
 import { hashState } from './hash';
+import { blockingMessageId } from './pending';
 import type { RaisedInterrupt, StopReason } from './interrupts';
 import { Rng } from './rng';
 import { advanceDay, initSystems, startDay, type DayEndReport } from './scheduler';
@@ -103,13 +104,20 @@ export class GameEngine {
 
   /**
    * Advances day by day until an enabled interrupt is raised or the
-   * balance time.continue.maxDays cap is reached (always at least one day).
+   * balance time.continue.maxDays cap is reached. It never advances past a choice
+   * the protagonist has not made (core/pending.ts), whatever the interrupt
+   * settings: with one already waiting, daysAdvanced is 0.
    */
   continue(): ContinueResult {
     const { maxDays } = this.data.balance.time.continue;
     let daysAdvanced = 0;
     let autosaveDue = false;
     while (daysAdvanced < maxDays) {
+      const waiting = blockingMessageId(this.worldRef);
+      if (waiting) {
+        const interrupts: RaisedInterrupt[] = [{ reason: 'decision', refId: waiting }];
+        return { daysAdvanced, stoppedBy: ['decision'], interrupts, autosaveDue, snapshot: this.getSnapshot() };
+      }
       const day = this.advanceOneDay();
       daysAdvanced += 1;
       const freq = this.worldRef.settings.autosave;

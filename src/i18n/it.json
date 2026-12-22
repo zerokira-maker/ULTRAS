@@ -88,7 +88,8 @@
     "loading": "Caricamento…",
     "treasury": "Cassa gruppo: {amount}",
     "unread": "Messaggi non letti: {count}",
-    "personalMoney": "Soldi tuoi: {amount}"
+    "personalMoney": "Soldi tuoi: {amount}",
+    "decide": "Devi decidere"
   },
   "inbox": {
     "clash": {
@@ -401,7 +402,8 @@
     "money": {
       "group": "Cassa del gruppo: {amount}",
       "personal": "Soldi tuoi: {amount}"
-    }
+    },
+    "decisionRequired": "Prima di andare avanti devi rispondere a questo messaggio."
   },
   "interrupt": {
     "importantMessage": "Messaggio importante",

@@ -2,16 +2,13 @@ import { useTranslation } from 'react-i18next';
 import type { InboxMessage } from '@/core/world';
 import type { RoleProposalView, SplitOfferView } from '@/sim/group/views';
 import { FocusButton } from '../../components/FocusButton';
-import { formatDate } from '../../format';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { useSimQuery } from '../../sim/useSimQuery';
-import { useLanguage } from '../shared';
 import styles from '../screens.module.css';
 
 /** Accept / decline a role proposal made by an NPC (command answerRoleProposal). */
 export function RoleProposalCard({ proposal }: { proposal: RoleProposalView }) {
   const { t } = useTranslation();
-  const language = useLanguage();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
   const answer = (accept: boolean) =>
@@ -22,9 +19,6 @@ export function RoleProposalCard({ proposal }: { proposal: RoleProposalView }) {
         {proposal.proposedBy
           ? t('groupUi.proposal.from', { name: proposal.proposedBy.name, roleId: proposal.roleId })
           : t('groupUi.proposal.anonymous', { roleId: proposal.roleId })}
-      </p>
-      <p className={styles.dim}>
-        {t('groupUi.proposal.expires', { date: formatDate(proposal.expiresOn, language, false) })}
       </p>
       <div className={styles.actions}>
         <FocusButton variant="primary" disabled={busy} onPress={() => answer(true)}>
@@ -41,7 +35,6 @@ export function RoleProposalCard({ proposal }: { proposal: RoleProposalView }) {
 /** Accept / decline the invitation of a dissident faction (command answerSplitOffer). */
 export function SplitOfferCard({ offer }: { offer: SplitOfferView }) {
   const { t } = useTranslation();
-  const language = useLanguage();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
   const answer = (accept: boolean) => void actions.dispatch({ type: 'answerSplitOffer', accept });
@@ -51,9 +44,6 @@ export function SplitOfferCard({ offer }: { offer: SplitOfferView }) {
         {offer.asLeader
           ? t('groupUi.split.asLeader')
           : t('groupUi.split.invited', { group: offer.newGroupName ?? '' })}
-      </p>
-      <p className={styles.dim}>
-        {t('groupUi.proposal.expires', { date: formatDate(offer.expiresOn, language, false) })}
       </p>
       <div className={styles.actions}>
         <FocusButton variant="primary" disabled={busy} onPress={() => answer(true)}>

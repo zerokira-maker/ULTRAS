@@ -25,6 +25,8 @@ describe('Continue and interrupts', () => {
   it('respects disabled interrupts and the maxDays cap', () => {
     const data = dataWith((d) => {
       d.balance.time.continue.maxDays = 10;
+      d.events = []; // a waiting decision would stop Continue whatever the settings
+      d.tasks = [];
     });
     const engine = GameEngine.newGame(1, data);
     const r = engine.dispatch({

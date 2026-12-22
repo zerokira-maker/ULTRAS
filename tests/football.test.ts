@@ -22,7 +22,7 @@ import { sackProbability } from '@/sim/football/coach';
 import { allMatches } from '@/sim/football/state';
 import { getClub, getCompetitionIndex, getStandings, listClubs } from '@/sim/football/queries';
 import type { LeagueTable, MatchResult } from '@/sim/football/types';
-import { realData } from './helpers';
+import { answerPending, realData } from './helpers';
 
 const data = realData();
 const fb = data.balance.football;
@@ -298,8 +298,12 @@ describe('football world and seasons', () => {
     const first = matchEntries[0];
     expect(engine.getSnapshot().followedClub.id).toBe(chClub);
     engine.continue(); // monthly report of July
+    answerPending(engine);
     let res = engine.continue();
-    while (!res.stoppedBy.includes('matchday')) res = engine.continue();
+    while (!res.stoppedBy.includes('matchday')) {
+      answerPending(engine);
+      res = engine.continue();
+    }
     expect(res.snapshot.date).toBe(first?.date);
   });
 

@@ -8,6 +8,8 @@ import { eventDefSchema, type EventDef } from '@/data/schemas/events';
 import { taskDefSchema, type TaskDef } from '@/data/schemas/tasks';
 import { getGameData, type GameData } from '@/data';
 import type { SimSystem } from '@/core/system';
+import { getDecision } from '@/sim/events/views';
+import type { Protagonist } from '@/sim/members/types';
 
 /** Real validated game data. */
 export function realData(): GameData {
@@ -75,13 +77,42 @@ export function dataWithContent(events: unknown[], tasks: unknown[] = []): GameD
 }
 
 /**
+ * Answers the choice Continue is waiting for (if any) the cautious way: the
+ * event's or clash's first available choice, offers and due tasks declined.
+ * Returns false when nothing was waiting.
+ */
+export function answerPending(engine: GameEngine): boolean {
+  const messageId = engine.getSnapshot().blockedBy;
+  if (!messageId) return false;
+  const { world, data } = engine;
+  const protagonist = world.members[world.protagonistId] as Protagonist;
+  const task = protagonist.career.tasks.find((t) => t.messageId === messageId);
+  const proposal = protagonist.career.proposals.find((p) => p.messageId === messageId);
+  let command: unknown;
+  if (task) command = { type: 'declineTask', taskId: task.id };
+  else if (proposal) command = { type: 'answerRoleProposal', proposalId: proposal.id, accept: false };
+  else if (protagonist.career.splitOffer?.messageId === messageId) command = { type: 'answerSplitOffer', accept: false };
+  else {
+    const choice = getDecision(world as World, data, messageId)?.choices.find((c) => c.available);
+    command = { type: 'resolveDecision', messageId, choiceId: choice?.id };
+  }
+  const result = engine.dispatch(command);
+  if (!result.ok) throw new Error(`answerPending: ${result.errorKey} for ${messageId}`);
+  return true;
+}
+
+/**
  * Continues until the game date reaches `date` (stops raised by events, tasks or
  * decisions on the way are passed through). Returns the last result. Content
  * changes cannot break tests that need e.g. "the first monthly report".
  */
 export function continueUntil(engine: GameEngine, date: string, maxStops = 100): ContinueResult {
+  answerPending(engine);
   let res = engine.continue();
-  for (let i = 1; res.snapshot.date < date && i < maxStops; i++) res = engine.continue();
+  for (let i = 1; res.snapshot.date < date && i < maxStops; i++) {
+    answerPending(engine);
+    res = engine.continue();
+  }
   if (res.snapshot.date < date) throw new Error(`continueUntil: ${date} not reached`);
   return res;
 }

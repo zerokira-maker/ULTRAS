@@ -9,6 +9,7 @@
 import { isMatchday } from './agenda';
 import { weekday, type GameDate, type Weekday } from './date';
 import { isPendingDecision } from './inbox';
+import { blockingMessageId } from './pending';
 import type { AgendaEntry, GameSettings, InboxMessage, World } from './world';
 import type { GameData } from '@/data/loader';
 import { clubRef, type ClubRef } from '@/sim/football/views';
@@ -29,6 +30,8 @@ export interface Snapshot {
   /** Newest first. */
   inbox: InboxMessage[];
   unreadCount: number;
+  /** Inbox message of the choice Continue is waiting for, null when free to go on. */
+  blockedBy: string | null;
   /** Next agenda entries from today, soonest first. */
   agenda: AgendaEntry[];
   flags: {
@@ -68,6 +71,7 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
     treasury: protagonistTreasury(world),
     inbox,
     unreadCount: inbox.filter((m) => !m.read).length,
+    blockedBy: blockingMessageId(world),
     agenda: world.agenda.slice(0, AGENDA_PREVIEW).map((e) => ({ ...e, params: { ...e.params } })),
     flags: {
       isMatchday: isMatchday(world),

@@ -11,7 +11,6 @@ import cstyles from './career/career.module.css';
 /** Choices of a decision message (getDecision); resolved decisions show the choice taken. */
 export function DecisionPanel({ message }: { message: InboxMessage }) {
   const { t } = useTranslation();
-  const language = useLanguage();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
   const snapshot = useGameStore((s) => s.snapshot);
@@ -37,7 +36,6 @@ export function DecisionPanel({ message }: { message: InboxMessage }) {
           {t(`inboxExt.clashFacts.${d.eventId.slice('clash.'.length)}`, d.params)}
         </p>
       )}
-      {d.expiresOn && <p className={styles.dim}>{t('inboxExt.expires', { date: formatDate(d.expiresOn, language, false) })}</p>}
       <ul className={styles.list}>
         {d.choices.map((c) => (
           <li key={c.id}>

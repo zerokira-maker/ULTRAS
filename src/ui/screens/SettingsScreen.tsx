@@ -69,7 +69,10 @@ export function SettingsScreen() {
             />
           </div>
           <h3>{t('settings.interrupts')}</h3>
-          {Object.entries(settings.interrupts).map(([reason, enabled]) => (
+          {/* Decisions always stop Continue (core/pending.ts): no switch for them. */}
+          {Object.entries(settings.interrupts)
+            .filter(([reason]) => reason !== 'decision')
+            .map(([reason, enabled]) => (
             <div key={reason} className={styles.row}>
               <span>{t(`interrupt.${reason}`)}</span>
               <FocusButton

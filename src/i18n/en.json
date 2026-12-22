@@ -88,7 +88,8 @@
     "loading": "Loading…",
     "treasury": "Group cash: {amount}",
     "unread": "Unread messages: {count}",
-    "personalMoney": "Your money: {amount}"
+    "personalMoney": "Your money: {amount}",
+    "decide": "Decide first"
   },
   "inbox": {
     "clash": {
@@ -401,7 +402,8 @@
     "money": {
       "group": "Group cash: {amount}",
       "personal": "Your money: {amount}"
-    }
+    },
+    "decisionRequired": "You have to answer this message before time moves on."
   },
   "interrupt": {
     "importantMessage": "Important message",

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import { SYSTEM_ORDER } from '@/core/systemOrder';
 import { createSaveFile, parseSaveFile } from '@/save/saveFile';
-import { realData, rngNoiseSystem } from './helpers';
+import { answerPending, realData, rngNoiseSystem } from './helpers';
 
 const DAYS = 420;
 const systems = [...SYSTEM_ORDER, rngNoiseSystem];
@@ -12,6 +12,7 @@ function play(seed: number, days = DAYS, from?: GameEngine): GameEngine {
   const engine = from ?? GameEngine.newGame(seed, realData(), { systems });
   let elapsed = 0;
   while (elapsed < days) {
+    answerPending(engine);
     const res = engine.continue();
     elapsed += res.daysAdvanced;
     for (const m of res.snapshot.inbox) {

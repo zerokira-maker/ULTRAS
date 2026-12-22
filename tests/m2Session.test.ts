@@ -11,7 +11,7 @@ import { getCareerOptions, getMatchPlans, getTasksView } from '@/sim/career/view
 import { getDecision } from '@/sim/events/views';
 import { getProtagonist } from '@/sim/members/people';
 import itJson from '@/i18n/it.json';
-import { realData } from './helpers';
+import { answerPending, realData } from './helpers';
 
 const SETUP = { protagonist: { firstName: 'Test', lastName: 'Tifoso', age: 24, occupation: 'worker' } };
 
@@ -53,6 +53,8 @@ function play(seed: number, days: number, from?: GameEngine): GameEngine {
   }
   let elapsed = 0;
   while (elapsed < days) {
+    // Offers the script did not take up would hold Continue: turn them down.
+    while (answerPending(engine));
     elapsed += engine.continue().daysAdvanced;
     act(engine);
   }

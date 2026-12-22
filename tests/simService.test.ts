@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { UltrasDb } from '@/save/db';
 import { SaveStore } from '@/save/saveStore';
 import { createSimService } from '@/worker/simService';
-import { realData } from './helpers';
+import { dataWithContent } from './helpers';
+
+/** No events or tasks: nothing waits for a choice, Continue just moves on. */
+const quietData = () => dataWithContent([]);
 
 /** SaveStore whose autosave always rejects (disk full, quota, blocked DB...). */
 class FailingAutosaveStore extends SaveStore {
@@ -15,7 +18,7 @@ class FailingAutosaveStore extends SaveStore {
 describe('sim service continue()', () => {
   it('returns the advanced snapshot and flags autosaveFailed when the autosave throws', async () => {
     const service = createSimService({
-      loadData: realData,
+      loadData: quietData,
       store: new FailingAutosaveStore(new UltrasDb('sim-service-failing-autosave')),
     });
     await service.newGame(1);
@@ -30,7 +33,7 @@ describe('sim service continue()', () => {
 
   it('autosaveFailed is false when the autosave succeeds or is not due', async () => {
     const service = createSimService({
-      loadData: realData,
+      loadData: quietData,
       store: new SaveStore(new UltrasDb('sim-service-ok-autosave')),
     });
     await service.newGame(1);

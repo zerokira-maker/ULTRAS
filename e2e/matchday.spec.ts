@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { answerPending, CONTINUE } from './helpers';
 
 /** New game with the first club and default character, fixed seed. */
 async function newGame(page: Page, seed: string): Promise<void> {
@@ -15,8 +16,9 @@ async function newGame(page: Page, seed: string): Promise<void> {
 /** Presses Continue (staying on Home) until a "Gioca" button is shown for a match played today (bounded). */
 async function continueToMatchday(page: Page): Promise<void> {
   const play = page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' });
-  const button = page.getByRole('button', { name: 'Continua' });
+  const button = page.getByRole('button', { name: CONTINUE });
   for (let i = 0; i < 120 && (await play.count()) === 0; i++) {
+    await answerPending(page);
     await button.click();
     await expect(button).toBeEnabled();
   }
@@ -27,13 +29,14 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
   await newGame(page, '12345');
 
   // The plan opens within three weeks of the match: continue until it is editable.
-  const button = page.getByRole('button', { name: 'Continua' });
+  const button = page.getByRole('button', { name: CONTINUE });
   const nav = page.getByRole('navigation').getByRole('button', { name: 'Piano partita', exact: true });
   for (let i = 0; i < 60; i++) {
     await nav.click();
     await expect(page.getByRole('heading', { name: 'Piano partita', level: 1 })).toBeVisible();
     if ((await page.getByText('Troppo presto').count()) === 0) break;
     await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
+    await answerPending(page);
     await button.click();
     await expect(button).toBeEnabled();
   }

@@ -94,7 +94,7 @@ export function Shell() {
           disabled={busy}
           onPress={() => void actions.continueGame()}
         >
-          {t('app.continue')}
+          {t(snapshot.blockedBy ? 'app.decide' : 'app.continue')}
         </FocusButton>
       </FocusRegion>
       <FocusRegion focusKey="sidebar" className={styles.sidebar} role="navigation" aria-label={t('nav.label')}>

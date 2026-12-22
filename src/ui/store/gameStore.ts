@@ -7,6 +7,7 @@
  * Built on a vanilla store so tests can run it in Node with the direct service.
  */
 import { createStore, useStore } from 'zustand';
+import { uiStore } from '../uiStore';
 import type { StopReason, RaisedInterrupt } from '@/core/interrupts';
 import type { CommandResult } from '@/core/commands';
 import type { Snapshot } from '@/core/snapshot';
@@ -91,6 +92,12 @@ export function createGameStore(getClient: () => SimWorkerApi) {
           if (snapshot) set({ snapshot, lastContinue: null, autosaveFailed: false });
         },
         async continueGame() {
+          // A choice is waiting: show it instead of asking the engine to go on.
+          const waiting = get().snapshot?.blockedBy;
+          if (waiting) {
+            uiStore.getState().openMessage(waiting);
+            return;
+          }
           const res = await run((c) => c.continue());
           if (res) {
             const { snapshot, daysAdvanced, stoppedBy, interrupts, autosaveFailed } = res;

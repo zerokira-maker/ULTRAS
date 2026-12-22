@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
-import { uiStore } from '../uiStore';
+import { uiStore, useUiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
 import { formatCurrency, formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel } from './InboxActions';
@@ -13,13 +13,17 @@ export function InboxScreen() {
   const { t } = useTranslation();
   const language = useLanguage();
   const inbox = useGameStore((s) => s.snapshot?.inbox ?? []);
+  const blockedBy = useGameStore((s) => s.snapshot?.blockedBy ?? null);
+  const requested = useUiStore((s) => s.openMessageId);
   const actions = useGameActions();
   const [selectedId, setSelectedId] = useState<string | null>(() => uiStore.getState().openMessageId);
 
-  // Opened from Home on a specific message: consume the request.
+  // Asked to show a specific message (from Home or a blocked Continue): consume the request.
   useEffect(() => {
+    if (requested === null) return;
+    setSelectedId(requested);
     uiStore.setState({ openMessageId: null });
-  }, []);
+  }, [requested]);
 
   // Open on the newest unread message (or the newest one).
   useEffect(() => {
@@ -64,6 +68,11 @@ export function InboxScreen() {
                   {formatDate(selected.date, language)} · {t(`inbox.kind.${selected.kind}`)}
                 </p>
                 <p>{t(selected.bodyKey, selected.params)}</p>
+                {selected.id === blockedBy && (
+                  <p className={styles.notice} data-testid="decision-required">
+                    {t('inbox.decisionRequired')}
+                  </p>
+                )}
                 {selected.money && (
                   <p data-testid="message-money">
                     {(['group', 'personal'] as const)

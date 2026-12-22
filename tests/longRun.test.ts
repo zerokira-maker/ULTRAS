@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import type { World } from '@/core/world';
-import { realData } from './helpers';
+import { answerPending, realData } from './helpers';
 
 const SEASONS = 20;
 const SEED = 4242;
@@ -25,6 +25,7 @@ function run(seed: number, seasons: number, onSeason1?: (e: GameEngine) => void)
   const target = `${2026 + seasons}-07-01`;
   let guard = 0;
   while (engine.world.date < target && guard++ < 400 * seasons) {
+    answerPending(engine);
     const res = engine.continue();
     if (!probed && onSeason1 && engine.world.date >= '2027-07-01') {
       probed = true;
