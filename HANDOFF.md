@@ -15,6 +15,7 @@ Commit recenti:
 
 | Commit | Contenuto |
 |---|---|
+| `852eb43` | Scelte datate al giorno della risposta (D1) |
 | `67d4465` | Eventi di coppia solo con un partner (A2) |
 | `757f749` | Testi non risolti: varianti degli scontri e `$t()` nei parametri (B2/E4, E3, B3) |
 | `2706653` | Continua bloccato finché c’è una scelta in sospeso (A1) |
@@ -163,7 +164,7 @@ Altre note dalla prova (cassa all'avvio 500 €: coerente, sale a 555 € al 1 a
 
 | # | Problema | Puntatori | Stato |
 |---|---|---|---|
-| D1 | **Notizia successiva a una scelta con data del giorno dopo**: quando si risponde a uno scenario, la notizia che ne segue risulta datata **il giorno seguente**; dovrebbe avere **la stessa data** della risposta. | Controllare dove vengono create le notizie degli effetti (`src/sim/events/effects.ts`, effetto `news`, e `pushNews`) e quale data usano (`world.date` al momento della decisione vs. giorno successivo se l'effetto viene accodato/ritardato e processato al giorno dopo, o se la notizia nasce da un evento "silent" in `news-templates.json` con `cooldownDays`/fase che parte il giorno seguente). Verificare l'ordine nello scheduler (`src/core/scheduler.ts`, `systemOrder.ts`). Aggiungere un test: rispondi a un evento con effetto `news` → `news[0].date === data della risposta`. | **Fatto** (da committare): la notizia aveva già la data giusta, era lo scenario serale a essere datato il giorno prima. Al cambio di giorno le scelte aperte prendono la data nuova (`dateOpenChoices` in `src/core/pending.ts`). Test: `tests/choiceDates.test.ts` |
+| D1 | **Notizia successiva a una scelta con data del giorno dopo**: quando si risponde a uno scenario, la notizia che ne segue risulta datata **il giorno seguente**; dovrebbe avere **la stessa data** della risposta. | Controllare dove vengono create le notizie degli effetti (`src/sim/events/effects.ts`, effetto `news`, e `pushNews`) e quale data usano (`world.date` al momento della decisione vs. giorno successivo se l'effetto viene accodato/ritardato e processato al giorno dopo, o se la notizia nasce da un evento "silent" in `news-templates.json` con `cooldownDays`/fase che parte il giorno seguente). Verificare l'ordine nello scheduler (`src/core/scheduler.ts`, `systemOrder.ts`). Aggiungere un test: rispondi a un evento con effetto `news` → `news[0].date === data della risposta`. | **Fatto** (`852eb43`): la notizia aveva già la data giusta, era lo scenario serale a essere datato il giorno prima. Al cambio di giorno le scelte aperte prendono la data nuova (`dateOpenChoices` in `src/core/pending.ts`). Test: `tests/choiceDates.test.ts` |
 
 ### E. Terza prova dell'utente (2026-12-23, partita avanzata a ~agosto 2027)
 
