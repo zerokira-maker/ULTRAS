@@ -233,7 +233,7 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
       if (setup.followedClubId !== undefined && !hasClub(data, setup.followedClubId)) {
         throw new SimServiceError('error.football.unknownClub');
       }
-      const setupError = validateProtagonistSetup(data, setup.protagonist);
+      const setupError = validateProtagonistSetup(data, setup.protagonist, setup.followedClubId);
       if (setupError) throw new SimServiceError(setupError);
       engine = GameEngine.newGame(seed, data, {}, setup);
       return engine.getSnapshot();

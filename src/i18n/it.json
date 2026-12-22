@@ -1,4 +1,10 @@
 {
+  "neighbourhood": {
+    "centre": "Centro",
+    "station": "Zona stazione",
+    "stadium": "Zona stadio",
+    "suburbs": "Periferia"
+  },
   "clash": {
     "place": {
       "station": "alla stazione",
@@ -530,6 +536,7 @@
       "unknownApproach": "Modalità non valida.",
       "approachUnavailable": "Questa modalità non è disponibile.",
       "invalidSetup": "Dati del personaggio non validi.",
+      "neighbourhood": "Quartiere non valido per la città scelta.",
       "invalidAge": "Età non valida.",
       "unknownOccupation": "Occupazione non valida.",
       "occupationAge": "Occupazione non compatibile con l'età.",
@@ -6946,6 +6953,7 @@
     "city": "Città di residenza",
     "cityHint": "Vuoto: la città della squadra. Un'altra città vuol dire fuori sede.",
     "neighbourhood": "Quartiere",
+    "neighbourhoodNone": "Non specificato",
     "orientationTitle": "Orientamento politico",
     "orientationExplain": "Nel gioco l'orientamento è una meccanica: pesa sui rapporti con i membri, sulle alleanze tra tifoserie e sulle possibilità di carriera nei gruppi più politicizzati. Nessuna scelta è avvantaggiata.",
     "orientation": "Orientamento",

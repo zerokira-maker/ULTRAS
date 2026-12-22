@@ -174,7 +174,8 @@ test('new game: character and orientation steps, profile, career and home panels
   await expect(page.getByRole('button', { name: 'Avanti' })).toBeDisabled();
   await page.getByLabel(/^Età/).fill('24');
   await page.getByRole('radio', { name: /^Lavoratore dipendente/ }).click();
-  await page.getByLabel('Quartiere').fill('Centro');
+  await page.getByRole('button', { name: /^Quartiere/ }).click();
+  await page.getByRole('radiogroup', { name: 'Quartiere' }).getByRole('radio').nth(1).click();
   await page.getByRole('button', { name: 'Avanti' }).click();
 
   // Orientation step: explained as a mechanic; intensity only for non-apolitical choices.

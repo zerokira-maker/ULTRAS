@@ -1,4 +1,10 @@
 {
+  "neighbourhood": {
+    "centre": "City centre",
+    "station": "Station area",
+    "stadium": "Stadium area",
+    "suburbs": "Outskirts"
+  },
   "clash": {
     "place": {
       "station": "at the station",
@@ -530,6 +536,7 @@
       "unknownApproach": "Invalid approach.",
       "approachUnavailable": "This approach is not available.",
       "invalidSetup": "Invalid character data.",
+      "neighbourhood": "That neighbourhood is not in the chosen city.",
       "invalidAge": "Invalid age.",
       "unknownOccupation": "Invalid occupation.",
       "occupationAge": "Occupation not compatible with the age.",
@@ -6946,6 +6953,7 @@
     "city": "City of residence",
     "cityHint": "Empty: the club's city. Another city means living away from the club's city.",
     "neighbourhood": "Neighbourhood",
+    "neighbourhoodNone": "Not specified",
     "orientationTitle": "Political orientation",
     "orientationExplain": "In the game, orientation is a mechanic: it affects relations with members, alliances between fanbases and career chances in highly politicised groups. No choice is favoured.",
     "orientation": "Orientation",

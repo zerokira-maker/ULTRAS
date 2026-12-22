@@ -25,6 +25,7 @@ import roles from './content/roles.json';
 import textIt from '@/i18n/it.json';
 import leagues from './world/leagues.json';
 import clubs from './world/clubs.json';
+import neighbourhoods from './world/neighbourhoods.json';
 import namesIt from './names/it.json';
 import namesForeign from './names/foreign.json';
 import { loadGameData, type GameData, type RawGameData } from './loader';
@@ -60,6 +61,7 @@ export const rawGameData: RawGameData = {
     clubs,
     groups,
     rivalries,
+    neighbourhoods,
   },
   names: {
     it: namesIt,

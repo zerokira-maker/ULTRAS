@@ -76,8 +76,9 @@ describe('career UI logic', () => {
       gender: 'f' as const,
       ageText: '34',
       occupation: 'worker',
+      clubId: 'lazium',
       city: '',
-      neighbourhood: 'Centro',
+      neighbourhood: 'Testaccio',
       axis: 'left' as const,
       intensity: 'high' as const,
     };
@@ -87,10 +88,10 @@ describe('career UI logic', () => {
       firstName: 'Luca',
       age: 34,
       occupation: 'worker',
-      residence: { neighbourhood: 'Centro' },
+      residence: { neighbourhood: 'Testaccio' },
       ideology: { axis: 'left', intensity: 80 },
     });
-    expect(validateProtagonistSetup(realData(), setup.protagonist)).toBeNull();
+    expect(validateProtagonistSetup(realData(), setup.protagonist, setup.followedClubId)).toBeNull();
   });
 
   it('age and occupation checks match the worker rules', () => {

@@ -19,9 +19,11 @@ import {
   clubsFileSchema,
   leaguesFileSchema,
   namesFileSchema,
+  neighbourhoodsFileSchema,
   type ClubsFile,
   type LeaguesFile,
   type NamePool,
+  type NeighbourhoodsFile,
 } from './schemas/world';
 
 /**
@@ -35,6 +37,7 @@ export interface GameData {
     clubs: ClubsFile;
     groups: GroupsFile;
     rivalries: RivalriesFile;
+    neighbourhoods: NeighbourhoodsFile;
   };
   names: {
     it: NamePool[];
@@ -153,6 +156,12 @@ function crossValidate(data: GameData, issues: string[]): void {
     if (seen.has(key)) issues.push(`world/rivalries.json: duplicate pair ${key}`);
     seen.add(key);
   }
+  // Neighbourhoods: lists only for club cities, no duplicates.
+  const cities = new Set(clubs.map((c) => c.city));
+  for (const [city, list] of Object.entries(data.world.neighbourhoods.cities)) {
+    if (!cities.has(city)) issues.push(`world/neighbourhoods.json: ${city} is not a club city`);
+    if (new Set(list).size !== list.length) issues.push(`world/neighbourhoods.json: ${city} has duplicates`);
+  }
   // Items: starting inventory uses known types.
   for (const s of data.balance.items.startingInventory)
     if (!(s.type in data.balance.items.types)) issues.push(`balance/items.json: unknown startingInventory type ${s.type}`);
@@ -207,12 +216,13 @@ export function loadGameData(raw: RawGameData): GameData {
   );
   const leagues = check('world/leagues.json', leaguesFileSchema, raw.world.leagues, issues);
   const clubs = check('world/clubs.json', clubsFileSchema, raw.world.clubs, issues);
+  const neighbourhoods = check('world/neighbourhoods.json', neighbourhoodsFileSchema, raw.world.neighbourhoods, issues);
   const it = check('names/it.json', namesFileSchema, raw.names.it, issues);
   const foreign = check('names/foreign.json', namesFileSchema, raw.names.foreign, issues);
   if (issues.length > 0) throw new DataValidationError(issues);
   const data: GameData = {
     balance,
-    world: { leagues, clubs, groups, rivalries },
+    world: { leagues, clubs, groups, rivalries, neighbourhoods },
     names: { it, foreign },
     content: { roles, chants, choreographies, bannerFilter },
     events,

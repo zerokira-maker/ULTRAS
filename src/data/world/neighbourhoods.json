@@ -1,0 +1,29 @@
+{
+  "generic": ["centre", "station", "stadium", "suburbs"],
+  "cities": {
+    "Roma": ["Testaccio", "Garbatella", "Trastevere", "Monteverde", "San Lorenzo", "San Giovanni", "Tuscolano", "Prati", "Trionfale", "Primavalle", "Montesacro", "Tiburtino", "Centocelle", "Torpignattara", "Pigneto", "Ostiense", "Magliana", "Ostia", "San Basilio", "Tor Bella Monaca"],
+    "Milano": ["Isola", "Navigli", "Lambrate", "Città Studi", "Porta Romana", "Corvetto", "Gratosoglio", "Barona", "Giambellino", "Lorenteggio", "Baggio", "San Siro", "Quarto Oggiaro", "Bovisa", "Affori", "Niguarda", "Comasina"],
+    "Napoli": ["Vomero", "Posillipo", "Fuorigrotta", "Bagnoli", "Soccavo", "Pianura", "Quartieri Spagnoli", "Sanità", "Forcella", "Vicaria", "Miano", "Secondigliano", "Scampia", "Ponticelli", "Barra", "San Giovanni a Teduccio"],
+    "Torino": ["San Salvario", "Vanchiglia", "Aurora", "Barriera di Milano", "Falchera", "Vallette", "Borgo Vittoria", "Campidoglio", "Parella", "Cenisia", "Borgo San Paolo", "Santa Rita", "Mirafiori", "Lingotto", "Nizza Millefonti"],
+    "Palermo": ["Kalsa", "Albergheria", "Borgo Vecchio", "Zisa", "Noce", "Uditore", "Cruillas", "Borgo Nuovo", "Zen", "Mondello", "Sferracavallo", "Arenella", "Brancaccio", "Bonagia"],
+    "Genova": ["Sampierdarena", "Cornigliano", "Sestri Ponente", "Pegli", "Voltri", "Rivarolo", "Bolzaneto", "Marassi", "Staglieno", "Molassana", "San Fruttuoso", "Foce", "Albaro", "Nervi"],
+    "Bologna": ["Bolognina", "Corticella", "Pilastro", "San Donato", "Cirenaica", "Mazzini", "Savena", "Santo Stefano", "Saragozza", "Barca", "Borgo Panigale", "Porto"],
+    "Firenze": ["Oltrarno", "San Frediano", "Santa Croce", "San Lorenzo", "Campo di Marte", "Coverciano", "Le Cure", "Rifredi", "Novoli", "Isolotto", "Soffiano", "Gavinana", "Galluzzo"],
+    "Bari": ["Bari Vecchia", "Murat", "Libertà", "Madonnella", "Japigia", "San Pasquale", "Carrassi", "Poggiofranco", "Picone", "San Paolo", "Carbonara", "Palese", "Santo Spirito", "Torre a Mare"],
+    "Catania": ["Civita", "Borgo", "Cibali", "Picanello", "Ognina", "Canalicchio", "Barriera", "San Giovanni Galermo", "Nesima", "Monte Po", "San Cristoforo", "Librino"],
+    "Venezia": ["Cannaregio", "Castello", "San Marco", "San Polo", "Santa Croce", "Dorsoduro", "Giudecca", "Lido", "Mestre", "Marghera", "Favaro Veneto", "Chirignago", "Zelarino"],
+    "Verona": ["Veronetta", "San Zeno", "Borgo Trento", "Borgo Venezia", "Borgo Roma", "Borgo Milano", "Stadio", "Golosine", "Santa Lucia", "Chievo", "Avesa", "San Michele Extra", "Montorio"],
+    "Messina": ["Gazzi", "Provinciale", "Camaro", "Bordonaro", "Minissale", "Contesse", "Giostra", "Annunziata", "Ganzirri", "Torre Faro"],
+    "Padova": ["Arcella", "Portello", "Forcellini", "Sacra Famiglia", "Guizza", "Voltabarozzo", "Mandria", "Brusegana", "Chiesanuova", "Mortise", "Ponte di Brenta"],
+    "Trieste": ["San Giacomo", "Barriera Vecchia", "Roiano", "San Giovanni", "Cologna", "Chiarbola", "Servola", "Valmaura", "Borgo San Sergio", "Barcola", "Opicina"],
+    "Brescia": ["Carmine", "Mompiano", "Urago Mella", "Chiesanuova", "Lamarmora", "San Polo", "Sanpolino", "Folzano", "Buffalora", "San Bartolomeo"],
+    "Parma": ["Oltretorrente", "San Leonardo", "Pablo", "Montanara", "Cittadella", "Molinetto", "San Lazzaro", "Golese", "Vigatto"],
+    "Taranto": ["Città Vecchia", "Borgo", "Tamburi", "Paolo VI", "Tre Carrare", "Solito", "Salinella", "San Vito", "Lama", "Talsano"],
+    "Modena": ["Crocetta", "Sacca", "San Faustino", "Madonnina", "Buon Pastore", "Modena Est", "Sant’Agnese"],
+    "Livorno": ["Venezia", "Ardenza", "Antignano", "Montenero", "Salviano", "Colline", "Fiorentina", "La Rosa", "Shangai", "Corea"],
+    "Perugia": ["Porta Sole", "Porta Eburnea", "Porta Sant’Angelo", "Elce", "Monteluce", "Fontivegge", "Madonna Alta", "Ferro di Cavallo", "San Sisto", "Ponte San Giovanni"],
+    "Cagliari": ["Castello", "Marina", "Stampace", "Villanova", "San Benedetto", "Sant’Avendrace", "Is Mirrionis", "Mulinu Becciu", "CEP", "Sant’Elia", "La Palma", "Pirri"],
+    "Salerno": ["Centro Storico", "Carmine", "Irno", "Torrione", "Pastena", "Mercatello", "Mariconda", "Matierno", "Fratte"],
+    "Bergamo": ["Città Alta", "Borgo Santa Caterina", "Borgo Palazzo", "Redona", "Valtesse", "Monterosso", "Longuelo", "Loreto", "Colognola", "Boccaleone", "Celadina", "Malpensata"]
+  }
+}

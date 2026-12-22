@@ -64,8 +64,8 @@ describe('new game: protagonist and minimal group', () => {
       residence: { neighbourhood: 'Testaccio' },
       ideology: { axis: 'left' as const, intensity: 40 },
     };
-    expect(validateProtagonistSetup(data, setup)).toBeNull();
-    const p = getProtagonist(createWorld(2, data, { protagonist: setup }));
+    expect(validateProtagonistSetup(data, setup, 'lazium')).toBeNull();
+    const p = getProtagonist(createWorld(2, data, { followedClubId: 'lazium', protagonist: setup }));
     expect(p).toMatchObject({ firstName: 'Anna', gender: 'f', age: 30, ideology: setup.ideology });
     expect(p.residence.neighbourhood).toBe('Testaccio');
     expect(p.job.kind).toBe('worker');

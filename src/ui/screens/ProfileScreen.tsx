@@ -6,7 +6,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { formatCurrency, formatDate } from '../format';
 import { QueryView } from './football/common';
-import { ATTRIBUTE_GROUPS, attrTone } from './career/logic';
+import { ATTRIBUTE_GROUPS, attrTone, neighbourhoodZoneKey } from './career/logic';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './career/career.module.css';
@@ -38,6 +38,9 @@ export function AttributeCell({ t, name, value }: { t: TFunction; name: string; 
 
 function ProfileBody({ p }: { p: ProtagonistView }) {
   const { t } = useTranslation();
+  const hood = p.residence.neighbourhood;
+  const zoneKey = hood ? neighbourhoodZoneKey(hood) : null;
+  const hoodLabel = zoneKey ? t(zoneKey) : hood;
   const language = useLanguage();
   const status = p.status;
   const money = (n: number) => formatCurrency(n, language);
@@ -85,7 +88,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
             <Stat label={t('profile.salary')} value={money(p.job.monthlySalary)} />
             <Stat label={t('profile.standing')} value={Math.round(p.job.standing)} />
             <Stat label={t('profile.money')} value={money(p.personalMoney)} />
-            <Stat label={t('profile.residence')} value={[p.residence.neighbourhood, p.residence.city].filter(Boolean).join(', ')} />
+            <Stat label={t('profile.residence')} value={[hoodLabel, p.residence.city].filter(Boolean).join(', ')} />
           </dl>
         </div>
         <div className={styles.panel}>

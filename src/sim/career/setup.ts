@@ -15,10 +15,12 @@ import { z } from 'zod';
 import { Rng } from '@/core/rng';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { neighbourhoodsOf } from '@/data/neighbourhoods';
 import { idSchema } from '@/data/schemas/common';
 import { ROLE } from '@/data/schemas/content';
 import { genderSchema, ideologySchema, type Gender } from '@/data/schemas/people';
 import { clubDef } from '@/sim/football/defs';
+import { defaultFollowedClubId } from '@/sim/football/worldgen';
 import { clamp, normal } from '@/sim/football/math';
 import { generateAggregateFanbases, generateFollowedCurva } from '@/sim/curva/generate';
 import { computeHegemon, refreshFanbaseAggregate } from '@/sim/curva/hegemony';
@@ -54,7 +56,7 @@ export const protagonistSetupSchema = z.object({
 export type ProtagonistSetup = z.infer<typeof protagonistSetupSchema>;
 
 /** Returns an i18n error key, or null if the setup is valid for this data. */
-export function validateProtagonistSetup(data: GameData, input: unknown): string | null {
+export function validateProtagonistSetup(data: GameData, input: unknown, followedClubId?: string): string | null {
   const parsed = protagonistSetupSchema.safeParse(input ?? {});
   if (!parsed.success) return 'error.career.invalidSetup';
   const setup = parsed.data;
@@ -65,6 +67,12 @@ export function validateProtagonistSetup(data: GameData, input: unknown): string
   if (!occupation) return 'error.career.unknownOccupation';
   if (setup.occupation !== undefined && (age < occupation.ageRange.min || age > occupation.ageRange.max))
     return 'error.career.occupationAge';
+  const neighbourhood = setup.residence?.neighbourhood;
+  if (neighbourhood) {
+    const city = setup.residence?.city ?? clubDef(data, followedClubId ?? defaultFollowedClubId(data)).city;
+    const known = neighbourhoodsOf(data.world.neighbourhoods, data.world.clubs.clubs, city);
+    if (!known?.options.includes(neighbourhood)) return 'error.career.neighbourhood';
+  }
   return null;
 }
 

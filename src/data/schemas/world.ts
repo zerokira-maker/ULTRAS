@@ -7,6 +7,15 @@ import { idSchema } from './common';
  * Cross-file checks (clubs per league, cup size...) live in src/data/loader.ts.
  */
 
+/* ----------------------------------------------------------- neighbourhoods */
+
+const names = z.array(z.string().min(1).max(40)).min(1);
+export const neighbourhoodsFileSchema = z.object({
+  generic: names,
+  cities: z.record(z.string().min(1), names),
+});
+export type NeighbourhoodsFile = z.infer<typeof neighbourhoodsFileSchema>;
+
 /* ------------------------------------------------------------------ leagues */
 
 /** A "girone" of a league split in pools. */

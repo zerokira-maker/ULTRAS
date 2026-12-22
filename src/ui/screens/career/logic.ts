@@ -1,6 +1,9 @@
 /** Pure UI logic of the M2 screens (new game form, attribute colours, role lists). Tested in tests/careerUi.test.ts. */
 import type { NewGameSetup } from '@/core/world';
 import careerBalance from '@/data/balance/career.json';
+import clubsFile from '@/data/world/clubs.json';
+import neighbourhoodsFile from '@/data/world/neighbourhoods.json';
+import { neighbourhoodsOf, type CityNeighbourhoods } from '@/data/neighbourhoods';
 import { ATTRIBUTE_GROUPS, IDEOLOGY_AXES, type Gender, type IdeologyAxis } from '@/data/schemas/people';
 import type { RoleOptionView } from '@/sim/career/views';
 
@@ -84,11 +87,28 @@ export function characterError(form: NewGameForm): string | null {
   return null;
 }
 
+/**
+ * Neighbourhoods of the city the protagonist will live in (the typed one, or
+ * the club's when empty); null when there is nothing to choose from.
+ */
+export function neighbourhoodChoices(form: NewGameForm): CityNeighbourhoods | null {
+  const city = form.city.trim() || clubsFile.clubs.find((c) => c.id === form.clubId)?.city;
+  return city ? neighbourhoodsOf(neighbourhoodsFile, clubsFile.clubs, city) : null;
+}
+
+/** i18n key of a generic zone id, or null for a real neighbourhood name (shown as is). */
+export function neighbourhoodZoneKey(value: string): string | null {
+  return neighbourhoodsFile.generic.includes(value) ? `neighbourhood.${value}` : null;
+}
+
 /** Builds the worker setup: empty text fields stay undefined so the engine generates / defaults them. */
 export function buildSetup(form: NewGameForm): NewGameSetup {
   const age = parseAge(form.ageText) ?? DEFAULT_AGE;
-  const city = form.city.trim();
-  const neighbourhood = form.neighbourhood.trim();
+  const known = neighbourhoodChoices(form);
+  // The club spelling of a known city, so that "roma" is not taken for another city.
+  const city = form.city.trim() && known ? known.city : form.city.trim();
+  // A choice left over from another city is dropped.
+  const neighbourhood = known?.options.includes(form.neighbourhood) ? form.neighbourhood : '';
   const protagonist: NonNullable<NewGameSetup['protagonist']> = {
     gender: form.gender,
     age,

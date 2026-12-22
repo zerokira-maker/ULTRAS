@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { gameStore, useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
+import { Dropdown } from '../../components/Dropdown';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusInput } from '../../components/FocusInput';
 import { OptionGroup } from '../../components/OptionGroup';
@@ -13,6 +14,8 @@ import {
   buildSetup,
   characterError,
   defaultForm,
+  neighbourhoodChoices,
+  neighbourhoodZoneKey,
   occupationFitsAge,
   occupationIds,
   parseAge,
@@ -39,6 +42,7 @@ export function NewGameForm() {
   const age = parseAge(form.ageText);
   const charError = characterError(form);
   const stepIndex = STEPS.indexOf(step);
+  const hoods = neighbourhoodChoices(form);
 
   const canNext =
     (step === 'club' && seed !== null && form.clubId !== null) || (step === 'character' && charError === null);
@@ -116,7 +120,7 @@ export function NewGameForm() {
               {t('start.randomSeed')}
             </FocusButton>
           </div>
-          <ClubPicker selectedId={form.clubId} onSelect={(c) => set('clubId', c.id)}>
+          <ClubPicker selectedId={form.clubId} onSelect={(c) => setForm((f) => ({ ...f, clubId: c.id, neighbourhood: '' }))}>
             {nav}
           </ClubPicker>
         </>
@@ -167,13 +171,24 @@ export function NewGameForm() {
           />
           <div className={cstyles.field}>
             <label htmlFor="city-input">{t('newGame.city')}</label>
-            <FocusInput id="city-input" focusKey="city-input" maxLength={40} value={form.city} onChange={(e) => set('city', e.target.value)} />
+            <FocusInput id="city-input" focusKey="city-input" maxLength={40} value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value, neighbourhood: '' }))} />
             <p className={styles.dim}>{t('newGame.cityHint')}</p>
           </div>
-          <div className={cstyles.field}>
-            <label htmlFor="hood-input">{t('newGame.neighbourhood')}</label>
-            <FocusInput id="hood-input" focusKey="hood-input" maxLength={40} value={form.neighbourhood} onChange={(e) => set('neighbourhood', e.target.value)} />
-          </div>
+          {hoods && (
+            <Dropdown
+              label={t('newGame.neighbourhood')}
+              focusKey="hood-toggle"
+              value={form.neighbourhood}
+              onChange={(v) => set('neighbourhood', v)}
+              options={[
+                { value: '', label: t('newGame.neighbourhoodNone') },
+                ...hoods.options.map((n) => {
+                  const zone = neighbourhoodZoneKey(n);
+                  return { value: n, label: zone ? t(zone) : n };
+                }),
+              ]}
+            />
+          )}
           {charError && (
             <p role="alert" className={styles.notice}>
               {t(charError)}
