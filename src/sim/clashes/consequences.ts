@@ -21,6 +21,7 @@ import { addDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import type { Rng } from '@/core/rng';
 import type { SimContext } from '@/core/system';
+import { resolveText } from '@/core/text';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
 import type { RivalryEventKind } from '@/data/schemas/rivalsBalance';
 import { clubDef } from '@/sim/football/defs';
@@ -240,10 +241,11 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
 
   // Result message and news.
   const resultParams = { ...params, injured, arrested };
+  const text = { world, data, rng };
   pushMessage(ctx, {
     kind: 'info',
-    titleKey: `${INBOX}.result.${resolution}.title`,
-    bodyKey: `${INBOX}.result.${resolution}.body`,
+    titleKey: resolveText(text, `${INBOX}.result.${resolution}.title`),
+    bodyKey: resolveText(text, `${INBOX}.result.${resolution}.body`),
     params: resultParams,
     important: fight,
   });

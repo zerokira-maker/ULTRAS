@@ -4,7 +4,8 @@
  * Interpolation uses single braces, as in CLAUDE.md templates: "{member}".
  * Simulation texts (core/text.ts): params.context = 'm' | 'f' selects key_f,
  * params.count selects plurals, "{friend_g, gender(m: il tuo amico; f: la tua amica)}"
- * agrees a secondary person (formatter below), "$t(role.{roleId}.name)" nests content names.
+ * agrees a secondary person (formatter below), "$t(role.{roleId}.name)" nests content names,
+ * both inside a template and inside a param value.
  */
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -36,7 +37,8 @@ export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<t
     resources,
     lng: language,
     fallbackLng: DEFAULT_LANGUAGE,
-    interpolation: { prefix: '{', suffix: '}', escapeValue: false },
+    // skipOnVariables off: params may carry content references, e.g. { place: "$t(clash.place.station)" }.
+    interpolation: { prefix: '{', suffix: '}', escapeValue: false, skipOnVariables: false },
     returnNull: false,
   });
   registerFormatters(i18next);
