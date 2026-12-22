@@ -14,6 +14,13 @@
         "curva-fan",
         "sympathizer"
       ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4
+        }
+      ],
       "approaches": [
         {
           "id": "early",
@@ -103,6 +110,13 @@
       "roles": [
         "curva-fan",
         "sympathizer"
+      ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5
+        }
       ],
       "approaches": [
         {
@@ -374,6 +388,13 @@
       "roles": [
         "curva-fan",
         "sympathizer"
+      ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5
+        }
       ],
       "approaches": [
         {
@@ -786,6 +807,13 @@
         "materials-keeper",
         "banner-keeper"
       ],
+      "dueBeforeMatch": 1,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5
+        }
+      ],
       "approaches": [
         {
           "id": "bus",
@@ -972,6 +1000,13 @@
       "cooldownDays": 60,
       "roles": [
         "banner-painter"
+      ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 10
+        }
       ],
       "approaches": [
         {
@@ -1349,6 +1384,13 @@
       "roles": [
         "flag-waver"
       ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 7
+        }
+      ],
       "approaches": [
         {
           "id": "rehearse",
@@ -1449,6 +1491,13 @@
       "roles": [
         "banner-keeper"
       ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4
+        }
+      ],
       "approaches": [
         {
           "id": "early",
@@ -1538,6 +1587,17 @@
       "roles": [
         "banner-keeper"
       ],
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": [
+            "win",
+            "draw",
+            "loss"
+          ],
+          "withinDays": 3
+        }
+      ],
       "approaches": [
         {
           "id": "hang",
@@ -1614,6 +1674,13 @@
       "cooldownDays": 45,
       "roles": [
         "photographer"
+      ],
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 6
+        }
       ],
       "approaches": [
         {
@@ -1703,6 +1770,15 @@
       "cooldownDays": 120,
       "roles": [
         "photographer"
+      ],
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            5,
+            6
+          ]
+        }
       ],
       "approaches": [
         {
@@ -1886,6 +1962,14 @@
       "cooldownDays": 40,
       "roles": [
         "propaganda"
+      ],
+      "dueBeforeMatch": 1,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 6,
+          "home": true
+        }
       ],
       "approaches": [
         {

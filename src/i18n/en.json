@@ -2348,6 +2348,231 @@
           "v2": "Too many posters in the wrong places: a shopkeeper took them down and called the local police."
         }
       }
+    },
+    "summer-store-cleanup": {
+      "approach": {
+        "thorough": "Empty it and sort everything",
+        "quick": "One day, sheer effort"
+      },
+      "title": "Clearing the storeroom",
+      "body": {
+        "v1": "With the league on hold, {supervisor} wants the storeroom emptied and put in order by {due}.",
+        "v2": "Summer is for the jobs nobody has time for during the year. {supervisor} hands you the storeroom keys: clean by {due}."
+      },
+      "success": {
+        "title": "Storeroom in order",
+        "body": {
+          "v1": "Clear shelves, folded banners, nothing on the floor. {supervisor} takes a look and nods.",
+          "v2": "You even find a tambourine everyone had given up on. {supervisor} picks it up and laughs."
+        }
+      },
+      "failure": {
+        "title": "Half a job",
+        "body": {
+          "v1": "Things have only moved from one corner to another. It will all have to be redone.",
+          "v2": "{supervisor} opens the door, looks at the heaps and shuts it without a word."
+        }
+      }
+    },
+    "summer-card-stall": {
+      "approach": {
+        "patient": "Talk to whoever stops",
+        "push": "Stop everyone who walks past"
+      },
+      "title": "The membership stall",
+      "body": {
+        "v1": "Membership opens and {supervisor} asks you to help at the stall. Count on {due}.",
+        "v2": "{supervisor} sets up a table outside the clubhouse for new cards and wants you there. Results by {due}."
+      },
+      "success": {
+        "title": "More members",
+        "body": {
+          "v1": "By the end of the day the book of cards is nearly gone. {supervisor} counts the money twice, pleased.",
+          "v2": "Plenty of people stop, and some come back the next day with a friend."
+        }
+      },
+      "failure": {
+        "title": "Quiet stall",
+        "body": {
+          "v1": "Few people pass, and those who stop walk on after two words.",
+          "v2": "Two cards in all. {supervisor} folds the table in silence."
+        }
+      }
+    },
+    "summer-retreat-visit": {
+      "approach": {
+        "organised": "A list of names and clear times",
+        "word": "Spread the word"
+      },
+      "title": "At the training camp",
+      "body": {
+        "v1": "The team is at its training camp and {supervisor} wants the group there for at least a day. Find who is coming by {due}.",
+        "v2": "\"Let them see us up there too.\" {supervisor} asks you to get some people together for the camp by {due}."
+      },
+      "success": {
+        "title": "Present at the camp",
+        "body": {
+          "v1": "A good number turn up, scarves on, and someone on the pitch raises an arm to greet you.",
+          "v2": "The little stand at the camp is yours for an afternoon. {supervisor} is happy."
+        }
+      },
+      "failure": {
+        "title": "A handful",
+        "body": {
+          "v1": "Many say yes and then do not show. There are three of you by the touchline.",
+          "v2": "Muddled times and half-empty cars: training is over when you arrive."
+        }
+      }
+    },
+    "summer-season-tickets": {
+      "approach": {
+        "one-by-one": "Ring them one by one",
+        "public": "Speak up in the neighbourhood bars"
+      },
+      "title": "The season ticket drive",
+      "body": {
+        "v1": "Season tickets are on sale and {supervisor} wants no gaps in the section. Win over the undecided by {due}.",
+        "v2": "Some places stayed empty last year. {supervisor} asks you to get as many as possible to buy a season ticket before {due}."
+      },
+      "success": {
+        "title": "The section fills up",
+        "body": {
+          "v1": "Almost all the undecided sign up. {supervisor} brings it up at the meeting.",
+          "v2": "People who had been away for two seasons turn up at the ticket office."
+        }
+      },
+      "failure": {
+        "title": "Few takers",
+        "body": {
+          "v1": "Between holidays, money and grumbling about the transfer market, hardly anyone moves.",
+          "v2": "You are told they will see later. {supervisor} knows what that means."
+        }
+      }
+    },
+    "summer-party-stall": {
+      "approach": {
+        "simple": "Beer and rolls, no risks",
+        "ambitious": "Raffle, shirts and a kitchen"
+      },
+      "title": "The summer party",
+      "body": {
+        "v1": "For the group party {supervisor} gives you a stall. Have it ready by {due}.",
+        "v2": "{supervisor} is putting the summer party together and one stall is yours. Ready by {due}."
+      },
+      "success": {
+        "title": "The stall does well",
+        "body": {
+          "v1": "The queue at your stall lasts until late and the group funds are the better for it.",
+          "v2": "You sell out before midnight. {supervisor} claps you on the shoulder."
+        }
+      },
+      "failure": {
+        "title": "Stall at a loss",
+        "body": {
+          "v1": "Half the stock goes unsold and the figures do not add up.",
+          "v2": "The stall opens late, things are missing and people go elsewhere."
+        }
+      }
+    },
+    "summer-poles-and-banners": {
+      "approach": {
+        "repair": "Mend what there is",
+        "replace": "Haggle for new material"
+      },
+      "title": "Poles and banners after the season",
+      "body": {
+        "v1": "A year of matches has left bent poles and torn banners. {supervisor} wants it all right by {due}.",
+        "v2": "Before the league starts again {supervisor} asks you to check poles and banners and fix what is wrong by {due}."
+      },
+      "success": {
+        "title": "Material ready",
+        "body": {
+          "v1": "Everything is as it should be, ready for the first matchday.",
+          "v2": "{supervisor} tries a pole, swings it and puts it back without complaint."
+        }
+      },
+      "failure": {
+        "title": "To be done again",
+        "body": {
+          "v1": "The repairs do not hold. Someone will have to redo them, at extra cost.",
+          "v2": "Half the poles bend again at the first try."
+        }
+      }
+    },
+    "summer-work-plan": {
+      "approach": {
+        "realistic": "A schedule that can be kept",
+        "bold": "Raise the bar"
+      },
+      "title": "The summer schedule",
+      "body": {
+        "v1": "{supervisor} asks you for a work schedule up to the first match: who does what and when. Hand it in by {due}.",
+        "v2": "Choreographies, banners, material: {supervisor} wants a summer plan on the table by {due}."
+      },
+      "success": {
+        "title": "Plan approved",
+        "body": {
+          "v1": "The schedule passes with few changes and everyone knows what to do.",
+          "v2": "{supervisor} reads it all, fixes two dates and pins it up in the clubhouse."
+        }
+      },
+      "failure": {
+        "title": "Back to the drawing board",
+        "body": {
+          "v1": "The dates overlap and half the people are on holiday then.",
+          "v2": "\"It looks good on paper.\" {supervisor} hands the sheet back."
+        }
+      }
+    },
+    "summer-retreat-convoy": {
+      "approach": {
+        "booked": "Book a minibus",
+        "cars": "Sort out the cars"
+      },
+      "title": "The trip to the camp",
+      "body": {
+        "v1": "The group wants to go up and watch the training camp. {supervisor} leaves transport and times to you: all set by {due}.",
+        "v2": "{supervisor} asks you to get people to the team camp without a mess. Decide how by {due}."
+      },
+      "success": {
+        "title": "There and back",
+        "body": {
+          "v1": "You leave on time and nobody is left behind. The day goes smoothly.",
+          "v2": "There are seats for everyone and {supervisor} does not have to make a single call."
+        }
+      },
+      "failure": {
+        "title": "People left behind",
+        "body": {
+          "v1": "At the last moment two cars are missing and some stay at home.",
+          "v2": "A muddled meeting point, an hour in the sun and plenty of bad feeling."
+        }
+      }
+    },
+    "summer-choreo-fund": {
+      "approach": {
+        "dinner": "A fundraising dinner",
+        "collection": "Door to door among supporters"
+      },
+      "title": "Money for the choreographies",
+      "body": {
+        "v1": "Next season’s choreographies need money. {supervisor} asks you to raise it by {due}.",
+        "v2": "The funds do not cover what the board has in mind. {supervisor} gives you the collection: closing on {due}."
+      },
+      "success": {
+        "title": "Money raised",
+        "body": {
+          "v1": "The sum comes in and the material can be ordered early.",
+          "v2": "{supervisor} enters the figure in the book and for once does not grumble."
+        }
+      },
+      "failure": {
+        "title": "A thin collection",
+        "body": {
+          "v1": "You raise less than it cost to organise. The project will have to shrink.",
+          "v2": "With holidays and empty pockets, only small change comes in."
+        }
+      }
     }
   },
   "event": {

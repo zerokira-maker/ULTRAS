@@ -57,7 +57,11 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     }
     case 'hasNextMatch': {
       const next = nextMatch(world, data);
-      return next !== null && (c.withinDays === undefined || diffDays(world.date, next.date) <= c.withinDays);
+      return (
+        next !== null &&
+        (c.home === undefined || next.home === c.home) &&
+        (c.withinDays === undefined || diffDays(world.date, next.date) <= c.withinDays)
+      );
     }
     case 'recentResult': {
       const last = p.career.lastMatch;

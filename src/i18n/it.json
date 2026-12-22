@@ -2348,6 +2348,231 @@
           "v2": "Troppi manifesti nei punti sbagliati: un negoziante li ha tolti e ha chiamato i vigili."
         }
       }
+    },
+    "summer-store-cleanup": {
+      "approach": {
+        "thorough": "Svuotare tutto e rimettere in ordine",
+        "quick": "Una giornata sola, di forza"
+      },
+      "title": "Il magazzino da svuotare",
+      "body": {
+        "v1": "Con il campionato fermo {supervisor} vuole il magazzino svuotato e rimesso a posto entro il {due}.",
+        "v2": "D’estate si fa quello che durante l’anno nessuno ha tempo di fare. {supervisor} ti lascia le chiavi del magazzino: pulito entro il {due}."
+      },
+      "success": {
+        "title": "Magazzino in ordine",
+        "body": {
+          "v1": "Scaffali liberi, teli piegati, niente roba per terra. {supervisor} dà un’occhiata e annuisce.",
+          "v2": "Si trova perfino un tamburello che tutti davano per perso. {supervisor} lo prende in mano e ride."
+        }
+      },
+      "failure": {
+        "title": "Lavoro a metà",
+        "body": {
+          "v1": "La roba è solo passata da un angolo all’altro. Toccherà rifare tutto.",
+          "v2": "{supervisor} apre la porta, guarda i mucchi e la richiude senza parlare."
+        }
+      }
+    },
+    "summer-card-stall": {
+      "approach": {
+        "patient": "Spiegare a chi si ferma",
+        "push": "Fermare tutti quelli che passano"
+      },
+      "title": "Il banchetto delle tessere",
+      "body": {
+        "v1": "Parte il tesseramento e {supervisor} ti chiede di dare una mano al banchetto. Il conto si fa il {due}.",
+        "v2": "{supervisor} mette un tavolo fuori dalla sede per le tessere nuove e ti vuole lì. Risultati entro il {due}."
+      },
+      "success": {
+        "title": "Tessere in più",
+        "body": {
+          "v1": "A fine giornata il blocchetto è quasi finito. {supervisor} conta i soldi due volte, soddisfatto del giro.",
+          "v2": "Si fermano in tanti e qualcuno torna il giorno dopo con un amico."
+        }
+      },
+      "failure": {
+        "title": "Banchetto vuoto",
+        "body": {
+          "v1": "Passa poca gente e chi si ferma tira dritto dopo due parole.",
+          "v2": "Due tessere in tutto. {supervisor} piega il tavolo in silenzio."
+        }
+      }
+    },
+    "summer-retreat-visit": {
+      "approach": {
+        "organised": "Lista dei nomi e orari chiari",
+        "word": "Passare parola in giro"
+      },
+      "title": "In ritiro con la squadra",
+      "body": {
+        "v1": "La squadra è in ritiro e {supervisor} vuole una presenza del gruppo almeno per un giorno. Trova chi viene entro il {due}.",
+        "v2": "«Che ci vedano anche lassù.» {supervisor} ti chiede di mettere insieme qualcuno per il ritiro entro il {due}."
+      },
+      "success": {
+        "title": "Presenti al ritiro",
+        "body": {
+          "v1": "Arrivate in tanti, sciarpe al collo, e dal campo qualcuno alza il braccio per salutare.",
+          "v2": "La piccola tribuna del ritiro è vostra per un pomeriggio. {supervisor} è contento."
+        }
+      },
+      "failure": {
+        "title": "Quattro gatti",
+        "body": {
+          "v1": "Molti dicono di sì e poi non si presentano. A bordo campo siete in tre.",
+          "v2": "Orari confusi, macchine mezze vuote: l’allenamento è già finito quando arrivate."
+        }
+      }
+    },
+    "summer-season-tickets": {
+      "approach": {
+        "one-by-one": "Chiamare uno per uno",
+        "public": "Prendere la parola nei bar del quartiere"
+      },
+      "title": "La campagna abbonamenti",
+      "body": {
+        "v1": "Si aprono gli abbonamenti e {supervisor} non vuole vuoti nel settore. Recupera chi è indeciso entro il {due}.",
+        "v2": "L’anno scorso alcuni posti sono rimasti scoperti. {supervisor} ti chiede di convincere più gente possibile ad abbonarsi prima del {due}."
+      },
+      "success": {
+        "title": "Il settore si riempie",
+        "body": {
+          "v1": "Gli indecisi si abbonano quasi tutti. {supervisor} lo fa presente in riunione.",
+          "v2": "Alla biglietteria si presenta gente che mancava da due stagioni."
+        }
+      },
+      "failure": {
+        "title": "Pochi abbonati",
+        "body": {
+          "v1": "Tra ferie, soldi e malumori per il mercato, quasi nessuno si muove.",
+          "v2": "Ti rispondono che vedranno più avanti. {supervisor} sa cosa vuol dire."
+        }
+      }
+    },
+    "summer-party-stall": {
+      "approach": {
+        "simple": "Birra e panini, senza rischi",
+        "ambitious": "Lotteria, maglie e cucina"
+      },
+      "title": "La festa d’estate",
+      "body": {
+        "v1": "Per la festa del gruppo {supervisor} ti affida uno stand. Va preparato entro il {due}.",
+        "v2": "{supervisor} sta montando la festa estiva e uno degli stand è tuo. Pronto per il {due}."
+      },
+      "success": {
+        "title": "Lo stand lavora",
+        "body": {
+          "v1": "La coda allo stand non finisce fino a tardi e la cassa del gruppo ringrazia.",
+          "v2": "Finisci tutto prima di mezzanotte. {supervisor} ti batte sulla spalla."
+        }
+      },
+      "failure": {
+        "title": "Stand in perdita",
+        "body": {
+          "v1": "Metà della roba resta invenduta e i conti non tornano.",
+          "v2": "Lo stand apre in ritardo, mancano le cose e la gente va altrove."
+        }
+      }
+    },
+    "summer-poles-and-banners": {
+      "approach": {
+        "repair": "Aggiustare quello che c’è",
+        "replace": "Trattare per materiale nuovo"
+      },
+      "title": "Aste e teli dopo la stagione",
+      "body": {
+        "v1": "Un anno di partite ha lasciato aste storte e teli scuciti. {supervisor} vuole tutto a posto entro il {due}.",
+        "v2": "Prima che ricominci il campionato {supervisor} ti chiede di controllare aste e teli e sistemare quello che non va entro il {due}."
+      },
+      "success": {
+        "title": "Materiale pronto",
+        "body": {
+          "v1": "Tutto torna come si deve, pronto per la prima giornata.",
+          "v2": "{supervisor} prova un’asta, la fa girare e la rimette a posto senza obiezioni."
+        }
+      },
+      "failure": {
+        "title": "Materiale da rifare",
+        "body": {
+          "v1": "Le riparazioni non tengono. Qualcuno dovrà rimetterci le mani e altri soldi.",
+          "v2": "Metà delle aste si piega di nuovo alla prima prova."
+        }
+      }
+    },
+    "summer-work-plan": {
+      "approach": {
+        "realistic": "Un calendario che si possa rispettare",
+        "bold": "Alzare l’asticella"
+      },
+      "title": "Il programma dell’estate",
+      "body": {
+        "v1": "{supervisor} ti chiede un programma dei lavori da qui alla prima partita: chi fa cosa e quando. Consegna entro il {due}.",
+        "v2": "Coreografie, striscioni, materiale: {supervisor} vuole un piano estivo sul tavolo entro il {due}."
+      },
+      "success": {
+        "title": "Piano approvato",
+        "body": {
+          "v1": "Il programma passa senza grandi modifiche e ognuno sa cosa deve fare.",
+          "v2": "{supervisor} legge tutto, corregge due date e lo appende in sede."
+        }
+      },
+      "failure": {
+        "title": "Piano da riscrivere",
+        "body": {
+          "v1": "Le date si accavallano e mezza gente in quei giorni è in ferie.",
+          "v2": "«Sulla carta è bello.» {supervisor} restituisce il foglio."
+        }
+      }
+    },
+    "summer-retreat-convoy": {
+      "approach": {
+        "booked": "Prenotare un pulmino",
+        "cars": "Organizzare le auto"
+      },
+      "title": "Il viaggio al ritiro",
+      "body": {
+        "v1": "Il gruppo vuole salire a vedere il ritiro. {supervisor} affida a te mezzi e orari: tutto pronto entro il {due}.",
+        "v2": "{supervisor} ti chiede di portare la gente al ritiro della squadra senza pasticci. Decidi come entro il {due}."
+      },
+      "success": {
+        "title": "Si parte e si torna",
+        "body": {
+          "v1": "Partenza puntuale, nessuno resta a piedi. La giornata fila liscia.",
+          "v2": "I posti bastano per tutti e {supervisor} non deve fare nemmeno una telefonata."
+        }
+      },
+      "failure": {
+        "title": "Gente a piedi",
+        "body": {
+          "v1": "All’ultimo mancano due macchine e qualcuno resta a casa.",
+          "v2": "Appuntamento confuso, un’ora di attesa sotto il sole e parecchi malumori."
+        }
+      }
+    },
+    "summer-choreo-fund": {
+      "approach": {
+        "dinner": "Una cena di autofinanziamento",
+        "collection": "Raccolta porta a porta tra i sostenitori"
+      },
+      "title": "I soldi per le coreografie",
+      "body": {
+        "v1": "Per le coreografie della prossima stagione servono fondi. {supervisor} ti chiede di metterli insieme entro il {due}.",
+        "v2": "La cassa non basta per quello che il direttivo ha in mente. {supervisor} ti affida la raccolta: chiusura il {due}."
+      },
+      "success": {
+        "title": "Fondi raccolti",
+        "body": {
+          "v1": "La somma arriva e il materiale si può ordinare in anticipo.",
+          "v2": "{supervisor} segna la cifra sul registro e per una volta non si lamenta."
+        }
+      },
+      "failure": {
+        "title": "Raccolta magra",
+        "body": {
+          "v1": "Si raccoglie meno di quanto speso per organizzare. Il progetto andrà ridimensionato.",
+          "v2": "Tra ferie e tasche vuote, arrivano pochi spiccioli."
+        }
+      }
     }
   },
   "event": {

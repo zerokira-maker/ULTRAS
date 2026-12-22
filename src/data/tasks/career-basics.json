@@ -5,7 +5,11 @@
       "minLevel": 0,
       "maxLevel": 0,
       "assigner": "contact",
-      "conditions": [{ "type": "role", "roles": ["curva-fan", "sympathizer"] }],
+      "conditions": [
+        { "type": "role", "roles": ["curva-fan", "sympathizer"] },
+        { "type": "hasNextMatch", "withinDays": 6 }
+      ],
+      "dueBeforeMatch": 0,
       "durationDays": { "min": 3, "max": 6 },
       "cooldownDays": 40,
       "approaches": [

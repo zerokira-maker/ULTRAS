@@ -26,7 +26,7 @@ import type { AttributeKey } from '@/data/schemas/people';
 import type { TaskDef } from '@/data/schemas/tasks';
 import { taskTextKeys } from '@/data/contentRefs';
 import { paramsOfKeys } from '@/data/textCatalog';
-import { affiliatedGroup, buildParams, missingParams } from '@/sim/events/context';
+import { affiliatedGroup, buildParams, missingParams, nextMatch } from '@/sim/events/context';
 import { rollCheck } from '@/sim/events/checks';
 import { conditionsHold } from '@/sim/events/conditions';
 import { applyEffects } from '@/sim/events/effects';
@@ -91,6 +91,16 @@ function scopeFor(
   return { actors, params: { ...buildParams(ctx, actors), ...extra }, taskId };
 }
 
+/** Due date tied to the next match, when the task asks for one and it is at the right distance. */
+function matchDueDate(ctx: SimContext, def: TaskDef): string | null {
+  if (def.dueBeforeMatch === undefined) return null;
+  const match = nextMatch(ctx.world, ctx.data);
+  if (!match) return null;
+  const due = addDays(match.date, -def.dueBeforeMatch);
+  const days = diffDays(ctx.world.date, due);
+  return days >= def.durationDays.min && days <= def.durationDays.max ? due : null;
+}
+
 function isEligible(ctx: SimContext, def: TaskDef, p: Protagonist): boolean {
   const level = memberLevel(ctx.data, p);
   if (level < def.minLevel || level > def.maxLevel) return false;
@@ -98,6 +108,7 @@ function isEligible(ctx: SimContext, def: TaskDef, p: Protagonist): boolean {
   if (p.career.tasks.some((t) => t.taskId === def.id)) return false;
   const last = p.career.taskLastAssigned[def.id];
   if (last && (!def.repeatable || diffDays(last, ctx.world.date) < def.cooldownDays)) return false;
+  if (def.dueBeforeMatch !== undefined && matchDueDate(ctx, def) === null) return false;
   return true;
 }
 
@@ -121,7 +132,8 @@ export function assignTask(
     return null;
   const inheritedSup = opts.inherited?.supervisor;
   const assignedBy = inheritedSup && world.members[inheritedSup] ? inheritedSup : assignerFor(ctx, def, p);
-  const dueOn = addDays(world.date, ctx.rng.int(def.durationDays.min, def.durationDays.max));
+  const dueOn =
+    matchDueDate(ctx, def) ?? addDays(world.date, ctx.rng.int(def.durationDays.min, def.durationDays.max));
   const id = newId(world, 'task');
   const scope = scopeFor(ctx, def.id, assignedBy, { due: dueOn });
   const titleKey = resolveText(ctx, def.titleKey ?? `task.${def.id}.title`);

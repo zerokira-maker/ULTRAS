@@ -1,0 +1,879 @@
+{
+  "tasks": [
+    {
+      "id": "summer-store-cleanup",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "assigner": "contact",
+      "durationDays": {
+        "min": 3,
+        "max": 6
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "thorough",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "determination",
+              "organization"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "determination": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "quick",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "physique"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "physique": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-card-stall",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "assigner": "contact",
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            7,
+            8
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "patient",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "sociability",
+              "communication"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "sociability": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "treasury",
+              "delta": 30
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "push",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "charisma"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 60
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-retreat-visit",
+      "minLevel": 0,
+      "maxLevel": 0,
+      "roles": [
+        "curva-fan",
+        "sympathizer"
+      ],
+      "assigner": "contact",
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            7
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "organised",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "word",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "sociability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "sociability": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-season-tickets",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "roles": [
+        "card-holder",
+        "active-member"
+      ],
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 6,
+        "max": 12
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "one-by-one",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "communication",
+              "sociability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "communication": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "public",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "charisma",
+              "courage"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-party-stall",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "roles": [
+        "card-holder",
+        "active-member"
+      ],
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 4,
+        "max": 9
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            6,
+            7
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "simple",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization"
+            ],
+            "difficulty": 9
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 4
+            },
+            {
+              "type": "treasury",
+              "delta": 60
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "ambitious",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "moneyManagement",
+              "creativity"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "moneyManagement": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "treasury",
+              "delta": 180
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "treasury",
+              "delta": -60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-poles-and-banners",
+      "minLevel": 1,
+      "maxLevel": 1,
+      "roles": [
+        "card-holder",
+        "active-member"
+      ],
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "repair",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "craft",
+              "determination"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "craft": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "replace",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "negotiation"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "negotiation": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "treasury",
+              "delta": -40
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "treasury",
+              "delta": -80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-work-plan",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 5,
+        "max": 10
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            7,
+            8
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "realistic",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "discipline"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            }
+          ]
+        },
+        {
+          "id": "bold",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "leadership",
+              "creativity"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "leadership": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-retreat-convoy",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 4,
+        "max": 8
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            7
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "booked",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "treasury",
+              "delta": -60
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            }
+          ]
+        },
+        {
+          "id": "cars",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "contacts",
+              "negotiation"
+            ],
+            "difficulty": 11
+          },
+          "practice": {
+            "contacts": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-choreo-fund",
+      "minLevel": 2,
+      "maxLevel": 3,
+      "assigner": "supervisor",
+      "durationDays": {
+        "min": 7,
+        "max": 14
+      },
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "id": "dinner",
+          "riskHint": "low",
+          "check": {
+            "attributes": [
+              "organization",
+              "sociability"
+            ],
+            "difficulty": 10
+          },
+          "practice": {
+            "organization": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 5
+            },
+            {
+              "type": "treasury",
+              "delta": 200
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -2
+            },
+            {
+              "type": "treasury",
+              "delta": -50
+            }
+          ]
+        },
+        {
+          "id": "collection",
+          "riskHint": "medium",
+          "check": {
+            "attributes": [
+              "charisma",
+              "negotiation"
+            ],
+            "difficulty": 12
+          },
+          "practice": {
+            "charisma": 3
+          },
+          "success": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "treasury",
+              "delta": 350
+            }
+          ],
+          "failure": [
+            {
+              "type": "relation",
+              "actor": "supervisor",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

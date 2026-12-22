@@ -52,6 +52,11 @@ export const taskDefSchema = z
     durationDays: z
       .object({ min: z.number().int().min(1), max: z.number().int().min(1) })
       .refine((d) => d.max >= d.min, { message: 'max must be >= min' }),
+    /**
+     * Due this many days before the next match (0 = match day) instead of a random
+     * day; drawn only when that date falls within durationDays.
+     */
+    dueBeforeMatch: z.number().int().min(0).optional(),
     repeatable: z.boolean().default(true),
     cooldownDays: z.number().int().min(0).default(30),
     important: z.boolean().default(true),

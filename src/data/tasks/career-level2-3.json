@@ -14,6 +14,13 @@
         "max": 6
       },
       "cooldownDays": 60,
+      "dueBeforeMatch": 1,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 7
+        }
+      ],
       "approaches": [
         {
           "id": "sober",
@@ -106,6 +113,14 @@
         "max": 10
       },
       "cooldownDays": 70,
+      "dueBeforeMatch": 1,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 11,
+          "home": true
+        }
+      ],
       "approaches": [
         {
           "id": "bargain",
@@ -200,6 +215,14 @@
         "max": 8
       },
       "cooldownDays": 60,
+      "dueBeforeMatch": 1,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 9,
+          "home": false
+        }
+      ],
       "approaches": [
         {
           "id": "list",
@@ -298,6 +321,14 @@
         "max": 9
       },
       "cooldownDays": 55,
+      "dueBeforeMatch": 1,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 10,
+          "home": false
+        }
+      ],
       "approaches": [
         {
           "id": "usual",
@@ -397,6 +428,16 @@
         "max": 10
       },
       "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            12
+          ]
+        }
+      ],
       "approaches": [
         {
           "id": "friend",
@@ -491,6 +532,14 @@
         "max": 5
       },
       "cooldownDays": 50,
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": false
+        }
+      ],
       "approaches": [
         {
           "id": "rules",
@@ -594,6 +643,13 @@
         "max": 8
       },
       "cooldownDays": 60,
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 8
+        }
+      ],
       "approaches": [
         {
           "id": "map",
@@ -685,6 +741,13 @@
         "max": 4
       },
       "cooldownDays": 40,
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4
+        }
+      ],
       "approaches": [
         {
           "id": "setlist",
@@ -789,6 +852,14 @@
         "max": 6
       },
       "cooldownDays": 50,
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 6,
+          "home": false
+        }
+      ],
       "approaches": [
         {
           "id": "close",
@@ -1584,6 +1655,17 @@
         "max": 3
       },
       "cooldownDays": 70,
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": [
+            "win",
+            "draw",
+            "loss"
+          ],
+          "withinDays": 3
+        }
+      ],
       "approaches": [
         {
           "id": "dry",
@@ -1778,6 +1860,14 @@
         "max": 5
       },
       "cooldownDays": 45,
+      "dueBeforeMatch": 0,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": false
+        }
+      ],
       "approaches": [
         {
           "id": "rota",
@@ -1948,6 +2038,13 @@
         "max": 4
       },
       "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 4,
+          "home": false
+        }
+      ],
       "approaches": [
         {
           "id": "calm",

@@ -96,7 +96,7 @@ export type Condition =
    * The followed club has a match still to play (today's before kickoff, or later),
    * optionally within N days (0 = today). Negate with `not` for "no match coming".
    */
-  | { type: 'hasNextMatch'; withinDays?: number }
+  | { type: 'hasNextMatch'; withinDays?: number; home?: boolean }
   /** set: present (true) / absent (false); min/max on the numeric value. */
   | { type: 'flag'; key: string; set?: boolean; min?: number; max?: number }
   | { type: 'ideology'; axes?: IdeologyAxis[]; minIntensity?: number; maxIntensity?: number }
@@ -146,7 +146,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       results: z.array(z.enum(['win', 'draw', 'loss'])).min(1),
       withinDays: z.number().int().min(0),
     }),
-    z.object({ type: z.literal('hasNextMatch'), withinDays: z.number().int().min(0).optional() }),
+    z.object({ type: z.literal('hasNextMatch'), withinDays: z.number().int().min(0).optional(), home: z.boolean().optional() }),
     z.object({ type: z.literal('flag'), key: flagKeySchema, set: z.boolean().optional(), ...range }),
     z.object({
       type: z.literal('ideology'),
