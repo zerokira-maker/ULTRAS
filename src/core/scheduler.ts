@@ -4,6 +4,7 @@
  */
 import { addDays, isLastDayOfMonth, weekday } from './date';
 import { agendaOn, isMatchday, prunePastAgenda } from './agenda';
+import { dateOpenChoices } from './pending';
 import type { SimContext, SimSystem, SystemHook } from './system';
 import { isSeasonEnd, seasonOf } from './world';
 
@@ -70,6 +71,7 @@ export function advanceDay(systems: readonly SimSystem[], ctx: SimContext): DayE
   const { world, data } = ctx;
   world.date = addDays(world.date, 1);
   world.season = seasonOf(world.date, data.balance.time.seasonStart);
+  dateOpenChoices(world, report.date);
   startDay(systems, ctx);
   return report;
 }
