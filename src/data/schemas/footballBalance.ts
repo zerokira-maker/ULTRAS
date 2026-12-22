@@ -142,6 +142,8 @@ export const footballBalanceSchema = z.object({
       redPerFoul: prob,
       /** Share of cards shown to a key footballer (the rest: anonymous squad footballers). */
       keyFootballerShare: prob,
+      /** Foul weight of an already booked footballer (1 = as careless as before the booking). */
+      bookedFoulFactor: prob,
       weights: z.record(positionSchema, z.number().min(0)),
     }),
     /** Strength points lost per red card for the rest of the match. */

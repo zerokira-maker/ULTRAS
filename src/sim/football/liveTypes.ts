@@ -68,13 +68,14 @@ export type LiveEvent = EventBase &
         penalty: boolean;
         ownGoal: boolean;
       }
-    | { kind: 'corner'; side: Side }
+    /** `footballerId` = who takes it (absent in reports saved before it was recorded). */
+    | { kind: 'corner'; side: Side; footballerId?: ID | null }
     | { kind: 'offside'; side: Side; footballerId: ID | null }
     /** `side` = the side that committed the foul. */
     | { kind: 'foul'; side: Side; footballerId: ID | null }
     | { kind: 'card'; side: Side; footballerId: ID | null; color: CardColor }
-    /** `side` = the side awarded the penalty. */
-    | { kind: 'penaltyAwarded'; side: Side }
+    /** `side` = the side awarded the penalty, `footballerId` = who was fouled. */
+    | { kind: 'penaltyAwarded'; side: Side; footballerId?: ID | null }
     /** Barometer moved by `delta` (signed) since the last crowd event; `level` = new barometer. */
     | { kind: 'crowd'; side: Side; level: number; delta: number }
     /**

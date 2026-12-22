@@ -453,7 +453,7 @@ function shot(
   team.stats.shots += 1;
   const capped = s.score[idx(side)] >= cfg.football.match.maxGoals;
   if (uOut < conversion && !capped) {
-    const ownGoal = shooter === null && uShooter >= 1 - L.ownGoalShare;
+    const ownGoal = uShooter >= 1 - L.ownGoalShare;
     goal(cfg, s, side, ownGoal ? null : shooter, ownGoal ? null : passer, false, ownGoal);
     return;
   }
@@ -514,7 +514,8 @@ function secondary(
   }
   if ((p -= per.corners) < 0) {
     s[attacking].stats.corners += 1;
-    emit(s, { kind: 'corner', side: attacking, weight: 1 });
+    const taker = pickFootballer(active(s[attacking]), L.assistWeights, uWho);
+    emit(s, { kind: 'corner', side: attacking, footballerId: taker, weight: 1 });
     return;
   }
   const who = (side: Side) =>
@@ -537,7 +538,8 @@ function penalty(cfg: EngineConfig, s: LiveMatchState, side: Side, uDetail: numb
   const L = cfg.football.liveMatch;
   const team = s[side];
   s[other(side)].stats.fouls += 1;
-  emit(s, { kind: 'penaltyAwarded', side, weight: 3 });
+  const fouled = pickFootballer(active(team), cfg.football.squad.goalWeights, uMiss);
+  emit(s, { kind: 'penaltyAwarded', side, footballerId: fouled, weight: 3 });
   const taker =
     active(team)
       .filter((f) => f.position !== 'GK')
@@ -559,8 +561,9 @@ function foul(cfg: EngineConfig, s: LiveMatchState, side: Side, uCard: number, u
   const C = cfg.football.liveMatch.cards;
   const team = s[side];
   team.stats.fouls += 1;
+  const weight = (f: SquadEntry) => (C.weights[f.position] ?? 0) * (team.booked.includes(f.id) ? C.bookedFoulFactor : 1);
   const who =
-    uWho < C.keyFootballerShare ? pickFootballer(active(team), C.weights, uWho / C.keyFootballerShare) : null;
+    uWho < C.keyFootballerShare ? (pickWith(active(team), weight, uWho / C.keyFootballerShare)?.id ?? null) : null;
   emit(s, { kind: 'foul', side, footballerId: who, weight: 0 });
   let color: CardColor | null = null;
   if (uCard < C.redPerFoul) color = 'red';

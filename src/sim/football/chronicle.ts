@@ -237,7 +237,10 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
       };
     }
     case 'corner':
-      return { family: `${NS}.corner.${perspective(ctx, e.side)}`, params: baseParams(ctx, e, e.side) };
+      return {
+        family: `${NS}.corner.${perspective(ctx, e.side)}`,
+        params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId) },
+      };
     case 'offside':
       return {
         family: `${NS}.offside.${perspective(ctx, e.side)}`,
@@ -260,7 +263,10 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
         },
       };
     case 'penaltyAwarded':
-      return { family: `${NS}.penaltyAwarded.${perspective(ctx, e.side)}`, params: baseParams(ctx, e, e.side) };
+      return {
+        family: `${NS}.penaltyAwarded.${perspective(ctx, e.side)}`,
+        params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId) },
+      };
     case 'crowd':
       return {
         family: `${NS}.crowd.${e.delta >= 0 ? 'up' : 'down'}.${perspective(ctx, e.side)}`,

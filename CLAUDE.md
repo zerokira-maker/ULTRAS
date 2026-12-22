@@ -353,7 +353,7 @@ Nella realtà l'identità politica pesa su alleanze, rivalità e vita interna de
 
 ## 15. Società (club)
 
-- **Stato del club:** presidente (NPC con carattere), allenatore, rosa semplificata (forza complessiva e pochi calciatori chiave generati), obiettivo stagionale, situazione finanziaria, risultati.
+- **Stato del club:** presidente (NPC con carattere), allenatore, rosa semplificata (forza complessiva e almeno 11 calciatori generati), obiettivo stagionale, situazione finanziaria, risultati.
 - **Rapporto con il gruppo** (−100 / +100): influenza biglietti agevolati, spazi per il materiale, permessi per coreografie, autorizzazioni per striscioni.
 - **SLO** (supporter liaison officer): canale di dialogo.
 - **Strumenti del gruppo:** trattativa, comunicato, contestazione (striscioni, silenzio, sciopero del tifo, abbandono dello stadio, presidio alla sede del club).
