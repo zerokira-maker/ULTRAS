@@ -103,6 +103,8 @@ export type Condition =
   /** Occupation id from balance/career.json occupations. */
   | { type: 'occupation'; kinds: string[] }
   | { type: 'gender'; value: Gender }
+  /** The protagonist has a partner or is married (true) / is single (false). */
+  | { type: 'partner'; value: boolean }
   /** fired: the event has (true) / has not (false) fired, optionally within N days. */
   | { type: 'event'; id: string; fired: boolean; withinDays?: number }
   | { type: 'seasonTicket'; value: boolean }
@@ -154,6 +156,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('occupation'), kinds: z.array(idSchema).min(1) }),
     z.object({ type: z.literal('gender'), value: genderSchema }),
+    z.object({ type: z.literal('partner'), value: z.boolean() }),
     z.object({
       type: z.literal('event'),
       id: idSchema,

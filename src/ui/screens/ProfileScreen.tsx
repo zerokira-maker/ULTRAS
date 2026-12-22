@@ -92,7 +92,9 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
           <h2>{t('profile.privateLife')}</h2>
           <dl className={cstyles.stats}>
             <Stat label={t('profile.partner')} value={t(`profile.partnerState.${p.personalLife.partner}`)} />
-            <Stat label={t('profile.partnerSatisfaction')} value={Math.round(p.personalLife.partnerSatisfaction)} />
+            {p.personalLife.partner !== 'none' && (
+              <Stat label={t('profile.partnerSatisfaction')} value={Math.round(p.personalLife.partnerSatisfaction)} />
+            )}
             <Stat label={t('profile.familyPressure')} value={Math.round(p.personalLife.familyPressure)} />
             <Stat label={t('profile.children')} value={p.personalLife.children} />
           </dl>

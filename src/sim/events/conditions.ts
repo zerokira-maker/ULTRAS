@@ -80,6 +80,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return c.kinds.includes(p.job.kind);
     case 'gender':
       return p.gender === c.value;
+    case 'partner':
+      return (p.personalLife.partner !== 'none') === c.value;
     case 'event': {
       const h = world.events.history[c.id];
       const fired =

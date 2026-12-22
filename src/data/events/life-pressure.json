@@ -213,6 +213,10 @@
       "cooldownDays": 60,
       "conditions": [
         {
+          "type": "partner",
+          "value": true
+        },
+        {
           "type": "stat",
           "key": "partnerSatisfaction",
           "max": 65
@@ -884,6 +888,10 @@
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
         {
           "type": "activityToday",
           "activity": "hub"
