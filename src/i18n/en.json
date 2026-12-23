@@ -877,6 +877,7 @@
   },
   "start": {
     "subtitle": "Terrace management",
+    "resume": "Resume",
     "load": "Load game",
     "settings": "Settings",
     "newGameTitle": "New game",

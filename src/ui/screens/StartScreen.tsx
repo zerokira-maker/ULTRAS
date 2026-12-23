@@ -1,5 +1,11 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import type { SaveSlotMeta } from '@/save/db';
+import { gameStore, useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
+import { formatDate, formatSeason } from '../format';
+import { useLanguage } from './shared';
 import { FocusButton } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
 import { NewGameForm } from './career/NewGameForm';
@@ -18,30 +24,74 @@ function BackButton() {
   );
 }
 
-/** Screen shown before a game exists: new game, load, settings. */
-export function StartScreen() {
+/** Main choices. With a save on disk the first one resumes the most recent. */
+function Menu() {
   const { t } = useTranslation();
+  const language = useLanguage();
+  const actions = useGameActions();
+  const busy = useGameStore((s) => s.busy);
+  const [latest, setLatest] = useState<SaveSlotMeta | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    // Newest first, autosave included.
+    void actions.listSaves().then((slots) => active && setLatest(slots[0] ?? null));
+    return () => {
+      active = false;
+    };
+  }, [actions]);
+
+  // The list arrives after the menu took the focus: move it to the new first choice.
+  useEffect(() => {
+    if (latest) void setFocus('start-resume');
+  }, [latest]);
+
+  const resume = async (slotId: string) => {
+    await actions.load(slotId);
+    // On failure there is no game: stay here, the error banner says why.
+    if (gameStore.getState().snapshot) uiStore.getState().setScreen('home');
+  };
+
+  return (
+    <div className={styles.center}>
+      <h1>{t('app.title')}</h1>
+      <p className={styles.dim}>{t('start.subtitle')}</p>
+      <div className={styles.menu}>
+        {latest && (
+          <FocusButton focusKey="start-resume" variant="primary" disabled={busy} onPress={() => void resume(latest.id)}>
+            <span className={styles.menuStack}>
+              {t('start.resume')}
+              <span className={styles.menuMeta}>
+                {t('saves.meta', { date: formatDate(latest.gameDate, language, false), season: formatSeason(latest.season) })}
+              </span>
+            </span>
+          </FocusButton>
+        )}
+        <FocusButton
+          focusKey="start-new"
+          variant={latest ? 'default' : 'primary'}
+          onPress={() => uiStore.getState().setStartView('new')}
+        >
+          {t('app.newGame')}
+        </FocusButton>
+        <FocusButton focusKey="start-load" onPress={() => uiStore.getState().setStartView('load')}>
+          {t('start.load')}
+        </FocusButton>
+        <FocusButton focusKey="start-settings" onPress={() => uiStore.getState().setStartView('settings')}>
+          {t('start.settings')}
+        </FocusButton>
+      </div>
+    </div>
+  );
+}
+
+/** Screen shown before a game exists: resume, new game, load, settings. */
+export function StartScreen() {
   const view = useUiStore((s) => s.startView);
 
   return (
     <FocusRegion focusKey="start" autoFocus className={styles.startView} key={view}>
-      {view === 'menu' && (
-        <div className={styles.center}>
-          <h1>{t('app.title')}</h1>
-          <p className={styles.dim}>{t('start.subtitle')}</p>
-          <div className={styles.menu}>
-            <FocusButton focusKey="start-new" variant="primary" onPress={() => uiStore.getState().setStartView('new')}>
-              {t('app.newGame')}
-            </FocusButton>
-            <FocusButton focusKey="start-load" onPress={() => uiStore.getState().setStartView('load')}>
-              {t('start.load')}
-            </FocusButton>
-            <FocusButton focusKey="start-settings" onPress={() => uiStore.getState().setStartView('settings')}>
-              {t('start.settings')}
-            </FocusButton>
-          </div>
-        </div>
-      )}
+      {view === 'menu' && <Menu />}
       {view === 'new' && <NewGameForm />}
       {view === 'load' && (
         <>

@@ -116,6 +116,16 @@
   width: min(22rem, 90vw);
 }
 
+.menuStack {
+  text-align: center;
+}
+
+.menuMeta {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: normal;
+}
+
 .formRow {
   display: flex;
   flex-direction: column;
