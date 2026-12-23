@@ -15,6 +15,7 @@ Commit recenti:
 
 | Commit | Contenuto |
 |---|---|
+| `1f0bcac` | Pubblicazione su GitHub Pages (`.github/workflows/deploy.yml`) |
 | `3b8d478` | Testi che davano per scontato il giorno della partita |
 | `3099ba3` | Gioca e Simula raggiungibili da ogni schermata nel giorno della partita |
 | `54dadb3` | «Riprendi» nel menu iniziale |
