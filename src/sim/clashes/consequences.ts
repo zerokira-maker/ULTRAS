@@ -16,7 +16,7 @@
  *   inbox.clash.result.<resolution>.{title|body}     news.clash.<resolution>.{title|body} (fights)
  *   inbox.clash.pezzaLost.{title|body}  inbox.clash.pezzaTaken.{title|body}
  *   news.clash.pezzaLost / news.clash.pezzaTaken     clash.place.<place>
- * Flags: clash.today (1 on the day of a fight), clash.pezzaLost (set until an event clears it).
+ * Flags: clash.today (1 on the day of a fight), clash.outflow (and it was after the match), clash.pezzaLost (set until an event clears it).
  */
 import { addDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
@@ -247,6 +247,7 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
   const rivalryDelta = kind ? changeRivalry(world, data, world.followedClubId, context.opponentClubId, kind, fight ? fx.rivalry : 1) : 0;
   if (fx.incident > 0) noteIncident(world, data, fx.incident);
   if (fight) world.flags['clash.today'] = 1;
+  if (fight && context.place === 'outflow') world.flags['clash.outflow'] = 1;
 
   // Result message and news.
   const resultParams = { ...params, injured, arrested };

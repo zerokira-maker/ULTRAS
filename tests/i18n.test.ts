@@ -29,7 +29,7 @@ function listSources(dir: string): string[] {
 const itKeys = flatten(it_ as Tree);
 const enKeys = flatten(en as Tree);
 // World flags that share a namespace prefix with i18n keys (clash.*, law.*): not texts.
-const FLAG_LITERALS = new Set(['clash.today', 'clash.pezzaLost', 'law.convoked']);
+const FLAG_LITERALS = new Set(['clash.today', 'clash.outflow', 'clash.pezzaLost', 'law.convoked']);
 const placeholders = (s: string) =>
   [...s.matchAll(/\{(\w+)(?:, (?:il|del|al|dal|nel|sul)(?:_cap)?)?\}/g)].map((m) => m[1]).sort();
 

@@ -863,7 +863,7 @@
       "conditions": [
         {
           "type": "flag",
-          "key": "clash.today",
+          "key": "clash.outflow",
           "set": true
         }
       ],
@@ -1315,7 +1315,7 @@
       "conditions": [
         {
           "type": "flag",
-          "key": "clash.today",
+          "key": "clash.outflow",
           "set": true
         }
       ],

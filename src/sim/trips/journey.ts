@@ -7,8 +7,8 @@
  *   outbound(ctx, matchId)   match day, before the match: road legs, hazards, march, arrival
  *   homeward(ctx, matchId)   after the match: outflow, return legs
  *
- * Meetings: the road candidates are the host fanbase, our worst rivals and the twinned fanbases
- * (weights in balance trips.journey.road). A twinned or friendly fanbase means hospitality
+ * Meetings: the road candidates are the host fanbase and the twinned fanbases (weights in
+ * balance trips.journey.road): nobody else is on our way. A twinned or friendly fanbase means hospitality
  * (changeRivalry 'favour', respect, morale); anyone else is a clash (openClash). The hazards
  * of a stop call searchCarried with the carried material.
  */
@@ -28,7 +28,7 @@ import { severityFactor } from '@/sim/law/heat';
 import { lotRoller } from '@/sim/law/system';
 import { searchCarried } from '@/sim/law/search';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
-import { changeRivalry, getRivalry, rivalClubs, twinnedClubs } from '@/sim/rivals/relations';
+import { changeRivalry, getRivalry, twinnedClubs } from '@/sim/rivals/relations';
 import type { Group } from '@/sim/group/types';
 import { hostilityOf } from './prescriptions';
 import type { TripPlan } from './types';
@@ -77,7 +77,7 @@ function hospitality(ctx: SimContext, t: TripCtx, clubId: string, place: string)
   });
 }
 
-/** Candidates of a road meeting with their weights: host fanbase, worst rivals, twinned. */
+/** Candidates of a road meeting with their weights: host fanbase, twinned. */
 function roadCandidates(world: World, data: GameData, opponentId: string): { id: string; w: number }[] {
   const cfg = data.balance.trips.journey.road;
   const map = new Map<string, number>();
@@ -85,7 +85,6 @@ function roadCandidates(world: World, data: GameData, opponentId: string): { id:
     if (id !== world.followedClubId && w > 0) map.set(id, (map.get(id) ?? 0) + w);
   };
   add(opponentId, cfg.opponentWeight);
-  for (const id of rivalClubs(world, world.followedClubId).slice(0, cfg.rivalPool)) add(id, cfg.rivalWeight);
   for (const id of twinnedClubs(world, world.followedClubId)) add(id, cfg.twinnedWeight);
   return [...map.entries()].map(([id, w]) => ({ id, w })).sort((a, b) => (a.id < b.id ? -1 : 1));
 }

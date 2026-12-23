@@ -94,8 +94,8 @@ export const tripsBalanceSchema = z.object({
     returnFactor: prob,
     /** Hostility scales encounter chances at the stadium: 1 + hostility * this. */
     hostilityWeight: z.number().min(0),
-    /** Road meeting: weights of the candidates (host fanbase, rivals, twinned). */
-    road: z.object({ rivalPool: z.number().int().min(0), opponentWeight: z.number().min(0), rivalWeight: z.number().min(0), twinnedWeight: z.number().min(0) }),
+    /** Road meeting: weights of the candidates (host fanbase, twinned). */
+    road: z.object({ opponentWeight: z.number().min(0), twinnedWeight: z.number().min(0) }),
     /** Police check: chance x (1 + heat/100 * heatWeight) x questore severity; search factor for carried items. */
     check: z.object({ heatWeight: z.number().min(0), searchFactor: z.number().min(0) }),
     /** Clashes opened by one trip at most; the pezza travels from this many participants. */

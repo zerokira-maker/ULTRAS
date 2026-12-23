@@ -38,7 +38,7 @@
     "outflow": { "base": 0.2, "tensionFactor": 1.6 },
     "returnFactor": 0.6,
     "hostilityWeight": 1,
-    "road": { "rivalPool": 3, "opponentWeight": 2, "rivalWeight": 2, "twinnedWeight": 1 },
+    "road": { "opponentWeight": 2, "twinnedWeight": 1 },
     "check": { "heatWeight": 0.8, "searchFactor": 1 },
     "breakdownMorale": -2,
     "delayMorale": -1,
