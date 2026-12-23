@@ -1,8 +1,63 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-22. Branch `main`.
+> Ultimo aggiornamento: 2026-12-23. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
+> **Il lavoro da fare ora è nella sezione 0 qui sotto.** Le sezioni 7 e 8 sono lo storico delle prove precedenti.
+
+---
+
+## 0. DA FARE ORA — richieste dalla prova del 2026-12-23
+
+### 0.1 Regole per questo lavoro
+- **Solo Sonnet 5.6**, anche per le parti strutturali (scelta di David, «da ora e per ora»). Non delegare a `ultras-dev-opus`.
+- **Una voce alla volta:** prima il test che fallisce → piano breve → **aspetta conferma** → implementa → typecheck e test pertinenti → aggiorna la colonna «Stato» → commit solo se richiesto.
+- Risposte in italiano e brevi; di' cosa hai verificato e cosa no.
+- Non avviare M7 e successive.
+- Un push su `main` pubblica il gioco (GitHub Pages): fallo solo se richiesto.
+- I «Puntatori» sono letture veloci del codice, **non riprodotte**: riproduci sempre prima.
+
+### 0.2 Blocco 0 — configurazione (serve l'OK di David)
+`.claude/skills/fase-m7/SKILL.md` e `fase-m9c/SKILL.md` hanno `model: opus` e mandano la struttura a `ultras-dev-opus`; `fase-m8`, `m9a`, `m9b` propongono di usarlo. Portare tutto su Sonnet prima che David digiti `/fase-m7`.
+
+### 0.3 Blocco 1 — bug e ritocchi piccoli
+
+| # | Richiesta di David | Puntatori | Stato |
+|---|---|---|---|
+| P12 | Profilo, «Infortunio»: la data di fine resta anche dopo che è passata. | `ProfileScreen.tsx:80` mostra la data se `injuryUntil` non è nullo; `isInjured` (`sim/members/people.ts:29`) confronta invece con la data di oggi. Controllare anche la scheda membro (`group/views.ts:366`) e il DASPO (`ProfileScreen.tsx:111`). | Da fare |
+| P3 | Dopo «Continua» ci si ritrova su un messaggio più in basso di quelli da leggere: deve andare sul **più vecchio non letto**. | `InboxScreen.tsx` conserva il messaggio selezionato; i nuovi entrano sopra. `continueGame` (`gameStore.ts:94`) non sposta la selezione. Una decisione che blocca ha la precedenza (già così). David dice «notizie»: confermare che intende l'inbox e non la schermata Notizie. | Da fare |
+| P2 | Togliere «Segna come letto»: cliccando il messaggio diventa letto (non più in grassetto). | `InboxScreen.tsx:92-99` (pulsante) e `onPress` della riga → `markMessageRead`. Vale anche per tastiera e controller. Chiedere: è letto anche il messaggio selezionato in automatico? Cercare in `e2e/` chi usa il pulsante; togliere le chiavi i18n inutili. | Da fare |
+| P8 | Nei risultati, la partita della propria squadra in **grassetto**. | `football/MatchRow.tsx` mette già `matchRowFollowed`, ma `football.module.css:153` colora solo lo sfondo. Verificare che il grassetto arrivi anche a `ClubLink` e che `ResultsScreen` usi `MatchRow`. | Da fare |
+
+### 0.4 Blocco 2 — bug di simulazione
+
+| # | Richiesta di David | Puntatori | Stato |
+|---|---|---|---|
+| P7 | Il morale dei membri scende a 2 o 0 (il suo è 95) e dopo una decina di partite il gruppo perde la curva. | Il morale dei membri cala con sconfitte, scontri, sanzioni, coreografie fallite, attrito politico (`ideology.json`: 6 al mese) ed eventi; **non ho trovato un ritorno verso un valore medio**. Sotto 35 scatta anche l'abbandono (`members.json`): possibile spirale. Il protagonista prende +6 a vittoria vista (`career.json`), i membri +2. Prima simulare ~20 partite e stampare morale medio e cause, poi proporre i numeri. | Da fare |
+| P4 | Lavoro poco chiaro: richiamo del capo anche dopo aver saltato due o più partite di fila, con partite di domenica e a campionato finito. | Evento `boss-talk-absences` (`life-pressure.json:647`): parte se `jobStanding ≤ 45`, non se ci sono assenze recenti, e si ripete ogni 70 giorni; il punteggio recupera solo 3–4 al mese → torna anche d'estate. `rollAbsence` (`sim/career/job.ts`) può dare assenza anche nel weekend (disponibilità 95/85/55/80 secondo il lavoro). Chiedere a David che lavoro aveva, proporre la regola (richiamo solo dopo assenze recenti; domenica solo per i turnisti) e rendere visibile quando e perché si segna un'assenza. | Da fare |
+| P11 | Notizia di scontri con tifosi della Modenese mentre giocava contro altre squadre. | Due cause possibili: (a) incontro in viaggio con una terza tifoseria, voluto (`sim/trips/journey.ts`, `roadCandidates`: avversario, rivali, gemellati), ma il testo non dice dove e perché; (b) i modelli `news-clash-*` scattano col flag `clash.today` e usano `{opponent}` = avversario della partita, non quello dello scontro. Chiedere il testo letto, se lo ricorda. | Da fare |
+
+### 0.5 Blocco 3 — la scissione deve avvenire davvero
+
+| # | Richiesta di David | Puntatori | Stato |
+|---|---|---|---|
+| P9 | A inizio secondo anno un membro dice che fonda un altro gruppo; David rifiuta, ma il gruppo nuovo non compare e il membro resta. Deve nascere davvero e, se non lo segue, di solito con una forte rivalità (ogni tanto no). | **Causa vista nel codice:** l'evento `sp-ultimatum` (`data/events/group-splits.json:121`) è solo narrativo; «stay» e «follow» cambiano relazioni e flag, non creano gruppi. La scissione vera esiste (`sim/group/split.ts`: `executeSplit`, `foundGroup`, rapporto `curva.relations.afterSplit`). Collegare l'evento a quella (nuovo effetto evento + schema zod). Con «follow» il protagonista passa al nuovo gruppo; con la mediazione riuscita non si stacca nessuno. Proporre la probabilità di rivalità (bilanciamento). Controllare anche `sp-ex-faction-contact`, `sp-reunion-offer` e le offerte del motore. | Da fare |
+
+### 0.6 Blocco 4 — persone cliccabili ed ex membri
+
+| # | Richiesta di David | Puntatori | Stato |
+|---|---|---|---|
+| P1 | Quando un compito è affidato da un personaggio, cliccare sul suo nome porta alla sua scheda. | Esiste già `uiStore.openMember(id, groupId)`. I messaggi portano il nome come testo: serve portare anche l'id (parametri del messaggio). Pensare la soluzione una volta sola, riusabile per P6. Controller e touch: elemento focalizzabile, 44 px. | Da fare |
+| P6 | Quando un membro lascia: dire **che ruolo aveva**, chiedere direttamente se candidarsi, nome cliccabile. Sezione **Ex membri** con scheda e valori fermi al momento dell'uscita. | Messaggio `memberLeft` in `sim/group/messages.ts:39-49` (solo se il rispetto supera `notableRespect`); i ruoli sono già tolti quando parte `members:left` (`membership.ts:65-75`) → conservarli nell'evento. Gli ex membri vengono cancellati dopo 2 stagioni (`formerMembersRetentionSeasons`): decidere quanti tenerne (sez. 29) e salvare un'istantanea (serve migrazione o campo facoltativo). La domanda «ti candidi?» solo se il ruolo è accessibile. Include chi passa a un altro gruppo? Chiedere. | Da fare |
+
+### 0.7 Blocco 5 — scontri e alleanze (il più grande)
+
+| # | Richiesta di David | Puntatori | Stato |
+|---|---|---|---|
+| P5 | La scelta sugli scontri arriva solo in trasferta e sempre in netta inferiorità; in casa vorrebbe poter fare **agguati**. | Gli scontri nascono solo da `sim/trips/journey.ts` e da `trips-encounters.json`; `canAmbush` è attivo in un solo evento. Inferiorità, ipotesi: avversari = tifoseria intera × `opponentTurnout`, noi = solo i partecipanti del nostro gruppo (`sim/clashes/open.ts`, `power.ts`). Verificare i numeri prima di toccare il bilanciamento. Sez. 3: agguati solo come decisione astratta. | Da fare |
+| P10 | Rapporti con le altre curve che intervengono negli scontri (es. amici del Verona e nemici del Chievo: i veronesi ci aiutano contro il Chievo). | **In parte esiste:** `reinforcementsFor` (`sim/clashes/power.ts:209`) aggiunge gemellati (15%) e gruppi amici della curva se si sceglie «rinforzi». Mancano: rapporti visibili (non c'è la schermata «Tifoserie e rapporti», sez. 26 n. 12; verificare cosa mostra la scheda club), aiuto narrato col nome, peso di «il mio amico odia il mio avversario». **L'evoluzione dei rapporti è M7:** proporre a David di fare ora solo la parte visibile e l'intervento. | Da fare |
+
+**Ordine consigliato:** 0 → 1 → 2 → 3 → 4 → 5. Dopo ogni blocco: suite completa + Playwright, poi nuova prova di David.
 
 ---
 
@@ -35,7 +90,7 @@ Commit recenti:
 Verifiche all'ultima chiusura di M6 (prima del solo cambio di autosave): `npm run build` ok, `eslint .` pulito, Vitest 358/358 (43 file), Playwright 12/12.
 Dopo il sistema dei soldi (2026-12-22): typecheck ok, `eslint .` pulito, `npm run build` ok, Vitest 367/367 (44 file), Playwright 12/12. Dopo il blocco di Continua: Vitest 371/371 (45 file), Playwright 12/12.
 
-**Nessun remote git configurato.** Non c'è `.github`. Il gioco non è pubblicato. L'utente ha un account GitHub e vorrebbe far provare il gioco ad altri via GitHub Pages (vedi sez. 6).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (al 2026-12-23 `main` allineato a `origin/main`, commit `a6ef918`). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link previsto https://zerokira-maker.github.io/ultras/ (pubblicazione non verificata da Claude).
 
 ---
 
@@ -111,11 +166,7 @@ Preferenze dell'utente emerse finora:
 
 ## 6. Decisioni e questioni aperte
 
-**Pubblicazione su GitHub Pages (non fatta, proposta all'utente):**
-1. creare repo su GitHub, `git remote add origin …`, `git push -u origin main`;
-2. `vite.config.ts`: aggiungere `base: '/<repo>/'` e allineare `scope`/`start_url` del PWA (oggi non c'è `base`);
-3. workflow `.github/workflows/deploy.yml` (`npm ci`, `npm run build`, `actions/upload-pages-artifact` + `actions/deploy-pages`), Settings → Pages → sorgente "GitHub Actions".
-Servono nome utente e nome repo. Prima di pubblicare: sez. 30 punto 6 di CLAUDE.md (revisione dei nomi alterati di club e gruppi). Il repo dovrebbe essere pubblico per le Pages gratuite.
+**Pubblicazione su GitHub Pages:** configurata (`1f0bcac`; la base è passata dal workflow con `--base`). Resta aperto: sez. 30 punto 6 di CLAUDE.md (revisione dei nomi alterati di club e gruppi).
 
 **Da M7 in poi (deciso da David, non avviare ora):**
 - **Avere un partner.** Il protagonista nasce single e nulla cambia questo stato. Due strade: scelta alla creazione (single / fidanzato-a / sposato-a, default single) e/o un evento in gioco in cui si conosce qualcuno (testi IT+EN). Nel farlo rivedere il maschile fisso dei testi (p.es. «Portalo alla cena» in `partner-meets-curva`).
@@ -202,7 +253,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (verifica che il tree sia pulito e sia `72d0d7d` o successivo).
+1. `git status` e `git log --oneline -5` (verifica che il tree sia pulito e sia `a6ef918` o successivo).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
-3. Aggiorna la sez. 7/8 di questo file man mano che le voci passano da "DA FARE" a "Fatto" (con hash del commit).
+3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
