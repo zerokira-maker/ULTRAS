@@ -298,6 +298,17 @@
         "body": {
           "study": "The match clashed with your classes and you skipped them. Standing: {standing}.",
           "work": "You skipped your shift for the match. They noticed at work. Standing: {standing}."
+        },
+        "when": {
+          "weekend": "at the weekend",
+          "midweekEvening": "on a weekday evening",
+          "midweekDay": "on a weekday, in the daytime"
+        },
+        "match": {
+          "study": "The match against {opponent} was {when}: you skipped classes to be there. Standing: {standing}.",
+          "work": "The match against {opponent} was {when}: you left work to be there. They noticed at the office. Standing: {standing}. At {warnAt} or lower your boss may call you in; below {firedAt} you lose the job.",
+          "shift": "The match against {opponent} was {when} and fell on your shift: you skipped it. Standing: {standing}. At {warnAt} or lower your boss may call you in; below {firedAt} you lose the job.",
+          "self": "The match against {opponent} was {when}: you put off a job to be there and the client did not take it well. Standing: {standing}."
         }
       },
       "fired": {
@@ -7242,7 +7253,9 @@
       "social": "Organisational and social",
       "hidden": "Hidden"
     },
-    "hiddenHint": "Revealed over time, through relationships and observation."
+    "hiddenHint": "Revealed over time, through relationships and observation.",
+    "absences": "Absences this season",
+    "absencesLast": "{count} (latest: {date})"
   },
   "careerScreen": {
     "title": "Career",

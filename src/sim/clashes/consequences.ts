@@ -4,6 +4,7 @@
  *
  *   applyClash(ctx, input, rng) -> { record, illegalLoot }
  *     group: respect, reputation, public image, cohesion, heat; members: morale
+ *     (losses are smaller for those who were not there, and for a hopeless fight)
  *     participants: injuries (injuryUntil), stops / arrests (sim/law/justice.ts), heat
  *     protagonist: stance effects (respect, relations, injury, arrest)
  *     material: clash items used up; carried material lost; the pezza (captured by them)
@@ -111,18 +112,26 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
 
   // Group stats and morale.
   const s = group.stats;
-  s.respect = round1(clamp(s.respect + fx.respect, 0, 100));
-  s.reputation = round1(clamp(s.reputation + fx.reputation, 0, 100));
+  // Nobody holds it against a group that loses a fight it could hardly win.
+  const hopeless = fight && input.odds < cfg.hopeless.odds;
+  const loss = (delta: number): number => (hopeless && delta < 0 ? delta * cfg.hopeless.lossFactor : delta);
+  s.respect = round1(clamp(s.respect + loss(fx.respect), 0, 100));
+  s.reputation = round1(clamp(s.reputation + loss(fx.reputation), 0, 100));
   s.publicImage = round1(clamp(s.publicImage + fx.publicImage, 0, 100));
-  s.cohesion = round1(clamp(s.cohesion + fx.cohesion, 0, 100));
+  s.cohesion = round1(clamp(s.cohesion + loss(fx.cohesion), 0, 100));
   let heat = fx.groupHeat + (fight && input.groupChoice === 'ambush' ? cfg.choices.ambushHeat : 0);
-  for (const id of group.memberIds) {
-    const m = world.members[id];
-    if (m) m.status.morale = round1(clamp(m.status.morale + fx.morale, 0, 100));
-  }
 
   // Participants: injuries, stops, arrests, heat. Base members only count.
   const participants: Member[] = fight ? (input.powers?.participants ?? []) : [];
+  // A fight gone wrong weighs less on those who only heard of it; no fight is everyone's choice.
+  const present = new Set(participants.map((m) => m.id));
+  if (context.protagonistPresent && input.stance) present.add(world.protagonistId);
+  for (const id of group.memberIds) {
+    const m = world.members[id];
+    if (!m) continue;
+    const share = fight && fx.morale < 0 && !present.has(id) ? cfg.bystanderMoraleShare : 1;
+    m.status.morale = round1(clamp(m.status.morale + fx.morale * share, 0, 100));
+  }
   const injuredIds: string[] = [];
   const arrestedIds: string[] = [];
   let stopped = 0;

@@ -55,6 +55,7 @@ const ALLOWED: Record<string, string[]> = {
     'event.msg-away-signup.body.v1',
     'event.msg-board-circular.body',
     'event.msg-group-assembly.body',
+    'inbox.career.absence.when.weekend',
   ],
 };
 const prefixes = Object.values(ALLOWED).flat();

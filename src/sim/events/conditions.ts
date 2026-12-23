@@ -82,6 +82,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       );
     case 'occupation':
       return c.kinds.includes(p.job.kind);
+    case 'recentAbsence':
+      return p.job.lastAbsenceOn !== undefined && diffDays(p.job.lastAbsenceOn, world.date) <= c.withinDays;
     case 'gender':
       return p.gender === c.value;
     case 'partner':

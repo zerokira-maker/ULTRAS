@@ -107,6 +107,8 @@ export interface Job {
   standing: number;
   /** Matches attended while they overlapped work/study (this season). */
   absences: number;
+  /** Date of the latest one (absent: none yet, or a save older than this field). */
+  lastAbsenceOn?: string;
 }
 
 export interface PersonalLife {

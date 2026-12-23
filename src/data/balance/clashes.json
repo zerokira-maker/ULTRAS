@@ -42,6 +42,8 @@
   },
   "ai": { "confrontRatio": 1.15, "avoidRatio": 0.7, "aggressionWeight": 0.03, "keepLoot": 0.5, "negotiateChance": 0.5 },
   "decision": { "groupLevel": 4, "lootLevel": 0, "expiryDays": 1, "hintMedium": 0.35, "hintHigh": 0.6 },
+  "bystanderMoraleShare": 0.4,
+  "hopeless": { "odds": 0.25, "lossFactor": 0.4 },
   "outcomes": {
     "decisiveWin": { "respect": 8, "reputation": 6, "publicImage": -6, "cohesion": 4, "morale": 8, "groupHeat": 10, "memberHeat": 8, "injury": 0.05, "stop": 0.05, "arrest": 0.02, "loot": 0.7, "materialLoss": 0, "pezzaLoss": 0, "pezzaCapture": 0.12, "rivalry": 1, "incident": 0.5 },
     "win": { "respect": 5, "reputation": 3, "publicImage": -5, "cohesion": 2, "morale": 5, "groupHeat": 8, "memberHeat": 6, "injury": 0.08, "stop": 0.05, "arrest": 0.02, "loot": 0.4, "materialLoss": 0.05, "pezzaLoss": 0, "pezzaCapture": 0.02, "rivalry": 0.8, "incident": 0.4 },

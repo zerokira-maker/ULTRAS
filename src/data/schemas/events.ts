@@ -102,6 +102,8 @@ export type Condition =
   | { type: 'ideology'; axes?: IdeologyAxis[]; minIntensity?: number; maxIntensity?: number }
   /** Occupation id from balance/career.json occupations. */
   | { type: 'occupation'; kinds: string[] }
+  /** The protagonist missed work/study for a match in the last N days. */
+  | { type: 'recentAbsence'; withinDays: number }
   | { type: 'gender'; value: Gender }
   /** The protagonist has a partner or is married (true) / is single (false). */
   | { type: 'partner'; value: boolean }
@@ -155,6 +157,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       maxIntensity: z.number().optional(),
     }),
     z.object({ type: z.literal('occupation'), kinds: z.array(idSchema).min(1) }),
+    z.object({ type: z.literal('recentAbsence'), withinDays: z.number().int().min(0) }),
     z.object({ type: z.literal('gender'), value: genderSchema }),
     z.object({ type: z.literal('partner'), value: z.boolean() }),
     z.object({

@@ -364,7 +364,7 @@ describe('growth and job', () => {
     );
     let n = 0;
     while (p.job.kind === 'worker' && n < 20) {
-      expect(rollAbsence(ctx, p, 'weekend')).toBe(true);
+      expect(rollAbsence(ctx, p, 'midweekDay', 'Test FC')).toBe(true);
       n += 1;
     }
     expect(p.job.kind).toBe('unemployed');

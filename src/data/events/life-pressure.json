@@ -650,6 +650,10 @@
       "cooldownDays": 70,
       "conditions": [
         {
+          "type": "recentAbsence",
+          "withinDays": 21
+        },
+        {
           "type": "stat",
           "key": "jobStanding",
           "max": 45

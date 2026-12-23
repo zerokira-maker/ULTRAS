@@ -298,6 +298,17 @@
         "body": {
           "study": "La partita si sovrapponeva alle lezioni e non ti sei presentato. Rendimento: {standing}.",
           "work": "Hai saltato il turno per la partita. In ufficio se ne sono accorti. Valutazione: {standing}."
+        },
+        "when": {
+          "weekend": "nel fine settimana",
+          "midweekEvening": "di sera in settimana",
+          "midweekDay": "di giorno in settimana"
+        },
+        "match": {
+          "study": "La partita contro {opponent} era {when}: per andarci hai saltato le lezioni. Rendimento: {standing}.",
+          "work": "La partita contro {opponent} era {when}: per andarci hai lasciato il lavoro. In ufficio se ne sono accorti. Rendimento: {standing}. Da {warnAt} in giù il capo può convocarti; sotto {firedAt} perdi il posto.",
+          "shift": "La partita contro {opponent} era {when} e cadeva sul tuo turno: l’hai saltato. Rendimento: {standing}. Da {warnAt} in giù il capo può convocarti; sotto {firedAt} perdi il posto.",
+          "self": "La partita contro {opponent} era {when}: per andarci hai rimandato un lavoro e il cliente non l’ha presa bene. Rendimento: {standing}."
         }
       },
       "fired": {
@@ -7242,7 +7253,9 @@
       "social": "Organizzativi e sociali",
       "hidden": "Nascosti"
     },
-    "hiddenHint": "Si scoprono con il tempo, attraverso relazioni e osservazione."
+    "hiddenHint": "Si scoprono con il tempo, attraverso relazioni e osservazione.",
+    "absences": "Assenze in stagione",
+    "absencesLast": "{count} (ultima: {date})"
   },
   "careerScreen": {
     "title": "Carriera",

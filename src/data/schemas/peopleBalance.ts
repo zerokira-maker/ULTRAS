@@ -23,6 +23,8 @@ export const occupationSchema = z.object({
   monthlyExpenses: z.number().min(0),
   /** % chance of being free for a match in each slot (sez. 9.3). */
   availability: z.record(z.enum(MATCH_SLOTS), percentSchema),
+  /** Match slots that can clash with work/study at all (weekend: shift workers only). */
+  absenceSlots: z.array(z.enum(MATCH_SLOTS)),
   startingStanding: percentSchema,
   /** jobStanding lost when a match overlaps work/study and the protagonist goes anyway. */
   absencePenalty: z.number().min(0),
@@ -207,6 +209,8 @@ export const membersBalanceSchema = z.object({
   respectByLevel: byLevel(percentSchema),
   respectNoise: z.number().min(0),
   femaleShare: z.number().min(0).max(1),
+  /** Weekly, an NPC below baseline regains weeklyRecovery of the distance (sim/members/system.ts). */
+  morale: z.object({ baseline: percentSchema, weeklyRecovery: z.number().min(0).max(1) }),
   /** Initial relation protagonist <-> each NPC. */
   startingRelation: meanStdev,
   startingMorale: percentSchema,

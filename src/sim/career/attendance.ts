@@ -129,7 +129,8 @@ export function processFollowedMatch(ctx: SimContext): void {
     } else {
       attended = true;
       p.personalMoney -= cost;
-      rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff));
+      const opponent = clubDef(data, home ? m.away : m.home).name;
+      rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
       attend(ctx, p, home);
     }
   }

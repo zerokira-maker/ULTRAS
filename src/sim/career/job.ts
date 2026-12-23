@@ -40,23 +40,50 @@ export function generalAvailability(data: GameData, p: Protagonist): number {
   return Math.round(slots.reduce((s, slot) => s + slotAvailability(data, p, slot), 0) / slots.length);
 }
 
+/** % chance that going to a match in `slot` costs an absence from work/study. */
+export function absenceRisk(data: GameData, p: Protagonist, slot: MatchSlot): number {
+  const occupation = occupationOf(data, p);
+  if (occupation.absencePenalty <= 0 || !occupation.absenceSlots.includes(slot)) return 0;
+  return 100 - slotAvailability(data, p, slot);
+}
+
+/** Standing at which the boss asks about the absences (read from that event's condition). */
+function bossWarningAt(data: GameData): number {
+  const conditions = data.events.find((e) => e.id === 'boss-talk-absences')?.conditions ?? [];
+  for (const c of conditions) if (c.type === 'stat' && c.key === 'jobStanding') return c.max ?? 0;
+  return 0;
+}
+
+const ABSENCE_TEXT: Record<string, string> = {
+  student: 'study',
+  'shift-worker': 'shift',
+  'self-employed': 'self',
+};
+
 /**
- * Going to a match in `slot`: with probability (100 - availability)% it clashes
+ * Going to a match in `slot` against `opponent`: with probability absenceRisk it clashes
  * with work/study -> absence, standing loss, possible dismissal. Returns true on a clash.
  */
-export function rollAbsence(ctx: SimContext, p: Protagonist, slot: MatchSlot): boolean {
+export function rollAbsence(ctx: SimContext, p: Protagonist, slot: MatchSlot, opponent: string): boolean {
   const occupation = occupationOf(ctx.data, p);
-  if (occupation.absencePenalty <= 0) return false;
-  if (!ctx.rng.chance(1 - slotAvailability(ctx.data, p, slot) / 100)) return false;
+  const risk = absenceRisk(ctx.data, p, slot);
+  if (risk <= 0 || !ctx.rng.chance(risk / 100)) return false;
   p.job.absences += 1;
+  p.job.lastAbsenceOn = ctx.world.date;
   p.job.standing = clamp(p.job.standing - occupation.absencePenalty, 0, 100);
   if (occupation.firedBelow > 0 && p.job.standing < occupation.firedBelow) loseJob(ctx, p);
   else
     pushMessage(ctx, {
       kind: 'info',
       titleKey: 'inbox.career.absence.title',
-      bodyKey: `inbox.career.absence.body.${p.job.kind === 'student' ? 'study' : 'work'}`,
-      params: { standing: Math.round(p.job.standing) },
+      bodyKey: `inbox.career.absence.match.${ABSENCE_TEXT[p.job.kind] ?? 'work'}`,
+      params: {
+        opponent,
+        when: `$t(inbox.career.absence.when.${slot})`,
+        standing: Math.round(p.job.standing),
+        warnAt: bossWarningAt(ctx.data),
+        firedAt: occupation.firedBelow,
+      },
     });
   return true;
 }

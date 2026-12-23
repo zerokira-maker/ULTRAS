@@ -28,7 +28,7 @@ import { fullName, getMember, getProtagonist, isInjured } from '@/sim/members/pe
 import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
-import { matchSlot, slotAvailability } from './job';
+import { absenceRisk, matchSlot } from './job';
 import { seasonTicketPrice, seasonTicketTarget } from './level0';
 import { applicationBlockers, candidacyScore, type ApplicationBlocker } from './promotion';
 import { approachTextKey, taskDef } from './tasks';
@@ -221,7 +221,7 @@ export function getMatchPlans(world: World, data: GameData, limit = 10): MatchPl
       explicit: p.career.matchPlan[m.id] !== undefined,
       cost: matchCost(world, data, p, m),
       slot,
-      availability: Math.round(slotAvailability(data, p, slot)),
+      availability: Math.round(100 - absenceRisk(data, p, slot)),
     });
   }
   return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).slice(0, limit);

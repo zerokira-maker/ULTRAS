@@ -14,6 +14,7 @@
   "femaleShare": 0.08,
   "startingRelation": { "mean": 0, "stdev": 6 },
   "startingMorale": 60,
+  "morale": { "baseline": 60, "weeklyRecovery": 0.15 },
   "relations": {
     "decayPerWeek": 0.2,
     "decayRate": 0.01,

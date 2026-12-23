@@ -175,6 +175,10 @@ export const clashesBalanceSchema = z.object({
     hintMedium: prob,
     hintHigh: prob,
   }),
+  /** Share of an outcome's morale loss felt by groupmates who were not there. */
+  bystanderMoraleShare: prob,
+  /** A fight entered with win odds below `odds`: respect, reputation and cohesion losses x lossFactor. */
+  hopeless: z.object({ odds: prob, lossFactor: prob }),
   outcomes: z.object({
     decisiveWin: outcomeSchema,
     win: outcomeSchema,

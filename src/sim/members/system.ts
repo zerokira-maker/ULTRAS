@@ -1,6 +1,6 @@
 /**
  * Members system (sez. 10-11). Order: football -> MEMBERS -> group -> curva -> ideology...
- *   onWeekEnd    relation decay towards 0 (whole graph, no RNG)
+ *   onWeekEnd    relation decay towards 0 (whole graph, no RNG), NPC morale recovery
  *   onMonthEnd   per active group: social contact, NPC role practice, life events /
  *                availability / attachment departures; then relation labels and the
  *                protagonist's knowledge of hidden attributes
@@ -11,6 +11,7 @@
 import type { SimContext, SimSystem } from '@/core/system';
 import { ATTRIBUTE_KEYS, type AttributeKey } from '@/data/schemas/people';
 import { memberLevel, primaryRole, roleDef } from '@/sim/career/roles';
+import { round1 } from '@/sim/football/math';
 import { purgeFormerMembers } from '@/sim/group/membership';
 import { activeGroups, groupMembers } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
@@ -34,10 +35,20 @@ function npcPractice(ctx: SimContext, group: Group): void {
   }
 }
 
+/** Low NPC morale drifts back towards the baseline; the protagonist's is left to what happens to them. */
+function recoverMorale(ctx: SimContext, group: Group): void {
+  const { baseline, weeklyRecovery } = ctx.data.balance.members.morale;
+  for (const m of groupMembers(ctx.world, group)) {
+    if (m.id === ctx.world.protagonistId || m.status.morale >= baseline) continue;
+    m.status.morale = round1(m.status.morale + (baseline - m.status.morale) * weeklyRecovery);
+  }
+}
+
 export const membersSystem: SimSystem = {
   id: 'members',
   onWeekEnd(ctx) {
     decayRelations(ctx.world, ctx.data);
+    for (const group of activeGroups(ctx.world)) recoverMorale(ctx, group);
   },
   onMonthEnd(ctx) {
     const { world, data, rng } = ctx;

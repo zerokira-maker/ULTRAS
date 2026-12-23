@@ -87,6 +87,14 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
             <Stat label={t('profile.occupation')} value={t(`career.occupation.${p.job.kind}`)} />
             <Stat label={t('profile.salary')} value={money(p.job.monthlySalary)} />
             <Stat label={t('profile.standing')} value={Math.round(p.job.standing)} />
+            <Stat
+              label={t('profile.absences')}
+              value={
+                p.job.absences > 0 && p.job.lastAbsenceOn
+                  ? t('profile.absencesLast', { count: p.job.absences, date: formatDate(p.job.lastAbsenceOn, language, false) })
+                  : p.job.absences
+              }
+            />
             <Stat label={t('profile.money')} value={money(p.personalMoney)} />
             <Stat label={t('profile.residence')} value={[hoodLabel, p.residence.city].filter(Boolean).join(', ')} />
           </dl>
