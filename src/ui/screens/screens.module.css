@@ -138,6 +138,18 @@
   overflow: auto;
 }
 
+.matchdayBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 1.25rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--accent);
+  background: var(--bg-panel);
+}
+
 .error {
   display: flex;
   align-items: center;

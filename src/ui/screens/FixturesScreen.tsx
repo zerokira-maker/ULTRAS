@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
+import { MatchDayActions } from './MatchDayActions';
 import { formatShortDate } from '../format';
 import { ClubLink, QueryView, Tabs, roundText, scoreText } from './football/common';
 import { outcomeFor } from './football/logic';
@@ -75,6 +76,11 @@ export function FixturesScreen() {
                         <span className={`${fstyles.chip} ${fstyles[`chip${outcome}`]}`}>
                           {t(`football.form.${outcome}`)}
                         </span>
+                      )}
+                      {!m.result && m.date === date && (
+                        <div className={styles.actions}>
+                          <MatchDayActions matchId={m.id} />
+                        </div>
                       )}
                     </td>
                   </tr>

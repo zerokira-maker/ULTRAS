@@ -7275,6 +7275,13 @@
     "showAll": "Show all",
     "levelLabel": "Level {level}"
   },
+  "matchdayBar": {
+    "home": "Match day: at home to {opponent}, {kickoff} kick-off.",
+    "away": "Match day: away at {opponent}, {kickoff} kick-off.",
+    "hint": "If you press Continue, the match is simulated.",
+    "live": "The match is under way.",
+    "back": "Back to the match"
+  },
   "liveMatch": {
     "title": "Match",
     "fallbackLine": "{minute}' · {club} - {opponent}, {score}.",

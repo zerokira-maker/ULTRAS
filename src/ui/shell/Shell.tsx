@@ -30,6 +30,7 @@ import { TripsScreen } from '../screens/TripsScreen';
 import { InventoryScreen } from '../screens/InventoryScreen';
 import { JusticeScreen } from '../screens/JusticeScreen';
 import { AutosaveWarning, ErrorBanner } from './ErrorBanner';
+import { MatchDayBar } from './MatchDayBar';
 import styles from './shell.module.css';
 
 const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
@@ -115,6 +116,7 @@ export function Shell() {
       <main className={styles.main}>
         <ErrorBanner />
         <AutosaveWarning />
+        <MatchDayBar />
         <FocusRegion focusKey="content" autoFocus={screen === 'home'}>
           <ScreenView />
         </FocusRegion>

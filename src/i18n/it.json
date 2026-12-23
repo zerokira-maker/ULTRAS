@@ -7275,6 +7275,13 @@
     "showAll": "Mostra tutti",
     "levelLabel": "Livello {level}"
   },
+  "matchdayBar": {
+    "home": "Oggi si gioca in casa contro {opponent, il}, ore {kickoff}.",
+    "away": "Oggi si gioca in trasferta contro {opponent, il}, ore {kickoff}.",
+    "hint": "Se premi Continua, la partita viene simulata.",
+    "live": "La partita è in corso.",
+    "back": "Torna alla partita"
+  },
   "liveMatch": {
     "title": "Partita",
     "fallbackLine": "{minute}' · {club} - {opponent}, {score}.",
