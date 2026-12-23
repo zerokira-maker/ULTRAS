@@ -116,7 +116,7 @@
       "result": {
         "decisiveWin": {
           "title": {
-            "v1": "Netta vittoria su {opponent}",
+            "v1": "Netta vittoria {opponent, sul}",
             "v2": "{opponent} costretti a ritirarsi"
           },
           "body": {
@@ -156,12 +156,12 @@
         },
         "flight": {
           "title": {
-            "v1": "Fuga davanti a {opponent}",
-            "v2": "Il gruppo lascia il posto a {opponent}"
+            "v1": "Fuga davanti {opponent, al}",
+            "v2": "Il gruppo lascia il posto {opponent, al}"
           },
           "body": {
             "v1": "{place}, il gruppo si disperde senza reggere l'urto. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, davanti a {opponent} il gruppo rompe i ranghi. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v2": "{place}, davanti {opponent, al} il gruppo rompe i ranghi. Feriti: {injured}. Fermati o arrestati: {arrested}."
           }
         },
         "police": {
@@ -365,7 +365,7 @@
       "choreography": {
         "success": {
           "title": "Coreografia riuscita",
-          "body": "La coreografia «{choreography}» è andata bene: la curva del {club} ha fatto un bel colpo d’occhio e il gruppo ne esce rafforzato."
+          "body": "La coreografia «{choreography}» è andata bene: la curva {club, del} ha fatto un bel colpo d’occhio e il gruppo ne esce rafforzato."
         },
         "partial": {
           "title": "Coreografia a metà",
@@ -379,26 +379,26 @@
       "sanction": {
         "fine": {
           "title": "Multa alla società",
-          "body": "Dopo la partita la giustizia sportiva ha multato il {club} per {amount} euro per il comportamento della curva. La società non l’ha presa bene."
+          "body": "Dopo la partita la giustizia sportiva ha multato {club, il} per {amount} euro per il comportamento della curva. La società non l’ha presa bene."
         },
         "closure": {
           "title": "Settore chiuso",
-          "body": "Il giudice sportivo ha chiuso il settore del {club} per {matches} partita. Il rapporto con la società ne risente."
+          "body": "Il giudice sportivo ha chiuso il settore {club, del} per {matches} partita. Il rapporto con la società ne risente."
         }
       },
       "clubReaction": {
         "pleased": {
           "title": "La società apprezza",
-          "body": "Dalla dirigenza del {club} arriva un segnale positivo dopo la partita di oggi."
+          "body": "Dalla dirigenza {club, del} arriva un segnale positivo dopo la partita di oggi."
         },
         "angry": {
           "title": "La società è irritata",
-          "body": "La dirigenza del {club} ha fatto sapere di non aver gradito quanto visto in curva oggi."
+          "body": "La dirigenza {club, del} ha fatto sapere di non aver gradito quanto visto in curva oggi."
         }
       },
       "questura": {
         "title": "Segnalazione della questura",
-        "body": "La questura ha segnalato il gruppo dopo la partita del {club}: i controlli sulle prossime gare saranno più stretti."
+        "body": "La questura ha segnalato il gruppo dopo la partita {club, del}: i controlli sulle prossime gare saranno più stretti."
       }
     },
     "cash": {
@@ -632,7 +632,7 @@
     "noAccess": "Le trasferte le organizza chi ha un ruolo di livello {level} o superiore. Puoi comunque consultare il piano.",
     "noMatch": "Nessuna trasferta in calendario.",
     "matchSelect": "Partita",
-    "matchTitle": "Trasferta a {opponent}",
+    "matchTitle": "Trasferta contro {opponent, il}",
     "matchFacts": "{date} · {kickoff} · {km} km · tra {days} giorni · rapporto: {rivalry}",
     "status": {
       "planned": "Organizzata",
@@ -694,20 +694,20 @@
       "paid": "Pagato dalla cassa",
       "reputation": "Reputazione",
       "events": "Eventi",
-      "hosted": "accolti da {club}"
+      "hosted": "accolti {club, dal}"
     },
     "msg": {
       "banned": {
         "title": "Trasferta vietata",
-        "body": "La questura ha vietato la trasferta a {opponent}. Nessuno parte."
+        "body": "La questura ha vietato la trasferta contro {opponent, il}. Nessuno parte."
       },
       "prescriptions": {
         "title": "Prescrizioni per la trasferta",
-        "body": "Trasferta a {opponent}: {measures}. Partecipanti previsti: {participants}."
+        "body": "Trasferta contro {opponent, il}: {measures}. Partecipanti previsti: {participants}."
       },
       "noFunds": {
         "title": "Cassa insufficiente",
-        "body": "La cassa non copre il viaggio a {opponent}: partono {participants} persone."
+        "body": "La cassa non copre il viaggio per affrontare {opponent, il}: partono {participants} persone."
       },
       "departed": {
         "title": "Partenza",
@@ -733,14 +733,14 @@
       },
       "hospitality": {
         "title": "Incontro amico",
-        "body": "Incontrate i tifosi del {club} ({place}): una bevuta insieme e rapporti più saldi."
+        "body": "Incontrate i tifosi {club, del} ({place}): una bevuta insieme e rapporti più saldi."
       },
       "returned": {
         "title": "Rientro dalla trasferta",
-        "body": "Rientrati da {opponent}: {participants} presenze. Reputazione +{reputation}."
+        "body": "Rientrati {opponent, dal}: {participants} presenze. Reputazione +{reputation}."
       },
       "missedBanned": {
-        "body": "Trasferta a {opponent} vietata dalla questura: non sei partito."
+        "body": "Trasferta contro {opponent, il} vietata dalla questura: non sei partito."
       },
       "capped": {
         "title": "La cassa non copre tutto",
@@ -2709,7 +2709,7 @@
     "tr-twin-welcome": {
       "title": "Chi ti aspetta all'arrivo",
       "body": {
-        "v1": "Al parcheggio del settore ospiti un piccolo gruppo di {opponent} aspetta {group}. {leader} si ferma a parlare con i loro responsabili; poi qualcuno ti passa una birra e chiede come è andato il viaggio.",
+        "v1": "Al parcheggio del settore ospiti un piccolo gruppo {opponent, del} aspetta {group}. {leader} si ferma a parlare con i loro responsabili; poi qualcuno ti passa una birra e chiede come è andato il viaggio.",
         "v2": "Una delegazione del posto vi accoglie con un tavolo improvvisato e qualche vassoio. Parlano di vecchie trasferte, di amici in comune, di una partita di anni fa."
       },
       "choice": {
@@ -2800,8 +2800,8 @@
     "tr-summer-retreat": {
       "title": "Il ritiro estivo",
       "body": {
-        "v1": "Il {club} è in ritiro in montagna per qualche giorno. Un po' di gente organizza una gita per andarlo a vedere. Costa poco e non è una partita, ma è l'unico modo per vedere la squadra da vicino.",
-        "v2": "In piena estate la stagione sembra ancora lontana. C'è chi parte per il ritiro del {club} con un'auto piena di bandiere, e chi resta a casa in attesa dell'esordio."
+        "v1": "{club, il_cap} è in ritiro in montagna per qualche giorno. Un po' di gente organizza una gita per andarlo a vedere. Costa poco e non è una partita, ma è l'unico modo per vedere la squadra da vicino.",
+        "v2": "In piena estate la stagione sembra ancora lontana. C'è chi parte per il ritiro {club, del} con un'auto piena di bandiere, e chi resta a casa in attesa dell'esordio."
       },
       "choice": {
         "go": "Parti con gli altri (30 €)",
@@ -2817,8 +2817,8 @@
     "en-station-crossing": {
       "title": "Sul binario opposto",
       "body": {
-        "v1": "Mentre aspetti il treno noti, dall'altra parte dei binari, un gruppo con i colori di {opponent}. Sono più di voi e vi hanno visti: uno di loro dice qualcosa e gli altri si voltano. Il tuo gruppo, {group}, è in ordine sparso.",
-        "v2": "Sul sottopasso si sente un coro che non è vostro. In fondo alla scala un gruppo di {opponent} sta salendo verso il vostro binario e {group} è sparso lungo tutta la banchina."
+        "v1": "Mentre aspetti il treno noti, dall'altra parte dei binari, un gruppo con i colori {opponent, del}. Sono più di voi e vi hanno visti: uno di loro dice qualcosa e gli altri si voltano. Il tuo gruppo, {group}, è in ordine sparso.",
+        "v2": "Sul sottopasso si sente un coro che non è vostro. In fondo alla scala un gruppo {opponent, del} sta salendo verso il vostro binario e {group} è sparso lungo tutta la banchina."
       },
       "choice": {
         "face": "Resta e fai gruppo con gli altri",
@@ -2837,10 +2837,10 @@
       }
     },
     "en-servicearea-rivals": {
-      "title": "Un pullman di {opponent} all'autogrill",
+      "title": "Un pullman {opponent, del} all'autogrill",
       "body": {
-        "v1": "Nel parcheggio c'è un mezzo con i colori di {opponent}: stanno scendendo in tanti e si guardano intorno. {leader} fa cenno a quelli di {group} di restare insieme e di non muoversi.",
-        "v2": "Due pullman, un solo piazzale. Dal bar si vede un gruppo di {opponent} che fissa le vostre sciarpe. Nessuno parla, ma tutti hanno smesso di mangiare."
+        "v1": "Nel parcheggio c'è un mezzo con i colori {opponent, del}: stanno scendendo in tanti e si guardano intorno. {leader} fa cenno a quelli di {group} di restare insieme e di non muoversi.",
+        "v2": "Due pullman, un solo piazzale. Dal bar si vede un gruppo {opponent, del} che fissa le vostre sciarpe. Nessuno parla, ma tutti hanno smesso di mangiare."
       },
       "choice": {
         "stand": "Resta con il gruppo davanti al bar",
@@ -2861,8 +2861,8 @@
     "en-march-provocation": {
       "title": "Provocazione sul corteo",
       "body": {
-        "v1": "Il corteo di {group} sfila verso lo stadio quando da un incrocio laterale arrivano dei fischi e un paio di bottiglie. In fondo alla via si intravedono sciarpe di {opponent}, tenute lontane dalla polizia.",
-        "v2": "Un fumogeno vola dietro il cordone di polizia, poi un altro. Il corteo rallenta e dalle prime file arriva la voce: chi di {opponent} è passato di qui?"
+        "v1": "Il corteo di {group} sfila verso lo stadio quando da un incrocio laterale arrivano dei fischi e un paio di bottiglie. In fondo alla via si intravedono sciarpe {opponent, del}, tenute lontane dalla polizia.",
+        "v2": "Un fumogeno vola dietro il cordone di polizia, poi un altro. Il corteo rallenta e dalle prime file arriva la voce: chi {opponent, del} è passato di qui?"
       },
       "choice": {
         "march": "Continua a camminare con gli altri",
@@ -2887,8 +2887,8 @@
     "en-outflow-rumor": {
       "title": "Voci sul deflusso",
       "body": {
-        "v1": "Durante la ripresa gira una voce tra i gradoni: quelli di {opponent} avrebbero lasciato il settore ospiti per aspettare i vostri all'uscita. Nessuno sa chi l'ha detto, ma {leader} ha già fatto un giro di telefonate.",
-        "v2": "A dieci minuti dalla fine c'è chi guarda più verso i cancelli che verso il campo. Si dice di un gruppo di {opponent} fuori dal settore ospiti, senza scorta. Potrebbe essere vero."
+        "v1": "Durante la ripresa gira una voce tra i gradoni: quelli {opponent, del} avrebbero lasciato il settore ospiti per aspettare i vostri all'uscita. Nessuno sa chi l'ha detto, ma {leader} ha già fatto un giro di telefonate.",
+        "v2": "A dieci minuti dalla fine c'è chi guarda più verso i cancelli che verso il campo. Si dice di un gruppo {opponent, del} fuori dal settore ospiti, senza scorta. Potrebbe essere vero."
       },
       "choice": {
         "wait": "Resta dentro finché la polizia non apre le uscite",
@@ -2917,8 +2917,8 @@
     "en-agreed-meeting": {
       "title": "Un appuntamento con {opponent}",
       "body": {
-        "v1": "{contact} ti racconta che un conoscente di {opponent} ha fatto sapere che vorrebbero «vedersi» prima della partita: un posto e un'ora, senza polizia di mezzo. Nessuno ha ancora risposto.",
-        "v2": "Per telefono arriva una proposta di {opponent}: incontro prima della gara, in un posto lontano dagli stadi. {contact} dice che il numero è quello giusto. Tocca a qualcuno rispondere."
+        "v1": "{contact} ti racconta che un conoscente {opponent, del} ha fatto sapere che vorrebbero «vedersi» prima della partita: un posto e un'ora, senza polizia di mezzo. Nessuno ha ancora risposto.",
+        "v2": "Per telefono arriva una proposta {opponent, del}: incontro prima della gara, in un posto lontano dagli stadi. {contact} dice che il numero è quello giusto. Tocca a qualcuno rispondere."
       },
       "choice": {
         "accept": "Rispondi che ci siete",
@@ -2939,7 +2939,7 @@
     "en-night-in-town": {
       "title": "Dopo la partita, in centro",
       "body": {
-        "v1": "Alla fine della gara qualcuno propone di fermarsi in un locale del centro. Qui e là ci sono ancora sciarpe di {opponent}: la polizia le sta spostando, ma non tutte.",
+        "v1": "Alla fine della gara qualcuno propone di fermarsi in un locale del centro. Qui e là ci sono ancora sciarpe {opponent, del}: la polizia le sta spostando, ma non tutte.",
         "v2": "È ancora presto e la città è piena. Il gruppo si ferma in un bar vicino alla piazza, due strade più in là passano gli ultimi autobus ospiti. Tocca scegliere se restare o tornare a casa."
       },
       "choice": {
@@ -2961,7 +2961,7 @@
       "title": "La loro pezza",
       "body": {
         "v1": "Nel piazzale dei pullman i locali hanno appeso alla recinzione la loro pezza storica, in bella vista. Due ragazzi di {group} la guardano, poi guardano {leader}. Intorno ci sono pochi agenti e molti curiosi.",
-        "v2": "Un ragazzo di {opponent} sventola davanti a voi la pezza del suo gruppo, poi la riporta indietro. Qualcuno nel vostro gruppo stringe i pugni, qualcun altro cerca con lo sguardo il capo."
+        "v2": "Un ragazzo {opponent, del} sventola davanti a voi la pezza del suo gruppo, poi la riporta indietro. Qualcuno nel vostro gruppo stringe i pugni, qualcun altro cerca con lo sguardo il capo."
       },
       "choice": {
         "go": "Muoviti con gli altri verso la pezza",
@@ -2983,7 +2983,7 @@
       "title": "Tensione nel settore ospiti",
       "body": {
         "v1": "Al secondo tempo dal settore di casa partono cori contro di voi, rilanciati dal lato opposto. Uno steward si avvicina alla rete e fa cenno di abbassare i toni. Ti guardano in molti.",
-        "v2": "Lo striscione di {opponent} si muove sul lato opposto e dal loro settore arriva un coro. Nel vostro i più giovani vorrebbero rispondere. Dietro di te, un anziano scuote la testa."
+        "v2": "Lo striscione {opponent, del} si muove sul lato opposto e dal loro settore arriva un coro. Nel vostro i più giovani vorrebbero rispondere. Dietro di te, un anziano scuote la testa."
       },
       "choice": {
         "calm": "Lascia correre e resta al tuo posto",
@@ -3134,8 +3134,8 @@
     "cl-truce-message": {
       "title": "Un messaggio dall'altra parte",
       "body": {
-        "v1": "In tarda serata {leader} riceve un messaggio da un referente di {opponent}: dopo quanto è successo, nessuno ha interesse a farsi male ancora. Non è una scusa, è un tentativo di mettere un punto. {leader} chiede cosa ne pensi.",
-        "v2": "Per vie traverse arriva una proposta da {opponent}: lasciare perdere finché non c'è qualche scontro in più da contare. {leader} non ha ancora risposto e aspetta di sentire chi nel direttivo la pensa allo stesso modo."
+        "v1": "In tarda serata {leader} riceve un messaggio da un referente {opponent, del}: dopo quanto è successo, nessuno ha interesse a farsi male ancora. Non è una scusa, è un tentativo di mettere un punto. {leader} chiede cosa ne pensi.",
+        "v2": "Per vie traverse arriva una proposta {opponent, dal}: lasciare perdere finché non c'è qualche scontro in più da contare. {leader} non ha ancora risposto e aspetta di sentire chi nel direttivo la pensa allo stesso modo."
       },
       "choice": {
         "accept": "Consiglia di accettare la tregua",
@@ -4892,7 +4892,7 @@
       "title": "Un bambino smarrito",
       "body": {
         "v1": "Nel deflusso senti piangere un bambino con una sciarpa più lunga di lui. Intorno gli adulti tirano dritto.",
-        "v2": "In mezzo alla calca c'è un bambino con la sciarpa del {club} che cerca i genitori. Nessuno si ferma."
+        "v2": "In mezzo alla calca c'è un bambino con la sciarpa {club, del} che cerca i genitori. Nessuno si ferma."
       },
       "outcome": {
         "help": {
@@ -5436,7 +5436,7 @@
       },
       "title": "La sciarpa di tuo padre",
       "body": {
-        "v1": "Tuo padre tira fuori da un cassetto una sciarpa del {club} vecchia di trent'anni. «Io andavo in curva anche a quei tempi.»",
+        "v1": "Tuo padre tira fuori da un cassetto una sciarpa {club, del} vecchia di trent'anni. «Io andavo in curva anche a quei tempi.»",
         "v2": "In soffitta, tra le scatole, spunta una sciarpa che era di tuo padre. Lo trovi seduto lì a guardarla."
       },
       "outcome": {
@@ -5607,7 +5607,7 @@
       },
       "title": "Biglietti più cari",
       "body": {
-        "v1": "Il {club} annuncia l'aumento dei prezzi dei biglietti per la curva. In sede se ne discute e il tono sale.",
+        "v1": "{club, il_cap} annuncia l'aumento dei prezzi dei biglietti per la curva. In sede se ne discute e il tono sale.",
         "v2": "La società ritocca i prezzi dei settori popolari. Sui social del gruppo gira già una bozza di comunicato."
       },
       "outcome": {
@@ -5642,7 +5642,7 @@
       "title": "Sciarpe a prezzo basso",
       "body": {
         "v1": "Un conoscente ha un borsone di sciarpe a metà prezzo. Non hanno etichetta del club e il tessuto è leggero.",
-        "v2": "Fuori dallo stadio una bancarella vende magliette del {club} a un terzo del prezzo ufficiale. Qualcuno nota che i colori sono leggermente diversi."
+        "v2": "Fuori dallo stadio una bancarella vende magliette {club, del} a un terzo del prezzo ufficiale. Qualcuno nota che i colori sono leggermente diversi."
       },
       "outcome": {
         "buyOk": {
@@ -5702,7 +5702,7 @@
       },
       "title": "Nuovo sponsor",
       "body": {
-        "v1": "Il {club} presenta il nuovo sponsor di maglia. In curva se ne parla poco ma a lungo: il marchio non piace a tutti.",
+        "v1": "{club, il_cap} presenta il nuovo sponsor di maglia. In curva se ne parla poco ma a lungo: il marchio non piace a tutti.",
         "v2": "Il club annuncia l'accordo con un nuovo sponsor. Qualcuno nella tua curva legge il comunicato a voce alta, con ironia."
       },
       "outcome": {
@@ -5842,7 +5842,7 @@
       "title": "Un calciatore in sede",
       "body": {
         "v1": "Un calciatore della rosa passa dalla sede per salutare, con due palloni firmati sotto il braccio. La stanza si ferma.",
-        "v2": "Per una mezz'ora in sede c'è un giocatore del {club}. Si ferma, beve qualcosa, firma qualche sciarpa."
+        "v2": "Per una mezz'ora in sede c'è un giocatore {club, del}. Si ferma, beve qualcosa, firma qualche sciarpa."
       },
       "outcome": {
         "chatOk": {
@@ -5875,7 +5875,7 @@
       },
       "title": "Lettera del club",
       "body": {
-        "v1": "Il {club} manda una circolare ai tesserati: nuovi regolamenti d'ingresso, nuovi orari, nuove regole per le coreografie. Una paginetta fitta.",
+        "v1": "{club, il_cap} manda una circolare ai tesserati: nuovi regolamenti d'ingresso, nuovi orari, nuove regole per le coreografie. Una paginetta fitta.",
         "v2": "Arriva via mail l'ennesimo regolamento d'uso del settore. Per leggerlo con calma servono dieci minuti. Quasi nessuno li usa."
       },
       "outcome": {
@@ -5995,8 +5995,8 @@
       },
       "title": "Muro imbrattato",
       "body": {
-        "v1": "Sul muro vicino alla sede è comparsa una scritta di tifosi di {opponent}. In sede i ragazzi parlano a voce bassa.",
-        "v2": "Nel quartiere qualcuno ha firmato un muro con i colori di {opponent}. La notizia è arrivata in sede prima di mattina."
+        "v1": "Sul muro vicino alla sede è comparsa una scritta di tifosi {opponent, del}. In sede i ragazzi parlano a voce bassa.",
+        "v2": "Nel quartiere qualcuno ha firmato un muro con i colori {opponent, del}. La notizia è arrivata in sede prima di mattina."
       },
       "outcome": {
         "clean": {
@@ -6025,8 +6025,8 @@
       },
       "title": "Il tifoso dell'altra squadra",
       "body": {
-        "v1": "Al bar di fronte alla stazione un gruppetto di tifosi di {opponent} brinda a voce alta. Ti accorgi che ti hanno riconosciuto dalla sciarpa.",
-        "v2": "In un locale del centro si discute della prossima partita, e uno al tavolo accanto porta i colori di {opponent}. Ti lancia un'occhiata, poi un sorriso."
+        "v1": "Al bar di fronte alla stazione un gruppetto di tifosi {opponent, del} brinda a voce alta. Ti accorgi che ti hanno riconosciuto dalla sciarpa.",
+        "v2": "In un locale del centro si discute della prossima partita, e uno al tavolo accanto porta i colori {opponent, del}. Ti lancia un'occhiata, poi un sorriso."
       },
       "outcome": {
         "banterOk": {
@@ -6056,7 +6056,7 @@
       "title": "Settimana di derby",
       "body": {
         "v1": "La partita è vicina e l'aria si fa pesante. In sede si preparano i gruppi, in città si moltiplicano i discorsi.",
-        "v2": "Mancano pochi giorni a {opponent}. Il quartiere sembra un'altra città: più voci, più sguardi, più pattuglie in giro."
+        "v2": "Mancano pochi giorni alla sfida con {opponent, il}. Il quartiere sembra un'altra città: più voci, più sguardi, più pattuglie in giro."
       },
       "outcome": {
         "prepare": {
@@ -6140,8 +6140,8 @@
       },
       "title": "Sfottò sui social",
       "body": {
-        "v1": "Sui social, dopo il risultato, i tifosi di {opponent} riempiono la pagina del club di commenti. Qualcuno tagga anche te.",
-        "v2": "Un tuo vecchio compagno di scuola, ora tifoso di {opponent}, ti scrive un messaggio con una faccina e una frase che ti fa salire il sangue."
+        "v1": "Sui social, dopo il risultato, i tifosi {opponent, del} riempiono la pagina del club di commenti. Qualcuno tagga anche te.",
+        "v2": "Un tuo vecchio compagno di scuola, ora tifoso {opponent, del}, ti scrive un messaggio con una faccina e una frase che ti fa salire il sangue."
       },
       "outcome": {
         "replyOk": {
@@ -6358,8 +6358,8 @@
       },
       "title": "Minuto di silenzio",
       "body": {
-        "v1": "Prima della partita lo speaker annuncia un minuto di silenzio per un vecchio dirigente del {club}. In curva una voce parte lo stesso, fuori tempo.",
-        "v2": "Un lutto nella famiglia del {club}: minuto di silenzio dentro lo stadio. A pochi metri da te qualcuno ride."
+        "v1": "Prima della partita lo speaker annuncia un minuto di silenzio per un vecchio dirigente {club, del}. In curva una voce parte lo stesso, fuori tempo.",
+        "v2": "Un lutto nella famiglia {club, del}: minuto di silenzio dentro lo stadio. A pochi metri da te qualcuno ride."
       },
       "outcome": {
         "shushOk": {
@@ -6560,7 +6560,7 @@
       "title": "Mercato",
       "body": {
         "v1": "In sede non si parla d'altro che del mercato. Chi arriva, chi parte, chi resta: ognuno ha la sua versione.",
-        "v2": "Radiomercato dice che il {club} è vicino a un acquisto importante. Nessuna conferma ufficiale."
+        "v2": "Radiomercato dice che {club, il} è vicino a un acquisto importante. Nessuna conferma ufficiale."
       }
     },
     "msg-friend-invitation": {
@@ -6571,10 +6571,10 @@
       }
     },
     "msg-newsletter-club": {
-      "title": "Dal {club}",
+      "title": "{club, dal_cap}",
       "body": {
         "v1": "Il club informa i tesserati: aperto lo store per la nuova maglia, sconti per gli abbonati fino a domenica.",
-        "v2": "Newsletter del {club}: orari di apertura dei botteghini e novità sul regolamento d'uso dello stadio."
+        "v2": "Newsletter {club, del}: orari di apertura dei botteghini e novità sul regolamento d'uso dello stadio."
       }
     },
     "msg-group-news-weekly": {
@@ -6622,14 +6622,14 @@
     "msg-after-win": {
       "title": "Dopo la vittoria",
       "body": {
-        "v1": "Il {club} ha vinto e la curva è di buonumore. In sede si stappa qualcosa e si ripercorrono i momenti migliori.",
+        "v1": "{club, il_cap} ha vinto e la curva è di buonumore. In sede si stappa qualcosa e si ripercorrono i momenti migliori.",
         "v2": "Tre punti e un'ora di coro dopo la fine. La settimana comincia bene."
       }
     },
     "msg-after-loss": {
       "title": "Dopo la sconfitta",
       "body": {
-        "v1": "Il {club} ha perso e la sede è piena di facce lunghe. Nessuno ha voglia di parlare, tutti di dire la loro.",
+        "v1": "{club, il_cap} ha perso e la sede è piena di facce lunghe. Nessuno ha voglia di parlare, tutti di dire la loro.",
         "v2": "Una sconfitta che pesa. In curva c'è chi invoca un cambio, chi chiede di non mollare."
       }
     },
@@ -6637,7 +6637,7 @@
       "title": "Un pareggio",
       "body": {
         "v1": "Un pareggio che lascia l'amaro in bocca. In sede c'è chi lo considera un punto guadagnato e chi due persi.",
-        "v2": "Il {club} non va oltre il pari. Si discute di quello che si poteva fare, e di chi."
+        "v2": "{club, il_cap} non va oltre il pari. Si discute di quello che si poteva fare, e di chi."
       }
     },
     "msg-material-low": {
@@ -6886,7 +6886,7 @@
     },
     "matchday-visiting-bus": {
       "title": "Il pullman ospite",
-      "body": "Prima dei varchi, un pullman con i colori del {opponent} attraversa il piazzale in mezzo a due auto della polizia. Dal finestrino qualcuno guarda fuori e fa un gesto.",
+      "body": "Prima dei varchi, un pullman con i colori {opponent, del} attraversa il piazzale in mezzo a due auto della polizia. Dal finestrino qualcuno guarda fuori e fa un gesto.",
       "choice": {
         "ignore": "Lascialo passare",
         "note": "Annota ora e direzione e vai avanti",
@@ -6973,7 +6973,7 @@
     },
     "matchday-win-celebration": {
       "title": "Dopo la vittoria",
-      "body": "Il {club} ha vinto e fuori dallo stadio nessuno ha fretta di tornare a casa. C’è chi propone il bar vicino alla sede, chi vuole solo sistemare il materiale.",
+      "body": "{club, il_cap} ha vinto e fuori dallo stadio nessuno ha fretta di tornare a casa. C’è chi propone il bar vicino alla sede, chi vuole solo sistemare il materiale.",
       "choice": {
         "bar": "Vai al bar con il gruppo",
         "home": "Torna a casa, è stata una buona giornata",
@@ -6982,7 +6982,7 @@
     },
     "matchday-loss-argument": {
       "title": "Dopo la sconfitta",
-      "body": "Il {club} ha perso e fuori dai cancelli {mate} se la prende con chi ha scelto la scaletta dei cori. Le voci si alzano e il gruppo si divide.",
+      "body": "{club, il_cap} ha perso e fuori dai cancelli {mate} se la prende con chi ha scelto la scaletta dei cori. Le voci si alzano e il gruppo si divide.",
       "choice": {
         "mediate": "Prova a calmare la discussione",
         "side": "Dagli ragione",
@@ -7130,7 +7130,7 @@
     "msg-matchday-sanction-talk": {
       "title": "Si parla della sanzione",
       "body": {
-        "v1": "La notizia della sanzione al {club} è arrivata in sede prima di chiunque. {leader} convoca una riunione ristretta.",
+        "v1": "La notizia della sanzione {club, al} è arrivata in sede prima di chiunque. {leader} convoca una riunione ristretta.",
         "v2": "Dopo la sanzione, il gruppo è diviso: c’è chi dà la colpa a un singolo episodio e chi alla linea tenuta in curva."
       }
     },
@@ -7369,7 +7369,7 @@
     "clashFacts": {
       "group": "{opponent} · {place} · noi {ownNumbers}, loro {opponentNumbers}.",
       "stance": "{opponent} · {place} · noi {ownNumbers}, loro {opponentNumbers}. Si va allo scontro: come ti comporti?",
-      "loot": "Materiale illegale preso a {opponent}: {items} unità. Lo tieni o lo butti?"
+      "loot": "Materiale illegale preso {opponent, al}: {items} unità. Lo tieni o lo butti?"
     },
     "autoResolved": "Non hai deciso in tempo. Esito: {choice}",
     "resolved": "Hai scelto: {choice}",
@@ -7624,7 +7624,7 @@
     "goal": {
       "normal": {
         "own": {
-          "v1": "Gol del {club}: {scorer} batte il portiere e la curva esplode.",
+          "v1": "Gol {club, del}: {scorer} batte il portiere e la curva esplode.",
           "v2": "{scorer} la mette dentro. È {score}.",
           "v3": "Rete di {scorer}, il settore si alza in piedi.",
           "v4": "{scorer} non sbaglia da pochi passi. {score}.",
@@ -7656,14 +7656,14 @@
       },
       "ownGoal": {
         "own": {
-          "v1": "Autogol di {scorer}: la palla entra nella porta di {opponent}. {score}.",
-          "v2": "{scorer} devia nella propria rete un cross innocuo. Per il {club} è un regalo.",
+          "v1": "Autogol di {scorer}: la palla entra nella porta {opponent, del}. {score}.",
+          "v2": "{scorer} devia nella propria rete un cross innocuo. Per {club, il} è un regalo.",
           "v3": "Sfortuna di {scorer}, che mette fuori causa il proprio portiere. {score}.",
           "v4": "Rimessa sbagliata, tocco di {scorer} e palla dentro. Autogol."
         },
         "rival": {
-          "v1": "Autogol di {scorer}: il {club} si fa male da solo. {score}.",
-          "v2": "{scorer} tocca male e batte il proprio portiere. Il gol è di {opponent}.",
+          "v1": "Autogol di {scorer}: {club, il} si fa male da solo. {score}.",
+          "v2": "{scorer} tocca male e batte il proprio portiere. Il gol è {opponent, del}.",
           "v3": "Autorete di {scorer}, la curva resta gelata.",
           "v4": "Deviazione fatale di {scorer} su un tiro che sarebbe finito fuori. Autogol."
         }
@@ -7685,22 +7685,22 @@
       "equalizer": {
         "own": {
           "v1": "{scorer} pareggia i conti. {score}.",
-          "v2": "Il {club} rimette tutto in discussione con {scorer}.",
+          "v2": "{club, il_cap} rimette tutto in discussione con {scorer}.",
           "v3": "Gol del pareggio: {scorer} e la curva torna a cantare a piena voce.",
           "v4": "{scorer} riporta la partita in equilibrio. {score}."
         },
         "rival": {
           "v1": "{scorer} pareggia per {opponent}. {score}.",
           "v2": "{opponent} rimette in piedi la partita con {scorer}.",
-          "v3": "Pareggio di {opponent}: {scorer} infila la porta. In curva c'è nervosismo.",
+          "v3": "Pareggio {opponent, del}: {scorer} infila la porta. In curva c'è nervosismo.",
           "v4": "{scorer} ristabilisce la parità. {score}."
         }
       },
       "lead": {
         "own": {
-          "v1": "{scorer} porta avanti il {club}. {score}.",
+          "v1": "{scorer} porta avanti {club, il}. {score}.",
           "v2": "Vantaggio: {scorer} la mette dentro e il settore canta.",
-          "v3": "Il {club} passa in vantaggio grazie a {scorer}.",
+          "v3": "{club, il_cap} passa in vantaggio grazie a {scorer}.",
           "v4": "{scorer} firma il sorpasso. {score}."
         },
         "rival": {
@@ -7774,7 +7774,7 @@
           "v4": "Il legno salva gli avversari sul tiro di {footballer}."
         },
         "rival": {
-          "v1": "{footballer} colpisce il palo: brivido per il {club}.",
+          "v1": "{footballer} colpisce il palo: brivido per {club, il}.",
           "v2": "Traversa di {footballer}, la palla torna in campo.",
           "v3": "Palo di {footballer}, la curva respira.",
           "v4": "Il legno ci salva sul tiro di {footballer}."
@@ -7836,7 +7836,7 @@
       },
       "secondYellow": {
         "own": {
-          "v1": "Secondo giallo per {footballer}: il {club} resta in dieci.",
+          "v1": "Secondo giallo per {footballer}: {club, il} resta in dieci.",
           "v2": "{footballer} è ammonito per la seconda volta e viene espulso.",
           "v3": "Doppia ammonizione, {footballer} lascia il campo."
         },
@@ -7921,31 +7921,31 @@
     },
     "possession": {
       "own": {
-        "v1": "Il {club} tiene palla e fa girare il pallone.",
+        "v1": "{club, il_cap} tiene palla e fa girare il pallone.",
         "v2": "Manovra paziente della squadra, nessuna fretta.",
         "v3": "Possesso prolungato, gli avversari rincorrono.",
-        "v4": "Il {club} controlla il ritmo a centrocampo.",
+        "v4": "{club, il_cap} controlla il ritmo a centrocampo.",
         "v5": "Giro palla sul fronte d'attacco, la difesa avversaria si stringe.",
         "v6": "La squadra abbassa i ritmi e gestisce il pallone.",
-        "v7": "Il {club} palleggia sulla linea di metà campo in attesa dello spazio.",
+        "v7": "{club, il_cap} palleggia sulla linea di metà campo in attesa dello spazio.",
         "v8": "Fase di controllo: la squadra non forza e fa correre gli avversari.",
-        "v9": "Il pallone passa da un lato all'altro, il {club} cerca l'apertura giusta."
+        "v9": "Il pallone passa da un lato all'altro, {club, il} cerca l'apertura giusta."
       },
       "rival": {
         "v1": "{opponent} si prende il pallone e comanda il gioco.",
-        "v2": "{opponent} fa girare palla, il {club} si copre.",
+        "v2": "{opponent} fa girare palla, {club, il} si copre.",
         "v3": "Fase di studio, {opponent} ha il possesso.",
         "v4": "Palleggio avversario nella nostra metà campo.",
         "v5": "{opponent} gestisce con calma e aspetta lo spazio.",
-        "v6": "Il {club} rincorre, {opponent} non perde il pallone.",
+        "v6": "{club, il_cap} rincorre, {opponent} non perde il pallone.",
         "v7": "{opponent} tiene il pallone lontano dalla nostra area e prende fiato.",
-        "v8": "Giro palla di {opponent} sulla trequarti, il {club} resta compatto.",
-        "v9": "Il {club} perde il pallone e {opponent} lo gestisce con calma."
+        "v8": "Giro palla {opponent, del} sulla trequarti, {club, il} resta compatto.",
+        "v9": "{club, il_cap} perde il pallone e {opponent} lo gestisce con calma."
       }
     },
     "attack": {
       "own": {
-        "v1": "Il {club} sale con decisione sulla fascia.",
+        "v1": "{club, il_cap} sale con decisione sulla fascia.",
         "v2": "Cross dalla sinistra, la difesa spazza.",
         "v3": "Azione insistita in area, alla fine rimpallo favorevole alla difesa.",
         "v4": "Ripartenza veloce, ma l'ultimo passaggio è impreciso.",
@@ -7953,14 +7953,14 @@
         "v6": "Lancio lungo per l'attaccante, il difensore anticipa.",
         "v7": "Pressione alta: palla recuperata nella trequarti avversaria.",
         "v8": "Triangolazione stretta al limite, ma il tiro non parte.",
-        "v9": "Il {club} guadagna metri con un lungo fraseggio sulla trequarti.",
+        "v9": "{club, il_cap} guadagna metri con un lungo fraseggio sulla trequarti.",
         "v10": "Break a centrocampo e corsa in verticale, la difesa si ritrova scoperta per un attimo.",
         "v11": "Tiro dal limite che si perde alto sopra la traversa."
       },
       "rival": {
-        "v1": "{opponent} accelera sulla fascia, il {club} si schiera.",
-        "v2": "Cross di {opponent}, il nostro difensore respinge di testa.",
-        "v3": "Contropiede di {opponent}, rientriamo in tempo.",
+        "v1": "{opponent} accelera sulla fascia, {club, il} si schiera.",
+        "v2": "Cross {opponent, del}, il nostro difensore respinge di testa.",
+        "v3": "Contropiede {opponent, del}, rientriamo in tempo.",
         "v4": "Pericolo in area: palla sporca, poi la difesa libera.",
         "v5": "{opponent} ci prova in verticale, il passaggio è lungo.",
         "v6": "{opponent} preme, la curva alza il volume per sostenere la difesa.",
@@ -7968,7 +7968,7 @@
         "v8": "Il portiere esce bene e anticipa l'attaccante avversario.",
         "v9": "{opponent} costruisce con pazienza e cerca il cross dal fondo.",
         "v10": "Lancio dietro la linea difensiva, il nostro portiere esce a valanga e libera.",
-        "v11": "Tiro di {opponent} dal limite, deviato in angolo dal nostro difensore."
+        "v11": "Tiro {opponent, del} dal limite, deviato in angolo dal nostro difensore."
       }
     },
     "keyPass": {
@@ -7982,24 +7982,24 @@
         "v7": "Tocco di prima di {footballer}, la squadra riparte in velocità."
       },
       "rival": {
-        "v1": "Passaggio filtrante di {footballer}, brivido per il {club}.",
+        "v1": "Passaggio filtrante di {footballer}, brivido per {club, il}.",
         "v2": "{footballer} serve l'attaccante, la difesa si salva in extremis.",
         "v3": "Lancio lungo di {footballer} che taglia in due la nostra linea.",
         "v4": "{footballer} inventa un passaggio che mette un compagno solo davanti.",
         "v5": "Cross teso di {footballer}, il portiere lo intercetta.",
-        "v6": "{footballer} pesca un compagno tra le linee, il {club} recupera la posizione.",
+        "v6": "{footballer} pesca un compagno tra le linee, {club, il} recupera la posizione.",
         "v7": "Palla in profondità di {footballer}, la nostra difesa legge bene e anticipa."
       }
     },
     "corner": {
       "own": {
-        "v1": "Calcio d'angolo per il {club}.",
+        "v1": "Calcio d'angolo per {club, il}.",
         "v2": "Angolo conquistato, tutti in area.",
         "v3": "{footballer} va alla bandierina. Il pallone resta nel mucchio.",
         "v4": "Corner battuto corto, poi il cross finisce sul fondo.",
         "v5": "Palla alta in mezzo dopo l'angolo, la difesa respinge.",
-        "v6": "Il {club} costringe gli avversari al corner, la difesa si salva sulla linea.",
-        "v7": "Corner per il {club}, {footballer} sceglie il primo palo."
+        "v6": "{club, il_cap} costringe gli avversari al corner, la difesa si salva sulla linea.",
+        "v7": "Corner per {club, il}, {footballer} sceglie il primo palo."
       },
       "rival": {
         "v1": "Calcio d'angolo per {opponent}.",
@@ -8008,7 +8008,7 @@
         "v4": "Corner pericoloso per {opponent}, ma la palla esce.",
         "v5": "Mischia in area dopo l'angolo, il portiere blocca.",
         "v6": "Respinta della nostra difesa, nuovo angolo per {opponent}.",
-        "v7": "Corner di {opponent}, {footballer} la mette sul primo palo e il {club} libera."
+        "v7": "Corner {opponent, del}, {footballer} la mette sul primo palo e {club, il} libera."
       }
     },
     "offside": {
@@ -8038,18 +8038,18 @@
       },
       "rival": {
         "v1": "Fallo di {footballer} su un nostro centrocampista.",
-        "v2": "{footballer} interviene fuori tempo, punizione per il {club}.",
+        "v2": "{footballer} interviene fuori tempo, punizione per {club, il}.",
         "v3": "Entrata dura di {footballer}, i nostri chiedono il giallo.",
         "v4": "{footballer} spinge da dietro, l'arbitro ferma il gioco.",
         "v5": "Gioco spezzettato, fallo di {footballer} a metà campo.",
         "v6": "Protestano i nostri in campo per un intervento di {footballer}.",
-        "v7": "{footballer} ferma l'azione con le cattive, punizione per il {club}.",
+        "v7": "{footballer} ferma l'azione con le cattive, punizione per {club, il}.",
         "v8": "Fallo tattico di {footballer} per spezzare la ripartenza."
       }
     },
     "penaltyAwarded": {
       "own": {
-        "v1": "L'arbitro indica il dischetto: rigore per il {club}.",
+        "v1": "L'arbitro indica il dischetto: rigore per {club, il}.",
         "v2": "Fallo in area su {footballer}, è rigore.",
         "v3": "Rigore! Gli avversari protestano, la curva trattiene il fiato.",
         "v4": "L'arbitro non ha dubbi: calcio di rigore a favore."
@@ -8091,7 +8091,7 @@
       "win": {
         "v1": "Finisce {score}: vittoria contro {opponent}. La curva canta fino all'ultimo.",
         "v2": "Triplice fischio, {score}. Tre punti pesanti con {opponent}.",
-        "v3": "{score} finale. Il {club} batte {opponent} e saluta il settore.",
+        "v3": "{score} finale. {club, il_cap} batte {opponent} e saluta il settore.",
         "v4": "Partita chiusa sul {score}. Applausi dalla curva ai giocatori."
       },
       "draw": {
@@ -8111,15 +8111,15 @@
       "up": {
         "own": {
           "v1": "La curva si accende: il coro parte da tutto il settore.",
-          "v2": "Sale il rumore dagli spalti, il {club} sente l'appoggio.",
+          "v2": "Sale il rumore dagli spalti, {club, il} sente l'appoggio.",
           "v3": "I tamburi accelerano e la curva trascina anche le tribune.",
           "v4": "Tutto lo stadio ora segue la curva."
         },
         "rival": {
-          "v1": "I tifosi di {opponent} alzano la voce e provano a rispondere alla curva.",
-          "v2": "Dai tifosi di {opponent} arriva un coro compatto.",
-          "v3": "I tifosi di {opponent} si fanno sentire: bandiere e tamburi in movimento.",
-          "v4": "I tifosi di {opponent} spingono i loro con insistenza."
+          "v1": "I tifosi {opponent, del} alzano la voce e provano a rispondere alla curva.",
+          "v2": "Dai tifosi {opponent, del} arriva un coro compatto.",
+          "v3": "I tifosi {opponent, del} si fanno sentire: bandiere e tamburi in movimento.",
+          "v4": "I tifosi {opponent, del} spingono i loro con insistenza."
         }
       },
       "down": {
@@ -8130,10 +8130,10 @@
           "v4": "Il sostegno si affievolisce, la partita pesa anche sugli spalti."
         },
         "rival": {
-          "v1": "I tifosi di {opponent} si spengono, restano pochi cori isolati.",
-          "v2": "I tifosi di {opponent} perdono voce e la curva li sovrasta.",
-          "v3": "Meno rumore dai tifosi di {opponent} dopo l'ultima azione.",
-          "v4": "Il tifo avversario cala, i tamburi di {opponent} sono quasi fermi."
+          "v1": "I tifosi {opponent, del} si spengono, restano pochi cori isolati.",
+          "v2": "I tifosi {opponent, del} perdono voce e la curva li sovrasta.",
+          "v3": "Meno rumore dai tifosi {opponent, del} dopo l'ultima azione.",
+          "v4": "Il tifo avversario cala, i tamburi {opponent, del} sono quasi fermi."
         }
       }
     },
@@ -8144,7 +8144,7 @@
         "v3": "Parte un coro storico del gruppo, cantato da tutti.",
         "v4": "Battimani a tempo, poi il coro prende quota.",
         "v5": "I tamburi segnano il passo, la curva segue senza esitazioni.",
-        "v6": "Sciarpe alzate e voci all'unisono per il {club}.",
+        "v6": "Sciarpe alzate e voci all'unisono per {club, il}.",
         "v7": "Il coro nasce dal centro della curva e si allarga ai lati.",
         "v8": "Una lunga sequenza di cori senza pause, il lanciacori non lascia respirare.",
         "v9": "Cori per la squadra, il settore canta in piedi.",
@@ -8161,21 +8161,21 @@
         "v20": "Per qualche minuto la curva canta senza guardare il campo."
       },
       "rivalChant": {
-        "v1": "Dai tifosi di {opponent} arriva un coro che si sente fino in curva.",
-        "v2": "I tifosi di {opponent} rispondono con un coro lungo e compatto.",
+        "v1": "Dai tifosi {opponent, del} arriva un coro che si sente fino in curva.",
+        "v2": "I tifosi {opponent, del} rispondono con un coro lungo e compatto.",
         "v3": "L'altra curva canta per i suoi, qualcuno risponde dalla nostra.",
         "v4": "Tamburi avversari a tutto volume, la curva alza la voce per coprirli.",
-        "v5": "I tifosi di {opponent} intonano un coro, la risposta non si fa attendere.",
-        "v6": "Botta e risposta tra la curva e i tifosi di {opponent}.",
+        "v5": "I tifosi {opponent, del} intonano un coro, la risposta non si fa attendere.",
+        "v6": "Botta e risposta tra la curva e i tifosi {opponent, del}.",
         "v7": "Un coro avversario dura più del previsto, poi si spegne.",
-        "v8": "I tifosi di {opponent} battono le mani a tempo, la curva li sovrasta.",
+        "v8": "I tifosi {opponent, del} battono le mani a tempo, la curva li sovrasta.",
         "v9": "Dall'altra curva parte un coro per sfidare la nostra.",
-        "v10": "I tifosi di {opponent} cantano senza sosta per diversi minuti.",
+        "v10": "I tifosi {opponent, del} cantano senza sosta per diversi minuti.",
         "v11": "Nessuna risposta dalla curva a un coro avversario, solo silenzio ostile.",
         "v12": "Bandiere avversarie in aria, la nostra curva risponde con i tamburi.",
-        "v13": "I tifosi di {opponent} provano a lanciare un coro, ma resta isolato.",
+        "v13": "I tifosi {opponent, del} provano a lanciare un coro, ma resta isolato.",
         "v14": "Il coro avversario si sente chiaramente nei momenti di calma.",
-        "v15": "I tifosi di {opponent} tengono alta la voce.",
+        "v15": "I tifosi {opponent, del} tengono alta la voce.",
         "v16": "Un lungo coro avversario, poi la curva riprende il suo."
       },
       "whistles": {
@@ -8223,12 +8223,12 @@
         "v12": "Gli steward filtrano il deflusso verso le scale."
       },
       "tension": {
-        "v1": "Tensione tra la curva e i tifosi di {opponent}, volano parole pesanti.",
+        "v1": "Tensione tra la curva e i tifosi {opponent, del}, volano parole pesanti.",
         "v2": "Dalla curva volano oggetti verso il campo, l'arbitro guarda il quarto uomo.",
         "v3": "Clima teso nel settore, il lanciacori chiede di abbassare i toni.",
         "v4": "Il nervosismo cresce sugli spalti.",
         "v5": "Spintoni nel settore, i più vecchi del gruppo intervengono.",
-        "v6": "Sfottò incrociati tra la curva e i tifosi di {opponent}, la polizia osserva.",
+        "v6": "Sfottò incrociati tra la curva e i tifosi {opponent, del}, la polizia osserva.",
         "v7": "Un gruppo si stacca dal resto della curva per protesta.",
         "v8": "Le forze dell'ordine spostano alcuni uomini vicino al settore.",
         "v9": "La curva è inquieta: qualcuno chiede di lasciare lo stadio.",
@@ -8312,42 +8312,42 @@
   "news": {
     "away-turnout": {
       "title": {
-        "v1": "Trasferta a {opponent}: il {club} non viaggia solo",
-        "v2": "In trasferta, il seguito del {club} a {opponent}"
+        "v1": "Trasferta contro {opponent, il}: {club, il} non viaggia solo",
+        "v2": "In trasferta, il seguito {club, del} sul campo {opponent, del}"
       },
       "body": {
         "v1": "Nel settore ospiti si sono visti striscioni e bandiere dalle prime ore del pomeriggio. L'Eco del Gradone parla di una presenza «sopra le attese» per una trasferta infrasettimanale.",
-        "v2": "La curva del {club} ha riempito il settore ospiti a {opponent}. Secondo La Voce dello Stadio i cori sono andati avanti anche a risultato acquisito, con la scorta a far da cornice."
+        "v2": "La curva {club, del} ha riempito il settore ospiti sul campo {opponent, del}. Secondo La Voce dello Stadio i cori sono andati avanti anche a risultato acquisito, con la scorta a far da cornice."
       }
     },
     "away-escort": {
       "title": {
-        "v1": "Arrivo scortato per i tifosi del {club}",
-        "v2": "Dispositivo di sicurezza a {opponent}"
+        "v1": "Arrivo scortato per i tifosi {club, del}",
+        "v2": "Dispositivo di sicurezza sul campo {opponent, del}"
       },
       "body": {
-        "v1": "I tifosi del {club} sono arrivati a {opponent} con scorta della polizia, percorso obbligato e orari stretti. Il questore parla di dispositivo «proporzionato». I gruppi non commentano.",
+        "v1": "I tifosi {club, del} sono arrivati sul campo {opponent, del} con scorta della polizia, percorso obbligato e orari stretti. Il questore parla di dispositivo «proporzionato». I gruppi non commentano.",
         "v2": "Auto della polizia davanti e dietro i pullman, un elicottero sopra lo stadio. Il Corriere della Piazza riferisce di un arrivo senza incidenti ma con disagi per chi era rimasto in coda."
       }
     },
     "away-restrictions": {
       "title": {
-        "v1": "Trasferta a {opponent}: restrizioni allo studio",
+        "v1": "Trasferta contro {opponent, il}: restrizioni allo studio",
         "v2": "Verso {opponent}, il tavolo in questura"
       },
       "body": {
-        "v1": "Il comitato per l'ordine pubblico valuta limiti per la trasferta a {opponent}: biglietti solo ai residenti, pullman unici, orari fissi. I gruppi del {club} attendono la decisione.",
+        "v1": "Il comitato per l'ordine pubblico valuta limiti per la trasferta contro {opponent, il}: biglietti solo ai residenti, pullman unici, orari fissi. I gruppi {club, del} attendono la decisione.",
         "v2": "Il tavolo in questura per la gara con {opponent} si chiude senza una decisione. Si parla di prescrizioni più dure se arrivano segnalazioni nei prossimi giorni."
       }
     },
     "away-coach-delay": {
       "title": {
-        "v1": "Ritardi e controlli sulla strada di {opponent}",
-        "v2": "Giornata complicata per i pullman del {club}"
+        "v1": "Ritardi e controlli sulla strada {opponent, del}",
+        "v2": "Giornata complicata per i pullman {club, del}"
       },
       "body": {
-        "v1": "Per alcune ore i pullman con i tifosi del {club} sono rimasti fermi tra controlli e code. A {opponent} sono arrivati a gara già iniziata.",
-        "v2": "Un guasto, un incidente, un posto di blocco: la trasferta a {opponent} è stata un percorso a ostacoli. In curva, però, i cori non sono mancati."
+        "v1": "Per alcune ore i pullman con i tifosi {club, del} sono rimasti fermi tra controlli e code. Sul campo {opponent, del} sono arrivati a gara già iniziata.",
+        "v2": "Un guasto, un incidente, un posto di blocco: la trasferta contro {opponent, il} è stata un percorso a ostacoli. In curva, però, i cori non sono mancati."
       }
     },
     "clash-city-night": {
@@ -8366,7 +8366,7 @@
         "v2": "La questura identifica i responsabili"
       },
       "body": {
-        "v1": "La questura ha avviato le identificazioni dopo gli scontri. Ci sono fermi e denunce. Il {club} prende le distanze dagli episodi con un comunicato asciutto.",
+        "v1": "La questura ha avviato le identificazioni dopo gli scontri. Ci sono fermi e denunce. {club, il_cap} prende le distanze dagli episodi con un comunicato asciutto.",
         "v2": "Si allunga l'elenco delle persone segnalate dopo i fatti di ieri. In arrivo, secondo fonti vicine alla questura, provvedimenti di divieto per alcuni dei coinvolti."
       }
     },
@@ -8396,18 +8396,18 @@
         "v2": "Tavolo sulla sicurezza in vista del girone"
       },
       "body": {
-        "v1": "Incontro in questura con la dirigenza del {club} e i rappresentanti dei gruppi. Tra i temi: ingressi, materiale in curva, percorsi dei pullman. Fonti presenti parlano di un clima «franco».",
-        "v2": "Il questore ha convocato i referenti del tifo del {club}. A nessuno viene chiesto di rinunciare ai colori, ma a tutti di rispettare le regole. Da vedere alla prossima gara in casa."
+        "v1": "Incontro in questura con la dirigenza {club, del} e i rappresentanti dei gruppi. Tra i temi: ingressi, materiale in curva, percorsi dei pullman. Fonti presenti parlano di un clima «franco».",
+        "v2": "Il questore ha convocato i referenti del tifo {club, del}. A nessuno viene chiesto di rinunciare ai colori, ma a tutti di rispettare le regole. Da vedere alla prossima gara in casa."
       }
     },
     "pezza-lost": {
       "title": {
         "v1": "La pezza di {group} è finita agli avversari",
-        "v2": "Pezza sottratta: il colpo che pesa sul {club}"
+        "v2": "Pezza sottratta: il colpo che pesa {club, sul}"
       },
       "body": {
         "v1": "Circolano online le immagini della pezza del {group} esposta da un altro gruppo. Nessuna conferma ufficiale dal gruppo; il silenzio in sede dice più di un comunicato.",
-        "v2": "Per un gruppo storico è la ferita più profonda. La pezza del {group}, tolta nei giorni scorsi, ora è trofeo altrui. In curva si attende una risposta; il resto del tifo del {club} osserva."
+        "v2": "Per un gruppo storico è la ferita più profonda. La pezza del {group}, tolta nei giorni scorsi, ora è trofeo altrui. In curva si attende una risposta; il resto del tifo {club, del} osserva."
       }
     },
     "pezza-exhibit": {
@@ -8417,7 +8417,7 @@
       },
       "body": {
         "v1": "Per la ricorrenza del gruppo, la pezza storica è stata esposta in sede ai soci e agli ospiti. Una cerimonia sobria, riferisce un testimone, con qualche vecchio tifoso emozionato.",
-        "v2": "Mostra di materiali storici in sede a {city}: foto, sciarpe e la pezza di {group}. Visitatori anche dal resto della curva del {club}."
+        "v2": "Mostra di materiali storici in sede a {city}: foto, sciarpe e la pezza di {group}. Visitatori anche dal resto della curva {club, del}."
       }
     },
     "security-plan": {
@@ -8432,12 +8432,12 @@
     },
     "away-sold-out": {
       "title": {
-        "v1": "Settore ospiti esaurito a {opponent}",
-        "v2": "Il {club} porta tanta gente a {opponent}"
+        "v1": "Settore ospiti esaurito sul campo {opponent, del}",
+        "v2": "{club, il_cap} porta tanta gente sul campo {opponent, del}"
       },
       "body": {
-        "v1": "Tutto esaurito nel settore ospiti. Alcuni tifosi del {club} sono rimasti fuori per la capienza limitata, con qualche protesta ai cancelli.",
-        "v2": "Nel settore ospiti tanti striscioni, nessun posto libero. Il {club} ha portato più persone di quante {opponent} avesse previsto."
+        "v1": "Tutto esaurito nel settore ospiti. Alcuni tifosi {club, del} sono rimasti fuori per la capienza limitata, con qualche protesta ai cancelli.",
+        "v2": "Nel settore ospiti tanti striscioni, nessun posto libero. {club, il_cap} ha portato più persone di quante {opponent} avesse previsto."
       }
     },
     "pyro-line": {
@@ -8464,21 +8464,21 @@
       "decisiveWin": {
         "title": {
           "v1": "Scontri con {opponent}: la parte del {group} ha la meglio",
-          "v2": "{group} prevale su {opponent} {place}"
+          "v2": "{group} prevale {opponent, sul} {place}"
         },
         "body": {
-          "v1": "Momenti di tensione {place} tra gruppi di tifosi di {opponent} e {group}. Fonti locali riferiscono una prevalenza netta del secondo gruppo. Feriti: {injured}, fermati: {arrested}.",
-          "v2": "Tensione {place} tra tifosi di {opponent} e {group}. Secondo le prime informazioni ha prevalso il secondo gruppo. Feriti: {injured}, fermati: {arrested}."
+          "v1": "Momenti di tensione {place} tra gruppi di tifosi {opponent, del} e {group}. Fonti locali riferiscono una prevalenza netta del secondo gruppo. Feriti: {injured}, fermati: {arrested}.",
+          "v2": "Tensione {place} tra tifosi {opponent, del} e {group}. Secondo le prime informazioni ha prevalso il secondo gruppo. Feriti: {injured}, fermati: {arrested}."
         }
       },
       "win": {
         "title": {
-          "v1": "Contatti {place} tra tifosi di {opponent} e {group}",
+          "v1": "Contatti {place} tra tifosi {opponent, del} e {group}",
           "v2": "Contatto {place}: tiene il {group}"
         },
         "body": {
           "v1": "Si è registrato contatto tra gruppi di tifosi. Secondo La Voce dello Stadio il gruppo di casa ha tenuto il terreno. Feriti: {injured}, fermati: {arrested}.",
-          "v2": "Breve contatto tra tifosi di {opponent} e {group}. Il gruppo di casa avrebbe mantenuto la posizione. Feriti: {injured}, fermati: {arrested}."
+          "v2": "Breve contatto tra tifosi {opponent, del} e {group}. Il gruppo di casa avrebbe mantenuto la posizione. Feriti: {injured}, fermati: {arrested}."
         }
       },
       "draw": {
@@ -8487,7 +8487,7 @@
           "v2": "{place}, contatto senza esito"
         },
         "body": {
-          "v1": "Tra i tifosi di {opponent} e {group} un breve contatto, senza esiti definiti. Feriti: {injured}, fermati: {arrested}. La questura analizza i filmati.",
+          "v1": "Tra i tifosi {opponent, del} e {group} un breve contatto, senza esiti definiti. Feriti: {injured}, fermati: {arrested}. La questura analizza i filmati.",
           "v2": "Contatto tra {opponent} e {group}, nessuna parte prevale. Feriti: {injured}, fermati: {arrested}. Gli agenti raccolgono le testimonianze."
         }
       },
@@ -8497,8 +8497,8 @@
           "v2": "{group} in difficoltà {place}"
         },
         "body": {
-          "v1": "Secondo le prime ricostruzioni, {place} la tifoseria di {opponent} ha avuto la meglio sul gruppo. Feriti: {injured}, fermati: {arrested}. Il gruppo non commenta.",
-          "v2": "Stando alle prime notizie, {place} i tifosi di {opponent} hanno preso il sopravvento su {group}. Feriti: {injured}, fermati: {arrested}. Nessuna dichiarazione."
+          "v1": "Secondo le prime ricostruzioni, {place} la tifoseria {opponent, del} ha avuto la meglio sul gruppo. Feriti: {injured}, fermati: {arrested}. Il gruppo non commenta.",
+          "v2": "Stando alle prime notizie, {place} i tifosi {opponent, del} hanno preso il sopravvento su {group}. Feriti: {injured}, fermati: {arrested}. Nessuna dichiarazione."
         }
       },
       "flight": {
@@ -8507,8 +8507,8 @@
           "v2": "{group} lascia la zona {place}"
         },
         "body": {
-          "v1": "Davanti ai tifosi di {opponent} il gruppo ha preferito non reggere l'urto. Feriti: {injured}, fermati: {arrested}. In città si parla soprattutto della pezza.",
-          "v2": "Di fronte ai tifosi di {opponent} il gruppo si è disperso. Feriti: {injured}, fermati: {arrested}. Resta aperta la questione della pezza."
+          "v1": "Davanti ai tifosi {opponent, del} il gruppo ha preferito non reggere l'urto. Feriti: {injured}, fermati: {arrested}. In città si parla soprattutto della pezza.",
+          "v2": "Di fronte ai tifosi {opponent, del} il gruppo si è disperso. Feriti: {injured}, fermati: {arrested}. Resta aperta la questione della pezza."
         }
       },
       "police": {
@@ -8517,8 +8517,8 @@
           "v2": "Agenti tra i gruppi {place}"
         },
         "body": {
-          "v1": "Gruppi di tifosi di {opponent} e {group} sono stati separati dagli agenti prima che la situazione degenerasse. Feriti: {injured}, fermati: {arrested}.",
-          "v2": "Gli agenti hanno diviso i tifosi di {opponent} e {group} prima del contatto. Feriti: {injured}, fermati: {arrested}."
+          "v1": "Gruppi di tifosi {opponent, del} e {group} sono stati separati dagli agenti prima che la situazione degenerasse. Feriti: {injured}, fermati: {arrested}.",
+          "v2": "Gli agenti hanno diviso i tifosi {opponent, del} e {group} prima del contatto. Feriti: {injured}, fermati: {arrested}."
         }
       },
       "avoided": {
@@ -8537,13 +8537,13 @@
           "v2": "{group} evita {opponent}"
         },
         "body": {
-          "v1": "Il gruppo ha lasciato la zona prima dell'arrivo di {opponent}. Nessun incidente da segnalare {place}.",
-          "v2": "Il gruppo si è allontanato prima dell'arrivo di {opponent}. Nessun episodio {place}."
+          "v1": "Il gruppo ha lasciato la zona prima dell'arrivo {opponent, del}. Nessun incidente da segnalare {place}.",
+          "v2": "Il gruppo si è allontanato prima dell'arrivo {opponent, del}. Nessun episodio {place}."
         }
       },
       "negotiated": {
         "title": {
-          "v1": "Intesa tra tifosi di {opponent} e {group}",
+          "v1": "Intesa tra tifosi {opponent, del} e {group}",
           "v2": "Nessun incontro tra {opponent} e {group}"
         },
         "body": {
@@ -8563,41 +8563,41 @@
     "win-home": {
       "title": {
         "v1": "{club}, tre punti davanti al proprio pubblico",
-        "v2": "Vittoria al fischio finale: il {club} supera {opponent}"
+        "v2": "Vittoria al fischio finale: {club, il} supera {opponent}"
       },
       "body": {
-        "v1": "Il {club} batte {opponent} e consolida il proprio cammino. Cori fino a tarda sera sotto la curva, secondo La Voce dello Stadio.",
-        "v2": "Una gara tirata che il {club} porta a casa con merito. L'Eco del Gradone parla di una curva «sempre sul pezzo»."
+        "v1": "{club, il_cap} batte {opponent} e consolida il proprio cammino. Cori fino a tarda sera sotto la curva, secondo La Voce dello Stadio.",
+        "v2": "Una gara tirata che {club, il} porta a casa con merito. L'Eco del Gradone parla di una curva «sempre sul pezzo»."
       }
     },
     "win-away": {
       "title": {
-        "v1": "Colpo in trasferta: il {club} passa a {opponent}",
+        "v1": "Colpo in trasferta: {club, il} passa sul campo {opponent, del}",
         "v2": "{club} vince fuori casa: trasferta da ricordare"
       },
       "body": {
-        "v1": "Il {club} espugna il campo di {opponent}. Presenti nel settore ospiti centinaia di tifosi arrivati da {city}, scrive il Corriere della Provincia.",
+        "v1": "{club, il_cap} espugna il campo {opponent, del}. Presenti nel settore ospiti centinaia di tifosi arrivati da {city}, scrive il Corriere della Provincia.",
         "v2": "Una vittoria che vale tre punti e un viaggio di ritorno cantato. Gli ospiti sono stati accompagnati fino ai pullman senza problemi."
       }
     },
     "loss-home": {
       "title": {
         "v1": "{club}, sconfitta interna con {opponent}",
-        "v2": "Serata storta: il {club} cade in casa"
+        "v2": "Serata storta: {club, il} cade in casa"
       },
       "body": {
-        "v1": "Il {club} non trova la via del gol e cede a {opponent}. Al triplice fischio qualche fischio e un lungo applauso dalla curva, riferisce Radio Quartiere.",
-        "v2": "Il {club} si rialzerà? La sconfitta con {opponent} apre la settimana con più interrogativi che certezze. Fischi dalle tribune, sostegno dalla curva."
+        "v1": "{club, il_cap} non trova la via del gol e cede {opponent, al}. Al triplice fischio qualche fischio e un lungo applauso dalla curva, riferisce Radio Quartiere.",
+        "v2": "{club, il_cap} si rialzerà? La sconfitta con {opponent} apre la settimana con più interrogativi che certezze. Fischi dalle tribune, sostegno dalla curva."
       }
     },
     "loss-away": {
       "title": {
-        "v1": "{club} battuto a {opponent}",
-        "v2": "Trasferta amara per il {club}"
+        "v1": "{club} battuto sul campo {opponent, del}",
+        "v2": "Trasferta amara per {club, il}"
       },
       "body": {
-        "v1": "Una trasferta da dimenticare per il {club}, che esce sconfitto da {opponent}. La tifoseria ospite ha comunque sostenuto la squadra fino all'ultimo minuto.",
-        "v2": "Il {club} perde fuori casa. Secondo Tele Provincia, il viaggio di ritorno è stato silenzioso."
+        "v1": "Una trasferta da dimenticare per {club, il}, che esce sconfitto {opponent, dal}. La tifoseria ospite ha comunque sostenuto la squadra fino all'ultimo minuto.",
+        "v2": "{club, il_cap} perde fuori casa. Secondo Tele Provincia, il viaggio di ritorno è stato silenzioso."
       }
     },
     "draw": {
@@ -8607,7 +8607,7 @@
       },
       "body": {
         "v1": "{club} e {opponent} si dividono la posta. Una gara equilibrata, con più occasioni mancate che costruite, secondo il Cronista Sportivo.",
-        "v2": "Un pareggio che non soddisfa nessuno. Il {club} conserva la posizione, ma il pubblico si aspettava di più."
+        "v2": "Un pareggio che non soddisfa nessuno. {club, il_cap} conserva la posizione, ma il pubblico si aspettava di più."
       }
     },
     "crowd-full": {
@@ -8636,7 +8636,7 @@
         "v2": "Nuovo striscione in curva, il {group} prende posizione"
       },
       "body": {
-        "v1": "Durante la partita il {group} ha esposto uno striscione rivolto alla dirigenza del {club}. Il testo, sobrio, chiedeva chiarezza sul mercato.",
+        "v1": "Durante la partita il {group} ha esposto uno striscione rivolto alla dirigenza {club, del}. Il testo, sobrio, chiedeva chiarezza sul mercato.",
         "v2": "Un messaggio breve e senza toni accesi: il {group} ha affidato a uno striscione le proprie richieste alla società. La dirigenza non ha commentato."
       }
     },
@@ -8653,7 +8653,7 @@
     "group-choreo": {
       "title": {
         "v1": "Coreografia in curva: applausi per il {group}",
-        "v2": "Colpo d'occhio dalla curva del {club}"
+        "v2": "Colpo d'occhio dalla curva {club, del}"
       },
       "body": {
         "v1": "Cartoncini e bandiere hanno colorato il settore prima del fischio. Il {group} dice di aver lavorato per settimane.",
@@ -8702,17 +8702,17 @@
     },
     "season-ticket-campaign": {
       "title": {
-        "v1": "Campagna abbonamenti: l'obiettivo del {club}",
-        "v2": "Abbonamenti, il {club} lancia l'offerta"
+        "v1": "Campagna abbonamenti: l'obiettivo {club, del}",
+        "v2": "Abbonamenti, {club, il} lancia l'offerta"
       },
       "body": {
         "v1": "Il club lancia la nuova campagna con tariffe agevolate per giovani e famiglie. Il settore popolare conserva prezzi contenuti.",
-        "v2": "Si apre la stagione degli abbonamenti. Il {club} punta ad aumentare i tesserati rispetto all'anno scorso."
+        "v2": "Si apre la stagione degli abbonamenti. {club, il_cap} punta ad aumentare i tesserati rispetto all'anno scorso."
       }
     },
     "coach-pressure": {
       "title": {
-        "v1": "Allenatore del {club} sotto pressione",
+        "v1": "Allenatore {club, del} sotto pressione",
         "v2": "Il mister difende la squadra dopo i risultati"
       },
       "body": {
@@ -8722,7 +8722,7 @@
     },
     "club-finance": {
       "title": {
-        "v1": "Conti del {club}: bilancio in equilibrio",
+        "v1": "Conti {club, del}: bilancio in equilibrio",
         "v2": "La società presenta i numeri della stagione"
       },
       "body": {
@@ -8733,7 +8733,7 @@
     "stadium-works": {
       "title": {
         "v1": "Lavori allo stadio: settori chiusi in estate",
-        "v2": "Manutenzione al {club}: cantieri aperti nel weekend"
+        "v2": "Manutenzione {club, al}: cantieri aperti nel weekend"
       },
       "body": {
         "v1": "Si interviene su gradinate e impianti d'uscita. Il club promette di riaprire tutto prima dell'inizio della stagione.",
@@ -8753,10 +8753,10 @@
     "sector-fine": {
       "title": {
         "v1": "Multa al club per i fatti della curva",
-        "v2": "Il giudice sportivo sanziona il {club}"
+        "v2": "Il giudice sportivo sanziona {club, il}"
       },
       "body": {
-        "v1": "Il giudice sportivo infligge un'ammenda al {club} per comportamenti dei propri sostenitori. Nel provvedimento si cita il lancio di fumogeni.",
+        "v1": "Il giudice sportivo infligge un'ammenda {club, al} per comportamenti dei propri sostenitori. Nel provvedimento si cita il lancio di fumogeni.",
         "v2": "Una sanzione pecuniaria colpisce la società per episodi avvenuti in curva. Il club si dice pronto a collaborare con i gruppi organizzati."
       }
     },
@@ -8766,7 +8766,7 @@
         "v2": "Cori vietati, scatta la multa"
       },
       "body": {
-        "v1": "Il giudice sportivo ha multato il {club} per cori ritenuti offensivi provenienti da una parte dello stadio. La società annuncia misure di identificazione.",
+        "v1": "Il giudice sportivo ha multato {club, il} per cori ritenuti offensivi provenienti da una parte dello stadio. La società annuncia misure di identificazione.",
         "v2": "Un provvedimento disciplinare riguarda alcune espressioni di tifosi durante la gara. Il club condanna l'episodio."
       }
     },
@@ -8796,7 +8796,7 @@
         "v2": "Una famiglia, tre generazioni in curva"
       },
       "body": {
-        "v1": "Una storia di passione tramandata: nonno, padre e figlio seguono il {club} da posti vicini. Per il piccolo è la prima stagione.",
+        "v1": "Una storia di passione tramandata: nonno, padre e figlio seguono {club, il} da posti vicini. Per il piccolo è la prima stagione.",
         "v2": "Tre generazioni sullo stesso gradone, con la stessa sciarpa lavata mille volte. Il quotidiano locale racconta una tradizione di famiglia."
       }
     },
@@ -8812,18 +8812,18 @@
     },
     "injury-key-player": {
       "title": {
-        "v1": "Infortunio per una pedina chiave del {club}",
+        "v1": "Infortunio per una pedina chiave {club, del}",
         "v2": "Stop per un titolare: tempi di recupero da valutare"
       },
       "body": {
         "v1": "Il club ha comunicato lo stop di un giocatore importante. I tempi di recupero saranno chiari dopo gli esami.",
-        "v2": "Un infortunio muscolare toglie una pedina fondamentale al tecnico del {club}. Si valuta il possibile sostituto."
+        "v2": "Un infortunio muscolare toglie una pedina fondamentale al tecnico {club, del}. Si valuta il possibile sostituto."
       }
     },
     "youth-prospect": {
       "title": {
         "v1": "Dal vivaio: una promessa tra i convocati",
-        "v2": "Il {club} lancia un giovane del settore giovanile"
+        "v2": "{club, il_cap} lancia un giovane del settore giovanile"
       },
       "body": {
         "v1": "Un ragazzo del vivaio entra nel giro della prima squadra. In curva c'è curiosità, e qualche striscione di incoraggiamento.",
@@ -8872,12 +8872,12 @@
     },
     "club-president": {
       "title": {
-        "v1": "Il presidente del {club}: «Si lavora per la stagione»",
+        "v1": "Il presidente {club, del}: «Si lavora per la stagione»",
         "v2": "La società conferma gli obiettivi stagionali"
       },
       "body": {
         "v1": "In una conferenza stampa il presidente fissa i traguardi e promette investimenti. La curva ascolta con scetticismo e attenzione.",
-        "v2": "Il numero uno del {club} parla di programmazione e sostenibilità. Non mancano le domande sul rapporto con la tifoseria."
+        "v2": "Il numero uno {club, del} parla di programmazione e sostenibilità. Non mancano le domande sul rapporto con la tifoseria."
       }
     },
     "match": {
@@ -8920,8 +8920,8 @@
       "bigWin": {
         "title": {
           "v1": "{club} travolge {opponent}: {score}",
-          "v2": "Goleada di {club} contro {opponent}",
-          "v3": "Netta vittoria di {club}, {score}"
+          "v2": "Goleada {club, del} contro {opponent}",
+          "v3": "Netta vittoria {club, del}, {score}"
         },
         "body": {
           "v1": "Il {score} finale racconta una partita a senso unico, con {scorer} tra i protagonisti. La curva canta senza pause.",
@@ -8931,7 +8931,7 @@
       },
       "bigLoss": {
         "title": {
-          "v1": "Pesante sconfitta di {club} con {opponent}: {score}",
+          "v1": "Pesante sconfitta {club, del} con {opponent}: {score}",
           "v2": "{opponent} travolge {club}, {score}",
           "v3": "Giornata nera: {club} battuto {score}"
         },
@@ -8944,7 +8944,7 @@
       "comeback": {
         "title": {
           "v1": "{club} rimonta e vince con {opponent}",
-          "v2": "Ribaltone di {club}: da sotto a {score}",
+          "v2": "Ribaltone {club, del}: da sotto a {score}",
           "v3": "Rimonta completata: {club} supera {opponent}"
         },
         "body": {
@@ -8979,21 +8979,21 @@
       },
       "collapse": {
         "title": {
-          "v1": "{club} si fa rimontare da {opponent}",
-          "v2": "Crollo di {club}: dal vantaggio al {score}",
+          "v1": "{club} si fa rimontare {opponent, dal}",
+          "v2": "Crollo {club, del}: dal vantaggio al {score}",
           "v3": "Beffa per {club}, {opponent} ribalta il risultato"
         },
         "body": {
           "v1": "Avanti nel punteggio, la squadra subisce il ribaltone. Finisce {score}.",
-          "v2": "Una partita che sembrava in mano a {club} si chiude {score}. Dal settore arriva più incredulità che rabbia.",
+          "v2": "Una partita che sembrava in mano {club, al} si chiude {score}. Dal settore arriva più incredulità che rabbia.",
           "v3": "Il vantaggio non basta: {opponent} ribalta la partita. In curva si parla di occasione sprecata."
         }
       },
       "derbyWin": {
         "title": {
-          "v1": "Derby, vince {club}: {score} su {opponent}",
+          "v1": "Derby, vince {club}: {score} {opponent, sul}",
           "v2": "{club} si prende il derby",
-          "v3": "Il derby è di {club}, {opponent} battuto"
+          "v3": "Il derby è {club, del}, {opponent} battuto"
         },
         "body": {
           "v1": "Il {score} finale vale più dei tre punti: la città è dei nostri, e la curva lo ricorderà per mesi.",
@@ -9005,7 +9005,7 @@
         "title": {
           "v1": "Derby perso: {opponent} batte {club}",
           "v2": "{club} cade nel derby, {score}",
-          "v3": "Il derby va a {opponent}"
+          "v3": "Il derby va {opponent, al}"
         },
         "body": {
           "v1": "Il {score} finale pesa più di una normale sconfitta. La curva aspetta una reazione.",
@@ -9027,8 +9027,8 @@
       },
       "cupWin": {
         "title": {
-          "v1": "{club} vince in {competition}: {score} su {opponent}",
-          "v2": "Successo di {club} in coppa",
+          "v1": "{club} vince in {competition}: {score} {opponent, sul}",
+          "v2": "Successo {club, del} in coppa",
           "v3": "{club} batte {opponent} in {competition}"
         },
         "body": {
@@ -9041,7 +9041,7 @@
         "title": {
           "v1": "{club} fuori da {competition}",
           "v2": "Eliminazione per {club}: {opponent} passa",
-          "v3": "Coppa amara: {club} cede {score} a {opponent}"
+          "v3": "Coppa amara: {club} cede {score} {opponent, al}"
         },
         "body": {
           "v1": "Il {score} chiude il cammino in {competition}. Ora resta il campionato.",
@@ -9112,7 +9112,7 @@
       "redCardLoss": {
         "title": {
           "v1": "{club} perde in dieci con {opponent}",
-          "v2": "L'espulsione costa cara a {club}: {score}",
+          "v2": "L'espulsione costa cara {club, al}: {score}",
           "v3": "Rosso e sconfitta per {club}"
         },
         "body": {
@@ -9126,24 +9126,24 @@
       "choreography": {
         "success": {
           "title": "Bella coreografia in curva",
-          "body": "Applausi per la curva del {club}: la coreografia «{choreography}» ha riempito gli occhi dello stadio."
+          "body": "Applausi per la curva {club, del}: la coreografia «{choreography}» ha riempito gli occhi dello stadio."
         }
       },
       "sanction": {
         "fine": {
           "title": "Multa per la curva",
-          "body": "Il giudice sportivo ha multato il {club} per {amount} euro dopo i fatti della curva."
+          "body": "Il giudice sportivo ha multato {club, il} per {amount} euro dopo i fatti della curva."
         },
         "closure": {
           "title": "Settore chiuso",
-          "body": "Il giudice sportivo ha disposto la chiusura del settore della curva del {club} per {matches} partita."
+          "body": "Il giudice sportivo ha disposto la chiusura del settore della curva {club, del} per {matches} partita."
         }
       }
     },
     "choreo-material-denied": {
       "title": {
         "v1": "Materiale per la coreografia fermo ai varchi",
-        "v2": "Autorizzazioni negate: la curva del {club} rivede i piani"
+        "v2": "Autorizzazioni negate: la curva {club, del} rivede i piani"
       },
       "body": {
         "v1": "Per la gara con {opponent} il materiale di una coreografia non avrebbe ottenuto il via libera della questura. I gruppi studiano una soluzione alternativa.",
@@ -9167,7 +9167,7 @@
       },
       "body": {
         "v1": "Riunione in prefettura dopo gli episodi di domenica. Sul tavolo le misure per le prossime gare casalinghe e il rapporto tra società e gruppi organizzati.",
-        "v2": "Il comitato per l'ordine pubblico si è riunito d'urgenza. Il {club} ha garantito collaborazione; le curve attendono con una certa preoccupazione le decisioni."
+        "v2": "Il comitato per l'ordine pubblico si è riunito d'urgenza. {club, il_cap} ha garantito collaborazione; le curve attendono con una certa preoccupazione le decisioni."
       }
     },
     "clash-rival-statement": {
@@ -9176,7 +9176,7 @@
         "v2": "Parole dure dalle curve dopo gli scontri"
       },
       "body": {
-        "v1": "Un gruppo avversario ha diffuso una nota su quanto accaduto, con una versione opposta a quella delle forze dell'ordine. Dal {club} nessuna replica ufficiale.",
+        "v1": "Un gruppo avversario ha diffuso una nota su quanto accaduto, con una versione opposta a quella delle forze dell'ordine. {club, dal_cap} nessuna replica ufficiale.",
         "v2": "Dopo la serata di tensione compaiono comunicati incrociati. La questura invita alla prudenza e acquisisce le immagini delle telecamere."
       }
     },
@@ -9196,7 +9196,7 @@
         "v2": "Diffidati in fila per la firma"
       },
       "body": {
-        "v1": "Mentre il {club} gioca, i diffidati firmano in questura. Per molti è l'unico modo di esserci: da un ufficio, con la gara che si ascolta alla radio.",
+        "v1": "Mentre {club, il} gioca, i diffidati firmano in questura. Per molti è l'unico modo di esserci: da un ufficio, con la gara che si ascolta alla radio.",
         "v2": "Un appuntamento fisso per chi ha un provvedimento attivo: la firma nell'orario della partita. Nei dintorni della questura, a ogni gara, ci si riconosce."
       }
     },
@@ -9212,18 +9212,18 @@
     },
     "club-market": {
       "title": {
-        "v1": "Mercato: il {club} si muove",
+        "v1": "Mercato: {club, il} si muove",
         "v2": "Colpi in entrata e malumori: la curva guarda al mercato"
       },
       "body": {
         "v1": "La società lavora a nuovi innesti. In curva si discute degli acquisti e delle cessioni, tra chi chiede un progetto e chi attende i fatti.",
-        "v2": "Trattative in corso e voci contraddittorie. Il direttore sportivo del {club} invita alla calma, mentre sui social cresce l'attesa."
+        "v2": "Trattative in corso e voci contraddittorie. Il direttore sportivo {club, del} invita alla calma, mentre sui social cresce l'attesa."
       }
     },
     "club-new-coach": {
       "title": {
-        "v1": "Cambio in panchina al {club}?",
-        "v2": "Il tecnico del {club} al bivio"
+        "v1": "Cambio in panchina {club, al}?",
+        "v2": "Il tecnico {club, del} al bivio"
       },
       "body": {
         "v1": "Dopo la sconfitta la società convoca un vertice. Le voci su un possibile esonero crescono, anche se ufficialmente si parla di «valutazioni in corso».",
@@ -9242,7 +9242,7 @@
     },
     "club-meets-groups": {
       "title": {
-        "v1": "Incontro tra la società e i gruppi del {club}",
+        "v1": "Incontro tra la società e i gruppi {club, del}",
         "v2": "Dialogo in sede: la dirigenza ascolta la curva"
       },
       "body": {
@@ -9253,7 +9253,7 @@
     "rival-banner-mock": {
       "title": {
         "v1": "Striscione beffardo, polemica a margine",
-        "v2": "Ironia e sfottò: la curva di {opponent} risponde"
+        "v2": "Ironia e sfottò: la curva {opponent, del} risponde"
       },
       "body": {
         "v1": "Un telo esposto durante la gara con {opponent} ha acceso la polemica sui social. Nessuna sanzione, per ora; la società chiede di evitare gesti che alzino la tensione.",
@@ -9272,11 +9272,11 @@
     },
     "media-docu": {
       "title": {
-        "v1": "Un documentario sulla curva del {club}",
+        "v1": "Un documentario sulla curva {club, del}",
         "v2": "Le telecamere entrano in sede: il racconto del tifo di {city}"
       },
       "body": {
-        "v1": "Una produzione locale ha raccontato un anno di vita dei gruppi del {club}. Tra i protagonisti anche tifosi che hanno chiesto di non essere ripresi in volto.",
+        "v1": "Una produzione locale ha raccontato un anno di vita dei gruppi {club, del}. Tra i protagonisti anche tifosi che hanno chiesto di non essere ripresi in volto.",
         "v2": "Un documentario sul tifo organizzato fa discutere: chi lo apprezza per la sincerità e chi lo accusa di non raccontare tutto. I gruppi non hanno partecipato in forma ufficiale."
       }
     },
@@ -9293,11 +9293,11 @@
     "media-social-clip": {
       "title": {
         "v1": "Il video della curva fa il giro dei social",
-        "v2": "Sciarpata e cori: il {club} in rete"
+        "v2": "Sciarpata e cori: {club, il} in rete"
       },
       "body": {
         "v1": "Un breve video girato dalla curva durante {opponent} ha superato le centomila visualizzazioni. Tra i commenti anche tifosi avversari.",
-        "v2": "Le immagini del tifo del {club} circolano online da ieri sera. Secondo La Voce dello Stadio, la curva ha ritrovato un'identità visiva forte."
+        "v2": "Le immagini del tifo {club, del} circolano online da ieri sera. Secondo La Voce dello Stadio, la curva ha ritrovato un'identità visiva forte."
       }
     },
     "media-radio-debate": {
@@ -9306,7 +9306,7 @@
         "v2": "Serata in diretta: chi parla per la curva?"
       },
       "body": {
-        "v1": "Un'emittente locale ha dedicato una serata al tema degli ultras, con ospiti e telefonate. Dal {club} nessun rappresentante in studio.",
+        "v1": "Un'emittente locale ha dedicato una serata al tema degli ultras, con ospiti e telefonate. {club, dal_cap} nessun rappresentante in studio.",
         "v2": "Il dibattito radiofonico tra giornalisti, ex dirigenti e ascoltatori si è fatto aspro. Tra le voci anche quella di un ex lanciacori."
       }
     },
@@ -9323,7 +9323,7 @@
     "stadium-floodlights": {
       "title": {
         "v1": "Gara serale con il freddo: curva meno piena",
-        "v2": "Freddo e anticipo: presenze in calo al {club}"
+        "v2": "Freddo e anticipo: presenze in calo {club, al}"
       },
       "body": {
         "v1": "Il freddo e l'orario serale hanno ridotto il pubblico. Per i gruppi, però, la voce non è mancata: i cori sono andati avanti per tutta la gara.",
@@ -9337,7 +9337,7 @@
       },
       "body": {
         "v1": "Prima della gara con {opponent} lo stadio si è fermato per ricordare una figura storica della tifoseria. In curva nessun coro per un minuto, poi un lungo applauso.",
-        "v2": "I gruppi del {club} hanno esposto un telo e osservato il silenzio. Anche gli ospiti hanno aderito e il minuto è stato rispettato da tutto lo stadio."
+        "v2": "I gruppi {club, del} hanno esposto un telo e osservato il silenzio. Anche gli ospiti hanno aderito e il minuto è stato rispettato da tutto lo stadio."
       }
     },
     "group-anniversary": {
@@ -9353,27 +9353,27 @@
     "choreo-talk": {
       "title": {
         "v1": "Si parla della scenografia in curva",
-        "v2": "La curva del {club} e il suo colpo d'occhio"
+        "v2": "La curva {club, del} e il suo colpo d'occhio"
       },
       "body": {
         "v1": "In città si commenta quel che si è visto in curva prima della gara con {opponent}. I gruppi non rilasciano dichiarazioni.",
-        "v2": "Tra i tifosi del {club} si discute della scenografia allestita in curva. Nessun commento ufficiale da parte dei gruppi."
+        "v2": "Tra i tifosi {club, del} si discute della scenografia allestita in curva. Nessun commento ufficiale da parte dei gruppi."
       }
     },
     "choreo-city-talk": {
       "title": {
         "v1": "Coreografie e tifo: se ne parla in città",
-        "v2": "Il lavoro dei gruppi del {club} tra i commenti della settimana"
+        "v2": "Il lavoro dei gruppi {club, del} tra i commenti della settimana"
       },
       "body": {
         "v1": "Dopo la gara con {opponent} il tifo organizzato torna tra gli argomenti della settimana. In sede i gruppi guardano già alla prossima occasione.",
-        "v2": "Tra bar e social si parla di quel che i gruppi del {club} portano allo stadio. Il lavoro dietro le quinte, di solito, passa inosservato."
+        "v2": "Tra bar e social si parla di quel che i gruppi {club, del} portano allo stadio. Il lavoro dietro le quinte, di solito, passa inosservato."
       }
     },
     "choreo-prep": {
       "title": {
         "v1": "Si lavora in curva per {club}-{opponent}",
-        "v2": "Aria di preparativi tra i gruppi del {club}"
+        "v2": "Aria di preparativi tra i gruppi {club, del}"
       },
       "body": {
         "v1": "In vista della gara con {opponent} i gruppi si preparano a modo loro. Dalla curva, per ora, non filtra nulla.",
@@ -9382,12 +9382,12 @@
     },
     "away-day-talk": {
       "title": {
-        "v1": "Trasferta a {opponent}: la giornata del seguito del {club}",
-        "v2": "Tifosi del {club} in viaggio verso {opponent}"
+        "v1": "Trasferta contro {opponent, il}: la giornata del seguito {club, del}",
+        "v2": "Tifosi {club, del} in viaggio verso {opponent}"
       },
       "body": {
-        "v1": "La trasferta a {opponent} occupa le conversazioni del tifo: viaggio, orari e partita. Chi va, va con il suo gruppo.",
-        "v2": "Giornata fuori casa per il {club}. Tra chi segue la squadra si parla di organizzazione e di cosa aspettarsi da {opponent}."
+        "v1": "La trasferta contro {opponent, il} occupa le conversazioni del tifo: viaggio, orari e partita. Chi va, va con il suo gruppo.",
+        "v2": "Giornata fuori casa per {club, il}. Tra chi segue la squadra si parla di organizzazione e di cosa aspettarsi {opponent, dal}."
       }
     },
     "curve-relations": {
@@ -9397,47 +9397,47 @@
       },
       "body": {
         "v1": "Nelle sedi dei gruppi si parla dei rapporti con le altre tifoserie, tra vecchie amicizie e vecchie rivalità.",
-        "v2": "Il clima tra le curve cambia con le stagioni. Per i gruppi del {club}, ogni gara riapre un discorso con la storia."
+        "v2": "Il clima tra le curve cambia con le stagioni. Per i gruppi {club, del}, ogni gara riapre un discorso con la storia."
       }
     },
     "away-win-talk": {
       "title": {
-        "v1": "Il ritorno da {opponent}: i tifosi commentano la giornata",
-        "v2": "Dopo la vittoria fuori casa, il seguito del {club} racconta la trasferta"
+        "v1": "Il ritorno {opponent, dal}: i tifosi commentano la giornata",
+        "v2": "Dopo la vittoria fuori casa, il seguito {club, del} racconta la trasferta"
       },
       "body": {
-        "v1": "Dopo il successo a {opponent} si commenta la giornata tra i tifosi del {club}: il viaggio, la partita, il ritorno.",
-        "v2": "La vittoria a {opponent} anima i commenti. In curva si ricorda la trasferta come una di quelle che contano."
+        "v1": "Dopo il successo sul campo {opponent, del} si commenta la giornata tra i tifosi {club, del}: il viaggio, la partita, il ritorno.",
+        "v2": "La vittoria sul campo {opponent, del} anima i commenti. In curva si ricorda la trasferta come una di quelle che contano."
       }
     },
     "away-logistics": {
       "title": {
-        "v1": "Trasferta a {opponent}: una giornata da organizzare",
-        "v2": "Orari e mezzi per il seguito del {club}"
+        "v1": "Trasferta contro {opponent, il}: una giornata da organizzare",
+        "v2": "Orari e mezzi per il seguito {club, del}"
       },
       "body": {
-        "v1": "Il {club} gioca a {opponent}. Per chi segue la squadra fuori casa è una giornata di impegni e orari da incastrare.",
-        "v2": "Chi va in trasferta a {opponent} deve organizzarsi: lavoro, mezzi, ritrovi. Il gruppo coordina chi parte."
+        "v1": "{club, il_cap} gioca sul campo {opponent, del}. Per chi segue la squadra fuori casa è una giornata di impegni e orari da incastrare.",
+        "v2": "Chi va in trasferta contro {opponent, il} deve organizzarsi: lavoro, mezzi, ritrovi. Il gruppo coordina chi parte."
       }
     },
     "away-day-preview": {
       "title": {
-        "v1": "Trasferta a {opponent}: la giornata dei tifosi",
-        "v2": "Verso {opponent}, il seguito del {club} si mette in marcia"
+        "v1": "Trasferta contro {opponent, il}: la giornata dei tifosi",
+        "v2": "Verso {opponent}, il seguito {club, del} si mette in marcia"
       },
       "body": {
-        "v1": "Per chi segue il {club} a {opponent} la giornata comincia presto. Si parla di organizzazione, ritrovi e orari.",
+        "v1": "Per chi segue {club, il} sul campo {opponent, del} la giornata comincia presto. Si parla di organizzazione, ritrovi e orari.",
         "v2": "Al ritrovo si discute del viaggio verso {opponent}. Ognuno ha la sua versione su quando partire."
       }
     },
     "away-rules-talk": {
       "title": {
-        "v1": "Trasferta a {opponent}: si attendono le disposizioni",
+        "v1": "Trasferta contro {opponent, il}: si attendono le disposizioni",
         "v2": "Biglietti e orari per {opponent}, i gruppi chiedono chiarezza"
       },
       "body": {
-        "v1": "In vista della gara con {opponent} i gruppi del {club} attendono le disposizioni della questura. Si chiede chiarezza su biglietti e orari.",
-        "v2": "Per la trasferta a {opponent} si aspettano indicazioni dalle autorità. Fino ad allora, nei gruppi, si fanno ipotesi."
+        "v1": "In vista della gara con {opponent} i gruppi {club, del} attendono le disposizioni della questura. Si chiede chiarezza su biglietti e orari.",
+        "v2": "Per la trasferta contro {opponent, il} si aspettano indicazioni dalle autorità. Fino ad allora, nei gruppi, si fanno ipotesi."
       }
     },
     "weather-cold": {

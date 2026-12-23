@@ -11,6 +11,7 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import it from './it.json';
 import en from './en.json';
+import { ARTICLE_FORMATS, withArticle } from './articles';
 
 export const LANGUAGES = ['it', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -21,7 +22,10 @@ export const resources = {
   en: { translation: en },
 } as const;
 
-/** `gender` formatter: picks the option named by the value ('m' / 'f'), default 'm'. */
+/**
+ * `gender` formatter: picks the option named by the value ('m' / 'f'), default 'm'.
+ * Article formatters ({club, del}): see articles.ts.
+ */
 export function registerFormatters(instance: typeof i18next): void {
   instance.services.formatter?.add(
     'gender',
@@ -30,6 +34,9 @@ export function registerFormatters(instance: typeof i18next): void {
       return String(pick);
     },
   );
+  for (const format of ARTICLE_FORMATS) {
+    instance.services.formatter?.add(format, (value: unknown) => withArticle(String(value), format));
+  }
 }
 
 export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<typeof i18next> {

@@ -3,6 +3,7 @@
   {
    "id": "atalanda",
    "name": "SS Atalanda",
+   "article": "la",
    "city": "Bergamo",
    "region": "Lombardia",
    "area": "Nord",
@@ -19,6 +20,7 @@
   {
    "id": "bolognia",
    "name": "US Bolognia",
+   "article": "l'",
    "city": "Bologna",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -34,6 +36,7 @@
   {
    "id": "calliari",
    "name": "FC Calliari",
+   "article": "l'",
    "city": "Cagliari",
    "region": "Sardegna",
    "area": "Isole",
@@ -49,6 +52,7 @@
   {
    "id": "comasca",
    "name": "SC Comasca",
+   "article": "la",
    "city": "Como",
    "region": "Lombardia",
    "area": "Nord",
@@ -64,6 +68,7 @@
   {
    "id": "cremonenze",
    "name": "FC Cremonenze",
+   "article": "l'",
    "city": "Cremona",
    "region": "Lombardia",
    "area": "Nord",
@@ -79,6 +84,7 @@
   {
    "id": "fiorentia",
    "name": "Fiorentia Calcio",
+   "article": "la",
    "city": "Firenze",
    "region": "Toscana",
    "area": "Centro",
@@ -95,6 +101,7 @@
   {
    "id": "genuense",
    "name": "AC Genuense",
+   "article": "l'",
    "city": "Genova",
    "region": "Liguria",
    "area": "Nord",
@@ -110,6 +117,7 @@
   {
    "id": "ellas-verona",
    "name": "SS Ellas Verona",
+   "article": "la",
    "city": "Verona",
    "region": "Veneto",
    "area": "Nord",
@@ -125,6 +133,7 @@
   {
    "id": "intra-milano",
    "name": "AC Intra Milano",
+   "article": "l'",
    "city": "Milano",
    "region": "Lombardia",
    "area": "Nord",
@@ -140,6 +149,7 @@
   {
    "id": "iuventas",
    "name": "US Iuventas",
+   "article": "l'",
    "city": "Torino",
    "region": "Piemonte",
    "area": "Nord",
@@ -155,6 +165,7 @@
   {
    "id": "lazium",
    "name": "AC Lazium",
+   "article": "l'",
    "city": "Roma",
    "region": "Lazio",
    "area": "Centro",
@@ -170,6 +181,7 @@
   {
    "id": "leccese",
    "name": "FC Leccese",
+   "article": "l'",
    "city": "Lecce",
    "region": "Puglia",
    "area": "Sud",
@@ -185,6 +197,7 @@
   {
    "id": "milano-rossonera",
    "name": "FC Milano Rossonera",
+   "article": "l'",
    "city": "Milano",
    "region": "Lombardia",
    "area": "Nord",
@@ -200,6 +213,7 @@
   {
    "id": "neapolis",
    "name": "AC Neapolis",
+   "article": "l'",
    "city": "Napoli",
    "region": "Campania",
    "area": "Sud",
@@ -215,6 +229,7 @@
   {
    "id": "parmense",
    "name": "US Parmense",
+   "article": "l'",
    "city": "Parma",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -230,6 +245,7 @@
   {
    "id": "pisana",
    "name": "Pisana Calcio",
+   "article": "la",
    "city": "Pisa",
    "region": "Toscana",
    "area": "Centro",
@@ -245,6 +261,7 @@
   {
    "id": "romula",
    "name": "SC Romula",
+   "article": "la",
    "city": "Roma",
    "region": "Lazio",
    "area": "Centro",
@@ -260,6 +277,7 @@
   {
    "id": "sassolo",
    "name": "AC Sassolo",
+   "article": "l'",
    "city": "Sassuolo",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -275,6 +293,7 @@
   {
    "id": "taurino",
    "name": "SS Taurino",
+   "article": "la",
    "city": "Torino",
    "region": "Piemonte",
    "area": "Nord",
@@ -290,6 +309,7 @@
   {
    "id": "udinesa",
    "name": "AS Udinesa",
+   "article": "l'",
    "city": "Udine",
    "region": "Friuli-Venezia Giulia",
    "area": "Nord",
@@ -305,6 +325,7 @@
   {
    "id": "avellina",
    "name": "US Avellina",
+   "article": "l'",
    "city": "Avellino",
    "region": "Campania",
    "area": "Sud",
@@ -320,6 +341,7 @@
   {
    "id": "barri",
    "name": "SC Barri",
+   "article": "la",
    "city": "Bari",
    "region": "Puglia",
    "area": "Sud",
@@ -335,6 +357,7 @@
   {
    "id": "catanzara",
    "name": "AC Catanzara",
+   "article": "l'",
    "city": "Catanzaro",
    "region": "Calabria",
    "area": "Sud",
@@ -350,6 +373,7 @@
   {
    "id": "cesenate",
    "name": "US Cesenate",
+   "article": "l'",
    "city": "Cesena",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -365,6 +389,7 @@
   {
    "id": "virtus-entellia",
    "name": "Virtus Entellia",
+   "article": "la",
    "city": "Chiavari",
    "region": "Liguria",
    "area": "Nord",
@@ -380,6 +405,7 @@
   {
    "id": "empolia",
    "name": "FC Empolia",
+   "article": "l'",
    "city": "Empoli",
    "region": "Toscana",
    "area": "Centro",
@@ -395,6 +421,7 @@
   {
    "id": "frusinate",
    "name": "SS Frusinate",
+   "article": "la",
    "city": "Frosinone",
    "region": "Lazio",
    "area": "Centro",
@@ -410,6 +437,7 @@
   {
    "id": "iuve-stabiae",
    "name": "Iuve Stabiae",
+   "article": "la",
    "city": "Castellammare di Stabia",
    "region": "Campania",
    "area": "Sud",
@@ -425,6 +453,7 @@
   {
    "id": "mantovana",
    "name": "AC Mantovana",
+   "article": "l'",
    "city": "Mantova",
    "region": "Lombardia",
    "area": "Nord",
@@ -440,6 +469,7 @@
   {
    "id": "modenese",
    "name": "US Modenese",
+   "article": "l'",
    "city": "Modena",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -455,6 +485,7 @@
   {
    "id": "monzese",
    "name": "SC Monzese",
+   "article": "la",
    "city": "Monza",
    "region": "Lombardia",
    "area": "Nord",
@@ -470,6 +501,7 @@
   {
    "id": "patavium",
    "name": "Patavium Calcio",
+   "article": "il",
    "city": "Padova",
    "region": "Veneto",
    "area": "Nord",
@@ -485,6 +517,7 @@
   {
    "id": "panormo",
    "name": "FC Panormo",
+   "article": "l'",
    "city": "Palermo",
    "region": "Sicilia",
    "area": "Isole",
@@ -500,6 +533,7 @@
   {
    "id": "pescarese",
    "name": "AC Pescarese",
+   "article": "l'",
    "city": "Pescara",
    "region": "Abruzzo",
    "area": "Sud",
@@ -515,6 +549,7 @@
   {
    "id": "reggiano",
    "name": "SS Reggiano",
+   "article": "la",
    "city": "Reggio nell'Emilia",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -530,6 +565,7 @@
   {
    "id": "sampdorina",
    "name": "US Sampdorina",
+   "article": "l'",
    "city": "Genova",
    "region": "Liguria",
    "area": "Nord",
@@ -545,6 +581,7 @@
   {
    "id": "spetia",
    "name": "AS Spetia",
+   "article": "l'",
    "city": "La Spezia",
    "region": "Liguria",
    "area": "Nord",
@@ -560,6 +597,7 @@
   {
    "id": "alpenland-bolzano",
    "name": "Alpenland Bolzano",
+   "article": "l'",
    "city": "Bolzano",
    "region": "Trentino-Alto Adige",
    "area": "Nord",
@@ -575,6 +613,7 @@
   {
    "id": "venetia",
    "name": "AC Venetia",
+   "article": "l'",
    "city": "Venezia",
    "region": "Veneto",
    "area": "Nord",
@@ -590,6 +629,7 @@
   {
    "id": "carrarina",
    "name": "US Carrarina",
+   "article": "l'",
    "city": "Carrara",
    "region": "Toscana",
    "area": "Centro",
@@ -605,6 +645,7 @@
   {
    "id": "citadella",
    "name": "AC Citadella",
+   "article": "l'",
    "city": "Cittadella",
    "region": "Veneto",
    "area": "Nord",
@@ -620,6 +661,7 @@
   {
    "id": "tridentina",
    "name": "US Tridentina",
+   "article": "l'",
    "city": "Trento",
    "region": "Trentino-Alto Adige",
    "area": "Nord",
@@ -635,6 +677,7 @@
   {
    "id": "lecchese",
    "name": "FC Lecchese",
+   "article": "l'",
    "city": "Lecco",
    "region": "Lombardia",
    "area": "Nord",
@@ -650,6 +693,7 @@
   {
    "id": "novarese",
    "name": "SS Novarese",
+   "article": "la",
    "city": "Novara",
    "region": "Piemonte",
    "area": "Nord",
@@ -665,6 +709,7 @@
   {
    "id": "lumezzana",
    "name": "SC Lumezzana",
+   "article": "la",
    "city": "Lumezzane",
    "region": "Lombardia",
    "area": "Nord",
@@ -680,6 +725,7 @@
   {
    "id": "clodia-chioggia",
    "name": "Clodia Chioggia",
+   "article": "la",
    "city": "Chioggia",
    "region": "Veneto",
    "area": "Nord",
@@ -695,6 +741,7 @@
   {
    "id": "vicentia",
    "name": "AC Vicentia",
+   "article": "l'",
    "city": "Vicenza",
    "region": "Veneto",
    "area": "Nord",
@@ -710,6 +757,7 @@
   {
    "id": "renatese",
    "name": "US Renatese",
+   "article": "l'",
    "city": "Meda",
    "region": "Lombardia",
    "area": "Nord",
@@ -725,6 +773,7 @@
   {
    "id": "pro-vercellese",
    "name": "FC Pro Vercellese",
+   "article": "l'",
    "city": "Vercelli",
    "region": "Piemonte",
    "area": "Nord",
@@ -740,6 +789,7 @@
   {
    "id": "pro-patriae",
    "name": "SS Pro Patriae",
+   "article": "la",
    "city": "Busto Arsizio",
    "region": "Lombardia",
    "area": "Nord",
@@ -755,6 +805,7 @@
   {
    "id": "pergolese",
    "name": "Pergolese Calcio",
+   "article": "la",
    "city": "Crema",
    "region": "Lombardia",
    "area": "Nord",
@@ -770,6 +821,7 @@
   {
    "id": "alcyone-milano",
    "name": "SC Alcyone Milano",
+   "article": "la",
    "city": "Milano",
    "region": "Lombardia",
    "area": "Nord",
@@ -785,6 +837,7 @@
   {
    "id": "virtus-veronese",
    "name": "Virtus Veronese",
+   "article": "la",
    "city": "Verona",
    "region": "Veneto",
    "area": "Nord",
@@ -800,6 +853,7 @@
   {
    "id": "arzignana",
    "name": "US Arzignana",
+   "article": "l'",
    "city": "Arzignano",
    "region": "Veneto",
    "area": "Nord",
@@ -815,6 +869,7 @@
   {
    "id": "feralpina-salo",
    "name": "FC Feralpina Salò",
+   "article": "l'",
    "city": "Salò",
    "region": "Lombardia",
    "area": "Nord",
@@ -830,6 +885,7 @@
   {
    "id": "albinoleffa",
    "name": "AC Albinoleffa",
+   "article": "l'",
    "city": "Albino",
    "region": "Lombardia",
    "area": "Nord",
@@ -845,6 +901,7 @@
   {
    "id": "giana-erminia",
    "name": "SS Giana Erminia",
+   "article": "la",
    "city": "Gorgonzola",
    "region": "Lombardia",
    "area": "Nord",
@@ -860,6 +917,7 @@
   {
    "id": "triestinia",
    "name": "US Triestinia",
+   "article": "l'",
    "city": "Trieste",
    "region": "Friuli-Venezia Giulia",
    "area": "Nord",
@@ -875,6 +933,7 @@
   {
    "id": "dolomiti-bellunese",
    "name": "FC Dolomiti Bellunese",
+   "article": "l'",
    "city": "Belluno",
    "region": "Veneto",
    "area": "Nord",
@@ -890,6 +949,7 @@
   {
    "id": "brixiano",
    "name": "Brixiano Calcio",
+   "article": "il",
    "city": "Brescia",
    "region": "Lombardia",
    "area": "Nord",
@@ -905,6 +965,7 @@
   {
    "id": "ascolana",
    "name": "SS Ascolana",
+   "article": "la",
    "city": "Ascoli Piceno",
    "region": "Marche",
    "area": "Centro",
@@ -920,6 +981,7 @@
   {
    "id": "aretina",
    "name": "FC Aretina",
+   "article": "l'",
    "city": "Arezzo",
    "region": "Toscana",
    "area": "Centro",
@@ -935,6 +997,7 @@
   {
    "id": "eugubina",
    "name": "US Eugubina",
+   "article": "l'",
    "city": "Gubbio",
    "region": "Umbria",
    "area": "Centro",
@@ -950,6 +1013,7 @@
   {
    "id": "perusia",
    "name": "AC Perusia",
+   "article": "l'",
    "city": "Perugia",
    "region": "Umbria",
    "area": "Centro",
@@ -965,6 +1029,7 @@
   {
    "id": "pontederese",
    "name": "SC Pontederese",
+   "article": "la",
    "city": "Pontedera",
    "region": "Toscana",
    "area": "Centro",
@@ -980,6 +1045,7 @@
   {
    "id": "livornese",
    "name": "SS Livornese",
+   "article": "la",
    "city": "Livorno",
    "region": "Toscana",
    "area": "Centro",
@@ -995,6 +1061,7 @@
   {
    "id": "pianigiana",
    "name": "Pianigiana Calcio",
+   "article": "la",
    "city": "Piancastagnaio",
    "region": "Toscana",
    "area": "Centro",
@@ -1010,6 +1077,7 @@
   {
    "id": "vis-pisauro",
    "name": "Vis Pisauro",
+   "article": "la",
    "city": "Pesaro",
    "region": "Marche",
    "area": "Centro",
@@ -1025,6 +1093,7 @@
   {
    "id": "ternina",
    "name": "AC Ternina",
+   "article": "l'",
    "city": "Terni",
    "region": "Umbria",
    "area": "Centro",
@@ -1040,6 +1109,7 @@
   {
    "id": "carpense",
    "name": "FC Carpense",
+   "article": "l'",
    "city": "Carpi",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -1055,6 +1125,7 @@
   {
    "id": "forlivese",
    "name": "US Forlivese",
+   "article": "l'",
    "city": "Forlì",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -1070,6 +1141,7 @@
   {
    "id": "arimino",
    "name": "SS Arimino",
+   "article": "la",
    "city": "Rimini",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -1085,6 +1157,7 @@
   {
    "id": "ravennate",
    "name": "AC Ravennate",
+   "article": "l'",
    "city": "Ravenna",
    "region": "Emilia-Romagna",
    "area": "Nord",
@@ -1100,6 +1173,7 @@
   {
    "id": "sanbenedettina",
    "name": "FC Sanbenedettina",
+   "article": "l'",
    "city": "San Benedetto del Tronto",
    "region": "Marche",
    "area": "Centro",
@@ -1115,6 +1189,7 @@
   {
    "id": "pinetana",
    "name": "US Pinetana",
+   "article": "l'",
    "city": "Pineto",
    "region": "Abruzzo",
    "area": "Sud",
@@ -1130,6 +1205,7 @@
   {
    "id": "guidonia-montecelia",
    "name": "SC Guidonia Montecelia",
+   "article": "la",
    "city": "Guidonia Montecelio",
    "region": "Lazio",
    "area": "Centro",
@@ -1145,6 +1221,7 @@
   {
    "id": "lucchesa",
    "name": "AC Lucchesa",
+   "article": "l'",
    "city": "Lucca",
    "region": "Toscana",
    "area": "Centro",
@@ -1160,6 +1237,7 @@
   {
    "id": "pistoiana",
    "name": "SS Pistoiana",
+   "article": "la",
    "city": "Pistoia",
    "region": "Toscana",
    "area": "Centro",
@@ -1175,6 +1253,7 @@
   {
    "id": "senese",
    "name": "US Senese",
+   "article": "l'",
    "city": "Siena",
    "region": "Toscana",
    "area": "Centro",
@@ -1190,6 +1269,7 @@
   {
    "id": "anconitana",
    "name": "FC Anconitana",
+   "article": "l'",
    "city": "Ancona",
    "region": "Marche",
    "area": "Centro",
@@ -1205,6 +1285,7 @@
   {
    "id": "beneventana",
    "name": "SC Beneventana",
+   "article": "la",
    "city": "Benevento",
    "region": "Campania",
    "area": "Sud",
@@ -1220,6 +1301,7 @@
   {
    "id": "salerna",
    "name": "US Salerna",
+   "article": "l'",
    "city": "Salerno",
    "region": "Campania",
    "area": "Sud",
@@ -1235,6 +1317,7 @@
   {
    "id": "casertina",
    "name": "AC Casertina",
+   "article": "l'",
    "city": "Caserta",
    "region": "Campania",
    "area": "Sud",
@@ -1250,6 +1333,7 @@
   {
    "id": "cosentina",
    "name": "SS Cosentina",
+   "article": "la",
    "city": "Cosenza",
    "region": "Calabria",
    "area": "Sud",
@@ -1265,6 +1349,7 @@
   {
    "id": "crotoniate",
    "name": "FC Crotoniate",
+   "article": "l'",
    "city": "Crotone",
    "region": "Calabria",
    "area": "Sud",
@@ -1280,6 +1365,7 @@
   {
    "id": "foggiana",
    "name": "US Foggiana",
+   "article": "l'",
    "city": "Foggia",
    "region": "Puglia",
    "area": "Sud",
@@ -1295,6 +1381,7 @@
   {
    "id": "giulianese",
    "name": "AC Giulianese",
+   "article": "l'",
    "city": "Giugliano in Campania",
    "region": "Campania",
    "area": "Sud",
@@ -1310,6 +1397,7 @@
   {
    "id": "tarantina",
    "name": "SC Tarantina",
+   "article": "la",
    "city": "Taranto",
    "region": "Puglia",
    "area": "Sud",
@@ -1325,6 +1413,7 @@
   {
    "id": "monopolitana",
    "name": "FC Monopolitana",
+   "article": "l'",
    "city": "Monopoli",
    "region": "Puglia",
    "area": "Sud",
@@ -1340,6 +1429,7 @@
   {
    "id": "altamurana",
    "name": "US Altamurana",
+   "article": "l'",
    "city": "Altamura",
    "region": "Puglia",
    "area": "Sud",
@@ -1355,6 +1445,7 @@
   {
    "id": "cavense",
    "name": "SS Cavense",
+   "article": "la",
    "city": "Cava de' Tirreni",
    "region": "Campania",
    "area": "Sud",
@@ -1370,6 +1461,7 @@
   {
    "id": "catana",
    "name": "AC Catana",
+   "article": "l'",
    "city": "Catania",
    "region": "Sicilia",
    "area": "Isole",
@@ -1385,6 +1477,7 @@
   {
    "id": "drepana",
    "name": "FC Drepana",
+   "article": "l'",
    "city": "Trapani",
    "region": "Sicilia",
    "area": "Isole",
@@ -1400,6 +1493,7 @@
   {
    "id": "messana",
    "name": "US Messana",
+   "article": "l'",
    "city": "Messina",
    "region": "Sicilia",
    "area": "Isole",
@@ -1415,6 +1509,7 @@
   {
    "id": "picernese",
    "name": "SC Picernese",
+   "article": "la",
    "city": "Picerno",
    "region": "Basilicata",
    "area": "Sud",
@@ -1430,6 +1525,7 @@
   {
    "id": "potentina",
    "name": "AC Potentina",
+   "article": "l'",
    "city": "Potenza",
    "region": "Basilicata",
    "area": "Sud",
@@ -1445,6 +1541,7 @@
   {
    "id": "surrentina",
    "name": "FC Surrentina",
+   "article": "l'",
    "city": "Sorrento",
    "region": "Campania",
    "area": "Sud",
@@ -1460,6 +1557,7 @@
   {
    "id": "cerignolana",
    "name": "SS Cerignolana",
+   "article": "la",
    "city": "Cerignola",
    "region": "Puglia",
    "area": "Sud",
@@ -1475,6 +1573,7 @@
   {
    "id": "casaranese",
    "name": "US Casaranese",
+   "article": "l'",
    "city": "Casarano",
    "region": "Puglia",
    "area": "Sud",
@@ -1490,6 +1589,7 @@
   {
    "id": "turres",
    "name": "AC Turres",
+   "article": "l'",
    "city": "Sassari",
    "region": "Sardegna",
    "area": "Isole",

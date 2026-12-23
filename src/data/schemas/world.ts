@@ -191,6 +191,8 @@ export const clubDefSchema = z.object({
    * matches between tiers work: typical AH 60-94, BH 45-67, CH 30-55.
    */
   strength: z.number().int().min(1).max(100),
+  /** Italian article the full name takes in running text ("l'AC ...", "la SS ..."). */
+  article: z.enum(['il', 'lo', 'la', "l'"]),
   /** Optional proper-noun nickname (data, not i18n). */
   nickname: z.string().min(1).max(60).optional(),
 });
