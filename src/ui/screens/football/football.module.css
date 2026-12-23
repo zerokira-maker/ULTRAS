@@ -152,6 +152,7 @@
 
 .matchRowFollowed {
   background: color-mix(in srgb, var(--accent) 22%, transparent);
+  font-weight: 700;
 }
 
 .home {

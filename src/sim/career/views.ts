@@ -24,7 +24,7 @@ import { allMatches } from '@/sim/football/state';
 import { groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { GroupStats, Headquarters } from '@/sim/group/types';
 import type { NewsItem } from '@/sim/media/news';
-import { fullName, getMember, getProtagonist } from '@/sim/members/people';
+import { fullName, getMember, getProtagonist, isInjured } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
@@ -90,7 +90,8 @@ export function getProtagonistView(world: World, data: GameData): ProtagonistVie
     age: p.age,
     residence: p.residence,
     attributes: p.attributes,
-    status: p.status,
+    // injuryUntil stays in the save after recovery: only a running injury is shown.
+    status: { ...p.status, injuryUntil: isInjured(p, world.date) ? p.status.injuryUntil : null },
     job: p.job,
     personalMoney: p.personalMoney,
     personalLife: p.personalLife,

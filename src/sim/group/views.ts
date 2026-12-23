@@ -363,7 +363,7 @@ export function getMemberProfile(world: World, data: GameData, memberId: string)
     faction: m.factionId && world.factions[m.factionId] ? { id: m.factionId, kind: world.factions[m.factionId]!.kind } : null,
     hidden,
     relations,
-    injuredUntil: m.status.injuryUntil,
+    injuredUntil: isInjured(m, world.date) ? m.status.injuryUntil : null,
     suspendedDays: Math.max(0, (world.flags[SUSPENDED_FLAG_PREFIX + memberId] ?? 0) - toDayNumber(world.date)),
     actions: { discipline, appointable, removable },
     permissions: perms,

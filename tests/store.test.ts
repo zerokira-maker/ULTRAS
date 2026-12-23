@@ -35,6 +35,30 @@ describe('game store (zustand) over the sim service', () => {
   });
 });
 
+describe('game store: reading a message', () => {
+  // A busy game drops Continue presses and greys the button out: reading must not do that.
+  it('marks it read without making the game busy', async () => {
+    const service = createSimService({
+      loadData: realData,
+      store: new SaveStore(new UltrasDb('store-test-read')),
+    });
+    const store = createGameStore(() => service);
+    const { actions } = store.getState();
+    await actions.newGame(4);
+    const id = store.getState().snapshot!.inbox[0]!.id;
+
+    let wentBusy = false;
+    const unsubscribe = store.subscribe((s) => {
+      if (s.busy) wentBusy = true;
+    });
+    await actions.markRead(id);
+    unsubscribe();
+
+    expect(store.getState().snapshot?.inbox.find((m) => m.id === id)?.read).toBe(true);
+    expect(wentBusy).toBe(false);
+  });
+});
+
 describe('game store: saves and data errors', () => {
   it('lists, deletes, exports and imports saves; maps data validation errors', async () => {
     const service = createSimService({

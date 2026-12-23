@@ -22,7 +22,7 @@ effort: medium
 **Testi → `ultras-content`**
 - Eventi e notizie legati a economia, meteo e misure politiche.
 
-Se emerge un problema di struttura, fermati e proponi all'utente di affidarlo a `ultras-dev-opus`.
+Se emerge un problema di struttura, fermati e proponi all'utente di affidarlo a `ultras-dev-sonnet`.
 
 Segui la procedura della sez. 28.3 di CLAUDE.md (punto 4 non necessario).
 

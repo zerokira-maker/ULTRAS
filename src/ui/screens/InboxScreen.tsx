@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -6,6 +6,7 @@ import { FocusButton } from '../components/FocusButton';
 import { formatCurrency, formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel } from './InboxActions';
 import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
+import { messageToRead } from './inbox/logic';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 
@@ -25,14 +26,35 @@ export function InboxScreen() {
     uiStore.setState({ openMessageId: null });
   }, [requested]);
 
-  // Open on the newest unread message (or the newest one).
+  // Open on the message waiting to be read (or the newest one).
   useEffect(() => {
     if (selectedId === null && inbox.length > 0) {
-      setSelectedId((inbox.find((m) => !m.read) ?? inbox[0])?.id ?? null);
+      setSelectedId(messageToRead(inbox, blockedBy) ?? inbox[0]?.id ?? null);
     }
-  }, [inbox, selectedId]);
+  }, [inbox, blockedBy, selectedId]);
+
+  // After a Continue move to what is waiting; with nothing new the selection stays.
+  const lastContinue = useGameStore((s) => s.lastContinue);
+  const seenContinue = useRef(lastContinue);
+  useEffect(() => {
+    if (seenContinue.current === lastContinue) return;
+    seenContinue.current = lastContinue;
+    const waiting = messageToRead(inbox, blockedBy);
+    if (waiting !== null) setSelectedId(waiting);
+  }, [lastContinue, inbox, blockedBy]);
 
   const selected = inbox.find((m) => m.id === selectedId) ?? null;
+
+  const listRef = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+  }, [selectedId]);
+
+  // A message on screen is a read one, however it got there (row, default, Home, Continue).
+  const unreadSelectedId = selected && !selected.read ? selected.id : null;
+  useEffect(() => {
+    if (unreadSelectedId !== null) void actions.markRead(unreadSelectedId);
+  }, [unreadSelectedId, actions]);
 
   return (
     <section className={styles.screen} aria-labelledby="inbox-title">
@@ -41,7 +63,7 @@ export function InboxScreen() {
         <p className={styles.dim}>{t('inbox.empty')}</p>
       ) : (
         <div className={styles.split}>
-          <ul className={styles.list}>
+          <ul ref={listRef} className={`${styles.list} ${styles.msgList}`}>
             {inbox.map((m) => (
               <li key={m.id}>
                 <FocusButton
@@ -89,14 +111,6 @@ export function InboxScreen() {
                 {(selected.titleKey === PROPOSAL_TITLE_KEY || selected.titleKey === SPLIT_OFFER_TITLE_KEY) && (
                   <OfferPanel message={selected} />
                 )}
-                <div className={styles.actions}>
-                  <FocusButton
-                    disabled={selected.read}
-                    onPress={() => void actions.dispatch({ type: 'markMessageRead', messageId: selected.id })}
-                  >
-                    {t('inbox.markRead')}
-                  </FocusButton>
-                </div>
               </>
             ) : (
               <p className={styles.dim}>{t('inbox.select')}</p>

@@ -28,6 +28,8 @@ export interface GameActions {
   continueGame(): Promise<void>;
   /** Sends a Command (see src/core/commands.ts). */
   dispatch(command: unknown): Promise<CommandResult>;
+  /** Marks an inbox message as read in the background: never busy, never an error banner. */
+  markRead(messageId: string): Promise<void>;
   refresh(): Promise<void>;
   save(slotId?: string, name?: string): Promise<SaveSlotMeta | null>;
   load(slotId: string): Promise<void>;
@@ -111,6 +113,16 @@ export function createGameStore(getClient: () => SimWorkerApi) {
           set({ snapshot: res.snapshot });
           if (!res.result.ok) set({ errorKey: res.result.errorKey });
           return res.result;
+        },
+        async markRead(messageId) {
+          // Outside run(): the worker answers calls in order, so a Continue pressed
+          // meanwhile is still handled after this one.
+          try {
+            const res = await getClient().dispatch({ type: 'markMessageRead', messageId });
+            set({ snapshot: res.snapshot });
+          } catch {
+            // Nothing to tell: the message just stays unread.
+          }
         },
         async refresh() {
           const snapshot = await run((c) => c.getSnapshot());

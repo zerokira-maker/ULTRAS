@@ -17,7 +17,7 @@ effort: medium
 - Rifinitura visiva dell'interfaccia (sez. 26, "dopo l'MVP").
 - Misura dei frame su un profilo di hardware modesto.
 
-Se le prestazioni non si raggiungono senza cambiare la struttura, fermati e proponi all'utente di affidare quella parte a `ultras-dev-opus`.
+Se le prestazioni non si raggiungono senza cambiare la struttura, fermati e proponi all'utente di affidare quella parte a `ultras-dev-sonnet`.
 
 Segui la procedura della sez. 28.3 di CLAUDE.md (punto 4 non necessario).
 

@@ -254,7 +254,6 @@
     "title": "Inbox",
     "empty": "Nessun messaggio.",
     "select": "Seleziona un messaggio.",
-    "markRead": "Segna come letto",
     "unreadLabel": "Non letto",
     "readLabel": "Letto",
     "important": "Importante",

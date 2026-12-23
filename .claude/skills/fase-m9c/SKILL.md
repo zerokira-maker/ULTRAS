@@ -1,9 +1,9 @@
 ---
 name: fase-m9c
-description: Avvia la fase M9c di ULTRAS (bilanciamento). Dopo l'MVP. Pianificazione e analisi su Opus.
+description: Avvia la fase M9c di ULTRAS (bilanciamento). Dopo l'MVP. Interamente su Sonnet.
 disable-model-invocation: true
 argument-hint: "[note facoltative]"
-model: opus
+model: sonnet
 effort: medium
 ---
 
@@ -15,11 +15,11 @@ effort: medium
 **Carico → `ultras-dev-sonnet`**
 - Script di simulazione automatica su 20 stagioni con strategie diverse (prudente, aggressiva, politicizzata, apolitica) e report statistico.
 
-**Struttura → `ultras-dev-opus`**
+**Struttura → `ultras-dev-sonnet`**
 - Analisi dei report: strategie dominanti, conseguenze troppo deboli o troppo forti, tempi di carriera, simmetria dell'orientamento politico.
 - Tuning dei file in `/src/data/balance/` con le motivazioni annotate.
 
-Le modifiche si limitano a `/src/data/balance/`, salvo correzioni di bug approvate dall'utente. Ordine inverso rispetto alle altre fasi: prima Sonnet produce i dati, poi Opus li analizza.
+Le modifiche si limitano a `/src/data/balance/`, salvo correzioni di bug approvate dall'utente. Ordine inverso rispetto alle altre fasi: prima si producono i dati, poi si analizzano.
 
 Segui la procedura della sez. 28.3 di CLAUDE.md.
 

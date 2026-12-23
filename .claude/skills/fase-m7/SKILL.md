@@ -1,9 +1,9 @@
 ---
 name: fase-m7
-description: Avvia la fase M7 di ULTRAS (curva, tifoserie, società, media completi). Dopo l'MVP. Pianificazione su Opus.
+description: Avvia la fase M7 di ULTRAS (curva, tifoserie, società, media completi). Dopo l'MVP. Interamente su Sonnet.
 disable-model-invocation: true
 argument-hint: "[note facoltative]"
-model: opus
+model: sonnet
 effort: medium
 ---
 
@@ -12,7 +12,7 @@ effort: medium
 **Prerequisito aggiuntivo:** M6 completata.
 **Sezioni di CLAUDE.md da leggere:** 13, 14, 15, 19, 23.
 
-**Struttura → `ultras-dev-opus`**
+**Struttura → `ultras-dev-sonnet`**
 - Egemonia in curva, ruoli di portavoce e capo ultras.
 - Evoluzione dinamica dei rapporti tra tifoserie (anche per affinità politica), gemellaggi attivi.
 - Pressione sulla società con effetti limitati su esoneri e mercato; processi, informatori, perquisizioni.

@@ -661,6 +661,8 @@ interface GameEvent { id: string; conditions: Condition[]; weight: number; textK
 
 L'obiettivo immediato è un **MVP giocabile** al costo più basso possibile.
 
+> **Per ora (dal 2026-12-23): solo Sonnet 5.6.** Vale anche dove questa sezione, le sez. 28.2–28.5 o un comando di fase indicano Opus: anche la struttura va a `ultras-dev-sonnet`, e `ultras-dev-opus` non si usa.
+
 - **Priorità dell'MVP:** sistemi e **testi**. La grafica non è una priorità: interfaccia essenziale e leggibile (sez. 26), partita raccontata con cronaca testuale (sez. 16.2).
 - **Modelli:** solo **Opus** e **Sonnet**. Fable non si usa.
   - **Opus** per la **struttura**: architettura, modello dati, motori (eventi, carriera, partita, scontri), formule, pianificazione delle fasi strutturali.

@@ -19,7 +19,7 @@ effort: medium
 - Prestazioni: giorno simulato sotto i 200 ms, nessuna crescita di memoria su 20 stagioni.
 - Smoke test Playwright su tutte le piattaforme previste.
 
-Se serve un intervento di struttura per le prestazioni, fermati e proponi all'utente di affidarlo a `ultras-dev-opus`.
+Se serve un intervento di struttura per le prestazioni, fermati e proponi all'utente di affidarlo a `ultras-dev-sonnet`.
 
 Segui la procedura della sez. 28.3 di CLAUDE.md (punto 4 non necessario).
 

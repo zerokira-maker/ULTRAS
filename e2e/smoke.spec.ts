@@ -81,7 +81,7 @@ test('keyboard shortcuts: I opens inbox, Escape goes back, C continues', async (
   await expect(page.getByTestId('game-date')).not.toHaveText('mercoledì 1 luglio 2026');
 });
 
-test('inbox: mark as read; settings: language and interrupt toggle', async ({ page }) => {
+test('inbox: reading a message; settings: language and interrupt toggle', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Nuova partita' }).click();
   await page.getByTestId('club-list').getByRole('radio').first().click();
@@ -92,8 +92,7 @@ test('inbox: mark as read; settings: language and interrupt toggle', async ({ pa
   // Other messages may be newer than the report: select it explicitly.
   await page.getByRole('button', { name: /Resoconto di cassa 7\/2026/ }).click();
   await expect(page.getByRole('heading', { name: 'Resoconto di cassa 7/2026', level: 2 })).toBeVisible();
-  await page.getByRole('button', { name: 'Segna come letto' }).click();
-  await expect(page.getByRole('button', { name: 'Segna come letto' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Resoconto di cassa 7\/2026/ })).not.toContainText('Non letto');
 
   await page.getByRole('button', { name: 'Impostazioni' }).click();
   await page.getByRole('radio', { name: 'English' }).click();

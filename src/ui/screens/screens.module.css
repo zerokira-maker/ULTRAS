@@ -54,6 +54,13 @@
   align-items: start;
 }
 
+/* The inbox list scrolls on its own, so the open message does not move away. */
+.msgList {
+  max-height: calc(100dvh - 14rem); /* leaves the last row clear on match day, under the bar */
+  overflow-y: auto;
+  padding: 0.35rem; /* room for the focus outline */
+}
+
 .msgButton {
   flex-direction: column;
   align-items: flex-start;

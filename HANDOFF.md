@@ -20,14 +20,18 @@
 ### 0.2 Blocco 0 — configurazione (serve l'OK di David)
 `.claude/skills/fase-m7/SKILL.md` e `fase-m9c/SKILL.md` hanno `model: opus` e mandano la struttura a `ultras-dev-opus`; `fase-m8`, `m9a`, `m9b` propongono di usarlo. Portare tutto su Sonnet prima che David digiti `/fase-m7`.
 
+**Stato: Fatto** (non ancora committato): M7–M9c usano l'alias `sonnet` e mandano tutto a `ultras-dev-sonnet`; nota in CLAUDE.md 28.1.
+
 ### 0.3 Blocco 1 — bug e ritocchi piccoli
 
 | # | Richiesta di David | Puntatori | Stato |
 |---|---|---|---|
-| P12 | Profilo, «Infortunio»: la data di fine resta anche dopo che è passata. | `ProfileScreen.tsx:80` mostra la data se `injuryUntil` non è nullo; `isInjured` (`sim/members/people.ts:29`) confronta invece con la data di oggi. Controllare anche la scheda membro (`group/views.ts:366`) e il DASPO (`ProfileScreen.tsx:111`). | Da fare |
-| P3 | Dopo «Continua» ci si ritrova su un messaggio più in basso di quelli da leggere: deve andare sul **più vecchio non letto**. | `InboxScreen.tsx` conserva il messaggio selezionato; i nuovi entrano sopra. `continueGame` (`gameStore.ts:94`) non sposta la selezione. Una decisione che blocca ha la precedenza (già così). David dice «notizie»: confermare che intende l'inbox e non la schermata Notizie. | Da fare |
-| P2 | Togliere «Segna come letto»: cliccando il messaggio diventa letto (non più in grassetto). | `InboxScreen.tsx:92-99` (pulsante) e `onPress` della riga → `markMessageRead`. Vale anche per tastiera e controller. Chiedere: è letto anche il messaggio selezionato in automatico? Cercare in `e2e/` chi usa il pulsante; togliere le chiavi i18n inutili. | Da fare |
-| P8 | Nei risultati, la partita della propria squadra in **grassetto**. | `football/MatchRow.tsx` mette già `matchRowFollowed`, ma `football.module.css:153` colora solo lo sfondo. Verificare che il grassetto arrivi anche a `ClubLink` e che `ResultsScreen` usi `MatchRow`. | Da fare |
+| P12 | Profilo, «Infortunio»: la data di fine resta anche dopo che è passata. | `ProfileScreen.tsx:80` mostra la data se `injuryUntil` non è nullo; `isInjured` (`sim/members/people.ts:29`) confronta invece con la data di oggi. Controllare anche la scheda membro (`group/views.ts:366`) e il DASPO (`ProfileScreen.tsx:111`). | **Fatto** (non committato): le due viste passano la data solo se `isInjured`; salvataggi invariati. Il DASPO era già a posto (`expireDaspos` ogni giorno). Test: `tests/injuryDate.test.ts` |
+| P3 | Dopo «Continua» ci si ritrova su un messaggio più in basso di quelli da leggere: deve andare sul **più vecchio non letto**. | `InboxScreen.tsx` conserva il messaggio selezionato; i nuovi entrano sopra. `continueGame` (`gameStore.ts:94`) non sposta la selezione. Una decisione che blocca ha la precedenza (già così). David dice «notizie»: confermare che intende l'inbox e non la schermata Notizie. | **Fatto** (non committato): David conferma l'inbox. Si apre, e dopo «Continua» si sposta, sul non letto più vecchio (prima la decisione che blocca); l'elenco ha un suo scorrimento. Test: `tests/inboxSelection.test.ts`, `e2e/inboxOldest.spec.ts` |
+| P2 | Togliere «Segna come letto»: cliccando il messaggio diventa letto (non più in grassetto). | `InboxScreen.tsx:92-99` (pulsante) e `onPress` della riga → `markMessageRead`. Vale anche per tastiera e controller. Chiedere: è letto anche il messaggio selezionato in automatico? Cercare in `e2e/` chi usa il pulsante; togliere le chiavi i18n inutili. | **Fatto** (non committato): ogni messaggio mostrato diventa letto, anche quello aperto in automatico (scelta di David); pulsante e `inbox.markRead` tolti. La lettura passa da `markRead` (`gameStore.ts`), che non rende il gioco «occupato»: altrimenti un Continua premuto in quell'istante andava perso. Test: `e2e/inboxRead.spec.ts`, `tests/store.test.ts` |
+| P8 | Nei risultati, la partita della propria squadra in **grassetto**. | `football/MatchRow.tsx` mette già `matchRowFollowed`, ma `football.module.css:153` colora solo lo sfondo. Verificare che il grassetto arrivi anche a `ClubLink` e che `ResultsScreen` usi `MatchRow`. | **Fatto** (non committato): tutta la riga in grassetto nei Risultati; la Coppa resta com'è (lì il grassetto indica il vincitore). Test: `e2e/resultsBold.spec.ts` |
+
+**Blocco 1 chiuso:** typecheck, `eslint .`, Vitest 409/409, Playwright 24/24. Manca la nuova prova di David e il commit.
 
 ### 0.4 Blocco 2 — bug di simulazione
 
