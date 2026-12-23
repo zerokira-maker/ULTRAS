@@ -1510,7 +1510,7 @@
     "cardboard-sheets": {
       "title": "I cartoncini per il settore",
       "body": {
-        "v1": "Per la coreografia di domenica servono centinaia di cartoncini da distribuire in ordine ai posti. {supervisor} ti chiede di organizzare la distribuzione e di fare un controllo prima che aprano i cancelli. Scadenza: {due}.",
+        "v1": "Per la coreografia della prossima partita servono centinaia di cartoncini da distribuire in ordine ai posti. {supervisor} ti chiede di organizzare la distribuzione e di fare un controllo prima che aprano i cancelli. Scadenza: {due}.",
         "v2": "Il disegno è pronto, ma tutto dipende da chi mette il cartoncino giusto al posto giusto. {supervisor} vuole la mappa dei posti e le squadre di distribuzione entro il {due}."
       },
       "approach": {
@@ -1529,7 +1529,7 @@
     "second-megaphone": {
       "title": "Il secondo megafono",
       "body": {
-        "v1": "Domenica il lanciacori principale sarà assente per lavoro e {supervisor} ti affida il settore. Servono voce e tempi: dalla scaletta non si deve uscire per più di un coro. Si decide entro il {due}.",
+        "v1": "Alla prossima partita il lanciacori principale sarà assente per lavoro e {supervisor} ti affida il settore. Servono voce e tempi: dalla scaletta non si deve uscire per più di un coro. Si decide entro il {due}.",
         "v2": "Tocca a te guidare il settore per novanta minuti. {supervisor} ti passa la scaletta e il megafono: «Non cercare di fare il solista, canta con loro.» Risposta alla partita del {due}."
       },
       "approach": {
@@ -1700,7 +1700,7 @@
     "statement-after-incident": {
       "title": "Un comunicato in giornata",
       "body": {
-        "v1": "Dopo i fatti dell'ultima domenica, i giornali chiedono una posizione del gruppo. {supervisor} ti chiede di scrivere un comunicato entro il {due}: breve, senza accuse e senza ammissioni che non servono.",
+        "v1": "Dopo i fatti dell'ultima partita, i giornali chiedono una posizione del gruppo. {supervisor} ti chiede di scrivere un comunicato entro il {due}: breve, senza accuse e senza ammissioni che non servono.",
         "v2": "Il telefono squilla da stamattina e i cronisti vogliono una dichiarazione. {supervisor} lascia a te il testo: poche righe, entro il {due}, senza nomi e senza toni che possano essere usati contro il gruppo."
       },
       "approach": {
@@ -1832,7 +1832,7 @@
       "title": "Tenere un posto",
       "body": {
         "v1": "{supervisor} ti chiede di arrivare presto allo stadio per tenere un tratto di gradone al gruppo. Entro il {due}.",
-        "v2": "Domenica serve gente ai cancelli all'apertura: {supervisor} vuole qualcuno che occupi il tratto di gradone prima degli altri. Scadenza: {due}."
+        "v2": "Alla prossima partita serve gente ai cancelli all'apertura: {supervisor} vuole qualcuno che occupi il tratto di gradone prima degli altri. Scadenza: {due}."
       },
       "success": {
         "title": "Posto tenuto",
@@ -1931,13 +1931,13 @@
       },
       "title": "Un coro da imparare",
       "body": {
-        "v1": "Per domenica {supervisor} vuole che tu sappia un coro nuovo: parole e ritmo. Basta saperlo bene, non serve urlarlo. Entro il {due}.",
-        "v2": "In sede hanno cominciato a provare un coro che la curva non conosce. {supervisor} ti chiede di impararlo prima di domenica ({due})."
+        "v1": "Per la prossima partita {supervisor} vuole che tu sappia un coro nuovo: parole e ritmo. Basta saperlo bene, non serve urlarlo. Entro il {due}.",
+        "v2": "In sede hanno cominciato a provare un coro che la curva non conosce. {supervisor} ti chiede di impararlo prima della prossima partita ({due})."
       },
       "success": {
         "title": "Coro imparato",
         "body": {
-          "v1": "Domenica il coro viene fuori giusto e tu ci sei dentro. {supervisor} ti guarda, poi canta più forte.",
+          "v1": "Quando parte in curva, il coro viene fuori giusto e tu ci sei dentro. {supervisor} ti guarda, poi canta più forte.",
           "v2": "La prima volta ti viene bene. La seconda anche meglio: sei tra quelli che lo sanno."
         }
       },
@@ -2113,7 +2113,7 @@
       "success": {
         "title": "Tamburo a posto",
         "body": {
-          "v1": "Suona pieno, con un bel suono secco. Domenica il ritmo è più sicuro.",
+          "v1": "Suona pieno, con un bel suono secco. In curva il ritmo sarà più sicuro.",
           "v2": "Il tamburo ha un suono nuovo: più profondo e più duro. {supervisor} lo prova e fa un cenno."
         }
       },
@@ -2208,7 +2208,7 @@
       "title": "Appendere gli striscioni",
       "body": {
         "v1": "Prima che aprano i cancelli, tutti gli striscioni devono essere appesi alla balaustra. {supervisor} conta su di te. Entro il {due}.",
-        "v2": "Domenica gli striscioni vanno montati presto, prima che il settore si riempia. {supervisor} ti affida la squadra di montaggio per il {due}."
+        "v2": "Alla prossima partita gli striscioni vanno montati presto, prima che il settore si riempia. {supervisor} ti affida la squadra di montaggio per il {due}."
       },
       "success": {
         "title": "Striscioni al loro posto",
@@ -2233,7 +2233,7 @@
       "title": "Teli bagnati",
       "body": {
         "v1": "Dopo la partita sotto la pioggia, gli striscioni sono fradici. {supervisor} chiede di asciugarli e riporli senza rovinarli. Entro il {due}.",
-        "v2": "Una domenica di pioggia ha inzuppato i teli. {supervisor} vuole che nessuno ammuffisca nel magazzino: li devi sistemare entro il {due}."
+        "v2": "Una giornata di pioggia ha inzuppato i teli. {supervisor} vuole che nessuno ammuffisca nel magazzino: li devi sistemare entro il {due}."
       },
       "success": {
         "title": "Teli asciutti",
@@ -2667,7 +2667,7 @@
       "title": "Sosta all'autogrill",
       "body": {
         "v1": "L'autista ferma il pullman all'autogrill: venti minuti per mangiare e fare benzina. Nel parcheggio ci sono altri mezzi, qualcuno con le tendine tirate.",
-        "v2": "Sosta obbligata prima del tratto più lungo. Il piazzale è pieno e l'aria è quella delle domeniche di trasferta: tutti guardano le sciarpe degli altri prima di guardare il menù."
+        "v2": "Sosta obbligata prima del tratto più lungo. Il piazzale è pieno e l'aria è quella dei giorni di trasferta: tutti guardano le sciarpe degli altri prima di guardare il menù."
       },
       "choice": {
         "stay": "Resta sul pullman",
@@ -3243,7 +3243,7 @@
           "body": "In sede si guarda la partita su un vecchio schermo e si sente il coro dal fondo della strada. Non è la curva, ma ci si avvicina."
         },
         "home": {
-          "title": "Una domenica lunga",
+          "title": "Una giornata lunga",
           "body": "Alla radio senti i gol, ma non è la stessa cosa. Alle sei sei ancora in poltrona e senza voglia di parlare."
         },
         "outsideOk": {
@@ -3413,7 +3413,7 @@
       "title": "Notte di vernice",
       "body": {
         "v1": "In sede c'è un telo steso sul pavimento e tre persone in ginocchio con i pennelli. {painter} alza la testa: «Se resti, ti do una latta da tenere ferma. Se te ne vai, almeno non calpestare.»",
-        "v2": "Il nuovo striscione per domenica è a metà e il tempo stringe. {painter} ha le mani blu fino ai polsi e cerca braccia per ritagliare le lettere."
+        "v2": "Il nuovo striscione per la prossima partita è a metà e il tempo stringe. {painter} ha le mani blu fino ai polsi e cerca braccia per ritagliare le lettere."
       },
       "choice": {
         "stay": "Resti fino a tardi",
@@ -3431,7 +3431,7 @@
         },
         "leave": {
           "title": "Un'altra sera",
-          "body": "Domenica lo striscione c'è, e anche tu sei in curva a guardarlo. Chi l'ha finito se lo ricorda."
+          "body": "Alla partita lo striscione c'è, e anche tu sei in curva a guardarlo. Chi l'ha finito se lo ricorda."
         }
       }
     },
@@ -3572,7 +3572,7 @@
         },
         "leave": {
           "title": "Per ora niente",
-          "body": "Nessuna decisione. La domenica dopo ci sono ancora, e un po' più vicini."
+          "body": "Nessuna decisione. La partita dopo ci sono ancora, e un po' più vicini."
         }
       }
     },
@@ -3695,7 +3695,7 @@
     "gr-photographer-faces": {
       "title": "Facce e cartelle",
       "body": {
-        "v1": "{photographer} ti mostra l'archivio della domenica: foto bellissime del settore, ma con volti riconoscibili ovunque. «Le metto sul canale, la gente le vuole. Ti va bene?»",
+        "v1": "{photographer} ti mostra l'archivio dell'ultima partita: foto bellissime del settore, ma con volti riconoscibili ovunque. «Le metto sul canale, la gente le vuole. Ti va bene?»",
         "v2": "Tra gli scatti della trasferta ce n'è uno magnifico, con il gruppo in controluce e tutte le facce nitide. {photographer} vuole pubblicarlo subito e chiede un parere."
       },
       "choice": {
@@ -3781,7 +3781,7 @@
     "fa-youth-new-chant": {
       "title": "Il coro dei più giovani",
       "body": {
-        "v1": "{youth} e i suoi amici hanno scritto un coro nuovo e vogliono provarlo domenica. «Gli altri cantano le stesse cose da trent'anni. Noi vogliamo qualcosa che sia nostro.» {elder} ha già detto che non se ne parla.",
+        "v1": "{youth} e i suoi amici hanno scritto un coro nuovo e vogliono provarlo alla prossima partita. «Gli altri cantano le stesse cose da trent'anni. Noi vogliamo qualcosa che sia nostro.» {elder} ha già detto che non se ne parla.",
         "v2": "Nella chat dei più giovani gira un coro nuovo, melodia e testo. {youth} ti chiede di farlo sentire al lanciacori: «Se lo dice uno come te, ci ascoltano.» Dall'altra parte, {elder} ricorda che i cori si ereditano, non si inventano."
       },
       "choice": {
@@ -3915,7 +3915,7 @@
           "body": "Lo striscione resta dove sta. {youth} mette giù il telo senza commentare, e per qualche giorno non si fa vedere in sede."
         },
         "changeOk": {
-          "title": "Una domenica di prova",
+          "title": "Una partita di prova",
           "body": "Il nuovo ordine funziona meglio di quanto si pensasse. {elder} non dice niente per tutta la partita, poi a fine gara ammette: «Si vede meglio dal fondo.»"
         },
         "changeBad": {
@@ -3965,7 +3965,7 @@
       },
       "outcome": {
         "join": {
-          "title": "Una domenica di sole",
+          "title": "Una giornata di sole",
           "body": "Si mangia, si ride, si parla poco di tifo. Torni a casa con tre numeri di telefono e una scottatura sul collo."
         },
         "decline": {
@@ -4282,7 +4282,7 @@
         },
         "deflect": {
           "title": "Tornare al pallone",
-          "body": "«Domenica come si gioca?» La tavolata si scioglie con un ringraziamento muto da parte di chi non voleva litigare."
+          "body": "«Alla prossima come si gioca?» La tavolata si scioglie con un ringraziamento muto da parte di chi non voleva litigare."
         },
         "peaceOk": {
           "title": "La curva prima di tutto",
@@ -4379,8 +4379,8 @@
     "id-banner-theme": {
       "title": "Uno striscione con un messaggio",
       "body": {
-        "v1": "{painter} ha disegnato uno striscione a tema politico generico, per domenica: un messaggio che prende posizione su una questione nazionale. {head} frena: «Se il tema si fa troppo evidente, ci arriva una multa e un titolo su un giornale.»",
-        "v2": "Per la partita di domenica c'è chi vuole esporre uno striscione che richiama un tema politico di attualità. {painter} lo ha già dipinto. {head} chiede un parere a chi ha un ruolo di responsabilità, perché poi risponde il gruppo."
+        "v1": "{painter} ha disegnato uno striscione a tema politico generico, per la prossima partita: un messaggio che prende posizione su una questione nazionale. {head} frena: «Se il tema si fa troppo evidente, ci arriva una multa e un titolo su un giornale.»",
+        "v2": "Per la prossima partita c'è chi vuole esporre uno striscione che richiama un tema politico di attualità. {painter} lo ha già dipinto. {head} chiede un parere a chi ha un ruolo di responsabilità, perché poi risponde il gruppo."
       },
       "choice": {
         "approve": "Dai l'ok a esporlo",
@@ -4567,7 +4567,7 @@
       "title": "Aperte le iscrizioni per la trasferta",
       "body": {
         "v1": "{organizer} apre le iscrizioni per la prossima trasferta: quota, orario di partenza e ritrovo sono sul foglio in sede. Chi non si segna entro venerdì non ha il posto, anche se è un amico di qualcuno.",
-        "v2": "Messaggio di {organizer}: per la trasferta di domenica serve segnarsi. I posti sul pullman non sono molti e chi ha già saltato più di una partenza passa in fondo alla lista."
+        "v2": "Messaggio di {organizer}: per la prossima trasferta serve segnarsi. I posti sul pullman non sono molti e chi ha già saltato più di una partenza passa in fondo alla lista."
       }
     },
     "msg-section-report": {
@@ -4609,7 +4609,7 @@
       "title": "Si cercano mani per la coreografia",
       "body": {
         "v1": "{choreoLead} cerca volontari per piegare, numerare e ordinare i cartoncini della prossima coreografia. Si lavora la sera in sede. Non serve esperienza, serve un paio d'ore e un po' di pazienza.",
-        "v2": "Messaggio di {choreoLead}: la coreografia di domenica non si prepara da sola. Tre serate in sede, con pizza offerta dalla cassa. Chi viene ha il suo nome sul retro del cartoncino che sistema."
+        "v2": "Messaggio di {choreoLead}: la coreografia della prossima partita non si prepara da sola. Tre serate in sede, con pizza offerta dalla cassa. Chi viene ha il suo nome sul retro del cartoncino che sistema."
       }
     },
     "msg-curva-notice": {
@@ -5066,7 +5066,7 @@
       },
       "title": "Venti euro",
       "body": {
-        "v1": "{mate} ti prende da parte: ha dimenticato il portafoglio e serve una ventina di euro per il biglietto di domenica. «Te li rendo.»",
+        "v1": "{mate} ti prende da parte: ha dimenticato il portafoglio e serve una ventina di euro per il biglietto della prossima partita. «Te li rendo.»",
         "v2": "Alla fine della serata {mate} ti chiede venti euro in prestito, con l'aria di chi lo fa controvoglia."
       },
       "outcome": {
@@ -5311,17 +5311,17 @@
         "refuse": "Rifiuta",
         "swap": "Proponi uno scambio di turno"
       },
-      "title": "Turno di sabato",
+      "title": "Turno extra",
       "body": {
-        "v1": "Il responsabile ti chiede di coprire il turno di sabato: manca gente e il cliente non può aspettare. Sabato è anche giorno di partita.",
-        "v2": "In azienda serve qualcuno per il turno di sabato pomeriggio. Ti guardano tutti, tu guardi il calendario."
+        "v1": "Il responsabile ti chiede di coprire un turno extra proprio oggi: manca gente e il cliente non può aspettare. Oggi è anche giorno di partita.",
+        "v2": "In azienda serve qualcuno che oggi resti fino a sera. Ti guardano tutti, tu guardi l'orologio."
       },
       "outcome": {
         "accept": {
           "title": "Turno coperto",
           "body": {
-            "v1": "Lavori fino alle sei. La partita la senti alla radio nel furgone e non ti consola.",
-            "v2": "Il responsabile ringrazia con una pacca. Un sabato in meno per la curva, una busta paga in più."
+            "v1": "Lavori fino a tardi. La partita la senti alla radio nel furgone e non ti consola.",
+            "v2": "Il responsabile ringrazia con una pacca. Una partita in meno per la curva, una busta paga in più."
           }
         },
         "refuse": {
@@ -5330,7 +5330,7 @@
         },
         "swapOk": {
           "title": "Scambio accettato",
-          "body": "Un collega prende il tuo turno in cambio del suo di domenica. Va bene a tutti."
+          "body": "Un collega prende il tuo turno e tu ne farai uno suo. Va bene a tutti."
         },
         "swapBad": {
           "title": "Nessuno ci sta",
@@ -5374,14 +5374,14 @@
         "both": "Pranzo e poi la partita",
         "match": "Vai e prometti di recuperare"
       },
-      "title": "Una domenica insieme",
+      "title": "Tempo insieme",
       "body": {
         "v1": "Il tuo partner ti ricorda che è da settimane che non passate una domenica insieme.",
-        "v2": "Sul tavolo c'è un invito a pranzo dai suoi per domenica. Domenica c'è anche la partita."
+        "v2": "Sul tavolo c'è un invito a pranzo dai suoi per oggi. E oggi c'è anche la partita."
       },
       "outcome": {
         "stay": {
-          "title": "Una domenica a casa",
+          "title": "Una giornata a casa",
           "body": "Passate il pomeriggio insieme. Alla sera il telefono si accende di notifiche che non leggi."
         },
         "bothOk": {
@@ -5425,7 +5425,7 @@
         },
         "visit": {
           "title": "A casa, a tavola",
-          "body": "Passi la serata da lei. Non cambia nulla di quel che farai domenica, ma lei ha bisogno di guardarti in faccia."
+          "body": "Passi la serata da lei. Non cambia nulla di quel che farai alla prossima partita, ma lei ha bisogno di guardarti in faccia."
         }
       }
     },
@@ -5617,7 +5617,7 @@
           "body": "Il foglio gira fra i gradoni. In fondo il tuo nome sta in mezzo a quelli di chi c'è da più tempo."
         },
         "boycott": {
-          "title": "Una domenica vuota",
+          "title": "Gradoni vuoti",
           "body": "Fuori dallo stadio c'è meno gente del solito. In sede ti ringraziano e ti chiedono se tieni duro."
         },
         "accept": {
@@ -5747,7 +5747,7 @@
         },
         "supportOk": {
           "title": "Si ricomincia da qui",
-          "body": "Nella riunione prevale la tua linea. Per domenica si prepara un coro dall'inizio alla fine."
+          "body": "Nella riunione prevale la tua linea. Per la prossima partita si prepara un coro dall'inizio alla fine."
         },
         "supportBad": {
           "title": "Nessuno ascolta",
@@ -5856,7 +5856,7 @@
         },
         "favourOk": {
           "title": "Detto in spogliatoio",
-          "body": "Il sabato dopo, a fine partita, saluta la curva con un applauso lungo. In sede ti guardano."
+          "body": "Alla partita dopo, al fischio finale, saluta la curva con un applauso lungo. In sede ti guardano."
         },
         "favourBad": {
           "title": "Fuori luogo",
@@ -5931,7 +5931,7 @@
       },
       "title": "Infrasettimanale al gelo",
       "body": {
-        "v1": "Partita di mercoledì sera, tre gradi e vento. Sul gradone la birra gela nel bicchiere.",
+        "v1": "Infrasettimanale di sera, tre gradi e vento. Sul gradone la birra gela nel bicchiere.",
         "v2": "Serata glaciale e partita in notturna. I più accorti si portano due strati di maglia e una sciarpa lunga."
       },
       "outcome": {
@@ -6173,7 +6173,7 @@
       "title": "Sciopero dei mezzi",
       "body": {
         "v1": "Sciopero dei treni nel giorno della trasferta. Il gruppo discute se partire lo stesso, e come.",
-        "v2": "Il sito delle ferrovie annuncia uno sciopero per domenica. Per la trasferta servono alternative, e in fretta."
+        "v2": "Il sito delle ferrovie annuncia uno sciopero per oggi. Per la trasferta servono alternative, e in fretta."
       },
       "outcome": {
         "carOk": {
@@ -6423,13 +6423,13 @@
       },
       "title": "Una promessa",
       "body": {
-        "v1": "In sede prometti a {mate} di portare le bandiere nuove entro sabato. Lo dici d'impulso e senza guardare i giorni.",
+        "v1": "In sede prometti a {mate} di portare le bandiere nuove entro pochi giorni. Lo dici d'impulso e senza guardare l'agenda.",
         "v2": "«Ci penso io» dici a {mate}, davanti a tutti. Solo dopo ti rendi conto di quanto serve davvero."
       },
       "outcome": {
         "work": {
           "title": "Fatto in tempo",
-          "body": "Le bandiere arrivano il venerdì sera. {mate} le conta una per una e sorride."
+          "body": "Le bandiere arrivano prima del previsto. {mate} le conta una per una e sorride."
         },
         "delegateOk": {
           "title": "Passato di mano",
@@ -6450,7 +6450,7 @@
       "title": "La promessa non mantenuta",
       "body": {
         "v1": "{mate} ti ferma in sede: la scadenza è passata e le bandiere non ci sono. Non alza il tono, ma è più freddo di prima.",
-        "v2": "Sabato è domani e il materiale che avevi promesso non c'è. {mate} ti aspetta sulla porta."
+        "v2": "Il tempo è quasi scaduto e il materiale che avevi promesso non c'è. {mate} ti aspetta sulla porta."
       },
       "outcome": {
         "apologize": {
@@ -6493,7 +6493,7 @@
         },
         "prove": {
           "title": "Con i fatti",
-          "body": "Non dici niente. Da domenica sei in curva a ogni partita, con il maltempo e senza."
+          "body": "Non dici niente. Da quel giorno sei in curva a ogni partita, con il maltempo e senza."
         },
         "swallow": {
           "title": "Mandato giù",
@@ -6518,7 +6518,7 @@
     "msg-hub-opening": {
       "title": "Sede aperta",
       "body": {
-        "v1": "{mate} ti scrive: stasera la sede è aperta, c'è da sistemare il materiale per domenica. «Se passi, bene.»",
+        "v1": "{mate} ti scrive: stasera la sede è aperta, c'è da sistemare il materiale per la prossima partita. «Se passi, bene.»",
         "v2": "Messaggio di {mate}: sede aperta dalle otto, si mangia qualcosa. Chi c'è c'è."
       }
     },
@@ -6616,7 +6616,7 @@
     "msg-midweek-tip": {
       "title": "Infrasettimanale",
       "body": {
-        "v1": "Si gioca di mercoledì sera. Chi lavora deve chiedere il permesso: meglio farlo prima del solito.",
+        "v1": "Si gioca di sera, in mezzo alla settimana. Chi lavora deve chiedere il permesso: meglio farlo prima del solito.",
         "v2": "Partita infrasettimanale in arrivo. In sede si sta organizzando il ritrovo."
       }
     },
@@ -6651,7 +6651,7 @@
     "msg-family-lunch": {
       "title": "Pranzo in famiglia",
       "body": {
-        "v1": "Ti ricordano che domenica c'è il pranzo con i parenti. L'orario si sovrappone, come sempre, a quello della partita.",
+        "v1": "Ti ricordano il pranzo con i parenti. L'orario rischia di accavallarsi, come sempre, con quello della partita.",
         "v2": "In famiglia si organizza un pranzo importante. Nessuno ha detto di non venire, ma lo hanno pensato in tutti."
       }
     },
@@ -7087,7 +7087,7 @@
       }
     },
     "msg-matchday-after-loss": {
-      "title": "Una domenica storta",
+      "title": "Una giornata storta",
       "body": {
         "v1": "La sconfitta contro {opponent} pesa. In curva si è cantato fino alla fine, ma all’uscita nessuno aveva voglia di parlare.",
         "v2": "{club} ha perso. Nelle chat del gruppo c’è già chi chiede conto di scelte e scalette."
@@ -8455,7 +8455,7 @@
       },
       "body": {
         "v1": "Il Viminale invita le questure a controlli più capillari ai varchi dopo una serie di episodi in diversi stadi. Le curve, per ora, non commentano.",
-        "v2": "Sanzioni più pesanti per le società se dalla curva partono fumogeni. È la linea annunciata dopo i fatti di domenica; il tifo organizzato parla di scelta «a senso unico»."
+        "v2": "Sanzioni più pesanti per le società se dalla curva partono fumogeni. È la linea annunciata dopo i fatti dell'ultimo turno; il tifo organizzato parla di scelta «a senso unico»."
       }
     },
     "material-seized": {
@@ -9174,7 +9174,7 @@
         "v2": "Dopo i fatti, riunione in prefettura"
       },
       "body": {
-        "v1": "Riunione in prefettura dopo gli episodi di domenica. Sul tavolo le misure per le prossime gare casalinghe e il rapporto tra società e gruppi organizzati.",
+        "v1": "Riunione in prefettura dopo gli episodi dell'ultimo turno. Sul tavolo le misure per le prossime gare casalinghe e il rapporto tra società e gruppi organizzati.",
         "v2": "Il comitato per l'ordine pubblico si è riunito d'urgenza. {club, il_cap} ha garantito collaborazione; le curve attendono con una certa preoccupazione le decisioni."
       }
     },

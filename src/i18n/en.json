@@ -1510,7 +1510,7 @@
     "cardboard-sheets": {
       "title": "Cardboard sheets for the section",
       "body": {
-        "v1": "For Sunday's choreography hundreds of sheets of cardboard must be handed out in order across the seats. {supervisor} asks you to organise the distribution and to run a check before the gates open. Deadline: {due}.",
+        "v1": "For the choreography at the next match hundreds of sheets of cardboard must be handed out in order across the seats. {supervisor} asks you to organise the distribution and to run a check before the gates open. Deadline: {due}.",
         "v2": "The design is ready, but everything depends on who puts the right sheet in the right place. {supervisor} wants the seating map and distribution teams by {due}."
       },
       "approach": {
@@ -1529,7 +1529,7 @@
     "second-megaphone": {
       "title": "The second megaphone",
       "body": {
-        "v1": "On Sunday the main chant leader will be away for work and {supervisor} entrusts you with the section. Voice and timing are needed: you must not leave the setlist for more than one chant. It is decided by {due}.",
+        "v1": "At the next match the main chant leader will be away for work and {supervisor} entrusts you with the section. Voice and timing are needed: you must not leave the setlist for more than one chant. It is decided by {due}.",
         "v2": "It is your turn to lead the section for ninety minutes. {supervisor} hands you the setlist and the megaphone: \"Don't try to play the soloist, sing with them.\" Answer at the match on {due}."
       },
       "approach": {
@@ -1700,7 +1700,7 @@
     "statement-after-incident": {
       "title": "A statement within the day",
       "body": {
-        "v1": "After last Sunday's events, the newspapers are asking for a position from the group. {supervisor} asks you to write a statement by {due}: short, without accusations and without admissions that are not needed.",
+        "v1": "After the events at the last match, the newspapers are asking for a position from the group. {supervisor} asks you to write a statement by {due}: short, without accusations and without admissions that are not needed.",
         "v2": "The phone has been ringing since this morning and the reporters want a statement. {supervisor} leaves the text to you: a few lines, by {due}, without names and without tones that could be used against the group."
       },
       "approach": {
@@ -1832,7 +1832,7 @@
       "title": "Keeping a spot",
       "body": {
         "v1": "{supervisor} asks you to get to the stadium early and hold a stretch of terrace for the group. By {due}.",
-        "v2": "On Sunday people are needed at the gates when they open: {supervisor} wants someone to take the stretch of terrace before the others. Deadline: {due}."
+        "v2": "At the next match people are needed at the gates when they open: {supervisor} wants someone to take the stretch of terrace before the others. Deadline: {due}."
       },
       "success": {
         "title": "Spot held",
@@ -1931,13 +1931,13 @@
       },
       "title": "A chant to learn",
       "body": {
-        "v1": "For Sunday {supervisor} wants you to know a new chant: words and rhythm. Knowing it well is enough, you do not need to shout it. By {due}.",
-        "v2": "At the clubhouse they have started rehearsing a chant the curva does not know. {supervisor} asks you to learn it before Sunday ({due})."
+        "v1": "For the next match {supervisor} wants you to know a new chant: words and rhythm. Knowing it well is enough, you do not need to shout it. By {due}.",
+        "v2": "At the clubhouse they have started rehearsing a chant the curva does not know. {supervisor} asks you to learn it before the next match ({due})."
       },
       "success": {
         "title": "Chant learned",
         "body": {
-          "v1": "On Sunday the chant comes out right and you are part of it. {supervisor} looks at you, then sings louder.",
+          "v1": "When it starts up in the curva, the chant comes out right and you are part of it. {supervisor} looks at you, then sings louder.",
           "v2": "The first time it goes well. The second even better: you are among those who know it."
         }
       },
@@ -2113,7 +2113,7 @@
       "success": {
         "title": "Drum sorted",
         "body": {
-          "v1": "It sounds full, with a good dry tone. On Sunday the rhythm is steadier.",
+          "v1": "It sounds full, with a good dry tone. In the curva the rhythm will be steadier.",
           "v2": "The drum has a new sound: deeper and harder. {supervisor} tries it and gives a nod."
         }
       },
@@ -2208,7 +2208,7 @@
       "title": "Hanging the banners",
       "body": {
         "v1": "Before the gates open, all the banners must be hung on the railing. {supervisor} is counting on you. By {due}.",
-        "v2": "On Sunday the banners have to go up early, before the sector fills. {supervisor} puts you in charge of the fitting team for {due}."
+        "v2": "At the next match the banners have to go up early, before the sector fills. {supervisor} puts you in charge of the fitting team for {due}."
       },
       "success": {
         "title": "Banners in place",
@@ -2233,7 +2233,7 @@
       "title": "Wet cloths",
       "body": {
         "v1": "After the game in the rain, the banners are soaked. {supervisor} asks you to dry them and store them without damage. By {due}.",
-        "v2": "A rainy Sunday soaked the cloths. {supervisor} does not want any of them going mouldy in the storeroom: you have to sort them by {due}."
+        "v2": "A rainy day soaked the cloths. {supervisor} does not want any of them going mouldy in the storeroom: you have to sort them by {due}."
       },
       "success": {
         "title": "Cloths dry",
@@ -2667,7 +2667,7 @@
       "title": "Stop at the service area",
       "body": {
         "v1": "The driver stops at the service area: twenty minutes to eat and refuel. There are other vehicles in the car park, some with the curtains drawn.",
-        "v2": "A compulsory stop before the longest stretch. The forecourt is full and the air is that of away Sundays: everyone looks at everyone else's scarves before looking at the menu."
+        "v2": "A compulsory stop before the longest stretch. The forecourt is full and the air is that of away days: everyone looks at everyone else's scarves before looking at the menu."
       },
       "choice": {
         "stay": "Stay on the coach",
@@ -3243,7 +3243,7 @@
           "body": "At the hub the match is watched on an old screen and the chant can be heard from the end of the street. It is not the stand, but it comes close."
         },
         "home": {
-          "title": "A long Sunday",
+          "title": "A long day",
           "body": "On the radio you hear the goals, but it is not the same. At six you are still in the armchair and not in the mood to talk."
         },
         "outsideOk": {
@@ -3413,7 +3413,7 @@
       "title": "A night with paint",
       "body": {
         "v1": "There is a sheet spread across the hub floor and three people on their knees with brushes. {painter} looks up: \"If you stay, you hold a tin. If you go, at least don't step on it.\"",
-        "v2": "The new banner for Sunday is half done and time is short. {painter} has blue hands up to the wrists and wants help cutting out the letters."
+        "v2": "The new banner for the next match is half done and time is short. {painter} has blue hands up to the wrists and wants help cutting out the letters."
       },
       "choice": {
         "stay": "Stay late",
@@ -3431,7 +3431,7 @@
         },
         "leave": {
           "title": "Another evening",
-          "body": "On Sunday the banner is there, and you are in the curva looking at it. Those who finished it will remember."
+          "body": "At the match the banner is there, and you are in the curva looking at it. Those who finished it will remember."
         }
       }
     },
@@ -3572,7 +3572,7 @@
         },
         "leave": {
           "title": "Nothing for now",
-          "body": "No decision. The next Sunday they are still there, a little closer."
+          "body": "No decision. At the next game they are still there, a little closer."
         }
       }
     },
@@ -3695,7 +3695,7 @@
     "gr-photographer-faces": {
       "title": "Faces and folders",
       "body": {
-        "v1": "{photographer} shows you Sunday's archive: gorgeous shots of the section, but recognisable faces everywhere. \"I'll put them on the channel, people want them. Are you okay with it?\"",
+        "v1": "{photographer} shows you the archive from the last match: gorgeous shots of the section, but recognisable faces everywhere. \"I'll put them on the channel, people want them. Are you okay with it?\"",
         "v2": "Among the shots from the away trip there is a magnificent one, the group backlit with every face sharp. {photographer} wants to post it right away and asks for an opinion."
       },
       "choice": {
@@ -3781,7 +3781,7 @@
     "fa-youth-new-chant": {
       "title": "The younger ones' chant",
       "body": {
-        "v1": "{youth} and their friends have written a new chant and want to try it on Sunday. \"The others have been singing the same things for thirty years. We want something that is ours.\" {elder} has already said it is out of the question.",
+        "v1": "{youth} and their friends have written a new chant and want to try it at the next match. \"The others have been singing the same things for thirty years. We want something that is ours.\" {elder} has already said it is out of the question.",
         "v2": "A new chant, tune and words, is going round the youngest members' chat. {youth} asks you to let the chant leader hear it: \"If someone like you says it, they listen.\" On the other side, {elder} reminds everyone that chants are inherited, not invented."
       },
       "choice": {
@@ -3915,7 +3915,7 @@
           "body": "The banner stays where it is. {youth} puts down the cloth without comment, and for a few days does not show up at the hub."
         },
         "changeOk": {
-          "title": "A trial Sunday",
+          "title": "A trial match",
           "body": "The new order works better than expected. {elder} says nothing during the whole match, then at the end admits: \"You can see it better from the back.\""
         },
         "changeBad": {
@@ -3965,7 +3965,7 @@
       },
       "outcome": {
         "join": {
-          "title": "A sunny Sunday",
+          "title": "A sunny day",
           "body": "You eat, you laugh, there is little talk of the curva. You go home with three phone numbers and a sunburnt neck."
         },
         "decline": {
@@ -4282,7 +4282,7 @@
         },
         "deflect": {
           "title": "Back to football",
-          "body": "\"How are we playing on Sunday?\" The table loosens with a silent thanks from those who did not want to argue."
+          "body": "\"How are we playing next game?\" The table loosens with a silent thanks from those who did not want to argue."
         },
         "peaceOk": {
           "title": "The curva above all",
@@ -4379,8 +4379,8 @@
     "id-banner-theme": {
       "title": "A banner with a message",
       "body": {
-        "v1": "{painter} has drawn a banner with a generic political theme for Sunday: a message that takes a stance on a national issue. {head} brakes: \"If the theme is too obvious we get a fine and a headline.\"",
-        "v2": "For Sunday's match some want to display a banner touching on a current political theme. {painter} has already painted it. {head} asks for an opinion from those in positions of responsibility, because it is the group that will answer for it."
+        "v1": "{painter} has drawn a banner with a generic political theme for the next match: a message that takes a stance on a national issue. {head} brakes: \"If the theme is too obvious we get a fine and a headline.\"",
+        "v2": "For the next match some want to display a banner touching on a current political theme. {painter} has already painted it. {head} asks for an opinion from those in positions of responsibility, because it is the group that will answer for it."
       },
       "choice": {
         "approve": "Give the go-ahead to display it",
@@ -4567,7 +4567,7 @@
       "title": "Away trip sign-ups open",
       "body": {
         "v1": "{organizer} opens sign-ups for the next away trip: fee, departure time and meeting point are on the sheet at the hub. Whoever does not sign by Friday has no seat, even if they are a friend of someone.",
-        "v2": "Message from {organizer}: for Sunday's away trip you need to sign up. Seats on the coach are not many and anyone who has already missed more than one departure goes to the bottom of the list."
+        "v2": "Message from {organizer}: for the next away trip you need to sign up. Seats on the coach are not many and anyone who has already missed more than one departure goes to the bottom of the list."
       }
     },
     "msg-section-report": {
@@ -4609,7 +4609,7 @@
       "title": "Hands wanted for the choreography",
       "body": {
         "v1": "{choreoLead} is looking for volunteers to fold, number and sort the cards for the next choreography. Work is done in the evening at the hub. No experience needed, just a couple of hours and a bit of patience.",
-        "v2": "Message from {choreoLead}: Sunday's choreography will not prepare itself. Three evenings at the hub, with pizza paid for by the till. Whoever comes gets their name on the back of the card they sort."
+        "v2": "Message from {choreoLead}: the choreography for the next match will not prepare itself. Three evenings at the hub, with pizza paid for by the till. Whoever comes gets their name on the back of the card they sort."
       }
     },
     "msg-curva-notice": {
@@ -5066,7 +5066,7 @@
       },
       "title": "Twenty euros",
       "body": {
-        "v1": "{mate} takes you aside: they forgot their wallet and need about twenty euros for Sunday's ticket. \"I'll pay you back.\"",
+        "v1": "{mate} takes you aside: they forgot their wallet and need about twenty euros for the next match ticket. \"I'll pay you back.\"",
         "v2": "At the end of the evening {mate} asks to borrow twenty euros, looking like someone who does it reluctantly."
       },
       "outcome": {
@@ -5311,17 +5311,17 @@
         "refuse": "Refuse",
         "swap": "Suggest a shift swap"
       },
-      "title": "Saturday shift",
+      "title": "Extra shift",
       "body": {
-        "v1": "The manager asks you to cover the Saturday shift: they are short-staffed and the client cannot wait. Saturday is also a match day.",
-        "v2": "The firm needs someone for the Saturday afternoon shift. Everyone looks at you, you look at the calendar."
+        "v1": "The manager asks you to cover an extra shift today of all days: they are short-staffed and the client cannot wait. Today is also a match day.",
+        "v2": "The firm needs someone to stay on until the evening today. Everyone looks at you, you look at the clock."
       },
       "outcome": {
         "accept": {
           "title": "Shift covered",
           "body": {
-            "v1": "You work until six. You hear the game on the radio in the van and it does not console you.",
-            "v2": "The manager thanks you with a pat on the back. One Saturday less for the curva, one more pay packet."
+            "v1": "You work late. You hear the game on the radio in the van and it does not console you.",
+            "v2": "The manager thanks you with a pat on the back. One match less for the curva, one more pay packet."
           }
         },
         "refuse": {
@@ -5330,7 +5330,7 @@
         },
         "swapOk": {
           "title": "Swap accepted",
-          "body": "A colleague takes your shift in exchange for their Sunday one. Everyone is happy."
+          "body": "A colleague takes your shift and you will do one of theirs. Everyone is happy."
         },
         "swapBad": {
           "title": "Nobody agrees",
@@ -5374,14 +5374,14 @@
         "both": "Lunch, then the game",
         "match": "Go and promise to make up for it"
       },
-      "title": "A Sunday together",
+      "title": "Time together",
       "body": {
         "v1": "Your partner reminds you that you have not spent a Sunday together for weeks.",
-        "v2": "On the table there is an invitation to lunch at your partner's parents' for Sunday. Sunday is also the game."
+        "v2": "On the table there is an invitation to lunch at your partner's parents' today. And today is also the game."
       },
       "outcome": {
         "stay": {
-          "title": "A Sunday at home",
+          "title": "A day at home",
           "body": "You spend the afternoon together. In the evening your phone lights up with notifications you do not read."
         },
         "bothOk": {
@@ -5425,7 +5425,7 @@
         },
         "visit": {
           "title": "At home, at the table",
-          "body": "You spend the evening with her. It changes nothing of what you will do on Sunday, but she needs to look you in the face."
+          "body": "You spend the evening with her. It changes nothing of what you will do at the next match, but she needs to look you in the face."
         }
       }
     },
@@ -5617,7 +5617,7 @@
           "body": "The sheet goes round the terraces. At the bottom your name sits among those who have been there longest."
         },
         "boycott": {
-          "title": "An empty Sunday",
+          "title": "Empty terraces",
           "body": "There are fewer people than usual outside the stadium. At the clubhouse they thank you and ask whether you can hold out."
         },
         "accept": {
@@ -5747,7 +5747,7 @@
         },
         "supportOk": {
           "title": "We start again from here",
-          "body": "In the meeting your line prevails. For Sunday a chant is prepared from start to finish."
+          "body": "In the meeting your line prevails. For the next match a chant is prepared from start to finish."
         },
         "supportBad": {
           "title": "Nobody listens",
@@ -5856,7 +5856,7 @@
         },
         "favourOk": {
           "title": "Said in the dressing room",
-          "body": "The following Saturday, at the end of the game, he salutes the curva with a long round of applause. At the clubhouse they look at you."
+          "body": "At the next match, at the final whistle, he salutes the curva with a long round of applause. At the clubhouse they look at you."
         },
         "favourBad": {
           "title": "Out of place",
@@ -5931,7 +5931,7 @@
       },
       "title": "Freezing midweek game",
       "body": {
-        "v1": "A Wednesday night game, three degrees and wind. On the terrace the beer freezes in the cup.",
+        "v1": "A midweek night game, three degrees and wind. On the terrace the beer freezes in the cup.",
         "v2": "An icy evening and a night game. The wise ones bring two layers of shirts and a long scarf."
       },
       "outcome": {
@@ -6173,7 +6173,7 @@
       "title": "Transport strike",
       "body": {
         "v1": "Train strike on the day of the away trip. The group discusses whether to go anyway, and how.",
-        "v2": "The railway website announces a strike for Sunday. The away trip needs alternatives, and quickly."
+        "v2": "The railway website announces a strike for today. The away trip needs alternatives, and quickly."
       },
       "outcome": {
         "carOk": {
@@ -6423,13 +6423,13 @@
       },
       "title": "A promise",
       "body": {
-        "v1": "At the clubhouse you promise {mate} to bring the new flags by Saturday. You say it on impulse and without looking at the days.",
+        "v1": "At the clubhouse you promise {mate} to bring the new flags within a few days. You say it on impulse and without looking at your diary.",
         "v2": "\"I'll take care of it,\" you tell {mate}, in front of everyone. Only afterwards do you realise how much it really takes."
       },
       "outcome": {
         "work": {
           "title": "Done in time",
-          "body": "The flags arrive on Friday evening. {mate} counts them one by one and smiles."
+          "body": "The flags arrive earlier than expected. {mate} counts them one by one and smiles."
         },
         "delegateOk": {
           "title": "Handed over",
@@ -6450,7 +6450,7 @@
       "title": "The promise not kept",
       "body": {
         "v1": "{mate} stops you at the clubhouse: the deadline has passed and the flags are not there. They do not raise their voice, but are colder than before.",
-        "v2": "Saturday is tomorrow and the equipment you promised is not there. {mate} is waiting for you at the door."
+        "v2": "Time is almost up and the equipment you promised is not there. {mate} is waiting for you at the door."
       },
       "outcome": {
         "apologize": {
@@ -6493,7 +6493,7 @@
         },
         "prove": {
           "title": "With facts",
-          "body": "You say nothing. From Sunday you are in the curva at every game, in bad weather and good."
+          "body": "You say nothing. From that day on you are in the curva at every game, in bad weather and good."
         },
         "swallow": {
           "title": "Swallowed",
@@ -6518,7 +6518,7 @@
     "msg-hub-opening": {
       "title": "Clubhouse open",
       "body": {
-        "v1": "{mate} writes to you: tonight the clubhouse is open, there is equipment to sort for Sunday. \"If you come by, good.\"",
+        "v1": "{mate} writes to you: tonight the clubhouse is open, there is equipment to sort for the next match. \"If you come by, good.\"",
         "v2": "Message from {mate}: clubhouse open from eight, there will be something to eat. Whoever is there is there."
       }
     },
@@ -6616,7 +6616,7 @@
     "msg-midweek-tip": {
       "title": "Midweek game",
       "body": {
-        "v1": "The game is on Wednesday evening. Those who work need to ask for time off: better to do it earlier than usual.",
+        "v1": "It is a midweek evening game. Those who work need to ask for time off: better to do it earlier than usual.",
         "v2": "A midweek game is coming up. At the clubhouse the meeting point is being organised."
       }
     },
@@ -6651,7 +6651,7 @@
     "msg-family-lunch": {
       "title": "Family lunch",
       "body": {
-        "v1": "You are reminded that on Sunday there is lunch with the relatives. The time overlaps, as always, with the game.",
+        "v1": "You are reminded of the lunch with the relatives. As always, the time risks clashing with the game.",
         "v2": "The family is organising an important lunch. Nobody has said not to come, but everyone thought it."
       }
     },
@@ -7087,7 +7087,7 @@
       }
     },
     "msg-matchday-after-loss": {
-      "title": "A bad Sunday",
+      "title": "A bad day",
       "body": {
         "v1": "The defeat against {opponent} weighs heavy. The curva sang to the end, but at the exit nobody felt like talking.",
         "v2": "{club} lost. In the group chats someone is already asking for an account of choices and setlists."
@@ -8455,7 +8455,7 @@
       },
       "body": {
         "v1": "The ministry invites questure to carry out more thorough checks at the gates after a series of episodes in several stadiums. The curve, for now, make no comment.",
-        "v2": "Heavier penalties for clubs if flares go off in the stand. It is the line announced after Sunday's events; organised fans speak of a «one-sided» choice."
+        "v2": "Heavier penalties for clubs if flares go off in the stand. It is the line announced after the events of the latest round; organised fans speak of a «one-sided» choice."
       }
     },
     "material-seized": {
@@ -9174,7 +9174,7 @@
         "v2": "After the incidents, a meeting at the prefecture"
       },
       "body": {
-        "v1": "A meeting at the prefecture after Sunday's incidents. On the table: measures for the next home games and the relationship between the club and the organised groups.",
+        "v1": "A meeting at the prefecture after the incidents of the latest round. On the table: measures for the next home games and the relationship between the club and the organised groups.",
         "v2": "The public order committee met in an emergency session. {club} guaranteed cooperation; the curva groups await the decisions with some concern."
       }
     },
