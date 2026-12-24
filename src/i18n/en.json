@@ -103,11 +103,11 @@
       "decision": {
         "group": {
           "title": "Meeting with {opponent}",
-          "body": "{opponent} are in front of you, {place}. You are about {ownNumbers}, they are about {opponentNumbers}. The group waits for a decision."
+          "body": "{opponent} are in front of you, {place}. You are about {ownNumbers}, they are about {opponentNumbers}. The group waits for a decision.{help}"
         },
         "stance": {
           "title": "Your place in the clash",
-          "body": "The group line: {choice}. You are about {ownNumbers}, they are {opponentNumbers}, {place}. It is up to you to decide where to stand."
+          "body": "The group line: {choice}. You are about {ownNumbers}, they are {opponentNumbers}, {place}. It is up to you to decide where to stand.{help}"
         },
         "loot": {
           "title": "The material taken from the others",
@@ -115,7 +115,7 @@
         },
         "opportunity": {
           "title": "{opponent} are coming to town",
-          "body": "Today you know where the {opponent} fans will pass: {place}. You are about {ownNumbers}, they are about {opponentNumbers}. You can set an ambush, face them openly or leave it."
+          "body": "Today you know where the {opponent} fans will pass: {place}. You are about {ownNumbers}, they are about {opponentNumbers}. You can set an ambush, face them openly or leave it.{help}"
         }
       },
       "result": {
@@ -125,8 +125,8 @@
             "v2": "{opponent} forced back"
           },
           "body": {
-            "v1": "{place}, {group} take control of the situation and {opponent} scatter. Injured: {injured}. Stopped or arrested: {arrested}.",
-            "v2": "{place}, {group} keep control and {opponent} leave the ground. Injured: {injured}. Stopped or arrested: {arrested}."
+            "v1": "{place}, {group} take control of the situation and {opponent} scatter. Injured: {injured}. Stopped or arrested: {arrested}.{help}",
+            "v2": "{place}, {group} keep control and {opponent} leave the ground. Injured: {injured}. Stopped or arrested: {arrested}.{help}"
           }
         },
         "win": {
@@ -135,8 +135,8 @@
             "v2": "Clash with {opponent}: the group holds"
           },
           "body": {
-            "v1": "{place}, {group} stay on their feet and {opponent} pull back. Injured: {injured}. Stopped or arrested: {arrested}.",
-            "v2": "{place}, {group} withstand the contact and {opponent} fall back. Injured: {injured}. Stopped or arrested: {arrested}."
+            "v1": "{place}, {group} stay on their feet and {opponent} pull back. Injured: {injured}. Stopped or arrested: {arrested}.{help}",
+            "v2": "{place}, {group} withstand the contact and {opponent} fall back. Injured: {injured}. Stopped or arrested: {arrested}.{help}"
           }
         },
         "draw": {
@@ -145,8 +145,8 @@
             "v2": "Clash with {opponent}: open outcome"
           },
           "body": {
-            "v1": "{place}, neither side prevails. Everything stays open. Injured: {injured}. Stopped or arrested: {arrested}.",
-            "v2": "{place}, the contact with {opponent} settles nothing. Injured: {injured}. Stopped or arrested: {arrested}."
+            "v1": "{place}, neither side prevails. Everything stays open. Injured: {injured}. Stopped or arrested: {arrested}.{help}",
+            "v2": "{place}, the contact with {opponent} settles nothing. Injured: {injured}. Stopped or arrested: {arrested}.{help}"
           }
         },
         "defeat": {
@@ -155,8 +155,8 @@
             "v2": "{group} give way to {opponent}"
           },
           "body": {
-            "v1": "{place}, {opponent} get the better of it and {group} have to give ground. Injured: {injured}. Stopped or arrested: {arrested}.",
-            "v2": "{place}, {group} cannot hold against {opponent}. Injured: {injured}. Stopped or arrested: {arrested}."
+            "v1": "{place}, {opponent} get the better of it and {group} have to give ground. Injured: {injured}. Stopped or arrested: {arrested}.{help}",
+            "v2": "{place}, {group} cannot hold against {opponent}. Injured: {injured}. Stopped or arrested: {arrested}.{help}"
           }
         },
         "flight": {
@@ -165,8 +165,8 @@
             "v2": "The group leaves the ground to {opponent}"
           },
           "body": {
-            "v1": "{place}, the group scatters without holding the impact. Injured: {injured}. Stopped or arrested: {arrested}.",
-            "v2": "{place}, faced with {opponent} the group breaks ranks. Injured: {injured}. Stopped or arrested: {arrested}."
+            "v1": "{place}, the group scatters without holding the impact. Injured: {injured}. Stopped or arrested: {arrested}.{help}",
+            "v2": "{place}, faced with {opponent} the group breaks ranks. Injured: {injured}. Stopped or arrested: {arrested}.{help}"
           }
         },
         "police": {
@@ -175,8 +175,8 @@
             "v2": "Officers split the groups"
           },
           "body": {
-            "v1": "{place}, before anything is settled the officers arrive and split {group} and {opponent}. Injured: {injured}. Stopped or arrested: {arrested}.",
-            "v2": "{place}, the police step between {group} and {opponent} before any contact. Injured: {injured}. Stopped or arrested: {arrested}."
+            "v1": "{place}, before anything is settled the officers arrive and split {group} and {opponent}. Injured: {injured}. Stopped or arrested: {arrested}.{help}",
+            "v2": "{place}, the police step between {group} and {opponent} before any contact. Injured: {injured}. Stopped or arrested: {arrested}.{help}"
           }
         },
         "avoided": {
@@ -217,6 +217,11 @@
       "pezzaTaken": {
         "title": "Their pezza is ours",
         "body": "In the clash with {opponent} {group} took away the pezza of {holder}. It weighs on reputation and on the hostility of those who lost it."
+      },
+      "help": {
+        "offer": " Reinforcements from out of town could be: {allies} (about {allyNumbers}).",
+        "coming": " On their way from out of town: {allies} (about {allyNumbers}).",
+        "came": " Also there to lend a hand: {allies} (about {allyNumbers})."
       }
     },
     "law": {
@@ -1083,7 +1088,8 @@
     "none": "None.",
     "leagueTitle": "{league} champions {season}",
     "cupTitle": "Cup winners {season}",
-    "positionValue": "{pos} · {points} pts"
+    "positionValue": "{pos} · {points} pts",
+    "relations": "Fanbase relations"
   },
   "standings": {
     "title": "Standings",

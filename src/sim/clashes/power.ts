@@ -19,8 +19,8 @@ import { findItem, hasUse } from '@/sim/group/inventory';
 import type { Group } from '@/sim/group/types';
 import { isInjured } from '@/sim/members/people';
 import type { Member } from '@/sim/members/types';
-import { twinnedClubs } from '@/sim/rivals/relations';
-import type { ClashContext, ClashGroupChoice } from './types';
+import { alliesFor } from './allies';
+import type { ClashAlly, ClashContext, ClashGroupChoice } from './types';
 
 /** Attributes of one side, 1-20 scale (cohesion 0-100, morale 0-100). */
 export interface SideProfile {
@@ -202,17 +202,17 @@ export function itemsModifier(data: GameData, group: Group, items: Record<string
 
 export interface Reinforcements {
   numbers: number;
-  twinnedClubIds: string[];
+  /** Fanbases of other clubs. */
+  allies: ClashAlly[];
   curvaGroupIds: string[];
 }
 
-/** Who can come to help (sez. 18.2): twinned fanbases and friendly groups of the same curva. */
+/** Who can come to help (sez. 18.2): other fanbases (allies.ts) and friendly groups of the same curva. */
 export function reinforcementsFor(world: World, data: GameData, context: ClashContext): Reinforcements {
   const cfg = data.balance.clashes.choices;
   const club = world.followedClubId;
-  const twinned = twinnedClubs(world, club).filter((id) => id !== context.opponentClubId);
-  let numbers = 0;
-  for (const id of twinned) numbers += fanbaseNumbers(world, id) * data.balance.rivals.reinforcementShare;
+  const allies = context.allies ?? alliesFor(world, data, context);
+  let numbers = allies.reduce((a, x) => a + x.numbers, 0);
   const curvaGroupIds: string[] = [];
   const fb = world.fanbases[club];
   for (const id of fb?.groupIds ?? []) {
@@ -229,7 +229,7 @@ export function reinforcementsFor(world: World, data: GameData, context: ClashCo
     curvaGroupIds.push(g.id);
     numbers += g.size * cfg.curvaShare;
   }
-  return { numbers: Math.round(numbers), twinnedClubIds: twinned, curvaGroupIds };
+  return { numbers: Math.round(numbers), allies, curvaGroupIds };
 }
 
 export interface SidePowers {

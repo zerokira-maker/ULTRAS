@@ -8,6 +8,7 @@ import type { TextParams } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Area } from '@/data/schemas/world';
 import type { Position } from '@/data/schemas/footballBalance';
+import type { RivalryType } from '@/sim/rivals/types';
 import { clubDef, clubShortName } from './defs';
 import type { StandingRow } from './standings';
 import type { ClubObjective, FinalRow, MatchResult, NpcCharacter } from './types';
@@ -239,4 +240,6 @@ export interface ClubDetailView {
     points: number;
   }[];
   honours: { leagueTitles: { season: number; leagueId: string; leagueName: string }[]; cups: number[] };
+  /** Fanbases that are not neutral towards this one, closest friends first, worst enemies last. */
+  relations: { club: ClubRef; type: RivalryType }[];
 }

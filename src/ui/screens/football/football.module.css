@@ -229,6 +229,24 @@
   text-align: right;
 }
 
+/* Friends and enemies of a fanbase: the names side by side, one row per kind. */
+.relations {
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+}
+
+.relations dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  text-align: left;
+}
+
+.relations .clubButton {
+  width: auto;
+  min-height: 44px;
+}
+
 .picker {
   display: flex;
   flex-direction: column;

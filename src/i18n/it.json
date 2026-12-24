@@ -103,11 +103,11 @@
       "decision": {
         "group": {
           "title": "Incontro con {opponent}",
-          "body": "{opponent} è davanti a voi, {place}. Voi siete circa {ownNumbers}, loro circa {opponentNumbers}. Il gruppo aspetta una decisione."
+          "body": "{opponent} è davanti a voi, {place}. Voi siete circa {ownNumbers}, loro circa {opponentNumbers}. Il gruppo aspetta una decisione.{help}"
         },
         "stance": {
           "title": "Il tuo posto nello scontro",
-          "body": "Linea del gruppo: {choice}. Siete circa {ownNumbers}, loro {opponentNumbers}, {place}. Tocca a te decidere dove stare."
+          "body": "Linea del gruppo: {choice}. Siete circa {ownNumbers}, loro {opponentNumbers}, {place}. Tocca a te decidere dove stare.{help}"
         },
         "loot": {
           "title": "Il materiale tolto agli altri",
@@ -115,7 +115,7 @@
         },
         "opportunity": {
           "title": "Arrivano quelli {opponent, del}",
-          "body": "Oggi si sa dove passeranno i tifosi {opponent, del}: {place}. Voi siete circa {ownNumbers}, loro circa {opponentNumbers}. Si può tendere un'imboscata, affrontarli a viso aperto o lasciar perdere."
+          "body": "Oggi si sa dove passeranno i tifosi {opponent, del}: {place}. Voi siete circa {ownNumbers}, loro circa {opponentNumbers}. Si può tendere un'imboscata, affrontarli a viso aperto o lasciar perdere.{help}"
         }
       },
       "result": {
@@ -125,8 +125,8 @@
             "v2": "{opponent} costretti a ritirarsi"
           },
           "body": {
-            "v1": "{place}, {group} prende il controllo della situazione e {opponent} si disperde. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, {group} resta in controllo e {opponent} lascia il campo. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v1": "{place}, {group} prende il controllo della situazione e {opponent} si disperde. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}",
+            "v2": "{place}, {group} resta in controllo e {opponent} lascia il campo. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}"
           }
         },
         "win": {
@@ -135,8 +135,8 @@
             "v2": "Scontro con {opponent}: il gruppo tiene"
           },
           "body": {
-            "v1": "{place}, {group} resta in piedi e {opponent} si ritira. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, {group} regge il contatto e {opponent} arretra. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v1": "{place}, {group} resta in piedi e {opponent} si ritira. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}",
+            "v2": "{place}, {group} regge il contatto e {opponent} arretra. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}"
           }
         },
         "draw": {
@@ -145,8 +145,8 @@
             "v2": "Scontro con {opponent}: esito aperto"
           },
           "body": {
-            "v1": "{place}, nessuna delle due parti si impone. Resta tutto aperto. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, il contatto con {opponent} non porta a nulla di definito. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v1": "{place}, nessuna delle due parti si impone. Resta tutto aperto. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}",
+            "v2": "{place}, il contatto con {opponent} non porta a nulla di definito. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}"
           }
         },
         "defeat": {
@@ -155,8 +155,8 @@
             "v2": "{group} cede contro {opponent}"
           },
           "body": {
-            "v1": "{place}, {opponent} ha la meglio e {group} deve cedere terreno. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, {group} non regge il confronto con {opponent}. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v1": "{place}, {opponent} ha la meglio e {group} deve cedere terreno. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}",
+            "v2": "{place}, {group} non regge il confronto con {opponent}. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}"
           }
         },
         "flight": {
@@ -165,8 +165,8 @@
             "v2": "Il gruppo lascia il posto {opponent, al}"
           },
           "body": {
-            "v1": "{place}, il gruppo si disperde senza reggere l'urto. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, davanti {opponent, al} il gruppo rompe i ranghi. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v1": "{place}, il gruppo si disperde senza reggere l'urto. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}",
+            "v2": "{place}, davanti {opponent, al} il gruppo rompe i ranghi. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}"
           }
         },
         "police": {
@@ -175,8 +175,8 @@
             "v2": "Gli agenti dividono i gruppi"
           },
           "body": {
-            "v1": "{place}, prima che si decida qualcosa arrivano gli agenti e dividono {group} e {opponent}. Feriti: {injured}. Fermati o arrestati: {arrested}.",
-            "v2": "{place}, la polizia si mette in mezzo tra {group} e {opponent} prima del contatto. Feriti: {injured}. Fermati o arrestati: {arrested}."
+            "v1": "{place}, prima che si decida qualcosa arrivano gli agenti e dividono {group} e {opponent}. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}",
+            "v2": "{place}, la polizia si mette in mezzo tra {group} e {opponent} prima del contatto. Feriti: {injured}. Fermati o arrestati: {arrested}.{help}"
           }
         },
         "avoided": {
@@ -217,6 +217,11 @@
       "pezzaTaken": {
         "title": "La loro pezza è nostra",
         "body": "Nello scontro con {opponent} {group} ha portato via la pezza di {holder}. Pesa sulla reputazione e sull'ostilità di chi l'ha persa."
+      },
+      "help": {
+        "offer": " Con i rinforzi possono arrivare da fuori: {allies} (circa {allyNumbers}).",
+        "coming": " Da fuori stanno arrivando: {allies} (circa {allyNumbers}).",
+        "came": " A dare una mano c’erano anche: {allies} (circa {allyNumbers})."
       }
     },
     "law": {
@@ -1083,7 +1088,8 @@
     "none": "Nessuno.",
     "leagueTitle": "Campione {league} {season}",
     "cupTitle": "Vincitore di coppa {season}",
-    "positionValue": "{pos}º · {points} pt"
+    "positionValue": "{pos}º · {points} pt",
+    "relations": "Rapporti della tifoseria"
   },
   "standings": {
     "title": "Classifiche",

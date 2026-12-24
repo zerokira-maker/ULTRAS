@@ -40,6 +40,7 @@
     "negotiate": { "difficulty": 12, "slope": 0.3, "rivalryWeight": 0.02 },
     "curvaShare": 0.15,
     "curvaMinRelation": 20,
+    "allies": { "share": { "min": 0.3, "max": 0.8 }, "maxKm": 200, "enemyKm": 400 },
     "ambushHeat": 6
   },
   "ai": { "confrontRatio": 1.4, "avoidRatio": 1, "aggressionWeight": 0.03, "keepLoot": 0.5, "negotiateChance": 0.8 },

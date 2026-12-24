@@ -26,6 +26,12 @@ export type { ClashGroupChoice, ClashOutcome, ClashPlace, ClashResolution, Clash
 /** Where it happens for our side: our city, theirs, elsewhere (terrain modifier). */
 export type ClashGround = 'home' | 'away' | 'neutral';
 
+/** A fanbase of another club that can come to help. */
+export interface ClashAlly {
+  clubId: ID;
+  numbers: number;
+}
+
 /** Everything fixed when the clash opens. */
 export interface ClashContext {
   place: ClashPlace;
@@ -50,6 +56,8 @@ export interface ClashContext {
   protagonistPresent: boolean;
   /** Material the group has with it (item id -> units): clash items raise power, any can be lost. */
   items: Record<ID, number>;
+  /** Who can come from other clubs, fixed here so that messages and fight agree. */
+  allies?: ClashAlly[];
 }
 
 export interface LootEntry {

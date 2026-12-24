@@ -28,7 +28,8 @@ import { findMatch } from '@/sim/football/state';
 import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import type { Member } from '@/sim/members/types';
-import { applyClash, clubName, finalizeClash, settleLoot } from './consequences';
+import { applyClash, clubName, finalizeClash, helpParams, settleLoot } from './consequences';
+import { alliesFor } from './allies';
 import { fanbaseNumbers, groupSize, reinforcementsFor, sidePowers } from './power';
 import { groupChoiceOutcome, winOdds, drawOutcome } from './resolve';
 import type {
@@ -127,7 +128,7 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
   );
   const opponentNumbers =
     input.opponentNumbers ?? Math.max(1, ground === 'home' ? turnout : Math.min(turnout, contingent(ctx, input, ownNumbers)));
-  return {
+  const context: ClashContext = {
     place: input.place,
     ground,
     opponentClubId: input.opponentClubId,
@@ -143,6 +144,8 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
     protagonistPresent: input.protagonistPresent ?? protagonistCanBeThere(ctx, input.place),
     items: { ...(input.items ?? carriedOf(ctx, matchId)) },
   };
+  context.allies = alliesFor(world, data, context);
+  return context;
 }
 
 function protagonistDecidesGroup(ctx: SimContext, context: ClashContext): boolean {
@@ -209,6 +212,8 @@ function openDecision(
     loot: extra.loot ?? [],
   };
   world.clashes.pending.push(pending);
+  // Who may come when the group is asked, who is coming once reinforcements are called.
+  const help = stage === 'group' ? 'offer' : stage === 'stance' && pending.groupChoice === 'reinforcements' ? 'coming' : null;
   const msg = pushMessage(ctx, {
     kind: 'decision',
     titleKey: `${INBOX}.${textKey}.title`,
@@ -220,6 +225,7 @@ function openDecision(
       opponentNumbers: context.opponentNumbers,
       choice: pending.groupChoice ? `$t(clash.choice.${pending.groupChoice})` : '',
       items: pending.loot.reduce((a, e) => a + e.quantity, 0),
+      ...helpParams(ctx, context, help),
     },
     important: true,
     refId: id,

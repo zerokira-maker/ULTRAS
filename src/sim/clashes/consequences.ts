@@ -83,6 +83,16 @@ const add = (list: LootEntry[], type: string, quantity: number): void => {
   else list.push({ type, quantity });
 };
 
+/** Text params naming the allies; `help` is the sentence to add, empty when there is nothing to say. */
+export function helpParams(ctx: SimContext, context: ClashContext, kind: 'offer' | 'coming' | 'came' | null) {
+  const allies = context.allies ?? [];
+  return {
+    help: kind && allies.length > 0 ? `$t(inbox.clash.help.${kind})` : '',
+    allies: allies.map((a) => clubName(ctx, a.clubId)).join(', '),
+    allyNumbers: allies.reduce((n, a) => n + a.numbers, 0),
+  };
+}
+
 export function clubName(ctx: SimContext, clubId: string): string {
   return clubDef(ctx.data, clubId).name;
 }
@@ -250,7 +260,8 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
   if (fight && context.place === 'outflow') world.flags['clash.outflow'] = 1;
 
   // Result message and news.
-  const resultParams = { ...params, injured, arrested };
+  const came = fight && input.groupChoice === 'reinforcements' ? 'came' : null;
+  const resultParams = { ...params, injured, arrested, ...helpParams(ctx, context, came) };
   const text = { world, data, rng };
   pushMessage(ctx, {
     kind: 'info',

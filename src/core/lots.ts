@@ -18,7 +18,7 @@ export const LOT_SALTS = {
     convocation: 'convocation',
     questore: 'questore',
   },
-  clashes: { participants: 'clashes.participants', contingent: 'clashes.contingent', ambush: 'clashes.ambush' },
+  clashes: { participants: 'clashes.participants', contingent: 'clashes.contingent', ambush: 'clashes.ambush', allies: 'clashes.allies' },
 } as const;
 
 export type LotModule = keyof typeof LOT_SALTS;

@@ -4,6 +4,7 @@
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { getRivalry } from '@/sim/rivals/relations';
 import { clubDef, leagueDef, leagueIdOf, leaguesByTier, poolDef } from './defs';
 import { isEveningKickoff } from './fixtures';
 import { allMatches, allTables, type MatchLocation } from './state';
@@ -394,7 +395,19 @@ export function getClub(world: World, data: GameData, clubId: string): ClubDetai
         .map((h) => ({ season: h.season, leagueId: h.leagueId, leagueName: h.leagueName })),
       cups: world.football.history.filter((h) => h.cupWinnerId === clubId).map((h) => h.season),
     },
+    relations: relationsOf(world, data, clubId),
   };
+}
+
+function relationsOf(world: World, data: GameData, clubId: string): ClubDetailView['relations'] {
+  return Object.keys(world.clubs)
+    .filter((id) => id !== clubId)
+    .flatMap((id) => {
+      const { value, type } = getRivalry(world, data, clubId, id);
+      return type === 'neutral' ? [] : [{ club: clubRef(data, id), type, value }];
+    })
+    .sort((a, b) => b.value - a.value || (a.club.id < b.club.id ? -1 : 1))
+    .map(({ club, type }) => ({ club, type }));
 }
 
 /** Club name helper for other systems' texts (proper noun from data). */

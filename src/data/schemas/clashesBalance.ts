@@ -163,6 +163,14 @@ export const clashesBalanceSchema = z.object({
     curvaShare: prob,
     /** Minimum curva relation value of a group that sends reinforcements. */
     curvaMinRelation: num,
+    /** Other fanbases that come to help (sim/clashes/allies.ts). */
+    allies: z.object({
+      /** Each brings our numbers x [min, max]; all together never more than x max. */
+      share: rangeSchema,
+      /** How far they travel to the place of the clash; farther against their own enemy. */
+      maxKm: z.number().positive(),
+      enemyKm: z.number().positive(),
+    }),
     ambushHeat: z.number().min(0),
   }),
   /** Leader AI (group choice when the protagonist does not decide). Ratio = P_own / P_opp. */

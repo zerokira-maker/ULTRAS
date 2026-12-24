@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NpcView } from '@/sim/football/views';
+import { RIVALRY_TYPES } from '@/sim/rivals/types';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { formatSeason, formatShortDate } from '../format';
 import { useLanguage } from './shared';
-import { QueryView, Swatch, roundText, scoreText } from './football/common';
+import { ClubLink, QueryView, Swatch, roundText, scoreText } from './football/common';
 import { nextSort, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
@@ -116,6 +117,28 @@ export function ClubScreen() {
                 extra={[['club.wealth', d.president.wealth]]}
               />
               <Person role={t('club.coach')} npc={d.coach} extra={[['club.quality', d.coach.quality]]} />
+            </div>
+
+            <div className={styles.panel} data-testid="club-relations">
+              <h2>{t('club.relations')}</h2>
+              {d.relations.length === 0 ? (
+                <p className={styles.dim}>{t('club.none')}</p>
+              ) : (
+                <dl className={`${fstyles.kv} ${fstyles.relations}`}>
+                  {RIVALRY_TYPES.filter((type) => d.relations.some((r) => r.type === type)).map((type) => (
+                    <div key={type} style={{ display: 'contents' }}>
+                      <dt>{t(`rivalry.type.${type}`)}</dt>
+                      <dd>
+                        {d.relations
+                          .filter((r) => r.type === type)
+                          .map((r) => (
+                            <ClubLink key={r.club.id} club={r.club} />
+                          ))}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
 
             <div className={styles.panel}>
