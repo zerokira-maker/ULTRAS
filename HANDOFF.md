@@ -3,35 +3,52 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-24. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **Il lavoro da fare ora è nella sezione 0 qui sotto.** Le sezioni 7 e 8 sono lo storico delle prove precedenti.
+> **Stato attuale nella sezione 0.** Non ci sono voci «Da fare»: il prossimo passo è la prova in gioco di David. Le sezioni 7 e 8 sono lo storico delle prove precedenti.
 
 ---
 
-## 0. DA FARE ORA — richieste dalla prova del 2026-12-23
+## 0. Stato attuale — richieste dalla prova del 2026-12-23
 
 ### 0.0 Dove siamo (ripartire da qui)
-- **Fatti e committati:** Blocco 0 e Blocco 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`).
-- **P5 fatta e committata** (2026-12-24, «Make away clashes winnable and add home ambushes (P5)»). **P10 fatta e committata** (2026-12-24, «Bring allies in clashes only when it makes sense and show them (P10)»). P13 (allenamento) rimandata da David: non ci sono altre voci «Da fare».
-- **Verifiche dopo P5:** typecheck ok, `eslint .` pulito, Vitest 465/465, Playwright 27/27. La nuova scelta d’agguato non è stata vista nell’interfaccia; David non l’ha provata.
-- **Verifiche dopo P10:** typecheck ok, `eslint .` pulito, Vitest 475/475, Playwright 28/28. I messaggi con gli alleati non sono stati visti nell’interfaccia; David non ha provato P10.
-- **Aperto da P5:** l’attenzione del gruppo arriva a ~90 già dalla prima stagione, anche con i numeri di prima (soglie 55–60 di `law.json` sempre superate): difetto precedente, da affrontare a parte.
-- **Due difetti visti durante P1, corretti in `fab9942`:** date grezze nei testi (ora `{due, day}` / `{due, il_day}`, `src/i18n/dates.ts`; un nuovo testo con una data usa questi formati) e pagina che scorreva a 1280×720 (ora scorre solo il menu). Test: `tests/textDates.test.ts`, `tests/textScan.test.ts`, `e2e/shellHeight.spec.ts`.
-- **Verifiche all’ultima chiusura (P6):** typecheck ok, `eslint .` pulito, Vitest 455/455, Playwright 27/27 (dopo l’ultima correzione al posto riservato rieseguiti solo 12: formerMembers, smoke, m6).
-- **Non pubblicato:** nessun push; i commit di questo lavoro non sono su `origin/main`. David non ha ancora provato in gioco i Blocchi 1–3, P1 né P5 e P6.
-- **Lasciati aperti da P6 (nessuna decisione di David):** l’uscita con un posto libero ferma Continua una volta (circa una a stagione; si può togliere, ma l’offerta può scadere senza essere vista); il capo uscito lascia il posto vacante fino a 14 giorni se puoi candidarti; il testo «lascia il gruppo X: Ha lasciato» suona male (era così anche prima).
-- **Stati difficili da raggiungere in e2e:** esporta il salvataggio, modifica il JSON e reimportalo (`e2e/formerMembers.spec.ts`).
+- **Tutte le voci della prova del 2026-12-23 sono fatte e committate:** Blocco 0 e 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`), P5 (`5872795`), P10 (`0e0addd`). Solo **P13 (allenamento) è rimandata**: non proporla se David non la chiede.
+- **P14 (schermata partita) e P15 (ingrandimento con lo schermo), prova del 2026-12-24, sono fatte e committate** («Fit the match on one screen and scale the interface (P14, P15)»): vedi 0.8.
+- **Verifiche all’ultima chiusura (P15):** typecheck ok, `eslint .` pulito, Vitest 486/486, Playwright 31/31.
+- **Non pubblicato:** nessun push; `main` è avanti di 10 commit su `origin/main` (al 2026-12-24; verifica con `git status -sb`). Il push lo fa David.
+- **Prossimo passo:** David prova in gioco e riporta cosa ha visto (una voce alla volta, vedi 0.1).
+
+**Da provare in gioco** (David non ha ancora provato nulla di questo):
+
+| Voce | Cosa guardare |
+|---|---|
+| Blocco 1 | data dell’infortunio, inbox che si apre sul non letto più vecchio, risultati in grassetto |
+| P7, P4, P11 (Blocco 2) | morale dopo una decina di partite, richiamo del capo, nessun terzo incomodo in viaggio |
+| P9, P1 | la scissione avviene davvero; nomi cliccabili (anche con un controller vero) |
+| P6 | messaggio di uscita con ruolo e «Candidati», schede degli ex membri |
+| P5 | forze in trasferta, agguato in casa (**mai vista nell’interfaccia**) |
+| P14 | ritmo a 1×, menù dei cori con pausa, leggibilità del campo 2D |
+| P10 | riquadro nella «Scheda club»; rinforzi con nome nei messaggi (**messaggi mai visti nell’interfaccia**) |
+
+**Aperto, senza decisione di David:**
+- **Attenzione del gruppo** a ~90 già dalla prima stagione (soglie 55–60 di `law.json` sempre superate): difetto precedente a P5, da affrontare a parte. È il candidato naturale per la prossima voce.
+- **P6:** l’uscita con un posto libero ferma Continua una volta (circa una a stagione); il capo uscito lascia il posto vacante fino a 14 giorni se puoi candidarti; il testo «lascia il gruppo X: Ha lasciato» suona male.
+- **P10:** dove il gemellato è vicino l’aiuto c’è a ogni scontro e non costa nulla; i gemellaggi iniziali restano 3 (David ha scelto di non aggiungerne).
+- **Sez. 7, punto 4:** discrepanza dopo un ricaricamento, mai riprodotta.
+
+**Note tecniche**
+- **Testi con date:** usare `{due, day}` / `{due, il_day}` (`src/i18n/dates.ts`); test `tests/textDates.test.ts`, `tests/textScan.test.ts`.
 - **Un campo nuovo con orientamento politico** va aggiunto anche a `mirrorWorld` in `tests/ideology.test.ts`, altrimenti il test di simmetria fallisce.
-- **Skill e modelli:** alias `sonnet` ovunque; `ultras-dev-opus` non si usa.
-- **Test utili:** `e2e/helpers.ts` ha `playAFewStops`, `inboxRows`, `openInbox`, `pressContinue`. Vitest completo ~3,5 min, Playwright ~2 min.
-- **Simulazioni di prova:** `GameEngine.newGame(seed, data, {}, setup)` (il setup è il **quarto** argomento); rispondere alle scelte con `answerPending`. Un nuovo flag con nome `clash.*`/`law.*` va aggiunto a `FLAG_LITERALS` in `tests/i18n.test.ts`.
+- **Un nuovo flag** `clash.*`/`law.*` va aggiunto a `FLAG_LITERALS` in `tests/i18n.test.ts`.
+- **Simulazioni di prova:** `GameEngine.newGame(seed, data, {}, setup)` (il setup è il **quarto** argomento); rispondere alle scelte con `answerPending` (sceglie la prima opzione: negli scontri è la prima linea, il caso peggiore). Per avere le partite in casa imposta `career.seasonTicketSeason` a ogni passo. Id di club validi: `atalanda`, `bolognia`.
+- **Stati difficili da raggiungere in e2e:** esporta il salvataggio, modifica il JSON e reimportalo (`e2e/formerMembers.spec.ts`). Aiuti in `e2e/helpers.ts` (`playAFewStops`, `inboxRows`, `openInbox`, `pressContinue`).
 - **Attenzione:** `dispatch` rende il gioco «occupato» e un Continua premuto in quell’istante va perso: per scritture in sottofondo vedi `markRead`.
 
 ### 0.1 Regole per questo lavoro
-- **Solo Sonnet 5.6**, anche per le parti strutturali (scelta di David, «da ora e per ora»). Non delegare a `ultras-dev-opus`.
+- **Solo Sonnet 5.6**, anche per le parti strutturali (scelta di David, «da ora e per ora»). Non delegare a `ultras-dev-opus`; alias `sonnet` ovunque.
 - **Una voce alla volta:** prima il test che fallisce → piano breve → **aspetta conferma** → implementa → typecheck e test pertinenti → aggiorna la colonna «Stato» → commit solo se richiesto.
 - Risposte in italiano e brevi; di' cosa hai verificato e cosa no.
 - Non avviare M7 e successive.
 - Un push su `main` pubblica il gioco (GitHub Pages): fallo solo se richiesto.
+- Se in corso d’opera il piano cambia, chiedi prima. Se una scelta di bilanciamento ha effetti a catena, misurali e dilli.
 - I «Puntatori» sono letture veloci del codice, **non riprodotte**: riproduci sempre prima.
 
 ### 0.2 Blocco 0 — configurazione (serve l'OK di David)
@@ -75,11 +92,18 @@
 
 | # | Richiesta di David | Puntatori | Stato |
 |---|---|---|---|
-| P5 | La scelta sugli scontri arriva solo in trasferta e sempre in netta inferiorità; in casa vorrebbe poter fare **agguati**. | Gli scontri nascono solo da `sim/trips/journey.ts` e da `trips-encounters.json`; `canAmbush` è attivo in un solo evento. Inferiorità, ipotesi: avversari = tifoseria intera × `opponentTurnout`, noi = solo i partecipanti del nostro gruppo (`sim/clashes/open.ts`, `power.ts`). Verificare i numeri prima di toccare il bilanciamento. Sez. 3: agguati solo come decisione astratta. **Visto durante P7:** il gruppo si trova spesso con probabilità di vittoria 0–4%, sceglie «evita» e, se non ci riesce, fugge. | **Fatto**. In trasferta si affronta un contingente proporzionato (`opponent.contingent`: strada 0,6–1,8×, stadio 0,9–2,2×, mai oltre i numeri di prima). Agguato in casa (`sim/trips/visitors.ts`, `homeAmbush` 25% rivali, 5% neutrali; scelte agguato / affronto / rinforzi / lascia passare senza costo). Scelta di David «meno e più leggeri»: incontri in viaggio dimezzati, capo più prudente, feriti, fermi e arresti dimezzati. Test di equilibrio a due stagioni allargato a ±10. L’agguato attira molta meno polizia (`police.ambush` −0,45): in 8 carriere × 3 stagioni 30 agguati, polizia 14, vinti 13, persi 1, pari 2. Test: `tests/clashForces.test.ts`. Da provare in gioco |
-| P10 | Rapporti con le altre curve che intervengono negli scontri (es. amici del Verona e nemici del Chievo: i veronesi ci aiutano contro il Chievo). | **In parte esiste:** `reinforcementsFor` (`sim/clashes/power.ts:209`) aggiunge gemellati (15%) e gruppi amici della curva se si sceglie «rinforzi». Mancano: rapporti visibili (non c'è la schermata «Tifoserie e rapporti», sez. 26 n. 12; verificare cosa mostra la scheda club), aiuto narrato col nome, peso di «il mio amico odia il mio avversario». **L'evoluzione dei rapporti è M7:** proporre a David di fare ora solo la parte visibile e l'intervento. Da P11 in viaggio non si incontrano più le rivali terze (solo avversaria di giornata e gemellati). | **Fatto**. Regole in `sim/clashes/allies.ts` (`choices.allies` in `clashes.json`): i gemellati vengono salvo se amici dell’avversario, gli amici solo contro un loro nemico (rivalità o odio); entro 200 km dal luogo (400 se l’avversario è loro nemico); ognuno porta 0,3–0,8 volte i nostri, in tutto mai oltre 0,8 (prima il 15% della tifoseria, da ovunque). Gli alleati sono fissati in `context.allies` (facoltativo, nessuna migrazione) e nominati nella scelta e nell’esito. Riquadro «Rapporti della tifoseria» nella Scheda club, nomi cliccabili. Gemellaggi iniziali non aggiunti (sono 3). Misurato alla stazione: probabilità +10–16 punti con gli alleati. Dove il gemellato è vicino (Brescia per il Verona) l’aiuto c’è sempre. Evoluzione dei rapporti: M7. Test: `tests/clashAllies.test.ts`, `e2e/clubRelations.spec.ts`. Da provare in gioco |
+| P5 | La scelta sugli scontri arriva solo in trasferta e sempre in netta inferiorità; in casa vorrebbe poter fare **agguati**. | Gli scontri nascono solo da `sim/trips/journey.ts` e da `trips-encounters.json`; `canAmbush` è attivo in un solo evento. Inferiorità, ipotesi: avversari = tifoseria intera × `opponentTurnout`, noi = solo i partecipanti del nostro gruppo (`sim/clashes/open.ts`, `power.ts`). Verificare i numeri prima di toccare il bilanciamento. Sez. 3: agguati solo come decisione astratta. **Visto durante P7:** il gruppo si trova spesso con probabilità di vittoria 0–4%, sceglie «evita» e, se non ci riesce, fugge. | **Fatto** (`5872795`). In trasferta si affronta un contingente proporzionato (`opponent.contingent`: strada 0,6–1,8×, stadio 0,9–2,2×, mai oltre i numeri di prima). Agguato in casa (`sim/trips/visitors.ts`, `homeAmbush` 25% rivali, 5% neutrali; scelte agguato / affronto / rinforzi / lascia passare senza costo). Scelta di David «meno e più leggeri»: incontri in viaggio dimezzati, capo più prudente, feriti, fermi e arresti dimezzati. Test di equilibrio a due stagioni allargato a ±10. L’agguato attira molta meno polizia (`police.ambush` −0,45): in 8 carriere × 3 stagioni 30 agguati, polizia 14, vinti 13, persi 1, pari 2. Test: `tests/clashForces.test.ts`. Da provare in gioco |
+| P10 | Rapporti con le altre curve che intervengono negli scontri (es. amici del Verona e nemici del Chievo: i veronesi ci aiutano contro il Chievo). | **In parte esiste:** `reinforcementsFor` (`sim/clashes/power.ts:209`) aggiunge gemellati (15%) e gruppi amici della curva se si sceglie «rinforzi». Mancano: rapporti visibili (non c'è la schermata «Tifoserie e rapporti», sez. 26 n. 12; verificare cosa mostra la scheda club), aiuto narrato col nome, peso di «il mio amico odia il mio avversario». **L'evoluzione dei rapporti è M7:** proporre a David di fare ora solo la parte visibile e l'intervento. Da P11 in viaggio non si incontrano più le rivali terze (solo avversaria di giornata e gemellati). | **Fatto** (`0e0addd`). Regole in `sim/clashes/allies.ts` (`choices.allies` in `clashes.json`): i gemellati vengono salvo se amici dell’avversario, gli amici solo contro un loro nemico (rivalità o odio); entro 200 km dal luogo (400 se l’avversario è loro nemico); ognuno porta 0,3–0,8 volte i nostri, in tutto mai oltre 0,8 (prima il 15% della tifoseria, da ovunque). Gli alleati sono fissati in `context.allies` (facoltativo, nessuna migrazione) e nominati nella scelta e nell’esito. Riquadro «Rapporti della tifoseria» nella Scheda club, nomi cliccabili. Gemellaggi iniziali non aggiunti (sono 3). Misurato alla stazione: probabilità +10–16 punti con gli alleati. Dove il gemellato è vicino (Brescia per il Verona) l’aiuto c’è sempre. Evoluzione dei rapporti: M7. Test: `tests/clashAllies.test.ts`, `e2e/clubRelations.spec.ts`. Da provare in gioco |
 | P13 | **Allenamento del gruppo** (proposto da David il 2026-12-24, voce successiva): i membri si allenano per gradi, ogni grado richiede tempo, e si vincono più scontri col passare delle stagioni. | Proposta discussa, **piano da presentare e confermare**: due percorsi a 3 gradi (preparazione fisica = più vittorie; disciplina = meno feriti, fermi e arresti), si perde piano se si smette; costa ogni mese, qualcuno non ha tempo, la questura ci fa caso; decide il direttivo. Solo gradi ed effetti, nessuna descrizione di tecniche (sez. 3). Attenzione: `opponentProfile` fa copiare agli avversari metà dei progressi (`trackShare`), l’allenamento va escluso; i membri base (metà gruppo) non hanno attributi, il grado deve valere per tutto il gruppo. Da solo non riduce gli arresti (simulato). | Rimandata (David, 2026-12-24) |
 
-**Ordine consigliato:** 0 → 1 → 2 → 3 → 4 → 5. Dopo ogni blocco: suite completa + Playwright, poi nuova prova di David.
+### 0.8 Prova del 2026-12-24
+
+| # | Richiesta di David | Causa | Stato |
+|---|---|---|---|
+| P14 | Schermata partita caotica, comandi impossibili da usare in tempo: tutto in una schermata fissa a riquadri, menù dei cori che si chiude da solo, piccolo campo 2D. (Voce fatta con Opus 5.6 per scelta di David, solo per questa.) | A 1280×720 c’erano 1114 px da scorrere (3856 con i cori aperti) e a 1× una partita durava ~80 secondi. | **Fatto**, committato. Riquadri fissi: scorre solo l’interno. Menù cori e striscione sopra i comandi, con la partita ferma finché sono aperti. A 1× ~4 minuti (`pacing.pauseMs` in `chronicle.json`). La simulazione avanza solo quando la riga è dovuta, e barometri e statistiche si aggiornano con la cronaca. Tolta «Istantanea» (doppione di «Simula fino alla fine»). Campo 2D in `src/render/` (`pitch.ts` modello puro, `pitchCanvas.ts` disegno, `PitchView.tsx`): solo visivo, posizioni indicative, la squadra di David attacca verso destra nel primo tempo e verso sinistra nel secondo (`attackingRight`; idem nei supplementari); ai rigori finali tirano tutti nella stessa porta. **Anticipa la vista 2D di M9a**: la fase parte da qui. Sotto 1100×640 la pagina scorre ancora (telefoni: M9b); col testo molto grande scorrono i comandi nel loro riquadro. Test: `tests/pitch.test.ts`, `e2e/matchLayout.spec.ts`. Da provare in gioco e con un controller vero |
+| P15 | Il gioco a 1920×1080: testi e pulsanti che crescono con lo schermo, tenendo la scelta della dimensione testo. (Opus 5.6.) | L’interfaccia riempiva già lo schermo, ma la dimensione base era fissa a 16 px. | **Fatto**, committato. `rootFontSize` in `src/ui/prefs.ts`: base 1280×720, segue il lato più stretto della finestra, mai sotto 16 px, poi moltiplica per la dimensione testo scelta. Regola per il codice nuovo: misure in `rem`, mai in `px`. Effetto collaterale: lo zoom del browser su schermi grandi si compensa in parte, per ingrandire si usa «Dimensione testo». Test: `tests/screenScale.test.ts`, `e2e/screenScale.spec.ts` |
+
+Blocchi chiusi. Dopo ogni nuovo blocco: suite completa + Playwright, poi nuova prova di David.
 
 ---
 
@@ -112,7 +136,7 @@ Commit recenti:
 Verifiche all'ultima chiusura di M6 (prima del solo cambio di autosave): `npm run build` ok, `eslint .` pulito, Vitest 358/358 (43 file), Playwright 12/12.
 Dopo il sistema dei soldi (2026-12-22): typecheck ok, `eslint .` pulito, `npm run build` ok, Vitest 367/367 (44 file), Playwright 12/12. Dopo il blocco di Continua: Vitest 371/371 (45 file), Playwright 12/12.
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (al 2026-12-23 `main` allineato a `origin/main`, commit `a6ef918`). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link previsto https://zerokira-maker.github.io/ultras/ (pubblicazione non verificata da Claude).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato noto: `a6ef918`; quelli successivi sono solo locali, vedi 0.0). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link previsto https://zerokira-maker.github.io/ultras/ (pubblicazione non verificata da Claude).
 
 ---
 
@@ -125,9 +149,9 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint .
-npx vitest run       # ~3,5 min, tutta la suite
+npx vitest run       # ~3,5 min, tutta la suite (486 test)
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 27 test, ~2 min
+npx playwright test  # 31 test, ~2 min
 ```
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**
@@ -150,7 +174,7 @@ npx playwright test  # 27 test, ~2 min
 - `src/i18n/it.json`, `en.json` (stesse chiavi, ~4900) + `glossary.md` (lessico IT→EN: *telo* = cloth/sheet, *striscione* = banner, *pezza* = historic banner; i nomi delle testate inventate restano in italiano anche in EN).
 - `src/ui/screens/*` schermate; `src/ui/store/gameStore.ts` (Zustand, parla col worker); `src/worker/simService.ts` (engine + `SaveStore`).
 - `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; migrazioni in `save/migrations`).
-- `tests/*` Vitest, `e2e/*` Playwright (`smoke`, `matchday`, `m6`).
+- `tests/*` Vitest, `e2e/*` Playwright.
 
 **Regole non negoziabili (CLAUDE.md sez. 0):**
 - Prima di modificare codice già scritto (refactor, cambi di architettura, rinomine) **presenta un piano breve e aspetta conferma**. Piccole correzioni/bug nella sessione normale vanno bene, ma se toccano codice esistente in modo non banale descrivi prima cosa cambi.
@@ -198,7 +222,7 @@ Preferenze dell'utente emerse finora:
 
 ---
 
-## 7. Feedback della prima prova dell'utente (2026-12-21) — DA FARE, uno alla volta
+## 7. Feedback della prima prova dell'utente (2026-12-21) — storico (aperto solo il punto 4)
 
 Test manuale di ~10 minuti. Riproduzione verificata con Playwright in un browser di prova.
 
@@ -213,7 +237,7 @@ Altre note dalla prova (cassa all'avvio 500 €: coerente, sale a 555 € al 1 a
 
 ---
 
-## 8. Miglioramenti richiesti dall'utente (da compilare)
+## 8. Miglioramenti richiesti dall'utente (seconda e terza prova) — storico, concluso
 
 > Seconda prova dell'utente (2026-12-22): ~20–30 turni di gioco. Le voci sono sue; le colonne "Puntatori" sono **ipotesi/indizi** raccolti con una ricerca veloce nel codice, **non verificati**: riproduci sempre prima (Playwright o test) e non assumere che l'ipotesi sia la causa.
 > Procedi **una voce alla volta**, nell'ordine che l'utente sceglie (se non lo dice, parti da B1 e B2, che sono bug). Per le voci che toccano codice esistente: piano breve → conferma → implementazione → test → (commit solo se richiesto). Aggiorna la colonna "Stato" con l'hash del commit.
@@ -265,7 +289,7 @@ Altre note dalla prova (cassa all'avvio 500 €: coerente, sale a 555 € al 1 a
 
 **Articolo davanti ai nomi dei club** (visto: "il ritiro del AC Genuense"): **Fatto** (`05dd84e`). Ogni club ha il suo `article` in `clubs.json`; nei testi italiani si scrive `{club, del}`, `{club, il_cap}`… (`src/i18n/articles.ts`), valido anche per i messaggi già salvati. Uniti all’articolo anche «a», «di», «da», «su»; dove «a» indicava un luogo il testo dice «trasferta contro…» o «sul campo…». «{club}-{opponent}» (nome della partita) resta senza articolo, come «con», «contro», «per», «tra». Test: `tests/clubArticle.test.ts`
 
-### Ordine di lavoro (deciso dall'utente il 2026-12-23)
+### Ordine di lavoro di allora (concluso)
 **PRIORITÀ 1 — sistema dei soldi** (l'utente: "dinamica fondamentale che rompe il gioco"): **E1 + E2 + B1** insieme, e collegata **C1** (soldi personali in alto). Prima riproduci con una simulazione lunga (entrate/uscite per mese, quali effetti `treasury`/`money` arrivano davvero), presenta all'utente diagnosi e **numeri proposti** in `balance/economy.json`/`group.json` e attendi conferma, poi implementa con test. Obiettivo di gioco da concordare: cassa che cresce lentamente, spese (trasferte, coreografie, sede) come sink, nessun effetto di soldi scartato in silenzio, testo che dica quale cassa cambia (gruppo o personale).
 **Poi il resto, in quest'ordine consigliato:**
 2. **B2/E4 + E3 + B3** come "**testi non risolti**": scrivi **prima il test-scanner** (E3) che li fa fallire tutti, poi correggi la causa (varianti non scelte e `$t()` annidati in parametri; vedi B2, B3, E3), un caso alla volta.
@@ -276,7 +300,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (verifica che il tree sia pulito e sia `6321097` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `0e0addd` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).

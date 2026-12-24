@@ -5,7 +5,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from './store/gameStore';
-import { TEXT_SCALE_FACTOR, usePrefs } from './prefs';
+import { rootFontSize, usePrefs } from './prefs';
 import { uiStore } from './uiStore';
 import { accentFor, applyAccent } from './accent';
 import { setBackFallback } from './input/back';
@@ -41,7 +41,12 @@ export function App() {
   useInput();
 
   useEffect(() => {
-    document.documentElement.style.fontSize = `${16 * TEXT_SCALE_FACTOR[textScale]}px`;
+    const resize = () => {
+      document.documentElement.style.fontSize = `${rootFontSize(window.innerWidth, window.innerHeight, textScale)}px`;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    return () => window.removeEventListener('resize', resize);
   }, [textScale]);
 
   useEffect(() => {

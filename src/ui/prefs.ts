@@ -14,6 +14,19 @@ export type MatchSpeed = (typeof MATCH_SPEEDS)[number];
 /** Root font size multiplier per scale (base 16px: 14px minimum text stays above the 720p floor). */
 export const TEXT_SCALE_FACTOR: Record<TextScale, number> = { normal: 1, large: 1.15, xlarge: 1.3 };
 
+/** Screen the interface is laid out for (sez. 5): on larger ones everything grows with it. */
+const BASE_SCREEN = { width: 1280, height: 720, fontSize: 16 } as const;
+
+/**
+ * Root font size (px): every size of the interface is in rem, so this scales all of it.
+ * Follows the tighter side of the window, by half pixels rounded down: what fits at
+ * 1280x720 fits on any larger screen. Never below the base size.
+ */
+export function rootFontSize(width: number, height: number, textScale: TextScale): number {
+  const scale = Math.max(1, Math.min(width / BASE_SCREEN.width, height / BASE_SCREEN.height));
+  return (Math.floor(BASE_SCREEN.fontSize * scale * 2) / 2) * TEXT_SCALE_FACTOR[textScale];
+}
+
 export interface Prefs {
   language: Language;
   textScale: TextScale;

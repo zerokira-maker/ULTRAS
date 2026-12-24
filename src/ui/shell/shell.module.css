@@ -55,6 +55,17 @@
   min-height: 0;
 }
 
+/* A screen that fills the space left under the banners, instead of growing with its content. */
+.mainFill {
+  display: flex;
+  flex-direction: column;
+}
+
+.mainFill > .content {
+  flex: 1;
+  min-height: 0;
+}
+
 .badge {
   margin-left: auto;
   padding: 0 0.5rem;

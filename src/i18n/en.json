@@ -7342,7 +7342,15 @@
     "barometerTitle": "Support barometer",
     "yours": "your curva",
     "support": "Pre-match support index: {home} - {away}",
-    "energy": "Curva energy: {value}",
+    "energyLabel": "Curva energy",
+    "tensionLabel": "Tension",
+    "tabs": "Chronicle, match sheet or statistics",
+    "tab": {
+      "chronicle": "Chronicle",
+      "tabellino": "Match sheet",
+      "stats": "Statistics"
+    },
+    "pitchLabel": "Pitch: {right} attack to the right, {left} to the left",
     "goalsTitle": "Scorers",
     "noGoals": "No goals.",
     "cardsTitle": "Cards",
@@ -9647,7 +9655,6 @@
     },
     "panel": {
       "title": "Curva panel",
-      "status": "Energy {energy} · Barometer {level} · Tension {tension}",
       "rivalChant": "The away sector is singing: you can answer.",
       "action": {
         "chant": "Start a chant",
@@ -9663,6 +9670,8 @@
       "energyCost": "energy {value}",
       "cooldown": "in {minutes}′",
       "library": "More chants",
+      "chantMenu": "Pick a chant",
+      "menuPaused": "match paused",
       "knowledge": "{value}% known",
       "bannerText": "Banner text",
       "bannerSend": "Display",

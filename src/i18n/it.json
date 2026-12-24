@@ -7342,7 +7342,15 @@
     "barometerTitle": "Barometro del tifo",
     "yours": "la tua curva",
     "support": "Indice di tifo prepartita: {home} - {away}",
-    "energy": "Energia della curva: {value}",
+    "energyLabel": "Energia della curva",
+    "tensionLabel": "Tensione",
+    "tabs": "Cronaca, tabellino o statistiche",
+    "tab": {
+      "chronicle": "Cronaca",
+      "tabellino": "Tabellino",
+      "stats": "Statistiche"
+    },
+    "pitchLabel": "Campo: {right} attacca verso destra, {left} verso sinistra",
     "goalsTitle": "Marcatori",
     "noGoals": "Nessun gol.",
     "cardsTitle": "Cartellini",
@@ -9647,7 +9655,6 @@
     },
     "panel": {
       "title": "Pannello della curva",
-      "status": "Energia {energy} · Barometro {level} · Tensione {tension}",
       "rivalChant": "Il settore ospite sta cantando: puoi rispondere.",
       "action": {
         "chant": "Lancia coro",
@@ -9663,6 +9670,8 @@
       "energyCost": "energia {value}",
       "cooldown": "tra {minutes}′",
       "library": "Altri cori",
+      "chantMenu": "Scegli un coro",
+      "menuPaused": "partita in pausa",
       "knowledge": "noto al {value}%",
       "bannerText": "Testo dello striscione",
       "bannerSend": "Esponi",

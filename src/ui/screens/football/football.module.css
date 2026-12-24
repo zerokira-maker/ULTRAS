@@ -244,7 +244,7 @@
 
 .relations .clubButton {
   width: auto;
-  min-height: 44px;
+  min-height: var(--target);
 }
 
 .picker {

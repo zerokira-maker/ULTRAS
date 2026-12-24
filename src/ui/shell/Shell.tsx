@@ -113,11 +113,11 @@ export function Shell() {
           </FocusButton>
         ))}
       </FocusRegion>
-      <main className={styles.main}>
+      <main className={`${styles.main} ${screen === 'match' ? styles.mainFill : ''}`}>
         <ErrorBanner />
         <AutosaveWarning />
         <MatchDayBar />
-        <FocusRegion focusKey="content" autoFocus={screen === 'home'}>
+        <FocusRegion focusKey="content" className={styles.content} autoFocus={screen === 'home'}>
           <ScreenView />
         </FocusRegion>
       </main>

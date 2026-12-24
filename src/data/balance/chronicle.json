@@ -2,9 +2,9 @@
   "variantMemory": 3,
   "lateGoalMinute": 80,
   "pacing": {
-    "pauseMs": [220, 650, 1500, 3200],
+    "pauseMs": [1300, 1900, 3200, 5500],
     "speedDivisor": { "1": 1, "2": 2, "4": 4 },
-    "minPauseMs": 30
+    "minPauseMs": 120
   },
   "colour": {
     "weight": 1,

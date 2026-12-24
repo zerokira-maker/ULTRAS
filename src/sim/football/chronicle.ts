@@ -16,7 +16,7 @@
 import type { TextParams } from '@/core/world';
 import type { ChronicleBalance } from '@/data/schemas/chronicleBalance';
 import type { TextCatalog } from '@/data/textCatalog';
-import type { EventWeight, LiveEvent, LivePeriod, Side } from './liveTypes';
+import type { EventWeight, LiveEvent, LivePeriod, ShotOutcome, Side } from './liveTypes';
 
 export const CHRONICLE_NS = 'chronicle';
 export const FALLBACK_KEY = 'liveMatch.fallbackLine';
@@ -58,6 +58,9 @@ export interface ChronicleLine {
   /** Scoreboard [home, away] after the line. */
   score: [number, number];
   tab?: TabEntry;
+  /** What the 2D pitch needs to stage the event (event lines only). */
+  side?: Side;
+  shot?: { outcome: ShotOutcome | 'goal'; penalty: boolean };
 }
 
 export interface ChronicleContext {
@@ -395,6 +398,10 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
         score: [e.score[0], e.score[1]],
       };
       if (d.tab) line.tab = d.tab;
+      if (e.side !== null) line.side = e.side;
+      if (e.kind === 'shot') line.shot = { outcome: e.outcome, penalty: e.penalty };
+      if (e.kind === 'goal') line.shot = { outcome: 'goal', penalty: e.penalty };
+      if (e.kind === 'shootoutKick') line.shot = { outcome: e.scored ? 'goal' : 'saved', penalty: true };
       lines.push(line);
     }
     const c = ctx.cfg.colour;

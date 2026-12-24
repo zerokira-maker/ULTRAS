@@ -9,6 +9,8 @@ import type { LivePeriod } from '@/sim/football/liveTypes';
 
 export const SPEEDS = ['1', '2', '4', 'instant'] as const;
 export type Speed = (typeof SPEEDS)[number];
+/** Speeds offered while playing; "instant" is the "simulate the rest" button. */
+export const PLAY_SPEEDS = ['1', '2', '4'] as const satisfies readonly Speed[];
 
 type Pacing = MatchChronicleView['pacing'];
 
@@ -31,18 +33,20 @@ export interface PlaybackState {
   finished: boolean;
   paused: boolean;
   speed: Speed;
+  /** The pause owed to the last line was already spent before fetching: the next line shows at once. */
+  due: boolean;
 }
 
 export type PlaybackAction =
   | { type: 'load'; lines: ChronicleLine[]; lastSeq: number; finished: boolean }
-  | { type: 'enqueue'; lines: ChronicleLine[]; lastSeq: number; finished: boolean }
+  | { type: 'enqueue'; lines: ChronicleLine[]; lastSeq: number; finished: boolean; due?: boolean }
   | { type: 'next' }
   | { type: 'drain' }
   | { type: 'setSpeed'; speed: Speed }
   | { type: 'setPaused'; paused: boolean };
 
 export function initialPlayback(paused = false): PlaybackState {
-  return { shown: [], queue: [], lastSeq: 0, finished: false, paused, speed: '1' };
+  return { shown: [], queue: [], lastSeq: 0, finished: false, paused, speed: '1', due: false };
 }
 
 export function playbackReducer(state: PlaybackState, action: PlaybackAction): PlaybackState {
@@ -58,14 +62,15 @@ export function playbackReducer(state: PlaybackState, action: PlaybackAction): P
         queue: [...state.queue, ...fresh],
         lastSeq: Math.max(state.lastSeq, action.lastSeq),
         finished: action.finished,
+        due: state.due || action.due === true,
       };
     }
     case 'next': {
       const [line, ...rest] = state.queue;
-      return line ? { ...state, shown: [...state.shown, line], queue: rest } : state;
+      return line ? { ...state, shown: [...state.shown, line], queue: rest, due: false } : state;
     }
     case 'drain':
-      return { ...state, shown: [...state.shown, ...state.queue], queue: [] };
+      return { ...state, shown: [...state.shown, ...state.queue], queue: [], due: false };
     case 'setSpeed':
       return { ...state, speed: action.speed };
     case 'setPaused':
@@ -77,8 +82,9 @@ export function playbackReducer(state: PlaybackState, action: PlaybackAction): P
 export const needsFetch = (s: PlaybackState): boolean => !s.finished && s.queue.length === 0;
 export const isDone = (s: PlaybackState): boolean => s.finished && s.queue.length === 0;
 
-/** Delay before the next queued line appears: the pause owed to the last line shown. */
+/** Delay before the match moves on: the pause owed to the last line shown. */
 export function nextDelay(s: PlaybackState, pacing: Pacing): number {
+  if (s.due) return 0;
   const last = s.shown[s.shown.length - 1];
   return pauseFor(pacing, last?.weight ?? 0, s.speed);
 }
