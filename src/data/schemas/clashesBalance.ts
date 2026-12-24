@@ -20,7 +20,7 @@ const num = z.number();
 export const CLASH_PLACES = ['station', 'serviceArea', 'march', 'prematch', 'outflow', 'city'] as const;
 export type ClashPlace = (typeof CLASH_PLACES)[number];
 
-export const CLASH_GROUP_CHOICES = ['confront', 'avoid', 'withdraw', 'negotiate', 'reinforcements', 'ambush'] as const;
+export const CLASH_GROUP_CHOICES = ['confront', 'avoid', 'withdraw', 'negotiate', 'reinforcements', 'ambush', 'letPass'] as const;
 export type ClashGroupChoice = (typeof CLASH_GROUP_CHOICES)[number];
 
 export const CLASH_STANCES = ['front', 'rear', 'protect', 'flee'] as const;
@@ -33,6 +33,8 @@ export type ClashOutcome = (typeof CLASH_OUTCOMES)[number];
 /** Every way a clash can end (fight outcomes + no fight). */
 export const CLASH_RESOLUTIONS = [...CLASH_OUTCOMES, 'avoided', 'withdrawn', 'negotiated'] as const;
 export type ClashResolution = (typeof CLASH_RESOLUTIONS)[number];
+
+const rangeSchema = z.object({ min: z.number().positive(), max: z.number().positive() });
 
 const placeSchema = z.object({
   /** Share of the group (our side) that is there. */
@@ -141,6 +143,16 @@ export const clashesBalanceSchema = z.object({
     strengthWeight: z.number().min(0),
     trackShare: prob,
     morale: z.number().positive(),
+    /**
+     * Away from home we do not run into the whole fanbase: they are min..max times our numbers
+     * (deterministic lot), never more than their turnout. `road`: station, service area, city;
+     * `stadium`: march, pre-match, outflow.
+     */
+    contingent: z.object({ road: rangeSchema, stadium: rangeSchema }),
+  }),
+  /** Home match days: the chance to ambush the visitors (sim/trips/visitors.ts). */
+  homeAmbush: z.object({
+    chance: z.object({ twinned: prob, friendly: prob, neutral: prob, rival: prob, hatred: prob }),
   }),
   choices: z.object({
     /** Escort makes avoiding easier. */

@@ -43,6 +43,8 @@ export interface ClashContext {
   ambushed: boolean;
   /** We can set an ambush (known route, planned meeting). */
   canAmbush: boolean;
+  /** We found the chance ourselves (home ambush): no talks or retreat, we may just let them pass. */
+  opportunity?: boolean;
   /** The pezza is with the group: it can be lost. */
   pezzaPresent: boolean;
   protagonistPresent: boolean;

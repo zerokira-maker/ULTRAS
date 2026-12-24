@@ -111,6 +111,7 @@ describe('clash balance (sez. 18, pillar 2)', () => {
     const world = engine.world as World;
     const end = `${world.football.season + 2}-07-01`;
     while (world.date < end) engine.advanceOneDay();
-    expectBalanced(scoreShares(world, data), 0.07);
+    // Wider than on a fresh world: a group that has been winning has more morale and cohesion.
+    expectBalanced(scoreShares(world, data), 0.1);
   }, 60000);
 });

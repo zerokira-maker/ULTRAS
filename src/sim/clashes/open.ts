@@ -6,6 +6,8 @@
  * Who decides:
  *   - protagonist present and level >= balance clashes.decision.groupLevel: a decision with the
  *     group choices (confront, avoid, withdraw, negotiate, reinforcements, ambush);
+ *     an `opportunity` (home ambush) offers ambush, confront, reinforcements or letPass instead,
+ *     and letting them pass costs nothing (no clash record);
  *   - otherwise the leader chooses (leaderChoice); if it comes to a fight and the protagonist is
  *     there, he gets a decision on his own stance (front, rear, protect, flee);
  *   - protagonist absent: everything is resolved at once (only messages and news).
@@ -16,10 +18,12 @@
  */
 import { addDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
+import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
 import { newId } from '@/core/world';
 import { memberLevel } from '@/sim/career/roles';
 import { hasClub } from '@/sim/football/defs';
+import { lot } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
@@ -57,6 +61,8 @@ export interface OpenClashInput {
   escort?: boolean;
   ambushed?: boolean;
   canAmbush?: boolean;
+  /** We found the chance ourselves (ClashContext.opportunity). */
+  opportunity?: boolean;
   /** Default false: set it on matchdays / trips when the pezza travels with the group. */
   pezzaPresent?: boolean;
   /** Default: protagonistCanBeThere(place) — not injured, no active DASPO at stadium places. */
@@ -93,6 +99,15 @@ export function protagonistCanBeThere(ctx: Pick<SimContext, 'world'>, place: Cla
   return !(STADIUM_PLACES.includes(place) && hasActiveDaspo(p, ctx.world.date));
 }
 
+/** Away from home: their people at this meeting, proportional to ours (balance opponent.contingent). */
+function contingent(ctx: SimContext, input: OpenClashInput, ownNumbers: number): number {
+  const { min, max } = ctx.data.balance.clashes.opponent.contingent[
+    input.place === 'march' || input.place === 'prematch' || input.place === 'outflow' ? 'stadium' : 'road'
+  ];
+  const u = lot(ctx.world.seed, ctx.world.date, lotKey('clashes', 'contingent'), input.opponentClubId, input.place);
+  return Math.round(ownNumbers * (min + (max - min) * u));
+}
+
 export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupId: string): ClashContext {
   const { world, data } = ctx;
   const cfg = data.balance.clashes;
@@ -107,14 +122,11 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
   const ownNumbers =
     input.ownNumbers ?? Math.max(1, Math.round(groupSize(group) * place.turnout * (ground === 'away' ? cfg.opponent.ownAwayShare : 1)));
   const fanbase = fanbaseNumbers(world, input.opponentClubId);
+  const turnout = Math.round(
+    (fanbase > 0 ? fanbase : cfg.opponent.fallbackNumbers) * place.opponentTurnout * (ground === 'home' ? cfg.opponent.awayShare : 1),
+  );
   const opponentNumbers =
-    input.opponentNumbers ??
-    Math.max(
-      1,
-      Math.round(
-        (fanbase > 0 ? fanbase : cfg.opponent.fallbackNumbers) * place.opponentTurnout * (ground === 'home' ? cfg.opponent.awayShare : 1),
-      ),
-    );
+    input.opponentNumbers ?? Math.max(1, ground === 'home' ? turnout : Math.min(turnout, contingent(ctx, input, ownNumbers)));
   return {
     place: input.place,
     ground,
@@ -126,6 +138,7 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
     escort: input.escort ?? false,
     ambushed: input.ambushed ?? false,
     canAmbush: (input.canAmbush ?? false) && !(input.ambushed ?? false),
+    ...(input.opportunity ? { opportunity: true } : {}),
     pezzaPresent: input.pezzaPresent ?? false,
     protagonistPresent: input.protagonistPresent ?? protagonistCanBeThere(ctx, input.place),
     items: { ...(input.items ?? carriedOf(ctx, matchId)) },
@@ -138,7 +151,9 @@ function protagonistDecidesGroup(ctx: SimContext, context: ClashContext): boolea
 
 /** Group choices open in this context. */
 export function availableGroupChoices(ctx: Pick<SimContext, 'world' | 'data'>, context: ClashContext): ClashGroupChoice[] {
-  const out: ClashGroupChoice[] = ['confront', 'avoid', 'withdraw', 'negotiate'];
+  const out: ClashGroupChoice[] = context.opportunity
+    ? ['confront', 'letPass']
+    : ['confront', 'avoid', 'withdraw', 'negotiate'];
   if (reinforcementsFor(ctx.world, ctx.data, context).numbers > 0) out.push('reinforcements');
   if (context.canAmbush && !context.ambushed) out.push('ambush');
   return out;
@@ -153,13 +168,15 @@ export function leaderChoice(ctx: SimContext, context: ClashContext): ClashGroup
   const aggression = (leaderId ? world.members[leaderId]?.attributes.aggression : undefined) ?? 10;
   const f = Math.max(0.2, 1 - (aggression - 10) * cfg.aggressionWeight);
   const choices = availableGroupChoices(ctx, context);
-  const base = sidePowers(world, data, context, 'confront');
+  // Our own chance: judged with the surprise on our side, and dropped if it is not good enough.
+  const base = sidePowers(world, data, context, context.opportunity ? 'ambush' : 'confront');
   const ratio = base.own / Math.max(1e-6, base.opponent);
   if (ratio >= cfg.confrontRatio * f) return choices.includes('ambush') ? 'ambush' : 'confront';
   if (choices.includes('reinforcements')) {
     const r = sidePowers(world, data, context, 'reinforcements');
     if (r.own / Math.max(1e-6, r.opponent) >= cfg.confrontRatio * f) return 'reinforcements';
   }
+  if (context.opportunity) return 'letPass';
   if (ratio < cfg.avoidRatio * f) return context.ambushed ? 'confront' : 'avoid';
   return ctx.rng.float() < 1 - cfg.negotiateChance ? 'confront' : 'negotiate';
 }
@@ -178,6 +195,7 @@ function openDecision(
   extra: { groupChoice?: ClashGroupChoice | null; caughtOff?: boolean; record?: ClashRecord | null; loot?: LootEntry[] } = {},
 ): PendingClash {
   const { world, data } = ctx;
+  const textKey = stage === 'group' && context.opportunity ? 'opportunity' : stage;
   const pending: PendingClash = {
     id,
     stage,
@@ -193,8 +211,8 @@ function openDecision(
   world.clashes.pending.push(pending);
   const msg = pushMessage(ctx, {
     kind: 'decision',
-    titleKey: `${INBOX}.${stage}.title`,
-    bodyKey: `${INBOX}.${stage}.body`,
+    titleKey: `${INBOX}.${textKey}.title`,
+    bodyKey: `${INBOX}.${textKey}.body`,
     params: {
       opponent: clubName(ctx, context.opponentClubId),
       place: `$t(clash.place.${context.place})`,
@@ -222,6 +240,8 @@ export function runClash(
   stance: ClashStance | undefined,
   caughtOff?: boolean,
 ): { pending: boolean; record: ClashRecord | null } {
+  // Nothing happens: no fight, no cost, no record.
+  if (choice === 'letPass') return { pending: false, record: null };
   const { world, data } = ctx;
   // A stance answer skips the choice draw: the fight was already decided when it was asked.
   let fightCaughtOff = caughtOff ?? false;

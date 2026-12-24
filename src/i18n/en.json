@@ -20,7 +20,8 @@
       "withdraw": "Pull back",
       "negotiate": "Negotiate",
       "reinforcements": "Call for reinforcements",
-      "ambush": "Set an ambush"
+      "ambush": "Set an ambush",
+      "letPass": "Let them pass"
     },
     "stance": {
       "front": "On the front line",
@@ -111,6 +112,10 @@
         "loot": {
           "title": "The material taken from the others",
           "body": "Among the spoils there are {items} pieces that should not be circulating. They can be kept in the inventory, with the risk that brings, or thrown away at once."
+        },
+        "opportunity": {
+          "title": "{opponent} are coming to town",
+          "body": "Today you know where the {opponent} fans will pass: {place}. You are about {ownNumbers}, they are about {opponentNumbers}. You can set an ambush, face them openly or leave it."
         }
       },
       "result": {

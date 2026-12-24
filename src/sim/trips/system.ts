@@ -3,6 +3,7 @@
  *   onDayStart   closes the trips of matches already played; the group's default plan and the
  *                questura's prescriptions for the next away matches; on the match day the group
  *                departs (treasury pays, hazards, meetings: sim/trips/journey.ts).
+ *                On home match days the visitors may offer an ambush (sim/trips/visitors.ts).
  *   onDayEnd     the match was played: way back, away attendance of the members, national
  *                reputation, TripRecord in world.trips.history.
  * Draws are pure lots keyed by (seed, match, ...): see journey.ts. Clashes opened on the road
@@ -23,6 +24,7 @@ import { plannerGroup } from '@/sim/support/planBase';
 import { homeward, outbound, type TripCtx } from './journey';
 import { awayFixture, decidePrescriptions, ensureTripPlan, quote, upcomingAway } from './plan';
 import type { TripRecord } from './types';
+import { visitorsAmbush } from './visitors';
 
 const MSG = ['trips', 'msg'].join('.');
 
@@ -148,9 +150,11 @@ export const tripsSystem: SimSystem = {
       decidePrescriptions(ctx, f.match.id);
       if (f.match.date === ctx.world.date) depart(ctx, f.match.id);
     }
+    visitorsAmbush(ctx, 'arrival');
   },
 
   onDayEnd(ctx) {
     for (const id of departedMatchIds(ctx)) finish(ctx, id);
+    visitorsAmbush(ctx, 'outflow');
   },
 };

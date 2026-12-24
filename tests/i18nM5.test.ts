@@ -31,7 +31,7 @@ function m5Keys(): string[] {
   const data = loadGameData(rawGameData);
   const keys: string[] = [];
   const titleBody = (base: string) => keys.push(`${base}.title`, `${base}.body`);
-  for (const stage of ['group', 'stance', 'loot']) titleBody(`inbox.clash.decision.${stage}`);
+  for (const stage of ['group', 'opportunity', 'stance', 'loot']) titleBody(`inbox.clash.decision.${stage}`);
   for (const r of CLASH_RESOLUTIONS) titleBody(`inbox.clash.result.${r}`);
   for (const r of CLASH_RESOLUTIONS) titleBody(`news.clash.${r}`);
   for (const k of ['pezzaLost', 'pezzaTaken']) {

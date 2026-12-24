@@ -5,7 +5,7 @@
  * sim/events/engine.ts resolveDecision() and sim/events/views.ts getDecision() delegate here
  * when the refId is a pending clash.
  *
- * Choices (labels): group  clash.choice.<confront|avoid|withdraw|negotiate|reinforcements|ambush>
+ * Choices (labels): group  clash.choice.<confront|avoid|withdraw|negotiate|reinforcements|ambush|letPass>
  *                   stance clash.stance.<front|rear|protect|flee>
  *                   loot   clash.loot.<keep|discard>
  * Defaults on expiry (clashes system, next day): group -> leader's choice, stance -> rear,
@@ -53,6 +53,8 @@ export function fightRisk(world: World, data: GameData, context: ClashContext, c
 function groupChoiceRisk(world: World, data: GameData, context: ClashContext, choice: ClashGroupChoice): number {
   const fight = (c: ClashGroupChoice) => fightRisk(world, data, context, c);
   switch (choice) {
+    case 'letPass':
+      return 0;
     case 'withdraw':
       return context.ambushed ? fight('confront') : 0;
     case 'avoid':
@@ -68,7 +70,9 @@ function groupChoiceRisk(world: World, data: GameData, context: ClashContext, ch
 export function clashChoices(world: World, data: GameData, c: PendingClash): ClashChoiceView[] {
   if (c.stage === 'group') {
     const open = availableGroupChoices({ world, data }, c.context);
-    const all: ClashGroupChoice[] = ['confront', 'avoid', 'withdraw', 'negotiate', 'reinforcements', 'ambush'];
+    const all: ClashGroupChoice[] = c.context.opportunity
+      ? ['ambush', 'confront', 'reinforcements', 'letPass']
+      : ['confront', 'avoid', 'withdraw', 'negotiate', 'reinforcements', 'ambush'];
     return all.map((id) => ({
       id,
       textKey: `clash.choice.${id}`,

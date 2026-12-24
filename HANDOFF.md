@@ -10,12 +10,16 @@
 ## 0. DA FARE ORA — richieste dalla prova del 2026-12-23
 
 ### 0.0 Dove siamo (ripartire da qui)
-- **Fatti e committati:** Blocco 0 e Blocco 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`).
-- **P6 fatto e committato** (commit «Keep former members and offer the freed seat (P6)»).
-- **Prossima voce: P5**, poi P10 (Blocco 5).
+- **Fatti e committati:** Blocco 0 e Blocco 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`).
+- **P5 fatta e committata** (2026-12-24, «Make away clashes winnable and add home ambushes (P5)»). **Prossima voce: P13 (allenamento)**, poi P10.
+- **Verifiche dopo P5:** typecheck ok, `eslint .` pulito, Vitest 465/465, Playwright 27/27. La nuova scelta d’agguato non è stata vista nell’interfaccia; David non l’ha provata.
+- **Aperto da P5:** l’attenzione del gruppo arriva a ~90 già dalla prima stagione, anche con i numeri di prima (soglie 55–60 di `law.json` sempre superate): difetto precedente, da affrontare a parte.
 - **Due difetti visti durante P1, corretti in `fab9942`:** date grezze nei testi (ora `{due, day}` / `{due, il_day}`, `src/i18n/dates.ts`; un nuovo testo con una data usa questi formati) e pagina che scorreva a 1280×720 (ora scorre solo il menu). Test: `tests/textDates.test.ts`, `tests/textScan.test.ts`, `e2e/shellHeight.spec.ts`.
 - **Verifiche all’ultima chiusura (P6):** typecheck ok, `eslint .` pulito, Vitest 455/455, Playwright 27/27 (dopo l’ultima correzione al posto riservato rieseguiti solo 12: formerMembers, smoke, m6).
-- **Non pubblicato:** nessun push; `main` è avanti di 7 commit su `origin/main`. David non ha ancora provato in gioco i Blocchi 1–3, P1 né P6.
+- **Non pubblicato:** nessun push; i commit di questo lavoro non sono su `origin/main`. David non ha ancora provato in gioco i Blocchi 1–3, P1 né P5 e P6.
+- **Lasciati aperti da P6 (nessuna decisione di David):** l’uscita con un posto libero ferma Continua una volta (circa una a stagione; si può togliere, ma l’offerta può scadere senza essere vista); il capo uscito lascia il posto vacante fino a 14 giorni se puoi candidarti; il testo «lascia il gruppo X: Ha lasciato» suona male (era così anche prima).
+- **Stati difficili da raggiungere in e2e:** esporta il salvataggio, modifica il JSON e reimportalo (`e2e/formerMembers.spec.ts`).
+- **Un campo nuovo con orientamento politico** va aggiunto anche a `mirrorWorld` in `tests/ideology.test.ts`, altrimenti il test di simmetria fallisce.
 - **Skill e modelli:** alias `sonnet` ovunque; `ultras-dev-opus` non si usa.
 - **Test utili:** `e2e/helpers.ts` ha `playAFewStops`, `inboxRows`, `openInbox`, `pressContinue`. Vitest completo ~3,5 min, Playwright ~2 min.
 - **Simulazioni di prova:** `GameEngine.newGame(seed, data, {}, setup)` (il setup è il **quarto** argomento); rispondere alle scelte con `answerPending`. Un nuovo flag con nome `clash.*`/`law.*` va aggiunto a `FLAG_LITERALS` in `tests/i18n.test.ts`.
@@ -64,14 +68,15 @@
 | # | Richiesta di David | Puntatori | Stato |
 |---|---|---|---|
 | P1 | Quando un compito è affidato da un personaggio, cliccare sul suo nome porta alla sua scheda. | Esiste già `uiStore.openMember(id, groupId)`. I messaggi portano il nome come testo: serve portare anche l'id (parametri del messaggio). Pensare la soluzione una volta sola, riusabile per P6. Controller e touch: elemento focalizzabile, 44 px. | **Fatto** (`fab9942`). Scelta di David: nomi cliccabili dentro le frasi; **giallo sottolineato = nome cliccabile**, persone e squadre (`--link`, `components/NameLink.tsx`). `InboxMessage.people` (facoltativo, nessuna migrazione) per compiti ed eventi; `NamedText` mette il link nel testo (riusabile per P6); dalla scheda «Torna al messaggio»/Esc/B. La scheda viene portata in vista (sta sotto la tabella membri). Test: `tests/nameLinks.test.ts`, `e2e/taskAssignerLink.spec.ts`. Da provare in gioco con un controller vero |
-| P6 | Quando un membro lascia: dire **che ruolo aveva**, chiedere direttamente se candidarsi, nome cliccabile. Sezione **Ex membri** con scheda e valori fermi al momento dell'uscita. | Messaggio `memberLeft` in `sim/group/messages.ts:39-49` (solo se il rispetto supera `notableRespect`); i ruoli sono già tolti quando parte `members:left` (`membership.ts:65-75`) → conservarli nell'evento. Gli ex membri vengono cancellati dopo 2 stagioni (`formerMembersRetentionSeasons`): decidere quanti tenerne (sez. 29) e salvare un'istantanea (serve migrazione o campo facoltativo). La domanda «ti candidi?» solo se il ruolo è accessibile. Include chi passa a un altro gruppo? Chiedere. | **Fatto** (commit «Keep former members and offer the freed seat (P6)»). Scelte di David: chi passa con una scissione è un ex membro (senza messaggio singolo), si tengono 100 schede (`formerMembersKept`), il posto liberato aspetta 14 giorni (`group.messages.vacancyHoldDays`). Schede ferme in `world.formerMembers` (facoltativo, nessuna migrazione; nelle partite già iniziate la lista parte vuota). Il messaggio dice il ruolo, il nome apre la scheda, «Candidati» se il ruolo è a posti limitati e accessibile (il messaggio ferma Continua una volta). Posto riservato: flag `seat.<gruppo>.<ruolo>`, liberato a fine giornata (`releaseSeats`). Schermata Membri: Attuali / Ex membri. Test: `tests/formerMembers.test.ts`, `e2e/formerMembers.spec.ts`. Da provare in gioco |
+| P6 | Quando un membro lascia: dire **che ruolo aveva**, chiedere direttamente se candidarsi, nome cliccabile. Sezione **Ex membri** con scheda e valori fermi al momento dell'uscita. | Messaggio `memberLeft` in `sim/group/messages.ts:39-49` (solo se il rispetto supera `notableRespect`); i ruoli sono già tolti quando parte `members:left` (`membership.ts:65-75`) → conservarli nell'evento. Gli ex membri vengono cancellati dopo 2 stagioni (`formerMembersRetentionSeasons`): decidere quanti tenerne (sez. 29) e salvare un'istantanea (serve migrazione o campo facoltativo). La domanda «ti candidi?» solo se il ruolo è accessibile. Include chi passa a un altro gruppo? Chiedere. | **Fatto** (`6321097`). Scelte di David: chi passa con una scissione è un ex membro (senza messaggio singolo), si tengono 100 schede (`formerMembersKept`), il posto liberato aspetta 14 giorni (`group.messages.vacancyHoldDays`). Schede ferme in `world.formerMembers` (facoltativo, nessuna migrazione; nelle partite già iniziate la lista parte vuota). Il messaggio dice il ruolo, il nome apre la scheda, «Candidati» se il ruolo è a posti limitati e accessibile (il messaggio ferma Continua una volta). Posto riservato: flag `seat.<gruppo>.<ruolo>`, liberato a fine giornata (`releaseSeats`). Schermata Membri: Attuali / Ex membri. Test: `tests/formerMembers.test.ts`, `e2e/formerMembers.spec.ts`. Da provare in gioco |
 
 ### 0.7 Blocco 5 — scontri e alleanze (il più grande)
 
 | # | Richiesta di David | Puntatori | Stato |
 |---|---|---|---|
-| P5 | La scelta sugli scontri arriva solo in trasferta e sempre in netta inferiorità; in casa vorrebbe poter fare **agguati**. | Gli scontri nascono solo da `sim/trips/journey.ts` e da `trips-encounters.json`; `canAmbush` è attivo in un solo evento. Inferiorità, ipotesi: avversari = tifoseria intera × `opponentTurnout`, noi = solo i partecipanti del nostro gruppo (`sim/clashes/open.ts`, `power.ts`). Verificare i numeri prima di toccare il bilanciamento. Sez. 3: agguati solo come decisione astratta. **Visto durante P7:** il gruppo si trova spesso con probabilità di vittoria 0–4%, sceglie «evita» e, se non ci riesce, fugge. | Da fare |
+| P5 | La scelta sugli scontri arriva solo in trasferta e sempre in netta inferiorità; in casa vorrebbe poter fare **agguati**. | Gli scontri nascono solo da `sim/trips/journey.ts` e da `trips-encounters.json`; `canAmbush` è attivo in un solo evento. Inferiorità, ipotesi: avversari = tifoseria intera × `opponentTurnout`, noi = solo i partecipanti del nostro gruppo (`sim/clashes/open.ts`, `power.ts`). Verificare i numeri prima di toccare il bilanciamento. Sez. 3: agguati solo come decisione astratta. **Visto durante P7:** il gruppo si trova spesso con probabilità di vittoria 0–4%, sceglie «evita» e, se non ci riesce, fugge. | **Fatto**. In trasferta si affronta un contingente proporzionato (`opponent.contingent`: strada 0,6–1,8×, stadio 0,9–2,2×, mai oltre i numeri di prima). Agguato in casa (`sim/trips/visitors.ts`, `homeAmbush` 25% rivali, 5% neutrali; scelte agguato / affronto / rinforzi / lascia passare senza costo). Scelta di David «meno e più leggeri»: incontri in viaggio dimezzati, capo più prudente, feriti, fermi e arresti dimezzati. Test di equilibrio a due stagioni allargato a ±10. L’agguato attira molta meno polizia (`police.ambush` −0,45): in 8 carriere × 3 stagioni 30 agguati, polizia 14, vinti 13, persi 1, pari 2. Test: `tests/clashForces.test.ts`. Da provare in gioco |
 | P10 | Rapporti con le altre curve che intervengono negli scontri (es. amici del Verona e nemici del Chievo: i veronesi ci aiutano contro il Chievo). | **In parte esiste:** `reinforcementsFor` (`sim/clashes/power.ts:209`) aggiunge gemellati (15%) e gruppi amici della curva se si sceglie «rinforzi». Mancano: rapporti visibili (non c'è la schermata «Tifoserie e rapporti», sez. 26 n. 12; verificare cosa mostra la scheda club), aiuto narrato col nome, peso di «il mio amico odia il mio avversario». **L'evoluzione dei rapporti è M7:** proporre a David di fare ora solo la parte visibile e l'intervento. Da P11 in viaggio non si incontrano più le rivali terze (solo avversaria di giornata e gemellati). | Da fare |
+| P13 | **Allenamento del gruppo** (proposto da David il 2026-12-24, voce successiva): i membri si allenano per gradi, ogni grado richiede tempo, e si vincono più scontri col passare delle stagioni. | Proposta discussa, **piano da presentare e confermare**: due percorsi a 3 gradi (preparazione fisica = più vittorie; disciplina = meno feriti, fermi e arresti), si perde piano se si smette; costa ogni mese, qualcuno non ha tempo, la questura ci fa caso; decide il direttivo. Solo gradi ed effetti, nessuna descrizione di tecniche (sez. 3). Attenzione: `opponentProfile` fa copiare agli avversari metà dei progressi (`trackShare`), l’allenamento va escluso; i membri base (metà gruppo) non hanno attributi, il grado deve valere per tutto il gruppo. Da solo non riduce gli arresti (simulato). | Da fare |
 
 **Ordine consigliato:** 0 → 1 → 2 → 3 → 4 → 5. Dopo ogni blocco: suite completa + Playwright, poi nuova prova di David.
 
@@ -119,9 +124,9 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint .
-npx vitest run       # ~110–155 s, tutta la suite
+npx vitest run       # ~3,5 min, tutta la suite
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 12 test, ~50 s
+npx playwright test  # 27 test, ~2 min
 ```
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**
@@ -130,6 +135,7 @@ npx playwright test  # 12 test, ~50 s
 - `python` non è disponibile (alias del Microsoft Store). Usa `node -e` per gli script di servizio.
 - `pkill` non esiste in Git Bash: per fermare processi usa PowerShell (`Stop-Process`), solo quelli che hai avviato tu.
 - Git avvisa "LF will be replaced by CRLF": è solo rumore, non cambiare `core.autocrlf`.
+- Molti file sorgente **non** sono formattati con prettier: non lanciare `prettier --write` su file interi, gonfia il diff.
 - `prettier` riformatta `it.json`/`en.json`: i diff di questi file sono grossi ma l'ordine delle chiavi è stabile e identico tra le due lingue.
 - I test a 20 stagioni (`tests/longRun.test.ts`) durano ~70 s (due run per il confronto di `stateHash`): non ridurli.
 
@@ -269,7 +275,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (verifica che il tree sia pulito e sia `a6ef918` o successivo).
+1. `git status` e `git log --oneline -5` (verifica che il tree sia pulito e sia `6321097` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).

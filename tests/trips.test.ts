@@ -406,6 +406,8 @@ describe('clash outcomes at scale (sez. 18.3)', () => {
     for (const pl of Object.values(d.balance.clashes.places)) pl.police = 0;
     d.balance.clashes.police.escort = 0;
     d.balance.clashes.police.heatWeight = 0;
+    // The engine is measured here, not the leader's caution: he always fights.
+    d.balance.clashes.ai.confrontRatio = 0.01;
   });
 
   it('the stronger side wins more often, never always; the group stays plausible', () => {

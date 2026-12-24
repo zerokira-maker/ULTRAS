@@ -87,6 +87,8 @@ export function groupChoiceOutcome(
   rng: Rng,
 ): ChoiceResult {
   switch (choice) {
+    case 'letPass':
+      return { fight: false, resolution: 'avoided' };
     case 'withdraw':
       // Caught in an ambush there is no clean way out.
       return context.ambushed ? { fight: true, caughtOff: true } : { fight: false, resolution: 'withdrawn' };

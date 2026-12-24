@@ -20,7 +20,8 @@
       "withdraw": "Ritirarsi",
       "negotiate": "Trattare",
       "reinforcements": "Chiamare rinforzi",
-      "ambush": "Tendere un'imboscata"
+      "ambush": "Tendere un'imboscata",
+      "letPass": "Lasciarli passare"
     },
     "stance": {
       "front": "In prima linea",
@@ -111,6 +112,10 @@
         "loot": {
           "title": "Il materiale tolto agli altri",
           "body": "Nel bottino ci sono {items} pezzi che non dovrebbero circolare. Si possono tenere in inventario, con il rischio che comporta, o buttare subito."
+        },
+        "opportunity": {
+          "title": "Arrivano quelli {opponent, del}",
+          "body": "Oggi si sa dove passeranno i tifosi {opponent, del}: {place}. Voi siete circa {ownNumbers}, loro circa {opponentNumbers}. Si può tendere un'imboscata, affrontarli a viso aperto o lasciar perdere."
         }
       },
       "result": {
