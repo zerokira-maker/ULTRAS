@@ -1,8 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { MemberProfileView } from '@/sim/group/views';
-import { HIDDEN_KEYS } from '@/data/schemas/people';
 import { Dialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { NameText } from '../../components/NameLink';
@@ -11,9 +9,9 @@ import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { useSimQuery } from '../../sim/useSimQuery';
 import { QueryView } from '../football/common';
-import { ATTRIBUTE_GROUPS } from '../career/logic';
-import { AttributeCell } from '../ProfileScreen';
-import { allowedDiscipline, hiddenText } from './logic';
+import { AttributeSections } from './AttributeSections';
+import { allowedDiscipline } from './logic';
+import { useArrival } from './useArrival';
 import styles from '../screens.module.css';
 import cstyles from '../career/career.module.css';
 import gstyles from './group.module.css';
@@ -129,14 +127,7 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getMemberProfile(memberId), [memberId, snapshot]);
   const m = q.data;
-  // The profile sits under the whole members table: without this a link would seem to lead to the list.
-  const ref = useRef<HTMLElement>(null);
-  const arrived = onBack !== undefined && m?.id === memberId;
-  useEffect(() => {
-    if (!arrived) return;
-    ref.current?.scrollIntoView({ block: 'start' });
-    void setFocus('member-back');
-  }, [arrived, memberId]);
+  const ref = useArrival(memberId, onBack !== undefined && m?.id === memberId);
   return (
     <article ref={ref} className={styles.panel} aria-live="polite" data-testid="member-profile">
       {onBack && (
@@ -226,35 +217,7 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
                 </ul>
               )}
             </section>
-            {(Object.keys(ATTRIBUTE_GROUPS) as Array<keyof typeof ATTRIBUTE_GROUPS>).map((g) => (
-              <section key={g} aria-label={t(`profile.group.${g}`)}>
-                <h3>{t(`profile.group.${g}`)}</h3>
-                <ul className={cstyles.attrGrid}>
-                  {ATTRIBUTE_GROUPS[g].map((k) => (
-                    <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={m.attributes[k]} />
-                  ))}
-                </ul>
-              </section>
-            ))}
-            <section aria-label={t('profile.group.hidden')}>
-              <h3>{t('profile.group.hidden')}</h3>
-              <p className={styles.dim}>{t('profile.hiddenHint')}</p>
-              <ul className={cstyles.attrGrid} data-testid="hidden-attributes">
-                {HIDDEN_KEYS.map((k) => {
-                  const h = m.hidden[k];
-                  return h.value !== null ? (
-                    <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={h.value} />
-                  ) : (
-                    <li key={k} className={cstyles.attr}>
-                      <span>{t(`attribute.${k}`)}</span>
-                      <span className={`${cstyles.attrValue} ${cstyles.unknown}`} aria-label={t('profile.hiddenValue')}>
-                        {hiddenText(h)}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+            <AttributeSections attributes={m.attributes} hidden={m.hidden} />
           </>
         )}
       </QueryView>

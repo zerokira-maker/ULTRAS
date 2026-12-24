@@ -10,12 +10,13 @@ import { isMatchday } from './agenda';
 import { weekday, type GameDate, type Weekday } from './date';
 import { isPendingDecision } from './inbox';
 import { blockingMessageId } from './pending';
-import type { AgendaEntry, GameSettings, InboxMessage, World } from './world';
+import type { AgendaEntry, GameSettings, InboxMessage, MessagePerson, World } from './world';
 import type { GameData } from '@/data/loader';
 import { clubRef, type ClubRef } from '@/sim/football/views';
 import { memberLevel } from '@/sim/career/roles';
 import type { Gender } from '@/data/schemas/people';
 import { getProtagonist } from '@/sim/members/people';
+import { formerRecord } from '@/sim/group/former';
 import { protagonistTreasury } from '@/sim/group/queries';
 
 const AGENDA_PREVIEW = 10;
@@ -65,15 +66,18 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
     .map((m) => ({
       ...m,
       params: { ...m.params },
-      // A purged former member has no profile left to open.
+      // Who left the group opens their frozen card; without one, a purged member has nothing to open.
       ...(m.people
         ? {
-            people: m.people.flatMap((x) => {
+            people: m.people.flatMap<MessagePerson>((x) => {
               const member = world.members[x.id];
+              const former = formerRecord(world, x.id);
+              if (former && member?.groupId !== former.groupId) return [{ ...x, former: true }];
               return member ? [{ ...x, groupId: member.groupId }] : [];
             }),
           }
         : {}),
+      ...(m.vacancies ? { vacancies: [...m.vacancies] } : {}),
     }));
   return {
     seed: world.seed,

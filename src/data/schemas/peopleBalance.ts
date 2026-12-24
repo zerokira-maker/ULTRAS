@@ -323,6 +323,8 @@ export const membersBalanceSchema = z.object({
   }),
   /** Former members are purged from world.members after this many season ends (if not referenced). */
   formerMembersRetentionSeasons: z.number().int().min(0),
+  /** Frozen cards kept of who left the protagonist's group (sim/group/former.ts). */
+  formerMembersKept: z.number().int().min(0),
   /**
    * The protagonist's knowledge of each member's hidden attributes (sim/members/knowledge.ts),
    * 0-100, gained monthly: sameGroup + |relation| * relationFactor (+ supervisorBonus).

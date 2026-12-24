@@ -153,6 +153,7 @@
     "lowAttachmentChance": 0.15
   },
   "formerMembersRetentionSeasons": 2,
+  "formerMembersKept": 100,
   "knowledge": {
     "sameGroup": 4,
     "relationFactor": 0.06,

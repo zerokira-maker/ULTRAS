@@ -37,7 +37,14 @@ export function NamedText({
     <Tag className={className} data-testid={testId}>
       {parts.map(({ text: piece, person }, i) =>
         person ? (
-          <NameLink key={i} onPress={() => uiStore.getState().openMember(person.id, person.groupId, messageId)}>
+          <NameLink
+            key={i}
+            onPress={() =>
+              person.former
+                ? uiStore.getState().openFormerMember(person.id, messageId)
+                : uiStore.getState().openMember(person.id, person.groupId, messageId)
+            }
+          >
             {piece}
           </NameLink>
         ) : (

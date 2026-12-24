@@ -33,6 +33,7 @@ import * as groupViews from '@/sim/group/views';
 import type {
   CurvaView,
   GroupDetailView,
+  FormerMembersView,
   MemberProfileView,
   MembersTableView,
   OrgChartView,
@@ -160,6 +161,7 @@ export interface SimWorkerApi {
   getGroupDetail(groupId?: string): Promise<GroupDetailView>;
   getMembersTable(groupId?: string): Promise<MembersTableView>;
   getMemberProfile(memberId: string): Promise<MemberProfileView>;
+  getFormerMembers(groupId?: string): Promise<FormerMembersView>;
   getOrgChart(groupId?: string): Promise<OrgChartView>;
   /** Default: the followed club's curva. */
   getCurva(clubId?: string): Promise<CurvaView>;
@@ -355,6 +357,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getMemberProfile(memberId) {
       return query((w, d) => groupViews.getMemberProfile(w, d, memberId));
+    },
+    async getFormerMembers(groupId) {
+      return query((w, d) => groupViews.getFormerMembers(w, d, groupId));
     },
     async getOrgChart(groupId) {
       return query((w, d) => groupViews.getOrgChart(w, d, groupId));

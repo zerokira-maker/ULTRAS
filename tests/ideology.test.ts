@@ -118,6 +118,7 @@ function mirrorWorld(w: World): World {
     g.ideologyPush.position = mirrorPos(g.ideologyPush.position);
   }
   for (const f of Object.values(w.factions)) f.ideologyPosition = mirrorPos(f.ideologyPosition);
+  for (const f of w.formerMembers ?? []) f.ideology.axis = mirrorAxis(f.ideology.axis);
   for (const fb of Object.values(w.fanbases)) {
     fb.aggregate.ideology.axis = mirrorAxis(fb.aggregate.ideology.axis);
     fb.aggregate.ideologyPosition = mirrorPos(fb.aggregate.ideologyPosition);

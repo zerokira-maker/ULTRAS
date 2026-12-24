@@ -11,7 +11,7 @@
  *                                                  a regent among its most influential members
  *   revokeRole(ctx, memberId, roleId)              demotion / lost election (tracks the protagonist)
  */
-import { DAYS_PER_YEAR, diffDays } from '@/core/date';
+import { DAYS_PER_YEAR, diffDays, toDayNumber } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
@@ -19,7 +19,7 @@ import { ROLE } from '@/data/schemas/content';
 import { followedCurvaGroupIds } from '@/sim/curva/queries';
 import type { Group } from '@/sim/group/types';
 import { getProtagonist } from '@/sim/members/people';
-import { groupMembers, memberInfluence } from '@/sim/group/queries';
+import { groupMembers, memberInfluence, protagonistGroupId } from '@/sim/group/queries';
 import { candidacyScore } from './promotion';
 import { assignRole, hasVacancy, holdsOrImplies, removeRole, roleDef, roleHolders } from './roles';
 import { runVote, voteBodyFor, votersFor } from './votes';
@@ -66,14 +66,58 @@ export function npcCandidates(
 }
 
 /** Vacancy check; curva roles are one per curva (every detailed group of the followed curva). */
-export function hasVacancyFor(world: World, data: GameData, group: Group, roleId: string): boolean {
+export function hasVacancyFor(
+  world: World,
+  data: GameData,
+  group: Group,
+  roleId: string,
+  reserved = 0,
+): boolean {
   const def = roleDef(data, roleId);
-  if (def.scope !== 'curva') return hasVacancy(data, group, roleId);
+  if (def.scope !== 'curva') return hasVacancy(data, group, roleId, reserved);
   const held = followedCurvaGroupIds(world).reduce(
     (n, gid) => n + roleHolders(world.groups[gid] as Group, roleId).length,
     0,
   );
   return held < (def.capacity?.base ?? 1);
+}
+
+/* Seats kept for the protagonist: while his application is pending, and for a few days after
+ * a message offered him one that was just freed. Flag value = last day the seat waits. */
+
+const SEAT_PREFIX = 'seat.';
+
+function applied(world: World, group: Group, roleId: string): boolean {
+  if (protagonistGroupId(world) !== group.id) return false;
+  return getProtagonist(world).career.applications.some((a) => a.roleId === roleId);
+}
+
+/** Keeps one seat of a limited role until `days` from today (never shortens a hold). */
+export function holdSeat(world: World, data: GameData, group: Group, roleId: string, days: number): void {
+  if (!roleDef(data, roleId).capacity) return;
+  const key = `${SEAT_PREFIX}${group.id}.${roleId}`;
+  world.flags[key] = Math.max(world.flags[key] ?? 0, toDayNumber(world.date) + days);
+}
+
+function reservedSeats(world: World, data: GameData, group: Group, roleId: string): number {
+  if (!roleDef(data, roleId).capacity) return 0;
+  // A fill put off for an application is remembered, so it still happens after the verdict.
+  if (applied(world, group, roleId)) holdSeat(world, data, group, roleId, 0);
+  return world.flags[`${SEAT_PREFIX}${group.id}.${roleId}`] === undefined ? 0 : 1;
+}
+
+/** Day end: seats nobody is waiting on any more are filled the normal way (levels 3-4 too). */
+export function releaseSeats(ctx: SimContext): void {
+  const { world } = ctx;
+  const today = toDayNumber(world.date);
+  for (const [key, until] of Object.entries(world.flags)) {
+    if (!key.startsWith(SEAT_PREFIX) || until > today) continue;
+    const [, groupId = '', roleId = ''] = key.split('.');
+    const group = world.groups[groupId];
+    if (group && !group.dissolvedOn && applied(world, group, roleId)) continue;
+    delete world.flags[key];
+    if (group && !group.dissolvedOn) fillVacancies(ctx, group, { maxFills: 1, onlyRole: roleId });
+  }
 }
 
 /**
@@ -124,14 +168,16 @@ function fillableRoles(data: GameData, maxLevel: number): string[] {
 export function fillVacancies(
   ctx: SimContext,
   group: Group,
-  opts: { maxFills: number; maxLevel?: number; minLevel?: number },
+  opts: { maxFills: number; maxLevel?: number; minLevel?: number; onlyRole?: string },
 ): number {
   const { world, data } = ctx;
   let fills = 0;
   for (const roleId of fillableRoles(data, opts.maxLevel ?? 5)) {
     if (fills >= opts.maxFills) break;
     if (roleDef(data, roleId).level < (opts.minLevel ?? 1)) continue;
-    while (fills < opts.maxFills && hasVacancyFor(world, data, group, roleId)) {
+    if (opts.onlyRole !== undefined && roleId !== opts.onlyRole) continue;
+    const reserved = reservedSeats(world, data, group, roleId);
+    while (fills < opts.maxFills && hasVacancyFor(world, data, group, roleId, reserved)) {
       const body = voteBodyFor(data, roleId);
       let winner: string | null = null;
       if (body === 'supervisor') {

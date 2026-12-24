@@ -12,7 +12,7 @@
 import { month } from '@/core/date';
 import type { SimSystem } from '@/core/system';
 import { ROLE } from '@/data/schemas/content';
-import { fillVacancies, hasVacancyFor } from '@/sim/career/appointments';
+import { fillVacancies, hasVacancyFor, releaseSeats } from '@/sim/career/appointments';
 import { seasonDepartures } from '@/sim/members/life';
 import { holdAssembly } from './assembly';
 import { updateCohesion } from './cohesion';
@@ -27,6 +27,9 @@ export const groupSystem: SimSystem = {
   id: 'group',
   init(ctx) {
     registerGroupMessages(ctx);
+  },
+  onDayEnd(ctx) {
+    releaseSeats(ctx);
   },
   onMonthEnd(ctx) {
     const { world, data } = ctx;

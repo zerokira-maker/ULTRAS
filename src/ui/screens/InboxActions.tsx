@@ -62,6 +62,41 @@ export function DecisionPanel({ message }: { message: InboxMessage }) {
   );
 }
 
+/** Apply for a role the message says was just freed, while it can still be had. */
+export function VacancyPanel({ message }: { message: InboxMessage }) {
+  const { t } = useTranslation();
+  const actions = useGameActions();
+  const busy = useGameStore((s) => s.busy);
+  const snapshot = useGameStore((s) => s.snapshot);
+  const q = useSimQuery((c) => c.getCareerOptions(), [snapshot]);
+  if (!q.data) return q.errorKey ? <p role="alert">{t(q.errorKey)}</p> : null;
+  return (
+    <div data-testid="vacancy-panel">
+      {(message.vacancies ?? []).map((roleId) => {
+        const role = q.data?.roles.find((r) => r.roleId === roleId);
+        if (role?.applied)
+          return (
+            <p key={roleId} className={styles.notice}>
+              {t('inboxExt.applied', { roleId })}
+            </p>
+          );
+        if (!role || role.blockers.length > 0) return null;
+        return (
+          <div key={roleId} className={styles.actions}>
+            <FocusButton
+              variant="primary"
+              disabled={busy}
+              onPress={() => void actions.dispatch({ type: 'applyForRole', roleId })}
+            >
+              {t('inboxExt.apply', { roleId })}
+            </FocusButton>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Approach choice of a task message (getTasks); a task no longer active shows its outcome. */
 export function TaskPanel({ message }: { message: InboxMessage }) {
   const { t } = useTranslation();
@@ -95,6 +130,7 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
               name: task.assignedBy.name,
               // Older saves have no people on the message: the screen then opens the own group.
               groupId: message.people?.find((x) => x.id === task.assignedBy?.id)?.groupId ?? null,
+              former: message.people?.find((x) => x.id === task.assignedBy?.id)?.former,
             },
           ]}
           messageId={message.id}

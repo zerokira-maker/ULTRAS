@@ -66,9 +66,9 @@ export function roleHolders(group: Group, roleId: string): string[] {
   return group.roles[roleId] ?? [];
 }
 
-export function hasVacancy(data: GameData, group: Group, roleId: string): boolean {
+export function hasVacancy(data: GameData, group: Group, roleId: string, reserved = 0): boolean {
   const cap = roleCapacity(roleDef(data, roleId), group);
-  return cap === null || roleHolders(group, roleId).length < cap;
+  return cap === null || roleHolders(group, roleId).length < cap - reserved;
 }
 
 export interface RoleChange {

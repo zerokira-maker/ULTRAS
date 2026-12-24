@@ -7408,7 +7408,9 @@
     "approachChosen": "Hai scelto: {approach}",
     "successChance": "Riuscita: {chance}",
     "cost": "costo {cost}",
-    "decline": "Rifiuta il compito"
+    "decline": "Rifiuta il compito",
+    "apply": "Candidati: $t(role.{roleId}.name)",
+    "applied": "Candidatura presentata: $t(role.{roleId}.name). La risposta arriva entro pochi giorni."
   },
   "newsScreen": {
     "title": "Notizie",
@@ -7567,7 +7569,18 @@
     "propose": "Proponi: $t(role.{roleId}.name)",
     "remove": "Togli: $t(role.{roleId}.name)",
     "expelTitle": "Espellere {name}?",
-    "expelBody": "{name} lascerà il gruppo. L'espulsione pesa sulla coesione e non si cancella."
+    "expelBody": "{name} lascerà il gruppo. L'espulsione pesa sulla coesione e non si cancella.",
+    "former": {
+      "show": "Elenco",
+      "current": "Attuali",
+      "former": "Ex membri",
+      "none": "Da quando segui il gruppo non se n’è andato nessuno.",
+      "date": "Uscita",
+      "reason": "Motivo",
+      "left": "Uscita: {date} · {reason}",
+      "movedTo": "ora nel gruppo {group}",
+      "frozen": "Valori fermi al giorno dell’uscita."
+    }
   },
   "orgUi": {
     "title": "Organigramma · {group}",
@@ -7597,7 +7610,9 @@
   "groupMsg": {
     "memberLeft": {
       "title": "Se n'è andato un membro",
-      "body": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason})."
+      "body": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason}).",
+      "bodyRole": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason}). Ruolo che aveva: $t(role.{roleId}.name).",
+      "bodyRoles": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason}). Ruoli che aveva: $t(role.{roleId}.name) e $t(role.{roleId2}.name)."
     },
     "leaderChanged": {
       "title": "Nuovo capo",

@@ -7,9 +7,10 @@ import { FocusInput } from '../components/FocusInput';
 import { NameText } from '../components/NameLink';
 import { OptionGroup } from '../components/OptionGroup';
 import { useGameStore } from '../store/gameStore';
-import { uiStore, useUiStore } from '../uiStore';
+import { uiStore, useUiStore, type MembersTab } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
+import { FormerMembers } from './group/FormerMembers';
 import { MemberProfile } from './group/MemberProfile';
 import {
   MEMBER_SORT_DEFAULT_DIR,
@@ -78,6 +79,8 @@ export function MembersScreen() {
   const memberId = useUiStore((s) => s.memberId);
   const returnMessageId = useUiStore((s) => s.returnMessageId);
   const q = useSimQuery((c) => c.getMembersTable(groupId ?? undefined), [snapshot, groupId]);
+  const tab = useUiStore((s) => s.membersTab);
+  const former = useSimQuery((c) => c.getFormerMembers(groupId ?? undefined), [snapshot, groupId]);
   const [sort, setSort] = useState<SortState<MemberSortKey>>({ key: 'role', dir: 'desc' });
   const [filter, setFilter] = useState<MemberFilter>(NO_FILTER);
   const data = q.data;
@@ -87,8 +90,10 @@ export function MembersScreen() {
   );
   const levels = useMemo(() => (data ? levelsOf(data.rows) : []), [data]);
   useEffect(() => {
-    if (memberId === null && data?.rows[0]) uiStore.setState({ memberId: data.rows[0].id });
-  }, [data, memberId]);
+    if (tab === 'current' && memberId === null && data?.rows[0])
+      uiStore.setState({ memberId: data.rows[0].id });
+  }, [data, memberId, tab]);
+  const back = returnMessageId === null ? undefined : () => uiStore.getState().openMessage(returnMessageId);
 
   const ariaSort = (key: MemberSortKey) =>
     sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
@@ -107,76 +112,90 @@ export function MembersScreen() {
   return (
     <section className={styles.screen} aria-labelledby="members-title">
       <h1 id="members-title">{data ? t('membersUi.title', { group: data.groupName }) : t('nav.members')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={data !== null}>
-        <div className={gstyles.filters}>
-          <FocusInput
-            focusKey="members-search"
-            type="search"
-            value={filter.query}
-            placeholder={t('membersUi.search')}
-            aria-label={t('membersUi.search')}
-            onChange={(e) => setFilter({ ...filter, query: e.target.value })}
-          />
-          <OptionGroup<string>
-            label={t('membersUi.filterLevel')}
-            value={filter.level === null ? 'all' : String(filter.level)}
-            onChange={(v) => setFilter({ ...filter, level: v === 'all' ? null : Number(v) })}
-            options={[
-              { value: 'all', label: t('membersUi.allLevels') },
-              ...levels.map((l) => ({ value: String(l), label: t('membersUi.level', { level: l }) })),
-            ]}
-          />
-          <OptionGroup<string>
-            label={t('membersUi.filterFaction')}
-            value={filter.faction ?? 'all'}
-            onChange={(v) => setFilter({ ...filter, faction: v === 'all' ? null : v })}
-            options={[
-              { value: 'all', label: t('membersUi.allFactions') },
-              ...FACTION_KINDS.map((k) => ({ value: k, label: t(`faction.kind.${k}`) })),
-              { value: 'none', label: t('membersUi.noFaction') },
-            ]}
-          />
-          <FocusButton
-            selected={filter.onlyUnavailable}
-            aria-pressed={filter.onlyUnavailable}
-            onPress={() => setFilter({ ...filter, onlyUnavailable: !filter.onlyUnavailable })}
-          >
-            {t('membersUi.onlyUnavailable')}
-          </FocusButton>
-        </div>
-        <p className={styles.dim}>{t('membersUi.count', { shown: rows.length, total: data?.rows.length ?? 0 })}</p>
-        <div className={gstyles.tableWrap}>
-          <table className={gstyles.dense} data-testid="members-table">
-            <thead>
-              <tr>
-                {header('name', true)}
-                {header('age')}
-                {header('role', true)}
-                {header('respect')}
-                {header('morale')}
-                {header('attachment')}
-                {header('availability')}
-                {header('relation')}
-                <th scope="col" className={gstyles.left}>
-                  {t('membersUi.faction')}
-                </th>
-                {header('years')}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <MemberRow key={r.id} r={r} selected={r.id === memberId} />
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {memberId && (
-          <MemberProfile
-            memberId={memberId}
-            onBack={returnMessageId === null ? undefined : () => uiStore.getState().openMessage(returnMessageId)}
-          />
-        )}
-      </QueryView>
+      {former.data?.own && (
+        <OptionGroup<MembersTab>
+          label={t('membersUi.former.show')}
+          value={tab}
+          onChange={(v) => uiStore.setState({ membersTab: v, memberId: null, returnMessageId: null })}
+          options={[
+            { value: 'current', label: t('membersUi.former.current') },
+            { value: 'former', label: t('membersUi.former.former') },
+          ]}
+        />
+      )}
+      {tab === 'former' ? (
+        <QueryView loading={former.loading} errorKey={former.errorKey} hasData={former.data !== null}>
+          {former.data && <FormerMembers rows={former.data.rows} memberId={memberId} onBack={back} />}
+        </QueryView>
+      ) : (
+        <QueryView loading={q.loading} errorKey={q.errorKey} hasData={data !== null}>
+          <div className={gstyles.filters}>
+            <FocusInput
+              focusKey="members-search"
+              type="search"
+              value={filter.query}
+              placeholder={t('membersUi.search')}
+              aria-label={t('membersUi.search')}
+              onChange={(e) => setFilter({ ...filter, query: e.target.value })}
+            />
+            <OptionGroup<string>
+              label={t('membersUi.filterLevel')}
+              value={filter.level === null ? 'all' : String(filter.level)}
+              onChange={(v) => setFilter({ ...filter, level: v === 'all' ? null : Number(v) })}
+              options={[
+                { value: 'all', label: t('membersUi.allLevels') },
+                ...levels.map((l) => ({ value: String(l), label: t('membersUi.level', { level: l }) })),
+              ]}
+            />
+            <OptionGroup<string>
+              label={t('membersUi.filterFaction')}
+              value={filter.faction ?? 'all'}
+              onChange={(v) => setFilter({ ...filter, faction: v === 'all' ? null : v })}
+              options={[
+                { value: 'all', label: t('membersUi.allFactions') },
+                ...FACTION_KINDS.map((k) => ({ value: k, label: t(`faction.kind.${k}`) })),
+                { value: 'none', label: t('membersUi.noFaction') },
+              ]}
+            />
+            <FocusButton
+              selected={filter.onlyUnavailable}
+              aria-pressed={filter.onlyUnavailable}
+              onPress={() => setFilter({ ...filter, onlyUnavailable: !filter.onlyUnavailable })}
+            >
+              {t('membersUi.onlyUnavailable')}
+            </FocusButton>
+          </div>
+          <p className={styles.dim}>
+            {t('membersUi.count', { shown: rows.length, total: data?.rows.length ?? 0 })}
+          </p>
+          <div className={gstyles.tableWrap}>
+            <table className={gstyles.dense} data-testid="members-table">
+              <thead>
+                <tr>
+                  {header('name', true)}
+                  {header('age')}
+                  {header('role', true)}
+                  {header('respect')}
+                  {header('morale')}
+                  {header('attachment')}
+                  {header('availability')}
+                  {header('relation')}
+                  <th scope="col" className={gstyles.left}>
+                    {t('membersUi.faction')}
+                  </th>
+                  {header('years')}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <MemberRow key={r.id} r={r} selected={r.id === memberId} />
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {memberId && <MemberProfile memberId={memberId} onBack={back} />}
+        </QueryView>
+      )}
     </section>
   );
 }

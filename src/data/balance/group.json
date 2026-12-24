@@ -1,7 +1,8 @@
 {
   "messages": {
     "notableLevel": 3,
-    "notableRespect": 45
+    "notableRespect": 45,
+    "vacancyHoldDays": 14
   },
   "size": {
     "maxDetailedMembers": {

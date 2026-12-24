@@ -5,6 +5,10 @@
  */
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
+import type { MessagePerson } from '@/core/world';
+import { holdSeat } from '@/sim/career/appointments';
+import { applicationBlockers } from '@/sim/career/promotion';
+import { roleDef } from '@/sim/career/roles';
 import { pushNews } from '@/sim/media/news';
 import { fullName } from '@/sim/members/people';
 import { protagonistGroupId } from './queries';
@@ -14,14 +18,22 @@ function say(
   ctx: SimContext,
   name: string,
   params: Record<string, string | number>,
-  opts: { important?: boolean; news?: boolean } = {},
+  opts: {
+    important?: boolean;
+    news?: boolean;
+    body?: string;
+    people?: MessagePerson[];
+    vacancies?: string[];
+  } = {},
 ): void {
   const key = `groupMsg.${name}`;
   pushMessage(ctx, {
     kind: 'news',
     titleKey: `${key}.title`,
-    bodyKey: `${key}.body`,
+    bodyKey: `${key}.${opts.body ?? 'body'}`,
     params,
+    people: opts.people,
+    vacancies: opts.vacancies,
     important: opts.important ?? false,
   });
   if (opts.news) pushNews(ctx, { key, params, scope: 'local', important: opts.important ?? false });
@@ -36,16 +48,36 @@ export function registerGroupMessages(ctx: SimContext): void {
     return m ? fullName(m) : '';
   };
 
-  bus.on('members:left', ({ memberId, groupId, reason }) => {
+  bus.on('members:left', ({ memberId, groupId, reason, roles }) => {
     const m = world.members[memberId];
-    if (!m || memberId === world.protagonistId || !mine(groupId)) return;
-    // Roles are dropped before the event: respect tells who mattered.
-    if (m.status.respect < data.balance.group.messages.notableRespect) return;
-    say(ctx, 'memberLeft', {
-      member: fullName(m),
-      group: groupName(groupId),
-      reason: reason,
-    });
+    const group = world.groups[groupId];
+    // A split has its own announcement.
+    if (!m || !group || memberId === world.protagonistId || !mine(groupId) || reason === 'split') return;
+    // Limited roles the protagonist can apply for right now: the seat waits for an answer.
+    const vacancies = roles.filter(
+      (r) => roleDef(data, r).capacity && applicationBlockers(world, data, r).length === 0,
+    );
+    for (const r of vacancies) holdSeat(world, data, group, r, data.balance.group.messages.vacancyHoldDays);
+    if (vacancies.length === 0 && m.status.respect < data.balance.group.messages.notableRespect) return;
+    const [roleId, roleId2] = roles;
+    say(
+      ctx,
+      'memberLeft',
+      {
+        member: fullName(m),
+        group: group.name,
+        reason: reason,
+        ...(roleId ? { roleId } : {}),
+        ...(roleId2 ? { roleId2 } : {}),
+      },
+      {
+        body: roleId2 ? 'bodyRoles' : roleId ? 'bodyRole' : 'body',
+        people: [{ id: m.id, name: fullName(m) }],
+        vacancies,
+        // Stops Continue once, so the offer is seen while it is still open.
+        important: vacancies.length > 0,
+      },
+    );
   });
   bus.on('group:leaderChanged', ({ groupId, from, to }) => {
     if (!mine(groupId)) return;

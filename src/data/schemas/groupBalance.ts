@@ -168,6 +168,8 @@ export const groupBalanceSchema = z.object({
   messages: z.object({
     notableLevel: z.number().int().min(0),
     notableRespect: z.number().min(0),
+    /** Days a freed seat waits for the protagonist when the message offers it to him. */
+    vacancyHoldDays: z.number().int().min(0),
   }),
   size: z.object({
     maxDetailedMembers: z.object({

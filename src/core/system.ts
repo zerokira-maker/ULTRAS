@@ -41,7 +41,13 @@ export interface SimEvents {
   'members:lifeEvent': { memberId: string; kind: LifeEventKind };
   'members:retired': { memberId: string; historic: boolean };
   /** A member left a group (reason: sim/group/membership.ts LEAVE_REASONS). */
-  'members:left': { memberId: string; groupId: string; reason: LeaveReason };
+  'members:left': {
+    memberId: string;
+    groupId: string;
+    reason: LeaveReason;
+    /** Held when they left (already dropped by now). */
+    roles: string[];
+  };
   'group:roleFilled': { groupId: string; roleId: string; memberId: string };
   'group:leaderChanged': { groupId: string; from: string; to: string };
   'group:assembly': { groupId: string };

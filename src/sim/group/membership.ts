@@ -18,6 +18,7 @@ import type { GameData } from '@/data/loader';
 import { removeRole } from '@/sim/career/roles';
 import { dropMemberRelations } from '@/sim/members/relations';
 import type { Protagonist } from '@/sim/members/types';
+import { forgetFormerMember, recordFormerMember } from './former';
 import type { Group } from './types';
 
 /** Why a member left a group. Labels: member.leftReason.<reason>. */
@@ -40,6 +41,7 @@ export function addMemberToGroup(world: World, memberId: string, groupId: string
   m.groupId = g.id;
   m.joinedOn = world.date;
   m.leftOn = null;
+  forgetFormerMember(world, m.id, g.id);
   if (!g.memberIds.includes(m.id)) g.memberIds.push(m.id);
 }
 
@@ -67,11 +69,13 @@ export function removeMemberFromGroup(ctx: SimContext, memberId: string, reason:
   const { world, data } = ctx;
   const m = world.members[memberId];
   if (!m) return;
+  const roles = [...m.roles];
+  recordFormerMember(ctx, memberId, reason, null);
   const g = detach(world, data, memberId);
   if (!g) return;
   m.leftOn = world.date;
   if (memberId !== world.protagonistId) m.historic = false;
-  ctx.bus.emit('members:left', { memberId, groupId: g.id, reason });
+  ctx.bus.emit('members:left', { memberId, groupId: g.id, reason, roles });
 }
 
 /** Moves a member to another group of the curva (roles are lost, joinedOn resets). */
@@ -82,9 +86,11 @@ export function moveMemberToGroup(
   reason: LeaveReason = 'switched',
 ): void {
   const { world, data } = ctx;
+  const roles = [...(world.members[memberId]?.roles ?? [])];
+  recordFormerMember(ctx, memberId, reason, toGroupId);
   const from = detach(world, data, memberId);
   addMemberToGroup(world, memberId, toGroupId);
-  if (from) ctx.bus.emit('members:left', { memberId, groupId: from.id, reason });
+  if (from) ctx.bus.emit('members:left', { memberId, groupId: from.id, reason, roles });
 }
 
 /** Marks a group without members as dissolved (sez. 13 "scioglimenti"). */

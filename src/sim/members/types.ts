@@ -15,6 +15,8 @@ import type { GameDate } from '@/core/date';
 import type { TextParams } from '@/core/world';
 import type { AnyAttributeKey, AttributeKey, Gender, HiddenKey, Ideology } from '@/data/schemas/people';
 import type { CareerState } from '@/sim/career/types';
+import type { LeaveReason } from '@/sim/group/membership';
+import type { HiddenAttributeView } from './knowledge';
 
 type ID = string;
 
@@ -97,6 +99,32 @@ export interface Member {
   historic: boolean;
   /** Date the member left the group for good (null = still active). Former members have groupId null. */
   leftOn: GameDate | null;
+}
+
+/** A member who left the protagonist's group, frozen on that day (sim/group/former.ts). */
+export interface FormerMember {
+  memberId: ID;
+  /** The group they left. */
+  groupId: ID;
+  /** The group they moved to (split), null when they left the curva. */
+  toGroupId: ID | null;
+  leftOn: GameDate;
+  reason: LeaveReason;
+  name: string;
+  gender: Gender;
+  age: number;
+  roles: string[];
+  historic: boolean;
+  yearsInGroup: number;
+  respect: number;
+  relation: number;
+  morale: number;
+  attachment: number;
+  availability: number;
+  condition: number;
+  ideology: Ideology;
+  attributes: Record<AttributeKey, number>;
+  hidden: Record<HiddenKey, HiddenAttributeView>;
 }
 
 export interface Job {

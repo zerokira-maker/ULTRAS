@@ -7408,7 +7408,9 @@
     "approachChosen": "You chose: {approach}",
     "successChance": "Chance of success: {chance}",
     "cost": "cost {cost}",
-    "decline": "Decline the task"
+    "decline": "Decline the task",
+    "apply": "Apply: $t(role.{roleId}.name)",
+    "applied": "Application sent: $t(role.{roleId}.name). The answer comes within a few days."
   },
   "newsScreen": {
     "title": "News",
@@ -7567,7 +7569,18 @@
     "propose": "Propose: $t(role.{roleId}.name)",
     "remove": "Remove: $t(role.{roleId}.name)",
     "expelTitle": "Expel {name}?",
-    "expelBody": "{name} will leave the group. Expulsion weighs on cohesion and cannot be undone."
+    "expelBody": "{name} will leave the group. Expulsion weighs on cohesion and cannot be undone.",
+    "former": {
+      "show": "List",
+      "current": "Current",
+      "former": "Former members",
+      "none": "Nobody has left since you started following the group.",
+      "date": "Left",
+      "reason": "Reason",
+      "left": "Left: {date} · {reason}",
+      "movedTo": "now in {group}",
+      "frozen": "Values as they were on the day they left."
+    }
   },
   "orgUi": {
     "title": "Org chart · {group}",
@@ -7597,7 +7610,9 @@
   "groupMsg": {
     "memberLeft": {
       "title": "A member has left",
-      "body": "{member} leaves {group}: $t(member.leftReason.{reason})."
+      "body": "{member} leaves {group}: $t(member.leftReason.{reason}).",
+      "bodyRole": "{member} leaves {group}: $t(member.leftReason.{reason}). Role held: $t(role.{roleId}.name).",
+      "bodyRoles": "{member} leaves {group}: $t(member.leftReason.{reason}). Roles held: $t(role.{roleId}.name) and $t(role.{roleId2}.name)."
     },
     "leaderChanged": {
       "title": "New leader",

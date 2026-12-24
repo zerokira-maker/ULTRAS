@@ -27,6 +27,7 @@ export const SCREENS = [
 ] as const;
 export type Screen = (typeof SCREENS)[number];
 export type StartView = 'menu' | 'new' | 'load' | 'settings';
+export type MembersTab = 'current' | 'former';
 
 export interface UiState {
   screen: Screen;
@@ -39,6 +40,8 @@ export interface UiState {
   groupId: string | null;
   /** Member profile open in the members screen. */
   memberId: string | null;
+  /** Current members or who left. */
+  membersTab: MembersTab;
   /** Inbox message whose link opened the profile: Back returns to it. */
   returnMessageId: string | null;
   /** Screen the club screen returns to with Back. */
@@ -54,6 +57,8 @@ export interface UiState {
   openGroup(groupId: string | null): void;
   /** Opens the members screen on a member profile (fromMessageId: the message to come back to). */
   openMember(memberId: string, groupId?: string | null, fromMessageId?: string): void;
+  /** Opens the card of someone who left the protagonist's group. */
+  openFormerMember(memberId: string, fromMessageId?: string): void;
   /** Opens the match screen on a match (live, report), null = default. */
   openMatch(matchId: string | null): void;
   /** Opens the match plan screen on a match (null = the next one). */
@@ -75,6 +80,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   clubId: null,
   groupId: null,
   memberId: null,
+  membersTab: 'current',
   returnMessageId: null,
   returnScreen: 'home',
   openMessageId: null,
@@ -86,6 +92,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       clubId: null,
       groupId: null,
       memberId: null,
+      membersTab: 'current',
       returnMessageId: null,
       matchId: null,
       planMatchId: null,
@@ -101,9 +108,19 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       clubId: null,
       memberId,
       groupId,
+      membersTab: 'current',
       returnMessageId: fromMessageId ?? (screen === 'members' ? returnMessageId : null),
     });
   },
+  openFormerMember: (memberId, fromMessageId) =>
+    set({
+      screen: 'members',
+      clubId: null,
+      memberId,
+      groupId: null,
+      membersTab: 'former',
+      returnMessageId: fromMessageId ?? null,
+    }),
   openMessage: (messageId) => set({ screen: 'inbox', clubId: null, returnMessageId: null, openMessageId: messageId }),
   openClub: (clubId) => {
     const { screen, returnScreen } = get();
@@ -118,6 +135,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       clubId: null,
       groupId: null,
       memberId: null,
+      membersTab: 'current',
       returnMessageId: null,
     });
   },

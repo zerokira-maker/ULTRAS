@@ -5,7 +5,7 @@ import { uiStore, useUiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
 import { NamedText } from '../components/NamedText';
 import { formatCurrency, formatDate, formatShortDate } from '../format';
-import { DecisionPanel, TaskPanel } from './InboxActions';
+import { DecisionPanel, TaskPanel, VacancyPanel } from './InboxActions';
 import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
 import { messageToRead } from './inbox/logic';
 import { useLanguage } from './shared';
@@ -119,6 +119,7 @@ export function InboxScreen() {
                       .join(' · ')}
                   </p>
                 )}
+                {selected.vacancies && <VacancyPanel message={selected} />}
                 {selected.kind === 'decision' && <DecisionPanel message={selected} />}
                 {selected.kind === 'task' && <TaskPanel message={selected} />}
                 {(selected.titleKey === PROPOSAL_TITLE_KEY || selected.titleKey === SPLIT_OFFER_TITLE_KEY) && (

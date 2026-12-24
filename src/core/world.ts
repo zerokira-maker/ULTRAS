@@ -23,7 +23,7 @@ import type { GameData } from '@/data/loader';
 import type { ClubState, Footballer, FootballState } from '@/sim/football/types';
 import type { LiveMatchState, MatchReport } from '@/sim/football/liveTypes';
 import { emptyFootballState, generateFootballWorld } from '@/sim/football/worldgen';
-import type { Member } from '@/sim/members/types';
+import type { FormerMember, Member } from '@/sim/members/types';
 import type { Faction, Group } from '@/sim/group/types';
 import type { RelationEdge } from '@/sim/members/relations';
 import type { Fanbase } from '@/sim/curva/types';
@@ -52,6 +52,8 @@ export interface MessagePerson {
   name: string;
   /** Group of the member today. Added by the snapshot, never stored. */
   groupId?: ID | null;
+  /** The link opens the former member's card. Added by the snapshot, never stored. */
+  former?: boolean;
 }
 
 export interface InboxMessage {
@@ -64,6 +66,8 @@ export interface InboxMessage {
   params: TextParams;
   /** Characters named in the texts (absent in older saves). */
   people?: MessagePerson[];
+  /** Limited roles this message says were just freed: it offers to apply for them. */
+  vacancies?: string[];
   important: boolean;
   read: boolean;
   /** Only for kind 'decision': false until the protagonist answers (resolveDecision command). */
@@ -125,6 +129,8 @@ export interface World {
   members: Record<ID, Member>;
   protagonistId: ID;
   groups: Record<ID, Group>;
+  /** Cards of who left the protagonist's group (absent: none yet, or an older save). */
+  formerMembers?: FormerMember[];
   /** Sparse social graph: pairKey(a, b) -> edge. Only through sim/members/relations.ts. */
   relations: Record<string, RelationEdge>;
   /** Factions of the detailed groups (sim/group/factions.ts), recomputed monthly. */

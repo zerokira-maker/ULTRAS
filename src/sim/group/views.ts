@@ -25,7 +25,8 @@ import { hiddenAttributeView, type HiddenAttributeView } from '@/sim/members/kno
 import { getProtagonist, isInjured } from '@/sim/members/people';
 import type { CurvaRelationType } from '@/sim/curva/types';
 import { DISCIPLINE_ACTIONS, MOTION_FLAG, SUSPENDED_FLAG_PREFIX, type DisciplineAction } from './commands';
-import { boardMemberIds, groupLeaderId } from './queries';
+import { boardMemberIds, groupLeaderId, protagonistGroupId } from './queries';
+import type { FormerMember } from '@/sim/members/types';
 import type { CohesionTerms, FactionKind, Group, GroupStats, Headquarters } from './types';
 import { month as monthOf } from '@/core/date';
 
@@ -280,6 +281,32 @@ function relationValue(world: World, id: string): number {
   if (id === world.protagonistId) return 0;
   const e = world.relations[id < world.protagonistId ? `${id}|${world.protagonistId}` : `${world.protagonistId}|${id}`];
   return e?.value ?? 0;
+}
+
+/* ------------------------------------------------------------------ former members */
+
+export interface FormerMemberView extends FormerMember {
+  /** Name of the group they moved to, null when they left the curva. */
+  toGroupName: string | null;
+}
+
+export interface FormerMembersView {
+  /** The protagonist's current group: the only one that keeps cards. */
+  own: boolean;
+  /** Latest exit first. */
+  rows: FormerMemberView[];
+}
+
+export function getFormerMembers(world: World, _data: GameData, groupId?: string): FormerMembersView {
+  const group = groupOf(world, groupId);
+  const rows = (world.formerMembers ?? [])
+    .filter((f) => f.groupId === group.id && world.members[f.memberId]?.groupId !== group.id)
+    .map((f) => ({
+      ...structuredClone(f),
+      toGroupName: f.toGroupId ? (world.groups[f.toGroupId]?.name ?? null) : null,
+    }))
+    .reverse();
+  return { own: group.id === protagonistGroupId(world), rows };
 }
 
 /* ------------------------------------------------------------------ member profile */
