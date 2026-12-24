@@ -1,7 +1,7 @@
 ---
 name: ultras-reviewer
-description: Revisore di ULTRAS su Sonnet. A fine fase controlla il lavoro rispetto a CLAUDE.md senza modificare file.
-model: sonnet
+description: Revisore di ULTRAS su Opus. A fine fase controlla il lavoro rispetto a CLAUDE.md senza modificare file.
+model: opus
 effort: medium
 tools: Read, Grep, Glob, Bash
 ---
