@@ -26,7 +26,7 @@ import type { AttributeKey } from '@/data/schemas/people';
 import type { TaskDef } from '@/data/schemas/tasks';
 import { taskTextKeys } from '@/data/contentRefs';
 import { paramsOfKeys } from '@/data/textCatalog';
-import { affiliatedGroup, buildParams, missingParams, nextMatch } from '@/sim/events/context';
+import { affiliatedGroup, buildParams, missingParams, nextMatch, peopleNamed } from '@/sim/events/context';
 import { rollCheck } from '@/sim/events/checks';
 import { conditionsHold } from '@/sim/events/conditions';
 import { applyEffects } from '@/sim/events/effects';
@@ -149,6 +149,7 @@ export function assignTask(
     titleKey,
     bodyKey: resolveText(ctx, def.bodyKey ?? `task.${def.id}.body`),
     params: scope.params,
+    people: peopleNamed(world, scope.actors, scope.params),
     important: def.important,
     refId: id,
   });
@@ -240,12 +241,13 @@ export function declineTask(ctx: SimContext, taskId: string): CommandResult {
   return { ok: true };
 }
 
-function outcomeMessage(ctx: SimContext, baseKey: string, params: TextParams): InboxMessage {
+function outcomeMessage(ctx: SimContext, baseKey: string, scope: EffectScope): InboxMessage {
   return pushMessage(ctx, {
     kind: 'info',
     titleKey: resolveText(ctx, `${baseKey}.title`),
     bodyKey: resolveText(ctx, `${baseKey}.body`),
-    params,
+    params: scope.params,
+    people: peopleNamed(ctx.world, scope.actors, scope.params),
   });
 }
 
@@ -261,12 +263,13 @@ export function resolveDueTasks(ctx: SimContext): void {
     if (!def || !approach) {
       closeTask(ctx, task, 'ignored');
       const notice = def?.ignoredKey
-        ? outcomeMessage(ctx, def.ignoredKey, scope.params)
+        ? outcomeMessage(ctx, def.ignoredKey, scope)
         : pushMessage(ctx, {
             kind: 'info',
             titleKey: 'task.common.ignored.title',
             bodyKey: 'task.common.ignored.body',
             params: scope.params,
+            people: peopleNamed(world, scope.actors, scope.params),
           });
       withCashNotice(ctx, notice, () =>
         applyEffects(ctx, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), scope),
@@ -280,7 +283,7 @@ export function resolveDueTasks(ctx: SimContext): void {
     const notice = outcomeMessage(
       ctx,
       success ? (def.successKey ?? `task.${def.id}.success`) : (def.failureKey ?? `task.${def.id}.failure`),
-      scope.params,
+      scope,
     );
     withCashNotice(ctx, notice, () => applyEffects(ctx, success ? approach.success : approach.failure, scope));
   }

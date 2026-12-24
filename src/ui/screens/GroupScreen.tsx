@@ -2,6 +2,7 @@ import { CASH_KINDS } from '@/sim/economy/ledger';
 import { useTranslation } from 'react-i18next';
 import type { GroupDetailView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
+import { NameText } from '../components/NameLink';
 import { formatCurrency, formatDate } from '../format';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -244,8 +245,10 @@ function Body({ g }: { g: GroupDetailView }) {
                   className={gstyles.nameButton}
                   onPress={() => uiStore.getState().openMember(b.id, g.id)}
                 >
-                  {b.name} · {b.roles.map((r) => t(`role.${r}.name`)).join(', ')} · {t('profile.respect')}{' '}
-                  {b.respect}
+                  <span>
+                    <NameText>{b.name}</NameText> · {b.roles.map((r) => t(`role.${r}.name`)).join(', ')} ·{' '}
+                    {t('profile.respect')} {b.respect}
+                  </span>
                 </FocusButton>
               </li>
             ))}

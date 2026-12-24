@@ -62,7 +62,19 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
   const inbox = world.inbox
     .slice()
     .reverse()
-    .map((m) => ({ ...m, params: { ...m.params } }));
+    .map((m) => ({
+      ...m,
+      params: { ...m.params },
+      // A purged former member has no profile left to open.
+      ...(m.people
+        ? {
+            people: m.people.flatMap((x) => {
+              const member = world.members[x.id];
+              return member ? [{ ...x, groupId: member.groupId }] : [];
+            }),
+          }
+        : {}),
+    }));
   return {
     seed: world.seed,
     date: world.date,

@@ -46,7 +46,7 @@ export interface SimEvents {
   'group:leaderChanged': { groupId: string; from: string; to: string };
   'group:assembly': { groupId: string };
   'group:recruitment': { groupId: string; candidates: number; joined: number; detailed: number };
-  'group:split': { fromGroupId: string; toGroupId: string; factionId: string };
+  'group:split': { fromGroupId: string; toGroupId: string; factionId: string | null };
   'group:founded': { groupId: string; founderId: string; splitFrom: string | null };
   'group:dissolved': { groupId: string };
   'curva:hegemonyChanged': { clubId: string; from: string | null; to: string | null };

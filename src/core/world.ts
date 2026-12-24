@@ -46,6 +46,14 @@ export type TextParams = Record<string, string | number>;
 export const INBOX_KINDS = ['info', 'news', 'decision', 'task'] as const;
 export type InboxKind = (typeof INBOX_KINDS)[number];
 
+/** A character a message names: the UI turns the name into a link to the profile. */
+export interface MessagePerson {
+  id: ID;
+  name: string;
+  /** Group of the member today. Added by the snapshot, never stored. */
+  groupId?: ID | null;
+}
+
 export interface InboxMessage {
   id: ID;
   date: GameDate;
@@ -54,6 +62,8 @@ export interface InboxMessage {
   titleKey: string;
   bodyKey: string;
   params: TextParams;
+  /** Characters named in the texts (absent in older saves). */
+  people?: MessagePerson[];
   important: boolean;
   read: boolean;
   /** Only for kind 'decision': false until the protagonist answers (resolveDecision command). */

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
+import { NamedText } from '../components/NamedText';
 import { formatCurrency, formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel } from './InboxActions';
 import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
@@ -85,11 +86,23 @@ export function InboxScreen() {
           <article className={styles.panel} aria-live="polite">
             {selected ? (
               <>
-                <h2>{t(selected.titleKey, selected.params)}</h2>
+                <NamedText
+                  as="h2"
+                  slot="title"
+                  text={t(selected.titleKey, selected.params)}
+                  people={selected.people}
+                  messageId={selected.id}
+                />
                 <p className={styles.dim}>
                   {formatDate(selected.date, language)} · {t(`inbox.kind.${selected.kind}`)}
                 </p>
-                <p>{t(selected.bodyKey, selected.params)}</p>
+                <NamedText
+                  slot="body"
+                  testId="message-body"
+                  text={t(selected.bodyKey, selected.params)}
+                  people={selected.people}
+                  messageId={selected.id}
+                />
                 {selected.id === blockedBy && (
                   <p className={styles.notice} data-testid="decision-required">
                     {t('inbox.decisionRequired')}

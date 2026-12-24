@@ -66,7 +66,8 @@
     "cooldownDays": 365,
     "followMargin": 0,
     "respectShare": 0.4,
-    "offerExpiryDays": 10
+    "offerExpiryDays": 10,
+    "followerShare": { "min": 0.2, "max": 0.35 }
   },
   "recruitment": {
     "month": 7,
@@ -103,7 +104,13 @@
         "coexistence": 0,
         "tension": -40
       },
-      "afterSplit": -60
+      "afterSplit": {
+        "rivalryChance": 0.8,
+        "value": -70,
+        "grudge": 65,
+        "grudgeDecay": 2,
+        "calmValue": 10
+      }
     }
   },
   "generation": {

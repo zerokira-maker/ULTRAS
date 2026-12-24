@@ -3,6 +3,7 @@ import type { InboxMessage } from '@/core/world';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { NamedText } from '../components/NamedText';
 import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -21,11 +22,17 @@ export function DecisionPanel({ message }: { message: InboxMessage }) {
   if (d.resolved) {
     return (
       <div data-testid="decision-resolved">
-        <p className={styles.notice}>
-          {d.chosenTextKey
-            ? t(d.auto ? 'inboxExt.autoResolved' : 'inboxExt.resolved', { choice: t(d.chosenTextKey, d.params) })
-            : t('inboxExt.resolvedNoChoice')}
-        </p>
+        {d.chosenTextKey ? (
+          <NamedText
+            slot="resolved"
+            className={styles.notice}
+            text={t(d.auto ? 'inboxExt.autoResolved' : 'inboxExt.resolved', { choice: t(d.chosenTextKey, d.params) })}
+            people={message.people}
+            messageId={message.id}
+          />
+        ) : (
+          <p className={styles.notice}>{t('inboxExt.resolvedNoChoice')}</p>
+        )}
       </div>
     );
   }
@@ -76,16 +83,41 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
   const chosen = task.approachId !== null;
   return (
     <div data-testid="task-panel">
-      <p className={styles.dim}>
-        {task.assignedBy ? t('inboxExt.assignedBy', { name: task.assignedBy.name }) + ' · ' : ''}
-        {t('inboxExt.dueOn', { date: formatDate(task.dueOn, language, false) })}
-      </p>
-      {chosen && (
-        <p className={styles.notice}>
-          {t('inboxExt.approachChosen', {
-            approach: t(task.approaches.find((a) => a.id === task.approachId)?.textKey ?? 'inboxExt.taskClosed'),
-          })}
+      {task.assignedBy ? (
+        <NamedText
+          slot="assigned"
+          className={styles.dim}
+          testId="task-facts"
+          text={t('inboxExt.assignedBy', { name: task.assignedBy.name })}
+          people={[
+            {
+              id: task.assignedBy.id,
+              name: task.assignedBy.name,
+              // Older saves have no people on the message: the screen then opens the own group.
+              groupId: message.people?.find((x) => x.id === task.assignedBy?.id)?.groupId ?? null,
+            },
+          ]}
+          messageId={message.id}
+          after={` · ${t('inboxExt.dueOn', { date: formatDate(task.dueOn, language, false) })}`}
+        />
+      ) : (
+        <p className={styles.dim} data-testid="task-facts">
+          {t('inboxExt.dueOn', { date: formatDate(task.dueOn, language, false) })}
         </p>
+      )}
+      {chosen && (
+        <NamedText
+          slot="approach"
+          className={styles.notice}
+          text={t('inboxExt.approachChosen', {
+            approach: t(
+              task.approaches.find((a) => a.id === task.approachId)?.textKey ?? 'inboxExt.taskClosed',
+              task.params,
+            ),
+          })}
+          people={message.people}
+          messageId={message.id}
+        />
       )}
       <ul className={styles.list}>
         {task.approaches.map((a) => (

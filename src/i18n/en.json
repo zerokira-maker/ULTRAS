@@ -225,7 +225,7 @@
       },
       "daspo": {
         "title": "DASPO served",
-        "body": "The order lasts {months} months, until {until}. During this period you cannot enter stadiums. Check your profile to see whether signing in is required."
+        "body": "The order lasts {months} months, until {until, day}. During this period you cannot enter stadiums. Check your profile to see whether signing in is required."
       },
       "daspoExpired": {
         "title": "The DASPO has expired",
@@ -331,7 +331,7 @@
       "missedMatch": {
         "title": "Match missed",
         "body": {
-          "daspo": "You are under DASPO until {until}: you cannot enter the stadium.",
+          "daspo": "You are under DASPO until {until, day}: you cannot enter the stadium.",
           "unavailable": "You were in no condition to go to the stadium.",
           "money": "You did not have the {cost} € for the ticket."
         }
@@ -774,7 +774,7 @@
     },
     "heat": "Law enforcement attention on you: {heat}/100",
     "daspo": {
-      "active": "DASPO until {until} ({days} days)",
+      "active": "DASPO until {until, day} ({days} days)",
       "reporting": "with reporting obligation",
       "none": "No active DASPO."
     },
@@ -1406,8 +1406,8 @@
     "plan-derby-posts": {
       "title": "The posting calendar",
       "body": {
-        "v1": "{supervisor} asks you to prepare the channel content for the week of the big match: archive photos, a couple of statements, the meeting-point schedule. Due by {due}.",
-        "v2": "By {due} the editorial plan of the group channel is needed for the lead-up week. {supervisor} wants no surprises: a sober tone and no photos with recognisable faces."
+        "v1": "{supervisor} asks you to prepare the channel content for the week of the big match: archive photos, a couple of statements, the meeting-point schedule. Due by {due, day}.",
+        "v2": "By {due, day} the editorial plan of the group channel is needed for the lead-up week. {supervisor} wants no surprises: a sober tone and no photos with recognisable faces."
       },
       "approach": {
         "sober": "Sober tone, information only",
@@ -1425,8 +1425,8 @@
     "merch-restock": {
       "title": "Scarves to reorder",
       "body": {
-        "v1": "The scarves in stock are almost gone and the next home match is soon. {supervisor} wants an order placed with the supplier by {due}, without exceeding the budget.",
-        "v2": "The stock of items for sale is nearly empty. {supervisor} asks you to choose the supplier and close the order by {due}: small quantities, but well calculated."
+        "v1": "The scarves in stock are almost gone and the next home match is soon. {supervisor} wants an order placed with the supplier by {due, day}, without exceeding the budget.",
+        "v2": "The stock of items for sale is nearly empty. {supervisor} asks you to choose the supplier and close the order by {due, day}: small quantities, but well calculated."
       },
       "approach": {
         "bargain": "Haggle on price with the usual supplier",
@@ -1444,8 +1444,8 @@
     "away-ticket-block": {
       "title": "The ticket block",
       "body": {
-        "v1": "For the away trip at the end of the month, a block of tickets in the away section has to be booked. {supervisor} asks you to collect the sign-ups and close with the host club by {due}.",
-        "v2": "An away trip is coming up with high demand and limited seats. By {due} you need to collect names, check cards and request the block. {supervisor} reminds you that a mistake on names means people left outside."
+        "v1": "For the away trip at the end of the month, a block of tickets in the away section has to be booked. {supervisor} asks you to collect the sign-ups and close with the host club by {due, day}.",
+        "v2": "An away trip is coming up with high demand and limited seats. By {due, day} you need to collect names, check cards and request the block. {supervisor} reminds you that a mistake on names means people left outside."
       },
       "approach": {
         "list": "Collect names one by one",
@@ -1463,8 +1463,8 @@
     "book-the-coaches": {
       "title": "Two coaches for a long trip",
       "body": {
-        "v1": "This month's trip is far away and many are going. {supervisor} wants two coaches booked, with departure time and meeting point communicated by {due}.",
-        "v2": "Two vehicles are needed for the longest trip of the season. By {due} you must find the company, set the stops and get the programme to those travelling. {supervisor} wants no improvising."
+        "v1": "This month's trip is far away and many are going. {supervisor} wants two coaches booked, with departure time and meeting point communicated by {due, day}.",
+        "v2": "Two vehicles are needed for the longest trip of the season. By {due, day} you must find the company, set the stops and get the programme to those travelling. {supervisor} wants no improvising."
       },
       "approach": {
         "usual": "Go to the usual company",
@@ -1482,8 +1482,8 @@
     "hub-boiler": {
       "title": "The hub boiler",
       "body": {
-        "v1": "With winter coming, the hub boiler leaks and shuts off halfway through the evening. {supervisor} tasks you with fixing it by {due}, spending as little as possible from the till.",
-        "v2": "It is cold at the hub and meetings are held with coats on. {supervisor} asks you to find someone to fix the boiler by {due}: the technician's quote is too high."
+        "v1": "With winter coming, the hub boiler leaks and shuts off halfway through the evening. {supervisor} tasks you with fixing it by {due, day}, spending as little as possible from the till.",
+        "v2": "It is cold at the hub and meetings are held with coats on. {supervisor} asks you to find someone to fix the boiler by {due, day}: the technician's quote is too high."
       },
       "approach": {
         "friend": "Ask a plumber friend",
@@ -1501,8 +1501,8 @@
     "order-on-the-trip": {
       "title": "Order on the coach",
       "body": {
-        "v1": "On the next away trip {supervisor} wants you in charge of the coach: no drinking out of control, no contact with other groups at stops, everyone present at departure. You answer for it by {due}.",
-        "v2": "The trip is to a place that causes trouble. {supervisor} entrusts you with the internal order on the vehicle: clear rules before boarding, and eyes open at every stop. Answer by {due}."
+        "v1": "On the next away trip {supervisor} wants you in charge of the coach: no drinking out of control, no contact with other groups at stops, everyone present at departure. You answer for it by {due, day}.",
+        "v2": "The trip is to a place that causes trouble. {supervisor} entrusts you with the internal order on the vehicle: clear rules before boarding, and eyes open at every stop. Answer by {due, day}."
       },
       "approach": {
         "rules": "Set clear rules before leaving",
@@ -1520,8 +1520,8 @@
     "cardboard-sheets": {
       "title": "Cardboard sheets for the section",
       "body": {
-        "v1": "For the choreography at the next match hundreds of sheets of cardboard must be handed out in order across the seats. {supervisor} asks you to organise the distribution and to run a check before the gates open. Deadline: {due}.",
-        "v2": "The design is ready, but everything depends on who puts the right sheet in the right place. {supervisor} wants the seating map and distribution teams by {due}."
+        "v1": "For the choreography at the next match hundreds of sheets of cardboard must be handed out in order across the seats. {supervisor} asks you to organise the distribution and to run a check before the gates open. Deadline: {due, day}.",
+        "v2": "The design is ready, but everything depends on who puts the right sheet in the right place. {supervisor} wants the seating map and distribution teams by {due, day}."
       },
       "approach": {
         "map": "Draw up the seat map and teams",
@@ -1539,8 +1539,8 @@
     "second-megaphone": {
       "title": "The second megaphone",
       "body": {
-        "v1": "At the next match the main chant leader will be away for work and {supervisor} entrusts you with the section. Voice and timing are needed: you must not leave the setlist for more than one chant. It is decided by {due}.",
-        "v2": "It is your turn to lead the section for ninety minutes. {supervisor} hands you the setlist and the megaphone: \"Don't try to play the soloist, sing with them.\" Answer at the match on {due}."
+        "v1": "At the next match the main chant leader will be away for work and {supervisor} entrusts you with the section. Voice and timing are needed: you must not leave the setlist for more than one chant. It is decided by {due, day}.",
+        "v2": "It is your turn to lead the section for ninety minutes. {supervisor} hands you the setlist and the megaphone: \"Don't try to play the soloist, sing with them.\" Answer at the match on {due, day}."
       },
       "approach": {
         "setlist": "Follow the setlist to the letter",
@@ -1558,8 +1558,8 @@
     "guard-the-banner": {
       "title": "The banner away from home",
       "body": {
-        "v1": "The next trip is to a place where the historic banner has been contested in the past. {supervisor} reminds you that guarding it is your duty: where it stays, who carries it and when it is taken down are for you to decide by {due}.",
-        "v2": "For the away match {supervisor} summons you: the banner travels, and travels with you. A cloth with that history is not lost, not forgotten and not left with anyone. Plan ready by {due}."
+        "v1": "The next trip is to a place where the historic banner has been contested in the past. {supervisor} reminds you that guarding it is your duty: where it stays, who carries it and when it is taken down are for you to decide by {due, day}.",
+        "v2": "For the away match {supervisor} summons you: the banner travels, and travels with you. A cloth with that history is not lost, not forgotten and not left with anyone. Plan ready by {due, day}."
       },
       "approach": {
         "close": "Keep it always within reach",
@@ -1577,8 +1577,8 @@
     "quarterly-accounts": {
       "title": "The quarterly accounts",
       "body": {
-        "v1": "{supervisor} asks for a clear statement of income and expenses for the last quarter by {due}, to bring to the meeting: dues, bar, merchandising, transport. Whoever wants to ask questions will have the material to do so.",
-        "v2": "The end-of-quarter meeting is approaching and {supervisor} wants to know how much is in the till and where the money has gone. The statement is due by {due}, with receipts attached."
+        "v1": "{supervisor} asks for a clear statement of income and expenses for the last quarter by {due, day}, to bring to the meeting: dues, bar, merchandising, transport. Whoever wants to ask questions will have the material to do so.",
+        "v2": "The end-of-quarter meeting is approaching and {supervisor} wants to know how much is in the till and where the money has gone. The statement is due by {due, day}, with receipts attached."
       },
       "approach": {
         "detailed": "Present a line-by-line statement",
@@ -1596,8 +1596,8 @@
     "design-the-choreo": {
       "title": "The design for the big match",
       "body": {
-        "v1": "{supervisor} wants a choreography for the most important match of the year. You have until {due} to deliver a sketch, the costs and the list of people needed. It is assessed by the board.",
-        "v2": "The end-of-season choreography project is yours. The theme is free, but it needs to hold up on television and from below. {supervisor} awaits the sketch by {due}."
+        "v1": "{supervisor} wants a choreography for the most important match of the year. You have until {due, day} to deliver a sketch, the costs and the list of people needed. It is assessed by the board.",
+        "v2": "The end-of-season choreography project is yours. The theme is free, but it needs to hold up on television and from below. {supervisor} awaits the sketch by {due, day}."
       },
       "approach": {
         "bold": "An ambitious, multi-layer project",
@@ -1615,8 +1615,8 @@
     "open-evening": {
       "title": "An evening for the new ones",
       "body": {
-        "v1": "{supervisor} tasks you with organising a presentation evening for those who wish to get closer to the group: programme, who speaks, who cooks. The aim is that at least ten new ones return the following week. Date: {due}.",
-        "v2": "Young blood is lacking and {supervisor} wants an open evening at the hub on {due}. An invitation, a table, someone to tell how the curva is built. No sermons."
+        "v1": "{supervisor} tasks you with organising a presentation evening for those who wish to get closer to the group: programme, who speaks, who cooks. The aim is that at least ten new ones return the following week. Date: {due, day}.",
+        "v2": "Young blood is lacking and {supervisor} wants an open evening at the hub on {due, day}. An invitation, a table, someone to tell how the curva is built. No sermons."
       },
       "approach": {
         "friendly": "An informal evening with food and music",
@@ -1634,8 +1634,8 @@
     "friendly-fans-visit": {
       "title": "A visit to friends",
       "body": {
-        "v1": "{supervisor} sends you to represent the group at a friendly fanbase, on the occasion of one of their anniversaries. You know what is expected: a handshake, a gift and respect for the forms. By {due}.",
-        "v2": "Relations with a friendly fanbase have cooled and someone needs to go in person. {supervisor} entrusts you with the visit: keep them warm, without making promises the group cannot keep. Date: {due}."
+        "v1": "{supervisor} sends you to represent the group at a friendly fanbase, on the occasion of one of their anniversaries. You know what is expected: a handshake, a gift and respect for the forms. By {due, day}.",
+        "v2": "Relations with a friendly fanbase have cooled and someone needs to go in person. {supervisor} entrusts you with the visit: keep them warm, without making promises the group cannot keep. Date: {due, day}."
       },
       "approach": {
         "gift": "Bring a gift and listen",
@@ -1653,8 +1653,8 @@
     "liaison-meeting": {
       "title": "With the club liaison",
       "body": {
-        "v1": "{supervisor} tasks you with meeting the club liaison: the group wants more room for material in the curva and permission for a large cloth banner. A delicate subject, with little leeway. By {due}.",
-        "v2": "Two things need to be discussed with the club: the storage under the section and the entry times for putting up banners. {supervisor} asks you to go yourself, by {due}, calmly and without ultimatums."
+        "v1": "{supervisor} tasks you with meeting the club liaison: the group wants more room for material in the curva and permission for a large cloth banner. A delicate subject, with little leeway. By {due, day}.",
+        "v2": "Two things need to be discussed with the club: the storage under the section and the entry times for putting up banners. {supervisor} asks you to go yourself, by {due, day}, calmly and without ultimatums."
       },
       "approach": {
         "firm": "Ask firmly, listing the points",
@@ -1672,8 +1672,8 @@
     "find-a-lawyer": {
       "title": "A lawyer for a member",
       "body": {
-        "v1": "A member has received a summons and cannot afford a lawyer. {supervisor} entrusts you with finding a reliable lawyer by {due}, bearing in mind the limits of the legal fund.",
-        "v2": "A notice has arrived for a member of the group and a defence is needed. {supervisor} asks you to find a competent lawyer at an acceptable price, by {due}. Timing matters."
+        "v1": "A member has received a summons and cannot afford a lawyer. {supervisor} entrusts you with finding a reliable lawyer by {due, day}, bearing in mind the limits of the legal fund.",
+        "v2": "A notice has arrived for a member of the group and a defence is needed. {supervisor} asks you to find a competent lawyer at an acceptable price, by {due, day}. Timing matters."
       },
       "approach": {
         "known": "Go to the practice they already trust",
@@ -1691,8 +1691,8 @@
     "section-assembly": {
       "title": "The section assembly",
       "body": {
-        "v1": "There is tension in your section: two fronts have divided over how to take part in away trips. {supervisor} asks you to call the assembly and bring a shared proposal by {due}.",
-        "v2": "The section looks to you for a decision and not everyone agrees. {supervisor} wants an orderly assembly and a clear result by {due}. Whoever shouts loudest must not count more than the rest."
+        "v1": "There is tension in your section: two fronts have divided over how to take part in away trips. {supervisor} asks you to call the assembly and bring a shared proposal by {due, day}.",
+        "v2": "The section looks to you for a decision and not everyone agrees. {supervisor} wants an orderly assembly and a clear result by {due, day}. Whoever shouts loudest must not count more than the rest."
       },
       "approach": {
         "listen": "Let everybody speak before proposing",
@@ -1710,8 +1710,8 @@
     "statement-after-incident": {
       "title": "A statement within the day",
       "body": {
-        "v1": "After the events at the last match, the newspapers are asking for a position from the group. {supervisor} asks you to write a statement by {due}: short, without accusations and without admissions that are not needed.",
-        "v2": "The phone has been ringing since this morning and the reporters want a statement. {supervisor} leaves the text to you: a few lines, by {due}, without names and without tones that could be used against the group."
+        "v1": "After the events at the last match, the newspapers are asking for a position from the group. {supervisor} asks you to write a statement by {due, day}: short, without accusations and without admissions that are not needed.",
+        "v2": "The phone has been ringing since this morning and the reporters want a statement. {supervisor} leaves the text to you: a few lines, by {due, day}, without names and without tones that could be used against the group."
       },
       "approach": {
         "dry": "A dry three-line text",
@@ -1729,8 +1729,8 @@
     "split-the-budget": {
       "title": "The budget to split",
       "body": {
-        "v1": "{supervisor} gives you the task of proposing how to split the season's budget between trips, choreographies and material. Everybody would like more. Proposal by {due}.",
-        "v2": "For the meeting on {due} a distribution of funds among departments is needed. {supervisor} left no doubt: nobody must feel left out, and the till cannot go under."
+        "v1": "{supervisor} gives you the task of proposing how to split the season's budget between trips, choreographies and material. Everybody would like more. Proposal by {due, day}.",
+        "v2": "For the meeting on {due, day} a distribution of funds among departments is needed. {supervisor} left no doubt: nobody must feel left out, and the till cannot go under."
       },
       "approach": {
         "numbers": "Start from last year's figures",
@@ -1748,8 +1748,8 @@
     "loading-rota": {
       "title": "Shifts for loading the gear",
       "body": {
-        "v1": "For the next trip banners, drums and flags must be loaded in a few hours. {supervisor} asks you to organise the loading and unloading shifts by {due}, so that nobody always ends up with the same weights.",
-        "v2": "The gear for the trip is plentiful and the time short. {supervisor} wants a list of who loads, who checks and who unloads on the return. By {due}."
+        "v1": "For the next trip banners, drums and flags must be loaded in a few hours. {supervisor} asks you to organise the loading and unloading shifts by {due, day}, so that nobody always ends up with the same weights.",
+        "v2": "The gear for the trip is plentiful and the time short. {supervisor} wants a list of who loads, who checks and who unloads on the return. By {due, day}."
       },
       "approach": {
         "rota": "Draw up a fixed list with names",
@@ -1767,8 +1767,8 @@
     "train-an-apprentice": {
       "title": "A young one to follow",
       "body": {
-        "v1": "{supervisor} entrusts you with a boy who has just joined: \"Show him how to work. I'm not asking you for a favour, I'm asking because in a few years it will be his turn.\" They will assess his progress by {due}.",
-        "v2": "You have a new trainee. {supervisor} wants you to follow them for a few weeks, to explain the jobs and introduce the right people. Check on {due}."
+        "v1": "{supervisor} entrusts you with a boy who has just joined: \"Show him how to work. I'm not asking you for a favour, I'm asking because in a few years it will be his turn.\" They will assess his progress by {due, day}.",
+        "v2": "You have a new trainee. {supervisor} wants you to follow them for a few weeks, to explain the jobs and introduce the right people. Check on {due, day}."
       },
       "approach": {
         "together": "Take him with you on every job",
@@ -1786,8 +1786,8 @@
     "cold-night-on-the-road": {
       "title": "A night on the way back",
       "body": {
-        "v1": "The return from a long trip risks lasting longer than planned because of a breakdown. {supervisor} asks you to manage things until the replacement vehicle arrives: cold people, schedules slipping, phone calls home. By {due} everyone must be back.",
-        "v2": "The coach stops on the motorway at midnight and {supervisor} tasks you with keeping the others together until it leaves again. By {due} they want a report on what happened and how it was handled."
+        "v1": "The return from a long trip risks lasting longer than planned because of a breakdown. {supervisor} asks you to manage things until the replacement vehicle arrives: cold people, schedules slipping, phone calls home. By {due, day} everyone must be back.",
+        "v2": "The coach stops on the motorway at midnight and {supervisor} tasks you with keeping the others together until it leaves again. By {due, day} they want a report on what happened and how it was handled."
       },
       "approach": {
         "calm": "Stay calm and organise the return",
@@ -1804,7 +1804,7 @@
     },
     "carry-drum": {
       "title": "The drum",
-      "body": "{supervisor} asks you to bring the drum to the stadium by {due}.",
+      "body": "{supervisor} asks you to bring the drum to the stadium by {due, day}.",
       "approach": {
         "careful": "Calmly, no risks",
         "rush": "In a hurry, at the last minute"
@@ -1820,7 +1820,7 @@
     },
     "hand-out-flyers": {
       "title": "Flyers",
-      "body": "{supervisor} gives you a pile of flyers to hand out by {due}.",
+      "body": "{supervisor} gives you a pile of flyers to hand out by {due, day}.",
       "approach": {
         "neighbourhood": "Around the neighbourhood, door to door",
         "stadium": "Outside the stadium"
@@ -1841,8 +1841,8 @@
       },
       "title": "Keeping a spot",
       "body": {
-        "v1": "{supervisor} asks you to get to the stadium early and hold a stretch of terrace for the group. By {due}.",
-        "v2": "At the next match people are needed at the gates when they open: {supervisor} wants someone to take the stretch of terrace before the others. Deadline: {due}."
+        "v1": "{supervisor} asks you to get to the stadium early and hold a stretch of terrace for the group. By {due, day}.",
+        "v2": "At the next match people are needed at the gates when they open: {supervisor} wants someone to take the stretch of terrace before the others. Deadline: {due, day}."
       },
       "success": {
         "title": "Spot held",
@@ -1866,8 +1866,8 @@
       },
       "title": "The bag of flags",
       "body": {
-        "v1": "{supervisor} hands you the bag with the small flags to take to the stadium by {due}: \"Don't lose it.\"",
-        "v2": "To be taken to the curva: a bag of flags and a dismantled pole. {supervisor} gives it to you and wants it in the sector by {due}."
+        "v1": "{supervisor} hands you the bag with the small flags to take to the stadium by {due, day}: \"Don't lose it.\"",
+        "v2": "To be taken to the curva: a bag of flags and a dismantled pole. {supervisor} gives it to you and wants it in the sector by {due, day}."
       },
       "success": {
         "title": "Bag delivered",
@@ -1891,8 +1891,8 @@
       },
       "title": "Sign for the clubhouse",
       "body": {
-        "v1": "{supervisor} is looking for someone to redo the lettering on the clubhouse door, flaking from the damp. To be delivered by {due}.",
-        "v2": "The clubhouse sign needs redoing: {supervisor} hands you the brush. You have until {due}."
+        "v1": "{supervisor} is looking for someone to redo the lettering on the clubhouse door, flaking from the damp. To be delivered by {due, day}.",
+        "v2": "The clubhouse sign needs redoing: {supervisor} hands you the brush. You have until {due, day}."
       },
       "success": {
         "title": "Lettering redone",
@@ -1916,8 +1916,8 @@
       },
       "title": "Raffle tickets",
       "body": {
-        "v1": "{supervisor} gives you a book of tickets for the group raffle. To be sold by {due}, one euro each.",
-        "v2": "The next away trips need funding and {supervisor} hands you twenty raffle tickets. They must be placed by {due}."
+        "v1": "{supervisor} gives you a book of tickets for the group raffle. To be sold by {due, day}, one euro each.",
+        "v2": "The next away trips need funding and {supervisor} hands you twenty raffle tickets. They must be placed by {due, day}."
       },
       "success": {
         "title": "Tickets sold",
@@ -1941,8 +1941,8 @@
       },
       "title": "A chant to learn",
       "body": {
-        "v1": "For the next match {supervisor} wants you to know a new chant: words and rhythm. Knowing it well is enough, you do not need to shout it. By {due}.",
-        "v2": "At the clubhouse they have started rehearsing a chant the curva does not know. {supervisor} asks you to learn it before the next match ({due})."
+        "v1": "For the next match {supervisor} wants you to know a new chant: words and rhythm. Knowing it well is enough, you do not need to shout it. By {due, day}.",
+        "v2": "At the clubhouse they have started rehearsing a chant the curva does not know. {supervisor} asks you to learn it before the next match ({due, day})."
       },
       "success": {
         "title": "Chant learned",
@@ -1967,8 +1967,8 @@
       },
       "title": "Card renewals",
       "body": {
-        "v1": "{supervisor} hands you the list of members who have not renewed yet. The job is to contact all of them by {due}.",
-        "v2": "Card renewals are needed. {supervisor} gives you a list of names and tells you to get in touch. Deadline: {due}."
+        "v1": "{supervisor} hands you the list of members who have not renewed yet. The job is to contact all of them by {due, day}.",
+        "v2": "Card renewals are needed. {supervisor} gives you a list of names and tells you to get in touch. Deadline: {due, day}."
       },
       "success": {
         "title": "Renewals collected",
@@ -1992,8 +1992,8 @@
       },
       "title": "Welcoming the new ones",
       "body": {
-        "v1": "{supervisor} wants you to guide two new members through their first days: where to stand, how to behave, who to avoid. By {due}.",
-        "v2": "Three new lads have turned up at the clubhouse and {supervisor} asks you to help them settle in by {due}. \"Without playing the teacher.\""
+        "v1": "{supervisor} wants you to guide two new members through their first days: where to stand, how to behave, who to avoid. By {due, day}.",
+        "v2": "Three new lads have turned up at the clubhouse and {supervisor} asks you to help them settle in by {due, day}. \"Without playing the teacher.\""
       },
       "success": {
         "title": "Newcomers settled",
@@ -2017,8 +2017,8 @@
       },
       "title": "Storeroom inventory",
       "body": {
-        "v1": "{supervisor} wants to know what is really in the storeroom: flags, cloths, poles, paints. A precise list, by {due}.",
-        "v2": "The storeroom is chaos and {supervisor} asks you to count everything. The list is due by {due}."
+        "v1": "{supervisor} wants to know what is really in the storeroom: flags, cloths, poles, paints. A precise list, by {due, day}.",
+        "v2": "The storeroom is chaos and {supervisor} asks you to count everything. The list is due by {due, day}."
       },
       "success": {
         "title": "Inventory complete",
@@ -2042,8 +2042,8 @@
       },
       "title": "Pick-up from the print shop",
       "body": {
-        "v1": "{supervisor} sends you to the print shop to collect the printed cloth banners for the next game. You pay on delivery. By {due}.",
-        "v2": "The stickers and cloths ordered are ready at the print shop. It is up to you to collect them, with the fund money, before {due}."
+        "v1": "{supervisor} sends you to the print shop to collect the printed cloth banners for the next game. You pay on delivery. By {due, day}.",
+        "v2": "The stickers and cloths ordered are ready at the print shop. It is up to you to collect them, with the fund money, before {due, day}."
       },
       "success": {
         "title": "Material collected",
@@ -2067,8 +2067,8 @@
       },
       "title": "Touching up the banner",
       "body": {
-        "v1": "The sector banner has lost colour and the letters are hard to read. {supervisor} asks you to go over it by {due}.",
-        "v2": "A fresh coat of paint for the old banner: {supervisor} wants you to do it carefully before {due}."
+        "v1": "The sector banner has lost colour and the letters are hard to read. {supervisor} asks you to go over it by {due, day}.",
+        "v2": "A fresh coat of paint for the old banner: {supervisor} wants you to do it carefully before {due, day}."
       },
       "success": {
         "title": "Banner like new",
@@ -2092,8 +2092,8 @@
       },
       "title": "Lettering for the derby",
       "body": {
-        "v1": "For the big game a cloth is needed with large, legible lettering. {supervisor} entrusts you with the letters, to be painted by {due}.",
-        "v2": "The cloth for the game is blank, with the pencil sketch on it. {supervisor} needs it ready by {due}, and it is not a job to rush."
+        "v1": "For the big game a cloth is needed with large, legible lettering. {supervisor} entrusts you with the letters, to be painted by {due, day}.",
+        "v2": "The cloth for the game is blank, with the pencil sketch on it. {supervisor} needs it ready by {due, day}, and it is not a job to rush."
       },
       "success": {
         "title": "Cloth ready",
@@ -2117,8 +2117,8 @@
       },
       "title": "New skin for the drum",
       "body": {
-        "v1": "The skin of the big drum has cracked. {supervisor} asks you to fit a new one and tune everything by {due}.",
-        "v2": "The drum sounds flat: {supervisor} wants the skin changed before the next game ({due}). It takes hands and an ear."
+        "v1": "The skin of the big drum has cracked. {supervisor} asks you to fit a new one and tune everything by {due, day}.",
+        "v2": "The drum sounds flat: {supervisor} wants the skin changed before the next game ({due, day}). It takes hands and an ear."
       },
       "success": {
         "title": "Drum sorted",
@@ -2142,8 +2142,8 @@
       },
       "title": "Teaching the rhythm",
       "body": {
-        "v1": "Two new lads want to learn to play in the curva. {supervisor} puts you in charge of teaching them the basic rhythms by {due}.",
-        "v2": "Another pair of sticks is needed in the curva. {supervisor} wants you to teach the main pattern to a newcomer by {due}."
+        "v1": "Two new lads want to learn to play in the curva. {supervisor} puts you in charge of teaching them the basic rhythms by {due, day}.",
+        "v2": "Another pair of sticks is needed in the curva. {supervisor} wants you to teach the main pattern to a newcomer by {due, day}."
       },
       "success": {
         "title": "New rhythms",
@@ -2167,8 +2167,8 @@
       },
       "title": "Flags to mend",
       "body": {
-        "v1": "Four flags have frayed hems and one has a long tear. {supervisor} wants them ready by {due}.",
-        "v2": "After months of use the flags need fixing. {supervisor} leaves you needle, thread and a box of cloth. By {due}."
+        "v1": "Four flags have frayed hems and one has a long tear. {supervisor} wants them ready by {due, day}.",
+        "v2": "After months of use the flags need fixing. {supervisor} leaves you needle, thread and a box of cloth. By {due, day}."
       },
       "success": {
         "title": "Flags back in shape",
@@ -2192,8 +2192,8 @@
       },
       "title": "Waving together",
       "body": {
-        "v1": "For the flag choreography the movements have to be in sync. {supervisor} asks you to rehearse them with the others by {due}.",
-        "v2": "Flag-waving rehearsals in the yard: {supervisor} wants you to coordinate the flag group by {due}."
+        "v1": "For the flag choreography the movements have to be in sync. {supervisor} asks you to rehearse them with the others by {due, day}.",
+        "v2": "Flag-waving rehearsals in the yard: {supervisor} wants you to coordinate the flag group by {due, day}."
       },
       "success": {
         "title": "Movements in sync",
@@ -2217,8 +2217,8 @@
       },
       "title": "Hanging the banners",
       "body": {
-        "v1": "Before the gates open, all the banners must be hung on the railing. {supervisor} is counting on you. By {due}.",
-        "v2": "At the next match the banners have to go up early, before the sector fills. {supervisor} puts you in charge of the fitting team for {due}."
+        "v1": "Before the gates open, all the banners must be hung on the railing. {supervisor} is counting on you. By {due, day}.",
+        "v2": "At the next match the banners have to go up early, before the sector fills. {supervisor} puts you in charge of the fitting team for {due, day}."
       },
       "success": {
         "title": "Banners in place",
@@ -2242,8 +2242,8 @@
       },
       "title": "Wet cloths",
       "body": {
-        "v1": "After the game in the rain, the banners are soaked. {supervisor} asks you to dry them and store them without damage. By {due}.",
-        "v2": "A rainy day soaked the cloths. {supervisor} does not want any of them going mouldy in the storeroom: you have to sort them by {due}."
+        "v1": "After the game in the rain, the banners are soaked. {supervisor} asks you to dry them and store them without damage. By {due, day}.",
+        "v2": "A rainy day soaked the cloths. {supervisor} does not want any of them going mouldy in the storeroom: you have to sort them by {due, day}."
       },
       "success": {
         "title": "Cloths dry",
@@ -2267,8 +2267,8 @@
       },
       "title": "Match photos",
       "body": {
-        "v1": "{supervisor} asks for a set of photos from the next game for the group's profile: curva, banners, the before and the after. By {due}.",
-        "v2": "The group's archive needs shots of the curva. {supervisor} tasks you with photographing the game and handing in a selection by {due}."
+        "v1": "{supervisor} asks for a set of photos from the next game for the group's profile: curva, banners, the before and the after. By {due, day}.",
+        "v2": "The group's archive needs shots of the curva. {supervisor} tasks you with photographing the game and handing in a selection by {due, day}."
       },
       "success": {
         "title": "Set delivered",
@@ -2292,8 +2292,8 @@
       },
       "title": "End-of-season video",
       "body": {
-        "v1": "For the end-of-season party {supervisor} asks for a short video with the best of the year: chants, banners, away trips. Due by {due}.",
-        "v2": "An edit of a few minutes with the moments of the year is needed. {supervisor} leaves you the folders with the footage: ready for {due}."
+        "v1": "For the end-of-season party {supervisor} asks for a short video with the best of the year: chants, banners, away trips. Due by {due, day}.",
+        "v2": "An edit of a few minutes with the moments of the year is needed. {supervisor} leaves you the folders with the footage: ready for {due, day}."
       },
       "success": {
         "title": "Video a success",
@@ -2317,8 +2317,8 @@
       },
       "title": "Stickers around the city",
       "body": {
-        "v1": "{supervisor} hands you a pack of group stickers: they are to be distributed in friendly venues and wherever possible, without causing damage. By {due}.",
-        "v2": "Stickers are needed around the neighbourhood, without getting into trouble. {supervisor} gives you the pack: deadline {due}."
+        "v1": "{supervisor} hands you a pack of group stickers: they are to be distributed in friendly venues and wherever possible, without causing damage. By {due, day}.",
+        "v2": "Stickers are needed around the neighbourhood, without getting into trouble. {supervisor} gives you the pack: deadline {due, day}."
       },
       "success": {
         "title": "Stickers distributed",
@@ -2342,8 +2342,8 @@
       },
       "title": "Posters for the game",
       "body": {
-        "v1": "Before the next home game, posters are needed in the right places: bars, laundrettes, bus stops. {supervisor} hands them to you by {due}.",
-        "v2": "Ten posters for the game, to go up wherever possible. {supervisor} is counting on you for {due}."
+        "v1": "Before the next home game, posters are needed in the right places: bars, laundrettes, bus stops. {supervisor} hands them to you by {due, day}.",
+        "v2": "Ten posters for the game, to go up wherever possible. {supervisor} is counting on you for {due, day}."
       },
       "success": {
         "title": "Posters up around town",
@@ -2367,8 +2367,8 @@
       },
       "title": "Clearing the storeroom",
       "body": {
-        "v1": "With the league on hold, {supervisor} wants the storeroom emptied and put in order by {due}.",
-        "v2": "Summer is for the jobs nobody has time for during the year. {supervisor} hands you the storeroom keys: clean by {due}."
+        "v1": "With the league on hold, {supervisor} wants the storeroom emptied and put in order by {due, day}.",
+        "v2": "Summer is for the jobs nobody has time for during the year. {supervisor} hands you the storeroom keys: clean by {due, day}."
       },
       "success": {
         "title": "Storeroom in order",
@@ -2392,8 +2392,8 @@
       },
       "title": "The membership stall",
       "body": {
-        "v1": "Membership opens and {supervisor} asks you to help at the stall. Count on {due}.",
-        "v2": "{supervisor} sets up a table outside the clubhouse for new cards and wants you there. Results by {due}."
+        "v1": "Membership opens and {supervisor} asks you to help at the stall. Count on {due, day}.",
+        "v2": "{supervisor} sets up a table outside the clubhouse for new cards and wants you there. Results by {due, day}."
       },
       "success": {
         "title": "More members",
@@ -2417,8 +2417,8 @@
       },
       "title": "At the training camp",
       "body": {
-        "v1": "The team is at its training camp and {supervisor} wants the group there for at least a day. Find who is coming by {due}.",
-        "v2": "\"Let them see us up there too.\" {supervisor} asks you to get some people together for the camp by {due}."
+        "v1": "The team is at its training camp and {supervisor} wants the group there for at least a day. Find who is coming by {due, day}.",
+        "v2": "\"Let them see us up there too.\" {supervisor} asks you to get some people together for the camp by {due, day}."
       },
       "success": {
         "title": "Present at the camp",
@@ -2442,8 +2442,8 @@
       },
       "title": "The season ticket drive",
       "body": {
-        "v1": "Season tickets are on sale and {supervisor} wants no gaps in the section. Win over the undecided by {due}.",
-        "v2": "Some places stayed empty last year. {supervisor} asks you to get as many as possible to buy a season ticket before {due}."
+        "v1": "Season tickets are on sale and {supervisor} wants no gaps in the section. Win over the undecided by {due, day}.",
+        "v2": "Some places stayed empty last year. {supervisor} asks you to get as many as possible to buy a season ticket before {due, day}."
       },
       "success": {
         "title": "The section fills up",
@@ -2467,8 +2467,8 @@
       },
       "title": "The summer party",
       "body": {
-        "v1": "For the group party {supervisor} gives you a stall. Have it ready by {due}.",
-        "v2": "{supervisor} is putting the summer party together and one stall is yours. Ready by {due}."
+        "v1": "For the group party {supervisor} gives you a stall. Have it ready by {due, day}.",
+        "v2": "{supervisor} is putting the summer party together and one stall is yours. Ready by {due, day}."
       },
       "success": {
         "title": "The stall does well",
@@ -2492,8 +2492,8 @@
       },
       "title": "Poles and banners after the season",
       "body": {
-        "v1": "A year of matches has left bent poles and torn banners. {supervisor} wants it all right by {due}.",
-        "v2": "Before the league starts again {supervisor} asks you to check poles and banners and fix what is wrong by {due}."
+        "v1": "A year of matches has left bent poles and torn banners. {supervisor} wants it all right by {due, day}.",
+        "v2": "Before the league starts again {supervisor} asks you to check poles and banners and fix what is wrong by {due, day}."
       },
       "success": {
         "title": "Material ready",
@@ -2517,8 +2517,8 @@
       },
       "title": "The summer schedule",
       "body": {
-        "v1": "{supervisor} asks you for a work schedule up to the first match: who does what and when. Hand it in by {due}.",
-        "v2": "Choreographies, banners, material: {supervisor} wants a summer plan on the table by {due}."
+        "v1": "{supervisor} asks you for a work schedule up to the first match: who does what and when. Hand it in by {due, day}.",
+        "v2": "Choreographies, banners, material: {supervisor} wants a summer plan on the table by {due, day}."
       },
       "success": {
         "title": "Plan approved",
@@ -2542,8 +2542,8 @@
       },
       "title": "The trip to the camp",
       "body": {
-        "v1": "The group wants to go up and watch the training camp. {supervisor} leaves transport and times to you: all set by {due}.",
-        "v2": "{supervisor} asks you to get people to the team camp without a mess. Decide how by {due}."
+        "v1": "The group wants to go up and watch the training camp. {supervisor} leaves transport and times to you: all set by {due, day}.",
+        "v2": "{supervisor} asks you to get people to the team camp without a mess. Decide how by {due, day}."
       },
       "success": {
         "title": "There and back",
@@ -2567,8 +2567,8 @@
       },
       "title": "Money for the choreographies",
       "body": {
-        "v1": "Next season’s choreographies need money. {supervisor} asks you to raise it by {due}.",
-        "v2": "The funds do not cover what the board has in mind. {supervisor} gives you the collection: closing on {due}."
+        "v1": "Next season’s choreographies need money. {supervisor} asks you to raise it by {due, day}.",
+        "v2": "The funds do not cover what the board has in mind. {supervisor} gives you the collection: closing on {due, day}."
       },
       "success": {
         "title": "Money raised",
@@ -4192,7 +4192,7 @@
     "sp-ultimatum": {
       "title": "With us or with them",
       "body": {
-        "v1": "{rebel} waits for you outside the hub, alone. \"We have decided: after the next match we leave and set up a group of our own. We are twenty and we want you. Answer me by the end of the week.\"",
+        "v1": "{rebel} waits for you outside the hub, alone. \"We have decided: after the next match we leave and set up a group of our own. There are a lot of us and we want you. Answer me by the end of the week.\"",
         "v2": "In a steady voice and without circling, {rebel} tells you part of the group is preparing to leave. They want you with them. \"Nothing gets decided here any more, you know it too.\" A little further off, {peer} pretends to look elsewhere."
       },
       "choice": {
@@ -4211,7 +4211,7 @@
         },
         "mediateBad": {
           "title": "Too late",
-          "body": "The positions are already too far apart. After the match twenty of them leave, and some accuse you of having stalled for nobody's good."
+          "body": "The positions are already too far apart. After the match a whole chunk of them leave, and some accuse you of having stalled for nobody's good."
         },
         "follow": {
           "title": "A new beginning",
@@ -7518,6 +7518,7 @@
     "cashMonth": "{month}: balance {amount}"
   },
   "membersUi": {
+    "backToMessage": "Back to the message",
     "title": "Members · {group}",
     "search": "Search by name",
     "filterLevel": "Filter by level",

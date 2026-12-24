@@ -1,6 +1,6 @@
 /**
  * Every text the game generates must render cleanly in both languages: no `$t(...)`,
- * no `{placeholder}`, no raw i18n key. Texts are taken from the real simulation and
+ * no `{placeholder}`, no raw i18n key, no date as it is stored (2026-09-30). Texts are taken from the real simulation and
  * rendered with the app's own i18n setup.
  */
 import i18next from 'i18next';
@@ -8,6 +8,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import type { TextParams } from '@/core/world';
 import { initI18n, LANGUAGES } from '@/i18n';
+import { assignRole } from '@/sim/career/roles';
+import { assignTask } from '@/sim/career/tasks';
 import { getTasksView } from '@/sim/career/views';
 import { applyClash } from '@/sim/clashes/consequences';
 import { buildClashContext } from '@/sim/clashes/open';
@@ -15,8 +17,12 @@ import { CLASH_RESOLUTIONS } from '@/data/schemas/clashesBalance';
 import { getDecision } from '@/sim/events/views';
 import { getMatchChronicle } from '@/sim/football/chronicleView';
 import { allMatches } from '@/sim/football/state';
+import { addMemberToGroup, removeMemberFromGroup } from '@/sim/group/membership';
 import { protagonistGroupId } from '@/sim/group/queries';
+import { assignDaspo } from '@/sim/law/justice';
+import { getProtagonist } from '@/sim/members/people';
 import { decidePrescriptions, ensureTripPlan } from '@/sim/trips/plan';
+import { buildGroup } from './m3helpers';
 import { answerPending, dataWith, realData, testContext } from './helpers';
 
 interface Text {
@@ -44,6 +50,7 @@ function problemsOf(rendered: string, key: string): string | null {
   if (/\{[^{}]*\}/.test(rendered)) return 'unresolved placeholder';
   if (rendered === key || /^[a-z]+(\.[A-Za-z0-9_-]+)+$/.test(rendered)) return 'raw key';
   if (rendered.includes('returned an object instead of string')) return 'variant not picked';
+  if (/\d{4}-\d{2}-\d{2}/.test(rendered)) return 'raw date';
   return null;
 }
 
@@ -130,6 +137,28 @@ describe('generated texts render cleanly', () => {
         texts.add('news', n.bodyKey, n.params);
       }
     }
+    expect(broken(texts.all())).toEqual([]);
+  });
+
+  it('every task message and the DASPO notice', () => {
+    const ctx = testContext(realData(), 3);
+    const p = getProtagonist(ctx.world);
+    if (p.groupId) removeMemberFromGroup(ctx, p.id, 'switched');
+    const { group } = buildGroup(ctx, 10);
+    addMemberToGroup(ctx.world, p.id, group.id);
+    assignRole(ctx.world, ctx.data, p.id, 'card-holder', group.id);
+    p.career.affiliatedGroupId = group.id;
+    for (const def of ctx.data.tasks) {
+      p.career.tasks = [];
+      assignTask(ctx, def.id, { force: true });
+    }
+    assignDaspo(ctx, p.id, { gravity: 0.5, months: 6 }, () => ctx.rng.float());
+    const texts = new Texts();
+    for (const m of ctx.world.inbox) {
+      texts.add('inbox', m.titleKey, m.params);
+      texts.add('inbox', m.bodyKey, m.params);
+    }
+    expect(texts.all().length).toBeGreaterThan(ctx.data.tasks.length);
     expect(broken(texts.all())).toEqual([]);
   });
 

@@ -55,6 +55,25 @@
   outline-offset: 2px;
 }
 
+.name {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* A name inside a sentence: the pseudo-element stretches the touch area to 44px. */
+.nameInline {
+  position: relative;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nameInline::after {
+  content: '';
+  position: absolute;
+  inset: -0.8rem -0.25rem;
+}
+
 .input {
   min-height: var(--target);
   padding: 0.5rem 0.75rem;

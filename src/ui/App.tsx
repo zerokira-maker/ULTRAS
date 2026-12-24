@@ -58,6 +58,7 @@ export function App() {
       const ui = uiStore.getState();
       if (hasGame) {
         if (ui.screen === 'club' && ui.clubId !== null) ui.setScreen(ui.returnScreen);
+        else if (ui.screen === 'members' && ui.returnMessageId !== null) ui.openMessage(ui.returnMessageId);
         else if (ui.screen !== 'home') ui.setScreen('home');
       } else if (ui.startView !== 'menu') {
         ui.setStartView('menu');

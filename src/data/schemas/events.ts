@@ -206,6 +206,13 @@ export type Effect =
   | { type: 'chain'; eventId: string; delayDays?: number }
   /** Runs `effects` after `days` days (stored in the world, survives saves). */
   | { type: 'delay'; days: number; effects: Effect[] }
+  /**
+   * The member `actor` leaves the protagonist's group with those closest to him and founds a
+   * new one, the day after the next match (at once if none is scheduled). join: the
+   * protagonist goes too. `after` runs only if the split really happens. `now` is set by
+   * the engine on the deferred copy, never by content.
+   */
+  | { type: 'split'; actor: string; join?: boolean; after?: Effect[]; now?: boolean }
   /** Weighted outcomes, one is applied. */
   | { type: 'random'; outcomes: { weight: number; effects: Effect[] }[] }
   /** Attribute check: success or failure branch; practices the attributes involved. */
@@ -291,6 +298,13 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       type: z.literal('delay'),
       days: z.number().int().min(1),
       effects: z.array(effectSchema).min(1),
+    }),
+    z.object({
+      type: z.literal('split'),
+      actor: actorNameSchema,
+      join: z.boolean().optional(),
+      after: z.array(effectSchema).optional(),
+      now: z.boolean().optional(),
     }),
     z.object({
       type: z.literal('random'),

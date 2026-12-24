@@ -4,6 +4,7 @@ import type { TFunction } from 'i18next';
 import type { ClubRef, CompetitionIndexView, MatchView, RoundLabel } from '@/sim/football/views';
 import type { FormLetter } from '@/sim/football/standings';
 import { FocusButton } from '../../components/FocusButton';
+import { NameText } from '../../components/NameLink';
 import { OptionGroup, type Option } from '../../components/OptionGroup';
 import { uiStore } from '../../uiStore';
 import styles from './football.module.css';
@@ -34,7 +35,7 @@ export function ClubLink({ club, className }: { club: ClubRef; className?: strin
       onPress={() => uiStore.getState().openClub(club.id)}
     >
       <Swatch club={club} />
-      {club.name}
+      <NameText>{club.name}</NameText>
     </FocusButton>
   );
 }

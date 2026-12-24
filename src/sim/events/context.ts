@@ -5,7 +5,7 @@
 import { diffDays } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import { personParams } from '@/core/text';
-import type { TextParams, World } from '@/core/world';
+import type { MessagePerson, TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ActorSelector } from '@/data/schemas/events';
 import type { ConditionStatKey } from '@/data/schemas/people';
@@ -254,6 +254,24 @@ export function buildParams(
     if (name === subject) params.context = m.gender;
   }
   return params;
+}
+
+/** The characters a text built with these actors and params can name (never the protagonist). */
+export function peopleNamed(
+  world: World,
+  actors: Record<string, string>,
+  params: TextParams,
+): MessagePerson[] {
+  const ids = new Set(Object.values(actors));
+  const group = affiliatedGroup(world);
+  const leaderId = group ? groupLeaderId(group) : null;
+  const leader = leaderId ? world.members[leaderId] : undefined;
+  if (leader && params.leader === fullName(leader)) ids.add(leader.id);
+  ids.delete(world.protagonistId);
+  return [...ids].flatMap((id) => {
+    const m = world.members[id];
+    return m ? [{ id, name: fullName(m) }] : [];
+  });
 }
 
 /** Names in `needs` that `params` does not provide (empty = every text can be rendered). */

@@ -12,6 +12,7 @@ import { initReactI18next } from 'react-i18next';
 import it from './it.json';
 import en from './en.json';
 import { ARTICLE_FORMATS, withArticle } from './articles';
+import { DATE_FORMATS, withDate } from './dates';
 
 export const LANGUAGES = ['it', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -24,7 +25,7 @@ export const resources = {
 
 /**
  * `gender` formatter: picks the option named by the value ('m' / 'f'), default 'm'.
- * Article formatters ({club, del}): see articles.ts.
+ * Article formatters ({club, del}): see articles.ts. Date formatters ({due, il_day}): see dates.ts.
  */
 export function registerFormatters(instance: typeof i18next): void {
   instance.services.formatter?.add(
@@ -36,6 +37,11 @@ export function registerFormatters(instance: typeof i18next): void {
   );
   for (const format of ARTICLE_FORMATS) {
     instance.services.formatter?.add(format, (value: unknown) => withArticle(String(value), format));
+  }
+  for (const format of DATE_FORMATS) {
+    instance.services.formatter?.add(format, (value: unknown, lng: string | undefined) =>
+      withDate(String(value ?? ''), format, lng ?? DEFAULT_LANGUAGE),
+    );
   }
 }
 

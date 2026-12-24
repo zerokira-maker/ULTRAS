@@ -95,7 +95,7 @@ describe('splits and foundations', () => {
     expect(group.memberIds).toContain(leader.id);
     for (const m of b) expect(m.groupId).toBe(fresh.id);
     expect(getCurvaRelation(ctx.world, ctx.world.followedClubId, group.id, fresh.id)?.value).toBe(
-      ctx.data.balance.group.curva.relations.afterSplit,
+      ctx.data.balance.group.curva.relations.afterSplit.value,
     );
     expect(curvaGroups(ctx.world, ctx.world.followedClubId).map((g) => g.id)).toContain(fresh.id);
     expect(checkSplit(ctx, group)).toBeNull(); // cooldown

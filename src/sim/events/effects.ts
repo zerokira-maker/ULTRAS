@@ -4,7 +4,7 @@
  * RNG draws happen in effect order (random, check, chained events...).
  */
 import { moveCash } from '@/sim/economy/ledger';
-import { addDays } from '@/core/date';
+import { addDays, diffDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
@@ -16,9 +16,10 @@ import { clamp, round1 } from '@/sim/football/math';
 import { shiftIdeology } from '@/sim/ideology/shift';
 import { pushNews } from '@/sim/media/news';
 import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
-import { affiliatedGroup, resolveOpponent, todaysMatch } from './context';
+import { affiliatedGroup, nextMatch, peopleNamed, resolveOpponent, todaysMatch } from './context';
 import { openClash } from '@/sim/clashes/open';
 import { addItems, removeItems } from '@/sim/group/inventory';
+import { announcedSplit } from '@/sim/group/split';
 import { assignDaspo } from '@/sim/law/justice';
 import { changeRivalry, strongestRival } from '@/sim/rivals/relations';
 import { getProtagonist } from '@/sim/members/people';
@@ -122,6 +123,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
           titleKey: item.titleKey,
           bodyKey: item.bodyKey,
           params: scope.params,
+          people: peopleNamed(world, scope.actors, scope.params),
           important: item.important,
         });
       }
@@ -133,6 +135,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
         titleKey: resolveText(ctx, `${e.key}.title`),
         bodyKey: resolveText(ctx, `${e.key}.body`),
         params: scope.params,
+        people: peopleNamed(world, scope.actors, scope.params),
         important: e.important ?? false,
       });
       return;
@@ -144,6 +147,19 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'delay':
       scheduleEffects(ctx, e.days, e.effects, scope);
       return;
+    case 'split': {
+      const founderId = scope.actors[e.actor];
+      if (!founderId) return;
+      const next = e.now ? null : nextMatch(world, data);
+      if (next) {
+        scheduleEffects(ctx, diffDays(world.date, next.date) + 1, [{ ...e, now: true }], scope);
+        return;
+      }
+      const staying = Object.values(scope.actors).filter((id) => id !== founderId);
+      if (announcedSplit(ctx, founderId, { join: e.join ?? false, staying }))
+        applyEffects(ctx, e.after ?? [], scope, depth);
+      return;
+    }
     case 'random': {
       const outcome = ctx.rng.weighted(e.outcomes, (o) => o.weight);
       applyEffects(ctx, outcome.effects, scope, depth);

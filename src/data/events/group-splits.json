@@ -138,7 +138,8 @@
       "actors": {
         "rebel": {
           "pick": "groupMember",
-          "minLevel": 1
+          "minLevel": 1,
+          "maxLevel": 3
         },
         "peer": {
           "pick": "contact"
@@ -176,9 +177,26 @@
               "op": "set"
             },
             {
-              "type": "chain",
-              "eventId": "sp-ex-faction-contact",
-              "delayDays": 20
+              "type": "split",
+              "actor": "rebel",
+              "after": [
+                {
+                  "type": "delay",
+                  "days": 90,
+                  "effects": [
+                    {
+                      "type": "flag",
+                      "key": "split-left-behind",
+                      "op": "set"
+                    }
+                  ]
+                },
+                {
+                  "type": "chain",
+                  "eventId": "sp-ex-faction-contact",
+                  "delayDays": 20
+                }
+              ]
             },
             {
               "type": "message",
@@ -246,9 +264,26 @@
                   "delta": -2
                 },
                 {
-                  "type": "chain",
-                  "eventId": "sp-ex-faction-contact",
-                  "delayDays": 15
+                  "type": "split",
+                  "actor": "rebel",
+                  "after": [
+                    {
+                      "type": "delay",
+                      "days": 90,
+                      "effects": [
+                        {
+                          "type": "flag",
+                          "key": "split-left-behind",
+                          "op": "set"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "chain",
+                      "eventId": "sp-ex-faction-contact",
+                      "delayDays": 15
+                    }
+                  ]
                 },
                 {
                   "type": "message",
@@ -283,9 +318,9 @@
               "op": "set"
             },
             {
-              "type": "chain",
-              "eventId": "sp-ex-faction-contact",
-              "delayDays": 10
+              "type": "split",
+              "actor": "rebel",
+              "join": true
             },
             {
               "type": "message",
@@ -388,9 +423,9 @@
           "min": 3
         },
         {
-          "type": "event",
-          "id": "sp-ultimatum",
-          "fired": true
+          "type": "flag",
+          "key": "split-left-behind",
+          "set": true
         }
       ],
       "actors": {

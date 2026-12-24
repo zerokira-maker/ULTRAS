@@ -37,6 +37,8 @@ export interface CurvaRelation {
   /** -100..100 */
   value: number;
   type: CurvaRelationType;
+  /** Bitterness left by a split: lowers the monthly target until it fades. */
+  grudge?: number;
 }
 
 export interface Fanbase {

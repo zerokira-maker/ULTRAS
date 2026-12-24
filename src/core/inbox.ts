@@ -4,13 +4,15 @@
  * keeps the inbox within balance/inbox.json maxMessages.
  */
 import type { SimContext } from './system';
-import { newId, type InboxKind, type InboxMessage, type TextParams, type World } from './world';
+import { newId, type InboxKind, type InboxMessage, type MessagePerson, type TextParams, type World } from './world';
 
 export interface NewInboxMessage {
   kind: InboxKind;
   titleKey: string;
   bodyKey: string;
   params?: TextParams;
+  /** Characters the texts name, linked to their profile. */
+  people?: MessagePerson[];
   /** Important messages raise the 'importantMessage' interrupt. */
   important?: boolean;
   /** Domain object (decision id, task id). */
@@ -31,6 +33,7 @@ export function pushMessage(ctx: SimContext, input: NewInboxMessage): InboxMessa
   };
   if (input.kind === 'decision') message.resolved = false;
   if (input.refId !== undefined) message.refId = input.refId;
+  if (input.people?.length) message.people = input.people.map((p) => ({ ...p }));
 
   world.inbox.push(message);
   pruneInbox(world, ctx.data.balance.inbox.maxMessages);

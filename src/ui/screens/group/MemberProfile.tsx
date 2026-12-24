@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { MemberProfileView } from '@/sim/group/views';
 import { HIDDEN_KEYS } from '@/data/schemas/people';
 import { Dialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
+import { NameText } from '../../components/NameLink';
 import { OptionGroup } from '../../components/OptionGroup';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
@@ -121,13 +123,29 @@ function Actions({ m }: { m: MemberProfileView }) {
 }
 
 /** Member profile: visible attributes, hidden ones as ranges ("?"), relations, faction, actions. */
-export function MemberProfile({ memberId }: { memberId: string }) {
+/** onBack: the profile was opened from a message, so it is brought into view with the way back. */
+export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?: () => void }) {
   const { t } = useTranslation();
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getMemberProfile(memberId), [memberId, snapshot]);
   const m = q.data;
+  // The profile sits under the whole members table: without this a link would seem to lead to the list.
+  const ref = useRef<HTMLElement>(null);
+  const arrived = onBack !== undefined && m?.id === memberId;
+  useEffect(() => {
+    if (!arrived) return;
+    ref.current?.scrollIntoView({ block: 'start' });
+    void setFocus('member-back');
+  }, [arrived, memberId]);
   return (
-    <article className={styles.panel} aria-live="polite" data-testid="member-profile">
+    <article ref={ref} className={styles.panel} aria-live="polite" data-testid="member-profile">
+      {onBack && (
+        <div className={styles.actions}>
+          <FocusButton focusKey="member-back" onPress={onBack}>
+            {t('membersUi.backToMessage')}
+          </FocusButton>
+        </div>
+      )}
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={m !== null}>
         {m && (
           <>
@@ -196,10 +214,12 @@ export function MemberProfile({ memberId }: { memberId: string }) {
                         className={gstyles.nameButton}
                         onPress={() => uiStore.getState().openMember(r.person.id, m.groupId)}
                       >
-                        {r.person.name} · {r.value}
-                        {r.label
-                          ? ` · ${t(`relationLabel.${r.label}`)}${r.label === 'mentor' ? ` (${t(r.isMentor ? 'membersUi.isMentor' : 'membersUi.hasMentor')})` : ''}`
-                          : ''}
+                        <span>
+                          <NameText>{r.person.name}</NameText> · {r.value}
+                          {r.label
+                            ? ` · ${t(`relationLabel.${r.label}`)}${r.label === 'mentor' ? ` (${t(r.isMentor ? 'membersUi.isMentor' : 'membersUi.hasMentor')})` : ''}`
+                            : ''}
+                        </span>
                       </FocusButton>
                     </li>
                   ))}

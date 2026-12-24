@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { OrgRoleView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
+import { NameText } from '../components/NameLink';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
@@ -24,7 +25,7 @@ function RoleRow({ r, groupId }: { r: OrgRoleView; groupId: string }) {
       <span className={styles.actions}>
         {r.holders.map((h) => (
           <FocusButton key={h.id} variant="nav" onPress={() => uiStore.getState().openMember(h.id, groupId)}>
-            {h.name}
+            <NameText>{h.name}</NameText>
           </FocusButton>
         ))}
         {r.vacant > 0 && <span className={gstyles.vacant}>{t('orgUi.vacant', { n: r.vacant })}</span>}

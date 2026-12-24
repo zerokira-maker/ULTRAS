@@ -225,7 +225,7 @@
       },
       "daspo": {
         "title": "Notificato il DASPO",
-        "body": "Il provvedimento dura {months} mesi, fino al {until}. In questo periodo non puoi entrare negli stadi. Controlla nel profilo se è previsto l'obbligo di firma."
+        "body": "Il provvedimento dura {months} mesi, fino {until, al_day}. In questo periodo non puoi entrare negli stadi. Controlla nel profilo se è previsto l'obbligo di firma."
       },
       "daspoExpired": {
         "title": "Il DASPO è scaduto",
@@ -331,7 +331,7 @@
       "missedMatch": {
         "title": "Partita saltata",
         "body": {
-          "daspo": "Hai il DASPO fino al {until}: allo stadio non puoi entrare.",
+          "daspo": "Hai il DASPO fino {until, al_day}: allo stadio non puoi entrare.",
           "unavailable": "Non eri in condizione di andare allo stadio.",
           "money": "Non avevi i {cost} € per il biglietto."
         }
@@ -774,7 +774,7 @@
     },
     "heat": "Attenzione delle forze dell'ordine su di te: {heat}/100",
     "daspo": {
-      "active": "DASPO fino al {until} ({days} giorni)",
+      "active": "DASPO fino {until, al_day} ({days} giorni)",
       "reporting": "con obbligo di firma",
       "none": "Nessun DASPO attivo."
     },
@@ -793,7 +793,7 @@
     "questore": {
       "title": "Il questore",
       "severity": "Severità {value} (scala {min}-{max})",
-      "since": "Valutazione aggiornata il {date}"
+      "since": "Valutazione aggiornata {date, il_day}"
     },
     "record": {
       "title": "Precedenti",
@@ -813,7 +813,7 @@
       "name": "Membro",
       "heat": "Attenzione",
       "daspo": "DASPO",
-      "until": "fino al {date}"
+      "until": "fino {date, al_day}"
     }
   },
   "inventory": {
@@ -828,7 +828,7 @@
     },
     "totals": "Materiale lecito: {legal} · illegale: {illegal}",
     "searchInfo": "Attenzione del gruppo {heat}/100: le perquisizioni possono arrivare oltre {threshold}.",
-    "lastSearch": "ultima perquisizione il {date}",
+    "lastSearch": "ultima perquisizione {date, il_day}",
     "noAccess": "Solo chi ha un ruolo nel gruppo può spostare o buttare il materiale.",
     "empty": "Il magazzino è vuoto.",
     "column": {
@@ -1406,8 +1406,8 @@
     "plan-derby-posts": {
       "title": "Il calendario dei post",
       "body": {
-        "v1": "{supervisor} ti chiede di preparare i contenuti del canale per la settimana della partita importante: foto d'archivio, un paio di comunicati, il programma del ritrovo. Consegna entro il {due}.",
-        "v2": "Per il {due} serve il piano editoriale del canale del gruppo per la settimana di avvicinamento. {supervisor} non vuole sorprese: tono sobrio e nessuna foto con volti riconoscibili."
+        "v1": "{supervisor} ti chiede di preparare i contenuti del canale per la settimana della partita importante: foto d'archivio, un paio di comunicati, il programma del ritrovo. Consegna entro {due, il_day}.",
+        "v2": "Per {due, il_day} serve il piano editoriale del canale del gruppo per la settimana di avvicinamento. {supervisor} non vuole sorprese: tono sobrio e nessuna foto con volti riconoscibili."
       },
       "approach": {
         "sober": "Tono sobrio, solo informazioni",
@@ -1425,8 +1425,8 @@
     "merch-restock": {
       "title": "Sciarpe da riordinare",
       "body": {
-        "v1": "Le sciarpe in magazzino sono quasi finite e la prossima partita in casa è tra poco. {supervisor} vuole un ordine al fornitore entro il {due}, senza sforare il budget.",
-        "v2": "Il magazzino del materiale in vendita è quasi vuoto. {supervisor} ti chiede di scegliere il fornitore e di chiudere l'ordine entro il {due}: poche quantità, ma ben calcolate."
+        "v1": "Le sciarpe in magazzino sono quasi finite e la prossima partita in casa è tra poco. {supervisor} vuole un ordine al fornitore entro {due, il_day}, senza sforare il budget.",
+        "v2": "Il magazzino del materiale in vendita è quasi vuoto. {supervisor} ti chiede di scegliere il fornitore e di chiudere l'ordine entro {due, il_day}: poche quantità, ma ben calcolate."
       },
       "approach": {
         "bargain": "Tratti sul prezzo con il fornitore di sempre",
@@ -1444,8 +1444,8 @@
     "away-ticket-block": {
       "title": "Il blocco dei biglietti",
       "body": {
-        "v1": "Per la trasferta di fine mese bisogna prenotare un blocco di biglietti nel settore ospiti. {supervisor} ti chiede di raccogliere le adesioni e di chiudere con la società ospitante entro il {due}.",
-        "v2": "Si avvicina una trasferta con richiesta alta e posti limitati. Entro il {due} devi raccogliere i nomi, controllare le tessere e chiedere il blocco. {supervisor} ti ricorda che un errore sui nomi vuol dire gente lasciata fuori."
+        "v1": "Per la trasferta di fine mese bisogna prenotare un blocco di biglietti nel settore ospiti. {supervisor} ti chiede di raccogliere le adesioni e di chiudere con la società ospitante entro {due, il_day}.",
+        "v2": "Si avvicina una trasferta con richiesta alta e posti limitati. Entro {due, il_day} devi raccogliere i nomi, controllare le tessere e chiedere il blocco. {supervisor} ti ricorda che un errore sui nomi vuol dire gente lasciata fuori."
       },
       "approach": {
         "list": "Raccogli i nomi uno per uno",
@@ -1463,8 +1463,8 @@
     "book-the-coaches": {
       "title": "Due pullman per una trasferta lunga",
       "body": {
-        "v1": "La trasferta del mese è lontana e partono in tanti. {supervisor} vuole due pullman prenotati, con l'orario di partenza e il ritrovo comunicati entro il {due}.",
-        "v2": "Servono due mezzi per la trasferta più lunga della stagione. Entro il {due} devi trovare la ditta, definire le soste e far arrivare il programma a chi parte. {supervisor} non vuole improvvisazioni."
+        "v1": "La trasferta del mese è lontana e partono in tanti. {supervisor} vuole due pullman prenotati, con l'orario di partenza e il ritrovo comunicati entro {due, il_day}.",
+        "v2": "Servono due mezzi per la trasferta più lunga della stagione. Entro {due, il_day} devi trovare la ditta, definire le soste e far arrivare il programma a chi parte. {supervisor} non vuole improvvisazioni."
       },
       "approach": {
         "usual": "Ti rivolgi alla ditta di sempre",
@@ -1482,8 +1482,8 @@
     "hub-boiler": {
       "title": "La caldaia della sede",
       "body": {
-        "v1": "Con l'arrivo dell'inverno la caldaia della sede perde acqua e si spegne a metà serata. {supervisor} ti incarica di sistemare la cosa entro il {due}, con il minimo possibile dalla cassa.",
-        "v2": "In sede fa freddo e le riunioni si fanno col cappotto. {supervisor} chiede di trovare qualcuno che aggiusti la caldaia entro il {due}: il preventivo del tecnico è troppo alto."
+        "v1": "Con l'arrivo dell'inverno la caldaia della sede perde acqua e si spegne a metà serata. {supervisor} ti incarica di sistemare la cosa entro {due, il_day}, con il minimo possibile dalla cassa.",
+        "v2": "In sede fa freddo e le riunioni si fanno col cappotto. {supervisor} chiede di trovare qualcuno che aggiusti la caldaia entro {due, il_day}: il preventivo del tecnico è troppo alto."
       },
       "approach": {
         "friend": "Chiedi a un amico idraulico",
@@ -1501,8 +1501,8 @@
     "order-on-the-trip": {
       "title": "L'ordine sul pullman",
       "body": {
-        "v1": "Alla prossima trasferta {supervisor} vuole te a gestire il pullman: nessuna bevuta fuori controllo, nessun contatto con altri gruppi alle soste, tutti presenti alla ripartenza. Ne rispondi tu entro il {due}.",
-        "v2": "La trasferta è in un posto che dà problemi. {supervisor} ti affida il servizio d'ordine sul mezzo: regole chiare prima di salire, e occhi aperti a ogni sosta. Risposta entro il {due}."
+        "v1": "Alla prossima trasferta {supervisor} vuole te a gestire il pullman: nessuna bevuta fuori controllo, nessun contatto con altri gruppi alle soste, tutti presenti alla ripartenza. Ne rispondi tu entro {due, il_day}.",
+        "v2": "La trasferta è in un posto che dà problemi. {supervisor} ti affida il servizio d'ordine sul mezzo: regole chiare prima di salire, e occhi aperti a ogni sosta. Risposta entro {due, il_day}."
       },
       "approach": {
         "rules": "Fissi regole chiare prima di partire",
@@ -1520,8 +1520,8 @@
     "cardboard-sheets": {
       "title": "I cartoncini per il settore",
       "body": {
-        "v1": "Per la coreografia della prossima partita servono centinaia di cartoncini da distribuire in ordine ai posti. {supervisor} ti chiede di organizzare la distribuzione e di fare un controllo prima che aprano i cancelli. Scadenza: {due}.",
-        "v2": "Il disegno è pronto, ma tutto dipende da chi mette il cartoncino giusto al posto giusto. {supervisor} vuole la mappa dei posti e le squadre di distribuzione entro il {due}."
+        "v1": "Per la coreografia della prossima partita servono centinaia di cartoncini da distribuire in ordine ai posti. {supervisor} ti chiede di organizzare la distribuzione e di fare un controllo prima che aprano i cancelli. Scadenza: {due, day}.",
+        "v2": "Il disegno è pronto, ma tutto dipende da chi mette il cartoncino giusto al posto giusto. {supervisor} vuole la mappa dei posti e le squadre di distribuzione entro {due, il_day}."
       },
       "approach": {
         "map": "Prepari la mappa dei posti e le squadre",
@@ -1539,8 +1539,8 @@
     "second-megaphone": {
       "title": "Il secondo megafono",
       "body": {
-        "v1": "Alla prossima partita il lanciacori principale sarà assente per lavoro e {supervisor} ti affida il settore. Servono voce e tempi: dalla scaletta non si deve uscire per più di un coro. Si decide entro il {due}.",
-        "v2": "Tocca a te guidare il settore per novanta minuti. {supervisor} ti passa la scaletta e il megafono: «Non cercare di fare il solista, canta con loro.» Risposta alla partita del {due}."
+        "v1": "Alla prossima partita il lanciacori principale sarà assente per lavoro e {supervisor} ti affida il settore. Servono voce e tempi: dalla scaletta non si deve uscire per più di un coro. Si decide entro {due, il_day}.",
+        "v2": "Tocca a te guidare il settore per novanta minuti. {supervisor} ti passa la scaletta e il megafono: «Non cercare di fare il solista, canta con loro.» Risposta alla partita {due, del_day}."
       },
       "approach": {
         "setlist": "Segui la scaletta alla lettera",
@@ -1558,8 +1558,8 @@
     "guard-the-banner": {
       "title": "La pezza fuori casa",
       "body": {
-        "v1": "La prossima trasferta è in un posto dove la pezza storica è stata contesa in passato. {supervisor} ti ricorda che custodirla è il tuo compito: dove stia, chi la porti e quando venga ritirata li decidi tu entro il {due}.",
-        "v2": "Per la partita fuori {supervisor} ti convoca: la pezza viaggia, e viaggia con te. Un telo di quella storia non si perde, non si dimentica e non si lascia a nessuno. Piano pronto entro il {due}."
+        "v1": "La prossima trasferta è in un posto dove la pezza storica è stata contesa in passato. {supervisor} ti ricorda che custodirla è il tuo compito: dove stia, chi la porti e quando venga ritirata li decidi tu entro {due, il_day}.",
+        "v2": "Per la partita fuori {supervisor} ti convoca: la pezza viaggia, e viaggia con te. Un telo di quella storia non si perde, non si dimentica e non si lascia a nessuno. Piano pronto entro {due, il_day}."
       },
       "approach": {
         "close": "La tieni sempre a portata di mano",
@@ -1577,8 +1577,8 @@
     "quarterly-accounts": {
       "title": "I conti del trimestre",
       "body": {
-        "v1": "{supervisor} chiede un resoconto chiaro di entrate e uscite dell'ultimo trimestre entro il {due}, da portare in riunione: quote, bar, merchandising, mezzi. Chi vuole fare domande avrà il materiale per farle.",
-        "v2": "Si avvicina la riunione di fine trimestre e {supervisor} vuole sapere quanto c'è in cassa e dove sono andati i soldi. Il resoconto va consegnato entro il {due}, completo di giustificativi."
+        "v1": "{supervisor} chiede un resoconto chiaro di entrate e uscite dell'ultimo trimestre entro {due, il_day}, da portare in riunione: quote, bar, merchandising, mezzi. Chi vuole fare domande avrà il materiale per farle.",
+        "v2": "Si avvicina la riunione di fine trimestre e {supervisor} vuole sapere quanto c'è in cassa e dove sono andati i soldi. Il resoconto va consegnato entro {due, il_day}, completo di giustificativi."
       },
       "approach": {
         "detailed": "Presenti un resoconto voce per voce",
@@ -1596,8 +1596,8 @@
     "design-the-choreo": {
       "title": "Il disegno per la grande partita",
       "body": {
-        "v1": "{supervisor} vuole una coreografia per la partita più importante dell'anno. Hai tempo fino al {due} per consegnare un bozzetto, i costi e la lista di chi serve. Si valuta in direttivo.",
-        "v2": "Tocca a te il progetto della coreografia di fine stagione. Il tema è libero, ma serve qualcosa che regga in televisione e dal basso. {supervisor} aspetta il bozzetto entro il {due}."
+        "v1": "{supervisor} vuole una coreografia per la partita più importante dell'anno. Hai tempo fino {due, al_day} per consegnare un bozzetto, i costi e la lista di chi serve. Si valuta in direttivo.",
+        "v2": "Tocca a te il progetto della coreografia di fine stagione. Il tema è libero, ma serve qualcosa che regga in televisione e dal basso. {supervisor} aspetta il bozzetto entro {due, il_day}."
       },
       "approach": {
         "bold": "Un progetto ambizioso, a più livelli",
@@ -1615,8 +1615,8 @@
     "open-evening": {
       "title": "Una sera per i nuovi",
       "body": {
-        "v1": "{supervisor} ti incarica di organizzare una serata di presentazione per chi vuole avvicinarsi al gruppo: programma, chi parla, chi cucina. L'obiettivo è che almeno una decina di nuovi tornino la settimana dopo. Data: {due}.",
-        "v2": "Mancano forze giovani e {supervisor} vuole una serata aperta in sede per il {due}. Un invito, un tavolo, qualcuno che racconti com'è fatta la curva. Senza prediche."
+        "v1": "{supervisor} ti incarica di organizzare una serata di presentazione per chi vuole avvicinarsi al gruppo: programma, chi parla, chi cucina. L'obiettivo è che almeno una decina di nuovi tornino la settimana dopo. Data: {due, day}.",
+        "v2": "Mancano forze giovani e {supervisor} vuole una serata aperta in sede per {due, il_day}. Un invito, un tavolo, qualcuno che racconti com'è fatta la curva. Senza prediche."
       },
       "approach": {
         "friendly": "Una serata informale, con cibo e musica",
@@ -1634,8 +1634,8 @@
     "friendly-fans-visit": {
       "title": "In visita dagli amici",
       "body": {
-        "v1": "{supervisor} ti manda a rappresentare il gruppo da una tifoseria amica, in occasione di una loro ricorrenza. Sai cosa si aspetta: una stretta di mano, un regalo e il rispetto delle forme. Entro il {due}.",
-        "v2": "I rapporti con una tifoseria amica si sono raffreddati e serve qualcuno che vada di persona. {supervisor} ti affida la visita: tienili caldi, senza fare promesse che il gruppo non può mantenere. Data: {due}."
+        "v1": "{supervisor} ti manda a rappresentare il gruppo da una tifoseria amica, in occasione di una loro ricorrenza. Sai cosa si aspetta: una stretta di mano, un regalo e il rispetto delle forme. Entro {due, il_day}.",
+        "v2": "I rapporti con una tifoseria amica si sono raffreddati e serve qualcuno che vada di persona. {supervisor} ti affida la visita: tienili caldi, senza fare promesse che il gruppo non può mantenere. Data: {due, day}."
       },
       "approach": {
         "gift": "Porti un omaggio e ascolti",
@@ -1653,8 +1653,8 @@
     "liaison-meeting": {
       "title": "Con il referente della società",
       "body": {
-        "v1": "{supervisor} ti incarica di incontrare il referente della società: il gruppo vuole più spazio per il materiale in curva e l'autorizzazione per un telo grande. Un tema delicato, con poco margine. Entro il {due}.",
-        "v2": "Con la società bisogna parlare di due cose: il magazzino sotto il settore e i tempi di ingresso per montare gli striscioni. {supervisor} ti chiede di andarci tu, entro il {due}, con calma e senza ultimatum."
+        "v1": "{supervisor} ti incarica di incontrare il referente della società: il gruppo vuole più spazio per il materiale in curva e l'autorizzazione per un telo grande. Un tema delicato, con poco margine. Entro {due, il_day}.",
+        "v2": "Con la società bisogna parlare di due cose: il magazzino sotto il settore e i tempi di ingresso per montare gli striscioni. {supervisor} ti chiede di andarci tu, entro {due, il_day}, con calma e senza ultimatum."
       },
       "approach": {
         "firm": "Chiedi con fermezza, elencando i punti",
@@ -1672,8 +1672,8 @@
     "find-a-lawyer": {
       "title": "Un avvocato per un tesserato",
       "body": {
-        "v1": "Un tesserato ha ricevuto una convocazione e non ha i mezzi per un legale. {supervisor} ti affida la ricerca di un avvocato affidabile entro il {due}, tenendo conto dei limiti della cassa legale.",
-        "v2": "È arrivata una notifica per un membro del gruppo e serve una difesa. {supervisor} ti chiede di trovare un avvocato competente a un prezzo accettabile, entro il {due}. La tempistica conta."
+        "v1": "Un tesserato ha ricevuto una convocazione e non ha i mezzi per un legale. {supervisor} ti affida la ricerca di un avvocato affidabile entro {due, il_day}, tenendo conto dei limiti della cassa legale.",
+        "v2": "È arrivata una notifica per un membro del gruppo e serve una difesa. {supervisor} ti chiede di trovare un avvocato competente a un prezzo accettabile, entro {due, il_day}. La tempistica conta."
       },
       "approach": {
         "known": "Ti rivolgi allo studio di cui si fidano già",
@@ -1691,8 +1691,8 @@
     "section-assembly": {
       "title": "L'assemblea della sezione",
       "body": {
-        "v1": "Nella tua sezione c'è tensione: due fronti si sono divisi sul modo di partecipare alle trasferte. {supervisor} ti chiede di convocare l'assemblea e portare una proposta condivisa entro il {due}.",
-        "v2": "La sezione ti guarda per una decisione e non tutti sono d'accordo. {supervisor} vuole un'assemblea ordinata e un risultato chiaro, entro il {due}. Chi urla più forte non deve contare più degli altri."
+        "v1": "Nella tua sezione c'è tensione: due fronti si sono divisi sul modo di partecipare alle trasferte. {supervisor} ti chiede di convocare l'assemblea e portare una proposta condivisa entro {due, il_day}.",
+        "v2": "La sezione ti guarda per una decisione e non tutti sono d'accordo. {supervisor} vuole un'assemblea ordinata e un risultato chiaro, entro {due, il_day}. Chi urla più forte non deve contare più degli altri."
       },
       "approach": {
         "listen": "Fai parlare tutti prima di proporre",
@@ -1710,8 +1710,8 @@
     "statement-after-incident": {
       "title": "Un comunicato in giornata",
       "body": {
-        "v1": "Dopo i fatti dell'ultima partita, i giornali chiedono una posizione del gruppo. {supervisor} ti chiede di scrivere un comunicato entro il {due}: breve, senza accuse e senza ammissioni che non servono.",
-        "v2": "Il telefono squilla da stamattina e i cronisti vogliono una dichiarazione. {supervisor} lascia a te il testo: poche righe, entro il {due}, senza nomi e senza toni che possano essere usati contro il gruppo."
+        "v1": "Dopo i fatti dell'ultima partita, i giornali chiedono una posizione del gruppo. {supervisor} ti chiede di scrivere un comunicato entro {due, il_day}: breve, senza accuse e senza ammissioni che non servono.",
+        "v2": "Il telefono squilla da stamattina e i cronisti vogliono una dichiarazione. {supervisor} lascia a te il testo: poche righe, entro {due, il_day}, senza nomi e senza toni che possano essere usati contro il gruppo."
       },
       "approach": {
         "dry": "Un testo asciutto di tre righe",
@@ -1729,8 +1729,8 @@
     "split-the-budget": {
       "title": "Il budget da dividere",
       "body": {
-        "v1": "{supervisor} ti affida il compito di proporre come dividere il budget della stagione tra trasferte, coreografie e materiale. Ognuno vorrebbe di più. Proposta entro il {due}.",
-        "v2": "Per la riunione del {due} serve una ripartizione dei fondi tra i reparti. {supervisor} non ha lasciato dubbi: nessuno deve sentirsi tagliato fuori, e la cassa non può andare sotto."
+        "v1": "{supervisor} ti affida il compito di proporre come dividere il budget della stagione tra trasferte, coreografie e materiale. Ognuno vorrebbe di più. Proposta entro {due, il_day}.",
+        "v2": "Per la riunione {due, del_day} serve una ripartizione dei fondi tra i reparti. {supervisor} non ha lasciato dubbi: nessuno deve sentirsi tagliato fuori, e la cassa non può andare sotto."
       },
       "approach": {
         "numbers": "Parti dai numeri dell'anno scorso",
@@ -1748,8 +1748,8 @@
     "loading-rota": {
       "title": "Turni per caricare il materiale",
       "body": {
-        "v1": "Per la prossima trasferta bisogna caricare striscioni, tamburi e bandiere in poche ore. {supervisor} ti chiede di organizzare i turni di carico e scarico entro il {due}, senza che nessuno resti sempre con gli stessi pesi.",
-        "v2": "Il materiale per la trasferta è tanto e il tempo poco. {supervisor} vuole una lista di chi carica, chi controlla e chi scarica al ritorno. Entro il {due}."
+        "v1": "Per la prossima trasferta bisogna caricare striscioni, tamburi e bandiere in poche ore. {supervisor} ti chiede di organizzare i turni di carico e scarico entro {due, il_day}, senza che nessuno resti sempre con gli stessi pesi.",
+        "v2": "Il materiale per la trasferta è tanto e il tempo poco. {supervisor} vuole una lista di chi carica, chi controlla e chi scarica al ritorno. Entro {due, il_day}."
       },
       "approach": {
         "rota": "Compili una lista fissa con i nomi",
@@ -1767,8 +1767,8 @@
     "train-an-apprentice": {
       "title": "Un giovane da seguire",
       "body": {
-        "v1": "{supervisor} ti affida un ragazzo entrato da poco: «Fagli vedere come si lavora. Non te lo chiedo per favore, te lo chiedo perché tra qualche anno toccherà a lui.» Valuterà il suo percorso entro il {due}.",
-        "v2": "Hai un nuovo affiancato. {supervisor} vuole che lo segua per qualche settimana, che gli spieghi i lavori e gli faccia conoscere le persone giuste. Verifica il {due}."
+        "v1": "{supervisor} ti affida un ragazzo entrato da poco: «Fagli vedere come si lavora. Non te lo chiedo per favore, te lo chiedo perché tra qualche anno toccherà a lui.» Valuterà il suo percorso entro {due, il_day}.",
+        "v2": "Hai un nuovo affiancato. {supervisor} vuole che lo segua per qualche settimana, che gli spieghi i lavori e gli faccia conoscere le persone giuste. Verifica {due, il_day}."
       },
       "approach": {
         "together": "Lo porti con te in ogni lavoro",
@@ -1786,8 +1786,8 @@
     "cold-night-on-the-road": {
       "title": "Una notte di ritorno",
       "body": {
-        "v1": "Il ritorno da una trasferta lunga rischia di allungarsi per un guasto. {supervisor} ti chiede di gestire le cose finché non arriva il mezzo sostitutivo: persone infreddolite, orari che saltano, telefonate a casa. Entro il {due} tutti devono essere rientrati.",
-        "v2": "Il pullman si ferma in autostrada a mezzanotte e {supervisor} ti incarica di tenere insieme gli altri fino alla ripartenza. Entro il {due} vuole un resoconto di cosa è successo e come è stato gestito."
+        "v1": "Il ritorno da una trasferta lunga rischia di allungarsi per un guasto. {supervisor} ti chiede di gestire le cose finché non arriva il mezzo sostitutivo: persone infreddolite, orari che saltano, telefonate a casa. Entro {due, il_day} tutti devono essere rientrati.",
+        "v2": "Il pullman si ferma in autostrada a mezzanotte e {supervisor} ti incarica di tenere insieme gli altri fino alla ripartenza. Entro {due, il_day} vuole un resoconto di cosa è successo e come è stato gestito."
       },
       "approach": {
         "calm": "Mantieni la calma e organizzi il rientro",
@@ -1804,7 +1804,7 @@
     },
     "carry-drum": {
       "title": "Il tamburo",
-      "body": "{supervisor} ti chiede di portare il tamburo allo stadio entro il {due}.",
+      "body": "{supervisor} ti chiede di portare il tamburo allo stadio entro {due, il_day}.",
       "approach": {
         "careful": "Con calma, senza rischiare",
         "rush": "Di corsa, all'ultimo"
@@ -1820,7 +1820,7 @@
     },
     "hand-out-flyers": {
       "title": "Volantini",
-      "body": "{supervisor} ti affida un pacco di volantini da distribuire entro il {due}.",
+      "body": "{supervisor} ti affida un pacco di volantini da distribuire entro {due, il_day}.",
       "approach": {
         "neighbourhood": "Nel quartiere, porta a porta",
         "stadium": "Davanti allo stadio"
@@ -1841,8 +1841,8 @@
       },
       "title": "Tenere un posto",
       "body": {
-        "v1": "{supervisor} ti chiede di arrivare presto allo stadio per tenere un tratto di gradone al gruppo. Entro il {due}.",
-        "v2": "Alla prossima partita serve gente ai cancelli all'apertura: {supervisor} vuole qualcuno che occupi il tratto di gradone prima degli altri. Scadenza: {due}."
+        "v1": "{supervisor} ti chiede di arrivare presto allo stadio per tenere un tratto di gradone al gruppo. Entro {due, il_day}.",
+        "v2": "Alla prossima partita serve gente ai cancelli all'apertura: {supervisor} vuole qualcuno che occupi il tratto di gradone prima degli altri. Scadenza: {due, day}."
       },
       "success": {
         "title": "Posto tenuto",
@@ -1866,8 +1866,8 @@
       },
       "title": "La sacca delle bandiere",
       "body": {
-        "v1": "{supervisor} ti affida la sacca con le bandiere piccole da portare allo stadio entro il {due}: «Che non si perdano.»",
-        "v2": "Da portare in curva: una sacca di bandiere e un'asta smontata. Te la consegna {supervisor} e la vuole in settore entro il {due}."
+        "v1": "{supervisor} ti affida la sacca con le bandiere piccole da portare allo stadio entro {due, il_day}: «Che non si perdano.»",
+        "v2": "Da portare in curva: una sacca di bandiere e un'asta smontata. Te la consegna {supervisor} e la vuole in settore entro {due, il_day}."
       },
       "success": {
         "title": "Sacca consegnata",
@@ -1891,8 +1891,8 @@
       },
       "title": "Insegna per la sede",
       "body": {
-        "v1": "{supervisor} cerca qualcuno che sistemi la scritta sulla porta della sede, scrostata dall'umidità. Da consegnare entro il {due}.",
-        "v2": "L'insegna della sede è da rifare: {supervisor} ti passa il pennello. Hai tempo fino al {due}."
+        "v1": "{supervisor} cerca qualcuno che sistemi la scritta sulla porta della sede, scrostata dall'umidità. Da consegnare entro {due, il_day}.",
+        "v2": "L'insegna della sede è da rifare: {supervisor} ti passa il pennello. Hai tempo fino {due, al_day}."
       },
       "success": {
         "title": "Scritta rifatta",
@@ -1916,8 +1916,8 @@
       },
       "title": "Biglietti della lotteria",
       "body": {
-        "v1": "{supervisor} ti consegna un blocchetto di biglietti per la lotteria del gruppo. Da vendere entro il {due}, un euro l'uno.",
-        "v2": "C'è da finanziare le prossime trasferte e {supervisor} ti affida venti biglietti di una lotteria. Vanno collocati entro il {due}."
+        "v1": "{supervisor} ti consegna un blocchetto di biglietti per la lotteria del gruppo. Da vendere entro {due, il_day}, un euro l'uno.",
+        "v2": "C'è da finanziare le prossime trasferte e {supervisor} ti affida venti biglietti di una lotteria. Vanno collocati entro {due, il_day}."
       },
       "success": {
         "title": "Biglietti venduti",
@@ -1941,8 +1941,8 @@
       },
       "title": "Un coro da imparare",
       "body": {
-        "v1": "Per la prossima partita {supervisor} vuole che tu sappia un coro nuovo: parole e ritmo. Basta saperlo bene, non serve urlarlo. Entro il {due}.",
-        "v2": "In sede hanno cominciato a provare un coro che la curva non conosce. {supervisor} ti chiede di impararlo prima della prossima partita ({due})."
+        "v1": "Per la prossima partita {supervisor} vuole che tu sappia un coro nuovo: parole e ritmo. Basta saperlo bene, non serve urlarlo. Entro {due, il_day}.",
+        "v2": "In sede hanno cominciato a provare un coro che la curva non conosce. {supervisor} ti chiede di impararlo prima della prossima partita ({due, day})."
       },
       "success": {
         "title": "Coro imparato",
@@ -1967,8 +1967,8 @@
       },
       "title": "Rinnovo tessere",
       "body": {
-        "v1": "{supervisor} ti passa l'elenco dei tesserati che non hanno ancora rinnovato. Il compito è sentirli tutti entro il {due}.",
-        "v2": "Servono i rinnovi delle tessere. {supervisor} ti dà una lista di nomi e ti dice di farti sentire. Scadenza: {due}."
+        "v1": "{supervisor} ti passa l'elenco dei tesserati che non hanno ancora rinnovato. Il compito è sentirli tutti entro {due, il_day}.",
+        "v2": "Servono i rinnovi delle tessere. {supervisor} ti dà una lista di nomi e ti dice di farti sentire. Scadenza: {due, day}."
       },
       "success": {
         "title": "Rinnovi raccolti",
@@ -1992,8 +1992,8 @@
       },
       "title": "Accogliere i nuovi",
       "body": {
-        "v1": "{supervisor} vuole che accompagni due nuovi tesserati nei loro primi giorni: dove stare, come comportarsi, chi evitare. Entro il {due}.",
-        "v2": "Sono arrivati tre ragazzi nuovi in sede e {supervisor} ti chiede di farli ambientare entro il {due}. «Senza fare il maestro.»"
+        "v1": "{supervisor} vuole che accompagni due nuovi tesserati nei loro primi giorni: dove stare, come comportarsi, chi evitare. Entro {due, il_day}.",
+        "v2": "Sono arrivati tre ragazzi nuovi in sede e {supervisor} ti chiede di farli ambientare entro {due, il_day}. «Senza fare il maestro.»"
       },
       "success": {
         "title": "Nuovi ambientati",
@@ -2017,8 +2017,8 @@
       },
       "title": "Inventario del magazzino",
       "body": {
-        "v1": "{supervisor} vuole sapere cosa c'è davvero in magazzino: bandiere, teli, aste, vernici. Un elenco preciso, entro il {due}.",
-        "v2": "Il magazzino è un caos e {supervisor} ti chiede di contare tutto. Consegna dell'elenco entro il {due}."
+        "v1": "{supervisor} vuole sapere cosa c'è davvero in magazzino: bandiere, teli, aste, vernici. Un elenco preciso, entro {due, il_day}.",
+        "v2": "Il magazzino è un caos e {supervisor} ti chiede di contare tutto. Consegna dell'elenco entro {due, il_day}."
       },
       "success": {
         "title": "Inventario completo",
@@ -2042,8 +2042,8 @@
       },
       "title": "Ritiro dalla tipografia",
       "body": {
-        "v1": "{supervisor} ti manda in tipografia a ritirare i teli stampati per la prossima partita. Paghi alla consegna. Entro il {due}.",
-        "v2": "In tipografia sono pronti gli adesivi e i teli ordinati. Tocca a te andare a ritirarli, con i soldi della cassa, prima del {due}."
+        "v1": "{supervisor} ti manda in tipografia a ritirare i teli stampati per la prossima partita. Paghi alla consegna. Entro {due, il_day}.",
+        "v2": "In tipografia sono pronti gli adesivi e i teli ordinati. Tocca a te andare a ritirarli, con i soldi della cassa, prima {due, del_day}."
       },
       "success": {
         "title": "Materiale ritirato",
@@ -2067,8 +2067,8 @@
       },
       "title": "Ripassare lo striscione",
       "body": {
-        "v1": "Lo striscione di settore ha perso colore e le lettere si leggono male. {supervisor} ti chiede di ripassarlo entro il {due}.",
-        "v2": "Una striscia di vernice nuova per lo striscione vecchio: {supervisor} vuole che tu lo faccia con cura prima del {due}."
+        "v1": "Lo striscione di settore ha perso colore e le lettere si leggono male. {supervisor} ti chiede di ripassarlo entro {due, il_day}.",
+        "v2": "Una striscia di vernice nuova per lo striscione vecchio: {supervisor} vuole che tu lo faccia con cura prima {due, del_day}."
       },
       "success": {
         "title": "Striscione riportato a nuovo",
@@ -2092,8 +2092,8 @@
       },
       "title": "Lettere per il derby",
       "body": {
-        "v1": "Per la partita importante serve un telo con una scritta grande e leggibile. {supervisor} ti affida le lettere, che vanno dipinte entro il {due}.",
-        "v2": "Il telo per la partita è bianco, con il bozzetto a matita. A {supervisor} serve pronto per il {due}, e non è un lavoro che si fa in fretta."
+        "v1": "Per la partita importante serve un telo con una scritta grande e leggibile. {supervisor} ti affida le lettere, che vanno dipinte entro {due, il_day}.",
+        "v2": "Il telo per la partita è bianco, con il bozzetto a matita. A {supervisor} serve pronto per {due, il_day}, e non è un lavoro che si fa in fretta."
       },
       "success": {
         "title": "Telo pronto",
@@ -2117,8 +2117,8 @@
       },
       "title": "Pelle nuova per il tamburo",
       "body": {
-        "v1": "La pelle del tamburo grande si è incrinata. {supervisor} ti chiede di montarne una nuova e accordare tutto entro il {due}.",
-        "v2": "Il tamburo suona piatto: {supervisor} vuole la pelle cambiata prima della prossima partita ({due}). Servono mani e orecchio."
+        "v1": "La pelle del tamburo grande si è incrinata. {supervisor} ti chiede di montarne una nuova e accordare tutto entro {due, il_day}.",
+        "v2": "Il tamburo suona piatto: {supervisor} vuole la pelle cambiata prima della prossima partita ({due, day}). Servono mani e orecchio."
       },
       "success": {
         "title": "Tamburo a posto",
@@ -2142,8 +2142,8 @@
       },
       "title": "Insegnare il ritmo",
       "body": {
-        "v1": "Due ragazzi nuovi vogliono imparare a suonare in curva. {supervisor} ti incarica di insegnare loro i ritmi base entro il {due}.",
-        "v2": "Serve un altro paio di bacchette in curva. {supervisor} vuole che insegni il giro principale a un nuovo entro il {due}."
+        "v1": "Due ragazzi nuovi vogliono imparare a suonare in curva. {supervisor} ti incarica di insegnare loro i ritmi base entro {due, il_day}.",
+        "v2": "Serve un altro paio di bacchette in curva. {supervisor} vuole che insegni il giro principale a un nuovo entro {due, il_day}."
       },
       "success": {
         "title": "Nuovi ritmi",
@@ -2167,8 +2167,8 @@
       },
       "title": "Bandiere da rammendare",
       "body": {
-        "v1": "Quattro bandiere hanno gli orli rovinati e una ha un lungo strappo. {supervisor} le vuole pronte entro il {due}.",
-        "v2": "Dopo mesi di uso le bandiere sono da sistemare. {supervisor} ti lascia ago, filo e una scatola di tela. Entro il {due}."
+        "v1": "Quattro bandiere hanno gli orli rovinati e una ha un lungo strappo. {supervisor} le vuole pronte entro {due, il_day}.",
+        "v2": "Dopo mesi di uso le bandiere sono da sistemare. {supervisor} ti lascia ago, filo e una scatola di tela. Entro {due, il_day}."
       },
       "success": {
         "title": "Bandiere rimesse in sesto",
@@ -2192,8 +2192,8 @@
       },
       "title": "Sventolare insieme",
       "body": {
-        "v1": "Per la coreografia con le bandiere serve che i movimenti siano in sincrono. {supervisor} ti chiede di provarli con gli altri entro il {due}.",
-        "v2": "Prove di sbandierata in cortile: {supervisor} vuole che tu coordini il gruppo bandiere entro il {due}."
+        "v1": "Per la coreografia con le bandiere serve che i movimenti siano in sincrono. {supervisor} ti chiede di provarli con gli altri entro {due, il_day}.",
+        "v2": "Prove di sbandierata in cortile: {supervisor} vuole che tu coordini il gruppo bandiere entro {due, il_day}."
       },
       "success": {
         "title": "Movimenti sincroni",
@@ -2217,8 +2217,8 @@
       },
       "title": "Appendere gli striscioni",
       "body": {
-        "v1": "Prima che aprano i cancelli, tutti gli striscioni devono essere appesi alla balaustra. {supervisor} conta su di te. Entro il {due}.",
-        "v2": "Alla prossima partita gli striscioni vanno montati presto, prima che il settore si riempia. {supervisor} ti affida la squadra di montaggio per il {due}."
+        "v1": "Prima che aprano i cancelli, tutti gli striscioni devono essere appesi alla balaustra. {supervisor} conta su di te. Entro {due, il_day}.",
+        "v2": "Alla prossima partita gli striscioni vanno montati presto, prima che il settore si riempia. {supervisor} ti affida la squadra di montaggio per {due, il_day}."
       },
       "success": {
         "title": "Striscioni al loro posto",
@@ -2242,8 +2242,8 @@
       },
       "title": "Teli bagnati",
       "body": {
-        "v1": "Dopo la partita sotto la pioggia, gli striscioni sono fradici. {supervisor} chiede di asciugarli e riporli senza rovinarli. Entro il {due}.",
-        "v2": "Una giornata di pioggia ha inzuppato i teli. {supervisor} vuole che nessuno ammuffisca nel magazzino: li devi sistemare entro il {due}."
+        "v1": "Dopo la partita sotto la pioggia, gli striscioni sono fradici. {supervisor} chiede di asciugarli e riporli senza rovinarli. Entro {due, il_day}.",
+        "v2": "Una giornata di pioggia ha inzuppato i teli. {supervisor} vuole che nessuno ammuffisca nel magazzino: li devi sistemare entro {due, il_day}."
       },
       "success": {
         "title": "Teli asciutti",
@@ -2267,8 +2267,8 @@
       },
       "title": "Foto della partita",
       "body": {
-        "v1": "{supervisor} chiede una raccolta di foto della prossima partita per il profilo del gruppo: curva, striscioni, il prima e il dopo. Entro il {due}.",
-        "v2": "Per l'archivio del gruppo servono scatti della curva. {supervisor} ti incarica di fotografare la partita e di consegnare una selezione entro il {due}."
+        "v1": "{supervisor} chiede una raccolta di foto della prossima partita per il profilo del gruppo: curva, striscioni, il prima e il dopo. Entro {due, il_day}.",
+        "v2": "Per l'archivio del gruppo servono scatti della curva. {supervisor} ti incarica di fotografare la partita e di consegnare una selezione entro {due, il_day}."
       },
       "success": {
         "title": "Raccolta consegnata",
@@ -2292,8 +2292,8 @@
       },
       "title": "Video di fine stagione",
       "body": {
-        "v1": "Per la festa di fine stagione {supervisor} chiede un breve video con il meglio dell'anno: cori, striscioni, trasferte. Consegna entro il {due}.",
-        "v2": "Serve un montaggio di pochi minuti con i momenti dell'anno. {supervisor} ti lascia le cartelle con i filmati: pronto per il {due}."
+        "v1": "Per la festa di fine stagione {supervisor} chiede un breve video con il meglio dell'anno: cori, striscioni, trasferte. Consegna entro {due, il_day}.",
+        "v2": "Serve un montaggio di pochi minuti con i momenti dell'anno. {supervisor} ti lascia le cartelle con i filmati: pronto per {due, il_day}."
       },
       "success": {
         "title": "Video riuscito",
@@ -2317,8 +2317,8 @@
       },
       "title": "Adesivi in città",
       "body": {
-        "v1": "{supervisor} ti affida un pacco di adesivi del gruppo: vanno distribuiti nei locali amici e dove si può, senza fare danni. Entro il {due}.",
-        "v2": "Servono adesivi in giro per il quartiere, senza finire nei guai. {supervisor} ti dà il pacco: scadenza {due}."
+        "v1": "{supervisor} ti affida un pacco di adesivi del gruppo: vanno distribuiti nei locali amici e dove si può, senza fare danni. Entro {due, il_day}.",
+        "v2": "Servono adesivi in giro per il quartiere, senza finire nei guai. {supervisor} ti dà il pacco: scadenza {due, day}."
       },
       "success": {
         "title": "Adesivi distribuiti",
@@ -2342,8 +2342,8 @@
       },
       "title": "Manifesti per la partita",
       "body": {
-        "v1": "Prima del prossimo turno in casa servono i manifesti nei punti giusti: bar, lavanderia, fermate. {supervisor} li consegna a te entro il {due}.",
-        "v2": "Dieci manifesti per la partita, da attaccare dove si può. {supervisor} conta su di te per {due}."
+        "v1": "Prima del prossimo turno in casa servono i manifesti nei punti giusti: bar, lavanderia, fermate. {supervisor} li consegna a te entro {due, il_day}.",
+        "v2": "Dieci manifesti per la partita, da attaccare dove si può. {supervisor} conta su di te per {due, day}."
       },
       "success": {
         "title": "Manifesti in giro",
@@ -2367,8 +2367,8 @@
       },
       "title": "Il magazzino da svuotare",
       "body": {
-        "v1": "Con il campionato fermo {supervisor} vuole il magazzino svuotato e rimesso a posto entro il {due}.",
-        "v2": "D’estate si fa quello che durante l’anno nessuno ha tempo di fare. {supervisor} ti lascia le chiavi del magazzino: pulito entro il {due}."
+        "v1": "Con il campionato fermo {supervisor} vuole il magazzino svuotato e rimesso a posto entro {due, il_day}.",
+        "v2": "D’estate si fa quello che durante l’anno nessuno ha tempo di fare. {supervisor} ti lascia le chiavi del magazzino: pulito entro {due, il_day}."
       },
       "success": {
         "title": "Magazzino in ordine",
@@ -2392,8 +2392,8 @@
       },
       "title": "Il banchetto delle tessere",
       "body": {
-        "v1": "Parte il tesseramento e {supervisor} ti chiede di dare una mano al banchetto. Il conto si fa il {due}.",
-        "v2": "{supervisor} mette un tavolo fuori dalla sede per le tessere nuove e ti vuole lì. Risultati entro il {due}."
+        "v1": "Parte il tesseramento e {supervisor} ti chiede di dare una mano al banchetto. Il conto si fa {due, il_day}.",
+        "v2": "{supervisor} mette un tavolo fuori dalla sede per le tessere nuove e ti vuole lì. Risultati entro {due, il_day}."
       },
       "success": {
         "title": "Tessere in più",
@@ -2417,8 +2417,8 @@
       },
       "title": "In ritiro con la squadra",
       "body": {
-        "v1": "La squadra è in ritiro e {supervisor} vuole una presenza del gruppo almeno per un giorno. Trova chi viene entro il {due}.",
-        "v2": "«Che ci vedano anche lassù.» {supervisor} ti chiede di mettere insieme qualcuno per il ritiro entro il {due}."
+        "v1": "La squadra è in ritiro e {supervisor} vuole una presenza del gruppo almeno per un giorno. Trova chi viene entro {due, il_day}.",
+        "v2": "«Che ci vedano anche lassù.» {supervisor} ti chiede di mettere insieme qualcuno per il ritiro entro {due, il_day}."
       },
       "success": {
         "title": "Presenti al ritiro",
@@ -2442,8 +2442,8 @@
       },
       "title": "La campagna abbonamenti",
       "body": {
-        "v1": "Si aprono gli abbonamenti e {supervisor} non vuole vuoti nel settore. Recupera chi è indeciso entro il {due}.",
-        "v2": "L’anno scorso alcuni posti sono rimasti scoperti. {supervisor} ti chiede di convincere più gente possibile ad abbonarsi prima del {due}."
+        "v1": "Si aprono gli abbonamenti e {supervisor} non vuole vuoti nel settore. Recupera chi è indeciso entro {due, il_day}.",
+        "v2": "L’anno scorso alcuni posti sono rimasti scoperti. {supervisor} ti chiede di convincere più gente possibile ad abbonarsi prima {due, del_day}."
       },
       "success": {
         "title": "Il settore si riempie",
@@ -2467,8 +2467,8 @@
       },
       "title": "La festa d’estate",
       "body": {
-        "v1": "Per la festa del gruppo {supervisor} ti affida uno stand. Va preparato entro il {due}.",
-        "v2": "{supervisor} sta montando la festa estiva e uno degli stand è tuo. Pronto per il {due}."
+        "v1": "Per la festa del gruppo {supervisor} ti affida uno stand. Va preparato entro {due, il_day}.",
+        "v2": "{supervisor} sta montando la festa estiva e uno degli stand è tuo. Pronto per {due, il_day}."
       },
       "success": {
         "title": "Lo stand lavora",
@@ -2492,8 +2492,8 @@
       },
       "title": "Aste e teli dopo la stagione",
       "body": {
-        "v1": "Un anno di partite ha lasciato aste storte e teli scuciti. {supervisor} vuole tutto a posto entro il {due}.",
-        "v2": "Prima che ricominci il campionato {supervisor} ti chiede di controllare aste e teli e sistemare quello che non va entro il {due}."
+        "v1": "Un anno di partite ha lasciato aste storte e teli scuciti. {supervisor} vuole tutto a posto entro {due, il_day}.",
+        "v2": "Prima che ricominci il campionato {supervisor} ti chiede di controllare aste e teli e sistemare quello che non va entro {due, il_day}."
       },
       "success": {
         "title": "Materiale pronto",
@@ -2517,8 +2517,8 @@
       },
       "title": "Il programma dell’estate",
       "body": {
-        "v1": "{supervisor} ti chiede un programma dei lavori da qui alla prima partita: chi fa cosa e quando. Consegna entro il {due}.",
-        "v2": "Coreografie, striscioni, materiale: {supervisor} vuole un piano estivo sul tavolo entro il {due}."
+        "v1": "{supervisor} ti chiede un programma dei lavori da qui alla prima partita: chi fa cosa e quando. Consegna entro {due, il_day}.",
+        "v2": "Coreografie, striscioni, materiale: {supervisor} vuole un piano estivo sul tavolo entro {due, il_day}."
       },
       "success": {
         "title": "Piano approvato",
@@ -2542,8 +2542,8 @@
       },
       "title": "Il viaggio al ritiro",
       "body": {
-        "v1": "Il gruppo vuole salire a vedere il ritiro. {supervisor} affida a te mezzi e orari: tutto pronto entro il {due}.",
-        "v2": "{supervisor} ti chiede di portare la gente al ritiro della squadra senza pasticci. Decidi come entro il {due}."
+        "v1": "Il gruppo vuole salire a vedere il ritiro. {supervisor} affida a te mezzi e orari: tutto pronto entro {due, il_day}.",
+        "v2": "{supervisor} ti chiede di portare la gente al ritiro della squadra senza pasticci. Decidi come entro {due, il_day}."
       },
       "success": {
         "title": "Si parte e si torna",
@@ -2567,8 +2567,8 @@
       },
       "title": "I soldi per le coreografie",
       "body": {
-        "v1": "Per le coreografie della prossima stagione servono fondi. {supervisor} ti chiede di metterli insieme entro il {due}.",
-        "v2": "La cassa non basta per quello che il direttivo ha in mente. {supervisor} ti affida la raccolta: chiusura il {due}."
+        "v1": "Per le coreografie della prossima stagione servono fondi. {supervisor} ti chiede di metterli insieme entro {due, il_day}.",
+        "v2": "La cassa non basta per quello che il direttivo ha in mente. {supervisor} ti affida la raccolta: chiusura {due, il_day}."
       },
       "success": {
         "title": "Fondi raccolti",
@@ -4192,7 +4192,7 @@
     "sp-ultimatum": {
       "title": "Con noi o con loro",
       "body": {
-        "v1": "{rebel} ti aspetta fuori dalla sede, da solo. «Abbiamo deciso: dopo la prossima partita ce ne andiamo e facciamo un gruppo nostro. Siamo in venti e vogliamo te. Rispondimi entro la fine della settimana.»",
+        "v1": "{rebel} ti aspetta fuori dalla sede, da solo. «Abbiamo deciso: dopo la prossima partita ce ne andiamo e facciamo un gruppo nostro. Siamo in tanti e vogliamo te. Rispondimi entro la fine della settimana.»",
         "v2": "Con voce ferma e senza girarci intorno, {rebel} ti dice che una parte del gruppo si sta preparando a uscire. Ti vuole con sé. «Qui non si decide più niente, lo sai anche tu.» Poco distante, {peer} finge di guardare altrove."
       },
       "choice": {
@@ -4211,7 +4211,7 @@
         },
         "mediateBad": {
           "title": "Troppo tardi",
-          "body": "Le posizioni sono già troppo lontane. Dopo la partita se ne vanno in venti, e qualcuno ti accusa di aver preso tempo per fare il bene di nessuno."
+          "body": "Le posizioni sono già troppo lontane. Dopo la partita se ne vanno in tanti, e qualcuno ti accusa di aver preso tempo per fare il bene di nessuno."
         },
         "follow": {
           "title": "Un nuovo inizio",
@@ -7222,7 +7222,7 @@
     "fitness": "Condizione fisica",
     "availability": "Disponibilità",
     "injury": "Infortunio",
-    "injuredUntil": "Fino al {date}",
+    "injuredUntil": "Fino {date, al_day}",
     "fit": "Nessuno",
     "job": "Lavoro e soldi",
     "occupation": "Occupazione",
@@ -7242,7 +7242,7 @@
     "children": "Figli",
     "legal": "Stato giudiziario",
     "daspo": "DASPO",
-    "daspoUntil": "Fino al {date}",
+    "daspoUntil": "Fino {date, al_day}",
     "none": "Nessuno",
     "heat": "Attenzione delle forze dell'ordine",
     "cases": "Procedimenti",
@@ -7380,7 +7380,7 @@
     "upcomingMatches": "Prossime partite",
     "openTasks": "Compiti aperti",
     "noTasks": "Nessun compito aperto.",
-    "due": "entro il {date}",
+    "due": "entro {date, il_day}",
     "latestNews": "Ultime notizie",
     "allNews": "Tutte le notizie",
     "personalMoney": "Soldi personali: {amount}"
@@ -7394,7 +7394,7 @@
     "autoResolved": "Non hai deciso in tempo. Esito: {choice}",
     "resolved": "Hai scelto: {choice}",
     "resolvedNoChoice": "Decisione chiusa.",
-    "expires": "Da decidere entro il {date}",
+    "expires": "Da decidere entro {date, il_day}",
     "unavailable": "Non disponibile",
     "taskOutcome": {
       "success": "Compito svolto.",
@@ -7404,7 +7404,7 @@
     },
     "taskClosed": "Compito chiuso.",
     "assignedBy": "Assegnato da {name}",
-    "dueOn": "Entro il {date}",
+    "dueOn": "Entro {date, il_day}",
     "approachChosen": "Hai scelto: {approach}",
     "successChance": "Riuscita: {chance}",
     "cost": "costo {cost}",
@@ -7482,7 +7482,7 @@
     "proposal": {
       "from": "{name} ti propone come $t(role.{roleId}.name).",
       "anonymous": "Si parla di te come $t(role.{roleId}.name).",
-      "expires": "Scade il {date}",
+      "expires": "Scade {date, il_day}",
       "accept": "Accetta",
       "decline": "Rifiuta"
     },
@@ -7518,6 +7518,7 @@
     "cashMonth": "{month}: saldo {amount}"
   },
   "membersUi": {
+    "backToMessage": "Torna al messaggio",
     "title": "Membri · {group}",
     "search": "Cerca per nome",
     "filterLevel": "Filtra per livello",

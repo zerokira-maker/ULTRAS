@@ -39,6 +39,8 @@ export interface UiState {
   groupId: string | null;
   /** Member profile open in the members screen. */
   memberId: string | null;
+  /** Inbox message whose link opened the profile: Back returns to it. */
+  returnMessageId: string | null;
   /** Screen the club screen returns to with Back. */
   returnScreen: Screen;
   /** Match shown by the match screen; null = the live match, else today's. */
@@ -50,8 +52,8 @@ export interface UiState {
   setScreen(screen: Screen): void;
   /** Opens the group screen on a group (from the curva). */
   openGroup(groupId: string | null): void;
-  /** Opens the members screen on a member profile. */
-  openMember(memberId: string, groupId?: string | null): void;
+  /** Opens the members screen on a member profile (fromMessageId: the message to come back to). */
+  openMember(memberId: string, groupId?: string | null, fromMessageId?: string): void;
   /** Opens the match screen on a match (live, report), null = default. */
   openMatch(matchId: string | null): void;
   /** Opens the match plan screen on a match (null = the next one). */
@@ -73,17 +75,36 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   clubId: null,
   groupId: null,
   memberId: null,
+  returnMessageId: null,
   returnScreen: 'home',
   openMessageId: null,
   matchId: null,
   planMatchId: null,
   setScreen: (screen) =>
-    set({ screen, clubId: null, groupId: null, memberId: null, matchId: null, planMatchId: null }),
+    set({
+      screen,
+      clubId: null,
+      groupId: null,
+      memberId: null,
+      returnMessageId: null,
+      matchId: null,
+      planMatchId: null,
+    }),
   openMatch: (matchId) => set({ screen: 'match', clubId: null, matchId }),
   openMatchPlan: (planMatchId) => set({ screen: 'matchplan', clubId: null, planMatchId }),
   openGroup: (groupId) => set({ screen: 'group', clubId: null, groupId }),
-  openMember: (memberId, groupId = null) => set({ screen: 'members', clubId: null, memberId, groupId }),
-  openMessage: (messageId) => set({ screen: 'inbox', clubId: null, openMessageId: messageId }),
+  openMember: (memberId, groupId = null, fromMessageId) => {
+    // Moving from profile to profile keeps the way back to the message.
+    const { screen, returnMessageId } = get();
+    set({
+      screen: 'members',
+      clubId: null,
+      memberId,
+      groupId,
+      returnMessageId: fromMessageId ?? (screen === 'members' ? returnMessageId : null),
+    });
+  },
+  openMessage: (messageId) => set({ screen: 'inbox', clubId: null, returnMessageId: null, openMessageId: messageId }),
   openClub: (clubId) => {
     const { screen, returnScreen } = get();
     set({ screen: 'club', clubId, returnScreen: screen === 'club' ? returnScreen : screen });
@@ -97,6 +118,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       clubId: null,
       groupId: null,
       memberId: null,
+      returnMessageId: null,
     });
   },
   setStartView: (startView) => set({ startView }),

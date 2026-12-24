@@ -1,7 +1,7 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-23. Branch `main`.
+> Ultimo aggiornamento: 2026-12-24. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
 > **Il lavoro da fare ora è nella sezione 0 qui sotto.** Le sezioni 7 e 8 sono lo storico delle prove precedenti.
 
@@ -11,9 +11,10 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatti e committati:** Blocco 0 e Blocco 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (il commit successivo).
-- **Prossima voce: P9** (la scissione, Blocco 3): non ancora iniziata.
-- **Verifiche all’ultima chiusura:** typecheck ok, `eslint .` pulito, Vitest 429/429. **Playwright** passato dopo P4 (24 test del progetto + 1 temporaneo), **non rilanciato dopo P11**: lanciarlo per chiudere il Blocco 2.
-- **Non pubblicato:** nessun push; `main` è avanti di 5 commit su `origin/main`. David non ha ancora provato in gioco Blocco 1 né Blocco 2.
+- **P9 (Blocco 3) e P1 (Blocco 4) fatti, non ancora committati.** **Prossima voce: P6** (ex membri).
+- **Visti durante P1, non corretti:** nel testo di alcuni compiti `{due}` esce come data grezza («entro il 2026-09-30»); a 1280×720 il menu laterale è più alto dello schermo e fa scorrere tutta la pagina (barra con «Continua» compresa).
+- **Verifiche all’ultima chiusura (dopo P1):** typecheck ok, `eslint .` pulito, Vitest 443/443, Playwright 25/25.
+- **Non pubblicato:** nessun push; `main` è avanti di 5 commit su `origin/main`. David non ha ancora provato in gioco i Blocchi 1, 2 e 3.
 - **Skill e modelli:** alias `sonnet` ovunque; `ultras-dev-opus` non si usa.
 - **Test utili:** `e2e/helpers.ts` ha `playAFewStops`, `inboxRows`, `openInbox`, `pressContinue`. Vitest completo ~3,5 min, Playwright ~2 min.
 - **Simulazioni di prova:** `GameEngine.newGame(seed, data, {}, setup)` (il setup è il **quarto** argomento); rispondere alle scelte con `answerPending`. Un nuovo flag con nome `clash.*`/`law.*` va aggiunto a `FLAG_LITERALS` in `tests/i18n.test.ts`.
@@ -55,13 +56,13 @@
 
 | # | Richiesta di David | Puntatori | Stato |
 |---|---|---|---|
-| P9 | A inizio secondo anno un membro dice che fonda un altro gruppo; David rifiuta, ma il gruppo nuovo non compare e il membro resta. Deve nascere davvero e, se non lo segue, di solito con una forte rivalità (ogni tanto no). | **Causa vista nel codice:** l'evento `sp-ultimatum` (`data/events/group-splits.json:121`) è solo narrativo; «stay» e «follow» cambiano relazioni e flag, non creano gruppi. La scissione vera esiste (`sim/group/split.ts`: `executeSplit`, `foundGroup`, rapporto `curva.relations.afterSplit`). Collegare l'evento a quella (nuovo effetto evento + schema zod). Con «follow» il protagonista passa al nuovo gruppo; con la mediazione riuscita non si stacca nessuno. Proporre la probabilità di rivalità (bilanciamento). Controllare anche `sp-ex-faction-contact`, `sp-reunion-offer` e le offerte del motore. | Da fare |
+| P9 | A inizio secondo anno un membro dice che fonda un altro gruppo; David rifiuta, ma il gruppo nuovo non compare e il membro resta. Deve nascere davvero e, se non lo segue, di solito con una forte rivalità (ogni tanto no). | **Causa vista nel codice:** l'evento `sp-ultimatum` (`data/events/group-splits.json:121`) è solo narrativo; «stay» e «follow» cambiano relazioni e flag, non creano gruppi. La scissione vera esiste (`sim/group/split.ts`: `executeSplit`, `foundGroup`, rapporto `curva.relations.afterSplit`). Collegare l'evento a quella (nuovo effetto evento + schema zod). Con «follow» il protagonista passa al nuovo gruppo; con la mediazione riuscita non si stacca nessuno. Proporre la probabilità di rivalità (bilanciamento). Controllare anche `sp-ex-faction-contact`, `sp-reunion-offer` e le offerte del motore. | **Fatto** (non committato): nuovo effetto evento `split` (`announcedSplit` in `sim/group/split.ts`). Il membro (livello ≤ 3) esce col 20–35% del gruppo il giorno dopo la prossima partita (subito se non ce n’è); con «follow» si riparte da tesserato; mediazione riuscita = nessuno se ne va. Rivalità 80% (conflitto ~13 mesi, tensione fino a ~33) per tutte le scissioni (`curva.relations.afterSplit`, campo facoltativo `grudge`, nessuna migrazione). `sp-reunion-offer` solo se si è rimasti, dopo 90 giorni. La curva può superare i 6 gruppi. Test: `tests/splitEvent.test.ts`. Da provare in gioco |
 
 ### 0.6 Blocco 4 — persone cliccabili ed ex membri
 
 | # | Richiesta di David | Puntatori | Stato |
 |---|---|---|---|
-| P1 | Quando un compito è affidato da un personaggio, cliccare sul suo nome porta alla sua scheda. | Esiste già `uiStore.openMember(id, groupId)`. I messaggi portano il nome come testo: serve portare anche l'id (parametri del messaggio). Pensare la soluzione una volta sola, riusabile per P6. Controller e touch: elemento focalizzabile, 44 px. | Da fare |
+| P1 | Quando un compito è affidato da un personaggio, cliccare sul suo nome porta alla sua scheda. | Esiste già `uiStore.openMember(id, groupId)`. I messaggi portano il nome come testo: serve portare anche l'id (parametri del messaggio). Pensare la soluzione una volta sola, riusabile per P6. Controller e touch: elemento focalizzabile, 44 px. | **Fatto** (non committato). Scelta di David: nomi cliccabili dentro le frasi; **giallo sottolineato = nome cliccabile**, persone e squadre (`--link`, `components/NameLink.tsx`). `InboxMessage.people` (facoltativo, nessuna migrazione) per compiti ed eventi; `NamedText` mette il link nel testo (riusabile per P6); dalla scheda «Torna al messaggio»/Esc/B. La scheda viene portata in vista (sta sotto la tabella membri). Test: `tests/nameLinks.test.ts`, `e2e/taskAssignerLink.spec.ts`. Da provare in gioco con un controller vero |
 | P6 | Quando un membro lascia: dire **che ruolo aveva**, chiedere direttamente se candidarsi, nome cliccabile. Sezione **Ex membri** con scheda e valori fermi al momento dell'uscita. | Messaggio `memberLeft` in `sim/group/messages.ts:39-49` (solo se il rispetto supera `notableRespect`); i ruoli sono già tolti quando parte `members:left` (`membership.ts:65-75`) → conservarli nell'evento. Gli ex membri vengono cancellati dopo 2 stagioni (`formerMembersRetentionSeasons`): decidere quanti tenerne (sez. 29) e salvare un'istantanea (serve migrazione o campo facoltativo). La domanda «ti candidi?» solo se il ruolo è accessibile. Include chi passa a un altro gruppo? Chiedere. | Da fare |
 
 ### 0.7 Blocco 5 — scontri e alleanze (il più grande)

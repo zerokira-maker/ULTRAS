@@ -12,7 +12,9 @@
  * executeSplit: followers = faction members with
  *   rel(m, factionLeader) + followMargin >= rel(m, groupLeader); new group via createGroup
  *   (respect/reputation = parent * respectShare), faction leader -> group-leader,
- *   curva relation = curva.relations.afterSplit. Emits 'group:split'.
+ *   usually a lasting rivalry (curva.relations.afterSplit). Emits 'group:split'.
+ * announcedSplit (event effect 'split'): a member walks out with followerShare of the
+ *   group (his faction first, then the closest to him), with or without the protagonist.
  * foundGroup: generic foundation (protagonist after an expulsion, events) with a
  *   founder as leader and a list of followers.
  * newGroupName: placeholder name from groups.json namePatterns (Sonnet may refine).
@@ -27,7 +29,7 @@ import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
 import { assignRole } from '@/sim/career/roles';
 import { grantProtagonistRole } from '@/sim/career/promotion';
-import { setCurvaRelation } from '@/sim/curva/relations';
+import { setSplitRivalry } from '@/sim/curva/relations';
 import { clubDef } from '@/sim/football/defs';
 import { deriveGroupIdeology } from '@/sim/ideology/group';
 import { getProtagonist } from '@/sim/members/people';
@@ -144,20 +146,85 @@ export function executeSplit(
     const toNew = getRelation(world, id, leaderId) + cfg.followMargin;
     return !oldLeader || toNew >= getRelation(world, id, oldLeader);
   });
-  const fresh = foundGroup(ctx, leaderId, followers, { splitFrom: group.id, parent: group });
-  setCurvaRelation(
-    world,
-    data,
-    group.clubId,
-    group.id,
-    fresh.id,
-    data.balance.group.curva.relations.afterSplit,
-  );
-  group.lastSplitOn = world.date;
-  fresh.lastSplitOn = world.date;
+  const fresh = breakAway(ctx, group, leaderId, followers, faction.id);
   delete world.factions[faction.id];
   group.factionIds = group.factionIds.filter((id) => id !== faction.id);
-  ctx.bus.emit('group:split', { fromGroupId: group.id, toGroupId: fresh.id, factionId: faction.id });
+  return fresh;
+}
+
+/** Founds the new group of a split out of `group`. */
+function breakAway(
+  ctx: SimContext,
+  group: Group,
+  leaderId: string,
+  followers: readonly string[],
+  factionId: string | null,
+): Group {
+  const { world, data, rng } = ctx;
+  const fresh = foundGroup(ctx, leaderId, followers, { splitFrom: group.id, parent: group });
+  setSplitRivalry(world, data, rng, group.clubId, group.id, fresh.id);
+  group.lastSplitOn = world.date;
+  fresh.lastSplitOn = world.date;
+  ctx.bus.emit('group:split', { fromGroupId: group.id, toGroupId: fresh.id, factionId });
+  return fresh;
+}
+
+/** Who walks out with `founderId`: his faction first, then those closest to him. */
+function walkOutFollowers(
+  ctx: SimContext,
+  group: Group,
+  founderId: string,
+  staying: readonly string[],
+): string[] {
+  const { world, data, rng } = ctx;
+  const { followerShare } = data.balance.group.split;
+  const leader = groupLeaderId(group);
+  const factionId = world.members[founderId]?.factionId;
+  const faction = factionId ? world.factions[factionId] : undefined;
+  const allies = new Set(faction && !(leader && faction.memberIds.includes(leader)) ? faction.memberIds : []);
+  const share = followerShare.min + rng.float() * (followerShare.max - followerShare.min);
+  const size = Math.max(1, Math.round(group.memberIds.length * share));
+  const excluded = new Set([founderId, leader, world.protagonistId, ...staying]);
+  return group.memberIds
+    .filter((id) => !excluded.has(id))
+    .map((id) => ({
+      id,
+      ally: allies.has(id) ? 1 : 0,
+      pull: getRelation(world, id, founderId) - (leader ? getRelation(world, id, leader) : 0),
+      tie: rng.float(),
+    }))
+    .sort((a, b) => b.ally - a.ally || b.pull - a.pull || a.tie - b.tie)
+    .slice(0, size - 1)
+    .map((x) => x.id);
+}
+
+/** The protagonist leaves his group for the one born from the split, as a card-holder. */
+function followSplit(ctx: SimContext, to: Group): void {
+  const p = getProtagonist(ctx.world);
+  for (const spell of p.career.roleHistory) if (spell.to === null) spell.to = ctx.world.date;
+  moveMemberToGroup(ctx, p.id, to.id, 'split');
+  p.career.affiliatedGroupId = to.id;
+  p.career.splitOffer = null;
+  p.roles = [];
+  grantProtagonistRole(ctx, ROLE.cardHolder, 'event');
+}
+
+/**
+ * The split an event announced (effect 'split'). Returns null if it can no longer happen:
+ * the founder or the protagonist is not in the same group any more.
+ */
+export function announcedSplit(
+  ctx: SimContext,
+  founderId: string,
+  opts: { join: boolean; staying: readonly string[] },
+): Group | null {
+  const { world } = ctx;
+  const groupId = getProtagonist(world).groupId;
+  const group = groupId ? world.groups[groupId] : undefined;
+  if (!group || group.dissolvedOn || world.members[founderId]?.groupId !== group.id) return null;
+  const followers = walkOutFollowers(ctx, group, founderId, opts.staying);
+  const fresh = breakAway(ctx, group, founderId, followers, null);
+  if (opts.join) followSplit(ctx, fresh);
   return fresh;
 }
 
@@ -233,10 +300,6 @@ export function answerSplitOffer(ctx: SimContext, accept: boolean): CommandResul
   }
   const to = offer.toGroupId ? world.groups[offer.toGroupId] : undefined;
   if (!to || to.dissolvedOn) return { ok: false, errorKey: 'error.group.unknown' };
-  for (const spell of p.career.roleHistory) if (spell.to === null) spell.to = world.date;
-  moveMemberToGroup(ctx, p.id, to.id, 'split');
-  p.career.affiliatedGroupId = to.id;
-  p.roles = [];
-  grantProtagonistRole(ctx, ROLE.cardHolder, 'event');
+  followSplit(ctx, to);
   return { ok: true };
 }

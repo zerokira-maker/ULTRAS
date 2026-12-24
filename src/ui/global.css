@@ -9,6 +9,8 @@
   --accent-text: #0d1016;
   --danger: #d9534f;
   --focus: #f0c040;
+  /* Every clickable name. */
+  --link: #f0c040;
   --radius: 4px;
   --target: 2.75rem; /* 44px at 16px base */
   color-scheme: dark;

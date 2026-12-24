@@ -4,6 +4,7 @@ import type { MemberRowView2 } from '@/sim/group/views';
 import { FACTION_KINDS } from '@/sim/group/types';
 import { FocusButton } from '../components/FocusButton';
 import { FocusInput } from '../components/FocusInput';
+import { NameText } from '../components/NameLink';
 import { OptionGroup } from '../components/OptionGroup';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -41,7 +42,7 @@ function MemberRow({ r, selected }: { r: MemberRowView2; selected: boolean }) {
           aria-current={selected ? 'true' : undefined}
           onPress={() => uiStore.setState({ memberId: r.id })}
         >
-          {r.isProtagonist ? t('groupScreen.you', { name: r.name }) : r.name}
+          <NameText>{r.isProtagonist ? t('groupScreen.you', { name: r.name }) : r.name}</NameText>
         </FocusButton>
       </td>
       <td>{r.age}</td>
@@ -75,6 +76,7 @@ export function MembersScreen() {
   const snapshot = useGameStore((s) => s.snapshot);
   const groupId = useUiStore((s) => s.groupId);
   const memberId = useUiStore((s) => s.memberId);
+  const returnMessageId = useUiStore((s) => s.returnMessageId);
   const q = useSimQuery((c) => c.getMembersTable(groupId ?? undefined), [snapshot, groupId]);
   const [sort, setSort] = useState<SortState<MemberSortKey>>({ key: 'role', dir: 'desc' });
   const [filter, setFilter] = useState<MemberFilter>(NO_FILTER);
@@ -168,7 +170,12 @@ export function MembersScreen() {
             </tbody>
           </table>
         </div>
-        {memberId && <MemberProfile memberId={memberId} />}
+        {memberId && (
+          <MemberProfile
+            memberId={memberId}
+            onBack={returnMessageId === null ? undefined : () => uiStore.getState().openMessage(returnMessageId)}
+          />
+        )}
       </QueryView>
     </section>
   );

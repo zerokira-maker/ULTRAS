@@ -28,7 +28,7 @@ import type { EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
 import { withCashNotice } from '@/sim/economy/cashNotice';
-import { bindActors, buildParams, missingParams, type OpponentSource } from './context';
+import { bindActors, buildParams, missingParams, peopleNamed, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
 import type { EffectScope, PendingDecision } from './types';
@@ -150,6 +150,7 @@ export function fireEvent(ctx: SimContext, def: EventDef, scope: EffectScope, de
       titleKey,
       bodyKey,
       params: scope.params,
+      people: peopleNamed(world, scope.actors, scope.params),
       important: def.important,
       refId: decision.id,
     });
@@ -158,7 +159,8 @@ export function fireEvent(ctx: SimContext, def: EventDef, scope: EffectScope, de
     return;
   }
   if (!def.silent) {
-    pushMessage(ctx, { kind: def.kind, titleKey, bodyKey, params: scope.params, important: def.important });
+    const people = peopleNamed(world, scope.actors, scope.params);
+    pushMessage(ctx, { kind: def.kind, titleKey, bodyKey, params: scope.params, people, important: def.important });
   }
   applyEffects(ctx, def.effects, scope, depth);
 }

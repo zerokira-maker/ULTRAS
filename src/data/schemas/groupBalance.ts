@@ -263,6 +263,8 @@ export const groupBalanceSchema = z.object({
     followMargin: z.number(),
     /** Share of the parent's respect / reputation the new group starts with. */
     respectShare: z.number().min(0).max(1),
+    /** Share of the group (founder included) that walks out in a split announced by an event. */
+    followerShare: z.object({ min: z.number().min(0).max(1), max: z.number().min(0).max(1) }),
     /** Days the protagonist has to answer a split offer. */
     offerExpiryDays: z.number().int().min(1),
   }),
@@ -325,8 +327,18 @@ export const groupBalanceSchema = z.object({
       /** Respect gap beyond which two groups are not rivals for the same space (closeness 0). */
       closenessRange: z.number().positive(),
       thresholds: z.object({ alliance: z.number(), coexistence: z.number(), tension: z.number() }),
-      /** Relation between a group and the one born from its split. */
-      afterSplit: z.number(),
+      /**
+       * Relation between a group and the one born from its split. With rivalryChance it
+       * starts at `value` with a `grudge` that lowers the monthly target and fades by
+       * grudgeDecay a month; otherwise it starts at calmValue.
+       */
+      afterSplit: z.object({
+        rivalryChance: z.number().min(0).max(1),
+        value: z.number().min(-100).max(100),
+        grudge: z.number().min(0),
+        grudgeDecay: z.number().positive(),
+        calmValue: z.number().min(-100).max(100),
+      }),
     }),
   }),
 });
