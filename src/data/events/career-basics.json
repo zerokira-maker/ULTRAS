@@ -168,7 +168,8 @@
         {
           "type": "role",
           "roles": ["curva-fan", "sympathizer"]
-        }
+        },
+        { "type": "hasNextMatch", "home": false, "withinDays": 2 }
       ],
       "actors": {
         "friend": {
@@ -188,10 +189,7 @@
             }
           ],
           "effects": [
-            {
-              "type": "money",
-              "delta": -40
-            },
+            { "type": "attendMatch", "which": "next", "home": false, "price": 40 },
             {
               "type": "relation",
               "actor": "friend",
@@ -200,7 +198,7 @@
             {
               "type": "chain",
               "eventId": "away-trip-offer-followup",
-              "delayDays": 2
+              "delayDays": 3
             }
           ]
         },

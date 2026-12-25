@@ -24,6 +24,7 @@
           "id": "accept",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "today" },
             {
               "type": "money",
               "delta": 60
@@ -124,6 +125,7 @@
           "id": "study",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "today" },
             {
               "type": "stat",
               "key": "jobStanding",
@@ -149,6 +151,7 @@
           "id": "both",
           "riskHint": "medium",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "check",
               "attributes": ["discipline", "determination"],
@@ -187,6 +190,7 @@
           "id": "match",
           "riskHint": "high",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "stat",
               "key": "jobStanding",
@@ -235,6 +239,7 @@
           "id": "stay",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "today" },
             {
               "type": "stat",
               "key": "partnerSatisfaction",
@@ -255,6 +260,7 @@
           "id": "both",
           "riskHint": "medium",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "check",
               "attributes": ["organization", "communication"],
@@ -288,6 +294,7 @@
           "id": "match",
           "riskHint": "high",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "stat",
               "key": "partnerSatisfaction",
@@ -417,6 +424,7 @@
           "id": "match",
           "riskHint": "low",
           "effects": [
+            { "type": "attendMatch", "which": "next", "home": true },
             {
               "type": "stat",
               "key": "familyPressure",

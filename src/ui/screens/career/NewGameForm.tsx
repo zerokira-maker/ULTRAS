@@ -12,6 +12,7 @@ import {
   AGE_RANGE,
   IDEOLOGY_AXES,
   buildSetup,
+  canHavePartner,
   characterError,
   defaultForm,
   neighbourhoodChoices,
@@ -188,6 +189,17 @@ export function NewGameForm() {
                 }),
               ]}
             />
+          )}
+          {canHavePartner(age) && (
+            <div className={cstyles.field}>
+              <OptionGroup
+                label={t('newGame.partner')}
+                value={form.partner}
+                onChange={(v) => set('partner', v)}
+                options={(['none', 'f', 'm'] as const).map((v) => ({ value: v, label: t(`newGame.partnerOption.${v}`) }))}
+              />
+              <p className={styles.dim}>{t('newGame.partnerHint')}</p>
+            </div>
           )}
           {charError && (
             <p role="alert" className={styles.notice}>

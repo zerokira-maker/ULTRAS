@@ -44,6 +44,13 @@ export function occupationFitsAge(occupation: string, age: number): boolean {
   return cfg !== undefined && age >= cfg.ageRange.min && age <= cfg.ageRange.max;
 }
 
+export type PartnerChoice = 'none' | Gender;
+
+/** The question is not asked to who is too young for it (balance career.json partner.minAge). */
+export function canHavePartner(age: number | null): boolean {
+  return age !== null && age >= careerBalance.partner.minAge;
+}
+
 export interface NewGameForm {
   clubId: string | null;
   firstName: string;
@@ -53,6 +60,8 @@ export interface NewGameForm {
   occupation: string;
   city: string;
   neighbourhood: string;
+  /** Single, or in a couple with somebody of that gender. */
+  partner: PartnerChoice;
   axis: IdeologyAxis;
   intensity: IntensityLevel;
 }
@@ -67,6 +76,7 @@ export function defaultForm(): NewGameForm {
     occupation: DEFAULT_OCCUPATION,
     city: '',
     neighbourhood: '',
+    partner: 'none',
     axis: 'apolitical',
     intensity: 'medium',
   };
@@ -118,6 +128,7 @@ export function buildSetup(form: NewGameForm): NewGameSetup {
       intensity: form.axis === 'apolitical' ? APOLITICAL_INTENSITY : INTENSITY_LEVELS[form.intensity],
     },
   };
+  if (form.partner !== 'none' && canHavePartner(age)) protagonist.partner = { gender: form.partner };
   if (form.firstName.trim()) protagonist.firstName = form.firstName.trim();
   if (form.lastName.trim()) protagonist.lastName = form.lastName.trim();
   if (city || neighbourhood) {

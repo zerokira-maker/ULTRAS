@@ -140,9 +140,20 @@ export interface Job {
   lastAbsenceOn?: string;
 }
 
+/** Who the protagonist is with: somebody from outside the curva, never a Member. */
+export interface PartnerPerson {
+  firstName: string;
+  lastName: string;
+  gender: Gender;
+}
+
 export interface PersonalLife {
   partner: 'none' | 'partner' | 'married';
-  /** 0-100, partner's tolerance of the ultras life (sez. 9.3 events). */
+  /** Null exactly when partner is 'none'. */
+  person: PartnerPerson | null;
+  /** First day of the present situation: together, married, or alone again. Null: single since the career started. */
+  since: GameDate | null;
+  /** 0-100, partner's tolerance of the ultras life (sim/career/partner.ts). Means nothing when single. */
   partnerSatisfaction: number;
   /** 0-100, family pressure to quit. */
   familyPressure: number;

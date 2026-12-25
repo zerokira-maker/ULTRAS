@@ -573,7 +573,8 @@
       "expelled": "Quel gruppo ti ha espulso.",
       "alreadyMember": "Sei già tesserato: non puoi cambiare gruppo.",
       "unknownGroup": "Gruppo non presente in curva.",
-      "sameGroup": "Frequenti già questo gruppo."
+      "sameGroup": "Frequenti già questo gruppo.",
+      "partnerAge": "Per avere già una relazione servono almeno 18 anni."
     },
     "events": {
       "decisionNotFound": "Decisione non trovata.",
@@ -5568,7 +5569,7 @@
       },
       "title": "Settimana di esami",
       "body": {
-        "v1": "Hai un esame in settimana e i libri sono ancora chiusi. La partita è tra due giorni.",
+        "v1": "Hai un esame in settimana e i libri sono ancora chiusi. E oggi si gioca.",
         "v2": "Tra qualche giorno l'esame e un libro da finire. Fuori, la città parla solo della partita."
       },
       "outcome": {
@@ -5598,8 +5599,8 @@
       },
       "title": "Tempo insieme",
       "body": {
-        "v1": "Il tuo partner ti ricorda che è da settimane che non passate una domenica insieme.",
-        "v2": "Sul tavolo c'è un invito a pranzo dai suoi per oggi. E oggi c'è anche la partita."
+        "v1": "{partner} ti ricorda che è da settimane che non passate una domenica insieme.",
+        "v2": "Sul tavolo c'è un invito a pranzo dai genitori di {partner}, per oggi. E oggi c'è anche la partita."
       },
       "outcome": {
         "stay": {
@@ -5616,7 +5617,7 @@
         },
         "match": {
           "title": "La solita storia",
-          "body": "Alla sera la risposta è un silenzio freddo. Non è la prima volta."
+          "body": "La sera {partner} risponde a monosillabi. Non è la prima volta."
         }
       }
     },
@@ -5798,13 +5799,13 @@
     },
     "partner-meets-curva": {
       "choice": {
-        "bring": "Portalo alla cena",
+        "bring": "{partner_g, gender(m: Portalo; f: Portala)} alla cena",
         "later": "Rimanda ancora"
       },
-      "title": "Il partner conosce il gruppo",
+      "title": "{partner} conosce il gruppo",
       "body": {
-        "v1": "Il tuo partner vuole conoscere le persone con cui passi i fine settimana. Una cena in sede sarebbe l'occasione.",
-        "v2": "Ti viene proposto di portare qualcuno alla cena del gruppo. A casa ti chiedono da mesi di fare entrare gli altri nella tua vita."
+        "v1": "{partner} vuole conoscere le persone con cui passi i fine settimana. Una cena in sede sarebbe l'occasione.",
+        "v2": "C'è una cena del gruppo e si può portare qualcuno. {partner} ti chiede da mesi di vedere com'è fatta quella parte della tua vita."
       },
       "outcome": {
         "bringOk": {
@@ -8466,6 +8467,208 @@
           "body": "{accused} dice che capisce. Cercheranno qualcun altro, e forse lo troveranno. Tra voi, per un po', se ne parlerà poco."
         }
       }
+    },
+    "partner-meet": {
+      "title": "Due facce nuove",
+      "body": {
+        "v1": "Alla cena di un vecchio compagno di scuola ti siedono tra {woman} e {man}. Di curva non sanno niente, e te lo chiedono senza fare facce. A fine serata hai due numeri nuovi in rubrica.",
+        "v2": "Un'ora e mezza di coda all'anagrafe. {woman} è davanti a te, {man} dietro, e a forza di lamentarvi finite al bar in tre. Vi scambiate i numeri prima di pagare i caffè.",
+        "v3": "Serata di carte nel bar sotto casa. {woman} gioca in coppia con te, {man} contro. Perdi, resti un'altra ora a parlare, e quando esci hai i numeri di tutti e due."
+      },
+      "choice": {
+        "writeHer": "Scrivi a {woman}",
+        "writeHim": "Scrivi a {man}",
+        "later": "Per ora lascia stare"
+      },
+      "outcome": {
+        "herYes": {
+          "title": "Ha risposto",
+          "body": "{woman} risponde dopo dieci minuti e propone lei il posto. Vi vedete una sera in cui non si gioca: il calendario l'hai controllato prima di dire di sì."
+        },
+        "himYes": {
+          "title": "Ha risposto",
+          "body": "{man} risponde dopo dieci minuti e propone lui il posto. Vi vedete una sera in cui non si gioca: il calendario l'hai controllato prima di dire di sì."
+        },
+        "herTogether": {
+          "title": "Tu e {woman}",
+          "body": "Tre settimane di cene, di messaggi, di un appuntamento spostato per una partita. {woman} non ha ancora capito che cosa ci trovi, in una curva. Però adesso state insieme, e la domanda te la fa sul serio."
+        },
+        "himTogether": {
+          "title": "Tu e {man}",
+          "body": "Tre settimane di cene, di messaggi, di un appuntamento spostato per una partita. {man} non ha ancora capito che cosa ci trovi, in una curva. Però adesso state insieme, e la domanda te la fa sul serio."
+        },
+        "noReply": {
+          "title": "Nessuna risposta",
+          "body": "Il messaggio resta lì, letto. Dopo qualche giorno smetti di controllare, o quasi."
+        },
+        "later": {
+          "title": "Un'altra volta",
+          "body": "I numeri restano in rubrica. Tra la sede e le partite, la settimana era già piena così."
+        }
+      }
+    },
+    "partner-crisis": {
+      "title": "La luce accesa",
+      "body": {
+        "v1": "Rientri tardi e {partner} ti aspetta con la luce accesa. «Quand'è l'ultima volta che abbiamo deciso qualcosa in due?» Non alza la voce, ed è questo che ti preoccupa.",
+        "v2": "{partner} ha smesso di chiederti a che ora torni. Stasera parla: «Il calendario ormai lo so a memoria, e allo stadio non ci sono mai {partner_g, gender(m: andato; f: andata)}. Così non va avanti.»",
+        "v3": "Un altro compleanno saltato, un'altra scusa. {partner} ti ascolta fino in fondo, poi dice che le scuse le sa già. Vuole sapere che posto ha, dopo la curva."
+      },
+      "choice": {
+        "skip": "Salta la prossima partita e resta con {partner}",
+        "talk": "Parlatene fino in fondo",
+        "curva": "Di curva non si discute",
+        "end": "Chiudi qui la storia"
+      },
+      "outcome": {
+        "skip": {
+          "title": "Una partita in meno",
+          "body": "Avvisi chi ti tiene il posto in curva, poi lo dici a {partner}: alla prossima non ci sei. Quella sera cucinate insieme, e non succedeva da un pezzo."
+        },
+        "talkOk": {
+          "title": "Fino alle due",
+          "body": "Finite di parlare alle due di notte, senza un vincitore. {partner} vuole sapere prima quando non ci sei, e tu hai detto di sì. Sembra poco. Non lo era."
+        },
+        "talkBad": {
+          "title": "Le parole sbagliate",
+          "body": "Cominci bene e finisci a elencare le trasferte a cui hai rinunciato. {partner} si alza a metà della lista."
+        },
+        "curva": {
+          "title": "Più chiaro di così",
+          "body": "Lo dici una volta sola, con calma. {partner} annuisce come chi prende nota. Per il resto della settimana parlate di bollette."
+        }
+      }
+    },
+    "partner-break": {
+      "title": "È finita con {partner}",
+      "body": {
+        "v1": "Tra te e {partner} è finita. Le sue cose stanno in due borse vicino alla porta. Nel cassetto resta una sciarpa che non ha mai messo.",
+        "v2": "Con {partner} è finita di sera, senza urla. Avete detto quasi tutto in mezz'ora, dopo mesi passati a non dirlo. Adesso le sere libere sono libere davvero."
+      }
+    },
+    "partner-separation": {
+      "title": "Tu e {partner} vi separate",
+      "body": {
+        "v1": "Due firme nello stesso studio, a dieci minuti l'una dall'altra per non incontrarvi. Con {partner} è finita, e resta da dividere tutto: i mobili, le spese, gli amici. L'avvocato si è preso la sua parte per primo.",
+        "v2": "Tu e {partner} vi separate. I tuoi l'avevano capito prima che lo dicessi, e nessuno ha detto la cosa che pensavano tutti. Tra avvocato e trasloco se ne va anche una parte dei risparmi."
+      }
+    },
+    "partner-wedding": {
+      "title": "Una data",
+      "body": {
+        "v1": "{partner} ha in mano il calendario del comune, non quello del campionato. «Una data la troviamo, se vuoi.» Lo dice ridendo, ma la pagina è già quella giusta.",
+        "v2": "A cena {partner} te lo dice senza girarci intorno: vorrebbe sposarti. Poi aggiunge: «E lo so, non in un giorno di partita.»"
+      },
+      "choice": {
+        "big": "Sì, e si fa festa con tutti (2500 €)",
+        "small": "Sì, in comune e in pochi (400 €)",
+        "wait": "Non ancora"
+      },
+      "outcome": {
+        "yes": {
+          "title": "Si fa",
+          "body": "La data è fissata, tra un paio di mesi. La prima cosa che hai guardato è stato il calendario. La seconda, la faccia di {partner} mentre lo guardavi."
+        },
+        "wait": {
+          "title": "Non ancora",
+          "body": "{partner} chiude il calendario e cambia discorso. Non è un no, l'hai ripetuto due volte. Forse la seconda era di troppo."
+        }
+      }
+    },
+    "partner-wedding-big": {
+      "title": "Oggi vi sposate",
+      "body": {
+        "v1": "Fuori dal comune ci sono due famiglie in giacca e una trentina di persone con la sciarpa al collo. Il primo coro parte prima del riso. {partner} ti guarda, guarda loro, e si mette a ridere.",
+        "v2": "Firme, foto, un brindisi in cortile. Poi dal fondo arriva un tamburo che nessuno aveva invitato, e la festa cambia passo. Tu e {partner} uscite per ultimi, a mezzanotte passata, e c'è ancora chi canta."
+      }
+    },
+    "partner-wedding-small": {
+      "title": "Oggi vi sposate",
+      "body": {
+        "v1": "Venti minuti in comune, due testimoni, un pranzo in otto. {partner} aveva chiesto una cosa semplice, e semplice è stata. Il telefono l'hai lasciato in macchina.",
+        "v2": "Un'impiegata legge gli articoli a voce bassa, tu e {partner} firmate, fuori piove. A tavola qualcuno chiede chi ha vinto ieri e si prende una gomitata."
+      }
+    },
+    "partner-weekend": {
+      "title": "Due giorni via",
+      "body": {
+        "v1": "{partner} ha trovato una stanza sul lago, a un prezzo onesto. In questi giorni non si gioca: ha controllato prima di chiedertelo.",
+        "v2": "Due giorni senza partite e senza scuse. {partner} ha già guardato i treni, manca solo il tuo sì."
+      },
+      "choice": {
+        "go": "Partite (160 €)",
+        "day": "Una giornata fuori porta (40 €)",
+        "decline": "Hai già preso un impegno in sede"
+      },
+      "outcome": {
+        "go": {
+          "title": "Sul lago",
+          "body": "Dormite, camminate, parlate d'altro. Al ritorno hai ventisette messaggi non letti e nessuna fretta di aprirli."
+        },
+        "day": {
+          "title": "Fuori porta",
+          "body": "Un pranzo lungo, una strada sbagliata, il rientro con il buio. {partner} dice che bastava poco, e non è un rimprovero. Forse."
+        },
+        "decline": {
+          "title": "Un impegno",
+          "body": "{partner} dice che va bene. Poi disdice al telefono mentre sei ancora lì, e non abbassa la voce."
+        }
+      }
+    },
+    "partner-daspo": {
+      "title": "Un pomeriggio vuoto",
+      "body": {
+        "v1": "Oggi si gioca, e tu allo stadio non puoi entrare. {partner} ha organizzato un pranzo da amici, in una casa dove il televisore è rotto. Dice che è un caso.",
+        "v2": "Con il DASPO i giorni di partita sono diventati lunghi. {partner} ti guarda consumare il corridoio avanti e indietro, poi si mette le scarpe: «Usciamo. Il risultato lo sai stasera.»"
+      },
+      "choice": {
+        "out": "Esci con {partner}",
+        "radio": "Segui la partita con {mate}"
+      },
+      "outcome": {
+        "out": {
+          "title": "Il risultato, dopo",
+          "body": "Per tre ore il telefono resta in tasca. Il risultato lo leggi di nascosto a un semaforo rosso, sulla via del ritorno. {partner} fa finta di non vedere."
+        },
+        "radio": {
+          "title": "Radio accesa",
+          "body": "{mate} mette la radio in mezzo al tavolo e nessuno parla fino al novantesimo. Quando torni, {partner} dorme già, o così sembra."
+        }
+      }
+    },
+    "partner-trial": {
+      "title": "La lettera dell'avvocato",
+      "body": {
+        "v1": "{partner} ha trovato la lettera dell'avvocato prima che ne parlassi tu. La tiene in mano, piegata in quattro. «Quanto è grave? E quando pensavi di dirmelo?»",
+        "v2": "Un vicino ha fatto una battuta sulle scale e {partner} non ha riso. Adesso vuole sapere del procedimento: tutto, dall'inizio, e senza che tu guardi il telefono."
+      },
+      "choice": {
+        "truth": "Racconta tutto",
+        "minimise": "{partner_g, gender(m: Digli; f: Dille)} che è una formalità",
+        "promise": "Prometti di starne fuori, a cominciare dalla prossima partita"
+      },
+      "outcome": {
+        "truthOk": {
+          "title": "Dall'inizio",
+          "body": "Parti dall'inizio e non salti niente. {partner} fa tre domande, tutte giuste, poi rimette la lettera nella busta. «Quando ti chiamano, vengo anch'io.»"
+        },
+        "truthBad": {
+          "title": "Dall'inizio, male",
+          "body": "Parti dall'inizio, ti incarti sui motivi e finisci per difendere gli altri. {partner} voleva sentirti parlare di te."
+        },
+        "minimise": {
+          "title": "Una formalità",
+          "body": "{partner} ci crede, o decide di crederci. La lettera resta sul tavolo fino a sera."
+        },
+        "promise": {
+          "title": "Una promessa",
+          "body": "{partner} ti prende in parola. Alla prossima partita non ci sarai, e stavolta qualcuno controllerà."
+        }
+      }
+    },
+    "partner-trial-truth": {
+      "title": "Non era una formalità",
+      "body": "{partner} ha chiamato l'avvocato. Due minuti di telefonata, e della formalità non è rimasto niente. Non è il processo, ti dice: è averlo saputo da un altro."
     }
   },
   "newGame": {
@@ -8491,6 +8694,13 @@
     "cityHint": "Vuoto: la città della squadra. Un'altra città vuol dire fuori sede.",
     "neighbourhood": "Quartiere",
     "neighbourhoodNone": "Non specificato",
+    "partner": "Vita privata",
+    "partnerOption": {
+      "none": "Single",
+      "f": "Con una compagna",
+      "m": "Con un compagno"
+    },
+    "partnerHint": "Da single puoi conoscere qualcuno durante la partita.",
     "orientationTitle": "Orientamento politico",
     "orientationExplain": "Nel gioco l'orientamento è una meccanica: pesa sui rapporti con i membri, sulle alleanze tra tifoserie e sulle possibilità di carriera nei gruppi più politicizzati. Nessuna scelta è avvantaggiata.",
     "orientation": "Orientamento",
@@ -8535,10 +8745,15 @@
     "partner": "Situazione",
     "partnerState": {
       "none": "Single",
-      "partner": "Fidanzato/a",
-      "married": "Sposato/a"
+      "partner": "In coppia con {name}",
+      "married": "Sposato con {name}",
+      "married_f": "Sposata con {name}"
     },
-    "partnerSatisfaction": "Tolleranza del partner",
+    "partnerSince": {
+      "partner": "Insieme dal",
+      "married": "Data delle nozze"
+    },
+    "partnerSatisfaction": "Tolleranza di {name}",
     "familyPressure": "Pressione della famiglia",
     "children": "Figli",
     "legal": "Stato giudiziario",

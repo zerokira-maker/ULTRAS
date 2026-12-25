@@ -1,6 +1,6 @@
 /**
  * New game: the protagonist (sez. 25: name, gender, age, job/study, neighbourhood,
- * ideology), the followed curva (generateFollowedCurva) and the aggregate
+ * ideology, partner), the followed curva (generateFollowedCurva) and the aggregate
  * fanbases of the other clubs (generateAggregateFanbases), sim/curva/generate.ts.
  * The protagonist starts frequenting the hegemon group (decision B).
  *
@@ -12,6 +12,7 @@
  * (the worker's newGame does it too and rejects with the returned error key).
  */
 import { z } from 'zod';
+import { addDays } from '@/core/date';
 import { Rng } from '@/core/rng';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
@@ -33,6 +34,7 @@ import {
 import { setRelation } from '@/sim/members/relations';
 import type { Protagonist } from '@/sim/members/types';
 import { generalAvailability } from './job';
+import { coupleOf, meetPerson } from './partner';
 
 /** Salt of the people-generation stream (a constant of the code, not a balance value). */
 const PEOPLE_SALT = 0x9e09_1e02;
@@ -52,6 +54,8 @@ export const protagonistSetupSchema = z.object({
     })
     .optional(),
   ideology: ideologySchema.optional(),
+  /** Already in a couple when the career starts, with somebody of this gender. Omit = single. */
+  partner: z.object({ gender: genderSchema }).optional(),
 });
 export type ProtagonistSetup = z.infer<typeof protagonistSetupSchema>;
 
@@ -67,6 +71,7 @@ export function validateProtagonistSetup(data: GameData, input: unknown, followe
   if (!occupation) return 'error.career.unknownOccupation';
   if (setup.occupation !== undefined && (age < occupation.ageRange.min || age > occupation.ageRange.max))
     return 'error.career.occupationAge';
+  if (setup.partner && age < cfg.partner.minAge) return 'error.career.partnerAge';
   const neighbourhood = setup.residence?.neighbourhood;
   if (neighbourhood) {
     const city = setup.residence?.city ?? clubDef(data, followedClubId ?? defaultFollowedClubId(data)).city;
@@ -161,6 +166,8 @@ function generateProtagonist(
     personalMoney: pcfg.startingMoney,
     personalLife: {
       partner: 'none',
+      person: null,
+      since: null,
       partnerSatisfaction: pcfg.personalLife.partnerSatisfaction,
       familyPressure: pcfg.personalLife.familyPressure,
       children: 0,
@@ -174,6 +181,7 @@ function generateProtagonist(
       seasonTicketSeason: null,
       standPosition: cfg.defaultStandPosition,
       matchPlan: {},
+      paidAhead: {},
       curvaMatchesSeason: 0,
       hubVisits: { season: 0, career: 0, lastOn: null },
       applications: [],
@@ -191,6 +199,11 @@ function generateProtagonist(
   };
   p.status.availability = generalAvailability(data, p);
   p.status.attachment = initialAttachment(data, p.attributes.loyalty);
+  if (setup.partner) {
+    const { partnerSatisfaction } = p.personalLife;
+    const since = addDays(world.date, -cfg.partner.togetherDays);
+    Object.assign(p.personalLife, coupleOf(meetPerson(world, data, setup.partner.gender), since, partnerSatisfaction));
+  }
   world.members[p.id] = p;
   world.protagonistId = p.id;
   return p;

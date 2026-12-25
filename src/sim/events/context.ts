@@ -19,7 +19,7 @@ import { getRelation } from '@/sim/members/relations';
 import { accusedAmong } from '@/sim/law/eventEffects';
 import { closestFriend } from '@/sim/rivals/relations';
 import type { Protagonist } from '@/sim/members/types';
-import type { EffectScope, ScopeClubs, ScopeGroups } from './types';
+import type { EffectScope, ScopeClubs, ScopeGroups, ScopeStrangers } from './types';
 
 /** The protagonist's group (member) or the group whose hub he frequents (level 0). */
 export function affiliatedGroup(world: World): Group | null {
@@ -104,13 +104,13 @@ export function todaysMatch(world: World, data: GameData): FollowedMatchRef | nu
   return null;
 }
 
-/** Next followed-club match still to play, from `fromDays` days from now (0: today's counts, before it is played). */
-export function nextMatch(world: World, data: GameData, fromDays = 0): FollowedMatchRef | null {
+/** Next followed-club match still to play, from `fromDays` days from now (0: today's counts, before it is played); `home`: only home (true) or away (false) ones. */
+export function nextMatch(world: World, data: GameData, fromDays = 0, home?: boolean): FollowedMatchRef | null {
   const from = fromDays === 0 ? world.date : addDays(world.date, fromDays);
   for (const e of world.agenda) {
     if (e.date < from || e.kind !== 'match' || !e.refId) continue;
     const ref = followedRef(world, data, e.refId);
-    if (ref && !ref.played) return ref;
+    if (ref && !ref.played && (home === undefined || ref.home === home)) return ref;
   }
   return null;
 }
@@ -223,6 +223,8 @@ export interface ParamOptions {
   clubs?: ScopeClubs;
   /** Groups of our curva bound to {otherGroup}, {otherLeader} and {thirdGroup}. */
   groups?: ScopeGroups;
+  /** People he has just met, bound to {woman} and {man}. */
+  strangers?: ScopeStrangers;
   /** Params the texts actually use: lets expensive ones ({opponent}, {friend}) be skipped. Omit = all. */
   needs?: readonly string[];
 }
@@ -230,7 +232,8 @@ export interface ParamOptions {
 /**
  * Standard params of every event/task text: {protagonist} {protagonistFirst} {club}
  * {city} {group} {leader} {opponent} {friend} (closest friendly fanbase), {otherGroup} {otherLeader}
- * {thirdGroup} (condition curvaGroup), {president} {coach} {slo} of the followed club, actor params ({name}, {name_g}) and
+ * {thirdGroup} (condition curvaGroup), {president} {coach} {slo} of the followed club, {partner} (first name) while he
+ * has one, {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
  * the texts' needs with missingParams() before showing anything.
@@ -240,7 +243,7 @@ export function buildParams(
   actors: Record<string, string>,
   opts: ParamOptions = {},
 ): TextParams {
-  const { subject, opponent = 'auto', clubs, groups, needs } = opts;
+  const { subject, opponent = 'auto', clubs, groups, strangers, needs } = opts;
   const { world, data } = ctx;
   const p = getProtagonist(world);
   const club = clubDef(data, world.followedClubId);
@@ -278,6 +281,9 @@ export function buildParams(
   }
   const third = world.groups[groups?.third ?? ''];
   if (third) params.thirdGroup = third.name;
+  const { person } = p.personalLife;
+  if (person) Object.assign(params, personParams('partner', person.firstName, person.gender));
+  if (strangers) Object.assign(params, { woman: strangers.woman.firstName, man: strangers.man.firstName });
   for (const [name, id] of Object.entries(actors)) {
     const m = world.members[id];
     if (!m) continue;

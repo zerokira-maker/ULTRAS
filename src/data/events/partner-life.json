@@ -1,0 +1,861 @@
+{
+  "events": [
+    {
+      "id": "partner-meet",
+      "phase": "evening",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": false,
+          "minDays": 90
+        },
+        {
+          "type": "stat",
+          "key": "age",
+          "min": 18
+        },
+        {
+          "type": "daysPlayed",
+          "min": 75
+        }
+      ],
+      "choices": [
+        {
+          "id": "writeHer",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "communication"
+              ],
+              "difficulty": 8,
+              "success": [
+                {
+                  "type": "message",
+                  "key": "event.partner-meet.outcome.herYes"
+                },
+                {
+                  "type": "delay",
+                  "days": 21,
+                  "effects": [
+                    {
+                      "type": "partner",
+                      "op": "start",
+                      "who": "woman"
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.partner-meet.outcome.herTogether",
+                      "important": true
+                    }
+                  ]
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-meet.outcome.noReply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "writeHim",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "communication"
+              ],
+              "difficulty": 8,
+              "success": [
+                {
+                  "type": "message",
+                  "key": "event.partner-meet.outcome.himYes"
+                },
+                {
+                  "type": "delay",
+                  "days": 21,
+                  "effects": [
+                    {
+                      "type": "partner",
+                      "op": "start",
+                      "who": "man"
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.partner-meet.outcome.himTogether",
+                      "important": true
+                    }
+                  ]
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-meet.outcome.noReply"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.partner-meet.outcome.later"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "later"
+    },
+    {
+      "id": "partner-crisis",
+      "phase": "evening",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "important": true,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
+        {
+          "type": "stat",
+          "key": "partnerSatisfaction",
+          "max": 32
+        }
+      ],
+      "choices": [
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "hasNextMatch",
+              "withinDays": 21
+            }
+          ],
+          "effects": [
+            {
+              "type": "skipMatch",
+              "which": "next"
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 14
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.partner-crisis.outcome.skip"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": 12
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-crisis.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-crisis.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curva",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": -9
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.partner-crisis.outcome.curva"
+            }
+          ]
+        },
+        {
+          "id": "end",
+          "effects": [
+            {
+              "type": "chain",
+              "eventId": "partner-break"
+            },
+            {
+              "type": "chain",
+              "eventId": "partner-separation"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "curva"
+    },
+    {
+      "id": "partner-leaves",
+      "forced": true,
+      "silent": true,
+      "repeatable": true,
+      "cooldownDays": 0,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
+        {
+          "type": "stat",
+          "key": "partnerSatisfaction",
+          "max": 22
+        },
+        {
+          "type": "event",
+          "id": "partner-crisis",
+          "fired": true,
+          "withinDays": 60
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "event",
+            "id": "partner-crisis",
+            "fired": true,
+            "withinDays": 9
+          }
+        },
+        {
+          "type": "chance",
+          "p": 0.06
+        }
+      ],
+      "effects": [
+        {
+          "type": "chain",
+          "eventId": "partner-break"
+        },
+        {
+          "type": "chain",
+          "eventId": "partner-separation"
+        }
+      ]
+    },
+    {
+      "id": "partner-break",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true,
+          "married": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "partner",
+          "op": "end"
+        },
+        {
+          "type": "stat",
+          "key": "morale",
+          "delta": -12
+        }
+      ]
+    },
+    {
+      "id": "partner-separation",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true,
+          "married": true
+        }
+      ],
+      "effects": [
+        {
+          "type": "partner",
+          "op": "end"
+        },
+        {
+          "type": "stat",
+          "key": "morale",
+          "delta": -18
+        },
+        {
+          "type": "stat",
+          "key": "familyPressure",
+          "delta": 8
+        },
+        {
+          "type": "money",
+          "delta": -1000
+        }
+      ]
+    },
+    {
+      "id": "partner-wedding",
+      "phase": "evening",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "important": true,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true,
+          "married": false,
+          "minDays": 540
+        },
+        {
+          "type": "stat",
+          "key": "partnerSatisfaction",
+          "min": 60
+        },
+        {
+          "type": "stat",
+          "key": "age",
+          "min": 24
+        }
+      ],
+      "choices": [
+        {
+          "id": "big",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 2500
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -2500
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 5
+            },
+            {
+              "type": "chain",
+              "eventId": "partner-wedding-big",
+              "delayDays": 70
+            },
+            {
+              "type": "message",
+              "key": "event.partner-wedding.outcome.yes"
+            }
+          ]
+        },
+        {
+          "id": "small",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 400
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -400
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 3
+            },
+            {
+              "type": "chain",
+              "eventId": "partner-wedding-small",
+              "delayDays": 70
+            },
+            {
+              "type": "message",
+              "key": "event.partner-wedding.outcome.yes"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": -7
+            },
+            {
+              "type": "message",
+              "key": "event.partner-wedding.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "partner-wedding-big",
+      "phase": "chain",
+      "important": true,
+      "repeatable": true,
+      "cooldownDays": 0,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true,
+          "married": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "partner",
+          "op": "marry"
+        },
+        {
+          "type": "skipMatch",
+          "which": "today"
+        },
+        {
+          "type": "stat",
+          "key": "morale",
+          "delta": 14
+        },
+        {
+          "type": "stat",
+          "key": "respect",
+          "delta": 1
+        },
+        {
+          "type": "stat",
+          "key": "familyPressure",
+          "delta": -6
+        }
+      ]
+    },
+    {
+      "id": "partner-wedding-small",
+      "phase": "chain",
+      "important": true,
+      "repeatable": true,
+      "cooldownDays": 0,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true,
+          "married": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "partner",
+          "op": "marry"
+        },
+        {
+          "type": "skipMatch",
+          "which": "today"
+        },
+        {
+          "type": "stat",
+          "key": "morale",
+          "delta": 10
+        },
+        {
+          "type": "stat",
+          "key": "familyPressure",
+          "delta": -4
+        }
+      ]
+    },
+    {
+      "id": "partner-weekend",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "hasNextMatch",
+            "withinDays": 2
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 160
+            }
+          ],
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -160
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 9
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.partner-weekend.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "day",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 40
+            }
+          ],
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "money",
+              "delta": -40
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.partner-weekend.outcome.day"
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": -7
+            },
+            {
+              "type": "message",
+              "key": "event.partner-weekend.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline"
+    },
+    {
+      "id": "partner-daspo",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 75,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
+        {
+          "type": "daspo",
+          "value": true
+        },
+        {
+          "type": "matchday",
+          "value": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact"
+        }
+      },
+      "choices": [
+        {
+          "id": "out",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "skipMatch",
+              "which": "today"
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 9
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.partner-daspo.outcome.out"
+            }
+          ]
+        },
+        {
+          "id": "radio",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.partner-daspo.outcome.radio"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "radio"
+    },
+    {
+      "id": "partner-trial",
+      "phase": "evening",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
+        {
+          "type": "trial",
+          "who": "own"
+        }
+      ],
+      "choices": [
+        {
+          "id": "truth",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-trial.outcome.truthOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "partnerSatisfaction",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.partner-trial.outcome.truthBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "minimise",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.partner-trial.outcome.minimise"
+            },
+            {
+              "type": "chain",
+              "eventId": "partner-trial-truth",
+              "delayDays": 35
+            }
+          ]
+        },
+        {
+          "id": "promise",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "hasNextMatch",
+              "withinDays": 21
+            }
+          ],
+          "effects": [
+            {
+              "type": "skipMatch",
+              "which": "next"
+            },
+            {
+              "type": "stat",
+              "key": "partnerSatisfaction",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.partner-trial.outcome.promise"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "minimise"
+    },
+    {
+      "id": "partner-trial-truth",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "conditions": [
+        {
+          "type": "partner",
+          "value": true
+        },
+        {
+          "type": "trial",
+          "who": "own"
+        },
+        {
+          "type": "chance",
+          "p": 0.6
+        }
+      ],
+      "effects": [
+        {
+          "type": "stat",
+          "key": "partnerSatisfaction",
+          "delta": -12
+        }
+      ]
+    }
+  ]
+}

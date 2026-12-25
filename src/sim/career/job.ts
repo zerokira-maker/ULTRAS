@@ -10,6 +10,7 @@ import type { Occupation } from '@/data/schemas/balance';
 import type { MatchSlot } from '@/data/schemas/people';
 import { clamp } from '@/sim/football/math';
 import type { Protagonist } from '@/sim/members/types';
+import { strainCouple } from './partner';
 
 export function occupationOf(data: GameData, p: Protagonist): Occupation {
   const o = data.balance.career.occupations[p.job.kind];
@@ -95,6 +96,7 @@ export function loseJob(ctx: SimContext, p: Protagonist): void {
   if (!nextOcc) return;
   p.job = { kind: next, monthlySalary: nextOcc.salary.min, standing: nextOcc.startingStanding, absences: 0 };
   p.status.availability = generalAvailability(ctx.data, p);
+  strainCouple(ctx.data, p, 'jobLost');
   pushMessage(ctx, {
     kind: 'info',
     titleKey: 'inbox.career.fired.title',

@@ -5,6 +5,7 @@
 import type { GameDate } from '@/core/date';
 import type { TextParams } from '@/core/world';
 import type { Effect } from '@/data/schemas/events';
+import type { PartnerPerson } from '@/sim/members/types';
 
 type ID = string;
 
@@ -20,6 +21,12 @@ export interface ScopeGroups {
   third?: ID;
 }
 
+/** The two people the protagonist has just met: {woman} and {man}. */
+export interface ScopeStrangers {
+  woman: PartnerPerson;
+  man: PartnerPerson;
+}
+
 /** Who/what an effect list refers to: bound actors (name -> member id) and text params. */
 export interface EffectScope {
   actors: Record<string, ID>;
@@ -28,6 +35,8 @@ export interface EffectScope {
   clubs?: ScopeClubs;
   /** Groups behind {otherGroup} and {thirdGroup}, kept the same way. */
   groups?: ScopeGroups;
+  /** People behind {woman} and {man}, kept until the story ends. */
+  strangers?: ScopeStrangers;
   /** Source, for chained events and debugging. */
   eventId?: string;
   taskId?: string;

@@ -772,5 +772,5 @@ Da confermare con il proprietario quando si arriva alla fase relativa:
 4. **Monetizzazione F2P:** da definire, nessuna nella prima versione.
 5. **Nomi definitivi dei campionati:** default "Serie AH / BH / CH", modificabili.
 6. **Revisione dei nomi alterati** di club e gruppi prima di qualunque pubblicazione: più un nome è riconoscibile, più aumenta il rischio legale.
-7. **Partner del protagonista** (da M7 in poi): come si ottiene (scelta a inizio partita e/o evento in gioco). Finché non esiste, gli eventi di coppia non compaiono.
+7. **Partner del protagonista:** deciso e fatto in M7, blocco 8 (scelta a inizio partita, oppure evento in gioco; rottura e matrimonio possibili). Restano da decidere i **figli**, rimandati.
 8. **Quartieri** (`/src/data/world/neighbourhoods.json`): nomi veri per le città grandi, voci generiche per le altre. I nomi sono stati scritti senza verifica su fonti: da rivedere prima di pubblicare.

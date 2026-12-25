@@ -3,8 +3,8 @@
  * and before events (systemOrder.ts).
  *   onDayStart   random task assignment
  *   onDayEnd     followed-club match (attendance, lastMatch), due tasks
- *   onWeekEnd    role applications (votes for levels 3-5), weekly duty practice
- *   onMonthEnd   salary and living costs, job standing, availability; misconduct decay,
+ *   onWeekEnd    role applications (votes for levels 3-5), weekly duty practice, partner
+ *   onMonthEnd   salary and living costs, job standing, availability; partner; misconduct decay,
  *                demotion/expulsion review, expired and new NPC proposals
  *   onSeasonEnd  season counters, aging (+1 year), expired season ticket
  */
@@ -20,6 +20,7 @@ import { memberLevel, primaryRole, roleDef } from './roles';
 import { maybeAssignTask, resolveDueTasks } from './tasks';
 import { decayMisconduct, reviewProtagonist } from './discipline';
 import { considerProposals, expireProposals } from './proposals';
+import { listenForTrouble, monthForTwo, weekForTwo } from './partner';
 
 /** Weekly xp to the visible key attributes of the primary role (level >= 1). */
 function dutyPractice(ctx: SimContext): void {
@@ -51,6 +52,9 @@ function seasonRollover(ctx: SimContext): void {
 
 export const careerSystem: SimSystem = {
   id: 'career',
+  init(ctx) {
+    listenForTrouble(ctx);
+  },
   onDayStart(ctx) {
     maybeAssignTask(ctx);
   },
@@ -61,9 +65,11 @@ export const careerSystem: SimSystem = {
   onWeekEnd(ctx) {
     evaluateApplications(ctx);
     dutyPractice(ctx);
+    weekForTwo(ctx.data, getProtagonist(ctx.world));
   },
   onMonthEnd(ctx) {
     processMonthlyJob(ctx, getProtagonist(ctx.world));
+    monthForTwo(ctx.data, getProtagonist(ctx.world));
     decayMisconduct(ctx);
     reviewProtagonist(ctx);
     expireProposals(ctx);

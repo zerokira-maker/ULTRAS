@@ -13,6 +13,26 @@
     "personalLife": { "partnerSatisfaction": 60, "familyPressure": 20 }
   },
   "familyPressureAvailabilityFactor": 0.25,
+  "partner": {
+    "minAge": 18,
+    "togetherDays": 240,
+    "newSatisfaction": 75,
+    "weddingSatisfaction": 10,
+    "normal": 65,
+    "weeklyReturn": 0.04,
+    "match": { "home": -0.9, "away": -2.6, "free": 1.2 },
+    "strain": {
+      "arrest": -8,
+      "daspo": -6,
+      "jobLost": -5,
+      "dismissed": 3,
+      "acquitted": 4,
+      "fined": -3,
+      "convicted": -5
+    },
+    "support": { "from": 60, "morale": 2, "upTo": 70 },
+    "burden": { "below": 35, "morale": -3 }
+  },
   "occupations": {
     "student": {
       "salary": { "min": 120, "max": 250 },

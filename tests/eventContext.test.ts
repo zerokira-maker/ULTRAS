@@ -316,6 +316,9 @@ describe('shipped texts render without raw placeholders', () => {
       ...personParams('protagonist', gender === 'm' ? PERSON[0] : PERSON[1], gender),
       ...personParams('leader', 'Franco Neri', 'm'),
       ...personParams('otherLeader', 'Paola Verdi', gender),
+      ...personParams('partner', gender === 'm' ? 'Andrea' : 'Chiara', gender),
+      woman: 'Elena',
+      man: 'Dario',
       otherGroup: 'Armata',
       thirdGroup: 'Legione',
       slo: 'Marta Riva',
@@ -349,6 +352,9 @@ describe('shipped texts render without raw placeholders', () => {
       const allowed = new Set(Object.keys(withActors(standardParams('m'), Object.keys(e.actors), 'm')));
       for (const n of paramsOfKeys(data.text, eventTextKeys(e)))
         if (!allowed.has(n)) bad.push(`event ${e.id}: {${n}}`);
+      // {partner} exists only while he is in a couple.
+      const couple = e.conditions.some((c) => c.type === 'partner' && c.value);
+      if (!couple && paramsOfKeys(data.text, eventTextKeys(e)).includes('partner')) bad.push(`event ${e.id}: {partner} for a single`);
     }
     for (const t of data.tasks) {
       const allowed = new Set([...std, 'due', 'supervisor', 'supervisor_g']);

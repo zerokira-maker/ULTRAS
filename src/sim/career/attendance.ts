@@ -8,7 +8,7 @@
 import { agendaOn } from '@/core/agenda';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
-import type { World } from '@/core/world';
+import type { ID, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { AttributeKey } from '@/data/schemas/people';
 import { homeTicket } from '@/sim/club/agreements';
@@ -25,6 +25,7 @@ import { changeRelation } from '@/sim/members/relations';
 import type { Protagonist } from '@/sim/members/types';
 import { matchSlot, rollAbsence } from './job';
 import { refreshLadder } from './level0';
+import { matchDayForTwo } from './partner';
 import type { LastMatch } from './types';
 
 /** Great-circle distance in km between two clubs' cities. */
@@ -54,8 +55,25 @@ function standClosed(world: World, data: GameData, p: Protagonist, m: Match): bo
   return isHomeMatch(world, m) && !!standOf(data, p)?.inCurva && sectorClosed(world, m);
 }
 
-/** Ticket (+ travel for away matches) cost for the protagonist. 0 at home with a valid season ticket or with his sector closed. */
+/** He pays now for a match to come (a ticket, a seat in a car): at most what is in his pocket. */
+export function payAhead(p: Protagonist, matchId: ID, price: number): void {
+  const paid = clamp(price, 0, Math.max(0, p.personalMoney));
+  p.personalMoney = round1(p.personalMoney - paid);
+  p.career.paidAhead[matchId] = round1((p.career.paidAhead[matchId] ?? 0) + paid);
+}
+
+/** What is left of a price once what he has already paid for that match is taken off. */
+export function stillToPay(p: Protagonist, matchId: ID, price: number): number {
+  return Math.max(0, price - (p.career.paidAhead[matchId] ?? 0));
+}
+
+/** What the match still costs the protagonist: ticket (+ travel for away matches), less what he has paid ahead. */
 export function matchCost(world: World, data: GameData, p: Protagonist, m: Match): number {
+  return stillToPay(p, m.id, fullCost(world, data, p, m));
+}
+
+/** 0 at home with a valid season ticket or with his sector closed. */
+function fullCost(world: World, data: GameData, p: Protagonist, m: Match): number {
   const cfg = data.balance.career.matchTicket;
   if (isHomeMatch(world, m)) {
     if (p.career.seasonTicketSeason === world.season || standClosed(world, data, p, m)) return 0;
@@ -155,7 +173,9 @@ export function processFollowedMatch(ctx: SimContext): void {
   p.status.morale = clamp(p.status.morale + moraleTable[outcome], 0, 100);
   const opponentId = m.home === world.followedClubId ? m.away : m.home;
   p.career.lastMatch = { matchId: m.id, date: m.date, home, opponentId, outcome, attended };
+  matchDayForTwo(world, data, p, attended || outside ? (home ? 'home' : 'away') : 'free');
   delete p.career.matchPlan[m.id];
+  delete p.career.paidAhead[m.id];
   refreshLadder(ctx);
 }
 

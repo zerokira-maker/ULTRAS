@@ -94,6 +94,7 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
       if (e.type === 'chain' && !eventIds.has(e.eventId)) issues.push(`${where}: unknown event ${e.eventId}`);
       if (e.type === 'task' && !taskIds.has(e.taskId)) issues.push(`${where}: unknown task ${e.taskId}`);
       if (e.type === 'role' && !roleIds.has(e.role)) issues.push(`${where}: unknown role ${e.role}`);
+      if (e.type === 'partner' && e.op === 'start' && !e.who) issues.push(`${where}: partner start without who`);
       if (e.type === 'relation' || e.type === 'split') actor(e.actor);
       if (
         e.type === 'attribute' ||

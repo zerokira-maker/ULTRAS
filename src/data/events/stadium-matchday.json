@@ -456,10 +456,6 @@
           ],
           "effects": [
             {
-              "type": "money",
-              "delta": -25
-            },
-            {
               "type": "check",
               "attributes": ["determination", "fitness"],
               "difficulty": 9,
@@ -479,6 +475,7 @@
                   "actor": "friend",
                   "delta": 3
                 },
+                { "type": "attendMatch", "which": "next", "home": false, "price": 25 },
                 {
                   "type": "message",
                   "key": "event.away-ticket-queue.outcome.queueOk"
@@ -490,6 +487,7 @@
                   "key": "morale",
                   "delta": -3
                 },
+                { "type": "skipMatch", "which": "next", "home": false },
                 {
                   "type": "message",
                   "key": "event.away-ticket-queue.outcome.queueFail"
@@ -509,10 +507,7 @@
             }
           ],
           "effects": [
-            {
-              "type": "money",
-              "delta": -25
-            },
+            { "type": "attendMatch", "which": "next", "home": false, "price": 25 },
             {
               "type": "relation",
               "actor": "friend",
@@ -533,6 +528,7 @@
           "id": "skip",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "next", "home": false },
             {
               "type": "stat",
               "key": "morale",

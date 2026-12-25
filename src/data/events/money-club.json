@@ -45,6 +45,7 @@
           "id": "boycott",
           "riskHint": "medium",
           "effects": [
+            { "type": "skipMatch", "which": "next", "home": true },
             {
               "type": "stat",
               "key": "morale",
@@ -606,10 +607,6 @@
           ],
           "effects": [
             {
-              "type": "money",
-              "delta": -45
-            },
-            {
               "type": "random",
               "outcomes": [
                 {
@@ -620,6 +617,7 @@
                       "key": "morale",
                       "delta": 2
                     },
+                    { "type": "attendMatch", "which": "today", "price": 45 },
                     {
                       "type": "message",
                       "key": "event.ticket-tout.outcome.buyOk"
@@ -639,6 +637,8 @@
                       "key": "heat",
                       "delta": 1
                     },
+                    { "type": "skipMatch", "which": "today" },
+                    { "type": "money", "delta": -45 },
                     {
                       "type": "message",
                       "key": "event.ticket-tout.outcome.buyBad"

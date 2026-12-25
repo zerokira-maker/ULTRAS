@@ -573,7 +573,8 @@
       "expelled": "That group expelled you.",
       "alreadyMember": "You are a card holder: you cannot switch group.",
       "unknownGroup": "This group is not in the curva.",
-      "sameGroup": "You already frequent this group."
+      "sameGroup": "You already frequent this group.",
+      "partnerAge": "You must be at least 18 to start in a relationship."
     },
     "events": {
       "decisionNotFound": "Decision not found.",
@@ -5568,7 +5569,7 @@
       },
       "title": "Exam week",
       "body": {
-        "v1": "You have an exam this week and the books are still closed. The game is in two days.",
+        "v1": "You have an exam this week and the books are still closed. And there is a game today.",
         "v2": "In a few days the exam and a book to finish. Outside, the city talks of nothing but the game."
       },
       "outcome": {
@@ -5598,8 +5599,8 @@
       },
       "title": "Time together",
       "body": {
-        "v1": "Your partner reminds you that you have not spent a Sunday together for weeks.",
-        "v2": "On the table there is an invitation to lunch at your partner's parents' today. And today is also the game."
+        "v1": "{partner} reminds you that you have not spent a Sunday together for weeks.",
+        "v2": "On the table there is an invitation to lunch with {partner}'s parents, for today. And today there is also the match."
       },
       "outcome": {
         "stay": {
@@ -5616,7 +5617,7 @@
         },
         "match": {
           "title": "The usual story",
-          "body": "In the evening the answer is a cold silence. It is not the first time."
+          "body": "In the evening {partner} answers in monosyllables. It is not the first time."
         }
       }
     },
@@ -5798,18 +5799,18 @@
     },
     "partner-meets-curva": {
       "choice": {
-        "bring": "Bring them to the dinner",
+        "bring": "{partner_g, gender(m: Bring him; f: Bring her)} to the dinner",
         "later": "Put it off again"
       },
-      "title": "Your partner meets the group",
+      "title": "{partner} meets the group",
       "body": {
-        "v1": "Your partner wants to meet the people you spend your weekends with. A dinner at the clubhouse would be the chance.",
-        "v2": "You are invited to bring someone to the group dinner. At home they have been asking for months to let the others into your life."
+        "v1": "{partner} wants to meet the people you spend your weekends with. A dinner at the clubhouse would be the chance.",
+        "v2": "There is a group dinner and you can bring someone. {partner} has been asking for months to see what that part of your life looks like."
       },
       "outcome": {
         "bringOk": {
           "title": "A successful evening",
-          "body": "At the end of the evening they tell you the others are less strange than you make them sound. That will do for now."
+          "body": "At the end of the evening the verdict is that they are less strange than you make them sound. That will do for now."
         },
         "bringBad": {
           "title": "A bad evening",
@@ -8466,6 +8467,208 @@
           "body": "{accused} claims to understand. They will look for someone else, and perhaps find them. For a while the two of you will not talk about it much."
         }
       }
+    },
+    "partner-meet": {
+      "title": "Two new faces",
+      "body": {
+        "v1": "At an old schoolmate's dinner you are seated between {woman} and {man}. They know nothing about the curva, and they ask without pulling faces. By the end of the evening you have two new numbers in your phone.",
+        "v2": "An hour and a half in the queue at the registry office. {woman} is in front of you, {man} behind, and after enough complaining the three of you end up at the bar. You swap numbers before paying for the coffees.",
+        "v3": "Card night at the bar downstairs. {woman} is your partner at the table, {man} plays against you. You lose, stay another hour talking, and leave with both their numbers."
+      },
+      "choice": {
+        "writeHer": "Text {woman}",
+        "writeHim": "Text {man}",
+        "later": "Leave it for now"
+      },
+      "outcome": {
+        "herYes": {
+          "title": "A reply",
+          "body": "{woman} replies after ten minutes and picks the place herself. You meet on an evening with no match: you checked the calendar before saying yes."
+        },
+        "himYes": {
+          "title": "A reply",
+          "body": "{man} replies after ten minutes and picks the place himself. You meet on an evening with no match: you checked the calendar before saying yes."
+        },
+        "herTogether": {
+          "title": "You and {woman}",
+          "body": "Three weeks of dinners, of messages, of one date moved because of a match. {woman} still has not worked out what you see in a curva. But you are together now, and she really wants to know."
+        },
+        "himTogether": {
+          "title": "You and {man}",
+          "body": "Three weeks of dinners, of messages, of one date moved because of a match. {man} still has not worked out what you see in a curva. But you are together now, and he really wants to know."
+        },
+        "noReply": {
+          "title": "No reply",
+          "body": "The message sits there, read. After a few days you stop checking, or nearly."
+        },
+        "later": {
+          "title": "Another time",
+          "body": "The numbers stay in your phone. Between the clubhouse and the matches, the week was already full."
+        }
+      }
+    },
+    "partner-crisis": {
+      "title": "The light still on",
+      "body": {
+        "v1": "You come home late and {partner} is waiting with the light on. \"When was the last time we decided something together?\" There is no raised voice, and that is what worries you.",
+        "v2": "{partner} has stopped asking what time you will be back. Tonight it comes out: \"I know the fixture list by heart, and I have never set foot in the stadium. This cannot go on.\"",
+        "v3": "Another birthday missed, another excuse. {partner} hears you out, then says the excuses are old news by now. The question is what comes after the curva, and where."
+      },
+      "choice": {
+        "skip": "Skip the next match and stay with {partner}",
+        "talk": "Talk it through to the end",
+        "curva": "The curva is not up for discussion",
+        "end": "End it here"
+      },
+      "outcome": {
+        "skip": {
+          "title": "One match fewer",
+          "body": "You tell the people who keep your place in the curva, then you tell {partner}: you will not be at the next one. That evening you cook together, which had not happened for a while."
+        },
+        "talkOk": {
+          "title": "Until two in the morning",
+          "body": "You finish talking at two in the morning, with no winner. {partner} wants to know in advance when you will be away, and you said yes. It sounds like little. It was not."
+        },
+        "talkBad": {
+          "title": "The wrong words",
+          "body": "You start well and end up listing the away games you gave up. {partner} gets up halfway through the list."
+        },
+        "curva": {
+          "title": "As clear as it gets",
+          "body": "You say it once, calmly. {partner} nods like someone taking notes. For the rest of the week you talk about bills."
+        }
+      }
+    },
+    "partner-break": {
+      "title": "It is over with {partner}",
+      "body": {
+        "v1": "It is over between you and {partner}. Two packed bags stand by the door. In the drawer there is still a scarf that was never worn.",
+        "v2": "It ended with {partner} one evening, without shouting. You said almost everything in half an hour, after months of not saying it. Now the free evenings really are free."
+      }
+    },
+    "partner-separation": {
+      "title": "You and {partner} separate",
+      "body": {
+        "v1": "Two signatures in the same office, ten minutes apart so that you would not meet. It is over with {partner}, and everything has to be divided: the furniture, the bills, the friends. The lawyer took his share first.",
+        "v2": "You and {partner} are separating. Your family had understood before you told them, and nobody said what everybody was thinking. Between the lawyer and the move, part of your savings goes too."
+      }
+    },
+    "partner-wedding": {
+      "title": "A date",
+      "body": {
+        "v1": "{partner} is holding the town hall calendar, not the fixture list. \"We can find a date, if you want.\" It is said with a laugh, but the page is already the right one.",
+        "v2": "Over dinner {partner} says it straight out: marriage, the two of you. Then adds: \"And I know, not on a match day.\""
+      },
+      "choice": {
+        "big": "Yes, and a party for everyone (€2500)",
+        "small": "Yes, at the town hall with a few people (€400)",
+        "wait": "Not yet"
+      },
+      "outcome": {
+        "yes": {
+          "title": "It is happening",
+          "body": "The date is set, a couple of months from now. The first thing you looked at was the calendar. The second was the face of {partner} while you looked at it."
+        },
+        "wait": {
+          "title": "Not yet",
+          "body": "{partner} closes the calendar and changes the subject. It is not a no, you said so twice. Perhaps the second time was one too many."
+        }
+      }
+    },
+    "partner-wedding-big": {
+      "title": "Your wedding day",
+      "body": {
+        "v1": "Outside the town hall there are two families in their best clothes and about thirty people with scarves round their necks. The first chant starts before the rice. {partner} looks at you, looks at them, and starts laughing.",
+        "v2": "Signatures, photographs, a toast in the courtyard. Then from the back comes a drum nobody invited, and the party changes pace. You and {partner} are the last to leave, past midnight, and somebody is still singing."
+      }
+    },
+    "partner-wedding-small": {
+      "title": "Your wedding day",
+      "body": {
+        "v1": "Twenty minutes at the town hall, two witnesses, lunch for eight. {partner} had asked for something simple, and simple it was. You left your phone in the car.",
+        "v2": "A clerk reads the articles in a low voice, you and {partner} sign, outside it is raining. At the table somebody asks who won yesterday and gets an elbow in the ribs."
+      }
+    },
+    "partner-weekend": {
+      "title": "Two days away",
+      "body": {
+        "v1": "{partner} has found a room by the lake at a fair price. There is no match these days: that was checked before asking you.",
+        "v2": "Two days with no matches and no excuses. {partner} has already looked up the trains, only your yes is missing."
+      },
+      "choice": {
+        "go": "Go away together (€160)",
+        "day": "A day out of town (€40)",
+        "decline": "You already have something on at the clubhouse"
+      },
+      "outcome": {
+        "go": {
+          "title": "By the lake",
+          "body": "You sleep, you walk, you talk about other things. When you get back you have twenty-seven unread messages and no hurry to open them."
+        },
+        "day": {
+          "title": "Out of town",
+          "body": "A long lunch, a wrong turn, the drive back in the dark. {partner} says it did not take much, and it is not a reproach. Perhaps."
+        },
+        "decline": {
+          "title": "Something on",
+          "body": "{partner} says it is fine. Then cancels over the phone while you are still there, without lowering the voice."
+        }
+      }
+    },
+    "partner-daspo": {
+      "title": "An empty afternoon",
+      "body": {
+        "v1": "There is a match today, and you are not allowed into the stadium. {partner} has arranged lunch with friends, in a house where the television is broken. Pure chance, apparently.",
+        "v2": "With the DASPO, match days have become long. {partner} watches you wear out the corridor, then puts on a pair of shoes: \"We are going out. You will find out the score tonight.\""
+      },
+      "choice": {
+        "out": "Go out with {partner}",
+        "radio": "Follow the match with {mate}"
+      },
+      "outcome": {
+        "out": {
+          "title": "The score, later",
+          "body": "For three hours the phone stays in your pocket. You read the score on the sly at a red light on the way back. {partner} pretends not to notice."
+        },
+        "radio": {
+          "title": "Radio on",
+          "body": "{mate} puts the radio in the middle of the table and nobody speaks until the ninetieth minute. When you get home {partner} is already asleep, or so it seems."
+        }
+      }
+    },
+    "partner-trial": {
+      "title": "The lawyer's letter",
+      "body": {
+        "v1": "{partner} found the lawyer's letter before you mentioned it, and is holding it, folded in four. \"How serious is it? And when were you going to tell me?\"",
+        "v2": "A neighbour made a joke on the stairs and {partner} did not laugh. Now it is time to hear about the case: all of it, from the start, and without you looking at your phone."
+      },
+      "choice": {
+        "truth": "Tell the whole story",
+        "minimise": "{partner_g, gender(m: Tell him; f: Tell her)} it is a formality",
+        "promise": "Promise to stay out of it, starting with the next match"
+      },
+      "outcome": {
+        "truthOk": {
+          "title": "From the start",
+          "body": "You begin at the start and leave nothing out. {partner} asks three questions, all of them the right ones, then puts the letter back in its envelope. \"When they call you, I am coming too.\""
+        },
+        "truthBad": {
+          "title": "From the start, badly",
+          "body": "You begin at the start, get tangled up in the reasons and end up defending the others. {partner} wanted to hear you talk about yourself."
+        },
+        "minimise": {
+          "title": "A formality",
+          "body": "{partner} believes it, or decides to. The letter stays on the table until the evening."
+        },
+        "promise": {
+          "title": "A promise",
+          "body": "{partner} takes you at your word. You will not be at the next match, and this time somebody will check."
+        }
+      }
+    },
+    "partner-trial-truth": {
+      "title": "It was not a formality",
+      "body": "{partner} called the lawyer. Two minutes on the phone, and nothing was left of the formality. It is not the trial, you are told: it is hearing about it from somebody else."
     }
   },
   "newGame": {
@@ -8491,6 +8694,13 @@
     "cityHint": "Empty: the club's city. Another city means living away from the club's city.",
     "neighbourhood": "Neighbourhood",
     "neighbourhoodNone": "Not specified",
+    "partner": "Private life",
+    "partnerOption": {
+      "none": "Single",
+      "f": "With a girlfriend",
+      "m": "With a boyfriend"
+    },
+    "partnerHint": "If you start single, you can meet someone during the game.",
     "orientationTitle": "Political orientation",
     "orientationExplain": "In the game, orientation is a mechanic: it affects relations with members, alliances between fanbases and career chances in highly politicised groups. No choice is favoured.",
     "orientation": "Orientation",
@@ -8535,10 +8745,15 @@
     "partner": "Status",
     "partnerState": {
       "none": "Single",
-      "partner": "In a relationship",
-      "married": "Married"
+      "partner": "In a relationship with {name}",
+      "married": "Married to {name}",
+      "married_f": "Married to {name}"
     },
-    "partnerSatisfaction": "Partner's tolerance",
+    "partnerSince": {
+      "partner": "Together since",
+      "married": "Wedding day"
+    },
+    "partnerSatisfaction": "{name}'s tolerance",
     "familyPressure": "Family pressure",
     "children": "Children",
     "legal": "Legal status",

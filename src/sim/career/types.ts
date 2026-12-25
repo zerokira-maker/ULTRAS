@@ -99,6 +99,8 @@ export interface CareerState {
   standPosition: string;
   /** matchId -> attend. Missing = default (home matches if season ticket holder). */
   matchPlan: Record<ID, boolean>;
+  /** matchId -> already paid for a match to come (effect attendMatch), until it is played. */
+  paidAhead: Record<ID, number>;
   curvaMatchesSeason: number;
   hubVisits: { season: number; career: number; lastOn: GameDate | null };
   applications: RoleApplication[];

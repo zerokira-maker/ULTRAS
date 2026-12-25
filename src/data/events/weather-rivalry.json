@@ -21,6 +21,7 @@
           "id": "go",
           "riskHint": "medium",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "check",
               "attributes": ["determination", "stamina"],
@@ -64,6 +65,7 @@
           "id": "stay",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "today" },
             {
               "type": "stat",
               "key": "morale",
@@ -102,6 +104,7 @@
           "id": "go",
           "riskHint": "low",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "check",
               "attributes": ["fitness", "stamina"],
@@ -140,6 +143,7 @@
           "id": "late",
           "riskHint": "low",
           "effects": [
+            { "type": "attendMatch", "which": "today" },
             {
               "type": "stat",
               "key": "morale",
@@ -155,6 +159,7 @@
           "id": "skip",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "today" },
             {
               "type": "stat",
               "key": "morale",
@@ -936,10 +941,6 @@
           ],
           "effects": [
             {
-              "type": "money",
-              "delta": -30
-            },
-            {
               "type": "relation",
               "actor": "friend",
               "delta": 4
@@ -955,6 +956,7 @@
                       "key": "respect",
                       "delta": 1
                     },
+                    { "type": "attendMatch", "which": "today", "price": 30 },
                     {
                       "type": "message",
                       "key": "event.transport-strike.outcome.carOk"
@@ -969,6 +971,8 @@
                       "key": "morale",
                       "delta": -3
                     },
+                    { "type": "skipMatch", "which": "today" },
+                    { "type": "money", "delta": -30 },
                     {
                       "type": "message",
                       "key": "event.transport-strike.outcome.carBad"
@@ -990,10 +994,7 @@
             }
           ],
           "effects": [
-            {
-              "type": "money",
-              "delta": -20
-            },
+            { "type": "attendMatch", "which": "today", "price": 20 },
             {
               "type": "relation",
               "actor": "friend",
@@ -1009,6 +1010,7 @@
           "id": "skip",
           "riskHint": "low",
           "effects": [
+            { "type": "skipMatch", "which": "today" },
             {
               "type": "stat",
               "key": "morale",
@@ -1039,6 +1041,7 @@
                   "key": "respect",
                   "delta": 1
                 },
+                { "type": "attendMatch", "which": "today" },
                 {
                   "type": "message",
                   "key": "event.transport-strike.outcome.waitOk"
@@ -1050,6 +1053,7 @@
                   "key": "morale",
                   "delta": -4
                 },
+                { "type": "skipMatch", "which": "today" },
                 {
                   "type": "message",
                   "key": "event.transport-strike.outcome.waitBad"

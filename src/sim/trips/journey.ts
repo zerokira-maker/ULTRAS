@@ -18,7 +18,7 @@ import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ClashPlace } from '@/data/schemas/clashesBalance';
-import { plansToAttend } from '@/sim/career/attendance';
+import { plansToAttend, stillToPay } from '@/sim/career/attendance';
 import { commonTravellers } from '@/sim/curva/common';
 import { openClash } from '@/sim/clashes/open';
 import { clubDef } from '@/sim/football/defs';
@@ -52,7 +52,7 @@ export function protagonistTravels(world: World, match: Match, travel: TripPlan)
   if (travel.status === 'banned' || travel.status === 'cancelled') return false;
   if (!plansToAttend(world, p, match)) return false;
   if (isInjured(p, world.date) || hasActiveDaspo(p, world.date)) return false;
-  return p.personalMoney >= travel.perHead;
+  return p.personalMoney >= stillToPay(p, match.id, travel.perHead);
 }
 
 const draw = (world: World, matchId: string, ...parts: (string | number)[]): number => lot(world.seed, matchId, lotKey('trips', 'draw'), ...parts);

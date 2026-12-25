@@ -180,7 +180,7 @@ export interface World {
 export interface NewGameSetup {
   /** Club of the protagonist. Default: first top-tier club of clubs.json. */
   followedClubId?: ID;
-  /** Name, gender, age, occupation, residence, ideology (sim/career/setup.ts). */
+  /** Name, gender, age, occupation, residence, ideology, partner (sim/career/setup.ts). */
   protagonist?: ProtagonistSetup;
 }
 

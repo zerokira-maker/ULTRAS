@@ -6,6 +6,7 @@
 import { dayOfMonth, diffDays, month, weekday } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import type { Condition } from '@/data/schemas/events';
+import { partnerCondition } from '@/sim/career/partner';
 import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
@@ -93,7 +94,7 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'gender':
       return p.gender === c.value;
     case 'partner':
-      return (p.personalLife.partner !== 'none') === c.value;
+      return partnerCondition(world, c);
     case 'event': {
       const h = world.events.history[c.id];
       const fired =

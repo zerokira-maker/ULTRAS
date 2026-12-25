@@ -44,6 +44,8 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
   const language = useLanguage();
   const status = p.status;
   const money = (n: number) => formatCurrency(n, language);
+  const { partner, person, since } = p.personalLife;
+  const loved = person && { name: `${person.firstName} ${person.lastName}`, context: p.gender };
   return (
     <>
       <div className={styles.header}>
@@ -102,9 +104,10 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         <div className={styles.panel}>
           <h2>{t('profile.privateLife')}</h2>
           <dl className={cstyles.stats}>
-            <Stat label={t('profile.partner')} value={t(`profile.partnerState.${p.personalLife.partner}`)} />
-            {p.personalLife.partner !== 'none' && (
-              <Stat label={t('profile.partnerSatisfaction')} value={Math.round(p.personalLife.partnerSatisfaction)} />
+            <Stat label={t('profile.partner')} value={t(`profile.partnerState.${partner}`, loved ?? {})} />
+            {person && since && <Stat label={t(`profile.partnerSince.${partner}`)} value={formatDate(since, language, false)} />}
+            {person && (
+              <Stat label={t('profile.partnerSatisfaction', { name: person.firstName })} value={Math.round(p.personalLife.partnerSatisfaction)} />
             )}
             <Stat label={t('profile.familyPressure')} value={Math.round(p.personalLife.familyPressure)} />
             <Stat label={t('profile.children')} value={p.personalLife.children} />

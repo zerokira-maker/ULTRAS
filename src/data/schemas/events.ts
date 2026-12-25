@@ -42,6 +42,8 @@ import { RIVALRY_EVENT_KINDS, RIVALRY_TYPE_VALUES, type RivalryEventKind } from 
  * condition or the match was played today; otherwise of the next match (use
  * hasNextMatch to require one). Chained events keep the parent's {opponent}.
  * {slo} {president} {coach}: people of the followed club today.
+ * {partner} {partner_g}: first name of the protagonist's partner. {woman} {man}: two people he has just met,
+ * the same ones for the whole story (effect partner, op start).
  * An event whose texts use a param that cannot be resolved now (no group, no
  * match...) is not eligible: a raw {param} is never shown.
  *
@@ -119,8 +121,11 @@ export type Condition =
   /** The protagonist missed work/study for a match in the last N days. */
   | { type: 'recentAbsence'; withinDays: number }
   | { type: 'gender'; value: Gender }
-  /** The protagonist has a partner or is married (true) / is single (false). */
-  | { type: 'partner'; value: boolean }
+  /**
+   * The protagonist has a partner or is married (true) / is single (false). married narrows the first case;
+   * minDays: at least that long in the present situation (always true for who has been single since the start).
+   */
+  | { type: 'partner'; value: boolean; married?: boolean; minDays?: number }
   /** fired: the event has (true) / has not (false) fired, optionally within N days. */
   | { type: 'event'; id: string; fired: boolean; withinDays?: number }
   | { type: 'seasonTicket'; value: boolean }
@@ -232,7 +237,12 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('occupation'), kinds: z.array(idSchema).min(1) }),
     z.object({ type: z.literal('recentAbsence'), withinDays: z.number().int().min(0) }),
     z.object({ type: z.literal('gender'), value: genderSchema }),
-    z.object({ type: z.literal('partner'), value: z.boolean() }),
+    z.object({
+      type: z.literal('partner'),
+      value: z.boolean(),
+      married: z.boolean().optional(),
+      minDays: z.number().int().min(0).optional(),
+    }),
     z.object({
       type: z.literal('event'),
       id: idSchema,
@@ -398,7 +408,22 @@ export type Effect =
    */
   | { type: 'homeSearch'; factor: number; found: Effect[]; clean: Effect[] }
   /** M7: what to do with the name a check has given (sim/law/suspect.ts, which tells how it went). */
-  | { type: 'informer'; op: InformerOp; target: string };
+  | { type: 'informer'; op: InformerOp; target: string }
+  /**
+   * M7: private life (sim/career/partner.ts). start: a couple with the {woman} or the {man} of the texts (who,
+   * required), nothing if he is with somebody already; marry: nothing unless they are together and not married.
+   */
+  | { type: 'partner'; op: 'start' | 'marry' | 'end'; who?: 'woman' | 'man' }
+  /**
+   * M7: he does not go to the match of the followed club: today's (nothing if there is none) or the next one.
+   * home: the next one at home (true) or away (false), whatever is played before it.
+   */
+  | { type: 'skipMatch'; which: 'today' | 'next'; home?: boolean }
+  /**
+   * M7: the opposite: he goes to that match. price: what he pays now for it (ticket, seat in a car), taken off what
+   * the match costs him on the day. Nothing is paid when there is no such match.
+   */
+  | { type: 'attendMatch'; which: 'today' | 'next'; home?: boolean; price?: number };
 
 const checkFields = {
   attributes: z.array(anyAttributeKeySchema).min(1),
@@ -533,6 +558,14 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       clean: z.array(effectSchema),
     }),
     z.object({ type: z.literal('informer'), op: z.enum(INFORMER_OPS), target: targetSchema }),
+    z.object({ type: z.literal('partner'), op: z.enum(['start', 'marry', 'end']), who: z.enum(['woman', 'man']).optional() }),
+    z.object({ type: z.literal('skipMatch'), which: z.enum(['today', 'next']), home: z.boolean().optional() }),
+    z.object({
+      type: z.literal('attendMatch'),
+      which: z.enum(['today', 'next']),
+      home: z.boolean().optional(),
+      price: z.number().positive().optional(),
+    }),
   ]),
 );
 

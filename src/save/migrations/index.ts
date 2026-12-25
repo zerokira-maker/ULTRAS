@@ -8,11 +8,24 @@ import { v5ToV6 } from './v5-to-v6';
 import { v6ToV7 } from './v6-to-v7';
 import { v7ToV8 } from './v7-to-v8';
 import { v8ToV9 } from './v8-to-v9';
+import { v9ToV10 } from './v9-to-v10';
+import { v10ToV11 } from './v10-to-v11';
 
 export type { RawWorld, SaveMigration } from './types';
 
 /** Registered migrations, one per version step (from -> from + 1). Keep sorted. */
-export const MIGRATIONS: readonly SaveMigration[] = [v1ToV2, v2ToV3, v3ToV4, v4ToV5, v5ToV6, v6ToV7, v7ToV8, v8ToV9];
+export const MIGRATIONS: readonly SaveMigration[] = [
+  v1ToV2,
+  v2ToV3,
+  v3ToV4,
+  v4ToV5,
+  v5ToV6,
+  v6ToV7,
+  v7ToV8,
+  v8ToV9,
+  v9ToV10,
+  v10ToV11,
+];
 
 export class SaveVersionError extends Error {
   constructor(

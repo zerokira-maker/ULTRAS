@@ -25,6 +25,7 @@ import { resolveText } from '@/core/text';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Condition, CurvaGroupPick, EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
+import { meetTwo } from '@/sim/career/partner';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
 import { sectorClosedToday } from '@/sim/club/sector';
@@ -178,11 +179,14 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
   if (!conditionsHold(ctx, def.conditions, scope)) return null;
   bindClubs(meta?.clubs ?? []);
   const needs = meta?.needs ?? [];
+  const strangers = inherited?.strangers ?? (needs.includes('woman') || needs.includes('man') ? meetTwo(ctx.world, ctx.data) : null);
+  if (strangers) scope.strangers = structuredClone(strangers);
   scope.params = buildParams(ctx, actors, {
     subject: def.subject,
     opponent,
     clubs,
     ...(groups && { groups }),
+    ...(strangers && { strangers }),
     needs: needs.filter((n) => !kept.some((name) => name === n)),
   });
   for (const name of kept) scope.params[name] = inherited!.params[name]!;

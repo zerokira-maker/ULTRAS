@@ -95,6 +95,7 @@ export const LOT_SALTS = {
     npcDelay: 'media.npc-delay',
     npcStance: 'media.npc-stance',
   },
+  partner: { person: 'partner.person' },
 } as const;
 
 export type LotModule = keyof typeof LOT_SALTS;

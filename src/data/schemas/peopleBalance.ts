@@ -61,6 +61,42 @@ export const careerBalanceSchema = z.object({
   }),
   /** Availability for a match slot = occupation.availability[slot] - familyPressure * factor. */
   familyPressureAvailabilityFactor: z.number().min(0),
+  /**
+   * Partner of the protagonist (sez. 9.3, sim/career/partner.ts). Satisfaction 0-100 is how much the partner
+   * puts up with the curva; nothing below applies to a single protagonist.
+   *   each match of the followed club: match.home / match.away when he goes, match.free when he does not
+   *     (nothing with the obbligo di firma: that day is taken all the same)
+   *   trouble: strain.arrest, strain.daspo, strain.jobLost, strain[outcome of his trial]; a conviction brings
+   *     its DASPO too, so both count
+   *   week end:  += (normal - satisfaction) * weeklyReturn
+   *   month end: from support.from up, morale += support.morale while it is below support.upTo;
+   *     under burden.below, morale += burden.morale
+   * Meeting somebody, the crisis, the breakup and the wedding are events (data/events/partner-life.json).
+   */
+  partner: z.object({
+    /** Youngest age for a partner, in the new game form and in the events. */
+    minAge: z.number().int().min(18),
+    /** A couple chosen in the new game form has been together this long. */
+    togetherDays: z.number().int().min(0),
+    /** Satisfaction of a couple born during the career; at the start of one: protagonist.personalLife. */
+    newSatisfaction: percentSchema,
+    /** Added on the wedding day. */
+    weddingSatisfaction: z.number(),
+    normal: percentSchema,
+    weeklyReturn: z.number().min(0).max(1),
+    match: z.object({ home: z.number(), away: z.number(), free: z.number() }),
+    strain: z.object({
+      arrest: z.number(),
+      daspo: z.number(),
+      jobLost: z.number(),
+      dismissed: z.number(),
+      acquitted: z.number(),
+      fined: z.number(),
+      convicted: z.number(),
+    }),
+    support: z.object({ from: percentSchema, morale: z.number(), upTo: percentSchema }),
+    burden: z.object({ below: percentSchema, morale: z.number() }),
+  }),
   occupations: z.record(idSchema, occupationSchema),
   /** sez. 9.2: score = sum(weight_i * term_i), every term normalized to 0-100. */
   candidacy: z.object({

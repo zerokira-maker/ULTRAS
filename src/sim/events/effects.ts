@@ -10,6 +10,8 @@ import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
 import { newId } from '@/core/world';
 import type { Effect } from '@/data/schemas/events';
+import { payAhead } from '@/sim/career/attendance';
+import { applyPartnerEffect, changeSatisfaction } from '@/sim/career/partner';
 import { grantProtagonistRole } from '@/sim/career/promotion';
 import { assignTask } from '@/sim/career/tasks';
 import { clamp, round1 } from '@/sim/football/math';
@@ -94,8 +96,10 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'stat': {
       const m = target(ctx, scope, e.target);
       if (!m) return;
-      if (e.key === 'partnerSatisfaction' || e.key === 'familyPressure') {
-        if (m.id === p.id) p.personalLife[e.key] = round1(clamp(p.personalLife[e.key] + e.delta, 0, 100));
+      if (e.key === 'partnerSatisfaction') {
+        if (m.id === p.id) changeSatisfaction(p, e.delta);
+      } else if (e.key === 'familyPressure') {
+        if (m.id === p.id) p.personalLife.familyPressure = round1(clamp(p.personalLife.familyPressure + e.delta, 0, 100));
       } else if (e.key === 'jobStanding') {
         if (m.id === p.id) p.job.standing = round1(clamp(p.job.standing + e.delta, 0, 100));
       } else {
@@ -281,5 +285,16 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'curvaMerge':
       answerMerge(ctx, e.accept);
       return;
+    case 'partner':
+      applyPartnerEffect(world, data, e, scope.strangers);
+      return;
+    case 'skipMatch':
+    case 'attendMatch': {
+      const next = nextMatch(world, data, 0, e.home);
+      if (!next || (e.which === 'today' && next.date !== world.date)) return;
+      p.career.matchPlan[next.matchId] = e.type === 'attendMatch';
+      if (e.type === 'attendMatch' && e.price) payAhead(p, next.matchId, e.price);
+      return;
+    }
   }
 }
