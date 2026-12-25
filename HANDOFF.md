@@ -1,7 +1,7 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-24. Branch `main`.
+> Ultimo aggiornamento: 2026-12-25. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
 > **Stato attuale nella sezione 0.** L’MVP e tutte le correzioni richieste sono chiusi; la **fase M7 è in corso**, un blocco alla volta (sez. 0.10). Le sezioni 7 e 8 sono lo storico delle prove precedenti.
 
@@ -12,9 +12,9 @@
 ### 0.0 Dove siamo (ripartire da qui)
 - **Tutte le voci della prova del 2026-12-23 sono fatte e committate:** Blocco 0 e 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`), P5 (`5872795`), P10 (`0e0addd`). Solo **P13 (allenamento) è rimandata**: non proporla se David non la chiede.
 - **P14 (schermata partita) e P15 (ingrandimento con lo schermo), prova del 2026-12-24, sono fatte e committate** («Fit the match on one screen and scale the interface (P14, P15)»): vedi 0.8.
-- **Verifiche all’ultima chiusura (M7, blocco 5):** typecheck ok, `eslint src tests e2e` pulito, Vitest 742/742 (79 file), Playwright 47/47.
+- **Verifiche all’ultima chiusura (M7, blocco 7):** typecheck ok, `eslint src tests e2e` pulito, Vitest 885/885 (88 file), Playwright 56/56.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** M7, blocco 6 (sez. 0.10), quando David dà il via. I blocchi 1, 2, 3, 4 e 5 sono committati (non ancora pubblicati) e da provare in gioco. Se intanto riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M7, blocco 8 (partner), **quando David lo dice**: leggere sez. 0.10, da «Come si lavora a un blocco» in poi. Il piano è già approvato, non va ripresentato. I blocchi 1–5 sono committati in `0b69b83`, i blocchi 6 e 7 in `9c5882f`: **tutto in locale, nessun push** (il sito ha ancora il gioco di `f4916fb`; `origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutti da provare in gioco. Se intanto riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -27,6 +27,13 @@
 | P5 | forze in trasferta, agguato in casa (**mai vista nell’interfaccia**) |
 | P14 | ritmo a 1×, menù dei cori con pausa, leggibilità del campo 2D |
 | P10 | riquadro nella «Scheda club»; rinforzi con nome nei messaggi (**messaggi mai visti nell’interfaccia**) |
+| M7, blocco 1 | attenzione, rispetto e immagine che tornano verso la normalità in qualche mese; testo di uscita dal gruppo |
+| M7, blocco 2 | schermata «Tifoserie», notizie sui rapporti che cambiano in Italia |
+| M7, blocco 3 | «Tifoserie» → «Diplomazia»: proporre e rompere un gemellaggio (`blocco3-capo`, `blocco3-relazioni-esterne`) |
+| M7, blocco 4 | schermata «Curva»: decisioni comuni, mediazione, centro conteso (`blocco4-*`) |
+| M7, blocco 5 | schermata «Società»: richieste, contestazione, partita a settore chiuso (`blocco5-*`) |
+| M7, blocco 6 | schermata «Media» (prima «Notizie»): testate, post, comunicati, crisi di comunicazione (`blocco6-*`) |
+| M7, blocco 7 | schermata «Questura»: processi e avvocati, fughe di notizie, cassa legale; perquisizione a casa nell’inbox (`blocco7-*`) |
 
 **Aperto, senza decisione di David:**
 - **Attenzione del gruppo** a ~90: risolta in M7, blocco 1 (0.10).
@@ -35,7 +42,7 @@
 - **Sez. 7, punto 4:** discrepanza dopo un ricaricamento, mai riprodotta.
 
 **Note tecniche**
-- **Testi con date:** usare `{due, day}` / `{due, il_day}` (`src/i18n/dates.ts`); test `tests/textDates.test.ts`, `tests/textScan.test.ts`.
+- **Testi con date:** usare `{due, day}` / `{due, il_day}` (`src/i18n/dates.ts`); in inglese solo `day` (lo controlla `tests/i18n.test.ts`); test `tests/textDates.test.ts`, `tests/textScan.test.ts`.
 - **Un campo nuovo con orientamento politico** va aggiunto anche a `mirrorWorld` in `tests/ideology.test.ts`, altrimenti il test di simmetria fallisce.
 - **Un nuovo flag** `clash.*`/`law.*` va aggiunto a `FLAG_LITERALS` in `tests/i18n.test.ts`.
 - **Simulazioni di prova:** `GameEngine.newGame(seed, data, {}, setup)` (il setup è il **quarto** argomento); rispondere alle scelte con `answerPending` (sceglie la prima opzione: negli scontri è la prima linea, il caso peggiore). Per avere le partite in casa imposta `career.seasonTicketSeason` a ogni passo. Id di club validi: `atalanda`, `bolognia`.
@@ -131,12 +138,37 @@ Un blocco alla volta: alla fine di ognuno suite completa e Playwright, HANDOFF a
 | 3 | Gemellaggi attivi: proporre, rompere, ospitalità | **Fatto e committato, da provare** |
 | 4 | Curva viva: gli altri gruppi crescono e calano; poteri di portavoce e capo ultras | **Fatto e committato, da provare** |
 | 5 | Società: schermata, SLO, richieste, chiusura del settore vera, pressione limitata su allenatore e presidente | **Fatto e committato, da provare** |
-| 6 | Media e social: testate, tono, follower, comunicati (salvataggio v7→v8, con migrazione e test) | da iniziare |
-| 7 | Processi, avvocato, informatori, perquisizioni a casa | da iniziare |
+| 6 | Media e social: testate, tono, follower, comunicati (salvataggio v7→v8, con migrazione e test) | **Fatto e committato, da provare** |
+| 7 | Processi, avvocato, informatori, perquisizioni a casa (salvataggio v8→v9, con migrazione e test) | **Fatto e committato, da provare** |
 | 8 | Partner | da iniziare |
 | 9 | Chiusura: prova da 10 stagioni, `ultras-reviewer`, documenti (anche tabella 28.4) | da iniziare |
 
-Testi di tutta la fase (IT+EN): circa 45 eventi, 40 notizie, 15 comunicati, 20 post, 6 testate.
+Testi di tutta la fase (IT+EN): circa 45 eventi, 40 notizie, 15 comunicati, 20 post, 6 testate. **Già scritti:** 42 eventi (10 blocco 3, 11 blocco 4, 9 blocco 5, 6 blocco 6, 6 blocco 7), 36 notizie (`news.rivals`, `news.clubLife`, `news.media`, `news.law`), 15 comunicati, 42 post e 6 testate, più i messaggi sulla curva, sui media e sulla giustizia. **Restano** circa 3 eventi e 4 notizie, per il blocco 8.
+
+**Come si lavora a un blocco** (ha funzionato nei blocchi 4 e 5)
+1. Guardare cosa esiste, poi misurare com’è adesso: serve il «prima».
+2. Fissare insieme regole, numeri, tipi della vista e chiavi dei testi in un contratto breve, fuori dal progetto. Formule nell’intestazione dello schema in `src/data/schemas/`.
+3. In parallelo, su file diversi: motore a `ultras-dev-opus` (prima i test), testi ed eventi a `ultras-content`. Poi la schermata a `ultras-dev-opus`, con il suo e2e.
+4. Rileggere il codice, rimisurare, ritoccare i numeri, guardare le schermate a 1280×720 in italiano e inglese.
+5. Typecheck, lint, suite completa in due metà parallele (`npx vitest run --shard=1/2 --maxWorkers=2` e `2/2`: circa 5 minuti), poi Playwright da solo (`--workers=3`, meno di 3 minuti). La macchina ha 4 core: niente misure di tempo mentre gira altro.
+6. Salvataggi di prova in `prove.local/`, HANDOFF, poi fermarsi e dire a David cosa guardare e quali scelte confermare.
+
+**Strumenti di misura** in `prove.local/strumenti/` (ignorata da git, solo su questo computer). Si lanciano con `npx vitest run --config prove.local/strumenti/vitest.config.ts <file>`:
+- `stagioni.measure.ts`: stagioni simulate col protagonista passivo, capo che tratta o capo di una curva dura (`CLUB_MODE` = `passive`, `soft`, `hard`; poi `CLUB`, `SEASONS`, `TAG`); `node prove.local/strumenti/riassunto.cjs <TAG> 700 <modi>` stampa le medie di quattro squadre (`atalanda`, `romula`, `bolognia`, `neapolis`).
+- Per il «prima»: `git archive <commit> src | tar -x -C <cartella>` dentro `prove.local/` e `SRC=<percorso assoluto>/src`.
+- `salvataggi.measure.ts` crea i salvataggi `blocco5-*` (**li riscrive**), `verifica.measure.ts` apre salvataggi vecchi e nuovi e li fa avanzare di due mesi, `schermate.cjs <url> <cartella>` fa le schermate con Edge. Sono modelli da copiare per il blocco nuovo.
+- Blocco 6: `media.measure.ts` (`MEDIA_MODE` = `passive`, `soft`, `hard`; `CLUB`, `SEED0`, `SEASONS`, `TAG`) con `node prove.local/strumenti/riassunto-media.cjs <TAG> <semi> <modi>`; `salvataggi6.measure.ts` crea i `blocco6-*` (**li riscrive**); `verifica6.measure.ts` apre **tutti** i salvataggi di `prove.local/`, li gioca due mesi, li risalva e misura il tempo di un giorno (va lanciato da solo); `schermate6.cjs <url> <cartella>` fotografa «Media» in italiano e inglese.
+- Blocco 7: `giustizia.measure.ts` con `misura7.sh <TAG> "<semi>"` (passivo, capo, capo che paga gli avvocati e fa verifiche; quattro squadre, 3 stagioni) e `node prove.local/strumenti/riassunto-giustizia.cjs <TAG> <semi con la virgola> passive leader leadercare`; `salvataggi7.measure.ts` crea i `blocco7-*` (**li riscrive**); `schermate7.cjs <url> <cartella>` e `fogli7.cjs <cartella>` fotografano «Questura» e raccolgono le schermate quattro per foglio.
+
+**Scelte già riferite a David, senza una risposta esplicita** (non riaprirle di iniziativa; se dice qualcosa, si cambia)
+- Blocco 4: chi si unisce al tifo coordinato guadagna 1 punto di rispetto.
+- Blocco 5: prezzo e durata degli accordi, colloquio con l’SLO, stanchezza da troppe proteste, recidiva delle multe (35%), presidenti che cambiano.
+- Blocco 6: immagine neutra a 25, prezzo di toni e linee, voce di menu «Notizie» che diventa «Media», due funzioni spostate (vedi «Blocco 6, cosa c’è»).
+- Blocco 7: spese di un arresto da 800 a 300 € (l’avvocato ora si paga a parte), avvocati a 400 e 1200 €, parole usate per l’informatore («parla con la questura», mai «infame»), a un innocente cacciato la verità arriva dopo 2–4 mesi.
+
+**Da dove partono i blocchi 8–9** (letture del codice del 2026-12-25, da ricontrollare)
+- **8, partner.** `personalLife.partner` nasce `'none'` (`sim/career/setup.ts`) e niente lo cambia; il Profilo lo mostra già. Due eventi lo aspettano in `life-pressure.json`: `partner-sunday` e `partner-meets-curva` (maschile fisso: «Il tuo partner», «Portalo»). Decisioni: punto 6 qui sotto. Ricontrollato dopo il blocco 7: `personalLife` ha solo stato, `partnerSatisfaction` e `familyPressure`, senza nome né genere del partner; la tolleranza parte da 60 e nel tempo non si muove da sola, solo con gli eventi; `familyPressure` riduce la probabilità di essere libero per le partite (`career/job.ts`) e dal blocco 7 cambia anche con le sentenze (`law/verdict.ts`). La condizione evento `partner` (sì/no) esiste, un effetto che cambi lo stato no. La scelta alla creazione passa da `ProtagonistSetup` (`core/world.ts`, `sim/career/setup.ts`; modulo in `ui/screens/career/NewGameForm.tsx`). Il salvataggio è a v9: se servono campi obbligatori nuovi, migrazione v9→v10 col suo test. Gli eventi di coppia vanno visti insieme a una condanna, un DASPO lungo e il lavoro.
+- **9, chiusura.** Prova da 10 stagioni (rapporti, curva e società che si muovono senza saturare), `ultras-reviewer` su tutta la fase, tabella 28.4 di CLAUDE.md su «completata». Poi fermarsi: M8 la avvia David in un’altra chat.
 
 **Decisioni di David**
 1. Attenzione del gruppo: −6% a settimana. Rispetto sopra 60 e reputazione sopra 50: −5% al mese della parte in eccesso.
@@ -214,17 +246,82 @@ Testi di tutta la fase (IT+EN): circa 45 eventi, 40 notizie, 15 comunicati, 20 p
 - **Non provato:** controller vero, touch, voto del direttivo sulla contestazione visto nell’interfaccia (coperto dai test), chiusura arrivata a calendario finito.
 - **Da sapere:** se l’allenatore va via senza una contestazione vinta esce solo il messaggio che c’era già, non una notizia; gli ospiti possono ancora tendere un agguato anche a settore chiuso.
 
+**Blocco 6, cosa c’è**
+- **Dove:** `sim/media/` (testate e tono in `desk.ts`, pagina in `social.ts` e `posts.ts`, `statements.ts`, `crisis.ts`, gruppo guidato da altri in `npc.ts`), numeri in `media.json`, testate in `data/world/outlets.json`, formule nell’intestazione di `schemas/mediaBalance.ts`, 6 eventi in `data/events/media-life.json`. La schermata `news` ora si chiama «Media»: `ui/screens/NewsScreen.tsx` e `ui/screens/media/`, schede Notizie, Social e Comunicati.
+- **Salvataggio v8:** `world.media` è obbligatorio; la migrazione `v7-to-v8.ts` lo crea e dà una testata alle notizie già uscite, senza tono. Test: `tests/mediaSave.test.ts`.
+- **Testate:** 4 locali e 2 nazionali. Solo le notizie sul nostro gruppo hanno un tono (critica, neutra, favorevole), che muove l’immagine pubblica: 0,3 punti le locali, 0,8 le nazionali. Un testo nuovo che nomina una testata va legato a quella in `pins`; un argomento nuovo che parla di noi va in `topics`.
+- **Chi:** post il social media manager, il responsabile comunicazione, il vice capo o il capo; comunicati gli stessi tranne il social media manager. Altrimenti fanno da soli (post dopo 10 giorni di silenzio, comunicati 1–3 giorni dopo il fatto).
+- **Post:** 7 argomenti e 3 toni, uno ogni 6 giorni. **Comunicati:** scontri, sanzioni, limiti alla trasferta, società, crisi, con 3 linee; uno ogni 5 giorni, un fatto si commenta una volta sola e tanti comunicati ravvicinati pesano meno. **Crisi:** può nascere da un post o da un evento, dura 28 giorni o finisce prima con un comunicato.
+- **Follower:** quelli attesi dipendono da grandezza e reputazione del gruppo. Chi ne ha più del previsto pesa di più con post e comunicati, e ha qualche candidato in più a luglio.
+- **Effetti a catena dell’immagine pubblica** (prima contava solo nel reclutamento): severità di polizia e DASPO da +10% (immagine 0) a −30% (immagine 100), e un traguardo per il rapporto con la società da −10 a +30. Neutra a 25, la media di una carriera senza interventi. Le variazioni pesano meno vicino a 0 e a 100.
+- **Misura** (medie a stagione su carriere da 5 stagioni; 40 stagioni per le prime due colonne, 10 per le altre due, quindi più incerte):
+
+| | Prima del blocco | Senza intervenire | Chi dialoga | Linea dura |
+|---|---|---|---|---|
+| Immagine | 26 | 28 | 47 | 13 |
+| Attenzione | 41 | 41 | 40 | 54 |
+| Rapporto con la società | −21 | −20 | +5 | −44 |
+| Rispetto | 70 | 74 | 61 | 85 |
+| Reputazione | 61 | 64 | 66 | 74 |
+| Scontri | 7,7 | 7,6 | 8,7 | 7,1 |
+| DASPO | 5,1 | 4,2 | 2,6 | 4,6 |
+| Giorni in crisi | – | 5 | 7 | 51 |
+| Follower | – | 9.500 | 9.800 | 12.100 |
+
+  «Chi dialoga» e «Linea dura» sono un capo che pubblica appena può (59 post e 21 comunicati a stagione), quindi il caso estremo.
+- **Tempi:** giorno più lento 92 ms, metà dei giorni sotto 4 ms (660 giorni misurati da soli).
+- **Fuori piano:** `activeGroup` e `protagonistLeads` sono passati da `rivals/ties.ts` a `group/queries.ts`, per evitare import circolari. Comportamento invariato.
+- **Salvataggi di prova** in `prove.local/`, Genuense: `blocco6-pagina` (social media manager, 15 ottobre 2026, 3 giorni prima di Genuense–Ellas Verona), `blocco6-capo-comunicati` (capo, 25 gennaio 2027, scontro e multa a cui rispondere), `blocco6-crisi` (responsabile comunicazione, 2 novembre 2026, crisi appena iniziata; la crisi è stata avviata a mano). Tutti gli 11 salvataggi di prova, compresi gli 8 in formato v7, si aprono, giocano due mesi e si risalvano identici. Lo stesso per una partita creata col codice pubblicato (`f4916fb`, formato v7): `pubblicata-f4916fb`, da `pubblicata.measure.ts`.
+- **Schermate** guardate a 1280×720 in italiano e inglese.
+- **Non provato:** controller vero, touch, testo ingrandito.
+- **Da sapere:** le schede di «Media» si cambiano col focus, non con i dorsali (in tutto il gioco non c’è ancora il cambio scheda coi dorsali: M9b). In tutte le finestre di conferma il testo sta attaccato ai pulsanti, perché `FocusRegion` annulla lo spazio di `.dialog`: c’era già prima, da rifinire in M9a.
+
+**Blocco 7, cosa c’è**
+- **Dove:** `sim/law/` (processi in `trials.ts`, `odds.ts`, `verdict.ts`, avvocati in `lawyers.ts`, informatore in `informer.ts`, verifica in `check.ts` e `suspect.ts`, perquisizione in casa in `homeSearch.ts`, comandi in `commands.ts`), numeri in `justice.json`, **tutte le regole nell’intestazione di `schemas/justiceBalance.ts`**, 6 eventi in `data/events/law-justice.json`, `lw-home-search` rifatto. Schermata `ui/screens/JusticeScreen.tsx` e `ui/screens/justice/`: schede Situazione, Processi, Gruppo (l’ultima solo per chi decide).
+- **Salvataggio v9:** `world.law` ha `trials`, `security`, `lastHomeSearch`. La migrazione `v8-to-v9.ts` dà un processo a ogni arresto del protagonista rimasto aperto, in giorni diversi. Test: `tests/justiceSave.test.ts`.
+- **Processi:** nascono da un arresto, da un fermo con denuncia (20%) o da materiale trovato in una perquisizione, per il protagonista e per i membri del nostro gruppo. Indagini (50–120 giorni), poi archiviazione o udienza (60–150 giorni): assoluzione, multa, condanna con DASPO e obbligo di firma di 6–18 mesi in coda a quello già in corso, mai oltre il tetto di `law.json`. **Nessun esito ferma il gioco**, nemmeno senza soldi o fuori dai gruppi. Contano gravità, precedenti, questore, immagine pubblica e avvocato.
+- **Avvocati:** d’ufficio (gratis), di fiducia (400 €), noto penalista (1200 €); si cambia solo in meglio, fino a 7 giorni prima della data. Per sé: cassa legale fino a 400 €, il resto di tasca propria. Per i membri decide il responsabile legale, il vice o il capo (cassa legale, poi cassa del gruppo); un membro lasciato con l’avvocato d’ufficio quando si poteva pagare se la prende. Le prospettive hanno 5 gradi larghi quanto il salto tra due avvocati: chi paga di più vede cosa cambia.
+- **Informatore:** al massimo uno, tra chi ha `informantRisk` alto, più facile se è sotto processo o giù di morale. Porta perquisizioni e polizia. **Il giocatore vede solo i sospetti**, che possono salire anche per coincidenza; nessuna vista contiene il nome. Verifica interna (10 giorni, costa coesione e morale) → un nome, giusto o sbagliato, con indizi forti o deboli → cacciarlo, affrontarlo, usarlo per far sapere quello che si vuole, lasciar perdere. Messaggi uguali per colpevole e innocente finché non esce la verità.
+- **Perquisizioni a casa:** il materiale «a casa» sta dal responsabile materiale (o dal capo). Se è il protagonista si trovano le scorte vere; chi non custodisce niente non rischia niente. Al massimo una ogni 120 giorni.
+- **Misura** (medie a stagione, 24 stagioni per colonna: le differenze piccole sono caso):
+
+| | Prima, senza intervenire | Prima, capo | Senza intervenire | Capo che non paga avvocati | Capo che paga e fa verifiche |
+|---|---|---|---|---|---|
+| Arresti | 1,6 | 1,5 | 1,8 | 1,8 | 2,3 |
+| DASPO | 1,8 | 2,1 | 2,0 | 2,8 | 3,4 |
+| Diffidati in media | 2,0 | 3,2 | 1,9 | 3,0 | 3,8 |
+| Scontri | 7,8 | 8,4 | 8,5 | 8,6 | 8,5 |
+| Attenzione | 39 | 41 | 42 | 44 | 45 |
+| Coesione | 71 | 70 | 72 | 69 | 68 |
+| Cassa del gruppo | 4.870 | 4.470 | 4.180 | 4.760 | 2.830 |
+| Cassa legale | 385 | 380 | 220 | 300 | 190 |
+| Processi aperti | – | – | 3,0 | 2,6 | 3,3 |
+| Archiviati o assolti | – | – | 71% | 49% | 73% |
+| Informatori nati | – | – | 0,3 | 0,25 | 0,3 |
+| Perquisizioni a casa | – | – | 0,1 | 0,5 | 0,6 |
+
+  Misurato prima di due ritocchi piccoli: la prova di `law-witness` da 12 a 10 (testimoniare andava male 20 volte su 21) e l’evento limitato a fermi e arresti.
+- **Tempi:** giorno più lento 123 ms, metà dei giorni sotto 7 ms (1.440 giorni misurati da soli, con tutti i salvataggi di prova).
+- **Equilibrio degli scontri:** `tests/clashBalance.test.ts` guardava una sola carriera e superava la soglia per caso. Misurate 8 carriere (`equilibrio.measure.ts`): a parità di numeri si vince il 57,8% prima del blocco e il 56,5% dopo, nessuna deriva. Il test ora fa la media di 4 carriere, **stessa soglia**.
+- **Fuori piano:** nove testi inglesi mostravano la data grezza («2026-07-01») in Questura, Profilo, Inventario, Home, Inbox e Gruppo: corretti con `{date, day}`.
+- **Salvataggi di prova** in `prove.local/`, Genuense, protagonista Michele Martini: `blocco7-processo` (membro attivo, 19 ottobre 2026, appena arrestato), `blocco7-responsabile-legale` (9 novembre 2026, tre membri da difendere e sospetti forti: l’informatore c’è davvero, è Ferrari), `blocco7-perquisizione` (responsabile materiale, 23 novembre 2026, polizia alla porta con 6 torce in casa). Le situazioni sono state messe a mano. Tutti i 15 salvataggi di prova (formati v7, v8 e v9) si aprono, avanzano (due mesi; otto i `blocco7-*`, fino alle sentenze) e si risalvano identici: `verifica7.measure.ts`.
+- **Schermate** guardate a 1280×720 in italiano e inglese.
+- **Non provato:** controller vero, touch, testo ingrandito. La revisione di `ultras-reviewer` è prevista nel blocco 9 per tutta la fase.
+
 ---
 
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
-Le fasi M7–M9c (28.2 di CLAUDE.md) sono "da iniziare": David ha deciso di completarle (2026-12-24). Ognuna parte **solo** col suo comando (`/fase-m7` …).
+David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7 è in corso (sez. 0.10), M8–M9c da iniziare. Ognuna parte **solo** col suo comando (`/fase-m7` …).
 
 Commit recenti:
 
 | Commit | Contenuto |
 |---|---|
+| `9c5882f` | M7, blocchi 6–7: media e social, processi, avvocati, informatori, perquisizioni a casa (salvataggio v9) |
+| `0b69b83` | M7, blocchi 1–5: valori che tornano alla normalità, tifoserie, gemellaggi, curva, società |
+| `29f0ec9` | Fasi M7–M9c preparate, solo Opus |
 | `1f0bcac` | Pubblicazione su GitHub Pages (`.github/workflows/deploy.yml`) |
 | `3b8d478` | Testi che davano per scontato il giorno della partita |
 | `3099ba3` | Gioca e Simula raggiungibili da ogni schermata nel giorno della partita |
@@ -245,7 +342,7 @@ Commit recenti:
 Verifiche all'ultima chiusura di M6 (prima del solo cambio di autosave): `npm run build` ok, `eslint .` pulito, Vitest 358/358 (43 file), Playwright 12/12.
 Dopo il sistema dei soldi (2026-12-22): typecheck ok, `eslint .` pulito, `npm run build` ok, Vitest 367/367 (44 file), Playwright 12/12. Dopo il blocco di Continua: Vitest 371/371 (45 file), Playwright 12/12.
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato noto: `f4916fb`). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: `29f0ec9`, stesso gioco di `f4916fb`). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
 
 ---
 
@@ -258,15 +355,16 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint .
-npx vitest run       # ~3,5–6 min, tutta la suite (742 test)
+npx vitest run       # ~3,5–6 min, tutta la suite (885 test)
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 47 test, ~2,5 min
+npx playwright test  # 56 test, ~3,5 min
 ```
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**
 - Playwright avvia da solo `npm run build && vite preview` su `127.0.0.1:4173` (`reuseExistingServer: true`). Se la 4173 è occupata o una build fallisce, parte con "exit code 2". Se serve, avvia tu `npx vite preview --host 127.0.0.1 --port 4173 --strictPort` e poi `npx playwright test`; **fermalo a fine lavoro**.
 - Vite ha un lock sul dev server: un secondo `vite` sulla stessa cartella fallisce ("Found another Vite dev process"). Non toccare il server dell'utente (porta 5173) a meno che lo chieda.
-- `python` non è disponibile (alias del Microsoft Store). Usa `node -e` per gli script di servizio.
+- `python` risponde da Git Bash, ma senza librerie (niente PIL): per le immagini usa Edge con Playwright.
+- Un `vite preview` lasciato acceso su un’altra porta blocca Playwright («Found another Vite preview process»). Avviarlo con `node node_modules/vite/bin/vite.js preview …` e fermarlo col suo PID: chiudere il guscio non ferma il figlio.
 - `pkill` non esiste in Git Bash: per fermare processi usa PowerShell (`Stop-Process`), solo quelli che hai avviato tu.
 - Git avvisa "LF will be replaced by CRLF": è solo rumore, non cambiare `core.autocrlf`.
 - Molti file sorgente **non** sono formattati con prettier: non lanciare `prettier --write` su file interi, gonfia il diff.
@@ -409,7 +507,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (ultimo commit di codice: `f4916fb` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `9c5882f` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
