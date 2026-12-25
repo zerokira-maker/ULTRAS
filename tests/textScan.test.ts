@@ -5,6 +5,7 @@
  */
 import i18next from 'i18next';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { executeCommand } from '@/core/commands';
 import { GameEngine } from '@/core/engine';
 import type { TextParams } from '@/core/world';
 import { initI18n, LANGUAGES } from '@/i18n';
@@ -21,6 +22,9 @@ import { addMemberToGroup, removeMemberFromGroup } from '@/sim/group/membership'
 import { protagonistGroupId } from '@/sim/group/queries';
 import { assignDaspo } from '@/sim/law/justice';
 import { getProtagonist } from '@/sim/members/people';
+import { setRivalry } from '@/sim/rivals/relations';
+import { rivalsSystem } from '@/sim/rivals/system';
+import { TIE_FACTORS } from '@/sim/rivals/types';
 import { decidePrescriptions, ensureTripPlan } from '@/sim/trips/plan';
 import { buildGroup } from './m3helpers';
 import { answerPending, dataWith, realData, testContext } from './helpers';
@@ -137,6 +141,45 @@ describe('generated texts render cleanly', () => {
         texts.add('news', n.bodyKey, n.params);
       }
     }
+    expect(broken(texts.all())).toEqual([]);
+  });
+
+  it('the messages of the motions on our twinnings, with every reason of a refusal', () => {
+    const texts = new Texts();
+    const keys = new Set<string>();
+    for (const base of [50, -50])
+      for (const role of ['external-relations-head', 'group-leader'])
+        for (const type of ['proposeTwinning', 'breakTie'])
+          for (const value of [45, 85]) {
+            const data = dataWith((d) => {
+              d.balance.rivals.twinning.answer.base = base;
+              Object.assign(d.balance.rivals.twinning.vote, { twin: base, break: base });
+            });
+            const ctx = testContext(data, 8);
+            const p = getProtagonist(ctx.world);
+            const { group } = buildGroup(ctx, 10);
+            addMemberToGroup(ctx.world, p.id, group.id);
+            assignRole(ctx.world, data, p.id, role, group.id);
+            const clubId = data.world.clubs.clubs.find((c) => c.id !== ctx.world.followedClubId)!.id;
+            setRivalry(ctx.world, data, ctx.world.followedClubId, clubId, value);
+            executeCommand(ctx, { type, clubId });
+            const { motion } = ctx.world.diplomacy ?? {};
+            if (motion) {
+              ctx.setDate(motion.dueOn);
+              rivalsSystem.onDayStart!(ctx);
+            }
+            for (const m of ctx.world.inbox) {
+              keys.add(m.titleKey.replace(/\.title.*$/, ''));
+              const reasons = m.params.reason
+                ? TIE_FACTORS.map((f) => ({ ...m.params, reason: String(m.params.reason).replace(/[a-z]+\)$/, `${f})`) }))
+                : [m.params];
+              for (const params of reasons) {
+                texts.add('inbox', m.titleKey, params);
+                texts.add('inbox', m.bodyKey, params);
+              }
+            }
+          }
+    expect(keys.size).toBe(8);
     expect(broken(texts.all())).toEqual([]);
   });
 

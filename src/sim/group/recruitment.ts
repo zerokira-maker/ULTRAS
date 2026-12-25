@@ -15,6 +15,7 @@
  * candidates later by changing the lean passed here.
  */
 import type { SimContext } from '@/core/system';
+import type { Ideology } from '@/data/schemas/people';
 import { ROLE } from '@/data/schemas/content';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, normal } from '@/sim/football/math';
@@ -30,10 +31,20 @@ export interface RecruitmentReport {
   detailed: number;
 }
 
+/** Ideology of a newcomer around the group line. Sign-equivariant: mirrored groups get mirrored people. */
+export function newcomerIdeology(ctx: SimContext, group: Pick<Group, 'ideology' | 'ideologyPosition'>): Ideology {
+  const { data, rng } = ctx;
+  const icfg = data.balance.ideology.members;
+  const offset = Math.abs(normal(rng, 0, icfg.positionStdev));
+  const extreme = rng.chance(data.balance.group.recruitment.extremeShare);
+  const position = radialStep(group.ideologyPosition, offset, !extreme);
+  const intensity = Math.round(clamp(normal(rng, group.ideology.intensity, icfg.intensityStdev), 0, 100));
+  return { axis: positionAxis(position), intensity };
+}
+
 export function runRecruitment(ctx: SimContext, group: Group): RecruitmentReport {
   const { world, data, rng } = ctx;
   const cfg = data.balance.group.recruitment;
-  const icfg = data.balance.ideology.members;
   const s = group.stats;
   const raw =
     cfg.base +
@@ -45,11 +56,7 @@ export function runRecruitment(ctx: SimContext, group: Group): RecruitmentReport
   const report: RecruitmentReport = { candidates, joined: 0, detailed: 0 };
   const city = clubDef(data, group.clubId).city;
   for (let i = 0; i < candidates; i++) {
-    const offset = Math.abs(normal(rng, 0, icfg.positionStdev));
-    const extreme = rng.chance(cfg.extremeShare);
-    const position = radialStep(group.ideologyPosition, offset, !extreme);
-    const intensity = Math.round(clamp(normal(rng, group.ideology.intensity, icfg.intensityStdev), 0, 100));
-    const ideology = { axis: positionAxis(position), intensity };
+    const ideology = newcomerIdeology(ctx, group);
     if (!rng.chance(1 - cfg.ideologyReject * friction(data, ideology, group))) continue;
     report.joined += 1;
     if (group.memberIds.length >= detailedCap(world, data, group)) {

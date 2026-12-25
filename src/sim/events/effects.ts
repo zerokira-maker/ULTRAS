@@ -17,11 +17,16 @@ import { shiftIdeology } from '@/sim/ideology/shift';
 import { pushNews } from '@/sim/media/news';
 import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
 import { affiliatedGroup, nextMatch, peopleNamed, resolveOpponent, todaysMatch } from './context';
+import { applyClubEffect } from '@/sim/club/eventEffects';
+import { applyCurvaEffect } from '@/sim/curva/eventEffects';
+import { answerMerge } from '@/sim/curva/lifecycle';
+import { answerCommonVote } from '@/sim/curva/table';
 import { openClash } from '@/sim/clashes/open';
 import { addItems, removeItems } from '@/sim/group/inventory';
 import { announcedSplit } from '@/sim/group/split';
 import { assignDaspo } from '@/sim/law/justice';
-import { changeRivalry, strongestRival } from '@/sim/rivals/relations';
+import { answerTieVote } from '@/sim/rivals/diplomacy';
+import { changeRivalry, closestFriend, strongestRival } from '@/sim/rivals/relations';
 import { getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import type { Member } from '@/sim/members/types';
@@ -42,6 +47,13 @@ function target(ctx: SimContext, scope: EffectScope, name?: string): Member | nu
 function effectOpponent(ctx: SimContext, which: 'match' | 'rival' | undefined): string | null {
   if (which === 'rival') return strongestRival(ctx.world, ctx.world.followedClubId);
   return resolveOpponent(ctx.world, ctx.data, 'auto');
+}
+
+/** Fanbase of a rivalry effect: the one the texts named when known, else today's. */
+function rivalryClub(ctx: SimContext, which: 'match' | 'rival' | 'friend' | undefined, scope: EffectScope): string | null {
+  if (which === 'friend') return scope.clubs?.friend ?? closestFriend(ctx.world, ctx.world.followedClubId);
+  if (which === 'rival') return effectOpponent(ctx, which);
+  return scope.clubs?.opponent ?? effectOpponent(ctx, which);
 }
 
 /** Schedules effects to run on date + days (onDayStart of the events system). */
@@ -123,7 +135,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
           titleKey: item.titleKey,
           bodyKey: item.bodyKey,
           params: scope.params,
-          people: peopleNamed(world, scope.actors, scope.params),
+          people: peopleNamed(world, scope),
           important: item.important,
         });
       }
@@ -135,7 +147,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
         titleKey: resolveText(ctx, `${e.key}.title`),
         bodyKey: resolveText(ctx, `${e.key}.body`),
         params: scope.params,
-        people: peopleNamed(world, scope.actors, scope.params),
+        people: peopleNamed(world, scope),
         important: e.important ?? false,
       });
       return;
@@ -227,9 +239,31 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       );
       return;
     case 'rivalry': {
-      const opponent = effectOpponent(ctx, e.opponent);
+      const opponent = rivalryClub(ctx, e.opponent, scope);
       if (opponent) changeRivalry(world, data, world.followedClubId, opponent, e.kind, e.scale ?? 1);
       return;
     }
+    case 'tieVote':
+      answerTieVote(ctx, e.vote);
+      return;
+    case 'curvaRelation':
+    case 'groupRespect':
+    case 'curvaPeople':
+      applyCurvaEffect(world, data, e, scope.groups);
+      return;
+    case 'curvaVote':
+      answerCommonVote(ctx, e.vote);
+      return;
+    case 'clubRelation':
+    case 'clubPressure':
+    case 'clubAgreement':
+    case 'closureChoice':
+    case 'closureAttend':
+    case 'campaignVote':
+      applyClubEffect(ctx, e);
+      return;
+    case 'curvaMerge':
+      answerMerge(ctx, e.accept);
+      return;
   }
 }

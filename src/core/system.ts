@@ -25,7 +25,7 @@ export interface SimEvents {
   'inbox:added': { message: InboxMessage };
   /** A match of any competition was played (sim/football). */
   'football:matchPlayed': { matchId: string; kind: 'league' | 'cup' | 'playoff'; competitionId: string };
-  'football:coachSacked': { clubId: string; oldCoachId: string; newCoachId: string };
+  'football:coachSacked': { clubId: string; oldCoachId: string; newCoachId: string; oldName: string };
   /** Fired after the archive of `season` and the setup of the next one. */
   'football:seasonClosed': { season: number };
   /** A decision event was answered (auto = expired, default choice). */
@@ -54,7 +54,8 @@ export interface SimEvents {
   'group:recruitment': { groupId: string; candidates: number; joined: number; detailed: number };
   'group:split': { fromGroupId: string; toGroupId: string; factionId: string | null };
   'group:founded': { groupId: string; founderId: string; splitFrom: string | null };
-  'group:dissolved': { groupId: string };
+  /** mergedInto: the group did not just end, it joined that one (sim/curva/lifecycle.ts). */
+  'group:dissolved': { groupId: string; mergedInto?: string };
   'curva:hegemonyChanged': { clubId: string; from: string | null; to: string | null };
   /* M5: clashes and law. */
   /** A clash ended (after the loot choice, if any): sim/clashes/consequences.ts finalizeClash. */

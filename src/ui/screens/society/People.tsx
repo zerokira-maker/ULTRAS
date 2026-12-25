@@ -1,0 +1,72 @@
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { ClubAffairsView, ClubPersonView } from '@/sim/club/views';
+import { relationBand, splitStandings } from './logic';
+import styles from '../screens.module.css';
+import cstyles from '../curva/curva.module.css';
+import sstyles from './society.module.css';
+
+function Person({
+  title,
+  person,
+  testId,
+  children,
+}: {
+  title: string;
+  person: ClubPersonView;
+  testId: string;
+  children?: ReactNode;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className={`${styles.panel} ${sstyles.card}`} data-testid={testId}>
+      <h2>{title}</h2>
+      <p>
+        <strong>{person.name}</strong>{' '}
+        <span className={styles.dim}>{t('club.age', { age: person.age })}</span>
+      </p>
+      {person.since && <p className={cstyles.sub}>{t('clubUi.people.since', { date: person.since })}</p>}
+      {children}
+    </div>
+  );
+}
+
+/** Who runs the club, who speaks for it, and how our group stands with it. */
+export function People({ view }: { view: ClubAffairsView }) {
+  const { t } = useTranslation();
+  const { own } = splitStandings(view.groups);
+  const { effects, slo } = view;
+  return (
+    <div className={sstyles.cards}>
+      <Person title={t('society.target.president')} person={view.president} testId="society-president" />
+      <Person title={t('society.target.coach')} person={view.coach} testId="society-coach" />
+      <Person title={t('clubUi.people.slo')} person={slo} testId="society-slo">
+        <p className={cstyles.small}>
+          {t('clubUi.people.openness')}: <strong>{t(`clubUi.people.opennessLevel.${slo.openness}`)}</strong>
+        </p>
+      </Person>
+      <div className={`${styles.panel} ${sstyles.card}`} data-testid="society-relation">
+        <h2>{t('clubUi.relation.title')}</h2>
+        {own ? (
+          <p>
+            <strong>{t(`clubUi.relation.band.${relationBand(own.relation)}`)}</strong> ({own.relation}){' '}
+            <span className={styles.dim}>{own.name}</span>
+          </p>
+        ) : (
+          <p className={styles.dim}>{t('clubUi.relation.noGroup')}</p>
+        )}
+        {effects && (
+          <>
+            <p className={cstyles.small}>
+              {t('clubUi.relation.permits')}:{' '}
+              <strong>{t(`clubUi.relation.permitsLevel.${effects.permits}`)}</strong>
+            </p>
+            <p className={cstyles.small}>
+              {t('clubUi.relation.gate')}: <strong>{t(`clubUi.relation.gateLevel.${effects.gate}`)}</strong>
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

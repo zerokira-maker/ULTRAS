@@ -24,8 +24,12 @@ const data = realData();
 /** Keys whose long text legitimately stays identical in both languages (proper nouns, placeholder-only strings). */
 const IDENTICAL_ALLOWED = new Set<string>(['role.social-media-manager.name', 'groupUi.voteLine']);
 const MIN_LONG = 12;
-/** A text made only of placeholders and punctuation has nothing to translate. */
-const placeholderOnly = (s: string) => s.replace(/\{[^}]*\}/g, '').replace(/[\s\W\d_]+/g, '') === '';
+/** A text made only of placeholders, references to other texts and punctuation has nothing to translate. */
+const placeholderOnly = (s: string) =>
+  s
+    .replace(/\{[^}]*\}/g, '')
+    .replace(/\$t\([^)]*\)/g, '')
+    .replace(/[\s\W\d_]+/g, '') === '';
 
 /** Gender selectors ({x_g, gender(...)}) exist only where the language needs agreement: ignore them. */
 const bindings = (s: string) =>

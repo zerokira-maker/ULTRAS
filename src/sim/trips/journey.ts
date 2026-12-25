@@ -9,8 +9,9 @@
  *
  * Meetings: the road candidates are the host fanbase and the twinned fanbases (weights in
  * balance trips.journey.road): nobody else is on our way. A twinned or friendly fanbase means hospitality
- * (changeRivalry 'favour', respect, morale); anyone else is a clash (openClash). The hazards
- * of a stop call searchCarried with the carried material.
+ * (changeRivalry 'favour', respect, morale), once per fanbase in a trip; anyone else is a clash
+ * (openClash). Hosts who are friends wait for us at the arrival (balance trips.journey.hospitality).
+ * The hazards of a stop call searchCarried with the carried material.
  */
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
@@ -18,6 +19,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ClashPlace } from '@/data/schemas/clashesBalance';
 import { plansToAttend } from '@/sim/career/attendance';
+import { commonTravellers } from '@/sim/curva/common';
 import { openClash } from '@/sim/clashes/open';
 import { clubDef } from '@/sim/football/defs';
 import { lotKey } from '@/core/lots';
@@ -62,13 +64,15 @@ function moraleAll(world: World, group: Group, delta: number): void {
   }
 }
 
-function hospitality(ctx: SimContext, t: TripCtx, clubId: string, place: string): void {
+/** Friends met on the way: they count once per fanbase in a trip. */
+function hospitality(ctx: SimContext, t: TripCtx, clubId: string, place: ClashPlace): void {
+  if (t.travel.hospitality.includes(clubId)) return;
   const { world, data } = ctx;
   const cfg = data.balance.trips.journey.hospitality;
   changeRivalry(world, data, world.followedClubId, clubId, 'favour', cfg.rivalryScale);
   t.group.stats.respect = round1(clamp(t.group.stats.respect + cfg.respect, 0, 100));
   moraleAll(world, t.group, cfg.morale);
-  if (!t.travel.hospitality.includes(clubId)) t.travel.hospitality.push(clubId);
+  t.travel.hospitality.push(clubId);
   pushMessage(ctx, {
     kind: 'info',
     titleKey: `${MSG}.hospitality.title`,
@@ -102,6 +106,11 @@ function whoIsMet(world: World, data: GameData, t: TripCtx, place: ClashPlace, l
   return t.opponentId;
 }
 
+/** Who is on the road: our people and those of the groups that travel with us (sim/curva/common.ts). */
+export function travellers(world: World, data: GameData, t: TripCtx): number {
+  return t.travel.participants + commonTravellers(world, data, t.matchId, t.group.id);
+}
+
 /** A meeting at `place`: hospitality or a clash. Returns true when a clash was opened. */
 function meet(ctx: SimContext, t: TripCtx, place: ClashPlace, leg: string): boolean {
   const { world, data } = ctx;
@@ -121,7 +130,7 @@ function meet(ctx: SimContext, t: TripCtx, place: ClashPlace, leg: string): bool
     groupId: t.group.id,
     ground: stadium ? 'away' : 'neutral',
     matchId: t.matchId,
-    ownNumbers: Math.max(1, Math.round(t.travel.participants * turnout)),
+    ownNumbers: Math.max(1, Math.round(travellers(world, data, t) * turnout)),
     escort: t.travel.prescriptions.escort,
     pezzaPresent: t.group.historicBanner.state === 'held' && t.travel.participants >= cfg.pezzaMinParticipants,
     protagonistPresent: protagonistTravels(world, t.match, t.travel),
@@ -197,6 +206,11 @@ export function outbound(ctx: SimContext, t: TripCtx): void {
   const p = t.travel.prescriptions;
   if ((p.escort || p.mandatoryRoute) && draw(world, t.matchId, 'out', 'march') < clamp(cfg.march * hostility * stadium, 0, 1)) {
     meet(ctx, t, 'march', 'out');
+  }
+  const { type } = getRivalry(world, data, world.followedClubId, t.opponentId);
+  if (type === 'twinned' || type === 'friendly') {
+    if (draw(world, t.matchId, 'out', 'arrival') < cfg.hospitality.arrival[type]) hospitality(ctx, t, t.opponentId, 'prematch');
+    return;
   }
   const arrival = world.flags['mday.gathering.late'] ? 'late' : (world.matchdayPlans[t.matchId]?.arrival ?? 'normal');
   const pre = clamp(cfg.prematch.base * cfg.prematch[arrival] * hostility * stadium, 0, 1);

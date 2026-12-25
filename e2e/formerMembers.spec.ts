@@ -105,6 +105,7 @@ test('a departure names the role, opens the frozen card and offers the seat', as
   await openInbox(page);
   await inboxRows(page).filter({ hasText: title }).click();
   const body = page.getByTestId('message-body');
+  await expect(body).toContainText(`${name} ha deciso di lasciare il gruppo `);
   await expect(body).toContainText('Ruolo che aveva: Tamburino.');
 
   await body.getByRole('link', { name }).click();

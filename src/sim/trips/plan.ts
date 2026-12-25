@@ -19,6 +19,7 @@ import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { clubDistanceKm } from '@/sim/career/attendance';
+import { awayTicket } from '@/sim/club/agreements';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, round1 } from '@/sim/football/math';
 import { findMatch, tierOfClub } from '@/sim/football/state';
@@ -78,9 +79,10 @@ export function guestSeats(world: World, data: GameData, hostId: string): number
   return caps[tierOfClub(world, data, hostId) - 1] ?? caps[caps.length - 1] ?? 0;
 }
 
+/** Of the guest sector: less with a ticket agreement of our group. */
 export function ticketPrice(world: World, data: GameData, hostId: string): number {
   const prices = data.balance.trips.guestSector.ticketPriceByTier;
-  return prices[tierOfClub(world, data, hostId) - 1] ?? prices[prices.length - 1] ?? 0;
+  return awayTicket(world, data, prices[tierOfClub(world, data, hostId) - 1] ?? prices[prices.length - 1] ?? 0);
 }
 
 /** Most people a plan can take: transport, guest sector, group size, residents ban. */

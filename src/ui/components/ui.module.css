@@ -24,6 +24,15 @@
   cursor: default;
 }
 
+/* Blocked but still a stop for the focus, so its reason can be reached. As faded as a disabled
+   button, but the focus ring keeps its full strength. */
+.button.button[aria-disabled='true'] {
+  border-color: var(--border);
+  background: transparent;
+  color: color-mix(in srgb, var(--text) 45%, transparent);
+  cursor: default;
+}
+
 .primary {
   background: var(--accent);
   color: var(--accent-text);

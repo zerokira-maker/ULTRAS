@@ -47,7 +47,8 @@ export function newGroupName(world: World, data: GameData, rng: Rng, clubId: str
     const name = (rng.pick(patterns) as string).replace('{city}', city);
     if (!used.has(name)) return name;
   }
-  return (patterns[0] as string).replace('{city}', city);
+  const base = (rng.pick(patterns) as string).replace('{city}', city);
+  for (let i = 2; ; i++) if (!used.has(`${base} ${i}`)) return `${base} ${i}`;
 }
 
 /** Strongest faction without the leader, if the split conditions hold (no RNG). */

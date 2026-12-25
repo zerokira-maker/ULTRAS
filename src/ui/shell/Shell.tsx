@@ -9,6 +9,7 @@ import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from '../screens/shared';
 import { CareerScreen } from '../screens/CareerScreen';
 import { CurvaScreen } from '../screens/CurvaScreen';
+import { FanbasesScreen } from '../screens/FanbasesScreen';
 import { GroupScreen } from '../screens/GroupScreen';
 import { MembersScreen } from '../screens/MembersScreen';
 import { OrgChartScreen } from '../screens/OrgChartScreen';
@@ -25,6 +26,7 @@ import { MatchdayPlanScreen } from '../screens/MatchdayPlanScreen';
 import { ResultsScreen } from '../screens/ResultsScreen';
 import { SavesScreen } from '../screens/SavesScreen';
 import { SettingsScreen } from '../screens/SettingsScreen';
+import { SocietyScreen } from '../screens/SocietyScreen';
 import { StandingsScreen } from '../screens/StandingsScreen';
 import { TripsScreen } from '../screens/TripsScreen';
 import { InventoryScreen } from '../screens/InventoryScreen';
@@ -42,6 +44,8 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   members: MembersScreen,
   orgchart: OrgChartScreen,
   curva: CurvaScreen,
+  fanbases: FanbasesScreen,
+  society: SocietyScreen,
   news: NewsScreen,
   standings: StandingsScreen,
   results: ResultsScreen,

@@ -1,6 +1,7 @@
 /**
  * Group system (sez. 8.2, 11, 12). Order: football -> members -> GROUP -> curva -> ideology...
- *   onMonthEnd   per active detailed group: factions (monthly, never daily), cohesion,
+ *   onMonthEnd   per active detailed group: drift of the standing (image, club relation,
+ *                respect, reputation: standing.ts), factions (monthly, never daily), cohesion,
  *                split check, monthly fill of levels 1-2 (+ leader) vacancies, empty-group
  *                dissolution; July (balance group.recruitment.month): membership campaign;
  *                split offers expire
@@ -22,6 +23,7 @@ import { dissolveIfEmpty } from './membership';
 import { activeGroups } from './queries';
 import { runRecruitment } from './recruitment';
 import { checkSplit, expireSplitOffer } from './split';
+import { driftStanding } from './standing';
 
 export const groupSystem: SimSystem = {
   id: 'group',
@@ -38,6 +40,7 @@ export const groupSystem: SimSystem = {
     // Snapshot: groups born from a split this month start their cycle next month.
     for (const group of activeGroups(world)) {
       if (dissolveIfEmpty(ctx, group)) continue;
+      driftStanding(world, data, group);
       recomputeFactions(world, data, group);
       updateCohesion(world, data, group);
       checkSplit(ctx, group);

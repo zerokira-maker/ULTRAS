@@ -306,6 +306,20 @@ export const groupBalanceSchema = z.object({
     /** Monthly fill of levels 1-2 vacancies outside the assembly. */
     monthlyFills: z.number().int().min(0),
   }),
+  /**
+   * Monthly drift of the group standing towards normality (sim/group/standing.ts):
+   *   publicImage, clubRelation   value += (target - value) * rate
+   *   respect, reputation         only when value > above: value -= (value - above) * rate
+   * One decimal; a step is never smaller than 0.1, so rounding cannot stop a value on the way
+   * (rate 0 = no drift).
+   */
+  drift: z.object({
+    publicImage: z.object({ target: percentSchema, rate: z.number().min(0).max(1) }),
+    /** Relation of the club with the group, -100..100; a relation never started is left alone. */
+    clubRelation: z.object({ target: z.number().min(-100).max(100), rate: z.number().min(0).max(1) }),
+    respect: z.object({ above: percentSchema, rate: z.number().min(0).max(1) }),
+    reputation: z.object({ above: percentSchema, rate: z.number().min(0).max(1) }),
+  }),
   generation: generationSchema,
   commands: commandsSchema,
   /** sez. 13: hegemony and relations between groups of the same curva (sim/curva). */

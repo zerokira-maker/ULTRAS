@@ -14,7 +14,8 @@
  *   7 big margin    win / defeat by news.bigMargin goals or more -> bigWin / bigLoss
  *   8 goalless      0-0
  *   9 support       not lost, own IT >= supportHigh and ahead of the rival's by supportGap -> supportCarried;
- *                   not won, own IT <= supportLow -> supportFlat
+ *                   not won, own IT <= supportLow -> supportFlat;
+ *                   never with our sector closed
  *  10 plain         win / loss / draw
  * Params: {club} {opponent} {score} (own-rival) {homeScore} {awayScore} {scorer} {minute} {redMinute} (first red card of the followed club, only when present) {competition}.
  */
@@ -74,6 +75,8 @@ export interface MatchFacts {
   ownRed: boolean;
   supportOwn: number;
   supportRival: number;
+  /** Our sector was closed: the result says nothing about the support. */
+  curvaOut?: boolean;
 }
 
 export function chooseMatchNews(f: MatchFacts, cfg: ChronicleBalance['news']): MatchNewsId {
@@ -90,6 +93,7 @@ export function chooseMatchNews(f: MatchFacts, cfg: ChronicleBalance['news']): M
   if (outcome === 'win' && diff >= cfg.bigMargin) return 'bigWin';
   if (outcome === 'loss' && -diff >= cfg.bigMargin) return 'bigLoss';
   if (f.ownGoals === 0 && f.rivalGoals === 0) return 'goalless';
+  if (f.curvaOut) return outcome;
   if (outcome !== 'loss' && f.supportOwn >= cfg.supportHigh && f.supportOwn - f.supportRival >= cfg.supportGap)
     return 'supportCarried';
   if (outcome !== 'win' && f.supportOwn <= cfg.supportLow) return 'supportFlat';
@@ -172,6 +176,7 @@ export function matchNewsFor(
     ownRed,
     supportOwn: report.support[own],
     supportRival: report.support[own === 'home' ? 'away' : 'home'],
+    curvaOut: report.curvaOut !== undefined,
   };
   const id = chooseMatchNews(facts, cfg);
   const scorerName = decisive?.scorerId

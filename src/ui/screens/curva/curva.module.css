@@ -1,0 +1,70 @@
+/* The story runs beside the rest: right leads to it from any row. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* Seven columns: names, trend and ideology take more lines so the table fits at 720p. */
+.wrap.wrap {
+  white-space: normal;
+}
+
+.groups {
+  container-type: inline-size;
+}
+
+/* The change fits on one line, so a group is at most three lines tall. */
+@container (min-width: 56rem) {
+  .trend {
+    min-width: 17.25rem;
+  }
+}
+
+/* Larger text: the buttons go one under the other, or the names of the groups would scroll away. */
+@container (max-width: 56rem) {
+  .actions.actions {
+    white-space: normal;
+  }
+}
+
+.sub {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.item {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.text {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.action {
+  min-width: 9rem;
+}
+
+/* The names of the decisions are written to stay inside a sentence too. */
+.name {
+  display: block;
+}
+
+.name::first-letter {
+  text-transform: uppercase;
+}

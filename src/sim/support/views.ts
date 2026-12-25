@@ -14,7 +14,9 @@ import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
 import { memberLevel } from '@/sim/career/roles';
 import { fullName } from '@/sim/members/people';
-import { computeSupportIndex, supportTermsFor, baseSupportTerms } from './index';
+import { prepDays } from '@/sim/club/agreements';
+import { sectorClosed } from '@/sim/club/sector';
+import { computeSupportIndex, supportIndexForMatch, supportTermsFor, baseSupportTerms } from './index';
 import { bannerRiskHint } from './banners';
 import { chantDef, knowledgeOf } from './chants';
 import { choreographyOdds, readyBy } from './choreography';
@@ -94,7 +96,7 @@ export interface MatchdayPlanView {
   matches: PlanMatchRef[];
   match: PlanMatchRef | null;
   /** Why the plan cannot be edited, null = editable. */
-  lockedReason: 'locked' | 'noGroup' | 'tooFar' | null;
+  lockedReason: 'locked' | 'sectorClosed' | 'noGroup' | 'tooFar' | null;
   /** Which parts the protagonist may edit (balance matchday.access). */
   access: Record<PlanPart, boolean>;
   plan: {
@@ -171,15 +173,18 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     arrival: 'normal' as Arrival,
     carried: {} as Record<string, number>,
   };
+  const closed = target !== undefined && sectorClosed(world, target);
   const lockedReason: MatchdayPlanView['lockedReason'] = !target
     ? 'tooFar'
-    : isPlanLocked(ctx, target.id)
-      ? 'locked'
-      : !group
-        ? 'noGroup'
-        : daysBetween(world.date, target.date) > cfg.plan.horizonDays
-          ? 'tooFar'
-          : null;
+    : closed
+      ? 'sectorClosed'
+      : isPlanLocked(ctx, target.id)
+        ? 'locked'
+        : !group
+          ? 'noGroup'
+          : daysBetween(world.date, target.date) > cfg.plan.horizonDays
+            ? 'tooFar'
+            : null;
 
   const side = target ? followedSideOf(world, target) : 'home';
   const base = target ? baseSupportTerms(world, data, target, side) : null;
@@ -201,13 +206,14 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
       // Preparation counts from today for a choreography not chosen yet.
       const asChosen = probe.choreographyId === def.id ? probe : { ...probe, choreographySetOn: world.date };
       const o = choreographyOdds(world, data, target, asChosen, def, present);
+      const days = prepDays(world, data, def.prepDays);
       choreographies.push({
         id: def.id,
         kind: def.kind,
-        cost: def.cost,
+        cost: o.cost,
         people: def.people,
-        prepDays: def.prepDays,
-        readyBy: readyBy(def, target.date),
+        prepDays: days,
+        readyBy: readyBy(days, target.date),
         authorization: def.authorization,
         illegal: def.illegal,
         materials: def.materials,
@@ -245,7 +251,11 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
   let it = { base: 0, planned: 0 };
-  if (target) {
+  if (target && closed) {
+    // Nothing in the plan reaches the stand: the choice of the curva alone counts.
+    const value = supportIndexForMatch(world, data, target)[side];
+    it = { base: value, planned: value };
+  } else if (target) {
     const sup = data.balance.support;
     const planned = supportTermsFor(world, data, target, side);
     it = {
@@ -321,6 +331,8 @@ export interface CurvaPanelView {
   available: boolean;
   /** Protagonist level too low (balance matchday.access.panel). */
   forbidden: boolean;
+  /** M7: the sector is closed, the curva is not there to do anything. */
+  closed: boolean;
   side: 'home' | 'away';
   energy: number;
   level: number;
@@ -349,6 +361,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     return {
       available: false,
       forbidden,
+      closed: s?.curvaOut !== undefined,
       side: 'home',
       energy: 0,
       level: 0,
@@ -396,6 +409,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
   return {
     available: true,
     forbidden,
+    closed: false,
     side: p.side,
     energy: Math.round(own.energy),
     level: Math.round(own.level),

@@ -9,6 +9,8 @@
  * Generation (Sonnet, M3): sim/curva/generate.ts creates the followed curva (2-6
  * detailed groups) and the aggregate fanbases of the other clubs.
  */
+import type { GameDate } from '@/core/date';
+import type { CommonKind } from '@/data/schemas/curvaBalance';
 import type { Ideology } from '@/data/schemas/people';
 import type { GroupStats } from '@/sim/group/types';
 
@@ -39,6 +41,8 @@ export interface CurvaRelation {
   type: CurvaRelationType;
   /** Bitterness left by a split: lowers the monthly target until it fades. */
   grudge?: number;
+  /** What the two groups did together (balance curva.bond): raises the monthly target until it fades. */
+  bond?: number;
 }
 
 export interface Fanbase {
@@ -61,3 +65,96 @@ export interface Fanbase {
     ideologyPosition: number;
   };
 }
+
+/* ------------------------------------------------ life of the followed curva (M7) */
+
+export const PHASE_KINDS = ['rise', 'steady', 'fall'] as const;
+export type PhaseKind = (typeof PHASE_KINDS)[number];
+
+/** Why a group rises or falls, read from the facts. Labels: curva.cause.<cause>. */
+export const RISE_CAUSES = ['captain', 'youth', 'unity'] as const;
+export const FALL_CAUSES = ['weakLeader', 'aging', 'quarrels'] as const;
+export type PhaseCause = (typeof RISE_CAUSES)[number] | (typeof FALL_CAUSES)[number];
+
+/** Phase an NPC group of the followed curva is going through (balance curva.phases). */
+export interface CurvaPhase {
+  kind: PhaseKind;
+  /** null: steady. */
+  cause: PhaseCause | null;
+  since: GameDate;
+  until: GameDate;
+}
+
+/** Respect and size of a group at a month end. */
+export interface CurvaPoint {
+  date: GameDate;
+  respect: number;
+  size: number;
+}
+
+/** Story of the curva, shown in its screen. Labels: curva.episode.<kind>. */
+export const CURVA_EPISODES = [
+  'hegemony',
+  'born',
+  'split',
+  'merged',
+  'dissolved',
+  'common',
+  'commonRejected',
+  'mediated',
+  'mediationFailed',
+] as const;
+export type CurvaEpisodeKind = (typeof CURVA_EPISODES)[number];
+
+export interface CurvaEpisode {
+  date: GameDate;
+  kind: CurvaEpisodeKind;
+  /** Names as they were that day: a group may not exist any more. */
+  group: string;
+  other?: string;
+  /** common, commonRejected. */
+  common?: CommonKind;
+}
+
+/** Decision of the whole curva for one match (balance curva.common). */
+export interface CommonDecision {
+  matchId: ID;
+  kind: CommonKind;
+  /** Group that proposed it. */
+  groupId: ID;
+  /** Member who proposed it. */
+  proposerId: ID;
+  /** 'vote': waiting for the protagonist's ballot, until dueOn. */
+  stage: 'vote' | 'approved' | 'rejected';
+  dueOn: GameDate;
+  /** Groups that take part, the proposer's included. Empty until approved. */
+  joined: ID[];
+  /** Its consequences after the match were applied. */
+  settled: boolean;
+}
+
+/** world.curva. */
+export interface CurvaState {
+  /** Group -> phase: the NPC groups of the followed curva. */
+  phases: Record<ID, CurvaPhase>;
+  /** Group -> month ends, newest last (balance curva.keep.points). */
+  points: Record<ID, CurvaPoint[]>;
+  /** Newest last (balance curva.keep.episodes). */
+  story: CurvaEpisode[];
+  common: CommonDecision | null;
+  /** No new common decision of ours before this day. */
+  nextCommonOn: GameDate | null;
+  /** No new mediation before this day. */
+  nextMediationOn: GameDate | null;
+  /** pairKey -> no mediation between them before this day. */
+  restUntil: Record<string, GameDate>;
+  /** A small group asks to merge with the protagonist's: his answer as leader is due by dueOn. */
+  mergeOffer: { groupId: ID; dueOn: GameDate } | null;
+}
+
+/** What the protagonist is in the curva: his word weighs differently (sez. 9.1, 13). */
+export const CURVA_VOICES = ['capo', 'spokesperson', 'hegemon'] as const;
+export type CurvaVoice = (typeof CURVA_VOICES)[number];
+
+/** Shown odds: never the numbers (sez. 24). */
+export type CurvaMood = 'low' | 'medium' | 'high';

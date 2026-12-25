@@ -1,0 +1,64 @@
+import type { Ref } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { FanbasePairView } from '@/sim/rivals/views';
+import { formatDate } from '../../format';
+import { ClubLink } from '../football/common';
+import { useLanguage } from '../shared';
+import { Diplomacy } from './Diplomacy';
+import { signedDelta } from './logic';
+import { pairName } from './PairTable';
+import styles from '../screens.module.css';
+import fstyles from './fanbases.module.css';
+
+/** The two clubs, how they get on now and what happened between them, newest first. */
+export function PairCard({
+  pair,
+  cardRef,
+  onAct,
+}: {
+  pair: FanbasePairView;
+  cardRef: Ref<HTMLElement>;
+  /** An action on this pair is about to be confirmed. */
+  onAct: () => void;
+}) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  return (
+    <article
+      ref={cardRef}
+      className={styles.panel}
+      aria-label={pairName(pair)}
+      aria-live="polite"
+      data-testid="fanbase-card"
+    >
+      <div>
+        <ClubLink club={pair.a.club} />
+        <ClubLink club={pair.b.club} />
+      </div>
+      <p>
+        <strong>{t(`rivalry.type.${pair.type}`)}</strong> ({pair.value})
+      </p>
+      <Diplomacy pair={pair} onAct={onAct} />
+      <h2>{t('fanbasesUi.historyTitle')}</h2>
+      {pair.history.length === 0 ? (
+        <p className={styles.dim}>{t('fanbasesUi.noEpisodes')}</p>
+      ) : (
+        <ul className={styles.list} data-testid="fanbase-history">
+          {pair.history.map((h, i) => (
+            <li key={pair.history.length - i} className={fstyles.item}>
+              {t(`rivalry.event.${h.kind}`)} ({signedDelta(h.delta)})
+              <span className={fstyles.sub}>
+                {formatDate(h.date, language, false)}
+                {h.change &&
+                  ` · ${t('fanbasesUi.change', {
+                    from: t(`rivalry.type.${h.change.from}`),
+                    to: t(`rivalry.type.${h.change.to}`),
+                  })}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}

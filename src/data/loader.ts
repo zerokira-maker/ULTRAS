@@ -194,6 +194,8 @@ export function loadGameData(raw: RawGameData): GameData {
     clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),
     rivals: check('balance/rivals.json', balanceShape.rivals, raw.balance.rivals, issues),
+    curva: check('balance/curva.json', balanceShape.curva, raw.balance.curva, issues),
+    club: check('balance/club.json', balanceShape.club, raw.balance.club, issues),
     trips: check('balance/trips.json', balanceShape.trips, raw.balance.trips, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);

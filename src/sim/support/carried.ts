@@ -18,6 +18,7 @@ import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { sectorClosed } from '@/sim/club/sector';
 import { findMatch } from '@/sim/football/state';
 import { lotKey } from '@/core/lots';
 import { lot } from '@/sim/football/math';
@@ -25,7 +26,7 @@ import { findItem, hasUse, removeItems } from '@/sim/group/inventory';
 import type { Group, Item } from '@/sim/group/types';
 import { strictChecks } from '@/sim/law/heat';
 import { daysBetween, isFollowedClub, planOf, plannerGroup } from './planBase';
-import { canEditPart, isPlanLocked } from './plan';
+import { canEditPart, isPlanLocked, SECTOR_CLOSED } from './plan';
 import type { CarriedOutcome, MatchdayPlan, PanelItem, PanelState } from './types';
 
 const ERR = ['error', 'matchday'].join('.');
@@ -121,6 +122,7 @@ export function setCarried(ctx: SimContext, matchId: string, carried: Record<str
   if (!loc) return fail('plan.notFound');
   if (!isFollowedClub(world, loc.match)) return fail('plan.notFollowed');
   if (loc.match.result !== null) return fail('plan.alreadyPlayed');
+  if (sectorClosed(world, loc.match)) return { ok: false, errorKey: SECTOR_CLOSED };
   if (isPlanLocked(ctx, matchId)) return fail('plan.locked');
   if (daysBetween(world.date, loc.match.date) > data.balance.matchday.plan.horizonDays) return fail('plan.tooFar');
   const group = plannerGroup(world);

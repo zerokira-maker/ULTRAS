@@ -3,7 +3,8 @@
  * in the discriminated union below plus a handler in COMMAND_HANDLERS.
  * Domain commands live in their sim module and are spread in here
  * (sim/career/commands.ts, sim/group/commands.ts, sim/events/commands.ts, sim/football/live.ts,
- * sim/support/commands.ts).
+ * sim/support/commands.ts, sim/rivals/commands.ts, sim/curva/commands.ts,
+ * sim/club/commands.ts).
  *
  * To add a command (any phase):
  * 1. define its schema (in the sim module that owns it, or here) and add it to commandSchema
@@ -21,6 +22,9 @@ import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/comm
 import { FOOTBALL_COMMAND_HANDLERS, FOOTBALL_COMMAND_SCHEMAS } from '@/sim/football/live';
 import { SUPPORT_COMMAND_HANDLERS, SUPPORT_COMMAND_SCHEMAS } from '@/sim/support/commands';
 import { INVENTORY_COMMAND_HANDLERS, INVENTORY_COMMAND_SCHEMAS } from '@/sim/group/inventoryCommands';
+import { RIVALS_COMMAND_HANDLERS, RIVALS_COMMAND_SCHEMAS } from '@/sim/rivals/commands';
+import { CURVA_COMMAND_HANDLERS, CURVA_COMMAND_SCHEMAS } from '@/sim/curva/commands';
+import { CLUB_COMMAND_HANDLERS, CLUB_COMMAND_SCHEMAS } from '@/sim/club/commands';
 import { TRIPS_COMMAND_HANDLERS, TRIPS_COMMAND_SCHEMAS } from '@/sim/trips/plan';
 
 export const markMessageReadSchema = z.object({
@@ -46,6 +50,9 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...SUPPORT_COMMAND_SCHEMAS,
   ...INVENTORY_COMMAND_SCHEMAS,
   ...TRIPS_COMMAND_SCHEMAS,
+  ...RIVALS_COMMAND_SCHEMAS,
+  ...CURVA_COMMAND_SCHEMAS,
+  ...CLUB_COMMAND_SCHEMAS,
 ]);
 
 export type Command = z.infer<typeof commandSchema>;
@@ -83,6 +90,9 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...SUPPORT_COMMAND_HANDLERS,
   ...INVENTORY_COMMAND_HANDLERS,
   ...TRIPS_COMMAND_HANDLERS,
+  ...RIVALS_COMMAND_HANDLERS,
+  ...CURVA_COMMAND_HANDLERS,
+  ...CLUB_COMMAND_HANDLERS,
 };
 
 /** Validates an untrusted command and runs it. */

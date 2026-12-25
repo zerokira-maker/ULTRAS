@@ -9,6 +9,7 @@ import {
   FALLBACK_KEY,
   buildChronicle,
   chronicleFamilies,
+  closedFamilyKeys,
   pickVariantKey,
   unit,
   type ChronicleContext,
@@ -69,7 +70,7 @@ describe('chronicle text coverage', () => {
     it(`${lang}: every family exists with at least one variant and resolvable keys`, () => {
       const cat = catalogs[lang];
       const missing: string[] = [];
-      for (const family of chronicleFamilies()) {
+      for (const family of [...chronicleFamilies(), ...closedFamilyKeys(data.balance.chronicle)]) {
         const n = cat.variants[family] ?? 0;
         if (n === 0 && cat.known[family] !== 1) missing.push(family);
         for (let i = 1; i <= n; i++) if (cat.known[`${family}.v${i}`] !== 1) missing.push(`${family}.v${i}`);

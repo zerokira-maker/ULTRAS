@@ -31,7 +31,9 @@ import type { MatchdayPlan } from '@/sim/support/types';
 import type { NewsItem } from '@/sim/media/news';
 import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
-import type { Rivalry } from '@/sim/rivals/types';
+import type { DiplomacyState, Rivalry } from '@/sim/rivals/types';
+import type { ClubAffairs } from '@/sim/club/types';
+import type { CurvaState } from '@/sim/curva/types';
 import { seedRivalries } from '@/sim/rivals/relations';
 import { emptyClashesState, type ClashesState } from '@/sim/clashes/types';
 import { emptyLawState, type LawState } from '@/sim/law/types';
@@ -155,6 +157,12 @@ export interface World {
   chantKnowledge: Record<ID, number>;
   /** Sparse fanbase relations: pairKey(clubA, clubB) -> rivalry (sim/rivals). Missing = baseline. */
   rivalries: Record<string, Rivalry>;
+  /** Motions on our twinnings (sim/rivals/diplomacy.ts). Absent: none yet, or an older save. */
+  diplomacy?: DiplomacyState;
+  /** Life of the followed curva and its common decisions (sim/curva). Absent: older save, filled at the first month end. */
+  curva?: CurvaState;
+  /** Our dealings with the followed club (sim/club). Absent: older save or first day, filled at the first day start. */
+  clubAffairs?: ClubAffairs;
   /** Pending clash decisions and recent clashes (sim/clashes). */
   clashes: ClashesState;
   /** Questore, searches, convocations (sim/law). */

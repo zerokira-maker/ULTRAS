@@ -114,8 +114,12 @@ export const ROLE = {
   curvaFan: 'curva-fan',
   sympathizer: 'sympathizer',
   cardHolder: 'card-holder',
+  externalRelationsHead: 'external-relations-head',
+  institutionalRelationsHead: 'institutional-relations-head',
   boardMember: 'board-member',
   viceLeader: 'vice-leader',
   groupLeader: 'group-leader',
+  curvaSpokesperson: 'curva-spokesperson',
+  capoUltras: 'capo-ultras',
 } as const;
 export const REQUIRED_ROLE_IDS: readonly string[] = Object.values(ROLE);

@@ -3,11 +3,12 @@
  *
  * Odds (balance matchday.choreography), for a choreography def D and a match:
  *   staff      = min(1, expected present / D.people)
- *   readiness  = min(1, days since chosen / D.prepDays)
- *   materials  = min(1, group treasury / D.cost)
+ *   readiness  = min(1, days since chosen / D.prepDays); prepDays and cost less with a storage agreement
+ *   cost       = D.cost, or our share of it when the whole curva prepares it (sim/curva/common.ts)
+ *   materials  = min(1, group treasury / cost)
  *   pBase      = clamp(baseSuccess + staffW (staff-1) + prepW (readiness-1) + matW (materials-1)
- *                      - weatherW * sensitivity * severity, 0, maxSuccess)
- *   pAuth      = club approval (relation) * questura approval (group heat); denied = failed
+ *                      - weatherW * sensitivity * severity + common decision, 0, maxSuccess)
+ *   pAuth      = club approval (relation, or an agreement) * questura approval (group heat); denied = failed
  *   pStopped   = illegalConfiscation for illegal choreographies (gate)
  *   pSuccess   = pAuth (1 - pStopped) pBase;  partial = partialBand * rest of what is authorised and not stopped
  *   quality    = D.quality (1 - lossStaff (1-staff)) (1 - lossPrep (1-readiness))
@@ -16,10 +17,13 @@
  * resolveOutcome() draws the result with pure deterministic lots (no RNG state),
  * previewStrength() is the expectation (UI and pre-seal IT).
  */
+import { clubAuthorizes, materialCost, prepDays } from '@/sim/club/agreements';
+import { commonChoreography } from '@/sim/curva/common';
 import { clamp, lot } from '@/sim/football/math';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ChoreographyDef } from '@/data/schemas/matchday';
+import type { MatchdayBalance } from '@/data/schemas/matchdayBalance';
 import type { Match } from '@/sim/football/types';
 import { addDays } from '@/core/date';
 import { clubRelation, daysBetween, plannerGroup, weatherSeverity } from './planBase';
@@ -29,11 +33,20 @@ export function choreographyDef(data: GameData, id: string): ChoreographyDef | u
   return data.content.choreographies.choreographies.find((c) => c.id === id);
 }
 
+/** Chance that the club authorizes a choreography. */
+export function clubApproval(cfg: MatchdayBalance['choreography']['authorization'], relation: number): number {
+  return clamp(cfg.clubBase + relation * cfg.clubPerRelation, cfg.min, 1);
+}
+
 export interface ChoreographyOdds {
   staff: number;
   readiness: number;
   materials: number;
   weather: number;
+  /** Euro our group pays. */
+  cost: number;
+  /** Chance of success once authorised and not stopped. */
+  pBase: number;
   pAuthorized: number;
   pStopped: number;
   pSuccess: number;
@@ -57,12 +70,15 @@ export function choreographyOdds(
   const c = data.balance.matchday.choreography;
   const group = plannerGroup(world);
   const staff = Math.min(1, present / def.people);
+  const days = prepDays(world, data, def.prepDays);
   const readiness =
-    def.prepDays === 0 || plan.choreographySetOn === null
+    days === 0 || plan.choreographySetOn === null
       ? 1
-      : Math.min(1, Math.max(0, daysBetween(plan.choreographySetOn, match.date)) / def.prepDays);
+      : Math.min(1, Math.max(0, daysBetween(plan.choreographySetOn, match.date)) / days);
   const treasury = group?.treasury ?? 0;
-  const materials = def.cost > 0 ? Math.min(1, Math.max(0, treasury) / def.cost) : 1;
+  const together = commonChoreography(world, data, match.id, group);
+  const cost = Math.round(materialCost(world, data, def.cost) * together.cost);
+  const materials = cost > 0 ? Math.min(1, Math.max(0, treasury) / cost) : 1;
   const sev = weatherSeverity();
   const weather = def.weatherSensitivity.wind * sev.wind + def.weatherSensitivity.rain * sev.rain;
   const pBase = clamp(
@@ -70,7 +86,8 @@ export function choreographyOdds(
       c.staffWeight * (staff - 1) +
       c.prepWeight * (readiness - 1) +
       c.materialsWeight * (materials - 1) -
-      c.weatherWeight * weather,
+      c.weatherWeight * weather +
+      together.success,
     0,
     c.maxSuccess,
   );
@@ -78,8 +95,8 @@ export function choreographyOdds(
   const relation = group ? clubRelation(world, group.id) : 0;
   const heat = group?.stats.heat ?? 0;
   const clubOk =
-    def.authorization === 'club' || def.authorization === 'both'
-      ? clamp(a.clubBase + relation * a.clubPerRelation, a.min, 1)
+    (def.authorization === 'club' || def.authorization === 'both') && !clubAuthorizes(world)
+      ? clubApproval(a, relation)
       : 1;
   const questuraOk =
     def.authorization === 'questura' || def.authorization === 'both'
@@ -94,7 +111,7 @@ export function choreographyOdds(
   const quality = def.quality * (1 - c.lossFromStaff * (1 - staff)) * (1 - c.lossFromPrep * (1 - readiness));
   const expected = quality * (pSuccess * c.resultFactor.success + pPartial * c.resultFactor.partial);
   const hint = pFailed >= c.hintHigh ? 'high' : pFailed >= c.hintMedium ? 'medium' : 'low';
-  return { staff, readiness, materials, weather, pAuthorized, pStopped, pSuccess, pPartial, pFailed, quality, expected, hint };
+  return { staff, readiness, materials, weather, cost, pBase, pAuthorized, pStopped, pSuccess, pPartial, pFailed, quality, expected, hint };
 }
 
 /** Main reason a failed choreography went wrong (the weakest factor). */
@@ -133,21 +150,12 @@ export function resolveOutcome(
     cause = 'confiscated';
   } else {
     const u = lot(...key, 'result');
-    const base = clamp(
-      c.baseSuccess +
-        c.staffWeight * (o.staff - 1) +
-        c.prepWeight * (o.readiness - 1) +
-        c.materialsWeight * (o.materials - 1) -
-        c.weatherWeight * o.weather,
-      0,
-      c.maxSuccess,
-    );
-    if (u < base) result = 'success';
-    else if (u < base + (1 - base) * c.partialBand) result = 'partial';
+    if (u < o.pBase) result = 'success';
+    else if (u < o.pBase + (1 - o.pBase) * c.partialBand) result = 'partial';
     else result = 'failed';
     if (result !== 'success') cause = failureCause(o);
   }
-  const paid = cause === 'denied' ? 0 : Math.min(Math.max(0, group?.treasury ?? 0), def.cost);
+  const paid = cause === 'denied' ? 0 : Math.min(Math.max(0, group?.treasury ?? 0), o.cost);
   return { id: def.id, result, cause, strength: o.quality * c.resultFactor[result], paid };
 }
 
@@ -172,6 +180,6 @@ export function choreographyTerm(
 }
 
 /** Last day the choreography can still be chosen to be fully prepared (UI hint). */
-export function readyBy(def: ChoreographyDef, matchDate: string): string {
-  return addDays(matchDate, -def.prepDays);
+export function readyBy(days: number, matchDate: string): string {
+  return addDays(matchDate, -days);
 }

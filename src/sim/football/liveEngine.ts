@@ -24,6 +24,7 @@ import { Rng } from '@/core/rng';
 import type { FootballBalance, Position } from '@/data/schemas/footballBalance';
 import type { SupportBalance } from '@/data/schemas/supportBalance';
 import type { MatchdayBalance } from '@/data/schemas/matchdayBalance';
+import type { ClosureChoice } from '@/sim/club/types';
 import { curvaGoal, curvaMinute, crowdShift, initCurva } from '@/sim/support/barometer';
 import { initPanel, panelMinute } from '@/sim/support/panel';
 import type { PanelSetup } from '@/sim/support/types';
@@ -73,6 +74,8 @@ export interface LiveMatchSetup {
   detailed: boolean;
   /** Curva panel of the followed side (M4b); detailed matches only, null = none. */
   panel?: PanelSetup | null;
+  /** Our sector is closed: where the curva is (sim/club/sector.ts). */
+  curvaOut?: ClosureChoice;
   /** matchSeed(world.seed, matchId). */
   seed: number;
   home: LiveSideSetup;
@@ -159,6 +162,7 @@ export function createLiveMatch(cfg: EngineConfig, setup: LiveMatchSetup): LiveM
     trace: [],
     result: null,
   };
+  if (setup.curvaOut) state.curvaOut = setup.curvaOut;
   if (setup.detailed && setup.panel) state.panel = initPanel(cfg.matchday, setup.seed, setup.panel);
   return state;
 }

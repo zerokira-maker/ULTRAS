@@ -3,19 +3,21 @@
  * tension, open conflict. Stored in Fanbase.groupRelations (pairKey -> value/type).
  *
  * Monthly (updateCurvaRelations, balance group.curva.relations):
- *   target = base - ideology * distance/4 * Ia*Ib/10^4 * 100 - rivalry * closeness - grudge
+ *   target = base - ideology * distance/4 * Ia*Ib/10^4 * 100 - rivalry * closeness - grudge + bond
  *   closeness = max(0, 1 - |respectA - respectB| / cfg.closenessRange) * min(respectA, respectB) / 100
  *   value += (target - value) * rate
  * Symmetric in ideology (distance and intensities only). Events and the leader's
  * diplomacy (Sonnet, later phases) move values with changeCurvaRelation().
- * The grudge of a split (setSplitRivalry) fades every month (afterSplit.grudgeDecay).
+ * The grudge of a split (setSplitRivalry) fades every month (afterSplit.grudgeDecay), and so does
+ * the bond of what two groups did together (changeLasting, balance curva.bond). Pairs of groups that
+ * no longer exist are dropped.
  */
 import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { clamp, round1 } from '@/sim/football/math';
 import { ideologyDistance, MAX_DISTANCE } from '@/sim/ideology/math';
-import { pairKey } from '@/sim/members/relations';
+import { pairIds, pairKey } from '@/sim/members/relations';
 import { curvaGroups } from './queries';
 import type { CurvaRelation, CurvaRelationType } from './types';
 
@@ -44,8 +46,32 @@ export function setCurvaRelation(
   if (!fb || a === b) return;
   const v = round1(clamp(value, -100, 100));
   const key = pairKey(a, b);
-  const grudge = fb.groupRelations[key]?.grudge;
-  fb.groupRelations[key] = { value: v, type: curvaRelationType(data, v), ...(grudge ? { grudge } : {}) };
+  const { grudge, bond } = fb.groupRelations[key] ?? {};
+  fb.groupRelations[key] = {
+    value: v,
+    type: curvaRelationType(data, v),
+    ...(grudge ? { grudge } : {}),
+    ...(bond ? { bond } : {}),
+  };
+}
+
+function setLasting(rel: CurvaRelation, key: 'grudge' | 'bond', value: number): void {
+  if (value > 0) rel[key] = round1(value);
+  else delete rel[key];
+}
+
+/** What two groups do together (balance curva.bond) or hold against each other. */
+export function changeLasting(
+  world: World,
+  data: GameData,
+  a: string,
+  b: string,
+  delta: { bond?: number; grudge?: number },
+): void {
+  const rel = getCurvaRelation(world, world.followedClubId, a, b);
+  if (!rel) return;
+  if (delta.bond) setLasting(rel, 'bond', Math.min(data.balance.curva.bond.max, (rel.bond ?? 0) + delta.bond));
+  if (delta.grudge) setLasting(rel, 'grudge', (rel.grudge ?? 0) + delta.grudge);
 }
 
 /** First relation between a group and the one born from its split: usually a lasting rivalry. */
@@ -80,6 +106,9 @@ export function changeCurvaRelation(
 export function updateCurvaRelations(world: World, data: GameData, clubId: string): void {
   const cfg = data.balance.group.curva.relations;
   const groups = curvaGroups(world, clubId);
+  const active = new Set(groups.map((g) => g.id));
+  const relations = world.fanbases[clubId]?.groupRelations ?? {};
+  for (const key of Object.keys(relations)) if (!pairIds(key).every((id) => active.has(id))) delete relations[key];
   for (let i = 0; i < groups.length; i++) {
     for (let j = i + 1; j < groups.length; j++) {
       const a = groups[i]!;
@@ -89,18 +118,16 @@ export function updateCurvaRelations(world: World, data: GameData, clubId: strin
         ((a.ideology.intensity * b.ideology.intensity) / 10_000) *
         100;
       const closeness =
-        Math.max(0, 1 - Math.abs(a.respect - b.respect) / 30) * (Math.min(a.respect, b.respect) / 100);
+        Math.max(0, 1 - Math.abs(a.respect - b.respect) / cfg.closenessRange) * (Math.min(a.respect, b.respect) / 100);
       const before = getCurvaRelation(world, clubId, a.id, b.id);
       const grudge = before?.grudge ?? 0;
-      const target = cfg.base - ideology - cfg.rivalry * closeness - grudge;
+      const bond = before?.bond ?? 0;
+      const target = cfg.base - ideology - cfg.rivalry * closeness - grudge + bond;
       const cur = before?.value ?? cfg.base;
       setCurvaRelation(world, data, clubId, a.id, b.id, cur + (target - cur) * cfg.rate);
       const after = getCurvaRelation(world, clubId, a.id, b.id);
-      if (after && grudge > 0) {
-        const left = round1(grudge - cfg.afterSplit.grudgeDecay);
-        if (left > 0) after.grudge = left;
-        else delete after.grudge;
-      }
+      if (after && grudge > 0) setLasting(after, 'grudge', round1(grudge - cfg.afterSplit.grudgeDecay));
+      if (after && bond > 0) setLasting(after, 'bond', round1(bond - data.balance.curva.bond.decay));
     }
   }
 }

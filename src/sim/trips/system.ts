@@ -19,9 +19,10 @@ import { clamp, lot, round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { groupSize } from '@/sim/clashes/power';
 import { moveCash } from '@/sim/economy/ledger';
+import { commonFor, partnersOf } from '@/sim/curva/common';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { plannerGroup } from '@/sim/support/planBase';
-import { homeward, outbound, type TripCtx } from './journey';
+import { homeward, outbound, travellers, type TripCtx } from './journey';
 import { awayFixture, decidePrescriptions, ensureTripPlan, quote, upcomingAway } from './plan';
 import type { TripRecord } from './types';
 import { visitorsAmbush } from './visitors';
@@ -86,7 +87,7 @@ function depart(ctx: SimContext, matchId: string): void {
     bodyKey: `${MSG}.departed.body`,
     params: {
       opponent: clubDef(data, t.opponentId).name,
-      participants: t.travel.participants,
+      participants: travellers(world, data, t),
       transport: `$t(trip.transport.${t.travel.transport})`,
       cost: paid,
     },
@@ -94,7 +95,7 @@ function depart(ctx: SimContext, matchId: string): void {
   outbound(ctx, t);
 }
 
-/** Away presences of the group's members (records), reputation and respect of the trip. */
+/** Away presences of the group's members (records), reputation and respect of the trip (also for the groups that came along). */
 function settleAway(ctx: SimContext, t: TripCtx): number {
   const { world, data } = ctx;
   const cfg = data.balance.trips.away;
@@ -109,16 +110,20 @@ function settleAway(ctx: SimContext, t: TripCtx): number {
     m.attendance.season.away += 1;
     m.attendance.career += 1;
   }
+  const partners = partnersOf(world, commonFor(world, t.matchId, 'trip'), t.group.id);
   const gain = round1(
-    Math.min(cfg.reputationCap, t.travel.participants * cfg.reputationPerPresence * (1 + t.travel.km * cfg.distanceBonusPerKm)),
+    Math.min(cfg.reputationCap, t.travel.participants * cfg.reputationPerPresence * (1 + t.travel.km * cfg.distanceBonusPerKm)) *
+      (partners.length > 0 ? data.balance.curva.common.trip.reputation : 1),
   );
-  t.group.stats.reputation = round1(clamp(t.group.stats.reputation + gain, 0, 100));
-  t.group.stats.respect = round1(clamp(t.group.stats.respect + cfg.respectPerTrip, 0, 100));
+  for (const { stats } of [t.group, ...partners]) {
+    stats.reputation = round1(clamp(stats.reputation + gain, 0, 100));
+    stats.respect = round1(clamp(stats.respect + cfg.respectPerTrip, 0, 100));
+  }
   return gain;
 }
 
 function finish(ctx: SimContext, matchId: string): void {
-  const { data } = ctx;
+  const { world, data } = ctx;
   const t = tripCtx(ctx, matchId);
   if (!t || t.travel.status !== 'departed' || t.match.result === null) return;
   homeward(ctx, t);
@@ -129,7 +134,7 @@ function finish(ctx: SimContext, matchId: string): void {
     kind: 'info',
     titleKey: `${MSG}.returned.title`,
     bodyKey: `${MSG}.returned.body`,
-    params: { opponent: clubDef(data, t.opponentId).name, participants: t.travel.participants, reputation },
+    params: { opponent: clubDef(data, t.opponentId).name, participants: travellers(world, data, t), reputation },
   });
 }
 

@@ -2,7 +2,7 @@
  * What events and tasks can read about the protagonist's world: affiliated group,
  * derived stat values, actor binding and the standard text params.
  */
-import { diffDays } from '@/core/date';
+import { addDays, diffDays } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import { personParams } from '@/core/text';
 import type { MessagePerson, TextParams, World } from '@/core/world';
@@ -11,12 +11,14 @@ import type { ActorSelector } from '@/data/schemas/events';
 import type { ConditionStatKey } from '@/data/schemas/people';
 import { holdsOrImplies, memberLevel, primaryRole } from '@/sim/career/roles';
 import { clubDef, hasClub } from '@/sim/football/defs';
-import { findMatch } from '@/sim/football/state';
+import { clubState, findMatch } from '@/sim/football/state';
 import { bestContact, boardMemberIds, groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
+import { closestFriend } from '@/sim/rivals/relations';
 import type { Protagonist } from '@/sim/members/types';
+import type { EffectScope, ScopeClubs, ScopeGroups } from './types';
 
 /** The protagonist's group (member) or the group whose hub he frequents (level 0). */
 export function affiliatedGroup(world: World): Group | null {
@@ -68,6 +70,8 @@ export function statValue(world: World, data: GameData, key: ConditionStatKey): 
   }
 }
 
+const nameOf = (person: { firstName: string; lastName: string }): string => `${person.firstName} ${person.lastName}`;
+
 export interface FollowedMatchRef {
   matchId: string;
   date: string;
@@ -99,10 +103,11 @@ export function todaysMatch(world: World, data: GameData): FollowedMatchRef | nu
   return null;
 }
 
-/** Next followed-club match still to play: today's before it is played, or a later one. */
-export function nextMatch(world: World, data: GameData): FollowedMatchRef | null {
+/** Next followed-club match still to play, from `fromDays` days from now (0: today's counts, before it is played). */
+export function nextMatch(world: World, data: GameData, fromDays = 0): FollowedMatchRef | null {
+  const from = fromDays === 0 ? world.date : addDays(world.date, fromDays);
   for (const e of world.agenda) {
-    if (e.date < world.date || e.kind !== 'match' || !e.refId) continue;
+    if (e.date < from || e.kind !== 'match' || !e.refId) continue;
     const ref = followedRef(world, data, e.refId);
     if (ref && !ref.played) return ref;
   }
@@ -209,13 +214,18 @@ export interface ParamOptions {
   subject?: string;
   /** Match {opponent} refers to (default 'auto'). */
   opponent?: OpponentSource;
-  /** Params the texts actually use: lets expensive ones ({opponent}) be skipped. Omit = all. */
+  /** Clubs already bound to {opponent} and {friend}: not looked up again. */
+  clubs?: ScopeClubs;
+  /** Groups of our curva bound to {otherGroup}, {otherLeader} and {thirdGroup}. */
+  groups?: ScopeGroups;
+  /** Params the texts actually use: lets expensive ones ({opponent}, {friend}) be skipped. Omit = all. */
   needs?: readonly string[];
 }
 
 /**
  * Standard params of every event/task text: {protagonist} {protagonistFirst} {club}
- * {city} {group} {leader} {opponent}, actor params ({name}, {name_g}) and
+ * {city} {group} {leader} {opponent} {friend} (closest friendly fanbase), {otherGroup} {otherLeader}
+ * {thirdGroup} (condition curvaGroup), {president} {coach} {slo} of the followed club, actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
  * the texts' needs with missingParams() before showing anything.
@@ -225,10 +235,11 @@ export function buildParams(
   actors: Record<string, string>,
   opts: ParamOptions = {},
 ): TextParams {
-  const { subject, opponent = 'auto', needs } = opts;
+  const { subject, opponent = 'auto', clubs, groups, needs } = opts;
   const { world, data } = ctx;
   const p = getProtagonist(world);
   const club = clubDef(data, world.followedClubId);
+  const { president, coach } = clubState(world, world.followedClubId);
   const group = affiliatedGroup(world);
   const params: TextParams = {
     ...personParams('protagonist', fullName(p), p.gender),
@@ -236,6 +247,9 @@ export function buildParams(
     club: club.name,
     city: club.city,
     context: p.gender,
+    president: nameOf(president),
+    coach: nameOf(coach),
+    ...(world.clubAffairs && { slo: nameOf(world.clubAffairs.slo) }),
   };
   if (group) {
     params.group = group.name;
@@ -244,9 +258,21 @@ export function buildParams(
     if (leader) Object.assign(params, personParams('leader', fullName(leader), leader.gender));
   }
   if (!needs || needs.includes('opponent')) {
-    const opp = resolveOpponent(world, data, opponent);
+    const opp = clubs?.opponent ?? resolveOpponent(world, data, opponent);
     if (opp) params.opponent = clubDef(data, opp).name;
   }
+  if (!needs || needs.includes('friend')) {
+    const friend = clubs?.friend ?? closestFriend(world, world.followedClubId);
+    if (friend) params.friend = clubDef(data, friend).name;
+  }
+  const other = world.groups[groups?.other ?? ''];
+  if (other) {
+    params.otherGroup = other.name;
+    const leader = world.members[groupLeaderId(other) ?? ''];
+    if (leader) Object.assign(params, personParams('otherLeader', fullName(leader), leader.gender));
+  }
+  const third = world.groups[groups?.third ?? ''];
+  if (third) params.thirdGroup = third.name;
   for (const [name, id] of Object.entries(actors)) {
     const m = world.members[id];
     if (!m) continue;
@@ -256,17 +282,18 @@ export function buildParams(
   return params;
 }
 
-/** The characters a text built with these actors and params can name (never the protagonist). */
+/** The characters a text built with this scope can name (never the protagonist). */
 export function peopleNamed(
   world: World,
-  actors: Record<string, string>,
-  params: TextParams,
+  { actors, params, groups }: Pick<EffectScope, 'actors' | 'params' | 'groups'>,
 ): MessagePerson[] {
   const ids = new Set(Object.values(actors));
-  const group = affiliatedGroup(world);
-  const leaderId = group ? groupLeaderId(group) : null;
-  const leader = leaderId ? world.members[leaderId] : undefined;
-  if (leader && params.leader === fullName(leader)) ids.add(leader.id);
+  const addLeader = (group: Group | null | undefined, named: TextParams[string] | undefined): void => {
+    const leader = group ? world.members[groupLeaderId(group) ?? ''] : undefined;
+    if (leader && named === fullName(leader)) ids.add(leader.id);
+  };
+  addLeader(affiliatedGroup(world), params.leader);
+  addLeader(world.groups[groups?.other ?? ''], params.otherLeader);
   ids.delete(world.protagonistId);
   return [...ids].flatMap((id) => {
     const m = world.members[id];

@@ -22,6 +22,9 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { SupportBalance } from '@/data/schemas/supportBalance';
 import { clubDistanceKm } from '@/sim/career/attendance';
+import { curvaOutOf } from '@/sim/club/sector';
+import type { ClosureChoice } from '@/sim/club/types';
+import { commonCoordination } from '@/sim/curva/common';
 import { clamp, round1 } from '@/sim/football/math';
 import type { SupportInput } from '@/sim/football/matchEngine';
 import { tierOfClub } from '@/sim/football/state';
@@ -229,10 +232,18 @@ export function planModifiers(
   side: CurvaSide,
   base: SupportTerms,
 ): Pick<SupportTerms, 'choreography' | 'weather' | 'coordination' | 'presence'> {
-  const none = { choreography: 0, weather: 0, coordination: base.coordination, presence: base.presence };
+  const ours = side === followedSideOf(world, match) && isFollowedClub(world, match);
+  // One voice for the whole curva, decided by the leaders (sim/curva/common.ts): plan or not.
+  const together = ours ? commonCoordination(world, data, match.id) : 0;
+  const none = {
+    choreography: 0,
+    weather: 0,
+    coordination: clamp(base.coordination + together, 0, 1),
+    presence: base.presence,
+  };
   // Optional chaining: old saves replay matches in migrations before the v6 field exists.
   const plan = world.matchdayPlans?.[match.id];
-  if (!plan || side !== followedSideOf(world, match) || !isFollowedClub(world, match)) return none;
+  if (!plan || !ours) return none;
   const mod = data.balance.matchday;
   const bonus = setlistBonus(world, data, plan.prematch ? plan.prematch.setlist : plan.chantSetlist);
   const delay =
@@ -240,7 +251,7 @@ export function planModifiers(
   return {
     choreography: choreographyTerm(world, data, match, plan, base.present),
     weather: 0,
-    coordination: clamp(base.coordination + bonus + drummerBonus(world, data, plan), 0, 1),
+    coordination: clamp(base.coordination + together + bonus + drummerBonus(world, data, plan), 0, 1),
     presence: clamp(base.presence - delay, 0, 1),
   };
 }
@@ -263,11 +274,20 @@ export function supportTermsFor(world: World, data: GameData, match: Match, side
   return { ...terms, ...planModifiers(world, data, match, side, terms) };
 }
 
+/** Our curva is not in its sector: the rest of the stadium, and what comes over the wall from outside. */
+function closedIndex(world: World, data: GameData, match: Match, out: ClosureChoice): number {
+  const cfg = data.balance.club.closure;
+  if (out === 'home') return cfg.stadium;
+  const usual = computeSupportIndex(data.balance.support, baseSupportTerms(world, data, match, 'home'));
+  return round1(clamp(cfg.stadium + cfg.outsideShare * usual, 0, 100));
+}
+
 /** Pre-match IT of both curve. */
 export function supportIndexForMatch(world: World, data: GameData, match: Match): SupportInput {
   const cfg = data.balance.support;
+  const out = curvaOutOf(world, match);
   return {
-    home: computeSupportIndex(cfg, supportTermsFor(world, data, match, 'home')),
+    home: out ? closedIndex(world, data, match, out) : computeSupportIndex(cfg, supportTermsFor(world, data, match, 'home')),
     away: computeSupportIndex(cfg, supportTermsFor(world, data, match, 'away')),
   };
 }

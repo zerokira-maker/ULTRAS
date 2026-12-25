@@ -10,6 +10,7 @@ import { FocusInput } from '../components/FocusInput';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
 import { useLanguage } from './shared';
+import { CommonLine } from './curva/CommonLine';
 import { CarriedPanel } from './matchplan/CarriedPanel';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
 import styles from './screens.module.css';
@@ -87,6 +88,15 @@ export function MatchdayPlanScreen() {
               {t(`matchday.locked.${view.lockedReason}`)}
             </p>
           )}
+          {/* What the group does that day is decided there. */}
+          {view.lockedReason === 'sectorClosed' && (
+            <div className={styles.actions}>
+              <FocusButton focusKey="plan-society" onPress={() => uiStore.getState().setScreen('society')}>
+                {t('clubUi.title')}
+              </FocusButton>
+            </div>
+          )}
+          <CommonLine matchId={view.match.matchId} />
           <div className={styles.panel}>
             <h2>{t('matchday.previewTitle')}</h2>
             <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>

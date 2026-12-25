@@ -15,6 +15,8 @@ import itemsBalance from './balance/items.json';
 import clashesBalance from './balance/clashes.json';
 import lawBalance from './balance/law.json';
 import rivalsBalance from './balance/rivals.json';
+import curvaBalance from './balance/curva.json';
+import clubBalance from './balance/club.json';
 import tripsBalance from './balance/trips.json';
 import rivalries from './world/rivalries.json';
 import chants from './content/chants.json';
@@ -54,6 +56,8 @@ export const rawGameData: RawGameData = {
     clashes: clashesBalance,
     law: lawBalance,
     rivals: rivalsBalance,
+    curva: curvaBalance,
+    club: clubBalance,
     trips: tripsBalance,
   },
   world: {

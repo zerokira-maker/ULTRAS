@@ -1,5 +1,6 @@
 /** UI navigation state: current screen, start-menu view and open dialogs. */
 import { createStore, useStore } from 'zustand';
+import { FANBASES_DEFAULT, type FanbasesUiState } from './screens/fanbases/logic';
 
 export const SCREENS = [
   'home',
@@ -10,6 +11,8 @@ export const SCREENS = [
   'members',
   'orgchart',
   'curva',
+  'fanbases',
+  'society',
   'news',
   'standings',
   'results',
@@ -44,6 +47,8 @@ export interface UiState {
   membersTab: MembersTab;
   /** Inbox message whose link opened the profile: Back returns to it. */
   returnMessageId: string | null;
+  /** Fanbases screen: scope, filter and selected pair. Kept while a club page opened from there is visited. */
+  fanbases: FanbasesUiState;
   /** Screen the club screen returns to with Back. */
   returnScreen: Screen;
   /** Match shown by the match screen; null = the live match, else today's. */
@@ -82,13 +87,15 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   memberId: null,
   membersTab: 'current',
   returnMessageId: null,
+  fanbases: FANBASES_DEFAULT,
   returnScreen: 'home',
   openMessageId: null,
   matchId: null,
   planMatchId: null,
   setScreen: (screen) =>
-    set({
+    set((s) => ({
       screen,
+      fanbases: s.screen === 'club' && screen === s.returnScreen ? s.fanbases : FANBASES_DEFAULT,
       clubId: null,
       groupId: null,
       memberId: null,
@@ -96,7 +103,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       returnMessageId: null,
       matchId: null,
       planMatchId: null,
-    }),
+    })),
   openMatch: (matchId) => set({ screen: 'match', clubId: null, matchId }),
   openMatchPlan: (planMatchId) => set({ screen: 'matchplan', clubId: null, planMatchId }),
   openGroup: (groupId) => set({ screen: 'group', clubId: null, groupId }),

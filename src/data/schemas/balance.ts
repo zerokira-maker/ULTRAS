@@ -10,6 +10,8 @@ import { itemsBalanceSchema } from './itemsBalance';
 import { clashesBalanceSchema } from './clashesBalance';
 import { lawBalanceSchema } from './lawBalance';
 import { rivalsBalanceSchema } from './rivalsBalance';
+import { curvaBalanceSchema } from './curvaBalance';
+import { clubBalanceSchema } from './clubBalance';
 import { tripsBalanceSchema } from './tripsBalance';
 import {
   careerBalanceSchema,
@@ -120,6 +122,8 @@ export const balanceSchema = z.object({
   clashes: clashesBalanceSchema,
   law: lawBalanceSchema,
   rivals: rivalsBalanceSchema,
+  curva: curvaBalanceSchema,
+  club: clubBalanceSchema,
   trips: tripsBalanceSchema,
 });
 
@@ -136,6 +140,8 @@ export type { ItemsBalance } from './itemsBalance';
 export type { ClashesBalance } from './clashesBalance';
 export type { LawBalance } from './lawBalance';
 export type { RivalsBalance } from './rivalsBalance';
+export type { CurvaBalance } from './curvaBalance';
+export type { ClubBalance } from './clubBalance';
 export type { TripsBalance } from './tripsBalance';
 export type {
   CareerBalance,

@@ -7,12 +7,14 @@
  *   p   = min(max, base + perPositionGap * max(0, gap - gapThreshold))
  *         * (top - patience) / (top - patienceNeutral)     top = attributeScale.max + 1
  *
- * M7 hook: fan pressure (protests) will add a term to p.
+ * M7: a campaign of the curva against the coach adds its chance to p (sim/club/campaign.ts). It is
+ * drawn apart, and the coach it brings has his own stream: the draws of the other clubs never move.
  */
-import type { Rng } from '@/core/rng';
+import { lotKey } from '@/core/lots';
+import { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { clamp } from './math';
+import { clamp, lot } from './math';
 import { generateCoach } from './people';
 import type { StandingRow } from './standings';
 import type { Coach, LeagueTable } from './types';
@@ -59,6 +61,7 @@ export function evaluateCoaches(
   table: LeagueTable,
   standings: readonly StandingRow[],
   rule: SackRule,
+  pressed: { clubId: string; chance: number } | null = null,
 ): CoachChange[] {
   const expected = expectedRanks(world, table.clubIds);
   const neutral = data.balance.football.coachSacking.patienceNeutral;
@@ -69,9 +72,14 @@ export function evaluateCoaches(
     if (!club) continue;
     const gap = row.pos - (expected.get(row.clubId) ?? row.pos);
     const p = sackProbability(rule, gap, club.president.character.patience, neutral, attrMax);
-    if (!rng.chance(p)) continue;
+    const byResults = rng.chance(p);
+    // P(either) = p + pressed.chance.
+    const pushed = !byResults && pressed?.clubId === club.id && p < 1 ? pressed.chance / (1 - p) : 0;
+    const key = [world.date, lotKey('club', 'coach'), club.id] as const;
+    if (!byResults && lot(world.seed, ...key) >= pushed) continue;
     const oldCoach = club.coach;
-    club.coach = generateCoach(world, data, rng, club.strength, world.date);
+    const source = byResults ? rng : Rng.fromSeed(Math.floor(lot(world.seed, ...key, 'person') * 0x1_0000_0000));
+    club.coach = generateCoach(world, data, source, club.strength, world.date);
     changes.push({ clubId: club.id, oldCoach, newCoach: club.coach });
   }
   return changes;

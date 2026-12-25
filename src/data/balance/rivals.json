@@ -11,7 +11,50 @@
     "favour": { "value": 10, "base": 3 },
     "solidarity": { "value": 15, "base": 5 },
     "insult": { "value": -6, "base": -1 },
-    "truce": { "value": 4, "base": 0 }
+    "truce": { "value": 4, "base": 0 },
+    "incident": { "value": -6, "base": 0 },
+    "visit": { "value": 4, "base": 0 },
+    "breakup": { "value": -20, "base": -20 },
+    "pact": { "value": 10, "base": 10 },
+    "refusal": { "value": -3, "base": 0 },
+    "snub": { "value": -8, "base": -4 },
+    "sided": { "value": -8, "base": -4 }
+  },
+  "evolution": {
+    "episodeChance": { "hatred": 0.25, "rival": 0.12, "friendly": 0.2, "twinned": 0.4 },
+    "changesPerSeason": { "min": 1, "max": 3 },
+    "months": [9, 10, 11, 12, 1, 2, 3, 4, 5],
+    "turns": [
+      { "from": "rival", "to": "hatred", "weight": 3, "episode": "incident" },
+      { "from": "neutral", "to": "rival", "weight": 3, "episode": "incident" },
+      { "from": "friendly", "to": "neutral", "weight": 1.5, "episode": "breakup" },
+      { "from": "twinned", "to": "friendly", "weight": 0.5, "episode": "breakup" },
+      { "from": "hatred", "to": "rival", "weight": 2, "episode": "truce" },
+      { "from": "rival", "to": "neutral", "weight": 2, "episode": "truce" },
+      { "from": "neutral", "to": "friendly", "weight": 2, "episode": "solidarity" },
+      { "from": "friendly", "to": "twinned", "weight": 1, "episode": "solidarity" }
+    ],
+    "spread": 8,
+    "turnMargin": 10,
+    "restSeasons": 2
+  },
+  "twinning": {
+    "maxOwn": 3,
+    "answerDays": { "min": 3, "max": 10 },
+    "cooldownDays": 60,
+    "restDays": 365,
+    "conflictWeights": { "rival": 0.5, "hatred": 1 },
+    "vote": { "twin": -0.35, "break": 0.5, "bond": 1, "ideology": 0.6, "conflict": 0.5, "relation": 0.5, "noise": 0.15 },
+    "answer": { "base": -0.45, "bond": 1, "ideology": 0.6, "conflict": 0.5, "reputation": 0.5, "standing": 0.3, "negotiation": 0.3, "perTwin": 0.1, "slope": 6 },
+    "moods": { "low": 0.35, "high": 0.65 },
+    "factorFrom": 0.05,
+    "pact": { "respect": 1, "reputation": 2, "morale": 2, "moraleFriction": 12 },
+    "breakup": { "respect": -1, "reputation": -3, "morale": -2, "friendlyScale": 0.5 },
+    "refused": { "reputation": -1, "proposerRespect": -1 },
+    "boardNo": { "proposerRespect": -1 },
+    "alone": { "relation": -4, "cohesion": -4 },
+    "sided": { "rival": 0.5, "hatred": 1, "ourFriend": 2 },
+    "npc": { "months": [10, 11, 12, 1, 2, 3, 4], "twinChance": 0.35, "breakChance": 0.15, "minAnswer": 0.5, "breakConflict": 0.5 }
   },
   "maxHistory": 12,
   "reinforcementShare": 0.15

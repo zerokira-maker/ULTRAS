@@ -105,6 +105,7 @@
     "closureRisk": 0.6,
     "closureMatches": 1,
     "closureChance": 0.5,
+    "repeat": { "days": 120, "fines": 3, "chance": 0.35 },
     "fineRounding": 100,
     "relationPenalty": -8,
     "publicImagePenalty": -2

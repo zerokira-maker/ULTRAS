@@ -12,7 +12,11 @@ import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people'
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
-import { affiliatedGroup, nextMatch, statValue, todaysMatch } from './context';
+import { closestFriend, getRivalry } from '@/sim/rivals/relations';
+import { clubCondition } from '@/sim/club/eventEffects';
+import { pickCurvaGroups } from '@/sim/curva/picks';
+import { followedGroups } from '@/sim/curva/queries';
+import { affiliatedGroup, nextMatch, resolveOpponent, statValue, todaysMatch } from './context';
 import type { EffectScope } from './types';
 
 function inRange(v: number, min?: number, max?: number): boolean {
@@ -104,8 +108,35 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     }
     case 'daspo':
       return hasActiveDaspo(p, world.date) === c.value;
+    case 'rivalry': {
+      const us = world.followedClubId;
+      const other =
+        c.with === 'friend'
+          ? (scope.clubs?.friend ?? closestFriend(world, us))
+          : (scope.clubs?.opponent ?? resolveOpponent(world, data, 'auto'));
+      if (!other) return false;
+      const { type, value } = getRivalry(world, data, us, other);
+      return c.types.includes(type) && inRange(value, c.min, c.max);
+    }
+    case 'curvaGroup': {
+      // The group the texts name, bound by prepareEvent (or by the event that led here).
+      const groups = scope.groups ?? pickCurvaGroups(world, data, c.pick);
+      const active = followedGroups(world);
+      const other = active.find((g) => g.id === groups?.other);
+      const ours = active.find((g) => g.id === affiliatedGroup(world)?.id);
+      if (!other || !ours || (c.pick === 'pair' && !active.some((g) => g.id === groups?.third))) return false;
+      return inRange(Math.abs(ours.stats.respect - other.stats.respect), undefined, c.maxGap);
+    }
+    case 'hegemony': {
+      const ours = affiliatedGroup(world)?.id;
+      return (ours !== undefined && world.fanbases[world.followedClubId]?.hegemonGroupId === ours) === c.value;
+    }
     case 'pezza':
       return affiliatedGroup(world)?.historicBanner.state === c.state;
+    case 'clubRelation':
+    case 'clubAffairs':
+    case 'sectorClosed':
+      return clubCondition(world, data, c);
     case 'activityToday':
       return c.activity === 'hub'
         ? p.career.hubVisits.lastOn === world.date

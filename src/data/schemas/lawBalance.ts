@@ -14,9 +14,10 @@ export const lawBalanceSchema = z.object({
   /** The group treasury never pays more than this share of itself for one legal cost. */
   maxTreasuryShare: prob,
   heat: z.object({
-    /** Points lost every week (onWeekEnd). */
+    /** Points a member loses every week (onWeekEnd). */
     weeklyDecayMember: z.number().min(0),
-    weeklyDecayGroup: z.number().min(0),
+    /** A group loses a share of its heat every week, never below 0: heat -= max(min, heat * rate). */
+    weeklyDecayGroup: z.object({ rate: prob, min: z.number().min(0) }),
   }),
   thresholds: z.object({
     /** Group heat from which stadium checks are stricter (flag law.strictChecks; gate factors). */

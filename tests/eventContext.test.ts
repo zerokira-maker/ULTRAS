@@ -9,11 +9,16 @@ import { paramsOfKeys, templateParams } from '@/data/textCatalog';
 import { registerFormatters, resources } from '@/i18n';
 import { evaluateCondition } from '@/sim/events/conditions';
 import { nextMatch, resolveOpponent } from '@/sim/events/context';
-import { eventDef, prepareEvent } from '@/sim/events/engine';
+import { applyEffects } from '@/sim/events/effects';
+import { eventDef, fireChainedEvent, prepareEvent, resolveDecision, runScheduled } from '@/sim/events/engine';
 import { eventsSystem } from '@/sim/events/system';
 import { clubDef } from '@/sim/football/defs';
 import { findMatch } from '@/sim/football/state';
 import { getProtagonist } from '@/sim/members/people';
+import { pairKey } from '@/sim/members/relations';
+import { closestFriend, getRivalry, setRivalry } from '@/sim/rivals/relations';
+import { ROLE } from '@/data/schemas/content';
+import { grantProtagonistRole } from '@/sim/career/promotion';
 import { dataWithContent, realData, testContext, type TestContext } from './helpers';
 
 const noScope = { actors: {}, params: {} };
@@ -123,6 +128,145 @@ describe('hasNextMatch and {opponent}', () => {
   });
 });
 
+describe('relations between fanbases: condition, {friend}, effects', () => {
+  const rivalry = (w: 'match' | 'friend', types: ('twinned' | 'friendly' | 'neutral' | 'rival' | 'hatred')[], range = {}) =>
+    ({ type: 'rivalry', with: w, types, ...range }) as const;
+  /** The followed club without any friend. */
+  function alone(data = realData()): TestContext {
+    const ctx = testContext(data);
+    const { world } = ctx;
+    for (const r of Object.values(world.rivalries))
+      if ((r.a === world.followedClubId || r.b === world.followedClubId) && r.value > 0) setRivalry(world, data, r.a, r.b, 0);
+    return ctx;
+  }
+  const others = (ctx: TestContext) =>
+    Object.keys(ctx.world.clubs).filter((id) => id !== ctx.world.followedClubId && id !== nextMatch(ctx.world, ctx.data)?.clubId);
+  const us = (ctx: TestContext) => ctx.world.followedClubId;
+
+  it('the closest friend is the best relation, ties by id', () => {
+    const ctx = alone();
+    const [a, b, c] = others(ctx).sort() as [string, string, string];
+    expect(closestFriend(ctx.world, us(ctx))).toBeNull();
+    setRivalry(ctx.world, ctx.data, us(ctx), c, 45);
+    setRivalry(ctx.world, ctx.data, us(ctx), b, 45);
+    setRivalry(ctx.world, ctx.data, us(ctx), a, 20);
+    expect(closestFriend(ctx.world, us(ctx))).toBe(b);
+    setRivalry(ctx.world, ctx.data, us(ctx), c, 85);
+    expect(closestFriend(ctx.world, us(ctx))).toBe(c);
+  });
+
+  it('condition: type and value of the opponent or of the friend; false without one', () => {
+    const ctx = alone();
+    const next = nextMatch(ctx.world, ctx.data)!.clubId;
+    const [friend] = others(ctx) as [string];
+    const holds = (c: ReturnType<typeof rivalry>) => evaluateCondition(ctx, c, noScope);
+    const all = ['twinned', 'friendly', 'neutral', 'rival', 'hatred'] as const;
+    expect(holds(rivalry('friend', [...all]))).toBe(false);
+    setRivalry(ctx.world, ctx.data, us(ctx), next, 20);
+    expect(holds(rivalry('match', ['neutral']))).toBe(true);
+    expect(holds(rivalry('match', ['neutral'], { min: 20 }))).toBe(true);
+    expect(holds(rivalry('match', ['neutral'], { min: 21 }))).toBe(false);
+    expect(holds(rivalry('match', ['neutral'], { max: 19 }))).toBe(false);
+    expect(holds(rivalry('match', ['twinned', 'friendly']))).toBe(false);
+    setRivalry(ctx.world, ctx.data, us(ctx), friend, 85);
+    expect(holds(rivalry('friend', ['twinned']))).toBe(true);
+    expect(holds(rivalry('friend', ['friendly']))).toBe(false);
+    ctx.world.agenda = [];
+    expect(holds(rivalry('match', [...all]))).toBe(false);
+  });
+
+  it('an answer given days later hits the fanbase named in the text, also through chains', () => {
+    const favour = (opponent: 'match' | 'friend') => ({ type: 'rivalry', kind: 'favour', opponent });
+    const data = dataWithContent([
+      {
+        id: 't-ask',
+        conditions: [rivalry('match', ['neutral']), rivalry('friend', ['friendly', 'twinned'])],
+        choices: [
+          { id: 'both', effects: [favour('match'), favour('friend'), { type: 'chain', eventId: 't-later', delayDays: 3 }] },
+        ],
+      },
+      { id: 't-later', phase: 'chain', silent: true, conditions: [rivalry('friend', ['friendly', 'twinned'])], effects: [favour('match'), favour('friend')] },
+    ]);
+    data.text.params['event.t-ask.body'] = ['opponent', 'friend'];
+    const ctx = alone(data);
+    const { world } = ctx;
+    const [friend, newFriend] = others(ctx) as [string, string];
+    const opponent = nextMatch(world, data)!.clubId;
+    setRivalry(world, data, us(ctx), opponent, 0);
+    setRivalry(world, data, us(ctx), friend, 45);
+    expect(fireChainedEvent(ctx, 't-ask', { actors: {}, params: {} }, 0)).toBe(true);
+    const decision = world.events.pending[0]!;
+    expect(decision.scope.params).toMatchObject({ opponent: clubDef(data, opponent).name, friend: clubDef(data, friend).name });
+    expect(decision.scope.clubs).toEqual({ opponent, friend });
+
+    // The match is played and somebody else becomes our closest friend.
+    world.agenda = world.agenda.slice(1);
+    world.agenda = world.agenda.filter((e) => e.refId !== nextMatch(world, data)?.matchId || nextMatch(world, data)?.clubId !== opponent);
+    expect(nextMatch(world, data)!.clubId).not.toBe(opponent);
+    setRivalry(world, data, us(ctx), newFriend, 85);
+    const kinds = (id: string) => (world.rivalries[pairKey(us(ctx), id)]?.history ?? []).map((h) => h.kind);
+    resolveDecision(ctx, decision.messageId, 'both');
+    expect([kinds(opponent), kinds(friend), kinds(newFriend)]).toEqual([['favour'], ['favour'], []]);
+    ctx.setDate(addDays(world.date, 3));
+    runScheduled(ctx);
+    expect([kinds(opponent), kinds(friend), kinds(newFriend)]).toEqual([['favour', 'favour'], ['favour', 'favour'], []]);
+    // Without the ids (older saves): whoever it is today.
+    applyEffects(ctx, [{ type: 'rivalry', kind: 'favour', opponent: 'friend' }], noScope);
+    expect(kinds(newFriend)).toEqual(['favour']);
+    expect(getRivalry(world, data, us(ctx), newFriend).value).toBeGreaterThan(85);
+  });
+
+  it('an actor called friend is a person, not the fanbase', () => {
+    const actors = { friend: { pick: 'groupMember' } };
+    const data = dataWithContent([
+      { id: 't-person', actors, choices: [{ id: 'ok', effects: [{ type: 'chain', eventId: 't-fans' }, { type: 'chain', eventId: 't-same' }] }] },
+      { id: 't-fans', phase: 'chain' },
+      { id: 't-same', phase: 'chain', actors },
+    ]);
+    for (const id of ['t-person', 't-fans', 't-same']) data.text.params[`event.${id}.body`] = ['friend'];
+    const ctx = alone(data);
+    const prep = (id: string, parent?: Parameters<typeof prepareEvent>[2]) => prepareEvent(ctx, eventDef(data, id)!, parent);
+    const person = prep('t-person')!;
+    const name = person.params.friend;
+    expect(person.clubs).toBeUndefined();
+    expect(prep('t-fans', person)).toBeNull();
+    const [club] = others(ctx) as [string];
+    setRivalry(ctx.world, data, us(ctx), club, 85);
+    const fans = prep('t-fans', person)!;
+    expect(fans.params.friend).toBe(clubDef(data, club).name);
+    expect(prep('t-same', person)!.params.friend).toBe(name);
+    expect(prep('t-same', fans)!.params.friend).not.toBe(clubDef(data, club).name);
+  });
+
+  it('the shipped events about friends need one', () => {
+    const data = realData();
+    const usesFriend = data.events.filter(
+      (e) => !('friend' in e.actors) && paramsOfKeys(data.text, eventTextKeys(e)).includes('friend'),
+    );
+    expect(usesFriend.map((e) => e.id)).toEqual(
+      expect.arrayContaining(['friends-call', 'friends-call-ride', 'friends-doubt', 'friends-dinner', 'friendly-visit']),
+    );
+    /** Only the conditions on the friendship: the rest (month, role, chance) is not the point here. */
+    const ready = (ctx: TestContext, id: string) => {
+      const def = structuredClone(eventDef(data, id)!);
+      def.conditions = def.conditions.filter((c) => c.type === 'rivalry');
+      expect(def.conditions.length, id).toBe(1);
+      return prepareEvent(ctx, def);
+    };
+    for (const { id } of usesFriend) {
+      const ctx = alone();
+      grantProtagonistRole(ctx, 'card-holder');
+      grantProtagonistRole(ctx, ROLE.externalRelationsHead);
+      const [friend] = others(ctx) as [string];
+      expect(ready(ctx, id), id).toBeNull();
+      setRivalry(ctx.world, data, us(ctx), friend, 85);
+      const scope = ready(ctx, id);
+      expect(scope?.params.friend, id).toBe(clubDef(data, friend).name);
+      expect(scope?.clubs?.friend, id).toBe(friend);
+    }
+  });
+});
+
 const addDay = (date: string): string => addDays(date, 1);
 
 describe('quiet start (balance events.noEventsDays)', () => {
@@ -171,11 +315,18 @@ describe('shipped texts render without raw placeholders', () => {
     return {
       ...personParams('protagonist', gender === 'm' ? PERSON[0] : PERSON[1], gender),
       ...personParams('leader', 'Franco Neri', 'm'),
+      ...personParams('otherLeader', 'Paola Verdi', gender),
+      otherGroup: 'Armata',
+      thirdGroup: 'Legione',
+      slo: 'Marta Riva',
+      president: 'Ugo Bassi',
+      coach: 'Piero Galli',
       protagonistFirst: gender === 'm' ? 'Mario' : 'Giulia',
       club: club?.name ?? 'X',
       city: club?.city ?? 'Y',
       group: 'Fedelissimi',
       opponent: rival?.name ?? 'Z',
+      friend: data.world.clubs.clubs[2]?.name ?? 'W',
       context: gender,
     };
   }

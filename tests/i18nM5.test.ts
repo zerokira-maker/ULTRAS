@@ -10,10 +10,18 @@ import {
   CLASH_RESOLUTIONS,
   CLASH_STANCES,
 } from '@/data/schemas/clashesBalance';
+import { CAMPAIGN_TARGETS, REQUEST_KINDS } from '@/data/schemas/clubBalance';
 import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
+import { ROLE } from '@/data/schemas/content';
+import { COMMON_KINDS } from '@/data/schemas/curvaBalance';
 import { RIVALRY_EVENT_KINDS } from '@/data/schemas/rivalsBalance';
+import { CLUB_EPISODES } from '@/sim/club/types';
+import { CLUB_ERRORS } from '@/sim/club/who';
+import { CURVA_ERRORS } from '@/sim/curva/common';
+import { CURVA_EPISODES, FALL_CAUSES, PHASE_KINDS, RISE_CAUSES } from '@/sim/curva/types';
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
-import { RIVALRY_TYPES } from '@/sim/rivals/types';
+import { TIE_ERRORS } from '@/sim/rivals/ties';
+import { RIVALRY_TYPES, TIE_FACTORS } from '@/sim/rivals/types';
 
 type Tree = { [k: string]: string | Tree };
 
@@ -51,6 +59,50 @@ function m5Keys(): string[] {
   for (const s of ITEM_STORAGES) keys.push(`item.storage.${s}`);
   for (const t of RIVALRY_TYPES) keys.push(`rivalry.type.${t}`);
   for (const k of RIVALRY_EVENT_KINDS) keys.push(`rivalry.event.${k}`);
+  // Changes of type between two fanbases (sim/rivals/news.ts).
+  for (const k of ['better-rival', 'better-neutral', 'better-friendly', 'better-twinned'])
+    titleBody(`news.rivals.${k}`);
+  for (const k of ['worse-friendly', 'worse-neutral', 'worse-rival', 'worse-hatred']) titleBody(`news.rivals.${k}`);
+  // Motions on our twinnings (sim/rivals/diplomacy.ts, commands.ts).
+  for (const k of TIE_ERRORS) keys.push(`error.rivals.${k}`);
+  for (const k of ['boardYes.twin', 'boardNo.twin', 'boardYes.break', 'boardNo.break', 'accepted', 'refused'])
+    titleBody(`rivalsMsg.${k}`);
+  for (const k of ['twinned', 'friendly']) titleBody(`rivalsMsg.broken.${k}`);
+  for (const k of TIE_FACTORS) keys.push(`rivalsMsg.refused.reason.${k}`, `fanbasesUi.tie.factor.${k}.bad`);
+  // The other terms are never in favour (sim/rivals/ties.ts answerTerms).
+  for (const k of ['bond', 'reputation', 'negotiation']) keys.push(`fanbasesUi.tie.factor.${k}.good`);
+  // Life of the curva and its common decisions (sim/curva).
+  for (const k of PHASE_KINDS) keys.push(`curva.phase.${k}`);
+  for (const k of [...RISE_CAUSES, ...FALL_CAUSES]) keys.push(`curva.cause.${k}`);
+  for (const k of RISE_CAUSES) titleBody(`curvaMsg.rise.${k}`);
+  for (const k of FALL_CAUSES) titleBody(`curvaMsg.fall.${k}`);
+  for (const k of CURVA_EPISODES) keys.push(`curva.episode.${k}`);
+  for (const k of CURVA_ERRORS) keys.push(`error.curva.${k}`);
+  for (const k of COMMON_KINDS) {
+    keys.push(`curva.common.${k}.name`, `curva.common.${k}.hint`);
+    for (const m of ['yes', 'no', 'alone']) titleBody(`curvaMsg.${m}.${k}`);
+  }
+  for (const k of ['support', 'trip']) for (const m of ['npcYes', 'npcNo']) titleBody(`curvaMsg.${m}.${k}`);
+  for (const k of ['merged', 'mergedUs', 'mediation.yes', 'mediation.no', 'lostSeat']) titleBody(`curvaMsg.${k}`);
+  for (const r of [ROLE.curvaSpokesperson, ROLE.capoUltras]) for (const m of ['confirmed', 'lost']) titleBody(`curvaMsg.${m}.${r}`);
+  // Dealings with the club (sim/club).
+  for (const e of CLUB_ERRORS) keys.push(`error.club.${e}`);
+  keys.push('matchday.locked.sectorClosed', 'matchday.panel.closed');
+  for (const k of REQUEST_KINDS) {
+    keys.push(`society.request.${k}.name`, `society.request.${k}.hint`);
+    for (const m of ['asked', 'yes', 'no']) titleBody(`clubMsg.${m}.${k}`);
+  }
+  for (const k of CAMPAIGN_TARGETS) {
+    keys.push(`society.target.${k}`);
+    for (const m of ['start', 'won']) titleBody(`clubMsg.campaign.${m}.${k}`);
+    for (const m of [`campaign-${k}`, `${k}-gone`]) titleBody(`news.clubLife.${m}`);
+  }
+  for (const k of ['president-new', 'closed-sector', 'outside', 'agreement']) titleBody(`news.clubLife.${k}`);
+  for (const k of CLUB_EPISODES) keys.push(`society.episode.${k}`);
+  for (const k of ['voteYes', 'voteNo', 'end', 'idle', 'stale']) titleBody(`clubMsg.campaign.${k}`);
+  for (const k of ['withdrawn', 'talk.yes', 'talk.no', 'picket.done', 'president.new', 'slo.new']) titleBody(`clubMsg.${k}`);
+  for (const k of ['announced', 'noMatch', 'repeat', 'leaderOutside', 'leaderHome', 'after.outside', 'after.home', 'incident', 'missed'])
+    titleBody(`clubMsg.closure.${k}`);
   for (const k of LEGAL_CASE_KINDS) keys.push(`law.case.${k}`);
   return keys;
 }

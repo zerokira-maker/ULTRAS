@@ -12,6 +12,7 @@
  */
 import { pushMessage } from '@/core/inbox';
 import type { SimContext, SimSystem } from '@/core/system';
+import { pressedCoach } from '@/sim/club/campaign';
 import { clubDef } from './defs';
 import { evaluateCoaches, type CoachChange } from './coach';
 import { processFootballDay } from './day';
@@ -35,6 +36,7 @@ function reportCoachChanges(ctx: SimContext, changes: CoachChange[]): void {
       clubId: change.clubId,
       oldCoachId: change.oldCoach.id,
       newCoachId: change.newCoach.id,
+      oldName: `${change.oldCoach.firstName} ${change.oldCoach.lastName}`,
     });
     if (change.clubId !== ctx.world.followedClubId) continue;
     pushMessage(ctx, {
@@ -80,6 +82,8 @@ export const footballSystem: SimSystem = {
       gapThreshold: cfg.gapThreshold,
       max: cfg.max,
     };
+    // The curva contests our coach (sim/club/campaign.ts): a chance on top of the results.
+    const pressed = pressedCoach(world, data);
     let rng: ReturnType<typeof ctx.rng.fork> | null = null;
     const changes: CoachChange[] = [];
     for (const table of world.football.leagues.flatMap((l) => l.tables)) {
@@ -91,7 +95,7 @@ export const footballSystem: SimSystem = {
       );
       if ((standings[0]?.played ?? 0) < cfg.minRoundsPlayed) continue;
       rng ??= ctx.rng.fork();
-      changes.push(...evaluateCoaches(world, data, rng, table, standings, rule));
+      changes.push(...evaluateCoaches(world, data, rng, table, standings, rule, pressed));
     }
     reportCoachChanges(ctx, changes);
   },

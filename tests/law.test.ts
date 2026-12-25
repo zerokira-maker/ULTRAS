@@ -6,6 +6,7 @@ import { migrateWorld } from '@/save/migrations';
 import { v6ToV7 } from '@/save/migrations/v6-to-v7';
 import { parseSaveFile } from '@/save/saveFile';
 import { CURRENT_SAVE_VERSION } from '@/save/version';
+import { round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { addItems, findItem, moveItems, removeItems, stockOf } from '@/sim/group/inventory';
 import { protagonistGroupId } from '@/sim/group/queries';
@@ -29,9 +30,15 @@ describe('law: heat, DASPO, arrests, searches (sez. 19)', () => {
     const p = getProtagonist(ctx.world);
     const g = ctx.world.groups[protagonistGroupId(ctx.world)!]!;
     p.status.heat = 10;
-    g.stats.heat = 1;
+    g.stats.heat = 80;
+    const { weeklyDecayMember, weeklyDecayGroup } = real.balance.law.heat;
     decayHeat(ctx.world, real);
-    expect(p.status.heat).toBe(10 - real.balance.law.heat.weeklyDecayMember);
+    expect(p.status.heat).toBe(10 - weeklyDecayMember);
+    expect(g.stats.heat).toBe(round1(80 - Math.max(weeklyDecayGroup.min, 80 * weeklyDecayGroup.rate)));
+    p.status.heat = weeklyDecayMember / 2;
+    g.stats.heat = weeklyDecayGroup.min / 2;
+    decayHeat(ctx.world, real);
+    expect(p.status.heat).toBe(0);
     expect(g.stats.heat).toBe(0);
   });
 

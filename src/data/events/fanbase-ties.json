@@ -1,0 +1,801 @@
+{
+  "events": [
+    {
+      "id": "tie-motion-twin",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain",
+      "expiresInDays": 5
+    },
+    {
+      "id": "tie-motion-break",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain",
+      "expiresInDays": 5
+    },
+    {
+      "id": "tie-leader-twin",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "yes"
+            },
+            {
+              "type": "message",
+              "key": "event.tie-leader-twin.outcome.yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "no"
+            },
+            {
+              "type": "message",
+              "key": "event.tie-leader-twin.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no",
+      "expiresInDays": 5
+    },
+    {
+      "id": "tie-leader-break",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "tieVote",
+              "vote": "no"
+            },
+            {
+              "type": "message",
+              "key": "event.tie-leader-break.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no",
+      "expiresInDays": 5
+    },
+    {
+      "id": "host-friends",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 5,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3,
+          "home": true
+        },
+        {
+          "type": "rivalry",
+          "with": "match",
+          "types": ["twinned", "friendly"]
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "role",
+              "roles": ["external-relations-head"]
+            },
+            {
+              "type": "level",
+              "min": 5
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "feast",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -200
+            },
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "match",
+              "scale": 1.5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "news",
+              "key": "news.host-friends-feast",
+              "scope": "local"
+            },
+            {
+              "type": "message",
+              "key": "event.host-friends.outcome.feast"
+            }
+          ]
+        },
+        {
+          "id": "welcome",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -40
+            },
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "match",
+              "scale": 0.5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.host-friends.outcome.welcome"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "snub",
+              "opponent": "match",
+              "scale": 1
+            },
+            {
+              "type": "message",
+              "key": "event.host-friends.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "welcome",
+      "expiresInDays": 2
+    },
+    {
+      "id": "host-newcomers",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3,
+          "home": true
+        },
+        {
+          "type": "rivalry",
+          "with": "match",
+          "types": ["neutral"],
+          "min": 0
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "role",
+              "roles": ["external-relations-head"]
+            },
+            {
+              "type": "level",
+              "min": 5
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "invite",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 120
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -120
+            },
+            {
+              "type": "check",
+              "attributes": ["negotiation", "sociability"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "rivalry",
+                  "kind": "favour",
+                  "opponent": "match",
+                  "scale": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.host-newcomers.outcome.inviteOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "rivalry",
+                  "kind": "favour",
+                  "opponent": "match",
+                  "scale": 0.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.host-newcomers.outcome.inviteBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nod",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "match",
+              "scale": 0.3
+            },
+            {
+              "type": "message",
+              "key": "event.host-newcomers.outcome.nod"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": []
+        }
+      ],
+      "defaultChoice": "ignore",
+      "expiresInDays": 2
+    },
+    {
+      "id": "friends-call",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [9, 10, 11, 12, 1, 2, 3, 4, 5]
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": ["twinned"]
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "role",
+              "roles": ["external-relations-head"]
+            },
+            {
+              "type": "level",
+              "min": 5
+            }
+          ]
+        },
+        {
+          "type": "chance",
+          "p": 0.03
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "high",
+          "requires": [
+            {
+              "type": "daspo",
+              "value": false
+            },
+            {
+              "type": "injured",
+              "value": false
+            }
+          ],
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["courage", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "rivalry",
+                  "kind": "favour",
+                  "opponent": "friend",
+                  "scale": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.friends-call.outcome.goOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "rivalry",
+                  "kind": "favour",
+                  "opponent": "friend",
+                  "scale": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 10
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "injury",
+                  "days": 14
+                },
+                {
+                  "type": "message",
+                  "key": "event.friends-call.outcome.goBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "money",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 150
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -150
+            },
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend",
+              "scale": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.friends-call.outcome.money"
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "snub",
+              "opponent": "friend",
+              "scale": 1
+            },
+            {
+              "type": "message",
+              "key": "event.friends-call.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline"
+    },
+    {
+      "id": "friends-call-ride",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [9, 10, 11, 12, 1, 2, 3, 4, 5]
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "role",
+                "roles": ["external-relations-head"]
+              },
+              {
+                "type": "level",
+                "min": 5
+              }
+            ]
+          }
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": ["twinned", "friendly"]
+        },
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "injured",
+          "value": false
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend",
+              "scale": 0.3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.friends-call-ride.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.friends-call-ride.outcome.stay"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "friends-doubt",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "role",
+              "roles": ["external-relations-head"]
+            },
+            {
+              "type": "level",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": ["twinned"]
+        }
+      ],
+      "actors": {
+        "critic": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "defend",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": -3
+            },
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend",
+              "scale": 0.2
+            },
+            {
+              "type": "message",
+              "key": "event.friends-doubt.outcome.defend"
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "rivalry",
+              "kind": "snub",
+              "opponent": "friend",
+              "scale": 0.3
+            },
+            {
+              "type": "message",
+              "key": "event.friends-doubt.outcome.listen"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "listen"
+    },
+    {
+      "id": "friends-dinner",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": ["twinned", "friendly"]
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend",
+              "scale": 0.3
+            },
+            {
+              "type": "practice",
+              "key": "contacts",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.friends-dinner.outcome.talk"
+            }
+          ]
+        },
+        {
+          "id": "toast",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.friends-dinner.outcome.toast"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "talk"
+    }
+  ]
+}

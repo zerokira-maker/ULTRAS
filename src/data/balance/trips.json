@@ -44,7 +44,7 @@
     "delayMorale": -1,
     "maxClashes": 2,
     "pezzaMinParticipants": 60,
-    "hospitality": { "respect": 0.5, "morale": 2, "rivalryScale": 1 }
+    "hospitality": { "respect": 0.5, "morale": 2, "rivalryScale": 1, "arrival": { "twinned": 1, "friendly": 0.5 } }
   },
   "away": {
     "reputationPerPresence": 0.01,

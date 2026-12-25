@@ -2,7 +2,9 @@
  * Heat (attenzione delle forze dell'ordine, sez. 19) and the questore (balance law.json).
  *
  *   addMemberHeat(m, delta) / addGroupHeat(g, delta)   clamped 0-100, one decimal
- *   decayHeat(world, data)                              weekly decay (law system)
+ *   decayHeat(world, data)                              weekly decay (law system), never below 0:
+ *                                                       member -= weeklyDecayMember (points)
+ *                                                       group  -= max(min, heat * rate)
  *   strictChecks(data, group)                           stricter stadium checks (gate factors)
  *   severityFactor(world, data)                         1 + (s - 50)/50 * effect (police, DASPO)
  *   noteIncident(world, data, gravity)                  a serious incident hardens the questore
@@ -26,7 +28,9 @@ export function addGroupHeat(g: Pick<Group, 'stats'>, delta: number): void {
 export function decayHeat(world: World, data: GameData): void {
   const cfg = data.balance.law.heat;
   for (const m of Object.values(world.members)) if (m.status.heat > 0) addMemberHeat(m, -cfg.weeklyDecayMember);
-  for (const g of Object.values(world.groups)) if (g.stats.heat > 0) addGroupHeat(g, -cfg.weeklyDecayGroup);
+  const { rate, min } = cfg.weeklyDecayGroup;
+  for (const g of Object.values(world.groups))
+    if (g.stats.heat > 0) addGroupHeat(g, -Math.max(min, g.stats.heat * rate));
 }
 
 export function strictChecks(data: GameData, group: Pick<Group, 'stats'> | null): boolean {

@@ -10,6 +10,7 @@
  */
 import type { GameDate } from '@/core/date';
 import type { RngState } from '@/core/rng';
+import type { ClosureChoice } from '@/sim/club/types';
 import type { TripPlan } from '@/sim/trips/types';
 import type {
   BannerTopic,
@@ -85,6 +86,8 @@ export interface PrematchOutcome {
   setlist: ID[];
   /** M5: material brought to the match, after the gate check (sorted by item id). */
   carried: CarriedOutcome[];
+  /** M7: the sector was closed, and where the curva was (sim/club/sector.ts). Absent: open. */
+  closed?: ClosureChoice;
 }
 
 /** What the panel did during the match, kept after it ends. */
@@ -120,6 +123,8 @@ export interface MatchdayPlan {
   /** Member ids per slot. */
   assignments: Record<AssignmentRole, ID[]>;
   protest: ProtestType | null;
+  /** M7: the leader who wrote `protest` for a campaign (sim/club/npc.ts): he does it once a match. */
+  protestBy?: ID;
   arrival: Arrival;
   /** M5: material brought to the match (item id of the group stock -> units). setCarried command. */
   carried: Record<ID, number>;
@@ -140,6 +145,8 @@ export interface PanelSetup {
   choreographyId: ID | null;
   /** Planned protest (starts at kick-off). */
   protest: ProtestType | null;
+  /** M7: factor on the barometer of the planned protest when the whole curva joins. Missing in older saves: 1. */
+  protestLevel?: number;
   /** 0-1 coverage x skill of the assigned flag wavers / stewards. */
   flagSkill: number;
   stewardCover: number;

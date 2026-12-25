@@ -106,7 +106,8 @@ export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: Panel
   // Planned or live protest: the barometer is held down while it lasts.
   if (p.protest) {
     const fx: ProtestEffects = cfg.protests[p.protest.type];
-    own.level = clamp(own.level + fx.levelPerMinute, 0, 100);
+    const depth = p.protest.type === p.setup.protest ? (p.setup.protestLevel ?? 1) : 1;
+    own.level = clamp(own.level + fx.levelPerMinute * depth, 0, 100);
     if (now >= p.protest.until) p.protest = null;
   }
   // A rival chant nobody answers costs the barometer; after it ends the state resets.

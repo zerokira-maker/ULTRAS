@@ -1,0 +1,84 @@
+{
+  "phases": {
+    "months": { "min": 5, "max": 11 },
+    "weights": { "rise": 1, "steady": 1, "fall": 1 },
+    "anchor": { "base": 18, "perShare": 58 },
+    "pull": 16,
+    "crowd": 0.6,
+    "facts": 1,
+    "factRanges": {
+      "captain": { "from": 0.5, "to": 1 },
+      "youth": { "from": 0, "to": 0.5 },
+      "unity": { "from": 0.3, "to": 0.9 },
+      "aging": { "from": 0, "to": 0.6 }
+    },
+    "respect": { "rise": 3.8, "steady": 0, "fall": -3.8 },
+    "reputation": { "rise": 1, "steady": 0, "fall": -1 },
+    "size": { "rise": 0.03, "steady": 0, "fall": -0.03 }
+  },
+  "aggregate": {
+    "months": [1, 6],
+    "respect": 4,
+    "reputation": 1.5,
+    "size": 0.05,
+    "minGroups": 2,
+    "maxGroups": 6,
+    "minSize": 14,
+    "birthChance": 0.004,
+    "birthShare": 0.12
+  },
+  "contest": { "range": 15, "hegemonLoss": 0.8, "challengerGain": 0.5 },
+  "hegemony": { "gainedMorale": 5, "lostMorale": -5 },
+  "lifecycle": {
+    "minGroups": 2,
+    "maxGroups": 6,
+    "births": {
+      "months": [9, 10, 2, 3],
+      "chanceByGroups": [0.3, 0.2, 0.06, 0.02, 0.01, 0.005],
+      "members": { "min": 9, "max": 14 },
+      "baseMembers": { "min": 4, "max": 12 },
+      "respect": { "min": 14, "max": 24 },
+      "age": { "min": 17, "max": 28 }
+    },
+    "endings": { "minSize": 15, "minRespect": 8, "chance": 0.12 },
+    "merge": { "minRelation": 5, "respect": 2, "cohesion": -4, "offerDays": 7 }
+  },
+  "common": {
+    "horizonDays": 10,
+    "pauseDays": 28,
+    "vote": {
+      "relation": 1,
+      "personal": 0.6,
+      "skill": 0.25,
+      "base": { "support": -0.1, "choreography": -0.15, "trip": -0.2, "protest": -0.35 },
+      "spokesperson": 0.15,
+      "protestAnger": 0.5,
+      "noise": 0.2
+    },
+    "moods": { "low": 0.4, "high": 0.7 },
+    "alone": { "relation": -8 },
+    "outvoted": { "relation": -3 },
+    "bond": 2,
+    "support": { "coordination": 0.2, "respect": 1 },
+    "choreography": { "minCostShare": 0.4, "success": 0.12, "reputation": 1 },
+    "trip": { "extraShare": 0.3, "reputation": 1.25 },
+    "protest": { "clubRelation": 1.4, "reputation": 1.4, "level": 1.4 },
+    "npc": { "perSeason": { "min": 1, "max": 2 }, "months": [9, 10, 11, 12, 1, 2, 3, 4], "kinds": ["support", "trip"], "leadDays": 5, "voteDays": 3 }
+  },
+  "mediation": {
+    "slope": 4,
+    "base": 0.05,
+    "skill": 0.4,
+    "personal": 0.5,
+    "capo": 0.2,
+    "grudge": 0.5,
+    "success": { "value": 20, "bond": 25, "grudge": -20 },
+    "failure": { "value": -5, "personal": -3 },
+    "pauseDays": 30,
+    "restDays": 120,
+    "moods": { "low": 0.35, "high": 0.65 }
+  },
+  "bond": { "max": 50, "decay": 1.5 },
+  "confirmation": { "relation": 1, "personal": 0.6, "skill": 0.25, "base": 0.25 },
+  "keep": { "points": 13, "episodes": 20, "trendMonths": 3, "newGroupDays": 60 }
+}

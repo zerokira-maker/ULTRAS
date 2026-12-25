@@ -37,6 +37,11 @@ export function formatCurrency(amount: number, language: Language): string {
   }).format(amount);
 }
 
+/** "A, B e C" */
+export function formatList(items: readonly string[], language: Language): string {
+  return new Intl.ListFormat(language, { type: 'conjunction' }).format(items);
+}
+
 /** Real-world timestamp (ms), for save slots. */
 export function formatTimestamp(ms: number, language: Language): string {
   return new Intl.DateTimeFormat(language, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(ms));

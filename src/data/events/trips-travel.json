@@ -530,6 +530,11 @@
         {
           "type": "level",
           "min": 1
+        },
+        {
+          "type": "rivalry",
+          "with": "match",
+          "types": ["twinned", "friendly"]
         }
       ],
       "actors": {

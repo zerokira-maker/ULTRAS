@@ -29,7 +29,28 @@ function listSources(dir: string): string[] {
 const itKeys = flatten(it_ as Tree);
 const enKeys = flatten(en as Tree);
 // World flags that share a namespace prefix with i18n keys (clash.*, law.*): not texts.
-const FLAG_LITERALS = new Set(['clash.today', 'clash.outflow', 'clash.pezzaLost', 'law.convoked']);
+const FLAG_LITERALS = new Set([
+  'clash.today',
+  'clash.outflow',
+  'clash.pezzaLost',
+  'law.convoked',
+  // Lot salts of the curva (core/lots.ts).
+  'curva.phase',
+  'curva.aggregate',
+  'curva.birth',
+  'curva.ending',
+  'curva.mediation',
+  // Lot salts of the club.
+  'club.slo',
+  'club.answer',
+  'club.talk',
+  'club.breach',
+  'club.turnover',
+  'club.drop',
+  'club.incident',
+  // On the day of a match outside the closed sector (sim/club/closure.ts).
+  'club.outside',
+]);
 const placeholders = (s: string) =>
   [...s.matchAll(/\{(\w+)(?:, (?:(?:il|del|al)_day|day|(?:il|del|al|dal|nel|sul)(?:_cap)?))?\}/g)].map((m) => m[1]).sort();
 

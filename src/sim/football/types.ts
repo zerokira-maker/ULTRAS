@@ -43,6 +43,8 @@ export interface Npc {
 export interface President extends Npc {
   /** Spending power 1-20 (M7/M8: transfer budget, ticket deals). */
   wealth: Attr;
+  /** Absent: in office since before the game (and in older saves). */
+  appointedOn?: GameDate;
 }
 
 export interface Coach extends Npc {

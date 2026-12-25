@@ -39,6 +39,8 @@ export const chronicleBalanceSchema = z.object({
       tension: z.number().min(0),
       cold: z.number().min(0),
       rain: z.number().min(0),
+      /** Only with our sector closed and the curva singing outside. */
+      outside: z.number().min(0),
     }),
     /** Chant weights change by this share of (barometer - 50). */
     barometerSwing: z.number().min(0),
@@ -62,6 +64,11 @@ export const chronicleBalanceSchema = z.object({
     supportLow: z.number().min(0).max(100),
     supportGap: z.number().min(0).max(100),
   }),
+  /**
+   * Families (without `chronicle.`) whose usual lines speak of our curva: with our sector closed
+   * `chronicle.closed.<family>` replaces them.
+   */
+  closedFamilies: z.array(z.string().min(1)),
 });
 
 export type ChronicleBalance = z.infer<typeof chronicleBalanceSchema>;

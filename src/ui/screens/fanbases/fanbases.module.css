@@ -1,0 +1,100 @@
+/* The list scrolls on its own next to the card: from any row, right leads to the card. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1rem;
+  align-items: start;
+}
+
+.table {
+  max-height: max(18rem, calc(100dvh - 15rem));
+  overflow-y: auto;
+  scroll-padding-top: 2.5rem; /* a focused row stays clear of the sticky header */
+}
+
+/* The latest episode takes two lines anyway: this cell uses them too, so the table fits. */
+.table .wrap {
+  white-space: normal;
+}
+
+.table .name {
+  min-width: 10rem;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.sub {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.item {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.changeButton {
+  width: 100%;
+  justify-content: flex-start;
+  background: transparent;
+  border-color: transparent;
+  padding: 0.25rem 0;
+  text-align: left;
+}
+
+.tie {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tieAction {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.moods {
+  margin: 0;
+}
+
+.moods dt,
+.moods dd {
+  display: inline;
+  margin: 0;
+}
+
+.moods dt {
+  color: var(--text-dim);
+}
+
+.moods dt::after {
+  content: ': ';
+}
+
+.moods dd {
+  font-weight: 600;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.875rem;
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.tieButton {
+  width: 100%;
+  margin-top: 0.25rem; /* the focus ring stays clear of the text above */
+}

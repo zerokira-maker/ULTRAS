@@ -37,8 +37,11 @@ export function Dialog({ title, children, onClose, actions, initialFocusKey }: D
       uiStore.getState().addModal(-1);
       // Restore focus once the dialog is gone.
       setTimeout(() => {
-        if (previousElement && document.contains(previousElement)) previousElement.focus();
-        else if (previousKey) void setFocus(previousKey);
+        if (previousElement && document.contains(previousElement)) {
+          previousElement.focus();
+          // Through the library as well, or 300 ms later it moves the focus to the first control of the screen.
+          if (previousKey && document.activeElement === previousElement) void setFocus(previousKey);
+        } else if (previousKey) void setFocus(previousKey);
       }, 0);
     };
   }, []);

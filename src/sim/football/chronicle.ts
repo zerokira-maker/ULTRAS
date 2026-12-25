@@ -15,6 +15,7 @@
  */
 import type { TextParams } from '@/core/world';
 import type { ChronicleBalance } from '@/data/schemas/chronicleBalance';
+import type { ClosureChoice } from '@/sim/club/types';
 import type { TextCatalog } from '@/data/textCatalog';
 import type { EventWeight, LiveEvent, LivePeriod, ShotOutcome, Side } from './liveTypes';
 
@@ -31,6 +32,8 @@ export const COLOUR_FAMILIES = [
   'tension',
   'cold',
   'rain',
+  /** Voices from outside the closed sector. */
+  'outside',
 ] as const;
 export type ColourFamily = (typeof COLOUR_FAMILIES)[number];
 
@@ -70,6 +73,8 @@ export interface ChronicleContext {
   /** Names of the followed club and of the opponent. */
   club: string;
   opponent: string;
+  /** Our sector is closed, and where the curva is (sim/club/sector.ts). */
+  curvaOut?: ClosureChoice;
   /** Month of the match (1-12), for the seasonal colour lines. */
   month: number;
   /** Key footballers by id (names). */
@@ -127,6 +132,21 @@ export function pickVariantKey(
   if (size > 0) memory[family] = [...recent, picked].slice(-size);
   return `${family}.v${picked}`;
 }
+
+const CLOSED_NS = `${CHRONICLE_NS}.closed`;
+const OUTSIDE: ColourFamily = 'outside';
+const OUTSIDE_FAMILY = `curva.${OUTSIDE}`;
+
+/** The family that tells the same thing without our curva in the stand, when there is one. */
+function familyFor(ctx: ChronicleContext, family: string): string {
+  if (!ctx.curvaOut) return family;
+  const name = family.slice(CHRONICLE_NS.length + 1);
+  return name === OUTSIDE_FAMILY || ctx.cfg.closedFamilies.includes(name) ? `${CLOSED_NS}.${name}` : family;
+}
+
+/** Families of the matches with our sector closed (tests check them against the catalog). */
+export const closedFamilyKeys = (cfg: Pick<ChronicleBalance, 'closedFamilies'>): string[] =>
+  [...cfg.closedFamilies, OUTSIDE_FAMILY].map((name) => `${CLOSED_NS}.${name}`);
 
 /* ------------------------------------------------------------------- params */
 
@@ -341,7 +361,10 @@ function colourWeights(ctx: ChronicleContext, st: ColourState): Record<ColourFam
     tension: w.tension,
     cold: c.coldMonths.includes(ctx.month) ? w.cold : 0,
     rain: isRainyMatch(ctx) ? w.rain : 0,
+    outside: ctx.curvaOut === 'outside' ? w.outside : 0,
   };
+  // Nobody of ours is in the stand.
+  if (ctx.curvaOut) out.ownChant = out.silence = out.steward = 0;
   // Not twice in a row.
   if (st.lastFamily) out[st.lastFamily] = 0;
   return out;
@@ -387,7 +410,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
         id: `${e.seq}.0`,
         seq: e.seq,
         sub: 0,
-        key: pickVariantKey(ctx, d.family, e.seq, memory),
+        key: pickVariantKey(ctx, familyFor(ctx, d.family), e.seq, memory),
         params: d.params,
         weight: e.weight,
         kind: 'event',
@@ -422,7 +445,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
           id: `${e.seq}.1`,
           seq: e.seq,
           sub: 1,
-          key: pickVariantKey(ctx, `${CHRONICLE_NS}.curva.${family}`, e.seq, memory),
+          key: pickVariantKey(ctx, familyFor(ctx, `${CHRONICLE_NS}.curva.${family}`), e.seq, memory),
           params: baseParams(ctx, e, null),
           weight: c.weight as EventWeight,
           kind: 'colour',
@@ -438,7 +461,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
   return lines;
 }
 
-/** Every template family the chronicle can use (tests check them against the catalog). */
+/** Every template family the chronicle can use with our sector open (tests check them against the catalog). */
 export function chronicleFamilies(): string[] {
   const NS = CHRONICLE_NS;
   const sides = ['own', 'rival'];
@@ -457,7 +480,7 @@ export function chronicleFamilies(): string[] {
   for (const k of ['scored', 'missed']) for (const s of sides) out.push(`${NS}.shootoutKick.${k}.${s}`);
   for (const k of ['win', 'draw', 'loss']) out.push(`${NS}.fullTime.${k}`);
   for (const k of ['up', 'down']) for (const s of sides) out.push(`${NS}.crowd.${k}.${s}`);
-  for (const f of COLOUR_FAMILIES) out.push(`${NS}.curva.${f}`);
+  for (const f of COLOUR_FAMILIES) if (f !== OUTSIDE) out.push(`${NS}.curva.${f}`);
   out.push(ANONYMOUS_KEY);
   return out;
 }

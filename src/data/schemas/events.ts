@@ -17,8 +17,9 @@ import {
   type StatKey,
 } from './people';
 import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
+import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
-import { RIVALRY_EVENT_KINDS, type RivalryEventKind } from './rivalsBalance';
+import { RIVALRY_EVENT_KINDS, RIVALRY_TYPE_VALUES, type RivalryEventKind } from './rivalsBalance';
 
 /**
  * Data-driven events (sez. 24): src/data/events/*.json, each file `{ "events": [EventDef...] }`.
@@ -39,6 +40,7 @@ import { RIVALRY_EVENT_KINDS, type RivalryEventKind } from './rivalsBalance';
  * {opponent}: the opponent of the match just played if the event has a recentResult
  * condition or the match was played today; otherwise of the next match (use
  * hasNextMatch to require one). Chained events keep the parent's {opponent}.
+ * {slo} {president} {coach}: people of the followed club today.
  * An event whose texts use a param that cannot be resolved now (no group, no
  * match...) is not eligible: a raw {param} is never shown.
  *
@@ -66,6 +68,10 @@ const targetSchema = actorNameSchema;
 
 export type MatchResultKind = 'win' | 'draw' | 'loss';
 export type EventPhase = 'morning' | 'evening' | 'chain';
+
+/** Groups of our curva an event can be about (condition curvaGroup). */
+export const CURVA_GROUP_PICKS = ['challenger', 'hegemon', 'rising', 'falling', 'newest', 'ally', 'tense', 'pair'] as const;
+export type CurvaGroupPick = (typeof CURVA_GROUP_PICKS)[number];
 
 /* --------------------------------------------------------------- conditions */
 
@@ -117,6 +123,41 @@ export type Condition =
   | { type: 'item'; itemType: string; min?: number; max?: number }
   /** M5: the protagonist has an active DASPO (true) / has none (false). */
   | { type: 'daspo'; value: boolean }
+  /**
+   * M7: relation of the followed fanbase with the match opponent ('match', the {opponent} of the
+   * texts) or with our closest friend ('friend', the {friend} of the texts: best relation among
+   * twinned and friendly fanbases). False when there is no such fanbase.
+   */
+  | { type: 'rivalry'; with: 'match' | 'friend'; types: (typeof RIVALRY_TYPE_VALUES)[number][]; min?: number; max?: number }
+  /**
+   * M7: another group of our curva, the {otherGroup} of the texts (its leader: {otherLeader}).
+   *   challenger  strongest group after the hegemon, when the hegemon is ours
+   *   hegemon     the group that leads the curva, when it is not ours
+   *   rising / falling   NPC group in that phase
+   *   newest      group born in the last 60 days
+   *   ally / tense   best / worst relation with ours (alliance; tension or conflict)
+   *   pair        worst relation between two groups that are not ours (tension or conflict): the
+   *               second one is {thirdGroup}
+   * maxGap: highest |respect of ours - respect of {otherGroup}|. False when there is no such group.
+   */
+  | { type: 'curvaGroup'; pick: CurvaGroupPick; maxGap?: number }
+  /** M7: the protagonist's group leads (true) / does not lead (false) the curva. */
+  | { type: 'hegemony'; value: boolean }
+  /** M7: relation of the followed club with the protagonist's group (-100..100). False without a group. */
+  | { type: 'clubRelation'; min?: number; max?: number }
+  /**
+   * M7: dealings of the protagonist's group with the club, every field given must hold.
+   *   campaign            contest in force against that target ('any'), or none ('none')
+   *   agreement           at least one agreement in force / none
+   *   sanctionedWithin    the club was sanctioned because of the curva in the last N days
+   */
+  | { type: 'clubAffairs'; campaign?: CampaignTarget | 'any' | 'none'; agreement?: boolean; sanctionedWithin?: number }
+  /**
+   * M7: our sector is closed for the next match (today's before and after it is played included).
+   * An event with matchday true (at home or anywhere) never fires on such a day unless it has this
+   * condition: those events are about being in the stand.
+   */
+  | { type: 'sectorClosed'; value: boolean }
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /** Extra random gate (consumes the engine RNG). Use sparingly: prefer weight. */
@@ -171,6 +212,22 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub']) }),
     z.object({ type: z.literal('item'), itemType: idSchema, ...range }),
     z.object({ type: z.literal('daspo'), value: z.boolean() }),
+    z.object({
+      type: z.literal('rivalry'),
+      with: z.enum(['match', 'friend']),
+      types: z.array(z.enum(RIVALRY_TYPE_VALUES)).min(1),
+      ...range,
+    }),
+    z.object({ type: z.literal('curvaGroup'), pick: z.enum(CURVA_GROUP_PICKS), maxGap: z.number().min(0).optional() }),
+    z.object({ type: z.literal('hegemony'), value: z.boolean() }),
+    z.object({ type: z.literal('clubRelation'), ...range }),
+    z.object({
+      type: z.literal('clubAffairs'),
+      campaign: z.enum([...CAMPAIGN_TARGETS, 'any', 'none']).optional(),
+      agreement: z.boolean().optional(),
+      sanctionedWithin: z.number().int().min(0).optional(),
+    }),
+    z.object({ type: z.literal('sectorClosed'), value: z.boolean() }),
     z.object({ type: z.literal('pezza'), state: z.enum(['held', 'lost', 'captured']) }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
@@ -246,8 +303,35 @@ export type Effect =
     }
   /** M5: DASPO for the protagonist (sim/law/justice.ts). gravity 0-1 sets the length unless months is given. */
   | { type: 'daspo'; gravity?: number; months?: number; reporting?: boolean }
-  /** M5: event between the followed fanbase and the match opponent / worst rival (sim/rivals). */
-  | { type: 'rivalry'; kind: RivalryEventKind; opponent?: 'match' | 'rival'; scale?: number };
+  /** M5: event between the followed fanbase and the match opponent / worst rival / closest friend (sim/rivals). */
+  | { type: 'rivalry'; kind: RivalryEventKind; opponent?: 'match' | 'rival' | 'friend'; scale?: number }
+  /** M7: the protagonist's answer to the pending motion on a tie (sim/rivals/diplomacy.ts). */
+  | { type: 'tieVote'; vote: 'yes' | 'no' | 'abstain' }
+  /**
+   * M7: relation between two groups of our curva. between: 'us' = ours and {otherGroup} (default),
+   * 'pair' = {otherGroup} and {thirdGroup}. bond: lasting part (balance curva.bond).
+   */
+  | { type: 'curvaRelation'; between?: 'us' | 'pair'; delta: number; bond?: number }
+  /** M7: respect in the curva of our group (default), {otherGroup} or {thirdGroup}. */
+  | { type: 'groupRespect'; group?: 'own' | 'other' | 'third'; delta: number }
+  /** M7: people without a record who move from {otherGroup} to ours (delta > 0) or the other way. */
+  | { type: 'curvaPeople'; delta: number }
+  /** M7: the protagonist's ballot on a common decision of the curva (sim/curva/table.ts). */
+  | { type: 'curvaVote'; vote: 'yes' | 'no' | 'abstain' }
+  /** M7: his answer to a group that asks to merge with ours (sim/curva/lifecycle.ts). */
+  | { type: 'curvaMerge'; accept: boolean }
+  /** M7: relation of the followed club with the protagonist's group. */
+  | { type: 'clubRelation'; delta: number }
+  /** M7: pressure of the campaign of the protagonist's group. Nothing without one. */
+  | { type: 'clubPressure'; delta: number }
+  /** M7: an agreement given or taken back outside the requests. Without kind: the latest one is taken back. */
+  | { type: 'clubAgreement'; op: 'grant' | 'withdraw'; kind?: RequestKind }
+  /** M7: the leader's decision for the match with the sector closed (sim/club/closure.ts). */
+  | { type: 'closureChoice'; choice: 'outside' | 'home' }
+  /** M7: the protagonist follows his group outside the gates that day, or not. */
+  | { type: 'closureAttend'; attend: boolean }
+  /** M7: his ballot on the campaign proposed by the leader (sim/club/campaign.ts). */
+  | { type: 'campaignVote'; vote: 'yes' | 'no' | 'abstain' };
 
 const checkFields = {
   attributes: z.array(anyAttributeKeySchema).min(1),
@@ -346,9 +430,26 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({
       type: z.literal('rivalry'),
       kind: z.enum(RIVALRY_EVENT_KINDS),
-      opponent: z.enum(['match', 'rival']).optional(),
+      opponent: z.enum(['match', 'rival', 'friend']).optional(),
       scale: z.number().min(0).max(3).optional(),
     }),
+    z.object({ type: z.literal('tieVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
+    z.object({
+      type: z.literal('curvaRelation'),
+      between: z.enum(['us', 'pair']).optional(),
+      delta: z.number(),
+      bond: z.number().min(0).optional(),
+    }),
+    z.object({ type: z.literal('groupRespect'), group: z.enum(['own', 'other', 'third']).optional(), delta: z.number() }),
+    z.object({ type: z.literal('curvaPeople'), delta: z.number().int() }),
+    z.object({ type: z.literal('curvaVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
+    z.object({ type: z.literal('curvaMerge'), accept: z.boolean() }),
+    z.object({ type: z.literal('clubRelation'), delta: z.number() }),
+    z.object({ type: z.literal('clubPressure'), delta: z.number() }),
+    z.object({ type: z.literal('clubAgreement'), op: z.enum(['grant', 'withdraw']), kind: z.enum(REQUEST_KINDS).optional() }),
+    z.object({ type: z.literal('closureChoice'), choice: z.enum(['outside', 'home']) }),
+    z.object({ type: z.literal('closureAttend'), attend: z.boolean() }),
+    z.object({ type: z.literal('campaignVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
   ]),
 );
 

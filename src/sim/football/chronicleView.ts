@@ -10,7 +10,7 @@ import type { ChronicleBalance } from '@/data/schemas/chronicleBalance';
 import { buildChronicle, type ChronicleContext, type ChronicleLine } from './chronicle';
 import { clubDef } from './defs';
 import { getMatchCentre, type MatchCentreView } from './liveViews';
-import type { LiveEvent, Side } from './liveTypes';
+import type { MatchReport, Side } from './liveTypes';
 import { findReport } from './report';
 
 export interface MatchChronicleView {
@@ -24,9 +24,8 @@ export interface MatchChronicleView {
   pacing: ChronicleBalance['pacing'];
 }
 
-function allEvents(world: World, matchId: string): LiveEvent[] {
-  if (world.liveMatch?.matchId === matchId) return world.liveMatch.events;
-  return findReport(world, matchId)?.events ?? [];
+function recordOf(world: World, matchId: string): Pick<MatchReport, 'events' | 'curvaOut'> | null {
+  return world.liveMatch?.matchId === matchId ? world.liveMatch : findReport(world, matchId);
 }
 
 export function getMatchChronicle(
@@ -40,6 +39,7 @@ export function getMatchChronicle(
   const followedSide: Side = full.home.club.id === world.followedClubId ? 'home' : 'away';
   const own = followedSide === 'home' ? full.home.club : full.away.club;
   const rival = followedSide === 'home' ? full.away.club : full.home.club;
+  const record = recordOf(world, full.matchId);
   const ctx: ChronicleContext = {
     matchId: full.matchId,
     followedSide,
@@ -50,8 +50,9 @@ export function getMatchChronicle(
     footballers: Object.fromEntries(Object.entries(full.footballers).map(([id, f]) => [id, { name: f.name }])),
     text: data.text,
     cfg: data.balance.chronicle,
+    ...(record?.curvaOut && { curvaOut: record.curvaOut }),
   };
-  const lines = buildChronicle(allEvents(world, full.matchId), ctx).filter((l) => l.seq > sinceSeq);
+  const lines = buildChronicle(record?.events ?? [], ctx).filter((l) => l.seq > sinceSeq);
   return {
     centre: full,
     followedSide,

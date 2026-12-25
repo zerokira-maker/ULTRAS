@@ -1,0 +1,952 @@
+{
+  "events": [
+    {
+      "id": "club-closure-leader",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "choices": [
+        {
+          "id": "outside",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "closureChoice",
+              "choice": "outside"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "closureChoice",
+              "choice": "home"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "home",
+      "expiresInDays": 2
+    },
+    {
+      "id": "club-closure-member",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "closureAttend",
+              "attend": true
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "closureAttend",
+              "attend": false
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay",
+      "expiresInDays": 2
+    },
+    {
+      "id": "club-campaign-vote",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "campaignVote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "campaignVote",
+              "vote": "no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "effects": [
+            {
+              "type": "campaignVote",
+              "vote": "abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain",
+      "expiresInDays": 5
+    },
+    {
+      "id": "club-fine-bill",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "clubAffairs",
+          "sanctionedWithin": 14
+        }
+      ],
+      "choices": [
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 300
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -300
+            },
+            {
+              "type": "clubRelation",
+              "delta": 5
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.club-fine-bill.outcome.pay"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": -80
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-fine-bill.outcome.collectOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "treasury",
+                  "delta": -200
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": 2
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-fine-bill.outcome.collectBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -5
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.club-fine-bill.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "club-president-meeting",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "clubAffairs",
+              "campaign": "president"
+            },
+            {
+              "type": "clubRelation",
+              "max": -40
+            }
+          ]
+        }
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "clubRelation",
+                  "delta": 8
+                },
+                {
+                  "type": "clubPressure",
+                  "delta": -6
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -0.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-president-meeting.outcome.listenOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "clubRelation",
+                  "delta": 2
+                },
+                {
+                  "type": "clubPressure",
+                  "delta": -4
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-president-meeting.outcome.listenBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demand",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "clubRelation",
+                  "delta": -3
+                },
+                {
+                  "type": "clubPressure",
+                  "delta": 5
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-president-meeting.outcome.demandOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "clubRelation",
+                  "delta": -7
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-president-meeting.outcome.demandBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -5
+            },
+            {
+              "type": "clubPressure",
+              "delta": 2
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.club-president-meeting.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "club-coach-gate",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "loss"
+          ],
+          "withinDays": 4
+        }
+      ],
+      "choices": [
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 2
+            },
+            {
+              "type": "clubPressure",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.club-coach-gate.outcome.listen"
+            }
+          ]
+        },
+        {
+          "id": "confront",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "courage"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "clubPressure",
+                  "delta": 3
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-coach-gate.outcome.confrontOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-coach-gate.outcome.confrontBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubPressure",
+              "delta": 2
+            },
+            {
+              "type": "clubRelation",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.club-coach-gate.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave",
+      "expiresInDays": 1
+    },
+    {
+      "id": "club-agreement-price",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "clubAffairs",
+          "agreement": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 4
+            },
+            {
+              "type": "clubPressure",
+              "delta": -8
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.club-agreement-price.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "negotiate",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "clubRelation",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-agreement-price.outcome.negotiateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "clubAgreement",
+                  "op": "withdraw"
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-agreement-price.outcome.negotiateBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": 1
+            },
+            {
+              "type": "clubRelation",
+              "delta": -3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.club-agreement-price.outcome.refuseKeep"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "clubAgreement",
+                      "op": "withdraw"
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.club-agreement-price.outcome.refuseLose"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "club-footballers-stand",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "loss"
+          ],
+          "withinDays": 0
+        }
+      ],
+      "choices": [
+        {
+          "id": "applaud",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "clubRelation",
+              "delta": 1
+            },
+            {
+              "type": "clubPressure",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.club-footballers-stand.outcome.applaud"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "clubRelation",
+              "delta": -1
+            },
+            {
+              "type": "clubPressure",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.club-footballers-stand.outcome.turn"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "voice",
+                "courage"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "clubPressure",
+                  "delta": 2
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-footballers-stand.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-footballers-stand.outcome.askBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "turn",
+      "expiresInDays": 1
+    },
+    {
+      "id": "club-outside-gates",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "sectorClosed",
+          "value": true
+        },
+        {
+          "type": "flag",
+          "key": "club.outside",
+          "set": true
+        },
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "injured",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "move",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.club-outside-gates.outcome.move"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 1
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 0.5
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-outside-gates.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-outside-gates.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "courage",
+                "composure"
+              ],
+              "difficulty": 13,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-outside-gates.outcome.stayOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 6
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.club-outside-gates.outcome.stayBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "move",
+      "expiresInDays": 1
+    }
+  ]
+}

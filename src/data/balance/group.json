@@ -85,6 +85,12 @@
     },
     "extremeShare": 0.5
   },
+  "drift": {
+    "publicImage": { "target": 45, "rate": 0.1 },
+    "clubRelation": { "target": 0, "rate": 0.1 },
+    "respect": { "above": 60, "rate": 0.05 },
+    "reputation": { "above": 50, "rate": 0.05 }
+  },
   "assembly": {
     "reviewBelow": 45,
     "neutralApproval": 50,

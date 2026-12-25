@@ -76,7 +76,14 @@
       "favour": "Favore reso",
       "solidarity": "Solidarietà",
       "insult": "Offesa",
-      "truce": "Tregua"
+      "truce": "Tregua",
+      "incident": "Incidenti",
+      "visit": "Visita tra amici",
+      "breakup": "Legame rotto",
+      "pact": "Gemellaggio stretto",
+      "refusal": "Gemellaggio rifiutato",
+      "snub": "Sgarbo",
+      "sided": "Scelta di campo"
     }
   },
   "law": {
@@ -634,6 +641,55 @@
         "noChant": "La scaletta è vuota: scegli un coro dalla libreria.",
         "forbidden": "Con il tuo ruolo non guidi la curva."
       }
+    },
+    "rivals": {
+      "notMember": "Non fai parte di nessun gruppo.",
+      "role": "Decide il capo del gruppo, oppure il direttivo su proposta di chi cura le relazioni esterne.",
+      "unknownFanbase": "Tifoseria non trovata.",
+      "hostile": "Con questa tifoseria c'è ostilità: non è il momento di parlare di legami.",
+      "notFriendly": "Prima di un gemellaggio serve un'amicizia, e con loro ancora non c'è.",
+      "alreadyTwinned": "Il gemellaggio con questa tifoseria c'è già.",
+      "nothingToBreak": "Non c'è nessun legame da rompere.",
+      "tooMany": "La curva ha già tutti i gemellaggi che può onorare.",
+      "motionPending": "C'è già una proposta in corso: prima va chiusa quella.",
+      "cooldown": "L'ultima proposta è troppo recente: serve tempo prima di presentarne un'altra.",
+      "rest": "Con questa tifoseria la questione è stata chiusa da poco."
+    },
+    "curva": {
+      "notMember": "Non fai parte di nessun gruppo.",
+      "role": "Il tuo ruolo non basta per parlare a nome della curva.",
+      "noMatch": "Non c'è una partita abbastanza vicina su cui decidere.",
+      "alone": "Nessun altro gruppo può partecipare.",
+      "decided": "Per questa partita la curva ha già deciso.",
+      "pause": "L'ultima proposta è troppo recente: serve tempo prima di chiedere altro alla curva.",
+      "needChoreography": "Prima serve una coreografia nel piano partita.",
+      "needTrip": "Prima va organizzata la trasferta.",
+      "needProtest": "Prima serve una contestazione nel piano partita.",
+      "unknownPair": "Gruppi non trovati.",
+      "notTense": "Tra questi due gruppi non c'è niente da ricucire.",
+      "mediationPause": "L'ultima mediazione è troppo recente: serve tempo prima di tentarne un'altra.",
+      "mediationRest": "Con questi due gruppi ci hai già provato da poco.",
+      "closed": "Per quella partita il settore è chiuso: non c'è niente da decidere."
+    },
+    "club": {
+      "notMember": "Non fai parte di nessun gruppo.",
+      "role": "Il tuo ruolo non basta per parlare con la società a nome del gruppo.",
+      "waiting": "C'è già una richiesta in attesa di risposta.",
+      "active": "Questo accordo c'è già.",
+      "pause": "L'ultima risposta è troppo recente: serve tempo prima di chiedere altro.",
+      "rest": "Su questo la società ha già detto no da poco.",
+      "presidentCampaign": "State contestando la presidenza: finché dura, la società non concede niente.",
+      "notNeeded": "Con la società non c'è niente da ricucire.",
+      "talkPause": "L'ultimo colloquio è troppo recente: serve tempo prima di chiederne un altro.",
+      "leaderOnly": "Lo decide solo chi guida il gruppo.",
+      "campaignOn": "C'è già una contestazione in corso.",
+      "campaignPause": "L'ultima contestazione è troppo recente: il gruppo non ne reggerebbe subito un'altra.",
+      "tooEarly": "Non è il momento: il campionato è appena cominciato, oppure è già finito.",
+      "noCampaign": "Non c'è nessuna contestazione in corso.",
+      "picketPause": "L'ultimo presidio è troppo recente: serve tempo prima di farne un altro.",
+      "matchToday": "Oggi si gioca: il presidio va fatto un altro giorno.",
+      "noClosure": "Il settore non è chiuso.",
+      "closureLate": "È troppo tardi: si gioca oggi e la decisione è presa."
     }
   },
   "common": {
@@ -892,6 +948,8 @@
     "members": "Membri",
     "orgchart": "Organigramma",
     "curva": "Curva",
+    "fanbases": "Tifoserie",
+    "society": "Società",
     "news": "Notizie",
     "matchplan": "Piano partita"
   },
@@ -6106,8 +6164,8 @@
       },
       "title": "Ospiti dal gruppo amico",
       "body": {
-        "v1": "Un gruppo di tifosi amici arriva in città per la partita e passa dalla sede. Vanno accolti come si deve.",
-        "v2": "Dal gruppo gemellato è arrivata una delegazione e in sede si prepara tavola. Serve una mano in più a servire e a parlare."
+        "v1": "Alcuni tifosi {friend, del} sono in città e passano dalla sede. Vanno accolti come si deve.",
+        "v2": "È arrivata una delegazione della curva {friend, del} e in sede si prepara tavola. Serve una mano in più a servire e a parlare."
       },
       "outcome": {
         "host": {
@@ -7176,6 +7234,742 @@
         "v1": "Chi non ha l’abbonamento può ritirare il biglietto per {club}-{opponent} ai punti vendita fino a due ore prima del fischio.",
         "v2": "Per oggi i biglietti del settore sono ancora disponibili. In coda c’è più gente del solito."
       }
+    },
+    "tie-motion-twin": {
+      "title": "Si vota un gemellaggio",
+      "body": {
+        "v1": "{proposer} porta in direttivo una proposta: fare dell'amicizia con la curva {opponent, del} un gemellaggio. Il gruppo {group} deve decidere se chiederlo, e tra chi vota ci sei anche tu.",
+        "v2": "«Con loro si può fare sul serio.» {proposer} parla della curva {opponent, del} e chiede al direttivo del gruppo {group} un voto sul gemellaggio. Se passa, toccherà a loro rispondere.",
+        "v3": "All'ordine del giorno c'è la curva {opponent, del}. Per {proposer} l'amicizia non basta più: vuole un gemellaggio, con quello che comporta in casa, in trasferta e quando serve gente. Il direttivo del gruppo {group} vota."
+      },
+      "choice": {
+        "yes": "Vota a favore",
+        "no": "Vota contro",
+        "abstain": "Ti astieni"
+      }
+    },
+    "tie-motion-break": {
+      "title": "Si vota una rottura",
+      "body": {
+        "v1": "{proposer} chiede al direttivo del gruppo {group} di fare un passo indietro con la curva {opponent, del}. C'è chi è amico di una delle due tifoserie e nemico dell'altra, e così, dice, non si va avanti.",
+        "v2": "«Non si può stare con tutti.» {proposer} mette ai voti il legame con la curva {opponent, del}: le loro amicizie e le nostre non vanno più d'accordo. Il gruppo {group} deve scegliere.",
+        "v3": "In direttivo si parla della curva {opponent, del}, e non tutti alzano gli occhi dal tavolo. {proposer} vuole prendere le distanze, perché tra amici degli uni e nemici degli altri la situazione è diventata scomoda. Il gruppo {group} vota."
+      },
+      "choice": {
+        "yes": "Vota per la rottura",
+        "no": "Vota contro",
+        "abstain": "Ti astieni"
+      }
+    },
+    "tie-leader-twin": {
+      "title": "Un gemellaggio da decidere",
+      "body": {
+        "v1": "{proposer} ti porta un'idea: chiedere il gemellaggio alla curva {opponent, del}, con cui c'è già un'amicizia. Il gruppo {group} lo guidi tu, e l'ultima parola è la tua.",
+        "v2": "«Secondo me sono pronti. Se glielo chiediamo, ci stanno.» {proposer} parla della curva {opponent, del} e di un gemellaggio con il gruppo {group}. Non c'è bisogno di un voto: basta un tuo sì.",
+        "v3": "{proposer} segue da tempo i rapporti con la curva {opponent, del} e pensa che si possa passare dall'amicizia al gemellaggio. Senza il tuo consenso il gruppo {group} non si muove."
+      },
+      "choice": {
+        "yes": "Fai partire la proposta",
+        "no": "Lascia le cose come stanno"
+      },
+      "outcome": {
+        "yes": {
+          "title": "La proposta è partita",
+          "body": "{proposer} porta la richiesta alla curva {opponent, del}. Risponderanno nei prossimi giorni."
+        },
+        "no": {
+          "title": "Se ne riparlerà",
+          "body": "Con la curva {opponent, del} non si chiede niente. {proposer} prende atto e non insiste."
+        }
+      }
+    },
+    "tie-leader-break": {
+      "title": "Un legame che pesa",
+      "body": {
+        "v1": "{proposer} ti consiglia di fare un passo indietro con la curva {opponent, del}. C'è chi sta con una delle due tifoserie e contro l'altra, e il gruppo {group} rischia di trovarsi in mezzo. Decidi tu.",
+        "v2": "«Prima o poi ci chiederanno da che parte stiamo.» {proposer} parla della curva {opponent, del}, delle loro amicizie e delle nostre. La proposta è prendere le distanze; per il gruppo {group} rispondi tu.",
+        "v3": "{proposer} ha cambiato idea sul legame con la curva {opponent, del}, o almeno ha smesso di tacere: gli amici degli uni sono i nemici degli altri. Chiede che il gruppo {group} faccia un passo indietro."
+      },
+      "choice": {
+        "yes": "Prendi le distanze",
+        "no": "Il legame resta"
+      },
+      "outcome": {
+        "no": {
+          "title": "Nessun passo indietro",
+          "body": "Con la curva {opponent, del} non cambia niente. {proposer} dice che il problema rimane, e che ne terrà conto."
+        }
+      }
+    },
+    "host-friends": {
+      "title": "Ospiti da trattare bene",
+      "body": {
+        "v1": "In casa contro {opponent, il}, e la loro è una curva amica. Il gruppo {group} deve decidere come ricevere i loro, e la decisione passa da te.",
+        "v2": "Dalla curva {opponent, del} hanno chiesto se il gruppo {group} ha in programma qualcosa per la partita. Non lo pretendono, ma la domanda l'hanno fatta.",
+        "v3": "La partita con {opponent, il} porta in città gente amica. Nel gruppo {group} c'è chi vorrebbe fare le cose in grande e chi guarda la cassa. Aspettano un tuo cenno."
+      },
+      "choice": {
+        "feast": "Offri un pranzo a tutti (200 € dalla cassa)",
+        "welcome": "Accoglienza semplice (40 € dalla cassa)",
+        "skip": "Non organizzare niente"
+      },
+      "outcome": {
+        "feast": {
+          "title": "Tavolata per gli ospiti",
+          "body": "La spesa è fatta e in cucina i volontari non mancano. Dalla curva {opponent, del} fanno sapere che la prossima volta apparecchiano loro."
+        },
+        "welcome": {
+          "title": "Quanto basta",
+          "body": "Due casse di birra e qualcuno incaricato di fare gli onori di casa. Dalla curva {opponent, del} ringraziano: di più non chiedevano."
+        },
+        "skip": {
+          "title": "Una porta chiusa",
+          "body": "Il gruppo non ha niente in programma, e lo fai sapere. Dalla curva {opponent, del} rispondono con due parole. Se la sono presa."
+        }
+      }
+    },
+    "host-newcomers": {
+      "title": "Gente che non conosciamo",
+      "body": {
+        "v1": "Con la curva {opponent, del} non c'è amicizia e non c'è rivalità. In vista della partita in casa, qualcuno nel gruppo {group} propone di conoscerli: un invito, niente di più.",
+        "v2": "In casa si gioca contro {opponent, il}, una tifoseria con cui non abbiamo niente in sospeso. Nel gruppo {group} c'è chi dice che i rapporti si costruiscono proprio così, partendo da zero."
+      },
+      "choice": {
+        "invite": "Invita una loro delegazione (120 € dalla cassa)",
+        "nod": "Fai arrivare un saluto",
+        "ignore": "Lascia perdere"
+      },
+      "outcome": {
+        "inviteOk": {
+          "title": "Hanno detto sì",
+          "body": "L'invito è piaciuto. Dalla curva {opponent, del} hanno richiamato in fretta, con più domande che formalità. È un inizio."
+        },
+        "inviteBad": {
+          "title": "Un sì di cortesia",
+          "body": "Hanno accettato, ma il discorso non è mai decollato: frasi brevi, molti silenzi. Alla curva {opponent, del} resta il gesto, e poco altro."
+        },
+        "nod": {
+          "title": "Un saluto",
+          "body": "Il saluto arriva alla curva {opponent, del} e viene ricambiato. Nessuno si è impegnato a niente."
+        }
+      }
+    },
+    "friends-call": {
+      "title": "I gemellati chiedono gente",
+      "body": {
+        "v1": "Chiamano dalla curva {friend, del}. Li aspetta una partita difficile e temono di essere pochi. Non fanno giri di parole: chiedono al gruppo {group} quanti ne può mandare.",
+        "v2": "«Se potete, venite. Se non potete, ditecelo subito.» Dalla curva {friend, del} si preparano a una giornata pesante fuori dallo stadio, e il gemellaggio vale anche per questo. Il gruppo {group} aspetta che sia tu a rispondere."
+      },
+      "choice": {
+        "go": "Parti con un gruppo dei nostri",
+        "money": "Manda un aiuto in denaro (150 € dalla cassa)",
+        "decline": "Rispondi che non potete"
+      },
+      "outcome": {
+        "goOk": {
+          "title": "C'eravamo",
+          "body": "Fuori dallo stadio la tensione si è sentita, ma siete rimasti compatti e nessuno ha perso la testa. Dalla curva {friend, del} vi hanno salutato uno per uno, prima di lasciarvi ripartire."
+        },
+        "goBad": {
+          "title": "Una giornata storta",
+          "body": "È successo tutto in fretta, e a te è andata male: qualche giorno di stop e i documenti in mano a chi li ha voluti controllare. Dalla curva {friend, del} chiamano per sapere come stai."
+        },
+        "money": {
+          "title": "Un aiuto a distanza",
+          "body": "I soldi arrivano alla curva {friend, del} e serviranno. Ringraziano. Avevano chiesto persone, ma non lo fanno pesare."
+        },
+        "decline": {
+          "title": "Non questa volta",
+          "body": "Dalla curva {friend, del} prendono atto. Nessuna polemica al telefono, ma la chiamata finisce prima del solito."
+        }
+      }
+    },
+    "friends-call-ride": {
+      "title": "Un posto in macchina",
+      "body": {
+        "v1": "{mate} va a vedere una partita {friend, del} insieme ai tifosi amici. In macchina c'è ancora un posto, e la proposta è per te.",
+        "v2": "«Andiamo a trovare quelli {friend, del}. Si divide la benzina e si torna in nottata.» {mate} ha già la macchina e gli orari. Manca solo la tua risposta."
+      },
+      "choice": {
+        "go": "Vai con loro (30 €)",
+        "stay": "Resti a casa"
+      },
+      "outcome": {
+        "go": {
+          "title": "Dall'altra parte, da amici",
+          "body": "Una partita guardata senza soffrire, in mezzo a gente che ti ha fatto posto. In macchina, al ritorno, {mate} parla per un'ora di come cantano nella curva {friend, del}."
+        },
+        "stay": {
+          "title": "Sarà per un'altra volta",
+          "body": "{mate} ci resta un po' male, poi si mette a cercare qualcun altro per il posto che avanza."
+        }
+      }
+    },
+    "friends-doubt": {
+      "title": "Non tutti la pensano così",
+      "body": {
+        "v1": "Il gemellaggio con la curva {friend, del} non convince {critic}. Dice che quando c'è da muoversi ci muoviamo sempre noi, e vuole sapere cosa ne pensi.",
+        "v2": "«Mi spieghi cosa ci lega ancora a quelli {friend, del}?» {critic} te lo chiede davanti ad altri del gruppo {group}. Qualcuno smette di parlare per sentire la risposta."
+      },
+      "choice": {
+        "defend": "Difendi il gemellaggio",
+        "listen": "Ascolta le sue ragioni"
+      },
+      "outcome": {
+        "defend": {
+          "title": "La parola data",
+          "body": "Dici che un gemellaggio non si pesa a ogni partita. {critic} non cambia idea, e non fa niente per nasconderlo. Alla curva {friend, del} la tua risposta arriva, e fa piacere."
+        },
+        "listen": {
+          "title": "Uno sfogo",
+          "body": "Lasci parlare {critic} fino in fondo, senza promettere niente. In sala l'aria si alleggerisce. Qualcosa però arriva anche alla curva {friend, del}, dove la cosa piace meno."
+        }
+      }
+    },
+    "friends-dinner": {
+      "title": "A cena con gli amici",
+      "body": {
+        "v1": "Alcuni tifosi {friend, del} sono in città e si fermano a cena con il gruppo {group}. Il posto libero è proprio in mezzo a loro.",
+        "v2": "Tavolata lunga, questa sera: ci sono i nostri e c'è chi è venuto dalla curva {friend, del}. Qualcuno ti passa il pane e ti chiede da quanto segui {club, il}."
+      },
+      "choice": {
+        "talk": "Fermati a parlare con loro",
+        "toast": "Offri un giro (10 €)"
+      },
+      "outcome": {
+        "talk": {
+          "title": "Nomi e numeri",
+          "body": "Vi raccontate viaggi, stadi, gente persa per strada. Quando ti alzi hai in tasca un paio di numeri di telefono della curva {friend, del}."
+        },
+        "toast": {
+          "title": "Bicchieri alzati",
+          "body": "Il primo brindisi è per gli ospiti, il secondo per chi non è potuto venire. Al terzo nessuno tiene più il conto."
+        }
+      }
+    },
+    "curva-common-vote-support": {
+      "title": "Una voce sola, ai voti",
+      "body": {
+        "v1": "Il gruppo {otherGroup}, che guida la curva, vuole un tifo coordinato contro {opponent, il}: un solo lanciacori, un solo ritmo. {proposer} raduna i capi e chiede un voto. Per il gruppo {group} rispondi tu. Chi vota contro e perde si tiene fuori.",
+        "v2": "«Contro {opponent, il} si canta tutti insieme o non ci sente nessuno.» {proposer} parla a nome del gruppo {otherGroup} e vuole sapere chi ci sta. Vorrebbe dire seguire il loro lanciacori. Tocca a te dire cosa farà il gruppo {group}.",
+        "v3": "{proposer} fa il giro dei gruppi prima della partita contro {opponent, il}. La proposta è del gruppo {otherGroup}: una scaletta unica, decisa da loro. Nel gruppo {group} qualcuno è d'accordo, altri non vogliono prendere il tempo da nessuno. Il voto è il tuo."
+      },
+      "choice": {
+        "yes": "Vota a favore",
+        "no": "Vota contro",
+        "abstain": "Ti astieni"
+      }
+    },
+    "curva-common-vote-trip": {
+      "title": "Partire insieme, ai voti",
+      "body": {
+        "v1": "Per la trasferta contro {opponent, il} il gruppo {otherGroup} propone un ritrovo unico e un solo gruppo di testa, il loro. {proposer} chiede ai capi di votare. Per il gruppo {group} decidi tu. Se passa con il tuo voto contrario, viaggiate per conto vostro.",
+        "v2": "«Se arriviamo divisi, là fuori siamo quattro gruppetti.» {proposer} parla della trasferta contro {opponent, il} e chiede a tutti di partire con il gruppo {otherGroup}. Essere di più aiuta, se succede qualcosa. Gli altri capi guardano te.",
+        "v3": "{proposer} ha già in mente orari e percorso: contro {opponent, il} la curva dovrebbe viaggiare unita, con il gruppo {otherGroup} a organizzare. Mancano i voti. Il tuo vale per tutto il gruppo {group}."
+      },
+      "choice": {
+        "yes": "Vota a favore",
+        "no": "Vota contro",
+        "abstain": "Ti astieni"
+      }
+    },
+    "curva-merge-ask": {
+      "title": "Il gruppo {otherGroup} chiede di entrare",
+      "body": {
+        "v1": "{otherLeader} chiede di vederti senza nessun altro. Il gruppo {otherGroup} è rimasto con poca gente e non regge un'altra stagione. La richiesta è semplice: entrare tutti nel gruppo {group}, sotto il vostro striscione.",
+        "v2": "«Lo striscione lo pieghiamo noi, non ce lo deve chiedere nessuno.» {otherLeader} guida il gruppo {otherGroup} da quando riempiva mezzo settore, e adesso chiede un posto nel gruppo {group}. I tuoi li conoscono bene, nel bene e nel male.",
+        "v3": "Il gruppo {otherGroup} conta sempre meno presenze, e {otherLeader} preferisce scegliere finché può. Vorrebbe portare i suoi nel gruppo {group}. Sarebbero braccia in più, e anche gente abituata a fare a modo proprio."
+      },
+      "choice": {
+        "accept": "Accoglili nel gruppo",
+        "refuse": "Rifiuta"
+      },
+      "outcome": {
+        "refuse": {
+          "title": "Ognuno per la sua strada",
+          "body": "{otherLeader} ti ringrazia per la franchezza e si alza. Il gruppo {otherGroup} cercherà un altro posto in curva, oppure chiuderà."
+        }
+      }
+    },
+    "curva-challenge-leader": {
+      "title": "Vogliono il centro della curva",
+      "body": {
+        "v1": "Il gruppo {otherGroup} è cresciuto, e da qualche partita il suo striscione è più vicino al centro. {otherLeader} adesso lo dice apertamente: quel posto non è del gruppo {group} per diritto. Il direttivo si aspetta una risposta.",
+        "v2": "«Contiamoci. Poi vediamo chi deve stare in mezzo.» {otherLeader} lo dice davanti a gente di tutti i gruppi. Tra il gruppo {otherGroup} e il gruppo {group} la distanza ormai è poca, e chi ascolta lo sa.",
+        "v3": "Messaggio di {otherLeader}, senza saluti: il gruppo {otherGroup} vuole il centro della curva già dalla prossima in casa. Nel direttivo del gruppo {group} c'è chi ride e chi ha smesso di ridere."
+      },
+      "choice": {
+        "hold": "Il centro resta nostro, e glielo dici in faccia",
+        "share": "Proponi di dividere il centro",
+        "wait": "Lascia cadere la cosa"
+      },
+      "outcome": {
+        "holdOk": {
+          "title": "Il centro non si tocca",
+          "body": "Vai da {otherLeader} e parli piano, senza che serva ripetere. Alla partita dopo lo striscione del gruppo {otherGroup} è di nuovo dov'era. Tra i due gruppi, però, non ci si saluta più."
+        },
+        "holdBad": {
+          "title": "Una brutta figura",
+          "body": "Ti scaldi troppo presto, e {otherLeader} non deve nemmeno alzare la voce. Chi era lì racconta la scena in giro, e il gruppo {group} ne esce più piccolo di com'era entrato."
+        },
+        "share": {
+          "title": "Due striscioni al centro",
+          "body": "Da adesso al centro ci sono due striscioni, il vostro e quello del gruppo {otherGroup}. {otherLeader} apprezza. Qualcuno dei vostri conta i metri persi."
+        },
+        "wait": {
+          "title": "Nessuna risposta",
+          "body": "Non rispondi, e in curva se ne accorgono. Il gruppo {otherGroup} non ha ottenuto niente, ma ha visto che si può chiedere."
+        }
+      }
+    },
+    "curva-challenge-rank": {
+      "title": "Posti in mezzo",
+      "body": {
+        "v1": "Manca un'ora alla partita contro {opponent, il} e in mezzo alla curva, dove sta sempre il gruppo {group}, ci sono già quelli del gruppo {otherGroup}. Uno appoggia lo zaino sul tuo gradone e ti guarda.",
+        "v2": "«Oggi stiamo qui noi, voi stringetevi.» Sono in sei o sette del gruppo {otherGroup}, entrati presto apposta. Dietro di te arrivano altri del gruppo {group}, ma per ora in prima fila ci sei tu.",
+        "v3": "Prima della partita contro {opponent, il} il gruppo {otherGroup} si è allargato di due file, e quelle due file sono del gruppo {group}. Nessuno urla. Stanno lì, con le braccia larghe, e aspettano di vedere cosa fai."
+      },
+      "choice": {
+        "firm": "Resta dove sei e non ti sposti",
+        "back": "Lascia le due file e spostati",
+        "board": "Fai chiamare {elder} del direttivo"
+      },
+      "outcome": {
+        "firmOk": {
+          "title": "Si stringono loro",
+          "body": "Resti fermo sul gradone, senza una parola di troppo. Dopo qualche minuto riprendono lo zaino e tornano verso il lato. Chi era dietro di te ti batte una mano sulla spalla."
+        },
+        "firmBad": {
+          "title": "Tre gradoni più in basso",
+          "body": "Una spinta, poi un'altra, e ti ritrovi a guardare la tua fila da sotto. Quando arrivano gli altri del gruppo {group} il posto è già preso, e la partita si guarda da lì."
+        },
+        "back": {
+          "title": "Due file più in là",
+          "body": "Vi spostate, e la partita si vede bene lo stesso. Quelli del gruppo {otherGroup} fanno un cenno. Tra i vostri c'è chi non ha parlato per tutto il primo tempo."
+        },
+        "board": {
+          "title": "Ci pensa il direttivo",
+          "body": "{elder} scende, scambia due parole con uno del gruppo {otherGroup} e le file si liberano. Poi si gira verso di te: la prossima volta, dice, si prova a sbrigarsela da soli."
+        }
+      }
+    },
+    "curva-takeover": {
+      "title": "A un passo dal centro",
+      "body": {
+        "v1": "Il gruppo {otherGroup} guida ancora la curva, ma la distanza dal gruppo {group} non è mai stata così poca. Nel direttivo c'è chi vuole portare lo striscione al centro senza chiedere permesso.",
+        "v2": "«Se non adesso, quando?» La domanda gira nel gruppo {group} da settimane. Il gruppo {otherGroup} tiene il centro della curva, e {otherLeader} ha cominciato a farsi vedere più spesso dalle vostre parti.",
+        "v3": "All'ultima in casa metà della curva ha seguito i cori del gruppo {group} e non quelli del gruppo {otherGroup}. {otherLeader} non ha detto niente, ma se n'è accorta tutta la curva. Il direttivo discute su cosa fare."
+      },
+      "choice": {
+        "push": "Portate lo striscione al centro",
+        "turns": "Proponi di fare a turno",
+        "wait": "Aspetta, il tempo è dalla vostra"
+      },
+      "outcome": {
+        "pushOk": {
+          "title": "Lo striscione è al centro",
+          "body": "Entrate per primi e lo striscione del gruppo {group} si apre in mezzo. {otherLeader} arriva, guarda, conta quanti siete e fa mettere i suoi di lato. Non lo dimenticherà."
+        },
+        "pushBad": {
+          "title": "Troppo presto",
+          "body": "Il gruppo {otherGroup} era già dentro, e in numero. Lo striscione del gruppo {group} torna dov'era sotto gli occhi di tutta la curva, e nel direttivo si cerca di chi è stata l'idea."
+        },
+        "turnsOk": {
+          "title": "Una partita a testa",
+          "body": "{otherLeader} ci pensa due giorni, poi accetta: al centro si sta una partita per uno. Per il gruppo {group} è già un riconoscimento."
+        },
+        "turnsBad": {
+          "title": "Nessun turno",
+          "body": "{otherLeader} ti lascia finire e poi chiede perché mai il gruppo {otherGroup} dovrebbe dividere quello che ha. La proposta gira per la curva come una richiesta, e non fa bene al gruppo {group}."
+        },
+        "wait": {
+          "title": "Ancora un po'",
+          "body": "Dici che il posto arriverà da solo, a forza di esserci. Con il gruppo {otherGroup} si resta in buoni rapporti. I più impazienti del gruppo {group} escono dalla riunione senza salutare."
+        }
+      }
+    },
+    "curva-newcomers": {
+      "title": "Gente che cambia gruppo",
+      "body": {
+        "v1": "In sei del gruppo {otherGroup} si presentano da voi. Dicono che lì non si combina più niente e che vorrebbero stare con il gruppo {group}. {otherLeader} non lo sa ancora.",
+        "v2": "«Non ce l'abbiamo con nessuno, è che siamo sempre meno.» Parla uno del gruppo {otherGroup}, gli altri cinque annuiscono. Chiedono una tessera del gruppo {group}. In curva una cosa così si viene a sapere in una sera."
+      },
+      "choice": {
+        "welcome": "Accoglili",
+        "refuse": "Rimandali al loro gruppo",
+        "talk": "Prima ne parli con {otherLeader}"
+      },
+      "outcome": {
+        "welcome": {
+          "title": "Sei tessere nuove",
+          "body": "Alla partita dopo sono già dietro lo striscione del gruppo {group}, un po' in disparte. {otherLeader} li ha visti, e ha visto anche te."
+        },
+        "refuse": {
+          "title": "Tornano indietro",
+          "body": "Dici che un gruppo non si lascia quando le cose vanno male. Se ne vanno senza discutere. Qualche giorno dopo da {otherLeader} arriva un grazie, di poche parole."
+        },
+        "talkOk": {
+          "title": "Un accordo tra capi",
+          "body": "{otherLeader} non fa salti di gioia, ma preferisce saperlo da te. Tre passano al gruppo {group}, gli altri ci ripensano. Nessuno ha perso la faccia."
+        },
+        "talkBad": {
+          "title": "Era meglio tacere",
+          "body": "{otherLeader} vuole i nomi, e quando li ha chiude la conversazione. I sei restano dove sono, trattati da traditori, e la colpa in curva la danno a te."
+        }
+      }
+    },
+    "curva-new-group": {
+      "title": "Un gruppo nuovo chiede posto",
+      "body": {
+        "v1": "Il gruppo {otherGroup} esiste da poche settimane e non ha ancora un posto fisso. {otherLeader} chiede al gruppo {group} uno spazio per lo striscione, vicino al vostro.",
+        "v2": "«Non vogliamo pestare i piedi a nessuno. Ci basta sapere dove metterci.» {otherLeader} parla per il gruppo {otherGroup}: poca gente, uno striscione appena asciutto. Dalla risposta del gruppo {group} dipende dove staranno."
+      },
+      "choice": {
+        "give": "Fagli posto accanto a voi",
+        "edge": "Mandali sul lato",
+        "refuse": "In curva non c'è posto"
+      },
+      "outcome": {
+        "give": {
+          "title": "Vicini di striscione",
+          "body": "Il gruppo {group} si stringe di qualche metro e lo striscione del gruppo {otherGroup} trova posto. Cantano forte, spesso in ritardo. Tra i vostri c'è chi rimpiange lo spazio."
+        },
+        "edge": {
+          "title": "Sul lato",
+          "body": "Il gruppo {otherGroup} si sistema in fondo, dove si sente poco e si vede peggio. {otherLeader} non protesta: da qualche parte si comincia."
+        },
+        "refuse": {
+          "title": "Porta chiusa",
+          "body": "{otherLeader} ascolta il no e chiede solo se vale anche per la prossima stagione. Lo striscione del gruppo {otherGroup} si aprirà lo stesso, da un'altra parte. Gli altri gruppi hanno capito che il gruppo {group} non regala metri."
+        }
+      }
+    },
+    "curva-dispute": {
+      "title": "Due gruppi, un posto",
+      "body": {
+        "v1": "Il gruppo {otherGroup} e il gruppo {thirdGroup} litigano per un tratto di balaustra: due striscioni, spazio per uno. Vengono da te, perché in curva la tua parola la ascoltano entrambi.",
+        "v2": "«Quel posto è nostro da anni, chiedilo a chi vuoi.» {otherLeader} parla per il gruppo {otherGroup}. Quelli del gruppo {thirdGroup} raccontano la stessa storia, con i nomi scambiati. Vogliono che sia tu a dire chi ha ragione.",
+        "v3": "All'ultima partita gli striscioni del gruppo {otherGroup} e del gruppo {thirdGroup} si sono coperti a vicenda, e nell'intervallo sono volate parole grosse. Prima che voli altro, chiedono a te."
+      },
+      "choice": {
+        "side": "Dai ragione al gruppo {otherGroup}",
+        "compromise": "Cerca un accordo tra i due",
+        "leave": "Che se la vedano loro"
+      },
+      "outcome": {
+        "side": {
+          "title": "Hai scelto",
+          "body": "Lo striscione del gruppo {otherGroup} resta alla balaustra, e {otherLeader} non lo dimenticherà. Il gruppo {thirdGroup} sposta il suo senza dire niente. Neanche loro lo dimenticheranno."
+        },
+        "compromiseOk": {
+          "title": "Mezza balaustra a testa",
+          "body": "Misurate la balaustra a passi e si trova il modo: uno striscione più in basso, l'altro spostato di due metri. Il gruppo {otherGroup} e il gruppo {thirdGroup} brontolano allo stesso modo, che è un buon segno."
+        },
+        "compromiseBad": {
+          "title": "Nessuno contento",
+          "body": "La tua proposta dura dieci minuti. Il gruppo {otherGroup} si sente preso in giro, il gruppo {thirdGroup} pure, e alla balaustra gli striscioni sono ancora due."
+        },
+        "leave": {
+          "title": "Non è affar tuo",
+          "body": "Dici che sono abbastanza grandi per arrangiarsi. Tornano ai loro posti più arrabbiati di prima, e qualcuno chiede a cosa serva venire da te."
+        }
+      }
+    },
+    "curva-young-capo": {
+      "title": "I ragazzi vengono da te",
+      "body": {
+        "v1": "Tre ragazzi del gruppo {otherGroup} ti aspettano fuori dal bar. Vogliono un consiglio su una trasferta e su come tenere il gruppo quando le cose si mettono male. A {otherLeader} non l'hanno chiesto.",
+        "v2": "«Il nostro capo ci dice di fare e basta. Tu ce lo spieghi, il perché?» Il gruppo {otherGroup} sta crescendo, e i suoi ragazzi vengono a parlare con te e non con {otherLeader}. Fa piacere, e può creare un problema."
+      },
+      "choice": {
+        "advise": "Siediti con loro e rispondi",
+        "send": "Di' che ne parlino con {otherLeader}",
+        "tell": "Avvisa {otherLeader}"
+      },
+      "outcome": {
+        "adviseOk": {
+          "title": "Una sera di domande",
+          "body": "Restate fino a tardi e rispondi a quasi tutto. Il giorno dopo nel gruppo {otherGroup} si ripetono le tue parole, e {otherLeader} sa benissimo da dove vengono."
+        },
+        "adviseBad": {
+          "title": "Una frase di troppo",
+          "body": "Ti scappa un giudizio su {otherLeader}, e la sera stessa qualcuno lo riferisce. I ragazzi non si fanno più vedere, e dal gruppo {otherGroup} ti chiedono di occuparti dei tuoi."
+        },
+        "send": {
+          "title": "Un capo ce l'hanno già",
+          "body": "Ci restano male, e uno dice che allora è come dicono, che pensi solo ai tuoi. {otherLeader} lo viene a sapere, e apprezza che tu non ti sia messo in mezzo."
+        },
+        "tell": {
+          "title": "Tra capi",
+          "body": "{otherLeader} ti ascolta e ti ringrazia: preferisce saperlo da te. I ragazzi del gruppo {otherGroup} capiscono chi ha parlato, e in curva raccontano che con te non ci si confida."
+        }
+      }
+    },
+    "curva-drums": {
+      "title": "Due tamburi",
+      "body": {
+        "v1": "Da qualche partita in curva si sentono due ritmi: quello del gruppo {group} e quello del gruppo {otherGroup}. Partono insieme e dopo dieci secondi sono due cori diversi. {mate} ne ha abbastanza e chiede cosa ne pensi.",
+        "v2": "«Quelli del gruppo {otherGroup} lo fanno apposta: quando partiamo noi, partono loro.» {mate} batte il tempo con le dita sul tavolo. Tra i due gruppi i rapporti sono quelli che sono, e chi sta in mezzo non sa più chi seguire."
+      },
+      "choice": {
+        "louder": "La prossima volta copriteli",
+        "talk": "Parla con uno dei loro tamburini",
+        "ignore": "Ognuno suoni come vuole"
+      },
+      "outcome": {
+        "louderOk": {
+          "title": "Si sente un tamburo solo",
+          "body": "Tieni il tempo con la voce finché il settore non viene dietro. Dalla parte del gruppo {otherGroup} smettono prima della fine. {mate} ha perso la voce e ride, loro molto meno."
+        },
+        "louderBad": {
+          "title": "Solo rumore",
+          "body": "Più forte battete voi, più forte battono loro. Alla fine non canta nessuno, e dalla tribuna si gira a guardare più di una persona."
+        },
+        "talkOk": {
+          "title": "Quattro colpi",
+          "body": "Con uno dei tamburini del gruppo {otherGroup} trovi un accordo minimo: quattro colpi a vuoto e poi si parte insieme. {mate} storce il naso, ma alla prova funziona."
+        },
+        "talkBad": {
+          "title": "Nessun accordo",
+          "body": "Il tamburino del gruppo {otherGroup} ti chiede chi ti manda. Quando capisce che non ti manda nessuno, si rimette a suonare. {mate} lo viene a sapere e scuote la testa."
+        },
+        "ignore": {
+          "title": "Due cori alla volta",
+          "body": "Alla partita dopo i ritmi sono ancora due. Ci si abitua quasi a tutto, dice {mate}, ma lo dice senza ridere."
+        }
+      }
+    },
+    "club-closure-leader": {
+      "title": "Curva chiusa: cosa fa il gruppo",
+      "body": {
+        "v1": "Contro {opponent, il} la curva resta chiusa. Nel gruppo {group} c'è chi vuole ritrovarsi fuori dai cancelli e cantare lo stesso, e chi dice che così ci si mette in vetrina per la questura. Decidi tu.",
+        "v2": "«Se restiamo a casa, hanno vinto loro.» «Se andiamo, ci contano uno per uno.» La riunione del gruppo {group} gira in tondo da un'ora. La partita contro {opponent, il} si avvicina, e guardano tutti te.",
+        "v3": "Per la partita contro {opponent, il} i tamburi sono in sede, i gradoni chiusi. Il gruppo {group} aspetta una parola: appuntamento davanti allo stadio, oppure ognuno a casa sua."
+      },
+      "choice": {
+        "outside": "Si va fuori dai cancelli a cantare",
+        "home": "Si resta a casa"
+      }
+    },
+    "club-closure-member": {
+      "title": "Appuntamento ai cancelli",
+      "body": {
+        "v1": "{leader} ha deciso: contro {opponent, il} il gruppo {group} canta fuori dalla curva chiusa. La partita non si vede, la polizia sì. Chi va, si fa vedere.",
+        "v2": "Il messaggio di {leader} è di una riga: ritrovo davanti ai cancelli, il giorno della partita contro {opponent, il}. Nessuno ti obbliga. Nel gruppo {group}, però, si contano sempre le presenze.",
+        "v3": "Contro {opponent, il} il settore è chiuso e {leader} vuole il gruppo {group} in strada, con i tamburi. Novanta minuti a cantare contro un muro. Ci vai?"
+      },
+      "choice": {
+        "go": "Vai con il gruppo",
+        "stay": "Resti a casa"
+      }
+    },
+    "club-campaign-vote": {
+      "title": "Contestazione alla società, ai voti",
+      "body": {
+        "v1": "{leader} apre il direttivo senza preamboli: il gruppo {group} deve contestare la società, e farlo per settimane. Il rapporto con gli uffici ne uscirà a pezzi. Chiede un voto, uno per uno.",
+        "v2": "«A forza di aspettare ci hanno preso per comparse.» {leader} vuole la contestazione. Nel direttivo c'è chi annuisce e chi pensa agli accordi con la società, che salterebbero. Tocca anche a te dire da che parte stai.",
+        "v3": "All'ordine del giorno del gruppo {group} c'è una voce sola, scritta da {leader}: contestazione alla società. Qualcuno ricorda che la squadra ha bisogno della curva. Qualcun altro risponde che è proprio per questo."
+      },
+      "choice": {
+        "yes": "Vota a favore",
+        "no": "Vota contro",
+        "abstain": "Ti astieni"
+      }
+    },
+    "club-fine-bill": {
+      "title": "La società presenta il conto",
+      "body": {
+        "v1": "{slo} ti chiama dopo la multa. La società ha pagato, e adesso vorrebbe che il gruppo {group} ne coprisse una parte. Non è un obbligo, precisa. Il tono dice altro.",
+        "v2": "«La multa è arrivata per la curva, non per la squadra.» {slo} mette un foglio sul tavolo: è la quota che la società chiede al gruppo {group}."
+      },
+      "choice": {
+        "pay": "Paga la quota dalla cassa",
+        "collect": "Proponi una colletta in curva",
+        "refuse": "Il gruppo non paga le multe della società"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Quota pagata",
+          "body": "Il bonifico parte in giornata e {slo} ringrazia per iscritto. In curva la notizia arriva comunque, e qualcuno chiede da quando il gruppo {group} lavora per la società."
+        },
+        "collectOk": {
+          "title": "La colletta copre quasi tutto",
+          "body": "Le scatole girano per tre sere e tornano più piene del previsto. La cassa mette solo la differenza. {slo} conta gli spiccioli senza fare commenti."
+        },
+        "collectBad": {
+          "title": "Scatole quasi vuote",
+          "body": "Pagare una multa non scalda nessuno. Nelle scatole c'è poco, e la differenza la mette la cassa. {slo} prende i soldi e il gruppo {group} prende le battute."
+        },
+        "refuse": {
+          "title": "Il conto torna indietro",
+          "body": "{slo} riprende il foglio e lo piega in quattro. La società se ne ricorderà. In curva la risposta del gruppo {group} piace."
+        }
+      }
+    },
+    "club-president-meeting": {
+      "title": "Un invito dagli uffici",
+      "body": {
+        "v1": "{president} vuole vedere chi conta nel gruppo {group}, e il tuo nome è nell'elenco. Niente telefoni, niente giornalisti. Fuori, in curva, si parla della società come di un avversario.",
+        "v2": "L'invito arriva da {slo}, a voce bassa: {president} chiede un incontro, prima che la situazione peggiori. Il gruppo {group} deve decidere se sedersi, e chi si siede dovrà poi raccontarlo agli altri.",
+        "v3": "Da {president} arriva una proposta: un'ora, porte chiuse, si dice tutto. Nel gruppo {group} qualcuno sente odore di trappola. Qualcun altro fa notare che finora nessuno vi aveva mai chiesto niente."
+      },
+      "choice": {
+        "listen": "Vai ad ascoltare e cerca un punto d'incontro",
+        "demand": "Vai a dire quello che non va",
+        "refuse": "Nessun incontro"
+      },
+      "outcome": {
+        "listenOk": {
+          "title": "Un'ora e mezza a porte chiuse",
+          "body": "Si esce con due impegni e una stretta di mano. {president} ha preso appunti. Nel gruppo {group} la contestazione, se c'era, ha un po' meno fiato."
+        },
+        "listenBad": {
+          "title": "Una foto di troppo",
+          "body": "{president} ha parlato quasi sempre, e all'uscita c'era un fotografo. In curva la foto gira con un commento solo: il gruppo {group} va a prendere il caffè in società."
+        },
+        "demandOk": {
+          "title": "Detto in faccia",
+          "body": "Elenchi tutto, dalla prima all'ultima, e nell'ufficio cala il gelo. {president} non promette niente. Ma quello che hai detto è arrivato, e in curva lo sanno."
+        },
+        "demandBad": {
+          "title": "Dieci minuti",
+          "body": "Alzi la voce al secondo punto, e l'incontro finisce al terzo. {president} fa chiamare qualcuno per accompagnarvi alla porta. Gli argomenti buoni sono rimasti in tasca."
+        },
+        "refuse": {
+          "title": "Una sedia vuota",
+          "body": "La risposta del gruppo {group} è una riga: quando ci saranno i fatti, si parlerà. In curva piace. {president} la prende come una porta sbattuta."
+        }
+      }
+    },
+    "club-coach-gate": {
+      "title": "Un'auto che si ferma",
+      "body": {
+        "v1": "Fuori dal campo d'allenamento siete una decina, dopo la sconfitta contro {opponent, il}. L'auto di {coach} esce dal cancello, rallenta e si ferma. Scende il finestrino.",
+        "v2": "«Ditemi pure.» {coach} poteva tirare dritto, invece scende e resta in piedi accanto alla portiera. La sconfitta contro {opponent, il} brucia ancora, e i ragazzi del gruppo {group} si guardano tra loro.",
+        "v3": "Allenamento finito, cancello aperto. {coach} vi vede e fa cenno di avvicinarvi. Dopo la partita contro {opponent, il} nessuno si aspettava di parlare. Adesso qualcuno deve cominciare."
+      },
+      "choice": {
+        "listen": "Lascia che si spieghi",
+        "confront": "Chiedi conto della sconfitta",
+        "leave": "Volta le spalle e vattene"
+      },
+      "outcome": {
+        "listen": {
+          "title": "Dieci minuti al cancello",
+          "body": "{coach} parla di infortuni, di tempi, di ragazzi che non dormono. Forse è vero. Tornando verso la fermata, c'è chi dice che vi siete fatti incantare."
+        },
+        "confrontOk": {
+          "title": "Domande precise",
+          "body": "Chiedi dei cambi, della difesa, di chi non corre più. {coach} risponde a due domande su tre, e sulla terza abbassa lo sguardo. Quelli che erano con te lo raccontano in curva parola per parola."
+        },
+        "confrontBad": {
+          "title": "Il finestrino si chiude",
+          "body": "La domanda esce come un insulto. {coach} risale in auto senza rispondere, e dalla guardiola qualcuno ha già preso il telefono. Il viaggio di ritorno lo fate in silenzio."
+        },
+        "leave": {
+          "title": "Schiene",
+          "body": "Vi girate tutti insieme e ve ne andate. {coach} resta lì un momento, poi si sente ripartire il motore. In società lo sapranno prima di sera."
+        }
+      }
+    },
+    "club-agreement-price": {
+      "title": "Un favore in cambio",
+      "body": {
+        "v1": "{slo} ti prende da parte. L'accordo con il gruppo {group} in società ha qualche nemico, e servirebbe un segnale: per un po', niente striscioni contro gli uffici.",
+        "v2": "«Vi hanno dato una cosa, adesso ne chiedono una.» {slo} non è a suo agio. La società vuole una curva più tranquilla, e fa capire che l'accordo con il gruppo {group} non è scritto nella pietra."
+      },
+      "choice": {
+        "accept": "Va bene, si abbassano i toni",
+        "negotiate": "Prova a difendere l'accordo così com'è",
+        "refuse": "La curva non si compra"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Una curva più tranquilla",
+          "body": "{slo} respira e la società pure. Nel gruppo {group} la notizia passa di bocca in bocca, sempre con la stessa faccia: per un accordo, dicono, si è pagato due volte."
+        },
+        "negotiateOk": {
+          "title": "L'accordo resta",
+          "body": "Ricordi a {slo} chi ha tenuto calma la curva negli ultimi mesi, partita per partita. Basta quello. In cambio dovrai rispondere tu del prossimo striscione, e qualcuno nel gruppo {group} non ha gradito."
+        },
+        "negotiateBad": {
+          "title": "L'accordo salta",
+          "body": "{slo} porta la tua risposta in ufficio e torna con la loro. Quello che la società aveva concesso al gruppo {group} non vale più."
+        },
+        "refuseKeep": {
+          "title": "Un bluff",
+          "body": "{slo} aspettava un altro tono, prende atto e per ora non succede niente. L'accordo regge. Con la società ci si saluta con meno calore."
+        },
+        "refuseLose": {
+          "title": "Non era un bluff",
+          "body": "Due giorni, e la società ritira quello che aveva dato. {slo} non si fa trovare. In curva il gruppo {group} ci guadagna, in magazzino e ai varchi un po' meno."
+        }
+      }
+    },
+    "club-footballers-stand": {
+      "title": "Vengono sotto la curva",
+      "body": {
+        "v1": "Sconfitta contro {opponent, il}, triplice fischio. I calciatori si fermano a metà campo, parlottano, poi vengono verso la curva con le mani alzate. Attorno a te nessuno ha ancora deciso cosa fare.",
+        "v2": "Il capitano arriva per primo e batte le mani sopra la testa, dopo una partita persa contro {opponent, il}. Gli altri stanno due passi indietro. La curva fischia a metà.",
+        "v3": "Contro {opponent, il} si è perso, e la squadra viene lo stesso a prendersi quello che c'è da prendere. Sono a dieci metri dalla balaustra. Uno ha gli occhi rossi, un altro guarda il tunnel."
+      },
+      "choice": {
+        "applaud": "Applaudi, sono venuti a metterci la faccia",
+        "turn": "Volta le spalle al campo",
+        "ask": "Scendi alla balaustra e chiedi conto"
+      },
+      "outcome": {
+        "applaud": {
+          "title": "Un applauso difficile",
+          "body": "Cominci a battere le mani, e qualcuno ti viene dietro. Il capitano ringrazia con un cenno. Due file più su ti chiedono cosa ci sia da applaudire."
+        },
+        "turn": {
+          "title": "Di spalle",
+          "body": "Ti giri verso l'uscita, e con te una parte della curva. Quando torni a guardare, i calciatori sono già negli spogliatoi. Non ti senti meglio."
+        },
+        "askOk": {
+          "title": "Una risposta, almeno",
+          "body": "Hai la voce che serve, e il capitano si avvicina. Dura un minuto: dice che hanno sbagliato tutto e che lo sanno. Attorno a te si fa silenzio per sentirlo."
+        },
+        "askBad": {
+          "title": "Nessuno sente",
+          "body": "Urli, ma urlano tutti. I calciatori guardano lo steward, lo steward indica il tunnel. Resti alla balaustra con mezza frase in bocca."
+        }
+      }
+    },
+    "club-outside-gates": {
+      "title": "Dall'altra parte della strada",
+      "body": {
+        "v1": "Manca poco alla partita contro {opponent, il} e il gruppo {group} è davanti ai cancelli della curva chiusa. Un funzionario chiede di spostarsi sul marciapiede di fronte. Da lì lo stadio non si sente più.",
+        "v2": "«Qui non potete stare.» Tre agenti, voce calma, casco al braccio. Dentro stanno annunciando le formazioni, fuori i tamburi hanno smesso. Il gruppo {group} aspetta di vedere chi si muove per primo, e in prima fila ci sei tu."
+      },
+      "choice": {
+        "move": "Spostatevi, si canta anche da lì",
+        "talk": "Chiedi di restare fino al fischio finale",
+        "stay": "Resta dove sei"
+      },
+      "outcome": {
+        "move": {
+          "title": "Un marciapiede più in là",
+          "body": "Attraversate la strada in ordine. Il coro riparte, più basso, e in mezzo passano le macchine. Qualcuno dice che tanto valeva restare a casa."
+        },
+        "talkOk": {
+          "title": "Dietro la riga",
+          "body": "Il funzionario ci pensa, poi indica una riga per terra: fino a lì. Il gruppo {group} resta sotto il muro, e il tuo nome resta su un taccuino."
+        },
+        "talkBad": {
+          "title": "Documenti",
+          "body": "La trattativa dura il tempo di chiedere un documento, il tuo. Vi spostate lo stesso, e in più adesso sanno come ti chiami."
+        },
+        "stayOk": {
+          "title": "Nessuno si muove",
+          "body": "Non rispondi e non ti sposti. Dietro di te non si sposta nessuno. Dopo un po' gli agenti fanno due passi indietro, e i tamburi riprendono."
+        },
+        "stayBad": {
+          "title": "Identificati",
+          "body": "Gli scudi avanzano piano, e il marciapiede di fronte lo raggiungete lo stesso. Prima, però, prendono i nomi della prima fila. Il primo è il tuo."
+        }
+      }
     }
   },
   "newGame": {
@@ -7618,20 +8412,317 @@
       "size": "Membri",
       "respect": "Rispetto",
       "ideology": "Orientamento",
-      "actions": "Azioni"
+      "actions": "Azioni",
+      "trend": "Andamento"
     },
     "yours": "il tuo",
     "open": "Apri",
     "frequent": "Frequenta",
     "relationsTitle": "Rapporti tra i gruppi",
-    "noRelations": "Nessun rapporto da mostrare."
+    "noRelations": "Nessun rapporto da mostrare.",
+    "trend": {
+      "delta": "Rispetto {respect}, membri {size} (ultimi mesi: {months})"
+    },
+    "table": {
+      "title": "Decisioni comuni",
+      "voice": {
+        "capo": "Da capo ultras decidi per tutta la curva, senza voto. I gruppi contrari se ne ricorderanno.",
+        "spokesperson": "Da portavoce di curva fai la proposta, e i capi dei gruppi votano subito.",
+        "hegemon": "Il tuo gruppo guida la curva: puoi fare una proposta, e i capi dei gruppi votano subito."
+      },
+      "noVoice": "Qui decidono il capo ultras, il portavoce di curva o il capo del gruppo che guida la curva.",
+      "noMatch": "Nessuna partita vicina su cui decidere.",
+      "match": {
+        "home": "In casa contro {opponent, il}, {date}",
+        "away": "In trasferta contro {opponent, il}, {date}"
+      },
+      "mood": "Gli altri gruppi",
+      "moods": {
+        "low": "In gran parte contrari",
+        "medium": "Divisi",
+        "high": "In gran parte favorevoli"
+      },
+      "against": "Contrari: {groups}",
+      "out": "Restano fuori, per il conflitto con noi: {groups}",
+      "propose": "Proponi",
+      "decide": "Decidi",
+      "decision": {
+        "vote": "Proposta del gruppo {group} da votare: {decision}. Ultimo giorno: {date}.",
+        "approved": "Deciso, su proposta del gruppo {group}: {decision}.",
+        "rejected": "Proposta del gruppo {group} respinta: {decision}."
+      },
+      "joined": "Partecipano: {groups}"
+    },
+    "confirm": {
+      "vote": "Proposta: {decision}. I capi dei gruppi votano subito. Se passa, il rapporto peggiora con chi ha votato contro; se non passa, non cambia niente. Prima di un'altra proposta dovrà passare del tempo.",
+      "alone": "Decisione: {decision}. Vale subito per tutta la curva, senza voto. Il rapporto con i gruppi contrari peggiora più che dopo un voto perso. Prima di un'altra decisione dovrà passare del tempo."
+    },
+    "mediate": {
+      "button": "Fai da mediatore",
+      "chance": "Probabilità di un accordo",
+      "chances": {
+        "low": "Bassa",
+        "medium": "Incerta",
+        "high": "Buona"
+      },
+      "confirm": "Metti allo stesso tavolo il gruppo {group} e il gruppo {other}. Se si trova un accordo, il rapporto migliora e una parte del rancore se ne va. Se salta, peggiora, e i due capi se la prendono un po' anche con te. Per qualche mese non potrai riprovarci con loro."
+    },
+    "story": {
+      "title": "Storia della curva",
+      "empty": "Ancora niente da raccontare."
+    }
+  },
+  "clubUi": {
+    "title": "Società",
+    "clubPage": "Scheda club",
+    "people": {
+      "slo": "SLO",
+      "since": "Nomina: {date, day}",
+      "openness": "Ascolto verso la curva",
+      "opennessLevel": {
+        "low": "scarso",
+        "medium": "discreto",
+        "high": "buono"
+      }
+    },
+    "relation": {
+      "title": "Rapporto con la società",
+      "noGroup": "Senza un gruppo non c'è un rapporto da misurare.",
+      "band": {
+        "hostile": "Ostile",
+        "tense": "Teso",
+        "neutral": "Neutro",
+        "good": "Buono",
+        "excellent": "Ottimo"
+      },
+      "permits": "Permessi coreografie",
+      "permitsLevel": {
+        "low": "difficili",
+        "medium": "incerti",
+        "high": "facili"
+      },
+      "gate": "Controlli ai varchi",
+      "gateLevel": {
+        "low": "severi",
+        "medium": "nella norma",
+        "high": "leggeri"
+      },
+      "groupsTitle": "La società e gli altri gruppi",
+      "group": "Gruppo",
+      "value": "Rapporto"
+    },
+    "requests": {
+      "title": "Richieste alla società",
+      "intro": "Una richiesta alla volta, tramite l'SLO. Un accordo vale fino a fine stagione.",
+      "chance": "Probabilità di un sì",
+      "chances": {
+        "low": "Bassa",
+        "medium": "Media",
+        "high": "Alta"
+      },
+      "ask": "Chiedi",
+      "active": "In vigore fino {date, al_day}",
+      "waiting": "Risposta entro {date, il_day}",
+      "confirm": "Richiesta: {request}. La risposta arriva entro qualche giorno. Un sì avvicina il gruppo e la società, ma costa un po' di Rispetto: la curva non ama chi è troppo vicino alla società. Un no peggiora un po' il rapporto, e per qualche mese su questo non potrai insistere."
+    },
+    "talk": {
+      "button": "Parla con l'SLO",
+      "name": "Colloquio con l'SLO",
+      "hint": "Un confronto diretto, quando con la società c'è da ricucire.",
+      "chance": "Probabilità che vada bene",
+      "confirm": "Un confronto diretto con {name}. Se va bene il rapporto con la società migliora, se va male peggiora un po'. In ogni caso il gruppo perde un po' di Rispetto: la curva non ama chi è troppo vicino alla società. Prima di un altro colloquio dovrà passare del tempo."
+    },
+    "campaign": {
+      "title": "Contestazione",
+      "about": "Dà un bersaglio a proteste, striscioni e presidi. Può pesare su un addio, ma non lo decide mai. Ogni mese costa: rapporto con la società e immagine pubblica.",
+      "fatigue": "Dopo {free} partite di protesta in {days} giorni la curva si stanca: le altre rendono molto meno Rispetto e costano coesione.",
+      "vote": "Il direttivo deve ancora votare: contestazione contro {name}.",
+      "on": {
+        "coach": "Il gruppo {group} contesta l'allenatore, {name}. Inizio: {date, day}.",
+        "president": "Il gruppo {group} contesta la presidenza, {name}. Inizio: {date, day}."
+      },
+      "pressure": "Pressione",
+      "pressureHint": "Sale con proteste, striscioni e presidi, cala ogni settimana. Aiuta, ma non decide.",
+      "need": "I risultati della squadra",
+      "needs": {
+        "low": "danno torto a chi contesta",
+        "medium": "danno ragione in parte a chi contesta",
+        "high": "danno ragione a chi contesta"
+      },
+      "stale": "Dura da troppo tempo: ogni mese il gruppo perde coesione e Rispetto.",
+      "start": {
+        "button": "Contesta",
+        "coach": {
+          "name": "Contro l'allenatore: {name}",
+          "hint": "Il rapporto con la società peggiora poco alla volta."
+        },
+        "president": {
+          "name": "Contro la presidenza: {name}",
+          "hint": "Il rapporto peggiora in fretta e, finché dura, la società non concede niente."
+        }
+      },
+      "picket": {
+        "button": "Presidia",
+        "name": "Presidio alla sede della società",
+        "hint": "Fa salire la pressione, e con lei l'attenzione delle forze dell'ordine."
+      },
+      "end": {
+        "button": "Chiudi",
+        "name": "Fine della contestazione",
+        "free": "Per ora il gruppo può chiuderla senza perdere Rispetto.",
+        "stale": "Chiuderla adesso costa Rispetto al gruppo."
+      },
+      "confirm": {
+        "coach": "Il gruppo contesta {name}. Ogni mese peggiorano il rapporto con la società e l'immagine pubblica, e se i risultati danno torto a chi contesta cala anche il Rispetto. Senza proteste, striscioni o presidi si spegne da sola, e il gruppo ci perde. Può aiutare un esonero, non deciderlo.",
+        "president": "Il gruppo contesta {name}. Ogni mese il rapporto con la società crolla e l'immagine pubblica peggiora, e se i risultati danno torto a chi contesta cala anche il Rispetto. Finché dura, la società non concede niente. Senza proteste, striscioni o presidi si spegne da sola, e il gruppo ci perde. Può aiutare un addio, non deciderlo.",
+        "picket": "Il gruppo si ritrova oggi sotto la sede della società, contro {name}. La pressione sale e il gruppo guadagna un po' di Rispetto. Peggiorano il rapporto con la società e l'immagine pubblica, e sale l'attenzione delle forze dell'ordine. Prima di un altro presidio dovrà passare del tempo.",
+        "endFree": "La contestazione contro {name} finisce oggi, senza un prezzo per il gruppo. Per qualche mese non potrai aprirne un'altra.",
+        "endStale": "La contestazione contro {name} finisce oggi. È durata tanto, e chiuderla così costa Rispetto al gruppo. Per qualche mese non potrai aprirne un'altra."
+      }
+    },
+    "closure": {
+      "title": "Settore chiuso",
+      "match": "In casa contro {opponent, il}, {date, day}: in curva non entra nessuno.",
+      "noMatch": "Si sconta alla prossima partita in casa, non ancora in calendario.",
+      "left": "Partite ancora da scontare: {left}",
+      "until": "La scelta si può cambiare fino al giorno prima della partita. Senza una scelta il gruppo resta a casa.",
+      "choose": "Scegli",
+      "chosen": "Scelto",
+      "outside": {
+        "name": "fuori dai cancelli",
+        "hint": "Il gruppo canta dalla strada e in campo arriva una parte del tifo. Crescono Rispetto e coesione, ma anche l'attenzione delle forze dell'ordine, e ai cancelli può succedere qualcosa.",
+        "decided": "Il gruppo sarà fuori dai cancelli."
+      },
+      "home": {
+        "name": "a casa",
+        "hint": "Nessun rischio, e la società apprezza. Calano morale e coesione, e un po' il Rispetto.",
+        "decided": "Il gruppo resta a casa."
+      },
+      "undecided": "Il gruppo non ha ancora deciso cosa fare quel giorno."
+    },
+    "sanctions": {
+      "title": "Sanzioni della stagione",
+      "fines": "Multe",
+      "total": "Totale",
+      "closures": "Chiusure del settore",
+      "fine": "Multa di {amount}",
+      "closed": "Settore chiuso",
+      "empty": "Nessuna sanzione, finora."
+    },
+    "story": {
+      "title": "Storia dei rapporti",
+      "empty": "Ancora niente da raccontare."
+    }
+  },
+  "fanbasesUi": {
+    "title": "Tifoserie",
+    "scope": {
+      "label": "Mostra",
+      "own": "I nostri rapporti",
+      "all": "Tutta Italia"
+    },
+    "filter": {
+      "label": "Tipo di rapporto",
+      "all": "Tutti"
+    },
+    "column": {
+      "fanbase": "Tifoseria",
+      "pair": "Tifoserie",
+      "type": "Rapporto",
+      "value": "Valore",
+      "members": "Membri",
+      "ideology": "Orientamento",
+      "last": "Ultimo episodio"
+    },
+    "tableLabel": "Rapporti tra tifoserie",
+    "open": "Apri i rapporti: {name}",
+    "noEpisodes": "Nessun episodio registrato tra le due tifoserie.",
+    "empty": "Nessun rapporto di questo tipo.",
+    "historyTitle": "Storia del rapporto",
+    "change": "{from} → {to}",
+    "changesTitle": "Ultimi cambiamenti",
+    "noChanges": "Nessun cambiamento recente.",
+    "tie": {
+      "title": "Diplomazia",
+      "board": "Direttivo",
+      "answer": "La loro risposta",
+      "boardMood": {
+        "low": "In gran parte contrario",
+        "medium": "Diviso",
+        "high": "In gran parte favorevole"
+      },
+      "answerMood": {
+        "low": "Difficile un sì",
+        "medium": "Incerta",
+        "high": "Probabile un sì"
+      },
+      "factorsTitle": "Cosa pesa sulla risposta",
+      "factor": {
+        "bond": {
+          "good": "Il rapporto tra le curve aiuta",
+          "bad": "Il rapporto tra le curve non aiuta"
+        },
+        "ideology": {
+          "bad": "Idee lontane"
+        },
+        "reputation": {
+          "good": "Il nome del gruppo pesa",
+          "bad": "Il nome del gruppo pesa poco"
+        },
+        "negotiation": {
+          "good": "Chi tratta sa farsi ascoltare",
+          "bad": "Chi tratta fatica a convincere"
+        },
+        "conflict": {
+          "bad": "Amici di una curva, nemici dell'altra: {clubs}"
+        },
+        "standing": {
+          "bad": "In curva c'è un gruppo che conta di più"
+        },
+        "twins": {
+          "bad": "Hanno già almeno un gemellaggio"
+        }
+      },
+      "worsens": "Peggiorano i rapporti con: {clubs}",
+      "action": {
+        "twin": "Proponi il gemellaggio",
+        "breakTwinned": "Rompi il gemellaggio",
+        "breakFriendly": "Rompi l'amicizia"
+      },
+      "confirm": {
+        "twin": {
+          "vote": "Il direttivo vota subito sul gemellaggio con la curva {club, del}; se passa, nei prossimi giorni rispondono loro. Un no del direttivo ti costa Rispetto, un rifiuto loro anche reputazione al gruppo; un sì peggiora i rapporti con chi è loro nemico e il morale di chi, tra voi, ha idee lontane dalle loro.",
+          "alone": "La proposta alla curva {club, del} parte senza voto e la risposta arriva nei prossimi giorni: un rifiuto costa Rispetto a te e reputazione al gruppo, un sì peggiora i rapporti con chi è loro nemico e il morale di chi, tra voi, ha idee lontane dalle loro. Se nel direttivo c'è chi è contrario, te ne vorrà e la coesione ne risentirà."
+        },
+        "breakTwinned": {
+          "vote": "Il direttivo vota subito: se passa, il gemellaggio con la curva {club, del} finisce e resta un'amicizia, con un costo in Rispetto, reputazione e morale per il gruppo. Se non passa, a perdere Rispetto sei tu.",
+          "alone": "Il gemellaggio con la curva {club, del} finisce subito e resta un'amicizia: il gruppo perde Rispetto, reputazione e morale. Se nel direttivo c'è chi è contrario, te ne vorrà e la coesione ne risentirà."
+        },
+        "breakFriendly": {
+          "vote": "Il direttivo vota subito: se passa, l'amicizia con la curva {club, del} finisce e il rapporto torna neutrale, con un piccolo costo in Rispetto, reputazione e morale per il gruppo. Se non passa, a perdere Rispetto sei tu.",
+          "alone": "L'amicizia con la curva {club, del} finisce subito e il rapporto torna neutrale: il gruppo perde un po' di Rispetto, reputazione e morale. Se nel direttivo c'è chi è contrario, te ne vorrà e la coesione ne risentirà."
+        }
+      },
+      "pendingVote": "Il direttivo deve ancora votare. Ultimo giorno: {date}.",
+      "pendingAnswer": "Proposta inviata. Risposta attesa per: {date}."
+    }
   },
   "groupMsg": {
     "memberLeft": {
       "title": "Se n'è andato un membro",
-      "body": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason}).",
-      "bodyRole": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason}). Ruolo che aveva: $t(role.{roleId}.name).",
-      "bodyRoles": "{member} lascia il gruppo {group}: $t(member.leftReason.{reason}). Ruoli che aveva: $t(role.{roleId}.name) e $t(role.{roleId2}.name)."
+      "body": "$t(groupMsg.memberLeft.reason.{reason})",
+      "bodyRole": "$t(groupMsg.memberLeft.reason.{reason}) Ruolo che aveva: $t(role.{roleId}.name).",
+      "bodyRoles": "$t(groupMsg.memberLeft.reason.{reason}) Ruoli che aveva: $t(role.{roleId}.name) e $t(role.{roleId2}.name).",
+      "reason": {
+        "quit": "{member} ha deciso di lasciare il gruppo {group}.",
+        "retired": "{member} si ritira e lascia il gruppo {group}.",
+        "faded": "{member} si fa da parte e lascia il gruppo {group}.",
+        "expelled": "Il gruppo {group} ha espulso {member}.",
+        "lifeEvent": "{member} ha lasciato il gruppo {group} per motivi personali.",
+        "split": "{member} ha lasciato il gruppo {group} con la scissione.",
+        "switched": "{member} ha lasciato il gruppo {group} per un altro gruppo della curva.",
+        "dissolved": "Il gruppo {group} si è sciolto e {member} non ne fa più parte."
+      }
     },
     "leaderChanged": {
       "title": "Nuovo capo",
@@ -7660,6 +8751,79 @@
     "historicFigure": {
       "title": "Una figura storica si fa da parte",
       "body": "{member} lascia ogni incarico nel gruppo {group}, ma resta una voce che pesa."
+    }
+  },
+  "rivalsMsg": {
+    "boardYes": {
+      "twin": {
+        "title": "Gemellaggio, il direttivo dice sì",
+        "body": {
+          "v1": "Il direttivo del gruppo {group} approva il gemellaggio con la curva {club, del}, proposto da {proposer}. A favore: {yes}. Contrari: {no}. Ora la parola passa a loro.",
+          "v2": "La proposta di {proposer} passa: il gruppo {group} chiederà il gemellaggio alla curva {club, del}. Voti a favore: {yes}, contrari: {no}. La risposta arriverà nei prossimi giorni."
+        }
+      },
+      "break": {
+        "title": "Il direttivo vota la rottura",
+        "body": {
+          "v1": "Il direttivo del gruppo {group} approva la proposta di {proposer}: un passo indietro con la curva {club, del}. A favore: {yes}. Contrari: {no}. Vale da subito, e non serve il loro consenso.",
+          "v2": "La linea di {proposer} ha i voti: con la curva {club, del} il legame non è più quello di prima. Voti a favore: {yes}, contrari: {no}. Il gruppo {group} non dichiara guerra a nessuno, ma prende le distanze."
+        }
+      }
+    },
+    "boardNo": {
+      "twin": {
+        "title": "Gemellaggio, il direttivo dice no",
+        "body": {
+          "v1": "Il gemellaggio con la curva {club, del}, proposto da {proposer}, non passa. A favore: {yes}. Contrari: {no}. Il gruppo {group} non farà nessuna richiesta.",
+          "v2": "La proposta di {proposer} si ferma in direttivo: niente gemellaggio con la curva {club, del}. Voti a favore: {yes}, contrari: {no}. Nel gruppo {group}, per un bel pezzo, non se ne riparlerà."
+        }
+      },
+      "break": {
+        "title": "Il legame resta",
+        "body": {
+          "v1": "{proposer} chiedeva di prendere le distanze dalla curva {club, del}, ma il direttivo del gruppo {group} non è d'accordo. A favore: {yes}. Contrari: {no}.",
+          "v2": "La rottura con la curva {club, del} non ha i voti. A favore della proposta di {proposer}: {yes}, contrari: {no}. Per il gruppo {group} i rapporti restano quelli che sono."
+        }
+      }
+    },
+    "accepted": {
+      "title": "Gemellaggio con la curva {club, del}",
+      "body": {
+        "v1": "La curva {club, del} ha detto sì al gruppo {group}. Da oggi le due tifoserie sono gemellate.",
+        "v2": "La risposta è arrivata ed è quella che il gruppo {group} aspettava: con la curva {club, del} adesso c'è un gemellaggio. Da oggi, se chiamano, ci si muove."
+      }
+    },
+    "refused": {
+      "title": "La curva {club, del} dice no",
+      "body": {
+        "v1": "La curva {club, del} non accetta il gemellaggio chiesto dal gruppo {group}. {reason}",
+        "v2": "Niente gemellaggio con la curva {club, del}: al gruppo {group} è arrivato un no. {reason}"
+      },
+      "reason": {
+        "bond": "Per loro il rapporto non è abbastanza forte da reggere un impegno del genere.",
+        "ideology": "Le idee delle due curve sono troppo lontane, e da loro la cosa pesa.",
+        "conflict": "Tra amici loro e nemici nostri, o il contrario, si troverebbero in mezzo.",
+        "reputation": "Dicono che il nome del gruppo, fuori dalla sua città, non pesa ancora abbastanza.",
+        "standing": "Vogliono trattare con chi guida la curva, e oggi il gruppo che pesa di più è un altro.",
+        "negotiation": "Chi ha portato la proposta non ha trovato il modo di convincerli.",
+        "twins": "Un gemellaggio lo hanno già, e non se la sentono di prendere un altro impegno."
+      }
+    },
+    "broken": {
+      "twinned": {
+        "title": "Gemellaggio chiuso",
+        "body": {
+          "v1": "Il gruppo {group} ha chiuso il gemellaggio con la curva {club, del}. La decisione è del capo, senza voto. Resta un'amicizia, ma gli impegni reciproci finiscono qui.",
+          "v2": "Con la curva {club, del} non c'è più gemellaggio. Il capo del gruppo {group} non ha chiesto un voto. Ci si saluterà ancora, da amici."
+        }
+      },
+      "friendly": {
+        "title": "Amicizia chiusa",
+        "body": {
+          "v1": "Il gruppo {group} ha chiuso l'amicizia con la curva {club, del}. La decisione è del capo, senza voto. Nessuna ostilità: ognuno per la propria strada.",
+          "v2": "Con la curva {club, del} i rapporti tornano neutrali. Il capo del gruppo {group} non ha chiesto un voto. Non sono nemici, ma non sono più amici."
+        }
+      }
     }
   },
   "groupScreen": {
@@ -7968,11 +9132,11 @@
       }
     },
     "stoppage": {
-      "v1": "Il quarto uomo segnala {minute} minuti di recupero.",
-      "v2": "Saranno {minute} i minuti di recupero.",
-      "v3": "Recupero: {minute} minuti. La curva spinge.",
-      "v4": "Cartellone alzato, {minute} minuti da giocare.",
-      "v5": "{minute} minuti di recupero, ancora tutto aperto."
+      "v1": "Il quarto uomo alza il cartellone: +{minute}.",
+      "v2": "Recupero: +{minute}.",
+      "v3": "Recupero: +{minute}. La curva spinge.",
+      "v4": "Cartellone alzato, +{minute}: si gioca ancora.",
+      "v5": "+{minute} di recupero, ancora tutto aperto."
     },
     "possession": {
       "own": {
@@ -8362,6 +9526,314 @@
       "steward": "Gli steward entrano nel settore e fermano qualcuno vicino alle scale.",
       "malaise": "Un malore tra i gradoni: qualcuno viene portato fuori, il coro rallenta.",
       "rivalChant": "Dal settore ospite parte un coro che copre la curva."
+    },
+    "closed": {
+      "goal": {
+        "normal": {
+          "own": {
+            "v1": "{scorer} segna e corre verso la panchina, dove sono già tutti in piedi. {score}.",
+            "v2": "Rete di {scorer}. L'urlo dei compagni si sente prima dell'applauso delle tribune.",
+            "v3": "Gol {club, del}. {scorer} parte d'istinto verso la curva, poi si ferma e torna indietro."
+          },
+          "rival": {
+            "v1": "{scorer} segna per {opponent, il} e va a festeggiare davanti al settore ospite. {score}.",
+            "v2": "Gol di {scorer}. Esultano i tifosi {opponent, del}, e le loro voci si distinguono una per una.",
+            "v3": "{scorer} batte il portiere. Dalla nostra panchina gridano di alzare la testa, e si capisce ogni parola."
+          }
+        },
+        "penalty": {
+          "rival": {
+            "v1": "{scorer} trasforma il rigore. Si è sentito il colpo sul pallone, poi la rete. {score}.",
+            "v2": "Dal dischetto {scorer} non sbaglia, con appena qualche fischio dalla tribuna a disturbarlo.",
+            "v3": "Rigore segnato da {scorer}. La panchina ospite era in piedi già prima del tiro."
+          }
+        },
+        "ownGoal": {
+          "rival": {
+            "v1": "Autogol di {scorer}. Il portiere gli dice qualcosa, e lo sentono fino in tribuna. {score}.",
+            "v2": "{scorer} devia nella propria porta. Un brusio dalle tribune, poi il fischio che fa ripartire il gioco.",
+            "v3": "Autorete di {scorer}: {club, il} si fa male da solo, e a cantare sono gli ospiti."
+          }
+        },
+        "late": {
+          "own": {
+            "v1": "Gol nel finale: {scorer} finisce sotto un mucchio di compagni, a due passi dalla panchina. {score}.",
+            "v2": "{scorer} segna quando il tempo ormai stringe. Le tribune si alzano tutte insieme.",
+            "v3": "Nel finale la mette dentro {scorer}. L'applauso parte in ritardo e poi non smette più."
+          },
+          "rival": {
+            "v1": "Gol nel finale di {scorer}. Si sentono solo i tifosi {opponent, del}. {score}.",
+            "v2": "{scorer} segna nei minuti finali. In tribuna si sentono i seggiolini che si richiudono.",
+            "v3": "{opponent, il_cap} colpisce in fondo alla partita con {scorer}. Dalla panchina {club, del} non esce una parola."
+          }
+        },
+        "equalizer": {
+          "own": {
+            "v1": "Pareggia {scorer}. Raccoglie il pallone in fondo alla rete e grida ai compagni di sbrigarsi. {score}.",
+            "v2": "{club, il_cap} rimette in piedi la partita con {scorer}. Le tribune battono le mani, ognuna con il suo tempo.",
+            "v3": "Gol del pareggio di {scorer}. In panchina saltano tutti, e per un attimo il tifo sono loro."
+          },
+          "rival": {
+            "v1": "{scorer} pareggia. Nel settore ospite tornano su le bandiere. {score}.",
+            "v2": "Pareggio {opponent, del}: segna {scorer}. I nostri si chiedono a voce alta chi doveva marcarlo.",
+            "v3": "Tutto da rifare: {scorer} ristabilisce la parità, e in tribuna si rimettono a sedere."
+          }
+        },
+        "lead": {
+          "own": {
+            "v1": "{scorer} porta avanti {club, il}. Gli abbracci sono rumorosi, li sente tutto lo stadio. {score}.",
+            "v2": "Vantaggio {club, del}: segna {scorer}. Applausi dalle tribune, e dalla panchina la solita voce che chiede di restare concentrati.",
+            "v3": "{scorer} la mette dentro. Sotto i gradoni chiusi esulta un raccattapalle."
+          },
+          "rival": {
+            "v1": "{opponent, il_cap} passa in vantaggio con {scorer}. Il coro degli ospiti rimbalza da una tribuna all'altra. {score}.",
+            "v2": "Rete di {scorer}. Dalla nostra panchina un solo ordine, chiarissimo: palla al centro.",
+            "v3": "{scorer} segna il gol del vantaggio. In tribuna si lamentano a bassa voce, e si sente lo stesso."
+          }
+        }
+      },
+      "shot": {
+        "off": {
+          "own": {
+            "v1": "{footballer} calcia alto. Il pallone rimbalza tra i gradoni vuoti, e va a riprenderlo uno steward.",
+            "v2": "Tiro di {footballer}, fuori di poco. Un «oh» dalle tribune, e il gioco riprende.",
+            "v3": "{footballer} ci prova da lontano, sul fondo. Dalla panchina gli gridano che c'era un compagno libero.",
+            "v4": "Conclusione larga di {footballer}: si sente il pallone sbattere contro i cartelloni.",
+            "v5": "{footballer} si libera e tira, ma la mira è sbagliata. Un applauso di incoraggiamento dalla tribuna.",
+            "v6": "{footballer} calcia di prima intenzione, sopra la traversa. Se la prende con sé stesso, a voce alta."
+          }
+        },
+        "woodwork": {
+          "rival": {
+            "v1": "Palo di {footballer}. Il colpo sul legno arriva fino all'ultima fila della tribuna.",
+            "v2": "{footballer} colpisce la traversa, e il nostro portiere urla alla difesa di uscire.",
+            "v3": "Il legno ferma {footballer}. Nel settore ospite avevano già le braccia alzate."
+          }
+        },
+        "penalty": {
+          "saved": {
+            "rival": {
+              "v1": "Rigore parato a {footballer}! Il portiere urla da solo, poi gli arrivano addosso i compagni.",
+              "v2": "{footballer} calcia dal dischetto, il nostro portiere respinge. In tribuna si abbraccia gente che non si conosce.",
+              "v3": "Il portiere aspetta fino all'ultimo e ferma il rigore di {footballer}. Agli ospiti si strozza il coro."
+            }
+          },
+          "off": {
+            "own": {
+              "v1": "{footballer} manda il rigore alto. Il pallone finisce tra i gradoni vuoti, e ci mette un po' a tornare.",
+              "v2": "Rigore sbagliato da {footballer}, palla fuori. Il boato arriva dal settore ospite.",
+              "v3": "{footballer} cerca l'angolo e non lo trova. Un compagno gli grida di non pensarci più."
+            },
+            "rival": {
+              "v1": "{footballer} sbaglia il rigore, palla fuori. La panchina {club, del} esulta come per un gol.",
+              "v2": "Rigore calciato altissimo da {footballer}. Applausi dalle tribune, stavolta convinti.",
+              "v3": "{footballer} manda fuori dal dischetto e resta lì, con le mani sui fianchi. I tifosi ospiti ammutoliscono."
+            }
+          }
+        }
+      },
+      "card": {
+        "yellow": {
+          "rival": {
+            "v1": "Ammonito {footballer}. In panchina chiedevano di più, e l'arbitro li ha sentiti benissimo.",
+            "v2": "Giallo per {footballer}. Si sente il fischio, e si sente anche quello che risponde lui.",
+            "v3": "L'arbitro ammonisce {footballer}. Una battuta dalla tribuna, e lui si volta a cercare chi è stato."
+          }
+        },
+        "secondYellow": {
+          "rival": {
+            "v1": "Secondo giallo per {footballer}: {opponent, il} in dieci. Dalle tribune un applauso ironico.",
+            "v2": "{footballer} si fa espellere per doppia ammonizione e passa davanti alla nostra panchina senza alzare gli occhi.",
+            "v3": "Doppio giallo, {footballer} esce. Lo applaudono i suoi tifosi, il resto dello stadio fischia."
+          }
+        },
+        "red": {
+          "own": {
+            "v1": "Cartellino rosso per {footballer}. La panchina {club, del} è tutta in piedi, e si sente quello che dice.",
+            "v2": "Espulso {footballer}. Attraversa il campo da solo, tra pochi fischi, quasi tutti per l'arbitro.",
+            "v3": "Rosso a {footballer}: i compagni circondano l'arbitro, dalla tribuna arriva qualche protesta."
+          },
+          "rival": {
+            "v1": "Rosso diretto per {footballer}: {opponent, il} resta in dieci. La nostra panchina chiede subito di alzare il ritmo.",
+            "v2": "Espulso {footballer}. Protesta a lungo, e nello stadio si sente ogni parola.",
+            "v3": "Cartellino rosso a {footballer}. Lo accompagnano i fischi delle tribune e il coro dei suoi."
+          }
+        }
+      },
+      "period": {
+        "start": {
+          "H1": {
+            "v1": "Fischio d'inizio. La curva è chiusa, e fin dal primo pallone si sentono i calciatori chiamarsi per nome.",
+            "v2": "Si parte, davanti a una curva senza striscioni. A cantare sono i tifosi {opponent, del}.",
+            "v3": "Calcio d'inizio tra {club, il} e {opponent, il}. Un applauso dalle tribune, poi si sente il pallone."
+          },
+          "H2": {
+            "v1": "Si riparte. Nell'intervallo qualcuno in tribuna ha provato un coro, ed è durato poco.",
+            "v2": "Inizia il secondo tempo. Le istruzioni della panchina arrivano fino alla bandierina.",
+            "v3": "Comincia la ripresa. Dietro la porta, sui gradoni, ci sono due steward e nessun altro."
+          },
+          "ET1": {
+            "v1": "Si va ai supplementari. Le gambe sono pesanti, e da dietro la porta non spinge nessuno.",
+            "v2": "Primo supplementare. Le tribune provano a farsi sentire, una fila alla volta.",
+            "v3": "Comincia il primo tempo supplementare. In panchina si contano i cambi rimasti, ad alta voce."
+          },
+          "PENS": {
+            "v1": "Si va ai rigori. Nelle tribune nessuno si siede, e nessuno parla.",
+            "v2": "Calci di rigore. Da centrocampo si sentono i nomi: chi va, e in che ordine.",
+            "v3": "Decide il dischetto. I tifosi {opponent, del} cantano, gli altri guardano per terra."
+          }
+        },
+        "end": {
+          "H1": {
+            "v1": "Fine del primo tempo. Un applauso breve, poi i tacchetti nel tunnel.",
+            "v2": "Intervallo. La voce dello speaker rimbomba sui gradoni vuoti.",
+            "v3": "L'arbitro manda tutti negli spogliatoi. Anche gli ospiti smettono di cantare, e lo stadio sembra fermo."
+          }
+        }
+      },
+      "stoppage": {
+        "v1": "Cartellone alzato: +{minute}. Dalla panchina gridano quanto manca, e lo sanno anche in tribuna.",
+        "v2": "Recupero: +{minute}. Le tribune battono le mani e chiedono un ultimo sforzo.",
+        "v3": "Il quarto uomo segnala +{minute}. Di solito, da qui in poi, spinge la curva."
+      },
+      "attack": {
+        "rival": {
+          "v1": "{opponent, il_cap} accelera sulla fascia. Il terzino chiede aiuto, e l'aiuto arriva.",
+          "v2": "Cross {opponent, del}: il portiere grida «mia» e la difesa si scansa.",
+          "v3": "Contropiede {opponent, del}. Dalla panchina urlano di rientrare, e i nostri rientrano in tempo.",
+          "v4": "{opponent, il_cap} preme. Di là si canta, di qua si sente la difesa che si divide le marcature.",
+          "v5": "Pallone in area, mischia, poi la difesa libera. Dalle tribune un sospiro.",
+          "v6": "Azione avversaria che si spegne sul fondo. Il portiere se la prende comoda.",
+          "v7": "{opponent, il_cap} cerca il cross dal fondo, un difensore ci mette la testa. Qualcuno in tribuna applaude.",
+          "v8": "Lancio {opponent, del}, troppo lungo: il pallone rotola fino ai cartelloni."
+        }
+      },
+      "penaltyAwarded": {
+        "own": {
+          "v1": "Rigore per {club, il}! Gli avversari protestano, e si sente l'arbitro rispondere che ha visto bene.",
+          "v2": "L'arbitro indica il dischetto: rigore a favore. La panchina esulta a metà e si rimette seduta.",
+          "v3": "Fallo in area su {footballer}, è rigore. Le tribune sono tutte in piedi."
+        },
+        "rival": {
+          "v1": "Rigore per {opponent, il}. Protesta la panchina, protestano le tribune, e non cambia niente.",
+          "v2": "Fallo in area, l'arbitro indica il dischetto contro di noi. Il settore ospite canta già.",
+          "v3": "Tocco in area su {footballer}, rigore per {opponent, il}. Qualche fischio dalla tribuna, troppo pochi per disturbare."
+        }
+      },
+      "shootoutKick": {
+        "scored": {
+          "own": {
+            "v1": "{footballer} segna dal dischetto. {score}. Un applauso, poi di nuovo zitti.",
+            "v2": "Rigore realizzato da {footballer}, che torna indietro mentre i compagni gridano il suo nome.",
+            "v3": "{footballer} spiazza il portiere. Rispondono le tribune, stavolta con un boato vero."
+          },
+          "rival": {
+            "v1": "{footballer} trasforma per {opponent, il}. {score}. Esulta un settore solo.",
+            "v2": "{footballer} non sbaglia. Aveva addosso i fischi della tribuna, e non è bastato.",
+            "v3": "Rigore segnato da {footballer}. Il nostro portiere aveva scelto l'altro lato, e se lo dice da solo."
+          }
+        },
+        "missed": {
+          "own": {
+            "v1": "{footballer} sbaglia il rigore. Un urlo dal settore ospite, dalle tribune niente.",
+            "v2": "Rigore fallito da {footballer}. I compagni lo chiamano da centrocampo, uno dopo l'altro.",
+            "v3": "{footballer} calcia e il pallone non entra. In tribuna c'è chi si è girato prima del tiro."
+          },
+          "rival": {
+            "v1": "{footballer} sbaglia dal dischetto! Salta in piedi la panchina {club, del}, e le tribune con lei.",
+            "v2": "Rigore fallito da {footballer}. Nel settore ospite il coro si interrompe a metà.",
+            "v3": "{footballer} non segna. Un boato dalle tribune, corto, come se avessero paura di sprecarlo."
+          }
+        }
+      },
+      "fullTime": {
+        "win": {
+          "v1": "Finisce {score}: vittoria contro {opponent, il}. La squadra saluta le tribune, sotto la curva non ha chi salutare.",
+          "v2": "Triplice fischio, {score}. Uno dei nostri alza il braccio verso i gradoni vuoti prima di rientrare.",
+          "v3": "{score} finale, {club, il} batte {opponent, il}. Gli abbracci sono tutti davanti alla panchina."
+        },
+        "draw": {
+          "v1": "Finisce {score} contro {opponent, il}. Un applauso tiepido, e le tribune si svuotano in fretta.",
+          "v2": "Triplice fischio sul {score}. Gli ospiti cantano ancora mentre le squadre si danno la mano.",
+          "v3": "Pareggio, {score}. Con la curva aperta sarebbe stata un'altra partita, dice qualcuno in tribuna."
+        },
+        "loss": {
+          "v1": "Finisce {score}: sconfitta con {opponent, il}. Qualche fischio dalla tribuna, e i calciatori rientrano senza fermarsi.",
+          "v2": "Triplice fischio, {score}. Nello stadio si sente solo la festa {opponent, del}.",
+          "v3": "Partita persa, {score}. Le tribune si svuotano, la curva non ne ha bisogno."
+        }
+      },
+      "crowd": {
+        "up": {
+          "own": {
+            "v1": "Le tribune si scaldano: un applauso lungo accompagna {club, il} verso l'area.",
+            "v2": "Uno in tribuna grida il nome della squadra, e la fila accanto lo riprende.",
+            "v3": "Sale il rumore dalle tribune. Non è un coro, ma {club, il} lo sente.",
+            "v4": "Battono le mani anche i distinti, fuori tempo e convinti."
+          },
+          "rival": {
+            "v1": "I tifosi {opponent, del} alzano la voce: oggi non hanno una curva da coprire.",
+            "v2": "Dal settore ospite arriva un coro compatto, che si prende tutto lo stadio.",
+            "v3": "I tifosi {opponent, del} cantano sempre più forte. Dalle tribune qualche fischio, e basta.",
+            "v4": "Bandiere e tamburi tra i tifosi {opponent, del}: a occhi chiusi, sembra di giocare da loro."
+          }
+        },
+        "down": {
+          "own": {
+            "v1": "Le tribune si raffreddano, gli applausi diventano pochi.",
+            "v2": "Cala il rumore. Si sente il pallone passare da un piede all'altro.",
+            "v3": "Nessuno in tribuna batte più le mani. Restano le voci dal campo.",
+            "v4": "La tribuna si rimette a sedere, e qualcuno comincia a parlare d'altro."
+          },
+          "rival": {
+            "v1": "I tifosi {opponent, del} tirano il fiato, e per un minuto si sentono i passaggi.",
+            "v2": "Il settore ospite abbassa la voce. Le tribune non ne approfittano.",
+            "v3": "Meno rumore dai tifosi {opponent, del}: restano un tamburo e qualche battimani.",
+            "v4": "Si spegne anche il coro degli ospiti, e lo stadio sembra un campo d'allenamento."
+          }
+        }
+      },
+      "curva": {
+        "rivalChant": {
+          "v1": "Un coro dei tifosi {opponent, del} attraversa il campo e torna indietro.",
+          "v2": "I tifosi {opponent, del} cantano, e dalle tribune li stanno a guardare.",
+          "v3": "Del coro degli ospiti si distinguono le parole, una per una.",
+          "v4": "Tamburo e battimani dal settore ospite: il ritmo della partita, oggi, lo danno loro.",
+          "v5": "I tifosi {opponent, del} hanno lo stadio per loro e alzano il volume."
+        },
+        "whistles": {
+          "v1": "Fischi dalla tribuna, pochi e ben distinti.",
+          "v2": "La tribuna fischia l'arbitro, che sente anche i commenti.",
+          "v3": "Un passaggio sbagliato, qualche fischio. Chi ha sbagliato si volta.",
+          "v4": "Dai distinti partono i fischi, e la panchina chiede calma con le mani."
+        },
+        "tension": {
+          "v1": "Parole grosse tra le due panchine. Si sentono tutte.",
+          "v2": "Uno in tribuna ce l'ha con la panchina da mezz'ora, e dalla panchina gli rispondono.",
+          "v3": "Nervosismo in campo: l'arbitro chiama i due capitani, e la predica la sente mezzo stadio.",
+          "v4": "Battibecco tra la tribuna e il settore ospite, due steward si mettono in mezzo."
+        },
+        "cold": {
+          "v1": "Fa freddo. In tribuna battono i piedi più delle mani.",
+          "v2": "Il fiato dei calciatori si vede da lontano, e quando rincorrono si sente.",
+          "v3": "Il freddo svuota le ultime file delle tribune. Dietro la porta non c'era nessuno già prima.",
+          "v4": "Riserve sotto le coperte, mani in tasca nei distinti. L'applauso può aspettare."
+        },
+        "rain": {
+          "v1": "Piove. L'acqua batte sui gradoni vuoti della curva, e si sente fin dalla tribuna.",
+          "v2": "La pioggia copre le voci dal campo, che fino a poco fa si capivano tutte.",
+          "v3": "Ombrelli aperti in tribuna, e poche mani libere per applaudire.",
+          "v4": "Campo pesante, pallone che schizza: ogni contrasto fa rumore d'acqua."
+        },
+        "outside": {
+          "v1": "Da fuori lo stadio arriva un coro. In campo qualcuno alza la testa.",
+          "v2": "Si sentono i tamburi dall'altra parte del muro: la curva è ai cancelli.",
+          "v3": "Il coro entra da sopra i gradoni vuoti, un po' in ritardo sul gioco. Dalle tribune un applauso.",
+          "v4": "Cantano dalla strada. La partita non la vedono, il coro continua lo stesso.",
+          "v5": "Per qualche secondo il coro da fuori copre quello dei tifosi {opponent, del}.",
+          "v6": "Dietro la curva chiusa si alza una voce sola, poi tutte le altre."
+        }
+      }
     }
   },
   "news": {
@@ -8862,7 +10334,7 @@
       },
       "body": {
         "v1": "Una delegazione di tifosi di un gruppo gemellato è stata accolta a {city}. Pranzo, saluti e un giro per la città.",
-        "v2": "Un incontro tra gruppi legati da un'amicizia pluriennale. Secondo Radio Quartiere, l'atmosfera è stata cordiale."
+        "v2": "Un incontro tra gruppi legati da un gemellaggio. Secondo Radio Quartiere, l'atmosfera è stata cordiale."
       }
     },
     "injury-key-player": {
@@ -9524,6 +10996,212 @@
         "v1": "Quando il tempo è instabile i gruppi controllano con più cura bandiere, aste e teli prima di portarli in curva.",
         "v2": "In sede si ricorda di fissare bene il materiale: con il vento un telo mal montato è un problema per tutti."
       }
+    },
+    "rivals": {
+      "better-rival": {
+        "title": {
+          "v1": "{club} e {other}, i toni si abbassano",
+          "v2": "Aria di tregua tra i tifosi {club, del} e {other, del}",
+          "v3": "{club}-{other}, una sfida con meno veleno"
+        },
+        "body": {
+          "v1": "Tra le curve {club, del} e {other, del} l'odio lascia il posto a una rivalità più contenuta. Le distanze restano, ma il clima non è più quello del muro contro muro.",
+          "v2": "Di amicizia non parla nessuno. Tra i tifosi {club, del} e quelli {other, del} c'è però chi vede con favore un confronto meno esasperato, anche se non tutti in curva sono convinti.",
+          "v3": "Un eventuale incrocio tra {club, il} e {other, il} resterà una partita da seguire con attenzione. Tra le due tifoserie, però, oggi c'è rivalità e non più odio: per chi deve gestire l'ordine pubblico è una differenza che conta."
+        }
+      },
+      "better-neutral": {
+        "title": {
+          "v1": "{club} e {other}, la rivalità si spegne",
+          "v2": "I tifosi {club, del} e {other, del} voltano pagina",
+          "v3": "Una partita delicata in meno: {club}-{other}"
+        },
+        "body": {
+          "v1": "La rivalità tra la tifoseria {club, del} e quella {other, del} si è esaurita. Non è nata un'amicizia: le due curve hanno smesso di cercarsi, e tanto basta.",
+          "v2": "In curva c'è chi fatica a lasciar andare una rivalità, soprattutto se l'ha vissuta in prima fila. Tra i tifosi {club, del} e quelli {other, del}, però, ormai prevale l'indifferenza.",
+          "v3": "Tra le tifoserie {club, del} e {other, del} il rapporto è tornato neutrale. Se il calendario le metterà di fronte, la trasferta si potrà preparare con meno apprensione."
+        }
+      },
+      "better-friendly": {
+        "title": {
+          "v1": "Nasce un'amicizia tra i tifosi {club, del} e {other, del}",
+          "v2": "{club} e {other}, due curve più vicine",
+          "v3": "{club}-{other}, in trasferta da amici"
+        },
+        "body": {
+          "v1": "Il rapporto tra la curva {club, del} e quella {other, del} non è più neutrale: tra le due tifoserie adesso c'è un'amicizia. Di gemellaggio, per ora, non si parla.",
+          "v2": "L'avvicinamento viene accolto senza proclami. I tifosi {club, del} e quelli {other, del} si riconoscono un rispetto reciproco; i più prudenti ricordano che certi legami si misurano con il tempo.",
+          "v3": "Se il calendario metterà di fronte {club, il} e {other, il}, chi viaggerà al seguito della squadra dovrebbe trovare un'accoglienza diversa. Tra le due tifoserie ora corre buon sangue."
+        }
+      },
+      "better-twinned": {
+        "title": {
+          "v1": "Gemellaggio tra le curve {club, del} e {other, del}",
+          "v2": "{club} e {other}, un patto tra curve",
+          "v3": "Porte aperte tra i tifosi {club, del} e {other, del}"
+        },
+        "body": {
+          "v1": "L'amicizia tra la tifoseria {club, del} e quella {other, del} diventa gemellaggio. È un passo che impegna entrambe le curve, in casa e fuori.",
+          "v2": "Legarsi a un'altra curva non mette mai d'accordo tutti. Tra i tifosi {club, del} e quelli {other, del} hanno prevalso i favorevoli, e il gemellaggio è cosa fatta.",
+          "v3": "Con il gemellaggio, chi viaggia può contare sull'ospitalità dell'altra curva. Cambiano anche gli equilibri con le altre tifoserie: chi ha a che fare con i tifosi {club, del} dovrà tenere conto di quelli {other, del}, e viceversa."
+        }
+      },
+      "worse-friendly": {
+        "title": {
+          "v1": "Finisce il gemellaggio tra le curve {club, del} e {other, del}",
+          "v2": "{club} e {other}, un legame che si raffredda",
+          "v3": "Amici, non più gemelli: i tifosi {club, del} e {other, del}"
+        },
+        "body": {
+          "v1": "Le tifoserie {club, del} e {other, del} non sono più gemellate. Non è una rottura: il legame si è allentato, e quel che resta è un'amicizia.",
+          "v2": "C'è chi la considera una scelta inevitabile e chi un'occasione persa. La fine del gemellaggio fa discutere i tifosi {club, del} e quelli {other, del}, che restano comunque in buoni rapporti.",
+          "v3": "Tra la tifoseria {club, del} e quella {other, del} cadono gli impegni reciproci. Se si incontreranno ci sarà ancora spazio per un saluto, ma nessuna delle due curve potrà dare per scontato l'appoggio dell'altra."
+        }
+      },
+      "worse-neutral": {
+        "title": {
+          "v1": "Finisce l'amicizia tra i tifosi {club, del} e {other, del}",
+          "v2": "{club} e {other}, curve di nuovo lontane",
+          "v3": "{club}-{other}, non più una sfida tra amici"
+        },
+        "body": {
+          "v1": "Tra la tifoseria {club, del} e quella {other, del} l'amicizia è finita. Non c'è un'ostilità dichiarata, ma le due curve tornano a essere estranee.",
+          "v2": "Chi aveva stretto rapporti personali proverà forse a conservarli. Come curve, però, i tifosi {club, del} e quelli {other, del} hanno preso strade diverse, e nessuno sembra avere fretta di ricucire.",
+          "v3": "Un eventuale incrocio tra {club, il} e {other, il} non sarà più l'occasione per ritrovarsi. Tra le due tifoserie il rapporto è neutrale: ognuna nel proprio settore, senza scambi di cortesie."
+        }
+      },
+      "worse-rival": {
+        "title": {
+          "v1": "Nasce una rivalità tra i tifosi {club, del} e {other, del}",
+          "v2": "{club} e {other}, clima teso tra le curve",
+          "v3": "{club}-{other}, una partita in più da tenere d'occhio"
+        },
+        "body": {
+          "v1": "I rapporti tra la tifoseria {club, del} e quella {other, del} si sono deteriorati: oggi le due curve si considerano rivali, e nessuna sembra disposta a fare un passo indietro.",
+          "v2": "C'è chi minimizza e chi chiede di non lasciar correre. Tra i tifosi {club, del} e quelli {other, del}, in ogni caso, la parola rivalità non è più fuori posto.",
+          "v3": "Se {club, il} e {other, il} si troveranno di fronte, non sarà una gara come le altre. Con le due tifoserie ormai rivali, è probabile che la questura guardi con più attenzione al settore ospiti."
+        }
+      },
+      "worse-hatred": {
+        "title": {
+          "v1": "{club} e {other}, la rivalità diventa odio",
+          "v2": "Rapporti ai minimi tra i tifosi {club, del} e {other, del}",
+          "v3": "{club}-{other} diventa una sfida ad alto rischio"
+        },
+        "body": {
+          "v1": "Tra la tifoseria {club, del} e quella {other, del} la rivalità ha passato il segno. Le due curve non si riconoscono più nemmeno il rispetto che si deve a un avversario.",
+          "v2": "Dalle due curve non arrivano segnali di distensione. Tra i tifosi {club, del}, come tra quelli {other, del}, chi vorrebbe abbassare i toni oggi fatica a farsi ascoltare.",
+          "v3": "L'ostilità tra le curve {club, del} e {other, del} pesa anche fuori dagli spalti. Se il calendario le metterà di fronte, vanno messi in conto controlli più stretti e possibili limiti alla trasferta."
+        }
+      }
+    },
+    "host-friends-feast": {
+      "title": {
+        "v1": "A tavola con i tifosi {opponent, del}",
+        "v2": "{city}, la curva apparecchia per gli ospiti"
+      },
+      "body": {
+        "v1": "In occasione della partita contro {club, il}, i tifosi {opponent, del} sono invitati a pranzo dal gruppo {group}. Il conto, fanno sapere dalla curva, lo paga la cassa del gruppo.",
+        "v2": "Tra la tifoseria {club, del} e quella {opponent, del} i rapporti sono buoni, e il gruppo {group} ha deciso di dimostrarlo con una tavolata per chi arriva da fuori."
+      }
+    },
+    "clubLife": {
+      "campaign-coach": {
+        "title": {
+          "v1": "La curva {club, del} contro {name}",
+          "v2": "Panchina {club, del}, il gruppo {group} chiede un cambio",
+          "v3": "{name} nel mirino della curva"
+        },
+        "body": {
+          "v1": "Il gruppo {group} ha aperto la contestazione contro {name}. La società non commenta, e in settimana l'allenamento si svolgerà a porte chiuse.",
+          "v2": "Alla tifoseria {club, del} non bastano più le spiegazioni. Il gruppo {group} imputa a {name} scelte e risultati, e promette di farsi sentire allo stadio.",
+          "v3": "Per {name} si apre un fronte in più. Alla classifica si aggiunge la curva: il gruppo {group} ha annunciato che la contestazione andrà avanti finché non cambierà qualcosa."
+        }
+      },
+      "campaign-president": {
+        "title": {
+          "v1": "{club, il_cap}, la curva contesta la presidenza",
+          "v2": "«{name} deve lasciare»: la linea del gruppo {group}",
+          "v3": "Tifosi contro società, si apre lo scontro {club, al}"
+        },
+        "body": {
+          "v1": "Il gruppo {group} chiede a {name} di farsi da parte. Dagli uffici {club, del} filtra irritazione, e nessuna intenzione di aprire un confronto.",
+          "v2": "Programmi, conti, promesse: la contestazione contro {name} tocca tutto. A guidarla è il gruppo {group}, che per ora non ha trovato interlocutori.",
+          "v3": "La curva {club, del} ha scelto il bersaglio più in alto. Se {name} terrà il punto, con il gruppo {group} sarà una stagione lunga."
+        }
+      },
+      "coach-gone": {
+        "title": {
+          "v1": "{club, il_cap}, {name} non è più in panchina",
+          "v2": "Finisce l'avventura di {name}",
+          "v3": "Cambio in panchina {club, al}, la curva l'aveva chiesto"
+        },
+        "body": {
+          "v1": "{club, il_cap} e {name} si separano. La società indica i risultati, ma nelle ultime settimane anche la contestazione del gruppo {group} aveva avuto il suo peso.",
+          "v2": "La decisione era nell'aria. {name} paga la classifica e un ambiente diventato difficile, con il gruppo {group} in contestazione aperta.",
+          "v3": "Poche righe di comunicato e un ringraziamento di rito a {name}. Il gruppo {group} non commenta: fuori dalla sede, qualcuno ha già tolto lo striscione."
+        }
+      },
+      "president-gone": {
+        "title": {
+          "v1": "{name} lascia la presidenza {club, del}",
+          "v2": "Terremoto {club, al}: {name} passa la mano",
+          "v3": "{club, il_cap}, fine di una presidenza"
+        },
+        "body": {
+          "v1": "La decisione è arrivata al termine di mesi complicati. Il gruppo {group} chiedeva da tempo un passo indietro di {name}, che nel comunicato non fa cenno alla contestazione.",
+          "v2": "{name} se ne va, e i conti restano da spiegare. La tifoseria {club, del} è divisa tra il sollievo e la paura del vuoto; il gruppo {group} non ha mai nascosto da che parte stava.",
+          "v3": "Si chiude un'epoca {club, al}. Quanto abbia contato la pressione del gruppo {group} lo sa solo {name}; quanto abbiano contato i risultati, tutti."
+        }
+      },
+      "president-new": {
+        "title": {
+          "v1": "Nuova presidenza {club, al}",
+          "v2": "{club, il_cap} riparte da {name}",
+          "v3": "{name} alla guida {club, del}"
+        },
+        "body": {
+          "v1": "{name} assume la presidenza {club, del}. I primi impegni sono con la squadra e con i conti; ai tifosi, per ora, un saluto.",
+          "v2": "Con {name} {club, il} volta pagina. In curva si aspetta: di programmi se ne sono sentiti molti.",
+          "v3": "Presentazione rapida, poche promesse e una frase sul rapporto con la città. {club, il_cap} riparte da {name}, e il primo esame sarà il mercato."
+        }
+      },
+      "closed-sector": {
+        "title": {
+          "v1": "Curva chiusa {club, al}",
+          "v2": "Il giudice sportivo ferma la curva {club, del}",
+          "v3": "Stangata {club, al}: settore chiuso"
+        },
+        "body": {
+          "v1": "Il giudice sportivo ha disposto la chiusura della curva {club, del} per il comportamento dei tifosi. La società valuta il ricorso, senza grandi speranze.",
+          "v2": "Gradoni vuoti nella prossima gara interna da scontare: è il prezzo pagato {club, dal} per gli ultimi episodi in curva. Protestano gli abbonati che non c'entravano.",
+          "v3": "Il provvedimento era atteso, dopo i rapporti degli ispettori. Per la squadra vuol dire giocare senza la sua curva, per {club, il} un danno anche economico."
+        }
+      },
+      "outside": {
+        "title": {
+          "v1": "Curva chiusa, i tifosi cantano in strada",
+          "v2": "{club}-{opponent}, il tifo resta fuori dai cancelli",
+          "v3": "Il gruppo {group} canta fuori dallo stadio"
+        },
+        "body": {
+          "v1": "Settore chiuso, e il gruppo {group} si è ritrovato davanti ai cancelli per tutta la partita contro {opponent, il}. I cori si sono sentiti fin dentro lo stadio.",
+          "v2": "Traffico deviato e tamburi sotto il muro della curva: così il gruppo {group} ha seguito {club, il} contro {opponent, il}. Dalle finestre c'è chi ha applaudito e chi ha chiamato i vigili.",
+          "v3": "Una partita senza vederla. Il gruppo {group} ha cantato all'esterno dello stadio mentre {club, il} giocava contro {opponent, il} davanti a una curva deserta."
+        }
+      },
+      "agreement": {
+        "title": {
+          "v1": "Intesa tra {club, il} e la curva",
+          "v2": "{club, il_cap}, segnali di dialogo con i tifosi",
+          "v3": "Il gruppo {group} tratta con la società"
+        },
+        "body": {
+          "v1": "La società e il gruppo {group} hanno trovato un accordo, valido fino a fine stagione. Nessuna delle due parti lo chiama amicizia.",
+          "v2": "Dopo una trattativa discreta il gruppo {group} ottiene qualcosa {club, dal}. Tra gli altri tifosi c'è chi approva e chi teme una curva più tranquilla.",
+          "v3": "Un'intesa scritta tra {club, il} e il gruppo {group}, seguita dall'ufficio che cura i rapporti con i tifosi. Il primo episodio in curva dirà quanto vale."
+        }
+      }
     }
   },
   "faction": {
@@ -9546,6 +11224,48 @@
       "coexistence": "Convivenza",
       "tension": "Tensione",
       "conflict": "Conflitto aperto"
+    },
+    "phase": {
+      "rise": "In crescita",
+      "steady": "Stabile",
+      "fall": "In calo"
+    },
+    "cause": {
+      "captain": "Capo capace",
+      "youth": "Molti giovani",
+      "unity": "Gruppo unito",
+      "weakLeader": "Capo debole",
+      "aging": "Gruppo invecchiato",
+      "quarrels": "Liti interne"
+    },
+    "common": {
+      "support": {
+        "name": "tifo coordinato",
+        "hint": "Un solo lanciacori e un solo ritmo per tutti: il tifo della curva è più coordinato. In cambio gli altri gruppi guadagnano rispetto. Vale per qualsiasi partita."
+      },
+      "choreography": {
+        "name": "coreografia comune",
+        "hint": "I gruppi si dividono spese e lavoro: costa meno, riesce più facilmente e il merito va a tutti. Serve una coreografia nel piano partita."
+      },
+      "trip": {
+        "name": "trasferta comune",
+        "hint": "Gli altri gruppi viaggiano con voi: più gente se si arriva allo scontro, più reputazione per chi c'è. Serve una trasferta già organizzata."
+      },
+      "protest": {
+        "name": "contestazione comune",
+        "hint": "La protesta si sente di più e fa più notizia, ma il rapporto con la società peggiora per tutti i gruppi che aderiscono. Serve una contestazione nel piano partita."
+      }
+    },
+    "episode": {
+      "hegemony": "Il gruppo {group} prende la guida della curva al posto del gruppo {other}.",
+      "born": "Nasce il gruppo {group}.",
+      "split": "Una parte del gruppo {group} se ne va e fonda il gruppo {other}.",
+      "merged": "Il gruppo {group} si unisce al gruppo {other}.",
+      "dissolved": "Il gruppo {group} si scioglie.",
+      "common": "Decisione comune, su proposta del gruppo {group}: {decision}.",
+      "commonRejected": "Proposta del gruppo {group} respinta dalla curva: {decision}.",
+      "mediated": "Riavvicinamento tra il gruppo {group} e il gruppo {other}, dopo una mediazione.",
+      "mediationFailed": "Fallita la mediazione tra il gruppo {group} e il gruppo {other}."
     }
   },
   "lifeEvent": {
@@ -9573,7 +11293,8 @@
     "locked": {
       "locked": "La partita è cominciata: il piano non si può più cambiare.",
       "noGroup": "Senza un gruppo non c’è niente da pianificare: frequenta una sede o tesserati.",
-      "tooFar": "Troppo presto: il piano si prepara nelle ultime settimane prima della partita."
+      "tooFar": "Troppo presto: il piano si prepara nelle ultime settimane prima della partita.",
+      "sectorClosed": "Settore chiuso: in curva non entra nessuno e il piano non avrà effetto."
     },
     "previewTitle": "Previsione",
     "preview": "Indice di tifo atteso: {base} senza piano, {planned} con il piano attuale.",
@@ -9675,7 +11396,8 @@
       "knowledge": "noto al {value}%",
       "bannerText": "Testo dello striscione",
       "bannerSend": "Esponi",
-      "risk": "rischio {risk}"
+      "risk": "rischio {risk}",
+      "closed": "Settore chiuso: oggi la curva non è allo stadio."
     }
   },
   "chant": {
@@ -9895,6 +11617,578 @@
       "ropes": "corde",
       "banner-cloth": "stoffa per striscioni",
       "smoke-units": "fumogeni colorati"
+    }
+  },
+  "curvaMsg": {
+    "rise": {
+      "captain": {
+        "title": {
+          "v1": "Il gruppo {group} si allarga",
+          "v2": "Un capo che si fa ascoltare",
+          "v3": "Il gruppo {group} guadagna terreno"
+        },
+        "body": {
+          "v1": "Attorno allo striscione del gruppo {group} c'è più gente di prima. Chi si è avvicinato fa sempre lo stesso discorso: il capo parla poco, e quello che dice poi succede.",
+          "v2": "Nel gruppo {group} le riunioni durano meno e le decisioni si prendono. Il merito, dicono in curva, è di chi lo guida. Qualcuno degli altri settori ha cominciato a farci un giro.",
+          "v3": "Il gruppo {group} attraversa un buon momento e in curva si sa a chi lo deve. Quando il capo si muove, gli altri non chiedono dove si va."
+        }
+      },
+      "youth": {
+        "title": {
+          "v1": "Facce nuove nel gruppo {group}",
+          "v2": "I ragazzi scelgono il gruppo {group}",
+          "v3": "Il gruppo {group} ringiovanisce"
+        },
+        "body": {
+          "v1": "Il gruppo {group} si sta riempiendo di ragazzi. Arrivano in gruppetti, dalla stessa scuola o dallo stesso quartiere, e la partita dopo ne portano altri due.",
+          "v2": "Chi entra in curva per la prima volta finisce spesso dalle parti del gruppo {group}. Lì ha la stessa età di chi tiene il tamburo, e si vede.",
+          "v3": "Età media bassa, voce che dura fino al novantesimo: il gruppo {group} cresce così. I più vecchi della curva guardano e aspettano di vedere quanti resteranno a gennaio."
+        }
+      },
+      "unity": {
+        "title": {
+          "v1": "Il gruppo {group} si muove compatto",
+          "v2": "Pochi litigi, molta gente",
+          "v3": "Il gruppo {group} tiene e cresce"
+        },
+        "body": {
+          "v1": "Nel gruppo {group} si discute dentro e fuori si tace. Funziona: nessuno se ne va, e chi arriva resta.",
+          "v2": "Il gruppo {group} arriva insieme, canta insieme e insieme se ne va. In una curva dove ognuno ha qualcosa da rinfacciare, è bastato questo per attirare gente.",
+          "v3": "Da mesi dal gruppo {group} non esce una lite. In compenso escono striscioni fatti bene e una presenza che non cala, e il resto della curva ne prende nota."
+        }
+      }
+    },
+    "fall": {
+      "weakLeader": {
+        "title": {
+          "v1": "Il gruppo {group} perde peso",
+          "v2": "Un gruppo senza direzione",
+          "v3": "Il gruppo {group} arretra"
+        },
+        "body": {
+          "v1": "Nel gruppo {group} le decisioni si rimandano. Una volta manca qualcuno, un'altra manca il tempo, e intanto c'è chi ha smesso di presentarsi. Del capo si parla sottovoce.",
+          "v2": "Il lanciacori parte e una metà del gruppo {group} lo segue. È un dettaglio, ma in curva i dettagli si vedono: chi guida non riesce più a farsi seguire da tutti.",
+          "v3": "Due trasferte organizzate all'ultimo e uno striscione mai finito. Il gruppo {group} sta perdendo gente, e quasi tutti danno la colpa a chi dovrebbe guidarlo."
+        }
+      },
+      "aging": {
+        "title": {
+          "v1": "Il gruppo {group} si assottiglia",
+          "v2": "Mancano i ragazzi",
+          "v3": "Il gruppo {group} invecchia"
+        },
+        "body": {
+          "v1": "Nel gruppo {group} ci si conosce da vent'anni, e il problema è proprio questo. Tra lavoro, figli e schiena, a ogni partita manca qualcuno, e dietro non c'è chi prenda il posto.",
+          "v2": "Il gruppo {group} ha ancora il suo posto e il suo striscione. Ha meno braccia per reggerlo: gli ultimi tesserati giovani sono di parecchie stagioni fa.",
+          "v3": "Gli anziani del gruppo {group} raccontano trasferte che i ragazzi della curva non hanno visto. I ragazzi ascoltano volentieri, poi vanno a cantare da un'altra parte."
+        }
+      },
+      "quarrels": {
+        "title": {
+          "v1": "Aria pesante nel gruppo {group}",
+          "v2": "Il gruppo {group} litiga e perde gente",
+          "v3": "Due gruppi dentro uno"
+        },
+        "body": {
+          "v1": "Nel gruppo {group} si sono formati due capannelli, e in curva restano due anche sui gradoni. Chi non vuole scegliere comincia a stare a casa.",
+          "v2": "Una discussione sui soldi, una su un ruolo, una terza di cui nessuno ricorda l'inizio. Il gruppo {group} passa le serate così, e in curva si vede dai posti vuoti.",
+          "v3": "Le liti del gruppo {group} ormai si sentono anche da fuori. Qualcuno ha già ripiegato la sciarpa e cambiato fila."
+        }
+      }
+    },
+    "merged": {
+      "title": "Un gruppo in meno in curva",
+      "body": {
+        "v1": "Il gruppo {group} si unisce al gruppo {other}. Da soli non riuscivano più ad andare avanti: dalla prossima partita staranno dietro un solo striscione.",
+        "v2": "Il gruppo {group} chiude la sua storia e confluisce nel gruppo {other}. Non tutti seguiranno: c'è chi preferisce smettere."
+      }
+    },
+    "mergedUs": {
+      "title": "Il gruppo {group} si unisce a noi",
+      "body": {
+        "v1": "Il gruppo {group} non esiste più: la sua gente entra nel gruppo {other}. Più braccia, più voci, e qualche abitudine da mettere d'accordo.",
+        "v2": "L'accordo è fatto: il gruppo {group} confluisce nel gruppo {other}. Le prime riunioni saranno affollate, e non tutti si saluteranno."
+      }
+    },
+    "yes": {
+      "support": {
+        "title": "La curva canta insieme",
+        "body": {
+          "v1": "Passa la proposta del gruppo {group}: contro {opponent, il} un solo lanciacori e un solo ritmo per tutta la curva. Gruppi a favore: {yes}, contrari: {no}.",
+          "v2": "I capi hanno votato: contro {opponent, il} si tifa con una voce sola, come chiedeva il gruppo {group}. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "choreography": {
+        "title": "Una coreografia di tutta la curva",
+        "body": {
+          "v1": "La coreografia per la partita contro {opponent, il} sarà di tutti: la proposta del gruppo {group} ha i voti. Gruppi a favore: {yes}, contrari: {no}. Spese e lavoro si dividono.",
+          "v2": "I capi dei gruppi dicono sì al gruppo {group}: la coreografia contro {opponent, il} si prepara insieme. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "trip": {
+        "title": "In trasferta si va insieme",
+        "body": {
+          "v1": "Per la trasferta contro {opponent, il} la curva parte unita, come proposto dal gruppo {group}. Gruppi a favore: {yes}, contrari: {no}.",
+          "v2": "Stesso orario e stesso ritrovo per la trasferta contro {opponent, il}. La proposta del gruppo {group} passa. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "protest": {
+        "title": "La contestazione è di tutta la curva",
+        "body": {
+          "v1": "Nella partita contro {opponent, il} la contestazione non sarà di un gruppo solo: la proposta del gruppo {group} passa. Gruppi a favore: {yes}, contrari: {no}. In società lo sapranno presto.",
+          "v2": "I capi hanno deciso: contro {opponent, il} si contesta insieme, sulla linea del gruppo {group}. A favore: {yes}. Contrari: {no}."
+        }
+      }
+    },
+    "no": {
+      "support": {
+        "title": "Ognuno con la sua voce",
+        "body": {
+          "v1": "La curva non trova un accordo sul tifo per la partita contro {opponent, il}. Proposta del gruppo {group} respinta: gruppi a favore {yes}, contrari {no}. Ogni gruppo canterà per conto suo.",
+          "v2": "Un solo ritmo per tutti, contro {opponent, il}, non ci sarà. Il gruppo {group} lo aveva chiesto, i capi hanno detto no. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "choreography": {
+        "title": "Niente coreografia comune",
+        "body": {
+          "v1": "Il gruppo {group} voleva dividere con la curva la coreografia contro {opponent, il}. I capi hanno detto no: a favore {yes}, contrari {no}. Chi l'ha pensata, se la prepara da solo.",
+          "v2": "La coreografia contro {opponent, il} resta del gruppo {group}, spese comprese. Voti a favore: {yes}, contrari: {no}."
+        }
+      },
+      "trip": {
+        "title": "In trasferta ognuno per sé",
+        "body": {
+          "v1": "La proposta del gruppo {group} di partire tutti insieme per la trasferta contro {opponent, il} non passa. Gruppi a favore: {yes}, contrari: {no}.",
+          "v2": "Contro {opponent, il} non si viaggia insieme. I capi hanno respinto la proposta del gruppo {group}. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "protest": {
+        "title": "La curva non contesta insieme",
+        "body": {
+          "v1": "Il gruppo {group} chiedeva una contestazione di tutta la curva nella partita contro {opponent, il}. Non passa: gruppi a favore {yes}, contrari {no}.",
+          "v2": "Contro la società il gruppo {group} non avrà la curva dietro, almeno non nella partita contro {opponent, il}. Voti a favore: {yes}, contrari: {no}."
+        }
+      }
+    },
+    "alone": {
+      "support": {
+        "title": "Il capo ultras decide: una voce sola",
+        "body": "Contro {opponent, il} la curva canta con un solo lanciacori e un solo ritmo. Il capo del gruppo {group} non ha chiesto un voto: ha avvisato gli altri capi, uno per uno."
+      },
+      "choreography": {
+        "title": "Il capo ultras decide: coreografia di tutti",
+        "body": "La coreografia contro {opponent, il} riguarda tutta la curva, spese comprese. Lo ha deciso il capo del gruppo {group}, senza passare da un voto."
+      },
+      "trip": {
+        "title": "Il capo ultras decide: si parte insieme",
+        "body": "Per la trasferta contro {opponent, il} c'è un solo ritrovo, scelto dal capo del gruppo {group}. Nessuno ha votato: si sa l'ora e basta."
+      },
+      "protest": {
+        "title": "Il capo ultras decide: si contesta",
+        "body": "Nella partita contro {opponent, il} tutta la curva contesta la società. La parola è del capo del gruppo {group}, e non c'è stato un voto."
+      }
+    },
+    "npcYes": {
+      "support": {
+        "title": "La curva sceglie una voce sola",
+        "body": {
+          "v1": "Il gruppo {group}, che guida la curva, chiedeva un tifo coordinato contro {opponent, il}. La proposta passa: gruppi a favore {yes}, contrari {no}.",
+          "v2": "Contro {opponent, il} si segue il lanciacori del gruppo {group}. Lo hanno deciso i capi dei gruppi. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "trip": {
+        "title": "Trasferta comune, la proposta passa",
+        "body": {
+          "v1": "Il gruppo {group} propone, la curva accetta: per la trasferta contro {opponent, il} si parte insieme. Gruppi a favore: {yes}, contrari: {no}.",
+          "v2": "Per la trasferta contro {opponent, il} il ritrovo lo fissa il gruppo {group}. I capi hanno votato. A favore: {yes}. Contrari: {no}."
+        }
+      }
+    },
+    "npcNo": {
+      "support": {
+        "title": "La curva non segue chi la guida",
+        "body": {
+          "v1": "Il gruppo {group} chiedeva a tutti di seguire il suo lanciacori contro {opponent, il}. I capi hanno detto no: a favore {yes}, contrari {no}.",
+          "v2": "Niente tifo coordinato contro {opponent, il}. La proposta del gruppo {group} si ferma ai voti. A favore: {yes}. Contrari: {no}."
+        }
+      },
+      "trip": {
+        "title": "Trasferta comune, la proposta cade",
+        "body": {
+          "v1": "Il gruppo {group} voleva una partenza unica per la trasferta contro {opponent, il}. Non passa: gruppi a favore {yes}, contrari {no}. Ognuno si organizza come sempre.",
+          "v2": "Contro {opponent, il} ogni gruppo viaggia per conto suo. Ai voti la proposta del gruppo {group} non regge. A favore: {yes}. Contrari: {no}."
+        }
+      }
+    },
+    "mediation": {
+      "yes": {
+        "title": "Si sono parlati",
+        "body": {
+          "v1": "Il gruppo {group} e il gruppo {other} si sono seduti allo stesso tavolo. Nessuno ha chiesto scusa, però hanno stabilito chi sta dove. In curva l'aria è un'altra.",
+          "v2": "La mediazione tra il gruppo {group} e il gruppo {other} ha funzionato. È servita una serata lunga e qualche cosa detta in faccia. Adesso si salutano."
+        }
+      },
+      "no": {
+        "title": "Un tavolo per niente",
+        "body": {
+          "v1": "Il gruppo {group} e il gruppo {other} si sono visti, e dopo venti minuti qualcuno aveva già la giacca addosso. Restano dove erano, con un motivo in più. I due capi ne vogliono un po' anche a chi li ha messi insieme.",
+          "v2": "La mediazione tra il gruppo {group} e il gruppo {other} è fallita. Ognuno è venuto per sentirsi dare ragione, e nessuno l'ha avuta. Per un po' è inutile riprovarci."
+        }
+      }
+    },
+    "confirmed": {
+      "curva-spokesperson": {
+        "title": "Ancora portavoce",
+        "body": "I capi degli altri gruppi si sono visti per la riunione di giugno. A parlare per la curva sei ancora tu."
+      },
+      "capo-ultras": {
+        "title": "La curva ti riconosce ancora",
+        "body": "A giugno i capi degli altri gruppi ne hanno parlato tra loro, e nessuno ha fatto un altro nome con abbastanza gente dietro. Resti il capo ultras."
+      }
+    },
+    "lost": {
+      "curva-spokesperson": {
+        "title": "Non parli più per la curva",
+        "body": "I capi degli altri gruppi hanno deciso: il portavoce non sei più tu. Te lo hanno detto in due, senza girarci intorno. Il gruppo {group} resta tuo, il resto della curva parlerà per conto suo."
+      },
+      "capo-ultras": {
+        "title": "La curva non ti segue più",
+        "body": "Non c'è stato un annuncio. I capi degli altri gruppi si sono visti senza di te, e da oggi non aspettano più una tua parola per muoversi. Sei ancora il capo del gruppo {group}, e basta."
+      }
+    },
+    "lostSeat": {
+      "title": "Un incarico che decade",
+      "body": "Per rappresentare la curva bisogna guidare un gruppo, e tu non lo guidi più. Il ruolo che perdi: $t(role.{roleId}.name)."
+    }
+  },
+  "society": {
+    "request": {
+      "tickets": {
+        "name": "biglietti agevolati",
+        "hint": "Prezzo ridotto per la curva, in casa e nel settore ospiti."
+      },
+      "storage": {
+        "name": "spazio per il materiale",
+        "hint": "Un locale dello stadio per il materiale: le coreografie si preparano in meno giorni e costano un po' meno."
+      },
+      "choreography": {
+        "name": "via libera alle coreografie",
+        "hint": "La società non nega più la sua autorizzazione. Quella della questura resta un'altra cosa."
+      },
+      "banners": {
+        "name": "striscioni ai varchi",
+        "hint": "Meno striscioni fermati all'ingresso e meno attesa ai controlli."
+      }
+    },
+    "target": {
+      "coach": "Allenatore",
+      "president": "Presidente"
+    },
+    "episode": {
+      "agreed": "Accordo con la società: {request}.",
+      "refused": "La società dice no: {request}.",
+      "withdrawn": "La società ritira l'accordo: {request}.",
+      "talkGood": "Un colloquio con l'SLO riavvicina il gruppo e la società.",
+      "talkBad": "Un colloquio con l'SLO finisce male.",
+      "campaign": "Il gruppo apre la contestazione contro {name}.",
+      "campaignOver": "Finisce la contestazione contro {name}.",
+      "coachGone": "{name} lascia la panchina durante la contestazione.",
+      "presidentGone": "{name} lascia la presidenza durante la contestazione.",
+      "newPresident": "Nuova presidenza: {name}.",
+      "newSlo": "Nuovo SLO: {name}.",
+      "closure": "Il giudice sportivo chiude il settore della curva.",
+      "outside": "Settore chiuso contro {name, il}: la curva canta fuori dai cancelli.",
+      "stayedHome": "Settore chiuso contro {name, il}: la curva resta a casa."
+    }
+  },
+  "clubMsg": {
+    "asked": {
+      "tickets": {
+        "title": "Biglietti: la richiesta è partita",
+        "body": {
+          "v1": "Prezzi più bassi per chi viene in curva, in casa e fuori: la richiesta è sulla scrivania di {slo}. Risposta entro {date, il_day}.",
+          "v2": "{slo} prende nota: biglietti agevolati per la curva. Deve sentire chi si occupa dei conti. Una risposta arriverà entro {date, il_day}."
+        }
+      },
+      "storage": {
+        "title": "Materiale: la richiesta è partita",
+        "body": {
+          "v1": "Un locale sotto la curva dove lasciare teli e aste: {slo} ha la richiesta in mano. Risposta entro {date, il_day}.",
+          "v2": "{slo} vuole sapere quanto spazio serve e chi terrebbe le chiavi. La società risponderà entro {date, il_day}."
+        }
+      },
+      "choreography": {
+        "title": "Coreografie: la richiesta è partita",
+        "body": {
+          "v1": "Il gruppo chiede che la società smetta di bloccare le coreografie. {slo} porterà la questione in sede e risponderà entro {date, il_day}.",
+          "v2": "«Fatemi vedere cosa avete fatto finora, e ne parlo.» {slo} promette una risposta entro {date, il_day}."
+        }
+      },
+      "banners": {
+        "title": "Striscioni: la richiesta è partita",
+        "body": {
+          "v1": "Meno discussioni ai varchi, meno teli lasciati fuori: è quello che il gruppo chiede a {slo}. Risposta entro {date, il_day}.",
+          "v2": "{slo} ascolta l'elenco degli striscioni fermati all'ingresso e chiede tempo per parlarne con la sicurezza. Risposta entro {date, il_day}."
+        }
+      }
+    },
+    "yes": {
+      "tickets": {
+        "title": "La società abbassa i prezzi",
+        "body": {
+          "v1": "Arriva il sì di {slo}: biglietti agevolati per la curva fino {date, al_day}. In settore c'è chi ringrazia e chi chiede cosa sia stato promesso in cambio.",
+          "v2": "L'accordo sui biglietti vale fino {date, al_day}. {slo} lo comunica con due righe, e il gruppo ci guadagna qualche faccia in più e qualche battuta."
+        }
+      },
+      "storage": {
+        "title": "Un posto per il materiale",
+        "body": {
+          "v1": "{slo} consegna una chiave: il locale sotto la curva è a disposizione fino {date, al_day}. Niente più teli caricati in macchina la notte prima.",
+          "v2": "La società concede uno spazio allo stadio fino {date, al_day}. È umido e la luce va e viene, ma il materiale ci sta tutto. {slo} chiede solo di tenerlo in ordine."
+        }
+      },
+      "choreography": {
+        "title": "Via libera alle coreografie",
+        "body": {
+          "v1": "Fino {date, al_day} la società non metterà più il suo veto sulle coreografie. {slo} vuole essere informato prima, e su questo non tratta.",
+          "v2": "{slo} porta il sì della società, valido fino {date, al_day}. Per la questura servono sempre le carte di prima."
+        }
+      },
+      "banners": {
+        "title": "Meno ostacoli ai varchi",
+        "body": {
+          "v1": "{slo} ha parlato con la sicurezza: fino {date, al_day} gli striscioni passeranno con meno storie. Non tutti, ha tenuto a dire.",
+          "v2": "Un ingresso dedicato al materiale, fino {date, al_day}. {slo} lo mette per iscritto, e ai varchi per una volta sanno già chi siete."
+        }
+      }
+    },
+    "no": {
+      "tickets": {
+        "title": "Niente sconti",
+        "body": {
+          "v1": "{slo} porta la risposta: i prezzi restano quelli. La società parla di bilancio, in sede si parla d'altro.",
+          "v2": "La società non tocca il prezzo dei biglietti. {slo} dice di averci provato, e forse è vero."
+        }
+      },
+      "storage": {
+        "title": "Nessuno spazio allo stadio",
+        "body": {
+          "v1": "Per il materiale della curva non c'è posto, fa sapere {slo}. I locali sotto i gradoni risultano tutti occupati.",
+          "v2": "{slo} parla di assicurazione, responsabilità, vigili del fuoco. Significa no. Il materiale resta dov'è."
+        }
+      },
+      "choreography": {
+        "title": "Coreografie, si resta come prima",
+        "body": {
+          "v1": "La società vuole continuare a decidere volta per volta. {slo} lo spiega con molte parole e nessuna novità.",
+          "v2": "Nessun via libera in anticipo. {slo} consiglia di riprovarci dopo qualche mese senza problemi."
+        }
+      },
+      "banners": {
+        "title": "Ai varchi non cambia niente",
+        "body": {
+          "v1": "La sicurezza non vuole eccezioni, e {slo} non ha insistito. Gli striscioni si controllano uno per uno, come sempre.",
+          "v2": "{slo} chiude la questione in fretta: le regole ai varchi non le fa la società. In curva ricordano che a volte le fa."
+        }
+      }
+    },
+    "withdrawn": {
+      "title": "Un accordo che salta",
+      "body": {
+        "v1": "La società ritira quello che aveva concesso: {request}. {slo} avvisa con un messaggio breve: negli uffici hanno cambiato idea, e la decisione è già presa.",
+        "v2": "Accordo finito prima del tempo: {request}. {slo} non era d'accordo, o almeno così racconta."
+      }
+    },
+    "talk": {
+      "yes": {
+        "title": "Due parole con l'SLO",
+        "body": {
+          "v1": "Con {slo} si parla per un'ora, senza verbali. Ognuno dice quello che non aveva detto. Con la società ci si può di nuovo sedere allo stesso tavolo; in curva qualcuno chiede di cosa avete parlato.",
+          "v2": "{slo} ascolta più di quanto parla, e il giorno dopo richiama. La società ha recepito. Il rapporto migliora, e nel gruppo c'è chi avrebbe preferito che restasse com'era."
+        }
+      },
+      "no": {
+        "title": "Un colloquio inutile",
+        "body": {
+          "v1": "{slo} aveva la risposta pronta prima della domanda. Il caffè si raffredda, il resto anche.",
+          "v2": "Dopo venti minuti con {slo} siete ancora all'elenco dei torti. Ci si saluta in piedi, e la società adesso è un po' più lontana."
+        }
+      }
+    },
+    "campaign": {
+      "start": {
+        "coach": {
+          "title": {
+            "v1": "Contestazione contro la panchina",
+            "v2": "Il gruppo {group} contesta l'allenatore"
+          },
+          "body": {
+            "v1": "Il gruppo {group} non aspetta più: da oggi si contesta {name}. La linea la dà {leader}. Senza striscioni, silenzi o presidi, però, resterà una frase.",
+            "v2": "{leader} lo dice in riunione, e la voce esce prima della fine: il gruppo {group} vuole {name} fuori dalla panchina. Chi non è d'accordo per ora sta zitto."
+          }
+        },
+        "president": {
+          "title": {
+            "v1": "Contestazione contro la presidenza",
+            "v2": "Il gruppo {group} contesta il presidente"
+          },
+          "body": {
+            "v1": "Il gruppo {group} alza il tiro e se la prende con {name}. Con la società, finché dura, non si tratta più di niente. {leader} lo ha messo in conto.",
+            "v2": "«Il problema sta in ufficio, non in campo.» Con questa frase {leader} apre la contestazione del gruppo {group} contro {name}. Sarà lunga, e la società ha buona memoria."
+          }
+        }
+      },
+      "voteYes": {
+        "title": "Il direttivo contesta",
+        "body": {
+          "v1": "Voti a favore {yes}, contrari {no}: il direttivo approva la contestazione contro {name}. Dalla prossima in casa si fa sul serio.",
+          "v2": "Si contesta {name}. La proposta passa con {yes} voti a favore e {no} contrari, e chi ha perso uscirà con gli stessi striscioni degli altri."
+        }
+      },
+      "voteNo": {
+        "title": "Il direttivo dice no",
+        "body": {
+          "v1": "Voti a favore {yes}, contrari {no}. La contestazione contro {name} si ferma in riunione.",
+          "v2": "Contro {name} non si muove niente, almeno per adesso: {yes} voti a favore, {no} contrari. Fuori dalla porta la discussione continua."
+        }
+      },
+      "end": {
+        "title": "La contestazione finisce",
+        "body": {
+          "v1": "La contestazione contro {name} finisce qui. Gli striscioni tornano in magazzino, e in curva si riprende a parlare di partite.",
+          "v2": "Su {name} il gruppo non ha altro da dire. C'è chi pensa che sia durata troppo, e chi pensa il contrario."
+        }
+      },
+      "idle": {
+        "title": "Una contestazione rimasta a parole",
+        "body": {
+          "v1": "Contro {name} non si è visto uno striscione da settimane. La contestazione si spegne da sola, e il resto della curva se n'è accorto.",
+          "v2": "Annunciata, discussa, mai fatta: la contestazione contro {name} finisce senza che nessuno la chiuda. In curva ci scherzano, e il gruppo ci perde."
+        }
+      },
+      "won": {
+        "coach": {
+          "title": {
+            "v1": "{name} non è più in panchina",
+            "v2": "Cambio in panchina, dopo la contestazione"
+          },
+          "body": {
+            "v1": "{name} lascia la panchina. Hanno pesato i risultati, e ha pesato la curva: nel gruppo {group} ognuno fa le proporzioni a modo suo.",
+            "v2": "La società ha deciso: {name} non allena più la squadra. Il gruppo {group} lo chiedeva da settimane. Adesso tocca a chi arriva, e la curva non avrà più scuse."
+          }
+        },
+        "president": {
+          "title": {
+            "v1": "{name} lascia la presidenza",
+            "v2": "La presidenza cambia, la curva se la ricorderà"
+          },
+          "body": {
+            "v1": "{name} se ne va. La società parla di motivi personali. Il gruppo {group} ha i suoi, e li ha scritti sugli striscioni per mesi.",
+            "v2": "Fine di una presidenza: {name} passa la mano. Nella sede del gruppo {group} si brinda, con un occhio a chi arriverà."
+          }
+        }
+      },
+      "stale": {
+        "title": "La contestazione logora",
+        "body": {
+          "v1": "Contestare {name} da così tanto tempo stanca. Il gruppo comincia a dividersi tra chi vuole andare fino in fondo e chi vorrebbe tornare a cantare.",
+          "v2": "La contestazione contro {name} dura da mesi, e non è cambiato niente. Qualcuno in riunione chiede quando finisce. Nessuno risponde."
+        }
+      }
+    },
+    "picket": {
+      "done": {
+        "title": "Sotto la sede della società",
+        "body": {
+          "v1": "Due ore davanti agli uffici {club, del}, con uno striscione su {name} legato alla cancellata. Le tapparelle sono rimaste giù. Gli agenti in borghese hanno preso nota di chi c'era.",
+          "v2": "Il presidio alla sede {club, del} si scioglie senza incidenti. Il nome di {name} si è sentito fino in fondo alla strada, e qualcuno dagli uffici ha filmato tutto."
+        }
+      }
+    },
+    "president": {
+      "new": {
+        "title": "Cambio alla presidenza",
+        "body": {
+          "v1": "{name} lascia la presidenza {club, del}: al suo posto arriva {newName}. Quello che era stato detto prima, nel bene e nel male, vale fino a un certo punto.",
+          "v2": "{club, il_cap} cambia presidenza: esce {name}, entra {newName}. In curva si aspettano i fatti. Gli accordi presi con chi c'era prima andranno guardati uno per uno."
+        }
+      }
+    },
+    "slo": {
+      "new": {
+        "title": "Un nuovo SLO",
+        "body": {
+          "v1": "Per parlare con la società, da oggi, si passa da {newName}. Per prima cosa ha chiesto i numeri di telefono dei capi.",
+          "v2": "La società affida i rapporti con i tifosi a {newName}. In curva il nome dice poco: si vedrà al primo problema."
+        }
+      }
+    },
+    "closure": {
+      "announced": {
+        "title": "Settore chiuso",
+        "body": {
+          "v1": "Il giudice sportivo chiude la curva {club, del} per la partita contro {opponent, il}, {date, il_day}. Non entra nessuno: né i gruppi, né chi ha l'abbonamento.",
+          "v2": "Contro {opponent, il}, {date, il_day}, la curva {club, del} resterà vuota. È la sanzione per quello che è successo sugli spalti. Resta da capire cosa fare quel giorno."
+        }
+      },
+      "noMatch": {
+        "title": "Settore chiuso, ma non subito",
+        "body": {
+          "v1": "Il giudice sportivo chiude la curva {club, del}. In casa non si gioca più per questa stagione: la sanzione si sconterà alla prima della prossima.",
+          "v2": "La chiusura della curva {club, del} arriva a calendario finito. Si comincerà la prossima stagione con i gradoni vuoti."
+        }
+      },
+      "repeat": {
+        "title": "Troppe multe: settore chiuso",
+        "body": {
+          "v1": "Una multa dopo l'altra, e il giudice sportivo ha smesso di fare sconti. La curva {club, del} è chiusa per la partita contro {opponent, il}, {date, il_day}.",
+          "v2": "La recidiva costa la chiusura del settore: contro {opponent, il}, {date, il_day}, nella curva {club, del} non entrerà nessuno. La società aveva avvertito."
+        }
+      },
+      "leaderOutside": {
+        "title": "Si va lo stesso, fuori dai cancelli",
+        "body": {
+          "v1": "{leader} ha deciso: contro {opponent, il} il gruppo {group} si ritrova fuori dallo stadio, con tamburi e striscioni. Dentro si sentirà.",
+          "v2": "Il gruppo {group} non resta a casa. Per la partita contro {opponent, il} {leader} dà appuntamento davanti ai cancelli della curva chiusa."
+        }
+      },
+      "leaderHome": {
+        "title": "La curva resta a casa",
+        "body": {
+          "v1": "{leader} ha deciso: contro {opponent, il} il gruppo {group} non si muove. Andare a cantare davanti a un cancello, dice, vuol dire accettare il cancello.",
+          "v2": "Niente ritrovo per la partita contro {opponent, il}. {leader} non vuole altri guai per il gruppo {group}, e non tutti l'hanno presa bene."
+        }
+      },
+      "after": {
+        "outside": {
+          "title": "Novanta minuti dietro un muro",
+          "body": {
+            "v1": "Il gruppo {group} ha seguito la partita contro {opponent, il} dalla strada, un orecchio al coro e uno ai rumori dello stadio. Da dentro, a un certo punto, hanno applaudito.",
+            "v2": "Contro {opponent, il} la curva era chiusa e il gruppo {group} era ai cancelli. Il risultato è arrivato per telefono. A fine partita c'erano ancora tutti."
+          }
+        },
+        "home": {
+          "title": "Una partita guardata da lontano",
+          "body": {
+            "v1": "La partita contro {opponent, il} il gruppo {group} l'ha vista in sede, o non l'ha vista. Qualcuno è rimasto male, e non per il risultato.",
+            "v2": "Curva vuota contro {opponent, il}, e fuori dai cancelli nessuno del gruppo {group}. La società ha apprezzato. In sede si è cantato poco."
+          }
+        }
+      },
+      "incident": {
+        "title": "Momenti tesi ai cancelli",
+        "body": {
+          "v1": "Durante la partita contro {opponent, il} fuori dalla curva chiusa la situazione si è scaldata: spinte alle transenne, documenti controllati, nomi presi. Ne parlerà la questura.",
+          "v2": "Contro {opponent, il} era tutto tranquillo, poi qualcuno ha provato ad avvicinarsi ai varchi. La polizia ha chiuso la strada e ha ripreso tutto."
+        }
+      },
+      "missed": {
+        "title": "La curva era chiusa",
+        "body": {
+          "v1": "Contro {opponent, il} il settore era chiuso e la partita l'hai seguita da casa. Fa un certo effetto vederlo vuoto in televisione.",
+          "v2": "Niente curva contro {opponent, il}. La radio accesa in cucina, i cori degli altri in sottofondo."
+        }
+      }
     }
   }
 }

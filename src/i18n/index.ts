@@ -7,7 +7,7 @@
  * agrees a secondary person (formatter below), "$t(role.{roleId}.name)" nests content names,
  * both inside a template and inside a param value.
  */
-import i18next from 'i18next';
+import i18next, { type PostProcessorModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import it from './it.json';
 import en from './en.json';
@@ -45,14 +45,22 @@ export function registerFormatters(instance: typeof i18next): void {
   }
 }
 
+/** "il gruppo {group}" with a group called «Gruppo Caruggi»: the word is said once. */
+const groupNames: PostProcessorModule = {
+  type: 'postProcessor',
+  name: 'groupNames',
+  process: (value: string) => (typeof value === 'string' ? value.replace(/\bgruppo (?=Gruppo )/gi, '') : value),
+};
+
 export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<typeof i18next> {
-  await i18next.use(initReactI18next).init({
+  await i18next.use(initReactI18next).use(groupNames).init({
     resources,
     lng: language,
     fallbackLng: DEFAULT_LANGUAGE,
     // skipOnVariables off: params may carry content references, e.g. { place: "$t(clash.place.station)" }.
     interpolation: { prefix: '{', suffix: '}', escapeValue: false, skipOnVariables: false },
     returnNull: false,
+    postProcess: [groupNames.name],
   });
   registerFormatters(i18next);
   return i18next;

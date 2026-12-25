@@ -23,6 +23,7 @@ import { addDays, DAYS_PER_YEAR, year } from '@/core/date';
 import { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import type { Ideology } from '@/data/schemas/people';
 import type { RoleDef } from '@/data/schemas/content';
 import { ROLE } from '@/data/schemas/content';
 import { roleCapacity, roleDef } from '@/sim/career/roles';
@@ -91,7 +92,7 @@ function usedNames(world: World, clubId: string): Set<string> {
   return out;
 }
 
-function pickName(world: World, data: GameData, rng: Rng, clubId: string): string {
+export function pickName(world: World, data: GameData, rng: Rng, clubId: string): string {
   const city = clubDef(data, clubId).city;
   const used = usedNames(world, clubId);
   const patterns = data.world.groups.namePatterns.map((p) => p.replace('{city}', city));
@@ -112,6 +113,8 @@ interface PopulateOptions {
   /** Total detailed members to reach. */
   size: number;
   lean: Lean;
+  /** A group born today: everybody joins now, with these ages, along its line. */
+  born?: { age: Range; ideology: () => Ideology };
 }
 
 /**
@@ -119,7 +122,7 @@ interface PopulateOptions {
  * the level's fill share), then active members and card holders. Existing members stay.
  * Adds the initial relations of the new members.
  */
-function populateGroup(world: World, data: GameData, rng: Rng, group: Group, opts: PopulateOptions): void {
+export function populateGroup(world: World, data: GameData, rng: Rng, group: Group, opts: PopulateOptions): void {
   const cfg = data.balance.group.generation;
   const club = clubDef(data, group.clubId);
   const startYear = year(world.date);
@@ -144,6 +147,7 @@ function populateGroup(world: World, data: GameData, rng: Rng, group: Group, opt
       joinedOn: addDays(world.date, -(years * DAYS_PER_YEAR + rng.int(0, sen.joinJitterDays))),
       yearsInGroup: years,
       ideologyLean: opts.lean,
+      ...(opts.born && { joinedOn: world.date, yearsInGroup: 0, ageRange: opts.born.age, ideology: opts.born.ideology() }),
     });
     if (m.status.respect < def.requires.minRespect)
       m.status.respect = Math.min(100, def.requires.minRespect + rng.int(0, 6));
@@ -192,7 +196,7 @@ function populateGroup(world: World, data: GameData, rng: Rng, group: Group, opt
   }
 }
 
-function finishGroup(world: World, data: GameData, group: Group): void {
+export function finishGroup(world: World, data: GameData, group: Group): void {
   deriveGroupIdeology(world, data, group, { resetHistory: true });
   recomputeFactions(world, data, group);
   updateCohesion(world, data, group);

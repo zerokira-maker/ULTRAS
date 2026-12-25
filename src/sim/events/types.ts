@@ -8,10 +8,26 @@ import type { Effect } from '@/data/schemas/events';
 
 type ID = string;
 
+/** Fanbases the texts name: {opponent} and {friend}. */
+export interface ScopeClubs {
+  opponent?: ID;
+  friend?: ID;
+}
+
+/** Groups of our curva the texts name: {otherGroup} (its leader {otherLeader}) and {thirdGroup}. */
+export interface ScopeGroups {
+  other?: ID;
+  third?: ID;
+}
+
 /** Who/what an effect list refers to: bound actors (name -> member id) and text params. */
 export interface EffectScope {
   actors: Record<string, ID>;
   params: TextParams;
+  /** Clubs behind {opponent} and {friend}: an answer given days later hits the same fanbase. Absent in older saves. */
+  clubs?: ScopeClubs;
+  /** Groups behind {otherGroup} and {thirdGroup}, kept the same way. */
+  groups?: ScopeGroups;
   /** Source, for chained events and debugging. */
   eventId?: string;
   taskId?: string;

@@ -12,6 +12,7 @@
  * Effects scope: actor 'supervisor' = who assigned the task.
  */
 import type { InboxMessage } from '@/core/world';
+import { sectorClosed } from '@/sim/club/sector';
 import { withCashNotice } from '@/sim/economy/cashNotice';
 import { addDays, diffDays } from '@/core/date';
 import { addAgendaEntry } from '@/core/agenda';
@@ -95,7 +96,8 @@ function scopeFor(
 function matchDueDate(ctx: SimContext, def: TaskDef): string | null {
   if (def.dueBeforeMatch === undefined) return null;
   const match = nextMatch(ctx.world, ctx.data);
-  if (!match) return null;
+  // In the stand of a closed sector there is nothing to do.
+  if (!match || (def.dueBeforeMatch === 0 && sectorClosed(ctx.world, { id: match.matchId }))) return null;
   const due = addDays(match.date, -def.dueBeforeMatch);
   const days = diffDays(ctx.world.date, due);
   return days >= def.durationDays.min && days <= def.durationDays.max ? due : null;
@@ -149,7 +151,7 @@ export function assignTask(
     titleKey,
     bodyKey: resolveText(ctx, def.bodyKey ?? `task.${def.id}.body`),
     params: scope.params,
-    people: peopleNamed(world, scope.actors, scope.params),
+    people: peopleNamed(world, scope),
     important: def.important,
     refId: id,
   });
@@ -224,6 +226,19 @@ function closeTask(ctx: SimContext, task: ActiveTask, outcome: TaskOutcome): voi
   ctx.bus.emit('career:taskClosed', { taskId: task.taskId, outcome });
 }
 
+/** The sector is closed on `date`: what had to be done in the stand that day is off, nobody pays for it. */
+export function cancelStandTasks(ctx: SimContext, date: string): void {
+  const { world, data } = ctx;
+  const p = getProtagonist(world);
+  for (const task of p.career.tasks) {
+    const def = taskDef(data, task.taskId);
+    if (task.dueOn !== date || def?.dueBeforeMatch !== 0) continue;
+    p.personalMoney += def.approaches.find((a) => a.id === task.approachId)?.cost ?? 0;
+    p.career.tasks = p.career.tasks.filter((t) => t.id !== task.id);
+    world.agenda = world.agenda.filter((e) => e.id !== task.agendaId);
+  }
+}
+
 function penaltyEffects(penalty: { respect: number; relation: number }): Effect[] {
   return [
     { type: 'stat', key: 'respect', delta: penalty.respect },
@@ -247,7 +262,7 @@ function outcomeMessage(ctx: SimContext, baseKey: string, scope: EffectScope): I
     titleKey: resolveText(ctx, `${baseKey}.title`),
     bodyKey: resolveText(ctx, `${baseKey}.body`),
     params: scope.params,
-    people: peopleNamed(ctx.world, scope.actors, scope.params),
+    people: peopleNamed(ctx.world, scope),
   });
 }
 
@@ -269,7 +284,7 @@ export function resolveDueTasks(ctx: SimContext): void {
             titleKey: 'task.common.ignored.title',
             bodyKey: 'task.common.ignored.body',
             params: scope.params,
-            people: peopleNamed(world, scope.actors, scope.params),
+            people: peopleNamed(world, scope),
           });
       withCashNotice(ctx, notice, () =>
         applyEffects(ctx, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), scope),

@@ -30,6 +30,9 @@ import type {
   TasksView,
 } from '@/sim/career/views';
 import * as groupViews from '@/sim/group/views';
+import { getCurvaLife, type CurvaLifeView } from '@/sim/curva/views';
+import { getClubAffairs, type ClubAffairsView } from '@/sim/club/views';
+import { getFanbases, type FanbasesView } from '@/sim/rivals/views';
 import type {
   CurvaView,
   GroupDetailView,
@@ -165,6 +168,12 @@ export interface SimWorkerApi {
   getOrgChart(groupId?: string): Promise<OrgChartView>;
   /** Default: the followed club's curva. */
   getCurva(clubId?: string): Promise<CurvaView>;
+  /** Followed curva: trends, common decisions, mediation, story (sim/curva/views.ts). */
+  getCurvaLife(): Promise<CurvaLifeView>;
+  /** SLO, requests, campaign, sanctions, closed sector of the followed club («Società»: sim/club/views.ts). */
+  getClubAffairs(): Promise<ClubAffairsView>;
+  /** Relations between every fanbase, their history and the latest changes («Tifoserie»). */
+  getFanbases(): Promise<FanbasesView>;
 
   /*
    * Match centre (M4a). View model: src/sim/football/liveViews.ts. Actions via dispatch():
@@ -366,6 +375,15 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getCurva(clubId) {
       return query((w) => groupViews.getCurvaView(w, clubId));
+    },
+    async getCurvaLife() {
+      return query((w, d) => getCurvaLife(w, d));
+    },
+    async getClubAffairs() {
+      return query((w, d) => getClubAffairs(w, d));
+    },
+    async getFanbases() {
+      return query((w, d) => getFanbases(w, d));
     },
     async getMatchCentre(matchId, sinceSeq) {
       return query((w, d) => liveViews.getMatchCentre(w, d, matchId, sinceSeq));

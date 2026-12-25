@@ -13,6 +13,8 @@ import { stockOf } from '@/sim/group/inventory';
 import { getInventoryView } from '@/sim/group/inventoryViews';
 import { getJusticeView } from '@/sim/law/views';
 import { getProtagonist } from '@/sim/members/people';
+import { pairKey } from '@/sim/members/relations';
+import { setRivalry } from '@/sim/rivals/relations';
 import { computePrescriptions } from '@/sim/trips/prescriptions';
 import {
   awayFixture,
@@ -245,7 +247,8 @@ describe('trip flow on the calendar', () => {
   });
 
   it('the protagonist who goes pays his share and counts an away presence', () => {
-    const { engine, world, id } = flow(23);
+    // No content events: one of them may cost him money in the same days.
+    const { engine, world, id } = flow(23, (d) => void (d.events = []));
     const p = getProtagonist(world);
     p.career.matchPlan[id] = true;
     p.personalMoney = 5000;
@@ -311,6 +314,60 @@ describe('journey events', () => {
     expect(travel.status).toBe('departed');
     expect(travel.clashIds.length + travel.hospitality.length).toBeGreaterThan(0);
     expect(travel.clashIds.length).toBeLessThanOrEqual(1);
+  });
+
+  /** A trip on its match day: messages, travel plan and value of the relation with the hosts. */
+  const visit = (type: 'twinned' | 'friendly' | 'neutral', mutate?: (d: GameData) => void, seed = 41) => {
+    const data = quiet(mutate);
+    const engine = GameEngine.newGame(seed, data);
+    const world = engine.world as World;
+    const id = toAway(engine, 1);
+    const host = awayFixture(world, id)!.opponentId;
+    const value = { twinned: 85, friendly: 45, neutral: 0 }[type];
+    setRivalry(world, data, world.followedClubId, host, value);
+    runTo(engine, dateOf(world, id));
+    const travel = world.matchdayPlans[id]!.travel!;
+    expect(travel.status).toBe('departed');
+    const received = () => world.inbox.filter((m) => m.titleKey === 'trips.msg.hospitality.title').length;
+    const favours = () => (world.rivalries[pairKey(world.followedClubId, host)]?.history ?? []).filter((h) => h.kind === 'favour').length;
+    return { engine, world, data, id, host, travel, received, favours };
+  };
+  const arrival = (twinned: number, friendly: number) => (d: GameData) =>
+    void (d.balance.trips.journey.hospitality.arrival = { twinned, friendly });
+
+  it('friendly hosts wait at the arrival, with the chance of their type', () => {
+    for (const type of ['twinned', 'friendly'] as const) {
+      const { travel, host, received, favours } = visit(type, arrival(type === 'twinned' ? 1 : 0, type === 'friendly' ? 1 : 0));
+      expect(travel.hospitality, type).toEqual([host]);
+      expect([received(), favours()]).toEqual([1, 1]);
+      expect(travel.clashIds).toEqual([]);
+      const nobody = visit(type, arrival(type === 'twinned' ? 0 : 1, type === 'friendly' ? 0 : 1));
+      expect([nobody.travel.hospitality, nobody.received(), nobody.favours()]).toEqual([[], 0, 0]);
+    }
+    expect(visit('neutral', arrival(1, 1)).travel.hospitality).toEqual([]);
+  });
+
+  it('twinned hosts always, friendly ones only sometimes with the shipped numbers', () => {
+    expect(real.balance.trips.journey.hospitality.arrival.twinned).toBe(1);
+    expect(visit('twinned').received()).toBe(1);
+    const seen = new Set<number>();
+    for (let seed = 41; seed < 49 && seen.size < 2; seed++) seen.add(visit('friendly', undefined, seed).received());
+    expect(seen.size).toBe(2);
+  });
+
+  it('hospitality counts once per fanbase in a trip, there and back', () => {
+    const everywhere = (d: GameData): void => {
+      for (const tr of Object.values(d.balance.trips.transports)) Object.assign(tr.places, { station: 1, serviceArea: 1 });
+      Object.assign(d.balance.trips.journey, { march: 1, returnFactor: 1 });
+      d.balance.trips.journey.outflow.base = 1;
+      d.balance.trips.journey.road.twinnedWeight = 0;
+      arrival(1, 1)(d);
+    };
+    const { engine, world, travel, host, received, favours } = visit('twinned', everywhere);
+    expect(travel.hospitality).toEqual([host]);
+    engine.advanceOneDay();
+    expect(world.trips.history.at(-1)!.hospitality).toEqual([host]);
+    expect([received(), favours()]).toEqual([1, 1]);
   });
 
   it('a police check on the way takes the illegal material carried', () => {

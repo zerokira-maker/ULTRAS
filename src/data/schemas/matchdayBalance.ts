@@ -257,6 +257,8 @@ export const matchdayBalanceSchema = z.object({
     closureMatches: z.number().int().min(1),
     /** Above closureRisk: chance the sanction is a sector closure instead of a fine. */
     closureChance: prob,
+    /** Repeat offenders: after `fines` fines in the last `days` days (and since the last closure) a sanction is a closure with this chance. */
+    repeat: z.object({ days: z.number().int().min(1), fines: z.number().int().min(1), chance: prob }),
     /** Fines are rounded to this many euro. */
     fineRounding: z.number().int().min(1),
     /** Club relation with the group after a sanction. */

@@ -16,11 +16,14 @@
  *     -> clashes -> law -> economy -> career -> events.
  *     trips (Sonnet) opens clashes on travel days; clashes expires unanswered decisions;
  *     law lifts expired DASPO before career reads the day's attendance.
+ * M7: club right after support: it reads results and sanctions of the day, and closes the sector
+ *     before the other systems of the morning look at the next match.
  */
 import type { SimSystem } from './system';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
 import { footballSystem } from '@/sim/football/system';
 import { supportSystem } from '@/sim/support/system';
+import { clubSystem } from '@/sim/club/system';
 import { careerSystem } from '@/sim/career/system';
 import { eventsSystem } from '@/sim/events/system';
 import { membersSystem } from '@/sim/members/system';
@@ -35,6 +38,7 @@ import { lawSystem } from '@/sim/law/system';
 export const SYSTEM_ORDER: readonly SimSystem[] = [
   footballSystem,
   supportSystem,
+  clubSystem,
   membersSystem,
   groupSystem,
   curvaSystem,

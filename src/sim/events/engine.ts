@@ -18,20 +18,28 @@ import { addDays, diffDays } from '@/core/date';
 import type { CommandResult } from '@/core/commands';
 import { isMatchday } from '@/core/agenda';
 import { pushMessage } from '@/core/inbox';
-import { walkConditions, eventTextKeys } from '@/data/contentRefs';
+import { walkConditions, walkEffects, eventTextKeys } from '@/data/contentRefs';
 import { paramsOfKeys } from '@/data/textCatalog';
 import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
-import { newId } from '@/core/world';
+import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import type { EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
+import type { Condition, CurvaGroupPick, EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
+import { sectorClosedToday } from '@/sim/club/sector';
 import { withCashNotice } from '@/sim/economy/cashNotice';
-import { bindActors, buildParams, missingParams, peopleNamed, type OpponentSource } from './context';
+import { pickCurvaGroups } from '@/sim/curva/picks';
+import { closestFriend } from '@/sim/rivals/relations';
+import { bindActors, buildParams, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
-import type { EffectScope, PendingDecision } from './types';
+import type { EffectScope, PendingDecision, ScopeClubs } from './types';
+
+type ClubName = keyof ScopeClubs;
+const CLUB_NAMES: readonly ClubName[] = ['opponent', 'friend'];
+/** Text params of the groups of our curva: a chained event keeps the parent's. */
+const GROUP_PARAMS = ['otherGroup', 'otherLeader', 'otherLeader_g', 'thirdGroup'];
 
 /** Static facts about an event, derived once from its definition and the text catalog. */
 interface EventMeta {
@@ -39,6 +47,14 @@ interface EventMeta {
   needs: string[];
   /** 'last' when it has a recentResult condition (post-match event). */
   opponent: OpponentSource;
+  /** Fanbases its rivalry conditions look at: bound before the conditions are checked. */
+  conditionClubs: ClubName[];
+  /** Fanbases its texts, conditions or effects refer to. */
+  clubs: ClubName[];
+  /** Groups of our curva it is about: bound before the conditions are checked, first pick that finds one. */
+  curvaPicks: CurvaGroupPick[];
+  /** It happens in the stand of a match day: not when our sector is closed. */
+  stand: boolean;
 }
 
 interface EventIndex {
@@ -49,6 +65,21 @@ interface EventIndex {
 
 const cache = new WeakMap<GameData, EventIndex>();
 
+/** Asks for a match day (or a match just played) and does not say what a closed sector changes. */
+function happensInStand(conditions: readonly Condition[]): boolean {
+  let stand = false;
+  let aware = false;
+  const walk = (list: readonly Condition[]): void => {
+    for (const c of list) {
+      if (c.type === 'any') walk(c.conditions);
+      if (c.type === 'sectorClosed') aware = true;
+      if ((c.type === 'matchday' && c.value) || (c.type === 'flag' && c.key === 'mday.played' && c.set === true)) stand = true;
+    }
+  };
+  walk(conditions);
+  return stand && !aware;
+}
+
 function index(data: GameData): EventIndex {
   let idx = cache.get(data);
   if (!idx) {
@@ -57,12 +88,25 @@ function index(data: GameData): EventIndex {
       idx.byId.set(e.id, e);
       idx.byPhase[e.phase].push(e);
       let postMatch = false;
+      const conditionClubs = new Set<ClubName>();
+      const curvaPicks: CurvaGroupPick[] = [];
       walkConditions(e.conditions, (c) => {
         if (c.type === 'recentResult') postMatch = true;
+        if (c.type === 'curvaGroup') curvaPicks.push(c.pick);
+        if (c.type === 'rivalry') conditionClubs.add(c.with === 'friend' ? 'friend' : 'opponent');
+      });
+      const needs = paramsOfKeys(data.text, eventTextKeys(e));
+      const clubs = new Set([...conditionClubs, ...CLUB_NAMES.filter((name) => needs.includes(name) && !(name in e.actors))]);
+      walkEffects([...e.effects, ...e.choices.flatMap((c) => c.effects)], (fx) => {
+        if (fx.type === 'rivalry' && fx.opponent !== 'rival') clubs.add(fx.opponent === 'friend' ? 'friend' : 'opponent');
       });
       idx.meta.set(e.id, {
-        needs: paramsOfKeys(data.text, eventTextKeys(e)),
+        needs,
         opponent: postMatch ? 'last' : 'auto',
+        conditionClubs: [...conditionClubs],
+        clubs: [...clubs],
+        curvaPicks,
+        stand: happensInStand(e.conditions),
       });
     }
     cache.set(data, idx);
@@ -101,22 +145,51 @@ export function isExhausted(ctx: SimContext, def: EventDef): boolean {
 /**
  * Binds actors, checks conditions and builds the text params. Returns the scope
  * to fire with, or null (not eligible, also when a param its texts use is missing).
- * A chained event keeps the parent's {opponent}: same story, same match.
+ * A chained event keeps the parent's {opponent}, {friend} and groups of the curva: same story.
  */
 export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectScope): EffectScope | null {
+  const meta = index(ctx.data).meta.get(def.id);
+  if (meta?.stand && sectorClosedToday(ctx.world)) return null;
   const actors = bindActors(ctx, def.actors, inherited?.actors);
   if (!actors) return null;
   const scope: EffectScope = { actors, params: {}, eventId: def.id };
+  const opponent = meta?.opponent ?? 'auto';
+  const clubs: ScopeClubs = { ...inherited?.clubs };
+  // An actor can have the same name (a {friend} who is a person): then it is not the fanbase.
+  const isClub = (name: ClubName): boolean => !(name in def.actors) && !(name in (inherited?.actors ?? {}));
+  const kept = CLUB_NAMES.filter((name) => inherited?.params[name] !== undefined && isClub(name));
+  const bindClubs = (names: readonly ClubName[]): void => {
+    for (const name of names) {
+      // Named by the parent without its id (older saves): looked up when the effects run.
+      if (clubs[name] || kept.includes(name)) continue;
+      const id =
+        name === 'friend'
+          ? closestFriend(ctx.world, ctx.world.followedClubId)
+          : resolveOpponent(ctx.world, ctx.data, opponent);
+      if (id) clubs[name] = id;
+    }
+    if (Object.keys(clubs).length > 0) scope.clubs = clubs;
+  };
+  bindClubs(meta?.conditionClubs ?? []);
+  let groups = inherited?.groups ?? null;
+  for (const pick of meta?.curvaPicks ?? []) groups ??= pickCurvaGroups(ctx.world, ctx.data, pick);
+  if (groups) scope.groups = { ...groups };
   if (!conditionsHold(ctx, def.conditions, scope)) return null;
-  const meta = index(ctx.data).meta.get(def.id);
+  bindClubs(meta?.clubs ?? []);
   const needs = meta?.needs ?? [];
-  const inheritedOpponent = inherited?.params.opponent;
   scope.params = buildParams(ctx, actors, {
     subject: def.subject,
-    opponent: meta?.opponent ?? 'auto',
-    needs: inheritedOpponent === undefined ? needs : needs.filter((n) => n !== 'opponent'),
+    opponent,
+    clubs,
+    ...(groups && { groups }),
+    needs: needs.filter((n) => !kept.some((name) => name === n)),
   });
-  if (inheritedOpponent !== undefined) scope.params.opponent = inheritedOpponent;
+  for (const name of kept) scope.params[name] = inherited!.params[name]!;
+  if (inherited?.groups)
+    for (const name of GROUP_PARAMS) {
+      const value = inherited.params[name];
+      if (value !== undefined) scope.params[name] = value;
+    }
   if (missingParams(needs, scope.params).length > 0) return null;
   return scope;
 }
@@ -150,7 +223,7 @@ export function fireEvent(ctx: SimContext, def: EventDef, scope: EffectScope, de
       titleKey,
       bodyKey,
       params: scope.params,
-      people: peopleNamed(world, scope.actors, scope.params),
+      people: peopleNamed(world, scope),
       important: def.important,
       refId: decision.id,
     });
@@ -159,7 +232,7 @@ export function fireEvent(ctx: SimContext, def: EventDef, scope: EffectScope, de
     return;
   }
   if (!def.silent) {
-    const people = peopleNamed(world, scope.actors, scope.params);
+    const people = peopleNamed(world, scope);
     pushMessage(ctx, { kind: def.kind, titleKey, bodyKey, params: scope.params, people, important: def.important });
   }
   applyEffects(ctx, def.effects, scope, depth);
@@ -298,6 +371,18 @@ export function resolveDecision(
   withCashNotice(ctx, msg, () => applyEffects(ctx, choice.effects, pending.scope));
   ctx.bus.emit('events:decisionResolved', { eventId: def.id, choiceId: choice.id, auto });
   return { ok: true };
+}
+
+/** Closes the decisions of an event without effects: what they ask has been settled another way. */
+export function withdrawDecision(world: World, eventId: string): void {
+  const withdrawn = world.events.pending.filter((d) => d.eventId === eventId);
+  if (withdrawn.length === 0) return;
+  world.events.pending = world.events.pending.filter((d) => d.eventId !== eventId);
+  for (const m of world.inbox)
+    if (withdrawn.some((d) => d.messageId === m.id)) {
+      m.resolved = true;
+      m.read = true;
+    }
 }
 
 /** Decisions not answered by expiresOn are resolved with the default choice. */

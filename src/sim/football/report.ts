@@ -23,6 +23,7 @@ export function buildReport(s: LiveMatchState, played: boolean): MatchReport {
     trace: s.trace,
     footballerIds: [...s.home.squad, ...s.away.squad].map((f) => f.id),
     newsPublished: false,
+    ...(s.curvaOut && { curvaOut: s.curvaOut }),
   };
 }
 

@@ -13,6 +13,7 @@ import type { GameDate } from '@/core/date';
 import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { curvaOutOf } from '@/sim/club/sector';
 import { supportIndexForMatch } from '@/sim/support';
 import { panelSetupFor, sealPrematch, storeLiveSummary } from '@/sim/support/matchday';
 import { advanceCup } from './cup';
@@ -60,6 +61,7 @@ export function liveSetupFor(
   // Kick-off of the followed club: the match plan is sealed (gate checks, choreography) before the IT is read.
   if (isFollowedMatch(world, match)) sealPrematch(world, data, match);
   const support = supportIndexFor(world, data, match);
+  const out = detailed ? curvaOutOf(world, match) : null;
   const side = (clubId: string, it: number) => {
     const club = clubState(world, clubId);
     return {
@@ -84,6 +86,7 @@ export function liveSetupFor(
     drawWinner,
     detailed,
     panel: detailed ? panelSetupFor(world, data, match) : null,
+    ...(out && { curvaOut: out }),
     seed: matchSeed(world.seed, match.id),
     home: side(match.home, support.home),
     away: side(match.away, support.away),

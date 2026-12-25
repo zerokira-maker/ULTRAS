@@ -1,6 +1,6 @@
 {
   "maxTreasuryShare": 0.25,
-  "heat": { "weeklyDecayMember": 1.5, "weeklyDecayGroup": 1.5 },
+  "heat": { "weeklyDecayMember": 1.5, "weeklyDecayGroup": { "rate": 0.06, "min": 0.1 } },
   "thresholds": { "strictChecks": 50, "convocation": 60, "search": 55 },
   "convocation": { "weeklyChance": 0.2, "minDaysBetween": 45 },
   "search": { "weeklyChance": 0.12, "minDaysBetween": 60, "heatPerUnit": 2, "costPerStack": 250, "hqShare": 0.5 },

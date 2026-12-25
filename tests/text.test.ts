@@ -3,6 +3,7 @@ import i18next from 'i18next';
 import { resolveText } from '@/core/text';
 import { buildTextCatalog, hasTextKey } from '@/data/textCatalog';
 import { registerFormatters, resources } from '@/i18n';
+import { LEAVE_REASONS } from '@/sim/group/membership';
 import { dataWith, testContext } from './helpers';
 
 describe('text catalog', () => {
@@ -73,5 +74,31 @@ describe('i18next rendering of simulation texts', () => {
       'test.p_other': '{count} partite',
     });
     expect(i18n.t('test.p', { count: 2 })).toBe('2 partite');
+  });
+});
+
+describe('the message of a member who leaves', () => {
+  // Same params as the messages of older saves: the wording changed, the keys did not.
+  const params = { member: 'Anna Rossi', group: 'The Bozyz', roleId: 'drummer', roleId2: 'banner-keeper' };
+
+  it.each(['it', 'en'] as const)('reads as a whole sentence for every reason (%s)', async (lng) => {
+    const i18n = i18next.createInstance();
+    await i18n.init({
+      resources,
+      lng,
+      interpolation: { prefix: '{', suffix: '}', escapeValue: false, skipOnVariables: false },
+    });
+    registerFormatters(i18n);
+    for (const reason of LEAVE_REASONS) {
+      const plain = i18n.t('groupMsg.memberLeft.body', { ...params, reason });
+      expect(plain, reason).toMatch(/^[^:{}$]*Anna Rossi[^:{}$]*\.$/);
+      expect(plain, reason).toContain('The Bozyz');
+      expect(i18n.t('groupMsg.memberLeft.bodyRole', { ...params, reason }).startsWith(`${plain} `), reason).toBe(true);
+      expect(i18n.t('groupMsg.memberLeft.bodyRoles', { ...params, reason }), reason).not.toMatch(/[{}$]/);
+    }
+    if (lng === 'it')
+      expect(i18n.t('groupMsg.memberLeft.bodyRole', { ...params, reason: 'quit' })).toBe(
+        'Anna Rossi ha deciso di lasciare il gruppo The Bozyz. Ruolo che aveva: Tamburino.',
+      );
   });
 });

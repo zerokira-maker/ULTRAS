@@ -18,6 +18,7 @@
 import type { RngState } from '@/core/rng';
 import type { GameDate } from '@/core/date';
 import type { Position } from '@/data/schemas/footballBalance';
+import type { ClosureChoice } from '@/sim/club/types';
 import type { CurvaLive } from '@/sim/support/barometer';
 import type { PanelAction, PanelIncident, PanelState } from '@/sim/support/types';
 import type { ShootoutTally } from './matchEngine';
@@ -159,6 +160,8 @@ export interface LiveMatchState {
   seq: number;
   /** Detailed matches of the followed club: the curva panel (M4b). Absent in matches saved before it. */
   panel?: PanelState;
+  /** M7: our sector is closed, and where the curva is. Absent: open. */
+  curvaOut?: ClosureChoice;
   /** Detailed only: [minute, home barometer, away barometer] every traceEvery minutes. */
   trace: [number, number, number][];
   /** Set at FT. */
@@ -180,6 +183,8 @@ export interface MatchReport {
   events: LiveEvent[];
   stats: { home: TeamStats; away: TeamStats };
   minutesPlayed: number;
+  /** M7: played with our sector closed. Absent: open. */
+  curvaOut?: ClosureChoice;
   /** Pre-match IT and final barometer of each curva. */
   support: { home: number; away: number };
   barometer: { home: number; away: number };

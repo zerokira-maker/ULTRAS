@@ -11,6 +11,9 @@ import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { AttributeKey } from '@/data/schemas/people';
+import { homeTicket } from '@/sim/club/agreements';
+import { tell as tellClub } from '@/sim/club/news';
+import { curvaOutOf, sectorClosed } from '@/sim/club/sector';
 import { affiliatedGroup } from '@/sim/events/context';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, round1 } from '@/sim/football/math';
@@ -40,13 +43,24 @@ export function isHomeMatch(world: World, m: Match): boolean {
   return m.home === world.followedClubId && !m.neutral;
 }
 
-/** Ticket (+ travel for away matches) cost for the protagonist. 0 with a valid season ticket at home. */
+/** Where he stands: an unknown position falls back to the default one. */
+function standOf(data: GameData, p: Protagonist) {
+  const cfg = data.balance.career;
+  return cfg.standPositions[p.career.standPosition] ?? cfg.standPositions[cfg.defaultStandPosition];
+}
+
+/** He stands in the curva and it is closed for this match: nobody sells him a ticket. */
+function standClosed(world: World, data: GameData, p: Protagonist, m: Match): boolean {
+  return isHomeMatch(world, m) && !!standOf(data, p)?.inCurva && sectorClosed(world, m);
+}
+
+/** Ticket (+ travel for away matches) cost for the protagonist. 0 at home with a valid season ticket or with his sector closed. */
 export function matchCost(world: World, data: GameData, p: Protagonist, m: Match): number {
   const cfg = data.balance.career.matchTicket;
   if (isHomeMatch(world, m)) {
-    if (p.career.seasonTicketSeason === world.season) return 0;
+    if (p.career.seasonTicketSeason === world.season || standClosed(world, data, p, m)) return 0;
     const tier = tierOfClub(world, data, world.followedClubId);
-    return cfg.homePriceByTier[tier - 1] ?? cfg.homePriceByTier[cfg.homePriceByTier.length - 1] ?? 0;
+    return homeTicket(world, data, cfg.homePriceByTier[tier - 1] ?? cfg.homePriceByTier[cfg.homePriceByTier.length - 1] ?? 0);
   }
   // M5: with a group trip the protagonist pays his share (ticket + part of the transport).
   const travel = world.matchdayPlans?.[m.id]?.travel;
@@ -93,8 +107,10 @@ export function processFollowedMatch(ctx: SimContext): void {
   const cfg = data.balance.career;
   const home = isHomeMatch(world, m);
   let attended = false;
+  let outside = false;
 
-  if (plansToAttend(world, p, m)) {
+  if (standClosed(world, data, p, m)) outside = closedStand(ctx, p, m);
+  else if (plansToAttend(world, p, m)) {
     const cost = matchCost(world, data, p, m);
     // DASPO (sez. 19): no stadium; the protagonist can still work behind the scenes.
     if (hasActiveDaspo(p, world.date)) {
@@ -131,10 +147,11 @@ export function processFollowedMatch(ctx: SimContext): void {
       p.personalMoney -= cost;
       const opponent = clubDef(data, home ? m.away : m.home).name;
       rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
-      attend(ctx, p, home);
+      countAttendance(p, home);
+      stand(ctx, p, home);
     }
   }
-  const moraleTable = attended ? cfg.attendance.morale : cfg.attendance.absentMorale;
+  const moraleTable = attended || outside ? cfg.attendance.morale : cfg.attendance.absentMorale;
   p.status.morale = clamp(p.status.morale + moraleTable[outcome], 0, 100);
   const opponentId = m.home === world.followedClubId ? m.away : m.home;
   p.career.lastMatch = { matchId: m.id, date: m.date, home, opponentId, outcome, attended };
@@ -142,10 +159,25 @@ export function processFollowedMatch(ctx: SimContext): void {
   refreshLadder(ctx);
 }
 
-function attend(ctx: SimContext, p: Protagonist, home: boolean): void {
+/**
+ * His sector is closed: outside with his group (true), or at home. The season ticket and the match
+ * plan have no say: who goes answered the leader, or is the leader (sim/club/closure.ts).
+ */
+function closedStand(ctx: SimContext, p: Protagonist, m: Match): boolean {
   const { world, data } = ctx;
-  const cfg = data.balance.career;
-  const pos = cfg.standPositions[p.career.standPosition] ?? cfg.standPositions[cfg.defaultStandPosition];
+  const closure = world.clubAffairs?.closure;
+  const member = affiliatedGroup(world) !== null;
+  const opponent = clubDef(data, m.away).name;
+  const goes =
+    curvaOutOf(world, m) === 'outside' && closure?.attends === true && !hasActiveDaspo(p, world.date) && !isInjured(p, world.date);
+  if (goes) {
+    rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
+    stand(ctx, p, true);
+  } else if (plansToAttend(world, p, m) && (!member || curvaOutOf(world, m) === 'outside')) tellClub(ctx, 'closure.missed', { opponent });
+  return goes;
+}
+
+function countAttendance(p: Protagonist, home: boolean): void {
   if (home) {
     p.attendance.home += 1;
     p.attendance.season.home += 1;
@@ -154,6 +186,13 @@ function attend(ctx: SimContext, p: Protagonist, home: boolean): void {
     p.attendance.season.away += 1;
   }
   p.attendance.career += 1;
+}
+
+/** What a match with the others gives, in the stand or outside its gates. */
+function stand(ctx: SimContext, p: Protagonist, home: boolean): void {
+  const { world, data } = ctx;
+  const cfg = data.balance.career;
+  const pos = standOf(data, p);
   if (!pos) return;
   if (pos.inCurva || !home) p.career.curvaMatchesSeason += 1;
   const respect = pos.respect + (home ? 0 : cfg.attendance.awayRespectBonus);

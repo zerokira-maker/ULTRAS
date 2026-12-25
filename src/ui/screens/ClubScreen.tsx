@@ -80,6 +80,11 @@ export function ClubScreen() {
                 {d.club.poolLabel ? ` ${t('league.pool', { label: d.club.poolLabel })}` : ''}
               </span>
               {d.followed && <span className={styles.notice}>{t('club.followed')}</span>}
+              {d.followed && (
+                <FocusButton onPress={() => uiStore.getState().setScreen('society')}>
+                  {t('clubUi.title')}
+                </FocusButton>
+              )}
               {isOther && (
                 <>
                   <FocusButton onPress={() => uiStore.getState().setScreen(uiStore.getState().returnScreen)}>

@@ -593,6 +593,11 @@
         {
           "type": "level",
           "max": 2
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": ["twinned"]
         }
       ],
       "silent": true,

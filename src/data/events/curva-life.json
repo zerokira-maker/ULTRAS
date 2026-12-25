@@ -1,0 +1,1049 @@
+{
+  "events": [
+    {
+      "id": "curva-common-vote-support",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "curvaVote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "curvaVote",
+              "vote": "no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "effects": [
+            {
+              "type": "curvaVote",
+              "vote": "abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain",
+      "expiresInDays": 5
+    },
+    {
+      "id": "curva-common-vote-trip",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "curvaVote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "curvaVote",
+              "vote": "no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "effects": [
+            {
+              "type": "curvaVote",
+              "vote": "abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain",
+      "expiresInDays": 5
+    },
+    {
+      "id": "curva-merge-ask",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "choices": [
+        {
+          "id": "accept",
+          "effects": [
+            {
+              "type": "curvaMerge",
+              "accept": true
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "effects": [
+            {
+              "type": "curvaMerge",
+              "accept": false
+            },
+            {
+              "type": "message",
+              "key": "event.curva-merge-ask.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 5
+    },
+    {
+      "id": "curva-challenge-leader",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "challenger",
+          "maxGap": 12
+        }
+      ],
+      "choices": [
+        {
+          "id": "hold",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["leadership", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 2
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "other",
+                  "delta": -2
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -8
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-challenge-leader.outcome.holdOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -3
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "other",
+                  "delta": 2
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -8
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-challenge-leader.outcome.holdBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 10,
+              "bond": 5
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "groupRespect",
+              "group": "other",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-challenge-leader.outcome.share"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-challenge-leader.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "curva-challenge-rank",
+      "weight": 20,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "injured",
+          "value": false
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "challenger",
+          "maxGap": 15
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "expiresInDays": 1,
+      "choices": [
+        {
+          "id": "firm",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["courage", "composure"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 1
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-challenge-rank.outcome.firmOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -1
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-challenge-rank.outcome.firmBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "back",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "groupRespect",
+              "group": "other",
+              "delta": 1
+            },
+            {
+              "type": "curvaRelation",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.curva-challenge-rank.outcome.back"
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -3
+            },
+            {
+              "type": "groupRespect",
+              "group": "other",
+              "delta": -1
+            },
+            {
+              "type": "curvaRelation",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.curva-challenge-rank.outcome.board"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "back"
+    },
+    {
+      "id": "curva-takeover",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "hegemon",
+          "maxGap": 12
+        }
+      ],
+      "choices": [
+        {
+          "id": "push",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["leadership", "charisma"],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 2
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "other",
+                  "delta": -2
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -8
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-takeover.outcome.pushOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -3
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "other",
+                  "delta": 1
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -8
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-takeover.outcome.pushBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "turns",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "charisma"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 1
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": 8,
+                  "bond": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-takeover.outcome.turnsOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-takeover.outcome.turnsBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-takeover.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "curva-newcomers",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "role",
+              "roles": ["recruitment-head"]
+            },
+            {
+              "type": "level",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "falling"
+        }
+      ],
+      "choices": [
+        {
+          "id": "welcome",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaPeople",
+              "delta": 6
+            },
+            {
+              "type": "curvaRelation",
+              "delta": -10
+            },
+            {
+              "type": "message",
+              "key": "event.curva-newcomers.outcome.welcome"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 8,
+              "bond": 3
+            },
+            {
+              "type": "message",
+              "key": "event.curva-newcomers.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "communication"],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "curvaPeople",
+                  "delta": 3
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-newcomers.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "delta": -6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-newcomers.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "curva-new-group",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "conditions": [
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "role",
+              "roles": ["external-relations-head"]
+            },
+            {
+              "type": "level",
+              "min": 4
+            }
+          ]
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "newest"
+        }
+      ],
+      "choices": [
+        {
+          "id": "give",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 12,
+              "bond": 6
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-new-group.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "edge",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.curva-new-group.outcome.edge"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -15
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-new-group.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "edge"
+    },
+    {
+      "id": "curva-dispute",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "role",
+          "roles": ["curva-spokesperson", "capo-ultras"]
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "pair"
+        }
+      ],
+      "choices": [
+        {
+          "id": "side",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 6
+            },
+            {
+              "type": "curvaRelation",
+              "between": "pair",
+              "delta": -4
+            },
+            {
+              "type": "groupRespect",
+              "group": "third",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-dispute.outcome.side"
+            }
+          ]
+        },
+        {
+          "id": "compromise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["negotiation", "charisma"],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "curvaRelation",
+                  "between": "pair",
+                  "delta": 12,
+                  "bond": 8
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-dispute.outcome.compromiseOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "between": "pair",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-dispute.outcome.compromiseBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "between": "pair",
+              "delta": -6
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-dispute.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "curva-young-capo",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "role",
+          "roles": ["capo-ultras"]
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "rising"
+        }
+      ],
+      "choices": [
+        {
+          "id": "advise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["charisma", "discretion"],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 1
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "other",
+                  "delta": -1
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-young-capo.outcome.adviseOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "delta": -8
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-young-capo.outcome.adviseBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "send",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 5,
+              "bond": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-young-capo.outcome.send"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 8,
+              "bond": 3
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-young-capo.outcome.tell"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "send"
+    },
+    {
+      "id": "curva-drums",
+      "phase": "evening",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 100,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 0,
+          "max": 2
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "tense"
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "matchday",
+              "value": true,
+              "home": true
+            },
+            {
+              "type": "activityToday",
+              "activity": "hub"
+            }
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "louder",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["voice", "rhythm"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-drums.outcome.louderOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-drums.outcome.louderBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["sociability", "communication"],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "curvaRelation",
+                  "delta": 5,
+                  "bond": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-drums.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.curva-drums.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.curva-drums.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    }
+  ]
+}

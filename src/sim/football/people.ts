@@ -44,7 +44,7 @@ export function generateCharacter(data: GameData, rng: Rng): NpcCharacter {
   };
 }
 
-export function generatePresident(world: IdSource, data: GameData, rng: Rng): President {
+export function generatePresident(world: IdSource, data: GameData, rng: Rng, appointedOn?: GameDate): President {
   const { presidentAge } = data.balance.football.staff;
   return {
     id: newId(world, 'npc'),
@@ -52,6 +52,7 @@ export function generatePresident(world: IdSource, data: GameData, rng: Rng): Pr
     age: rng.int(presidentAge.min, presidentAge.max),
     character: generateCharacter(data, rng),
     wealth: attr(data, rng),
+    ...(appointedOn !== undefined && { appointedOn }),
   };
 }
 

@@ -20,6 +20,7 @@ import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
 import { idSchema } from '@/data/schemas/common';
 import { BANNER_TOPICS, PROTEST_TYPES } from '@/data/schemas/matchdayBalance';
+import { sectorClosed } from '@/sim/club/sector';
 import { findMatch } from '@/sim/football/state';
 import { memberLevel } from '@/sim/career/roles';
 import { getProtagonist } from '@/sim/members/people';
@@ -60,6 +61,9 @@ type Patch = z.infer<typeof updateMatchdayPlanSchema>['patch'];
 export const MATCHDAY_COMMAND_SCHEMAS = [updateMatchdayPlanSchema] as const;
 
 const fail = (key: string): CommandResult => ({ ok: false, errorKey: `error.matchday.${key}` });
+
+/** The curva will not be there: nothing to prepare (also the reason shown by the screen). */
+export const SECTOR_CLOSED = 'matchday.locked.sectorClosed';
 
 /** The plan cannot change any more: the match is on, or its pre-match checks are done. */
 export function isPlanLocked(ctx: Pick<SimContext, 'world'>, matchId: string): boolean {
@@ -112,6 +116,7 @@ export function updatePlan(ctx: SimContext, matchId: string, patch: Patch): Comm
   if (!loc) return fail('plan.notFound');
   if (!isFollowedClub(world, loc.match)) return fail('plan.notFollowed');
   if (loc.match.result !== null) return fail('plan.alreadyPlayed');
+  if (sectorClosed(world, loc.match)) return { ok: false, errorKey: SECTOR_CLOSED };
   if (isPlanLocked(ctx, matchId)) return fail('plan.locked');
   if (daysBetween(world.date, loc.match.date) > cfg.plan.horizonDays) return fail('plan.tooFar');
   const group = plannerGroup(world);
@@ -168,7 +173,11 @@ export function updatePlan(ctx: SimContext, matchId: string, patch: Patch): Comm
       if (ids) plan.assignments[role] = [...ids];
     }
   }
-  if (patch.protest !== undefined) plan.protest = patch.protest;
+  if (patch.protest !== undefined) {
+    // His own protest now: it does not go away with the campaign of the leader (sim/club/npc.ts).
+    if (patch.protest !== null) delete plan.protestBy;
+    plan.protest = patch.protest;
+  }
   if (patch.arrival) plan.arrival = patch.arrival;
   plan.updatedOn = world.date;
   return { ok: true };

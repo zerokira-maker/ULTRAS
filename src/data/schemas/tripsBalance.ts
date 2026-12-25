@@ -103,7 +103,13 @@ export const tripsBalanceSchema = z.object({
     pezzaMinParticipants: z.number().int().min(0),
     breakdownMorale: z.number(),
     delayMorale: z.number(),
-    hospitality: z.object({ respect: z.number(), morale: z.number(), rivalryScale: z.number().min(0) }),
+    /** Friends met on the way or waiting at the stadium. arrival: chance that the hosts wait for us, by type. */
+    hospitality: z.object({
+      respect: z.number(),
+      morale: z.number(),
+      rivalryScale: z.number().min(0),
+      arrival: z.object({ twinned: prob, friendly: prob }),
+    }),
   }),
   away: z.object({
     /** National reputation per away presence x (1 + km * distanceBonusPerKm), capped per trip. */
