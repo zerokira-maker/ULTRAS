@@ -2,10 +2,9 @@
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
-import { protagonistGroupId } from '@/sim/group/queries';
+import { activeGroup, protagonistGroupId, protagonistLeads } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { getProtagonist } from '@/sim/members/people';
-import { activeGroup, protagonistLeads } from '@/sim/rivals/ties';
 
 export const CLUB_ERRORS = [
   'notMember',

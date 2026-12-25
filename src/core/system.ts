@@ -15,6 +15,7 @@ import type { GameData } from '@/data/loader';
 import type { LifeEventKind } from '@/data/schemas/people';
 import type { LeaveReason } from '@/sim/group/membership';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
+import type { TrialCharge, TrialOutcome } from '@/data/schemas/justiceBalance';
 
 /** Events emitted on ctx.bus. Add new events here with their payload type. */
 export interface SimEvents {
@@ -65,6 +66,13 @@ export interface SimEvents {
   'law:daspo': { memberId: string; months: number; reporting: boolean };
   /** Stored or carried material searched (units = illegal units confiscated). */
   'law:search': { groupId: string; units: number };
+  /* M7: justice. The informer is never shown to the player. */
+  'law:trialOpened': { trialId: string; memberId: string; charge: TrialCharge };
+  'law:verdict': { memberId: string; outcome: TrialOutcome; charge: TrialCharge };
+  /** Search at the protagonist's home (units = 0: nothing found or nothing there). */
+  'law:homeSearch': { groupId: string | null; units: number };
+  'law:informerStart': { memberId: string };
+  'law:informerFound': { memberId: string; by: 'protagonist' | 'npc' };
 }
 
 /** Long-lived context shared by all systems of one engine instance. */

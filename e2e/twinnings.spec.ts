@@ -180,7 +180,7 @@ test('the leader proposes alone, and the answer comes some days later', async ({
 
   await answerPending(page);
   await pressContinue(page);
-  await goTo(page, 'Notizie');
+  await goTo(page, 'Media');
   const news = page
     .getByRole('main')
     .getByRole('listitem')

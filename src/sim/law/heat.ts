@@ -6,7 +6,8 @@
  *                                                       member -= weeklyDecayMember (points)
  *                                                       group  -= max(min, heat * rate)
  *   strictChecks(data, group)                           stricter stadium checks (gate factors)
- *   severityFactor(world, data)                         1 + (s - 50)/50 * effect (police, DASPO)
+ *   severityFactor(world, data, group?)                 1 + (s - 50)/50 * effect (police, DASPO), x the
+ *                                                       public image of the group whose business it is
  *   noteIncident(world, data, gravity)                  a serious incident hardens the questore
  *   driftQuestore(world, data)                          monthly, pure lot (no RNG stream)
  */
@@ -37,9 +38,11 @@ export function strictChecks(data: GameData, group: Pick<Group, 'stats'> | null)
   return group !== null && group.stats.heat >= data.balance.law.thresholds.strictChecks;
 }
 
-export function severityFactor(world: World, data: GameData): number {
-  const s = world.law?.questore.severity ?? data.balance.law.questore.initial;
-  return 1 + ((s - 50) / 50) * data.balance.law.questore.effect;
+export function severityFactor(world: World, data: GameData, group?: Pick<Group, 'stats'> | null): number {
+  const { questore, image } = data.balance.law;
+  const s = world.law?.questore.severity ?? questore.initial;
+  const disliked = group ? (data.balance.media.neutralImage - group.stats.publicImage) / 50 : 0;
+  return (1 + ((s - 50) / 50) * questore.effect) * (1 + disliked * image.effect);
 }
 
 export function noteIncident(world: World, data: GameData, gravity: number): void {

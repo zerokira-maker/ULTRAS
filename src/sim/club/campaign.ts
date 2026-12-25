@@ -11,6 +11,7 @@
  *   settleCampaign / closeCampaign           left alone for too long, over with the season
  *   targetGone                               coach or president left
  */
+import { activeGroup } from '@/sim/group/queries';
 import { isMatchday } from '@/core/agenda';
 import { addDays, diffDays } from '@/core/date';
 import type { SimContext } from '@/core/system';
@@ -28,7 +29,6 @@ import type { Group } from '@/sim/group/types';
 import { fullName } from '@/sim/members/people';
 import { withdrawDecision } from '@/sim/events/engine';
 import type { Match } from '@/sim/football/types';
-import { activeGroup } from '@/sim/rivals/ties';
 import { addClubRelation } from '@/sim/support/planBase';
 import { clubNews, tellGroup } from './news';
 import { homeSchedule, sectorClosed } from './sector';

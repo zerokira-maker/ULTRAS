@@ -27,7 +27,7 @@ import { clamp, lot, round1 } from '@/sim/football/math';
 import type { Match } from '@/sim/football/types';
 import { protagonistGroupId } from '@/sim/group/queries';
 import { severityFactor } from '@/sim/law/heat';
-import { lotRoller } from '@/sim/law/system';
+import { lotRoller } from '@/sim/law/chance';
 import { searchCarried } from '@/sim/law/search';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { changeRivalry, getRivalry, twinnedClubs } from '@/sim/rivals/relations';
@@ -167,7 +167,7 @@ function legHazards(ctx: SimContext, t: TripCtx, leg: 'out' | 'back'): void {
     pushMessage(ctx, { kind: 'info', titleKey: `${MSG}.delay.title`, bodyKey: `${MSG}.delay.body`, params: { transport: `$t(trip.transport.${t.travel.transport})` } });
   }
   const heat = t.group.stats.heat / 100;
-  const pCheck = clamp(tr.check * factor * (1 + heat * cfg.check.heatWeight) * severityFactor(world, data), 0, 1);
+  const pCheck = clamp(tr.check * factor * (1 + heat * cfg.check.heatWeight) * severityFactor(world, data, t.group), 0, 1);
   if (draw(world, t.matchId, key, 'check') < pCheck) {
     const plan = world.matchdayPlans[t.matchId];
     const carried = leg === 'out' ? (plan?.carried ?? {}) : {};

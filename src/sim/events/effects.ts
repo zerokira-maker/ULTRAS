@@ -18,12 +18,15 @@ import { pushNews } from '@/sim/media/news';
 import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
 import { affiliatedGroup, nextMatch, peopleNamed, resolveOpponent, todaysMatch } from './context';
 import { applyClubEffect } from '@/sim/club/eventEffects';
+import { applyMediaEffect } from '@/sim/media/eventEffects';
 import { applyCurvaEffect } from '@/sim/curva/eventEffects';
 import { answerMerge } from '@/sim/curva/lifecycle';
 import { answerCommonVote } from '@/sim/curva/table';
 import { openClash } from '@/sim/clashes/open';
 import { addItems, removeItems } from '@/sim/group/inventory';
 import { announcedSplit } from '@/sim/group/split';
+import { applyLawEffect } from '@/sim/law/eventEffects';
+import { searchHome } from '@/sim/law/homeSearch';
 import { assignDaspo } from '@/sim/law/justice';
 import { answerTieVote } from '@/sim/rivals/diplomacy';
 import { changeRivalry, closestFriend, strongestRival } from '@/sim/rivals/relations';
@@ -261,6 +264,19 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'closureAttend':
     case 'campaignVote':
       applyClubEffect(ctx, e);
+      return;
+    case 'groupImage':
+    case 'followers':
+    case 'mediaCrisis':
+      applyMediaEffect(ctx, e);
+      return;
+    case 'trialOdds':
+    case 'legalFund':
+    case 'informer':
+      applyLawEffect(ctx, e, scope.actors);
+      return;
+    case 'homeSearch':
+      applyEffects(ctx, searchHome(ctx, e.factor) ? e.found : e.clean, scope, depth);
       return;
     case 'curvaMerge':
       answerMerge(ctx, e.accept);

@@ -14,6 +14,8 @@ import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
 import { closestFriend, getRivalry } from '@/sim/rivals/relations';
 import { clubCondition } from '@/sim/club/eventEffects';
+import { lawCondition } from '@/sim/law/eventEffects';
+import { mediaCondition } from '@/sim/media/eventEffects';
 import { pickCurvaGroups } from '@/sim/curva/picks';
 import { followedGroups } from '@/sim/curva/queries';
 import { affiliatedGroup, nextMatch, resolveOpponent, statValue, todaysMatch } from './context';
@@ -137,6 +139,11 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'clubAffairs':
     case 'sectorClosed':
       return clubCondition(world, data, c);
+    case 'media':
+      return mediaCondition(world, data, c);
+    case 'trial':
+    case 'judges':
+      return lawCondition(world, data, c, scope.actors);
     case 'activityToday':
       return c.activity === 'hub'
         ? p.career.hubVisits.lastOn === world.date

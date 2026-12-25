@@ -1,0 +1,87 @@
+{
+  "fundSteps": [250, 500, 1000],
+  "trials": {
+    "chargedStop": 0.2,
+    "gravity": { "stop": 0.3, "arrest": 0.8, "search": 0.5 },
+    "investigationDays": { "min": 50, "max": 120 },
+    "hearingDays": { "min": 60, "max": 150 },
+    "dismissal": { "stop": 0.45, "arrest": 0.2, "search": 0.3 },
+    "guilt": { "base": 0.35, "perGravity": 0.4 },
+    "conviction": { "base": 0.2, "perGravity": 0.6 },
+    "climate": 0.25,
+    "prior": 0.08,
+    "maxPriors": 3,
+    "oddsCap": 0.3,
+    "min": 0.05,
+    "max": 0.95,
+    "fine": { "min": 150, "max": 900 },
+    "convictionDaspo": { "min": 6, "max": 18 },
+    "effects": {
+      "dismissed": { "morale": 4, "heat": -8, "respect": 0, "groupHeat": -1, "cohesion": 0, "job": 0, "family": -4 },
+      "acquitted": { "morale": 8, "heat": -12, "respect": 1, "groupHeat": -2, "cohesion": 1, "job": 2, "family": -6 },
+      "fined": { "morale": -3, "heat": 0, "respect": 0, "groupHeat": 0, "cohesion": 0, "job": -4, "family": 4 },
+      "convicted": { "morale": -10, "heat": 6, "respect": 1, "groupHeat": 2, "cohesion": -1, "job": -12, "family": 10 }
+    },
+    "kept": 30
+  },
+  "lawyers": {
+    "appointed": { "cost": 0, "skill": 0 },
+    "trusted": { "cost": 400, "skill": 0.15 },
+    "renowned": { "cost": 1200, "skill": 0.3 },
+    "prepareDays": 7,
+    "ownFundCap": 400,
+    "npc": { "days": 3, "gravity": 0.6 },
+    "care": { "renowned": 8, "neglected": { "relation": -12, "cohesion": -1.5, "attachment": -12 } },
+    "outlook": [0.2, 0.35, 0.5, 0.65]
+  },
+  "informer": {
+    "minRisk": 13,
+    "monthlyChance": 0.07,
+    "restDays": 365,
+    "lifeDays": 540,
+    "lowMorale": 40,
+    "pressure": { "trial": 3, "daspo": 1.5, "lowMorale": 1.5, "neglected": 2 },
+    "searchFactor": 2,
+    "findFactor": 1.4,
+    "police": 0.05,
+    "ambush": 0.15,
+    "weeklyHeat": 0.6,
+    "feedDays": 90,
+    "suspicion": {
+      "bySearch": 35,
+      "byPolice": 25,
+      "weekly": 1.5,
+      "coincidence": 0.4,
+      "decay": 4,
+      "levels": { "some": 25, "strong": 50 }
+    }
+  },
+  "check": {
+    "days": 10,
+    "pauseDays": 60,
+    "cohesion": -2,
+    "morale": -2,
+    "base": 0.2,
+    "perSuspicion": 0.5,
+    "skill": 0.2,
+    "wrong": 0.4,
+    "strong": { "right": 0.7, "wrong": 0.25 },
+    "npcAt": 50,
+    "misconduct": { "strong": 8, "weak": 4 },
+    "gain": { "respect": 3, "cohesion": 7 },
+    "loss": { "cohesion": -5, "morale": -4 },
+    "truthDays": { "min": 60, "max": 120 },
+    "truth": { "respect": -5, "cohesion": -3 },
+    "confront": { "base": 0.55, "skill": 0.4, "wrong": 25 },
+    "dropped": 25
+  },
+  "homeSearch": {
+    "minDaysBetween": 120,
+    "weekly": 0.12,
+    "weeklyCase": 0.03,
+    "ownFrom": 40,
+    "groupFrom": 40,
+    "bystander": 0.25,
+    "hqCharge": 0.5
+  }
+}

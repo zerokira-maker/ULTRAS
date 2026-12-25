@@ -13,10 +13,12 @@ import chronicleBalance from './balance/chronicle.json';
 import matchdayBalance from './balance/matchday.json';
 import itemsBalance from './balance/items.json';
 import clashesBalance from './balance/clashes.json';
+import justiceBalance from './balance/justice.json';
 import lawBalance from './balance/law.json';
 import rivalsBalance from './balance/rivals.json';
 import curvaBalance from './balance/curva.json';
 import clubBalance from './balance/club.json';
+import mediaBalance from './balance/media.json';
 import tripsBalance from './balance/trips.json';
 import rivalries from './world/rivalries.json';
 import chants from './content/chants.json';
@@ -28,6 +30,7 @@ import textIt from '@/i18n/it.json';
 import leagues from './world/leagues.json';
 import clubs from './world/clubs.json';
 import neighbourhoods from './world/neighbourhoods.json';
+import outlets from './world/outlets.json';
 import namesIt from './names/it.json';
 import namesForeign from './names/foreign.json';
 import { loadGameData, type GameData, type RawGameData } from './loader';
@@ -54,10 +57,12 @@ export const rawGameData: RawGameData = {
     matchday: matchdayBalance,
     items: itemsBalance,
     clashes: clashesBalance,
+    justice: justiceBalance,
     law: lawBalance,
     rivals: rivalsBalance,
     curva: curvaBalance,
     club: clubBalance,
+    media: mediaBalance,
     trips: tripsBalance,
   },
   world: {
@@ -66,6 +71,7 @@ export const rawGameData: RawGameData = {
     groups,
     rivalries,
     neighbourhoods,
+    outlets,
   },
   names: {
     it: namesIt,

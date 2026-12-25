@@ -43,7 +43,7 @@ import type {
 } from '@/sim/group/views';
 import { getDecision } from '@/sim/events/views';
 import type { DecisionView } from '@/sim/events/views';
-import type { NewsItem } from '@/sim/media/news';
+import { getMedia, getNewsFeed, type MediaView, type NewsView } from '@/sim/media/views';
 import * as football from '@/sim/football/queries';
 import * as liveViews from '@/sim/football/liveViews';
 import type { MatchCentreView } from '@/sim/football/liveViews';
@@ -153,8 +153,8 @@ export interface SimWorkerApi {
   /** Default: the protagonist's (affiliated) group. */
   getGroup(groupId?: string): Promise<GroupView>;
   getMember(memberId: string): Promise<MemberView>;
-  /** Newest first. */
-  getNews(limit?: number): Promise<NewsItem[]>;
+  /** Newest first, with outlet and tone. */
+  getNews(limit?: number): Promise<NewsView[]>;
 
   /*
    * Group, members, curva (M3). View models: src/sim/group/views.ts. Actions via dispatch():
@@ -172,6 +172,8 @@ export interface SimWorkerApi {
   getCurvaLife(): Promise<CurvaLifeView>;
   /** SLO, requests, campaign, sanctions, closed sector of the followed club («Società»: sim/club/views.ts). */
   getClubAffairs(): Promise<ClubAffairsView>;
+  /** Page, statements and press of our group («Media»: sim/media/views.ts). */
+  getMedia(): Promise<MediaView>;
   /** Relations between every fanbase, their history and the latest changes («Tifoserie»). */
   getFanbases(): Promise<FanbasesView>;
 
@@ -356,7 +358,7 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
       return query((w, d) => career.getMemberView(w, d, memberId));
     },
     async getNews(limit) {
-      return query((w) => career.getNews(w, limit));
+      return query((w, d) => getNewsFeed(w, d, limit));
     },
     async getGroupDetail(groupId) {
       return query((w, d) => groupViews.getGroupDetail(w, d, groupId));
@@ -381,6 +383,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getClubAffairs() {
       return query((w, d) => getClubAffairs(w, d));
+    },
+    async getMedia() {
+      return query((w, d) => getMedia(w, d));
     },
     async getFanbases() {
       return query((w, d) => getFanbases(w, d));

@@ -1906,6 +1906,248 @@
           "scope": "local"
         }
       ]
+    },
+    {
+      "id": "news-media-portrait",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "minImage": 40
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media.portrait",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-inquiry",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "maxImage": 15
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media.inquiry",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-media-reach",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "minReach": 1.2
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media.reach",
+          "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-media-quiet-page",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "maxReach": 0.8
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media.quiet-page",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-letters",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media.letters",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-media-anti-curva-column",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "maxImage": 25
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.media.anti-curva-column",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-law-courtroom-column",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 180,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.law.courtroom-column",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-law-lawyers-appeal",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "month",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.law.lawyers-appeal",
+          "scope": "national"
+        }
+      ]
     }
   ]
 }

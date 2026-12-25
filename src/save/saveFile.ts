@@ -99,6 +99,17 @@ const worldCoreSchema = z
     // v6 (M4b): match plans and chant knowledge.
     matchdayPlans: z.record(z.string(), z.looseObject({ matchId: z.string(), settled: z.boolean() })),
     chantKnowledge: z.record(z.string(), z.number()),
+    // v8 (M7): media and social.
+    media: z.looseObject({
+      social: z.record(z.string(), z.looseObject({ followers: z.number() })),
+      posts: z.array(z.unknown()),
+      statements: z.array(z.unknown()),
+    }),
+    // v9 (M7): trials and security of the group.
+    law: z.looseObject({
+      trials: z.array(z.looseObject({ id: z.string(), memberId: z.string(), nextOn: gameDateSchema })),
+      security: z.looseObject({ suspicion: z.number(), expelled: z.array(z.unknown()) }),
+    }),
   })
   .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' });
 

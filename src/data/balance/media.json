@@ -1,0 +1,73 @@
+{
+  "neutralImage": 25,
+  "tone": {
+    "outlet": 0.6,
+    "image": 0.6,
+    "ideology": 0.2,
+    "skill": 0.2,
+    "noise": 0.6,
+    "shiftAt": 0.5,
+    "effect": { "local": 0.3, "national": 0.8 }
+  },
+  "followers": {
+    "perMember": 40,
+    "base": 0.4,
+    "perReputation": 1.2,
+    "rate": 0.05,
+    "noise": 0.3,
+    "idleDays": 30,
+    "idle": 0.75,
+    "reach": { "min": 0.6, "max": 1.5 },
+    "recruits": 3,
+    "history": 12,
+    "milestones": [5000, 10000, 15000, 20000, 30000]
+  },
+  "posts": {
+    "pauseDays": 6,
+    "topicDays": 14,
+    "aheadDays": 6,
+    "resultDays": 2,
+    "tones": {
+      "sober": { "image": 0.25, "respect": 0, "reputation": 0, "heat": 0, "followers": 0.006, "crisis": 0.01 },
+      "proud": { "image": 0, "respect": 0.06, "reputation": 0.04, "heat": 0, "followers": 0.012, "crisis": 0.03 },
+      "sharp": { "image": -0.4, "respect": 0.08, "reputation": 0.06, "heat": 0.4, "followers": 0.016, "crisis": 0.08 }
+    },
+    "risk": { "nextHome": 0.8, "nextAway": 1, "win": 0.6, "noWin": 1.2, "rivals": 1.6, "community": 0.6, "club": 1.2 },
+    "viral": { "chance": 0.05, "followers": 0.05, "reputation": 0.5 },
+    "club": { "sober": 0.4, "proud": 0, "sharp": -1 },
+    "insult": 0.4,
+    "hint": { "medium": 0.03, "high": 0.08 },
+    "kept": 30
+  },
+  "statements": {
+    "pauseDays": 5,
+    "occasionDays": 10,
+    "clubDays": 45,
+    "stances": {
+      "open": { "image": 2.5, "respect": -1, "reputation": -0.3, "heat": -1, "club": 2 },
+      "firm": { "image": 0.8, "respect": 0.4, "reputation": 0.2, "heat": 0, "club": 0 },
+      "hard": { "image": -2, "respect": 0.9, "reputation": 0.5, "heat": 2, "club": -2.5 }
+    },
+    "weights": { "clash": 1, "sanction": 1, "restrictions": 0.7, "club": 1, "crisis": 0.8 },
+    "inflation": 0.5,
+    "inflationDays": 60,
+    "kept": 20
+  },
+  "crisis": {
+    "start": { "image": -3, "followers": 0.05 },
+    "weekly": { "image": -1, "followers": 0.02 },
+    "days": 28,
+    "restDays": 60,
+    "end": { "open": 0.95, "firm": 0.65, "hard": 0.3 },
+    "endSkill": 0.15
+  },
+  "npc": {
+    "gapDays": 10,
+    "sharp": 0.3,
+    "proud": 0.4,
+    "delay": { "min": 1, "max": 3 },
+    "chance": { "clash": 0.35, "sanction": 0.4, "restrictions": 0.4, "club": 0, "crisis": 1 },
+    "hardAt": 0.8,
+    "openAt": 0.35
+  }
+}

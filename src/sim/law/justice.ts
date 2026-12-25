@@ -5,7 +5,9 @@
  *   arrestMember(ctx, memberId, roll)  heavier version of the same
  *   assignDaspo(ctx, memberId, { gravity, months?, reporting? }, roll)
  *   expireDaspos(ctx)                  daily (law system)
+ *   extendDaspo(ctx, m, months)        DASPO of a sentence, after the one he has
  *   daspoMonths(world, data, gravity, repeat)
+ * An arrest, and some stops, open a trial (trials.ts).
  * `roll` returns floats in [0, 1): pass `() => ctx.rng.float()` from commands and clash
  * resolution, or a lot-based roller from pure flows. Every draw goes through it.
  *
@@ -18,13 +20,15 @@
 import { moveCash } from '@/sim/economy/ledger';
 import { addDays, daysInMonth, parseDate, formatDate, type GameDate } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
+import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { clamp, round1 } from '@/sim/football/math';
+import { clamp, lot, round1 } from '@/sim/football/math';
 import { isProtagonist } from '@/sim/members/people';
-import type { Daspo, Member, Protagonist } from '@/sim/members/types';
+import type { Daspo, LegalCase, Member, Protagonist } from '@/sim/members/types';
 import { addMemberHeat, severityFactor } from './heat';
+import { openTrial } from './trials';
 
 export type Roll = () => number;
 
@@ -55,7 +59,7 @@ export function daspoMonths(world: World, data: GameData, gravity: number, repea
 function hadDaspo(world: World, m: Member): boolean {
   if (m.status.daspo) return true;
   const p = protagonistOf(world, m);
-  return p !== null && p.legalRecord.some((c) => c.kind === 'daspo');
+  return p !== null && p.legalRecord.some((c) => c.kind === 'daspo' || c.outcome === 'convicted');
 }
 
 export interface DaspoInput {
@@ -101,6 +105,22 @@ export function assignDaspo(ctx: SimContext, memberId: string, input: DaspoInput
   }
   ctx.bus.emit('law:daspo', { memberId, months, reporting });
   return { daspo, months };
+}
+
+/**
+ * DASPO with obbligo di firma decided by a sentence: it starts when the one he has ends and never goes
+ * beyond the cap from today. Returns its last day. The caller tells it and keeps it in the record.
+ */
+export function extendDaspo(ctx: SimContext, m: Member, months: number): GameDate {
+  const { world, data } = ctx;
+  const prev = m.status.daspo && m.status.daspo.until >= world.date ? m.status.daspo : null;
+  const last = (from: GameDate, n: number): GameDate => addDays(addMonths(from, n), -1);
+  const cap = last(world.date, data.balance.law.daspo.capMonths);
+  let until = last(prev ? addDays(prev.until, 1) : world.date, months);
+  if (until > cap) until = prev && prev.until > cap ? prev.until : cap;
+  m.status.daspo = { from: prev?.from ?? world.date, until, reporting: true };
+  ctx.bus.emit('law:daspo', { memberId: m.id, months, reporting: true });
+  return until;
 }
 
 /** Daily: DASPO past their end are lifted. */
@@ -154,15 +174,19 @@ function process(ctx: SimContext, kind: 'stop' | 'arrest', memberId: string, rol
   addMemberHeat(m, cfg.heat);
   const cost = payLegalCost(world, data, m, cfg.legalCost);
   const p = protagonistOf(world, m);
-  if (p) {
-    p.legalRecord.push({ id: newId(world, 'case'), kind, openedOn: world.date, status: kind === 'arrest' ? 'open' : 'closed' });
+  const record: LegalCase | undefined = p ? { id: newId(world, 'case'), kind, openedOn: world.date, status: 'closed' } : undefined;
+  if (p && record) {
+    p.legalRecord.push(record);
     pushMessage(ctx, { kind: 'info', titleKey: `${NS}.${kind}.title`, bodyKey: `${NS}.${kind}.body`, params: { cost }, important: true });
   }
   ctx.bus.emit('law:case', { memberId, kind });
   const daspo =
-    roll() < clamp(cfg.daspoChance * severityFactor(world, data), 0, 1)
+    roll() < clamp(cfg.daspoChance * severityFactor(world, data, world.groups[m.groupId ?? '']), 0, 1)
       ? assignDaspo(ctx, memberId, { gravity: cfg.gravity }, roll)
       : null;
+  const { chargedStop } = data.balance.justice.trials;
+  if (kind === 'arrest' || lot(world.seed, world.date, lotKey('law', 'charged'), memberId) < chargedStop)
+    openTrial(ctx, memberId, kind, record);
   return { daspo, cost };
 }
 

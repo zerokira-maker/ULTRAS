@@ -70,6 +70,11 @@ export const lawBalanceSchema = z.object({
     /** Police chance and DASPO length factor at severity 100 vs 0: 1 + (s - 50)/50 * effect. */
     effect: prob,
   }),
+  /**
+   * Public image of the group whose business it is, on top of the questore: his factor is multiplied by
+   * 1 + (media.neutralImage - image) / 50 * effect. A group people like is treated better.
+   */
+  image: z.object({ effect: prob }),
 });
 
 export type LawBalance = z.infer<typeof lawBalanceSchema>;

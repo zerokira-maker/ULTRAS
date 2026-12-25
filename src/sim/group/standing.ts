@@ -1,7 +1,8 @@
 /**
  * Standing of a group: monthly drift back to normality (balance group.drift). Without it
  * episodes only add points and the values end up stuck at 0 or 100. Pure, no RNG.
- *   publicImage, clubRelation   value += (target - value) * rate, from both sides
+ *   publicImage, clubRelation   value += (target - value) * rate, from both sides; the target of the
+ *                               club relation follows the public image (clubTarget)
  *   respect, reputation         only above the threshold: value -= (value - above) * rate
  *                               (whoever is below never goes up by itself)
  * Values keep one decimal: a step is at least that decimal (and never passes the target),
@@ -25,6 +26,12 @@ function approach(value: number, target: number, rate: number): number {
   return round1(value + Math.sign(gap) * step);
 }
 
+/** What the club thinks of a group in the long run: people's opinion counts. -100..100. */
+export function clubTarget(data: GameData, group: Group): number {
+  const { target, perImage } = data.balance.group.drift.clubRelation;
+  return clamp(target + (group.stats.publicImage - data.balance.media.neutralImage) * perImage, -100, 100);
+}
+
 export function driftStanding(world: World, data: GameData, group: Group): void {
   const cfg = data.balance.group.drift;
   const s = group.stats;
@@ -37,5 +44,5 @@ export function driftStanding(world: World, data: GameData, group: Group): void 
   const relations = world.clubs[group.clubId]?.relationWithGroups;
   const relation = relations?.[group.id];
   if (relations && relation !== undefined)
-    relations[group.id] = clamp(approach(relation, cfg.clubRelation.target, cfg.clubRelation.rate), -100, 100);
+    relations[group.id] = clamp(approach(relation, clubTarget(data, group), cfg.clubRelation.rate), -100, 100);
 }

@@ -2,7 +2,8 @@
  * July membership campaign (sez. 8.2, 14.1 "reclutamento"). Balance group.recruitment.
  *
  *   candidates = round(base + respect * respectFactor + reputation * reputationFactor
- *                + publicImage * imageFactor + U(-noise, noise)), >= 0
+ *                + publicImage * imageFactor + U(-noise, noise)
+ *                + media.followers.recruits * (reach of its page - 1)), >= 0
  *   each candidate: ideology drawn around the group line, sign-equivariant:
  *     offset = |N(0, ideology.members.positionStdev)|, "more extreme" with extremeShare,
  *     else towards the centre (radialStep). A group exactly at 0 recruits at 0:
@@ -20,6 +21,7 @@ import { ROLE } from '@/data/schemas/content';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, normal } from '@/sim/football/math';
 import { friction, positionAxis, radialStep } from '@/sim/ideology/math';
+import { reachOf } from '@/sim/media/state';
 import { generateNpcMember } from '@/sim/members/generate';
 import { addMemberToGroup } from './membership';
 import { detailedCap } from './queries';
@@ -51,7 +53,8 @@ export function runRecruitment(ctx: SimContext, group: Group): RecruitmentReport
     s.respect * cfg.respectFactor +
     s.reputation * cfg.reputationFactor +
     s.publicImage * cfg.imageFactor +
-    rng.range(-cfg.noise, cfg.noise);
+    rng.range(-cfg.noise, cfg.noise) +
+    (world.media.social[group.id] ? data.balance.media.followers.recruits * (reachOf(world, data, group) - 1) : 0);
   const candidates = Math.max(0, Math.round(raw));
   const report: RecruitmentReport = { candidates, joined: 0, detailed: 0 };
   const city = clubDef(data, group.clubId).city;

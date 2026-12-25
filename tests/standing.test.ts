@@ -10,7 +10,7 @@ import { exportSaveFile, importSaveFile } from '@/save/exportImport';
 import { createSaveFile } from '@/save/saveFile';
 import { round1 } from '@/sim/football/math';
 import { protagonistGroupId } from '@/sim/group/queries';
-import { driftStanding } from '@/sim/group/standing';
+import { clubTarget, driftStanding } from '@/sim/group/standing';
 import { groupSystem } from '@/sim/group/system';
 import type { Group } from '@/sim/group/types';
 import { decayHeat } from '@/sim/law/heat';
@@ -67,7 +67,7 @@ describe('monthly drift of the group standing', () => {
     for (const value of [-100, 100]) {
       rel[g.id] = value;
       driftStanding(world, real, g);
-      expect(rel[g.id]).toBe(round1(value + (drift.clubRelation.target - value) * drift.clubRelation.rate));
+      expect(rel[g.id]).toBe(round1(value + (clubTarget(real, g) - value) * drift.clubRelation.rate));
     }
   });
 
@@ -107,7 +107,7 @@ describe('monthly drift of the group standing', () => {
         rel[g.id] = start === 0 ? -100 : 100;
         for (let i = 0; i < 1000; i++) driftStanding(world, data, g);
         expect(g.stats.publicImage).toBe(drift.publicImage.target);
-        expect(rel[g.id]).toBe(drift.clubRelation.target);
+        expect(rel[g.id]).toBe(clubTarget(data, g));
         expect(g.stats.respect).toBe(drift.respect.above);
         expect(g.stats.reputation).toBe(drift.reputation.above);
       }

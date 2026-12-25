@@ -8,10 +8,12 @@ import { chronicleBalanceSchema } from './chronicleBalance';
 import { matchdayBalanceSchema } from './matchdayBalance';
 import { itemsBalanceSchema } from './itemsBalance';
 import { clashesBalanceSchema } from './clashesBalance';
+import { justiceBalanceSchema } from './justiceBalance';
 import { lawBalanceSchema } from './lawBalance';
 import { rivalsBalanceSchema } from './rivalsBalance';
 import { curvaBalanceSchema } from './curvaBalance';
 import { clubBalanceSchema } from './clubBalance';
+import { mediaBalanceSchema } from './mediaBalance';
 import { tripsBalanceSchema } from './tripsBalance';
 import {
   careerBalanceSchema,
@@ -120,10 +122,12 @@ export const balanceSchema = z.object({
   matchday: matchdayBalanceSchema,
   items: itemsBalanceSchema,
   clashes: clashesBalanceSchema,
+  justice: justiceBalanceSchema,
   law: lawBalanceSchema,
   rivals: rivalsBalanceSchema,
   curva: curvaBalanceSchema,
   club: clubBalanceSchema,
+  media: mediaBalanceSchema,
   trips: tripsBalanceSchema,
 });
 
@@ -138,10 +142,12 @@ export type { ChronicleBalance } from './chronicleBalance';
 export type { MatchdayBalance } from './matchdayBalance';
 export type { ItemsBalance } from './itemsBalance';
 export type { ClashesBalance } from './clashesBalance';
+export type { JusticeBalance } from './justiceBalance';
 export type { LawBalance } from './lawBalance';
 export type { RivalsBalance } from './rivalsBalance';
 export type { CurvaBalance } from './curvaBalance';
 export type { ClubBalance } from './clubBalance';
+export type { MediaBalance } from './mediaBalance';
 export type { TripsBalance } from './tripsBalance';
 export type {
   CareerBalance,

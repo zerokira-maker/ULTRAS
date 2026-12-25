@@ -18,6 +18,8 @@
  *     law lifts expired DASPO before career reads the day's attendance.
  * M7: club right after support: it reads results and sanctions of the day, and closes the sector
  *     before the other systems of the morning look at the next match.
+ *     media between economy and career: clashes, sanctions and prescriptions of the day are known,
+ *     career and events read the page of the group as it is now.
  */
 import type { SimSystem } from './system';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
@@ -34,6 +36,7 @@ import { rivalsSystem } from '@/sim/rivals/system';
 import { tripsSystem } from '@/sim/trips/system';
 import { clashesSystem } from '@/sim/clashes/system';
 import { lawSystem } from '@/sim/law/system';
+import { mediaSystem } from '@/sim/media/system';
 
 export const SYSTEM_ORDER: readonly SimSystem[] = [
   footballSystem,
@@ -48,6 +51,7 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   clashesSystem,
   lawSystem,
   monthlyReportSystem,
+  mediaSystem,
   careerSystem,
   eventsSystem,
 ];

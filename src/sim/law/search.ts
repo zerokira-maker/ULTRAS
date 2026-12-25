@@ -5,20 +5,29 @@
  * Found stacks are confiscated, add heat (law.search.heatPerUnit per unit) and cost the
  * legal fund (law.search.costPerStack). Legal material is never taken.
  *
- *   searchStorage(ctx, group, storage, roll, factor?)   weekly law system, events
+ *   searchStorage(ctx, group, storage, roll, factor?, quiet?)   weekly law system, search at home
+ *                                                       (quiet: the caller tells it)
  *   searchCarried(ctx, group, carried, roll, factor?)   HOOK for stops on trips (Sonnet,
  *                                                       sim/trips): carried = itemId -> units
+ * An informer makes finds easier (informer.ts); what is found in storage opens a trial and raises suspicion.
  * Text keys (content agent): inbox.law.search.{found|clean}.{title|body} params {count} {place}.
  */
 import { pushMessage } from '@/core/inbox';
+import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
+import { clubGroup } from '@/sim/club/who';
 import { moveCash } from '@/sim/economy/ledger';
-import { clamp, round1 } from '@/sim/football/math';
-import { protagonistGroupId } from '@/sim/group/queries';
+import { ROLE } from '@/data/schemas/content';
+import { clamp, lot, round1 } from '@/sim/football/math';
+import { findRoleHolder, protagonistGroupId } from '@/sim/group/queries';
 import { findItem, removeItems } from '@/sim/group/inventory';
 import type { Group, ItemStorage } from '@/sim/group/types';
 import { addGroupHeat } from './heat';
+import { leakFactor, leakOf, noteLeak } from './informer';
 import type { Roll } from './justice';
+import { lawNews } from './messages';
+import { openTrial } from './trials';
+import { materialKeeper } from './who';
 
 const NS = ['inbox', 'law', 'search'].join('.');
 
@@ -41,14 +50,29 @@ function confiscate(ctx: SimContext, group: Group, finds: SearchFind[]): void {
   ctx.bus.emit('law:search', { groupId: group.id, units });
 }
 
+/** Who answers for what was in that place. */
+function charge(ctx: SimContext, group: Group, storage: ItemStorage): void {
+  const { world, data } = ctx;
+  if (clubGroup(world)?.id !== group.id) return;
+  const { hqCharge } = data.balance.justice.homeSearch;
+  const spared = storage === 'hq' && lot(world.seed, world.date, lotKey('law', 'hqCharge'), group.id) >= hqCharge;
+  const keeper =
+    storage === 'home' ? materialKeeper(group) : findRoleHolder(group, [ROLE.hqManager, ROLE.groupLeader]);
+  if (keeper && !spared) openTrial(ctx, keeper, 'search');
+  noteLeak(ctx, group, 'bySearch');
+  lawNews(ctx, group, 'home-searches');
+}
+
 export function searchStorage(
   ctx: SimContext,
   group: Group,
   storage: ItemStorage,
   roll: Roll,
   factor = 1,
+  quiet = false,
 ): SearchFind[] {
-  const mult = ctx.data.balance.items.storage[storage] * factor;
+  const informed = leakFactor(ctx.data.balance.justice.informer.findFactor, leakOf(ctx.world, group));
+  const mult = ctx.data.balance.items.storage[storage] * factor * informed;
   const finds: SearchFind[] = [];
   for (const item of [...group.inventory]) {
     if (!item.illegal || item.storage !== storage) continue;
@@ -58,7 +82,7 @@ export function searchStorage(
   }
   if (finds.length > 0) confiscate(ctx, group, finds);
   ctx.world.law.lastSearch[group.id] = ctx.world.date;
-  if (protagonistGroupId(ctx.world) === group.id) {
+  if (!quiet && protagonistGroupId(ctx.world) === group.id) {
     const kind = finds.length > 0 ? 'found' : 'clean';
     pushMessage(ctx, {
       kind: 'info',
@@ -68,6 +92,7 @@ export function searchStorage(
       important: finds.length > 0,
     });
   }
+  if (finds.length > 0) charge(ctx, group, storage);
   return finds;
 }
 

@@ -13,11 +13,10 @@
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
-import { memberLevel } from '@/sim/career/roles';
 import { votersFor } from '@/sim/career/votes';
 import { curvaGroups } from '@/sim/curva/queries';
 import { hasClub } from '@/sim/football/defs';
-import { findRoleHolder, groupLeaderId } from '@/sim/group/queries';
+import { activeGroup, findRoleHolder, groupLeaderId, protagonistLeads } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { axisPosition, ideologyDistance, MAX_DISTANCE } from '@/sim/ideology/math';
 import { getProtagonist } from '@/sim/members/people';
@@ -28,8 +27,6 @@ import { TIE_FACTORS, type RivalryType, type TieAction, type TieFactorKey } from
 /** Neutral value of an attribute and of a 0-100 stat in the answer. */
 const AVERAGE_ATTRIBUTE = 10;
 const AVERAGE_REPUTATION = 50;
-/** Level of the leader (group leader, spokesperson, capo ultras). */
-const LEADER_LEVEL = 5;
 
 export interface TieProposal {
   action: TieAction;
@@ -59,12 +56,6 @@ export const isEnemy = (type: RivalryType): type is 'rival' | 'hatred' => type =
 
 /* ------------------------------------------------------------------ who */
 
-/** A group that still exists. */
-export function activeGroup(world: World, groupId: string | null | undefined): Group | null {
-  const group = groupId ? world.groups[groupId] : undefined;
-  return group && !group.dissolvedOn ? group : null;
-}
-
 /** The group that deals with our ties: the protagonist's, or the hegemon of the curva when he is in none. */
 export function actingGroup(world: World): Group | null {
   return (
@@ -75,12 +66,6 @@ export function actingGroup(world: World): Group | null {
 
 export function tieProposer(group: Group): string | null {
   return findRoleHolder(group, [ROLE.externalRelationsHead]) ?? groupLeaderId(group);
-}
-
-/** Is the protagonist the leader, who decides for this group? */
-export function protagonistLeads(world: World, data: GameData, groupId: string): boolean {
-  const p = getProtagonist(world);
-  return p.groupId === groupId && memberLevel(data, p) >= LEADER_LEVEL;
 }
 
 /** Can the protagonist propose: his group and whether he decides alone, or the reason why not. */

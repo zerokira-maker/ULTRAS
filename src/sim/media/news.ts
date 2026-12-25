@@ -1,6 +1,7 @@
 /**
- * News (sez. 23), stored in world.news (oldest first, capped at balance text.maxNews).
- * M2: items created by event effects and systems. M7 adds outlets, social, public image.
+ * News (sez. 23), stored in world.news (oldest first, capped at balance text.maxNews): items created
+ * by event effects and systems. Every item has an outlet; the ones about our group also a tone,
+ * that moves its public image (desk.ts).
  *
  * Text: titleKey/bodyKey are resolved i18n keys (variants already picked); params as inbox.
  */
@@ -8,6 +9,10 @@ import type { GameDate } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import { newId, type TextParams } from '@/core/world';
 import { resolveText } from '@/core/text';
+import { clubGroup } from '@/sim/club/who';
+import { outletFor, toneFor } from './desk';
+import { nudge } from './state';
+import type { NewsTone } from './types';
 
 export type NewsScope = 'local' | 'national';
 
@@ -19,6 +24,10 @@ export interface NewsItem {
   params: TextParams;
   scope: NewsScope;
   important: boolean;
+  /** src/data/world/outlets.json. */
+  outletId: string;
+  /** Null: not about our group (and news older than save v8). */
+  tone: NewsTone | null;
 }
 
 export interface NewNews {
@@ -30,19 +39,28 @@ export interface NewNews {
 }
 
 export function pushNews(ctx: SimContext, input: NewNews): NewsItem {
-  const { world } = ctx;
-  const params = { ...(input.params ?? {}) };
+  const { world, data } = ctx;
+  const group = clubGroup(world);
+  const scope = input.scope ?? 'local';
+  const id = newId(world, 'news');
+  const titleKey = resolveText(ctx, `${input.key}.title`);
+  const bodyKey = resolveText(ctx, `${input.key}.body`);
+  const outlet = outletFor(data, world.seed, { id, bodyKey, scope });
+  const tone = toneFor(world, data, group, { id, key: input.key }, outlet);
   const item: NewsItem = {
-    id: newId(world, 'news'),
+    id,
     date: world.date,
-    titleKey: resolveText(ctx, `${input.key}.title`),
-    bodyKey: resolveText(ctx, `${input.key}.body`),
-    params,
-    scope: input.scope ?? 'local',
+    titleKey,
+    bodyKey,
+    params: { ...(input.params ?? {}) },
+    scope,
     important: input.important ?? false,
+    outletId: outlet.id,
+    tone,
   };
+  if (group && tone) nudge(group, { publicImage: tone * data.balance.media.tone.effect[scope] });
   world.news.push(item);
-  const max = ctx.data.balance.text.maxNews;
+  const max = data.balance.text.maxNews;
   if (world.news.length > max) world.news.splice(0, world.news.length - max);
   return item;
 }

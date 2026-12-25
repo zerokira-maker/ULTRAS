@@ -337,56 +337,28 @@
     },
     {
       "id": "lw-home-search",
-      "weight": 4,
+      "phase": "chain",
       "repeatable": true,
-      "cooldownDays": 120,
-      "conditions": [
-        {
-          "type": "stat",
-          "key": "heat",
-          "min": 45
-        }
-      ],
+      "cooldownDays": 0,
+      "important": true,
       "choices": [
         {
           "id": "cooperate",
           "riskHint": "medium",
           "effects": [
             {
-              "type": "random",
-              "outcomes": [
+              "type": "homeSearch",
+              "factor": 1,
+              "found": [
                 {
-                  "weight": 60,
-                  "effects": [
-                    {
-                      "type": "stat",
-                      "key": "heat",
-                      "delta": 2
-                    },
-                    {
-                      "type": "message",
-                      "key": "event.lw-home-search.outcome.coopOk"
-                    }
-                  ]
-                },
+                  "type": "message",
+                  "key": "event.lw-home-search.outcome.coopBad"
+                }
+              ],
+              "clean": [
                 {
-                  "weight": 40,
-                  "effects": [
-                    {
-                      "type": "item",
-                      "itemType": "flare",
-                      "delta": -1
-                    },
-                    {
-                      "type": "stat",
-                      "key": "heat",
-                      "delta": 4
-                    },
-                    {
-                      "type": "message",
-                      "key": "event.lw-home-search.outcome.coopBad"
-                    }
-                  ]
+                  "type": "message",
+                  "key": "event.lw-home-search.outcome.coopOk"
                 }
               ]
             }
@@ -406,8 +378,20 @@
               "delta": -2
             },
             {
-              "type": "message",
-              "key": "event.lw-home-search.outcome.lawyer"
+              "type": "homeSearch",
+              "factor": 0.7,
+              "found": [
+                {
+                  "type": "message",
+                  "key": "event.lw-home-search.outcome.lawyerBad"
+                }
+              ],
+              "clean": [
+                {
+                  "type": "message",
+                  "key": "event.lw-home-search.outcome.lawyer"
+                }
+              ]
             }
           ]
         },
@@ -425,17 +409,24 @@
               "success": [
                 {
                   "type": "stat",
-                  "key": "heat",
-                  "delta": 1
-                },
-                {
-                  "type": "stat",
                   "key": "respect",
                   "delta": 1
                 },
                 {
-                  "type": "message",
-                  "key": "event.lw-home-search.outcome.refuseOk"
+                  "type": "homeSearch",
+                  "factor": 0.5,
+                  "found": [
+                    {
+                      "type": "message",
+                      "key": "event.lw-home-search.outcome.refuseOkFound"
+                    }
+                  ],
+                  "clean": [
+                    {
+                      "type": "message",
+                      "key": "event.lw-home-search.outcome.refuseOk"
+                    }
+                  ]
                 }
               ],
               "failure": [
@@ -450,15 +441,28 @@
                   "delta": -4
                 },
                 {
-                  "type": "message",
-                  "key": "event.lw-home-search.outcome.refuseBad"
+                  "type": "homeSearch",
+                  "factor": 1,
+                  "found": [
+                    {
+                      "type": "message",
+                      "key": "event.lw-home-search.outcome.refuseBadFound"
+                    }
+                  ],
+                  "clean": [
+                    {
+                      "type": "message",
+                      "key": "event.lw-home-search.outcome.refuseBad"
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
       ],
-      "defaultChoice": "cooperate"
+      "defaultChoice": "cooperate",
+      "expiresInDays": 1
     },
     {
       "id": "lw-questore-order",

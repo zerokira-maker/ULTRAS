@@ -107,11 +107,16 @@ describe('clash balance (sez. 18, pillar 2)', () => {
     });
 
   it('after two seasons the balance holds (no drift towards easy wins)', () => {
-    const engine = GameEngine.newGame(202, data);
-    const world = engine.world as World;
-    const end = `${world.football.season + 2}-07-01`;
-    while (world.date < end) engine.advanceOneDay();
+    // The mean of a few careers: in a single one the morale of the moment moves the share by 3-4 points.
+    const careers = [11, 202, 303, 404].map((seed) => {
+      const engine = GameEngine.newGame(seed, data);
+      const world = engine.world as World;
+      const end = `${world.football.season + 2}-07-01`;
+      while (world.date < end) engine.advanceOneDay();
+      return scoreShares(world, data);
+    });
+    const mean = (ground: ClashGround) => careers.reduce((sum, s) => sum + s[ground], 0) / careers.length;
     // Wider than on a fresh world: a group that has been winning has more morale and cohesion.
-    expectBalanced(scoreShares(world, data), 0.1);
-  }, 60000);
+    expectBalanced({ home: mean('home'), away: mean('away'), neutral: mean('neutral') }, 0.1);
+  }, 180000);
 });

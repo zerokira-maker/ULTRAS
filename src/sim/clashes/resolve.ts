@@ -1,7 +1,7 @@
 /**
  * Clash outcome (sez. 18.3). Formulas in src/data/schemas/clashesBalance.ts.
  *
- *   policeChance(world, data, context, choice)   place + escort + group heat + ambush, x questore
+ *   policeChance(world, data, context, choice, tip?)   place + escort + group heat + ambush, x questore
  *   winOdds(data, own, opp)                        logistic(slope * ln(own/opp)), no noise (UI hints)
  *   drawOutcome(world, data, context, choice, own, opp, rng)   police first, then the noisy logistic
  *   groupChoiceOutcome(...)                        avoid / withdraw / negotiate: fight or not
@@ -12,21 +12,31 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { clamp, normal } from '@/sim/football/math';
 import { severityFactor } from '@/sim/law/heat';
+import { policeTip } from '@/sim/law/informer';
 import type { Member } from '@/sim/members/types';
 import { getRivalry } from '@/sim/rivals/relations';
 import type { ClashContext, ClashGroupChoice, ClashOutcome } from './types';
 
 const logistic = (x: number): number => 1 / (1 + Math.exp(-x));
 
-export function policeChance(world: World, data: GameData, context: ClashContext, choice: ClashGroupChoice): number {
+/** `tip`: what an informer adds or takes. Left out in the hints, that must not give him away. */
+export function policeChance(
+  world: World,
+  data: GameData,
+  context: ClashContext,
+  choice: ClashGroupChoice,
+  tip = 0,
+): number {
   const cfg = data.balance.clashes;
-  const heat = world.groups[context.groupId]?.stats.heat ?? 0;
+  const group = world.groups[context.groupId];
+  const heat = group?.stats.heat ?? 0;
   const p =
     cfg.places[context.place].police +
     (context.escort ? cfg.police.escort : 0) +
     (heat / 100) * cfg.police.heatWeight +
-    (choice === 'ambush' ? cfg.police.ambush : 0);
-  return clamp(p * severityFactor(world, data), 0, cfg.police.max);
+    (choice === 'ambush' ? cfg.police.ambush : 0) +
+    tip;
+  return clamp(p * severityFactor(world, data, group), 0, cfg.police.max);
 }
 
 /** Chance (0-1) of the logistic score being on our side, before the noise. */
@@ -55,7 +65,8 @@ export function drawOutcome(
   rng: Rng,
 ): ClashOutcome {
   const cfg = data.balance.clashes.resolution;
-  if (rng.float() < policeChance(world, data, context, choice)) return 'police';
+  const tip = policeTip(world, data, world.groups[context.groupId], choice === 'ambush');
+  if (rng.float() < policeChance(world, data, context, choice, tip)) return 'police';
   const ratio = Math.max(1e-6, own) / Math.max(1e-6, opp);
   const q = logistic(cfg.slope * Math.log(ratio) + normal(rng, 0, cfg.noiseSd));
   return outcomeOfScore(data, q);

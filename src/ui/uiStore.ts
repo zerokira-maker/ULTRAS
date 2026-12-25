@@ -1,6 +1,8 @@
 /** UI navigation state: current screen, start-menu view and open dialogs. */
 import { createStore, useStore } from 'zustand';
 import { FANBASES_DEFAULT, type FanbasesUiState } from './screens/fanbases/logic';
+import { JUSTICE_DEFAULT, type JusticeUiState } from './screens/justice/logic';
+import { MEDIA_DEFAULT, type MediaUiState } from './screens/media/logic';
 
 export const SCREENS = [
   'home',
@@ -49,6 +51,10 @@ export interface UiState {
   returnMessageId: string | null;
   /** Fanbases screen: scope, filter and selected pair. Kept while a club page opened from there is visited. */
   fanbases: FanbasesUiState;
+  /** Media screen: tab, news filter and last choices. Kept while other screens are visited. */
+  media: MediaUiState;
+  /** Justice screen: tab and trial looked at. Kept while other screens are visited. */
+  justice: JusticeUiState;
   /** Screen the club screen returns to with Back. */
   returnScreen: Screen;
   /** Match shown by the match screen; null = the live match, else today's. */
@@ -88,6 +94,8 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   membersTab: 'current',
   returnMessageId: null,
   fanbases: FANBASES_DEFAULT,
+  media: MEDIA_DEFAULT,
+  justice: JUSTICE_DEFAULT,
   returnScreen: 'home',
   openMessageId: null,
   matchId: null,

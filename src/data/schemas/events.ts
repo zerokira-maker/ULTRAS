@@ -19,6 +19,7 @@ import {
 import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
 import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
+import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { RIVALRY_EVENT_KINDS, RIVALRY_TYPE_VALUES, type RivalryEventKind } from './rivalsBalance';
 
 /**
@@ -72,6 +73,13 @@ export type EventPhase = 'morning' | 'evening' | 'chain';
 /** Groups of our curva an event can be about (condition curvaGroup). */
 export const CURVA_GROUP_PICKS = ['challenger', 'hegemon', 'rising', 'falling', 'newest', 'ally', 'tense', 'pair'] as const;
 export type CurvaGroupPick = (typeof CURVA_GROUP_PICKS)[number];
+
+/** Which open trials a condition is about, every field given must hold. maxDays: days left to the next date. */
+export interface TrialFilter {
+  stage?: 'investigation' | 'hearing' | undefined;
+  charges?: TrialCharge[] | undefined;
+  maxDays?: number | undefined;
+}
 
 /* --------------------------------------------------------------- conditions */
 
@@ -158,6 +166,30 @@ export type Condition =
    * condition: those events are about being in the stand.
    */
   | { type: 'sectorClosed'; value: boolean }
+  /**
+   * M7: page and voice of the protagonist's group, every field given must hold. False without a group.
+   *   crisis     its page is (true) / is not (false) in a crisis
+   *   speaks     he issues statements for it; manages: he can post on its page
+   *   minImage / maxImage   public image, 0-100
+   *   minReach / maxReach   followers against those of a group like this one (1 = as many)
+   */
+  | {
+      type: 'media';
+      crisis?: boolean;
+      speaks?: boolean;
+      manages?: boolean;
+      minImage?: number;
+      maxImage?: number;
+      minReach?: number;
+      maxReach?: number;
+    }
+  /**
+   * M7: an open trial, the protagonist's own or of a member of his group. An actor picked as `accused`
+   * has a trial that satisfies this condition of his event (when it is not nested in any / not).
+   */
+  | ({ type: 'trial'; who: 'own' | 'member' } & TrialFilter)
+  /** M7: he decides on trials, checks and suspects of his group (sim/law/who.ts judgedGroup). */
+  | { type: 'judges'; value: boolean }
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /** Extra random gate (consumes the engine RNG). Use sparingly: prefer weight. */
@@ -228,6 +260,24 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       sanctionedWithin: z.number().int().min(0).optional(),
     }),
     z.object({ type: z.literal('sectorClosed'), value: z.boolean() }),
+    z.object({
+      type: z.literal('media'),
+      crisis: z.boolean().optional(),
+      speaks: z.boolean().optional(),
+      manages: z.boolean().optional(),
+      minImage: z.number().min(0).max(100).optional(),
+      maxImage: z.number().min(0).max(100).optional(),
+      minReach: z.number().min(0).optional(),
+      maxReach: z.number().min(0).optional(),
+    }),
+    z.object({
+      type: z.literal('trial'),
+      who: z.enum(['own', 'member']),
+      stage: z.enum(['investigation', 'hearing']).optional(),
+      charges: z.array(z.enum(TRIAL_CHARGES)).min(1).optional(),
+      maxDays: z.number().int().min(0).optional(),
+    }),
+    z.object({ type: z.literal('judges'), value: z.boolean() }),
     z.object({ type: z.literal('pezza'), state: z.enum(['held', 'lost', 'captured']) }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
@@ -331,7 +381,24 @@ export type Effect =
   /** M7: the protagonist follows his group outside the gates that day, or not. */
   | { type: 'closureAttend'; attend: boolean }
   /** M7: his ballot on the campaign proposed by the leader (sim/club/campaign.ts). */
-  | { type: 'campaignVote'; vote: 'yes' | 'no' | 'abstain' };
+  | { type: 'campaignVote'; vote: 'yes' | 'no' | 'abstain' }
+  /** M7: public image of the protagonist's group (0-100). */
+  | { type: 'groupImage'; delta: number }
+  /** M7: followers of its page won or lost, as a share of what it has (0.05 = 5% more). */
+  | { type: 'followers'; share: number }
+  /** M7: its page enters a crisis (nothing if it is in one already) or gets out of it (sim/media/crisis.ts). */
+  | { type: 'mediaCrisis'; op: 'start' | 'end' }
+  /** M7: chance of the defence in an open trial: of an actor, or (default) the protagonist's next one. */
+  | { type: 'trialOdds'; delta: number; target?: string }
+  /** M7: legal fund of the protagonist's group (euro), never below 0. */
+  | { type: 'legalFund'; delta: number }
+  /**
+   * M7: search at the protagonist's home (sim/law/homeSearch.ts). Takes the real illegal stacks when he
+   * keeps the material of the group (chance x factor) and opens the trial; then runs the branch.
+   */
+  | { type: 'homeSearch'; factor: number; found: Effect[]; clean: Effect[] }
+  /** M7: what to do with the name a check has given (sim/law/suspect.ts, which tells how it went). */
+  | { type: 'informer'; op: InformerOp; target: string };
 
 const checkFields = {
   attributes: z.array(anyAttributeKeySchema).min(1),
@@ -450,6 +517,22 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({ type: z.literal('closureChoice'), choice: z.enum(['outside', 'home']) }),
     z.object({ type: z.literal('closureAttend'), attend: z.boolean() }),
     z.object({ type: z.literal('campaignVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
+    z.object({ type: z.literal('groupImage'), delta: z.number() }),
+    z.object({ type: z.literal('followers'), share: z.number().min(-0.5).max(0.5) }),
+    z.object({ type: z.literal('mediaCrisis'), op: z.enum(['start', 'end']) }),
+    z.object({
+      type: z.literal('trialOdds'),
+      delta: z.number().min(-0.3).max(0.3),
+      target: targetSchema.optional(),
+    }),
+    z.object({ type: z.literal('legalFund'), delta: z.number() }),
+    z.object({
+      type: z.literal('homeSearch'),
+      factor: z.number().min(0),
+      found: z.array(effectSchema),
+      clean: z.array(effectSchema),
+    }),
+    z.object({ type: z.literal('informer'), op: z.enum(INFORMER_OPS), target: targetSchema }),
   ]),
 );
 
@@ -462,10 +545,11 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
  *   supervisor   the protagonist's supervisor (roles.json supervisors, fallback leader)
  *   boardMember  random member with a level >= 4 role
  *   contact      the group member with the best relation with the protagonist
+ *   accused      the member with an open trial (condition trial), the one whose next date comes first
  * Filters narrow the candidates; if none is left the event is not eligible.
  */
 export const actorSelectorSchema = z.object({
-  pick: z.enum(['groupMember', 'leader', 'supervisor', 'boardMember', 'contact']),
+  pick: z.enum(['groupMember', 'leader', 'supervisor', 'boardMember', 'contact', 'accused']),
   roles: z.array(idSchema).optional(),
   minRelation: z.number().optional(),
   maxRelation: z.number().optional(),

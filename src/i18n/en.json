@@ -690,6 +690,30 @@
       "matchToday": "There is a match today: the picket has to be held another day.",
       "noClosure": "The sector is not closed.",
       "closureLate": "It is too late: the match is today and the decision has been made."
+    },
+    "media": {
+      "notMember": "You are not part of any group.",
+      "role": "Your role is not enough to speak on behalf of the group.",
+      "postPause": "The last message on the page is too recent: wait a few days before posting another.",
+      "topicPause": "The page covered this topic only recently: choose another one.",
+      "topicClosed": "There is nothing to say on this topic right now.",
+      "statementPause": "The last statement is too recent: nobody would read another one now.",
+      "noOccasion": "Nothing has happened that calls for a statement on this.",
+      "answered": "The group has already had its say on this.",
+      "clubPause": "The last statement about the club is too recent: it takes time before writing another.",
+      "noCrisis": "There is no communications crisis at the moment."
+    },
+    "law": {
+      "notMember": "You are not part of any group.",
+      "role": "Your role is not enough: lawyers, the legal fund and internal security are for others to handle.",
+      "noTrial": "This case is no longer open.",
+      "notWorse": "The defence is already in the hands of a lawyer at this level, or a better one.",
+      "tooLate": "There are too few days left: no lawyer will take on the file now.",
+      "noMoney": "There is not enough money.",
+      "checkOpen": "An internal check is already under way in the group.",
+      "suspectOpen": "There is already a name on the table: that has to be decided first.",
+      "checkPause": "The last check is too recent: another one now would only do damage.",
+      "feeding": "You are already controlling what one person gets to hear: a check now would ruin everything."
     }
   },
   "common": {
@@ -859,10 +883,9 @@
     "questore": {
       "title": "The questore",
       "severity": "Severity {value} (scale {min}-{max})",
-      "since": "Assessment updated on {date}"
+      "since": "Assessment updated on {date, day}"
     },
     "record": {
-      "title": "Record",
       "empty": "No record.",
       "date": "Date",
       "kind": "Measure",
@@ -876,10 +899,118 @@
     "members": {
       "title": "Members under watch",
       "empty": "No member with high attention or DASPO.",
-      "name": "Member",
       "heat": "Attention",
       "daspo": "DASPO",
-      "until": "until {date}"
+      "until": "until {date, day}"
+    }
+  },
+  "justiceUi": {
+    "tabs": "Sections of questura and justice",
+    "tab": {
+      "situation": "Situation",
+      "trials": "Trials",
+      "group": "Group"
+    },
+    "tabWaiting": "{waiting} to decide",
+    "you": "you",
+    "when": {
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "days": "in {days} days"
+    },
+    "charge": {
+      "stop": "report after a detention",
+      "arrest": "arrest",
+      "search": "illegal material found in a search"
+    },
+    "lawyer": {
+      "appointed": "court-appointed lawyer",
+      "trusted": "trusted lawyer",
+      "renowned": "well-known defence lawyer"
+    },
+    "outcome": {
+      "dismissed": "case dismissed",
+      "acquitted": "acquittal",
+      "fined": "fine",
+      "convicted": "conviction"
+    },
+    "outlook": {
+      "excellent": "Excellent outlook",
+      "good": "Good outlook",
+      "uncertain": "Uncertain outlook",
+      "bad": "Bad outlook",
+      "dire": "Very bad outlook"
+    },
+    "next": {
+      "investigation": "Investigation until {date, day}",
+      "hearing": "Hearing on {date, day}"
+    },
+    "pay": {
+      "free": "Nothing to pay",
+      "fund": "From the legal fund",
+      "own": "Out of your own pocket",
+      "treasury": "From the group fund",
+      "fundAndOwn": "{fund} from the legal fund, {rest} out of your own pocket",
+      "fundAndTreasury": "{fund} from the legal fund, {rest} from the group fund"
+    },
+    "home": {
+      "title": "Searches at home",
+      "keeper": "{name} keeps the material.",
+      "keeperYou": "You keep the material.",
+      "noKeeper": "Nobody keeps the material.",
+      "units": "Illegal items at home: {units}",
+      "clean": "Nothing illegal at home.",
+      "lastSearch": "Last search at your home: {date, day}",
+      "noSearch": "No searches at your home so far."
+    },
+    "trials": {
+      "title": "Open trials",
+      "none": "No open trials.",
+      "waiting": "to choose",
+      "lawyerOf": "The defence of {name}",
+      "until": "The lawyer can be changed up to {days} days before the date. Payment is immediate.",
+      "current": "Hired",
+      "notYours": "The head of legal affairs, the deputy leader and the group leader choose the lawyer.",
+      "confirmTitle": "Hire: {lawyer}",
+      "confirm": "For the defence of {name}. Cost: {cost}. {payment}. Payment is immediate and the money does not come back."
+    },
+    "closed": {
+      "title": "Closed trials",
+      "none": "No closed trials so far.",
+      "who": "Who",
+      "charge": "Reason",
+      "outcome": "Outcome",
+      "fine": "Fine",
+      "months": "DASPO months"
+    },
+    "record": "Your prior record",
+    "security": {
+      "title": "Leaks",
+      "suspicion": "Suspicion",
+      "level": {
+        "none": "None",
+        "some": "Some",
+        "strong": "Strong"
+      },
+      "meaning": {
+        "none": "Nothing, for now, suggests that anyone is talking to the questura.",
+        "some": "A few coincidences: the questura may be hearing things from one of ours. It is not proof.",
+        "strong": "Too many coincidences: one of ours is probably talking to the questura. It is not proof."
+      },
+      "fed": "{name} is told only what we want known, until {date, day}.",
+      "checkName": "Internal check",
+      "checkButton": "Start",
+      "checkHint": "An answer in {days} days, with no guarantees. Cohesion and morale drop at once.",
+      "checkOn": "Internal check in progress",
+      "checkDue": "Answer on {date, day}",
+      "confirm": "Everyone gets questioned, and the group feels it: cohesion and morale drop at once. The answer comes in {days} days and may lead to nothing, or to the wrong name."
+    },
+    "fund": {
+      "title": "Legal fund",
+      "legal": "Available",
+      "treasury": "Group fund",
+      "move": "Move from the group fund to the legal fund:",
+      "moveSum": "Move {amount} to the legal fund"
     }
   },
   "inventory": {
@@ -894,7 +1025,7 @@
     },
     "totals": "Legal material: {legal} · illegal: {illegal}",
     "searchInfo": "Group attention {heat}/100: searches can happen above {threshold}.",
-    "lastSearch": "last search on {date}",
+    "lastSearch": "last search on {date, day}",
     "noAccess": "Only someone with a role in the group can move or throw away the material.",
     "empty": "The store is empty.",
     "column": {
@@ -950,7 +1081,7 @@
     "curva": "Curva",
     "fanbases": "Fanbases",
     "society": "Club affairs",
-    "news": "News",
+    "news": "Media",
     "matchplan": "Match plan"
   },
   "start": {
@@ -3377,24 +3508,36 @@
       },
       "outcome": {
         "coopOk": {
-          "title": "Nothing relevant",
-          "body": "The officers open, look, close. After an hour they leave with a few notes and without seizures."
+          "title": "Nothing to take away",
+          "body": "The officers open, look, close. After an hour they leave with a report saying they found nothing."
         },
         "coopBad": {
           "title": "Material seized",
-          "body": "An officer opens a drawer you had forgotten. He leaves with a bag and a report. At the hub they will know by evening."
+          "body": "What you were keeping at home for the group was at the back of the wardrobe, and it took them ten minutes. They carry it out in bags, one piece at a time, and have you sign the list. There will be a case."
         },
         "lawyer": {
           "title": "The lawyer on the phone",
-          "body": "With the lawyer on the line the officers become more formal. The search is shorter and the report is briefer."
+          "body": "With the lawyer on the line the officers become more formal. The search is shorter and ends without seizures."
+        },
+        "lawyerBad": {
+          "title": "The lawyer is not enough",
+          "body": "With the lawyer on the line they do everything by the book, and by the book they find the group's material. Some rooms they barely look at. The seizure report is still enough to open a case."
         },
         "refuseOk": {
           "title": "The warrant is in order",
-          "body": "You ask to read every page calmly. The officers do not flinch: you have gained nothing, but not made it worse."
+          "body": "You ask to read every page calmly, and the officers wait. Then they search in a hurry and find nothing. You have not gained much, but you kept your head up."
+        },
+        "refuseOkFound": {
+          "title": "Less than there was",
+          "body": "You read the warrant line by line, and the officers lose time and patience. They search in a hurry, but some of the group's material turns up all the same. They take it away, and your name ends up in a file."
         },
         "refuseBad": {
           "title": "Tension in the corridor",
-          "body": "The tone rises, an officer pins you against the wall. The report also notes the resistance, and at home the air turns heavy."
+          "body": "The tone rises, an officer pins you against the wall. They find nothing, but the report also notes the resistance, and at home the air turns heavy."
+        },
+        "refuseBadFound": {
+          "title": "All on the record",
+          "body": "The tone rises, and from then on they look everywhere. The group's material ends up on the corridor floor, counted in front of the neighbours. The report covers both the seizure and the way you received them."
         }
       }
     },
@@ -7970,6 +8113,359 @@
           "body": "The shields advance slowly, and you end up on the opposite pavement all the same. First, though, they take the names of the front row. Yours is the first."
         }
       }
+    },
+    "media-journalist-call": {
+      "title": "A call from the newsroom",
+      "body": {
+        "v1": "Unknown number, polite voice: a piece on {group}, due out in a few days, and your name at the top of the notes. \"I would rather hear from you before I write about you.\"",
+        "v2": "The newsroom asks for ten minutes. They want to know how {group} works, who decides, what you think of the city. The piece will run anyway, they point out, with or without you."
+      },
+      "choice": {
+        "talk": "Agree to the interview",
+        "written": "Reply only in writing",
+        "decline": "The group has no comment to make"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Words left whole",
+          "body": "The piece comes out and your sentences are all there, in the right order. Outside the curva {group} looks better than usual. Inside, some ask since when you talk to journalists."
+        },
+        "talkBad": {
+          "title": "The sentence in the headline",
+          "body": "Out of ten minutes they kept ten seconds, the worst ones. The sentence is yours, the meaning is not. In {group} they repeat it to you all week."
+        },
+        "writtenOk": {
+          "title": "Three lines out of three",
+          "body": "The written reply from {group} is published as it was. It does not change much, but nobody can claim to have misunderstood it. The interview, they let you know, will go to someone else."
+        },
+        "writtenBad": {
+          "title": "One line out of three",
+          "body": "One line is left of the reply, at the bottom, after other people's words. \"{group} chose not to meet us\", the article explains."
+        },
+        "decline": {
+          "title": "No comment",
+          "body": "You say thank you and hang up. The piece comes out all the same, and the ones talking about {group} are those who no longer go to the curva. In the group, though, many say you did the right thing."
+        }
+      }
+    },
+    "media-leaked-chat": {
+      "title": "The chat has leaked",
+      "body": {
+        "v1": "A screenshot of the {group} chat is on the phones of people who should not have it. Jokes, names, a couple of heavy remarks about the club. The image comes from the phone of {suspect}, or so it seems.",
+        "v2": "A friend who has nothing to do with the curva sends it to you: \"Is this you lot?\" It is the {group} chat, from the other night. In the group one name is already being mentioned, that of {suspect}, and everyone is waiting to see who speaks first."
+      },
+      "choice": {
+        "own": "Suggest owning up at once",
+        "wait": "Say nothing, it will pass",
+        "hunt": "Confront {suspect} in front of everyone"
+      },
+      "outcome": {
+        "own": {
+          "title": "Said before anyone else could",
+          "body": "Two lines: the chat is real, the tone was wrong. The matter stops there. In {group} some think that apologising was too much, and they say so to you."
+        },
+        "waitOk": {
+          "title": "It passed",
+          "body": "Three days of jokes, then another screenshot, someone else's. In {group} the chat has a new name and far fewer messages."
+        },
+        "waitBad": {
+          "title": "It did not pass",
+          "body": "While {group} kept silent, everyone else talked. The screenshot led to articles, the articles to demands for an explanation. Now you have to answer, and it costs more."
+        },
+        "huntOk": {
+          "title": "A silent room",
+          "body": "{suspect} admits to having sent the image to one person only, the wrong one. It ends among yourselves, without shouting. From tonight, though, there is little left to say between the two of you."
+        },
+        "huntBad": {
+          "title": "The wrong name, perhaps",
+          "body": "{suspect} denies it, and someone records this argument too. The next day that one is going round as well. {group} now has two problems, and one person who feels accused for nothing."
+        }
+      }
+    },
+    "media-fake-page": {
+      "title": "A page with your name",
+      "body": {
+        "v1": "Same name, same picture, one letter changed: someone has opened a second page of {group}. It posts sentences you never wrote, and people are replying to insult you.",
+        "v2": "You find out from a member who asks you whether that scarf sale is genuine. It is not. The fake page of {group} already has a few hundred followers, and many of them are yours."
+      },
+      "choice": {
+        "report": "Report it and wait",
+        "expose": "Expose it on your own page",
+        "buy": "Offer 150 euro to whoever runs it"
+      },
+      "outcome": {
+        "report": {
+          "title": "Report received",
+          "body": "The automatic reply comes at once, the real one weeks later. When the fake page disappears, part of the followers of {group} have disappeared with it."
+        },
+        "exposeOk": {
+          "title": "Two pictures side by side",
+          "body": "You put the two pages side by side and let the differences speak. It takes a few hours. Those following the fake one move to the real one, and {group} gains in credibility."
+        },
+        "exposeBad": {
+          "title": "Free advertising",
+          "body": "The warning sends even people who did not know it to the fake page. For two days nobody can tell which is the real one, and {group} comes across as arguing with itself."
+        },
+        "buyOk": {
+          "title": "One more page",
+          "body": "On the other side there is a kid, who counts the money and hands over the password. The followers move over to {group}. Something is missing from the treasury, and the treasurer wants to know what to write in the books."
+        },
+        "buyBad": {
+          "title": "Money and silence",
+          "body": "The 150 euros go, the fake page stays. The next day it publishes your offer, word for word. {group} has paid to be laughed at."
+        }
+      }
+    },
+    "media-hub-crew": {
+      "title": "Cameras at the door",
+      "body": {
+        "v1": "A camera crew is waiting outside the door: they would like to shoot some footage of {group}, just the atmosphere. {chair} is not here yet, and those present are looking at you.",
+        "v2": "\"Five minutes, just the walls and the photos.\" The tripod is already open on the pavement. Inside there are the lads from {group} and material that not everyone should see. {chair} is not answering the phone."
+      },
+      "choice": {
+        "welcome": "Let them in and show them round",
+        "limits": "Only the walls, no faces",
+        "refuse": "Close the door"
+      },
+      "outcome": {
+        "welcomeOk": {
+          "title": "A report worth watching",
+          "body": "You show the old photos and tell them where the broken drum on the wall comes from. Almost all of it goes on air. {group} looks like what it is. {chair} would have liked to know beforehand."
+        },
+        "welcomeBad": {
+          "title": "The wrong shot",
+          "body": "They filmed half a minute of photos and four of boxes, covered faces and curt answers. With the right music underneath, {group} looks like a matter for the police. {chair} calls you as soon as the report ends."
+        },
+        "limits": {
+          "title": "Walls and a voice",
+          "body": "The report is short: photographs, scarves, a voice without a face. {group} loses nothing by it. The newsroom was hoping for more, and in the group some would have said no and left it there."
+        },
+        "refuse": {
+          "title": "A door on television",
+          "body": "What goes on air is the door closing, twice, the second time in slow motion. Outside they will say that {group} has something to hide. Inside they buy you a drink."
+        }
+      }
+    },
+    "media-old-post": {
+      "title": "Your words, from years ago",
+      "body": {
+        "v1": "You had written it years ago, after a defeat: more chatter than voices in the curva, and the rest was worse. Someone has dug it up, and now the name of {group} is underneath it.",
+        "v2": "An old message of yours resurfaces, with the name and photo you had back then. You described the {club} curva as people putting on a show. In {group} they are reading it right now."
+      },
+      "choice": {
+        "own": "Admit you wrote it",
+        "defend": "Stand by what you thought",
+        "delete": "Delete it and say nothing"
+      },
+      "outcome": {
+        "own": {
+          "title": "People grow up",
+          "body": "You say it at the meeting, straight out: it was yours, and today you would not write it. In {group} a few jokes will follow you around for a while, but it ends there."
+        },
+        "defendOk": {
+          "title": "Maybe you had a point",
+          "body": "You explain what the curva was like that year, and the oldest ones nod in spite of themselves. In {group} some respect you more. Outside only the sentence remains, without the explanation."
+        },
+        "defendBad": {
+          "title": "Worse than the message",
+          "body": "The more you explain, the more the message sounds like yesterday's. The argument ends up online next to the original. In {group} few people say hello to you for a few days."
+        },
+        "deleteOk": {
+          "title": "Gone",
+          "body": "The message is no longer there, and those who were meant to see it have seen it. In {group} nobody mentions it to you openly. You would have preferred it the other way round."
+        },
+        "deleteBad": {
+          "title": "Deleted too late",
+          "body": "They had already made a copy. Now the message is going round, next to the proof that you made it disappear. In {group} the second thing weighs more than the first."
+        }
+      }
+    },
+    "media-shop-ad": {
+      "title": "An offer for the page",
+      "body": {
+        "v1": "A sports shop in the neighbourhood offers 200 euros for a message on the page of {group}. \"With all the people who read you, it costs you nothing.\"",
+        "v2": "A shop owner has done the sums: the followers of {group} are worth something to him. Two hundred euros, a photo of the window and two lines written by him. He is waiting for an answer."
+      },
+      "choice": {
+        "accept": "Take the 200 euros",
+        "terms": "Negotiate: less money, your own words",
+        "refuse": "The page is not for sale"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Advertising space",
+          "body": "The money goes into the treasury, the shop window goes onto the page. Below it, the first comment asks how much a chant costs. {group} loses some followers and a little face."
+        },
+        "termsOk": {
+          "title": "Two lines of your own",
+          "body": "One line about the shop, written the way you talk, and 120 euros in the treasury. Few people on the page of {group} notice, and those few are not pleased."
+        },
+        "termsBad": {
+          "title": "A deal gone up in smoke",
+          "body": "At the third message the owner gets tired and tells people how much you were asking for. No money, and {group} is known for having thought about it."
+        },
+        "refuse": {
+          "title": "A short reply",
+          "body": "You say thank you and turn it down. The owner shrugs and calls someone else. Almost everyone in {group} approves, except whoever has to balance the books."
+        }
+      }
+    },
+    "law-suspect-strong": {
+      "title": "A name: {suspect}",
+      "body": {
+        "v1": "The check stops at {suspect}. Almost every time the questura got there before you, {suspect} had heard the plan too. Add a phone switched off on the wrong evenings, and someone who claims a sighting near the questura. There is no proof. There are plenty of clues.",
+        "v2": "There are six dates on the sheet, and on five of them {suspect} knew. Two different explanations were given for the same evening. There may be a reason that has nothing to do with this, but whoever ran the check did not find it. Now you have to decide.",
+        "v3": "\"I am not telling you it is so. I am telling you everything points there.\" The name is {suspect}: small meetings, news that got out the next day, absences never explained. Nobody has seen anything with their own eyes."
+      },
+      "choice": {
+        "expel": "{suspect} has to leave the group",
+        "confront": "Talk face to face",
+        "feed": "Let {suspect} hear only what you want",
+        "drop": "Let it go"
+      }
+    },
+    "law-suspect-weak": {
+      "title": "A name, perhaps: {suspect}",
+      "body": {
+        "v1": "The check produces a name, offered without conviction: {suspect}. A couple of dates that match, one evening that never gets talked about. By the same measure you could suspect ten others.",
+        "v2": "Someone claims to have seen {suspect} near the questura, one afternoon, from a distance. That is almost all there is. The rest is impressions, and there are people in the group who have had it in for {suspect} for a long time.",
+        "v3": "\"If I really have to give a name, I would say {suspect}.\" The reason is a phone that is often off and a few questions too many on away trips. It is not much, and the person telling you knows it."
+      },
+      "choice": {
+        "expel": "{suspect} has to leave the group",
+        "confront": "Talk face to face",
+        "feed": "Let {suspect} hear only what you want",
+        "drop": "Let it go"
+      }
+    },
+    "law-lawyer-advice": {
+      "title": "Before the hearing",
+      "body": {
+        "v1": "The lawyer has your folder open on the desk and a list of things to do before the hearing. \"The judge will see you for ten minutes. Let us decide now what that will look like.\"",
+        "v2": "\"So far I have done the work. Now it is your turn too.\" The hearing is close, and the lawyer wants to know how much time and money you can put into it."
+      },
+      "choice": {
+        "prepare": "Spend a few afternoons preparing with the lawyer",
+        "expert": "Pay for your own expert report (120 €)",
+        "witnesses": "Look yourself for people who can back your version",
+        "improvise": "Turn up and say how it went"
+      },
+      "outcome": {
+        "prepare": {
+          "title": "Three afternoons at the office",
+          "body": "You go over every step until the answers get short. The lawyer seems calmer now. Those hours were taken from everything else, and someone points it out."
+        },
+        "expert": {
+          "title": "Four pages",
+          "body": "The expert spends two days on the prosecution papers and writes a report. It does not clear you, but it takes a couple of certainties away from the prosecution."
+        },
+        "witnessesOk": {
+          "title": "Two people willing to talk",
+          "body": "You made some calls and two people said yes. They tell the same story in different words, which is exactly what the lawyer needed."
+        },
+        "witnessesBad": {
+          "title": "Better not to ask",
+          "body": "Those who were there do not remember, or would rather not. News of your calls has also reached the people handling the case, and the lawyer did not take it well."
+        },
+        "improvise": {
+          "title": "Without a script",
+          "body": "The lawyer closes the folder and shakes your hand a little longer than usual. For a few days you manage to think about something else."
+        }
+      }
+    },
+    "law-questura-offer": {
+      "title": "A helping hand, they say",
+      "body": {
+        "v1": "The official walks you to the stairs, alone. \"I am the one who reads your file. If we had a word now and then, I would read it differently.\" He does not mention the group. He does not need to.",
+        "v2": "He buys you a coffee from the machine and makes small talk. Then he says that judges like to know when a person cooperates, and that nobody else would find out. He leaves a number written in pen and waits to see if you pick it up."
+      },
+      "choice": {
+        "refuse": "You have nothing to say",
+        "listen": "Hear what he wants, promise nothing",
+        "accept": "Accept"
+      },
+      "outcome": {
+        "refuse": {
+          "title": "As you prefer",
+          "body": "He nods, as if he had expected it. \"The file goes ahead either way.\" On the stairs you work out what you are risking, and it looks no better than before."
+        },
+        "listenOk": {
+          "title": "Many words, no names",
+          "body": "You let him talk and learn what they have: less than they claim. You give nothing away. The lawyer will know what to do with it."
+        },
+        "listenBad": {
+          "title": "One sentence too many",
+          "body": "You only wanted to listen. But you gave one answer, then another to correct the first. You named nobody, or so you think. You spend the way home going back over the conversation."
+        },
+        "accept": {
+          "title": "All right",
+          "body": "You start with things they already know. Then one they did not. Your file will get lighter, and nobody will ask you why. At the clubhouse that evening you sit in your usual place, and they have kept you a beer as always."
+        },
+        "found": {
+          "title": "Someone has worked it out",
+          "body": "A leak, a time that does not add up, and your name starts going round in low voices. When you walk into the clubhouse the conversation changes. Nobody has said it to your face yet."
+        }
+      }
+    },
+    "law-collection": {
+      "title": "A collection for {accused}",
+      "body": {
+        "v1": "On the clubhouse counter there is a shoebox with a slot in the lid. On top, in marker pen, the name of {accused}. The case is expensive, and the legal fund cannot cover it alone.",
+        "v2": "{accused} has not asked anyone for anything. {leader} did the asking instead, in a few words: \"Whoever can, put something in.\" The money goes to the legal fund, and the lawyer wants an advance."
+      },
+      "choice": {
+        "give": "Put in your share (40 €)",
+        "organize": "Organise an evening to raise money",
+        "skip": "Stay out of it this time"
+      },
+      "outcome": {
+        "give": {
+          "title": "Forty euros",
+          "body": "You put it in without mentioning it. {accused} finds out anyway, and greets you differently the next time."
+        },
+        "organizeOk": {
+          "title": "A full room",
+          "body": "A simple dinner, two long tables, the box going round after coffee. More than you hoped for goes into the legal fund. {accused} tries to thank everyone and gives up halfway through."
+        },
+        "organizeBad": {
+          "title": "Half the chairs empty",
+          "body": "The wrong evening, and the notice went out late. After expenses there is little left, and part of it came from you. {accused} thanks you all the same."
+        },
+        "skip": {
+          "title": "Any old excuse",
+          "body": "You say you cannot manage it this month. It may be true. {accused} makes no comment, but whoever was keeping the list has noticed."
+        }
+      }
+    },
+    "law-witness": {
+      "title": "A witness for {accused}",
+      "body": {
+        "v1": "The defence of {accused} is looking for someone to say what happened that day. You were there. Testifying may help, but it also means putting your name and your face in those papers.",
+        "v2": "{accused} asks you while looking somewhere else: \"You saw everything. If you feel up to it.\" The lawyer says you only have to tell what you remember. What the people listening will think of you, he does not say."
+      },
+      "choice": {
+        "testify": "Go and testify",
+        "statement": "Leave a written statement with the lawyer",
+        "decline": "You do not feel up to it"
+      },
+      "outcome": {
+        "testifyOk": {
+          "title": "Believed",
+          "body": "You say what you saw, in the order you saw it. You answer the third question from the prosecution the same way as the first. {accused} breathes again."
+        },
+        "testifyBad": {
+          "title": "A contradiction",
+          "body": "You get the time wrong, correct yourself, get it wrong again. The prosecution asks nothing more, and that is not a good sign. {accused} knows you tried."
+        },
+        "statement": {
+          "title": "One signed page",
+          "body": "You write down what you remember and sign at the bottom. It is worth less than a person in court, the lawyer explains, but it is worth something."
+        },
+        "decline": {
+          "title": "Without you",
+          "body": "{accused} claims to understand. They will look for someone else, and perhaps find them. For a while the two of you will not talk about it much."
+        }
+      }
     }
   },
   "newGame": {
@@ -8027,7 +8523,7 @@
     "fitness": "Physical condition",
     "availability": "Availability",
     "injury": "Injury",
-    "injuredUntil": "Until {date}",
+    "injuredUntil": "Until {date, day}",
     "fit": "None",
     "job": "Work and money",
     "occupation": "Occupation",
@@ -8047,7 +8543,7 @@
     "children": "Children",
     "legal": "Legal status",
     "daspo": "DASPO",
-    "daspoUntil": "Until {date}",
+    "daspoUntil": "Until {date, day}",
     "none": "None",
     "heat": "Law enforcement attention",
     "cases": "Proceedings",
@@ -8193,7 +8689,7 @@
     "upcomingMatches": "Upcoming matches",
     "openTasks": "Open tasks",
     "noTasks": "No open tasks.",
-    "due": "by {date}",
+    "due": "by {date, day}",
     "latestNews": "Latest news",
     "allNews": "All news",
     "personalMoney": "Personal money: {amount}"
@@ -8207,7 +8703,7 @@
     "autoResolved": "You did not decide in time. Outcome: {choice}",
     "resolved": "You chose: {choice}",
     "resolvedNoChoice": "Decision closed.",
-    "expires": "Decide by {date}",
+    "expires": "Decide by {date, day}",
     "unavailable": "Not available",
     "taskOutcome": {
       "success": "Task done.",
@@ -8217,7 +8713,7 @@
     },
     "taskClosed": "Task closed.",
     "assignedBy": "Assigned by {name}",
-    "dueOn": "Due {date}",
+    "dueOn": "Due {date, day}",
     "approachChosen": "You chose: {approach}",
     "successChance": "Chance of success: {chance}",
     "cost": "cost {cost}",
@@ -8226,7 +8722,6 @@
     "applied": "Application sent: $t(role.{roleId}.name). The answer comes within a few days."
   },
   "newsScreen": {
-    "title": "News",
     "empty": "No news.",
     "scope": {
       "local": "Local",
@@ -8297,7 +8792,7 @@
     "proposal": {
       "from": "{name} proposes you as $t(role.{roleId}.name).",
       "anonymous": "People are talking about you as $t(role.{roleId}.name).",
-      "expires": "Expires on {date}",
+      "expires": "Expires on {date, day}",
       "accept": "Accept",
       "decline": "Decline"
     },
@@ -10103,7 +10598,7 @@
         "v2": "{club} win on the road: an away day to remember"
       },
       "body": {
-        "v1": "{club} take the {opponent} ground. Hundreds of fans who travelled from {city} were in the away end, writes Il Corriere della Provincia.",
+        "v1": "{club} take the {opponent} ground. Hundreds of fans who travelled from {city} were in the away end, writes Il Corriere della Piazza.",
         "v2": "A win worth three points and a journey home sung all the way. The visitors were escorted back to the coaches without problems."
       }
     },
@@ -11202,6 +11697,224 @@
           "v3": "A written understanding between {club} and {group}, handled by the office in charge of supporter relations. The first incident in the curva will show what it is worth."
         }
       }
+    },
+    "media": {
+      "statement-open": {
+        "title": {
+          "v1": "{group} opens to dialogue",
+          "v2": "{club} curva, a calm tone in the statement",
+          "v3": "\"Ready to talk\": the note from {group}"
+        },
+        "body": {
+          "v1": "A statement without raised voices. {group} acknowledges that the problem exists and says it is open to discussion. Now it is up to the others to reply.",
+          "v2": "A few lines, no accusations. From the {club} curva comes a tone that not everyone in the city expected, and that some neighbouring groups may not like.",
+          "v3": "{group} chooses the path of discussion. The text speaks of listening and responsibility, two words that rarely appear in statements from a curva."
+        }
+      },
+      "statement-firm": {
+        "title": {
+          "v1": "{group} holds its position",
+          "v2": "{club} curva, a statement that concedes nothing",
+          "v3": "Where {group} stands, in black and white"
+        },
+        "body": {
+          "v1": "No break and no step back. {group} puts its reasons in writing and asks to be judged on the facts.",
+          "v2": "The note released by {group} is terse: it defends the role of the curva and sends the criticism back to where it came from. The door stays open, but only just.",
+          "v3": "Those hoping for a climbdown will be disappointed, those fearing a rupture can wait. The {club} curva defends its line without raising its tone."
+        }
+      },
+      "statement-hard": {
+        "title": {
+          "v1": "{group} shuts the door",
+          "v2": "{club} curva, a very harsh statement",
+          "v3": "Head-on: the note from {group}"
+        },
+        "body": {
+          "v1": "The text released by {group} leaves no room: no concessions, no openings. The curva will have liked it. Outside, far less.",
+          "v2": "Heavy tones in the statement signed by {group}. Those working to lower the tension around {club} will have to start again.",
+          "v3": "{group} speaks to its own and turns its back on everyone else, the press included. The statement takes a minute to read, and will be discussed for days."
+        }
+      },
+      "crisis": {
+        "title": {
+          "v1": "Storm over {group}",
+          "v2": "{club} curva, words that cause a stir",
+          "v3": "The {group} affair spreads from phone to phone"
+        },
+        "body": {
+          "v1": "Words attributed to {group} have been going round for hours, and the comments show no sign of stopping. For now, no explanation from those concerned.",
+          "v2": "It could have gone unnoticed. Instead the whole city is talking about it, and {group} finds itself having to answer for every word.",
+          "v3": "Images, comments, people keeping their distance: a controversy has broken out around the {club} curva. The club watches and says nothing."
+        }
+      },
+      "crisis-over": {
+        "title": {
+          "v1": "The {group} affair dies down",
+          "v2": "{club} curva, the controversy deflates",
+          "v3": "{group} out of the storm"
+        },
+        "body": {
+          "v1": "The controversy around {group} ends like most of them do: something else came along to talk about. Some of the damage remains.",
+          "v2": "After days of comments, calm returns to the {club} curva. Nobody at the club will miss the episode.",
+          "v3": "Few people still talk about the affair. {group} goes back to thinking about the team, having learned how fast a sentence can travel."
+        }
+      },
+      "viral": {
+        "title": {
+          "v1": "The message from {group} travels beyond the curva",
+          "v2": "A page from the {club} curva wins over the internet",
+          "v3": "{group}, a few lines and thousands of shares"
+        },
+        "body": {
+          "v1": "A few lines written on the page of a curva, and even fans of other teams are sharing them. {group} has added nothing else.",
+          "v2": "No campaign, no agency: it was the fans who spread the message from {group}. Even people who have never set foot in a curva have read it.",
+          "v3": "People like it because it sounds written by a person and not by an office. The message from {group} is on phones across half of Italy, and the {club} name travels with it."
+        }
+      },
+      "milestone": {
+        "title": {
+          "v1": "{group} reaches {count, number} followers",
+          "v2": "{count, number} people follow a page from the {club} curva",
+          "v3": "{count, number} followers for {group}"
+        },
+        "body": {
+          "v1": "{count, number} people now follow the page of {group}. Not all of them go to the curva, and the group knows it well.",
+          "v2": "{count, number} followers, with no advertising and no staff behind it. For {group} it is a new audience, one that reads everything and forgives little.",
+          "v3": "Among the {count, number} followers of {group} there are members, onlookers, people who follow {club} from far away and a few rivals keeping an eye on things."
+        }
+      },
+      "portrait": {
+        "title": {
+          "v1": "Portrait of a curva: {group}",
+          "v2": "{group}, away from the ninety minutes"
+        },
+        "body": {
+          "v1": "A long feature on {group}: those who paint, those who organise the trips, those who keep the accounts in a notebook. No heroes and no monsters, the author warns.",
+          "v2": "It starts on an ordinary evening, amid glue, cloth and arguments about {club}. What emerges is a group less closed than it is usually described."
+        }
+      },
+      "inquiry": {
+        "title": {
+          "v1": "Investigation into the {club} curva",
+          "v2": "Who runs the curva: the investigation into {group}"
+        },
+        "body": {
+          "v1": "Many anonymous voices and a thesis already clear from the headline: there are said to be too many unanswered questions around {group}. The group declined to speak.",
+          "v2": "It talks of hierarchies, money and an atmosphere that allegedly drove away part of the {club} crowd. There is little proof and a great deal of \"allegedly\"."
+        }
+      },
+      "reach": {
+        "title": {
+          "v1": "{group} and a page that sets the example",
+          "v2": "The {club} curva gets more of a hearing than the offices"
+        },
+        "body": {
+          "v1": "For its size {group} has an outsized following. The secret, say those who know about these things, is that it writes the way it talks.",
+          "v2": "When {group} publishes something, the city knows before evening. In the {club} offices some have started reading closely."
+        }
+      },
+      "quiet-page": {
+        "title": {
+          "v1": "The {club} curva says little online",
+          "v2": "{group}, a voice barely heard online"
+        },
+        "body": {
+          "v1": "Few followers and few reactions: the page of {group} does not keep up with other curvas. Some see it as a limit, others as a choice.",
+          "v2": "{group} is known on the terracing far more than on the phone. The youngest, who start from the phone, often end up elsewhere."
+        }
+      },
+      "letters": {
+        "title": {
+          "v1": "Letters: \"My seat next to the curva\"",
+          "v2": "Fans' letters: between the curva and the main stand"
+        },
+        "body": {
+          "v1": "\"I have been in the main stand for twenty years, and without those chants I would come half as often.\" A reader writes about the {club} curva. A local resident replies, tired of the drums.",
+          "v2": "A mother thanks the lads from the curva who helped her son find her outside the stadium. A pensioner asks why nobody can park outside his house any more when {club} play."
+        }
+      },
+      "anti-curva-column": {
+        "title": {
+          "v1": "Comment: a curva that does not represent us",
+          "v2": "Comment: who is afraid to say no to {group}"
+        },
+        "body": {
+          "v1": "\"The stadium belongs to everyone, not to those who shout loudest.\" So begins the comment piece on the {club} curva. The club, according to its author, has turned a blind eye too many times.",
+          "v2": "No beating about the bush: {group} demands respect and gives little of it. A long list of examples follows, and not one phone call to those concerned."
+        }
+      }
+    },
+    "law": {
+      "investigation": {
+        "title": {
+          "v1": "{club} curva, a fan under investigation",
+          "v2": "Case opened against a member of {group}"
+        },
+        "body": {
+          "v1": "A case has been opened against a {club} fan close to {group}. The investigation will take several weeks. Only then will it be clear whether there is to be a trial.",
+          "v2": "After the arrest, the investigation into a member of {group} begins. The name has not been released. No comment from the curva."
+        }
+      },
+      "cleared": {
+        "title": {
+          "v1": "{club} fan cleared",
+          "v2": "Charges against a member of {group} collapse"
+        },
+        "body": {
+          "v1": "The case against a {club} fan closes without consequences. The charges did not hold up. When it began, the story was given bigger headlines than this one.",
+          "v2": "No responsibility for the member of {group} who came under accusation in recent months. The defence speaks of a case that should never have started."
+        }
+      },
+      "sentence": {
+        "title": {
+          "v1": "{club} fan convicted",
+          "v2": "The verdict is in for a member of {group}"
+        },
+        "body": {
+          "v1": "The judge has found a {club} fan linked to {group} responsible. The defence will read the reasoning before deciding on its next step.",
+          "v2": "The trial of a member of {group} has ended in a conviction. In the courtroom there were plenty of faces from the curva, silent to the end."
+        }
+      },
+      "home-searches": {
+        "title": {
+          "v1": "Searches among {club} fans",
+          "v2": "Banned material seized from members of {group}"
+        },
+        "body": {
+          "v1": "Officers arrived in the early hours and left with banned material. The targets were people close to {group}. Proceedings are expected.",
+          "v2": "Checks and seizures around the {club} curva. The questura speaks of material that would never have been allowed into the stadium, and does not rule out further enquiries."
+        }
+      },
+      "informer": {
+        "title": {
+          "v1": "{group} throws out one of its own: \"Talking to the questura\"",
+          "v2": "An informer in the curva? Expulsion in {group}"
+        },
+        "body": {
+          "v1": "{group} has shown one of its members the door, accused of passing information to the questura. The questura neither confirms nor denies it.",
+          "v2": "Suspicions, questions, and finally expulsion. In the {club} curva a fan has been named as an informer by the very group they belonged to. The questura has no comment."
+        }
+      },
+      "courtroom-column": {
+        "title": {
+          "v1": "A morning in court with the fans",
+          "v2": "Stadium offences, the queue outside the courtroom"
+        },
+        "body": {
+          "v1": "Scarves in pockets, borrowed jackets, one lawyer for every three people. Hearings over stadium incidents last a few minutes and take months to prepare. Our account of an ordinary morning.",
+          "v2": "Some stand to lose their job, others only the curva. In the corridors of the court fans recognise each other without needing the colours, and rivals sometimes end up sharing a bench."
+        }
+      },
+      "lawyers-appeal": {
+        "title": {
+          "v1": "\"It takes too long\": fans' lawyers write to the judges",
+          "v2": "Stadium trials, the appeal from the defence lawyers"
+        },
+        "body": {
+          "v1": "A group of lawyers defending fans from several cities is asking for definite timescales. Those who are acquitted, they argue, have often already served the whole ban.",
+          "v2": "Files at a standstill, postponed dates, clients who meanwhile stay out of the stadiums. The lawyers are asking for a meeting. The courts reply that they are short of staff."
+        }
+      }
     }
   },
   "faction": {
@@ -12189,6 +12902,544 @@
           "v2": "No curva against {opponent}. The radio on in the kitchen, other people's chants in the background."
         }
       }
+    }
+  },
+  "social": {
+    "post": {
+      "nextHome": {
+        "sober": {
+          "v1": "At home against {opponent}. See you in the curva, scarf round your neck and voice ready.",
+          "v2": "The next one is at home against {opponent}. If you want to help with the material, tell the lads from the group."
+        },
+        "proud": {
+          "v1": "{opponent} come to visit and this is our home. The {club} curva has never needed an invitation.",
+          "v2": "Our home, our people, our colours. Against {opponent}, {group} will be in its place, as always."
+        },
+        "sharp": {
+          "v1": "{opponent} are coming to us. Here we sing even when there is nothing to celebrate: visitors are advised to take notes.",
+          "v2": "Whoever comes to the curva against {opponent} comes to sing. For sitting down and filming there is the main stand, and there is usually room."
+        }
+      },
+      "nextAway": {
+        "sober": {
+          "v1": "We are off to the {opponent} ground. If you want to travel, tell the lads from the group in good time.",
+          "v2": "The next one is away to {opponent}. We leave together and we come back together, as always."
+        },
+        "proud": {
+          "v1": "Away from home a voice weighs more. Against {opponent} the away end will wear our colours.",
+          "v2": "We never picked only the easy trips. At the {opponent} ground {group} follows {club}, as it always has."
+        },
+        "sharp": {
+          "v1": "We go to {opponent} to be heard. If it is too quiet in those parts, this time we will be the ones to break the silence.",
+          "v2": "Everyone is a fan when the match is round the corner. At the {opponent} ground we will see who still is away from home."
+        }
+      },
+      "win": {
+        "sober": {
+          "v1": "A win against {opponent}. Thanks to those who gave the team their voice. From tomorrow, we think about the next one.",
+          "v2": "The win came against {opponent}. Good, and our minds are already on the next one."
+        },
+        "proud": {
+          "v1": "The shirt won against {opponent}, and we won with it. Those who wear this scarf all year round know what that means.",
+          "v2": "The win against {opponent} belongs to those who were there when there was nothing to win. {group} is still here, in the same place."
+        },
+        "sharp": {
+          "v1": "After the win against {opponent} everyone is a fan again. Welcome back. We never left.",
+          "v2": "Somebody had done the sums before the match against {opponent}. The calculator can go back in the drawer: {club} won."
+        }
+      },
+      "noWin": {
+        "sober": {
+          "v1": "It did not go the way we wanted against {opponent}. We turn the page and stay close to the team.",
+          "v2": "No win against {opponent}. It hurts, but we go on: next time we will need everyone's voice."
+        },
+        "proud": {
+          "v1": "It was not enough against {opponent}. The scarf stays on: nobody supports this shirt by the scoreline.",
+          "v2": "Results pass, the curva stays. After the match against {opponent} too, {group} is behind the team."
+        },
+        "sharp": {
+          "v1": "There was little to see against {opponent}, and we do not mean the stands. Whoever takes the pitch in this shirt should think about it before the next one.",
+          "v2": "Not winning against {opponent} can happen. Getting used to it cannot. Somebody on the pitch has already started, nobody in the curva has."
+        }
+      },
+      "rivals": {
+        "sober": {
+          "v1": "The one against {opponent} is not a match like the others, and everyone knows it. Whoever comes with us should think about singing, from start to finish.",
+          "v2": "The match against {opponent} is getting closer. A rivalry is honoured with your voice: let us be ready."
+        },
+        "proud": {
+          "v1": "Some matches are worth waiting for all year. {club} will have its people behind it, and against {opponent} its people never fail to show up.",
+          "v2": "Our fathers told us about it and we will tell our children. We face {opponent} with our heads high, wearing our colours."
+        },
+        "sharp": {
+          "v1": "Over there they talk about us all year round. We understand: when you support {opponent} you soon run out of other things to say.",
+          "v2": "The {opponent} fans have already started talking. A good sign: they usually stop at kick-off."
+        }
+      },
+      "community": {
+        "sober": {
+          "v1": "{group} is always looking for people willing to help, and not only on match day. To get to know us, just come and talk to us.",
+          "v2": "A group lives during the week too: meetings, material to put in order, members to listen to. Thanks to those who give their time."
+        },
+        "proud": {
+          "v1": "We were born in these streets and this is where you will still find us. {group} is made of those who work, those who study and those who never miss a match.",
+          "v2": "Some of us came into the curva as kids and now bring our own. It is what we do best, and no league table shows it."
+        },
+        "sharp": {
+          "v1": "Plenty of people remember the neighbourhood when there is a photo to be taken. We are here the day after as well.",
+          "v2": "To criticise the curva all you need is a sofa and a phone. To keep it standing takes evenings, hands and money out of your own pocket."
+        }
+      },
+      "club": {
+        "sober": {
+          "v1": "We ask the club for one simple thing: listen to those who follow {club} all year round. {group} is ready to talk about it.",
+          "v2": "Between {club} and its curva there has to be clarity. We do our part, and we expect the same from the club."
+        },
+        "proud": {
+          "v1": "Presidents, coaches and footballers change. The {club} curva stays. Those in the offices should bear it in mind when they decide for us too.",
+          "v2": "{club} belongs to its people, and its people have never backed out. From the club we want to see the same commitment."
+        },
+        "sharp": {
+          "v1": "The club often talks about family. In a family, people usually pick up the phone.",
+          "v2": "Fine words come out of the {club} offices every season. We have enough for a banner: what is missing is the facts to write underneath."
+        }
+      }
+    }
+  },
+  "statement": {
+    "clash": {
+      "open": {
+        "title": "On what happened with the {opponent} fans",
+        "body": "After the events involving our supporters and those of {opponent}, {group} wants to speak for itself. Our first thought goes to those who paid the consequences, whichever side they were on. None of us joins the curva to read pages like these the day after. We are willing to sit down with the club and with those in charge of security, as long as we start from the facts and not from the headlines. What matters to us is still the team, and being able to be there every time {club} take the pitch."
+      },
+      "firm": {
+        "title": "Enough trials by newspaper",
+        "body": "In these hours people are talking about {group} and about what happened with the {opponent} supporters. We have read accounts written by people who were not there and verdicts handed down before any inquiry. We will not comment on single episodes: there are proper places for that, and those whose job it is should be left to work calmly. What we do not accept is seeing a whole curva put in the dock. Those who follow {club} alongside us deserve respect, like anyone else."
+      },
+      "hard": {
+        "title": "We take no lessons",
+        "body": "Everyone has already had their say on the events with the {opponent} supporters, above all those who know nothing about them. {group} has nothing to add. We owe no explanation to people who notice the curva only when there is something to condemn, and we take lessons from nobody. Those who know us know who we are. The others can go on writing: we will go on following {club}."
+      }
+    },
+    "sanction": {
+      "open": {
+        "title": "On the sanction over events in the curva",
+        "body": "The decision of the sports judge weighs on {club} and on everyone who goes to the curva. {group} does not agree with all of it, but will not pretend that nothing happened. We ask the club for a meeting, to work out how to stop it happening again. We ask our own people to take care: every measure is also paid for by those who had nothing to do with it. We are ready to do our part."
+      },
+      "firm": {
+        "title": "You cannot judge a curva as one",
+        "body": "A sanction hits everyone for behaviour attributed to a few. {group} takes note of it and does not consider it fair. Season ticket holders, those who bring their children, those who just sing: to the sports judge we are all the same thing. We ask the club to defend its own people in the proper places before handing them the bill. We stay where we have always been, behind {club}."
+      },
+      "hard": {
+        "title": "Go on punishing, we are staying",
+        "body": "The sports judge has decided, the others have bowed their heads and the bill, as usual, lands in the curva. {group} will not apologise for existing. For years they have been trying to empty the stadiums one measure at a time, and for years somebody has been surprised to find them quieter. A sanction will not change us. Find yourselves another curva to educate: the {club} one is all grown up."
+      }
+    },
+    "restrictions": {
+      "open": {
+        "title": "Restricted trip: we ask for a discussion",
+        "body": "The measures decided for the away match at {opponent} take away from many of us the chance to be there. {group} respects those whose job is to guarantee safety, but believes there were other ways. Agreed routes, timetables, a contact person to talk to: we are willing to discuss all of this. We ask {club} to take our request to those who decide. For the next trips we would like to be heard beforehand, not notified afterwards."
+      },
+      "firm": {
+        "title": "Following the team is not a crime",
+        "body": "For the match against {opponent} somebody has decided that the {club} fans are better off at home. Nobody gave us a convincing explanation, and nobody worried about those who had already asked for a day off. {group} considers the measure wrong: banning is easier than organising. We will keep asking for clear rules, the same for everyone and announced in time. People who travel for a match are fans, and should be treated as fans."
+      },
+      "hard": {
+        "title": "The ban is your surrender",
+        "body": "Closing an away trip means admitting that you cannot manage it. It happened for the match against {opponent}, and it will happen again until somebody is made to answer for it. {group} does not say thank you, does not understand and does not forget. You can leave a sector empty, you cannot decide who we support. We are with {club} even when you keep us away."
+      }
+    },
+    "club": {
+      "open": {
+        "title": "A table with the club",
+        "body": "{group} asks {club} for a meeting. We would like to put concrete things on the table: ticket prices, space for the material, the way people are treated at the turnstiles. We are not looking for favours and we are not offering any. But we do believe that a club and its curva can talk without going through the newspapers. We await an answer, and we will report it in full to our people."
+      },
+      "firm": {
+        "title": "We ask the club for clarity",
+        "body": "Those who run {club} have the right to make their own choices. Those who follow the team everywhere have the right to know where it is heading. Today {group} does not know, and neither do many fans who pay for their ticket. We want plain words and commitments that can be checked. Support for the team is not in question. Trust in the club, on the other hand, has to be earned."
+      },
+      "hard": {
+        "title": "Our patience has run out",
+        "body": "We have listened to promises, explanations and promises of explanations. That is enough. {group} does not recognise itself in a club that remembers its fans only when there are season tickets to sell. {club} was there before the people who sit in those offices, and will be there after them. Every choice that shows no respect for this shirt will get our answer, in the stands and out loud."
+      }
+    },
+    "crisis": {
+      "open": {
+        "title": "What you have read",
+        "body": "Something that came out of {group} is going round in these hours. We are not hiding: the tone was wrong, and it does not represent what we are. Those who felt offended have their reasons, and to them we apologise. We are talking about it among ourselves, without pretending nothing happened. In the curva there are many people who follow {club} and had no part in it: do not judge them by one sentence."
+      },
+      "firm": {
+        "title": "A clarification",
+        "body": "What is circulating in these hours has been cut off from its context and read in the most convenient way. {group} answers for what it says, not for what it is made to say. Internal matters are settled internally, and it will be the same this time. We ask everyone, journalists included, to stick to the facts. For the rest you will find us in the usual place, behind {club}."
+      },
+      "hard": {
+        "title": "No apologies",
+        "body": "You went digging through our words and you found what you were looking for. {group} will not apologise to people who are outraged for a living. What there is to say we will say to each other's faces, among ourselves, as we always have. Whoever spread the story has had their moment. {club} still have matches to play, and we have other things to think about."
+      }
+    }
+  },
+  "mediaMsg": {
+    "voice": {
+      "title": "The voice of the group",
+      "body": "From today you are the one who speaks for {group}. Statements, replies, silences: whatever goes out in your name passes through you. The journalists already have your number."
+    },
+    "page": {
+      "title": "The keys to the page",
+      "body": "You now run the page of {group}. You decide when to post, about what and in what tone. A wrong message is never completely deleted."
+    },
+    "crisis": {
+      "title": "The group is in the storm",
+      "body": {
+        "v1": "What came out about {group} is going round everywhere, and every day like this costs followers and credibility. It is up to you too to deal with it. A statement can close the matter, or make it worse.",
+        "v2": "There are hundreds of messages, and few of them are kind. Everyone already has their own version about {group}: the one missing is yours. Whoever keeps quiet waits for it to pass, and pays in the meantime."
+      }
+    },
+    "crisisMember": {
+      "title": "People are talking about you",
+      "body": {
+        "v1": "Even people who know nothing about football are asking you: what happened in {group}? The answer is not yours to give, but you are one of the faces people see.",
+        "v2": "The curva talks of nothing else, almost always in a low voice. {group} is on everyone's lips, and those who have to reply are still choosing their words."
+      }
+    },
+    "crisisOver": {
+      "title": "The storm has passed",
+      "body": {
+        "v1": "People are talking about {group} because of the matches again. Some followers have gone, and a few of you still check the comments before going to sleep.",
+        "v2": "Nobody announced that it was over: at some point they stopped writing. {group} can go back to thinking about the team."
+      }
+    },
+    "statement": {
+      "title": "A statement from the group",
+      "body": {
+        "v1": "{author} has signed a statement on behalf of {group}. In the curva it passes from phone to phone, and everyone would have changed a different word.",
+        "v2": "A statement from {group} is out. The author is {author}, who told the lads only this: \"Read all of it before you comment.\""
+      }
+    },
+    "viral": {
+      "title": "A message on the move",
+      "body": {
+        "v1": "The message posted on the page of {group} is travelling far beyond the curva. New followers are arriving, and with them people who want to explain to you how to run it.",
+        "v2": "The phone will not stop buzzing: even fans of other teams are sharing the message from {group}. Next time they will expect something just as good."
+      }
+    }
+  },
+  "mediaUi": {
+    "tabs": "Media sections",
+    "tab": {
+      "news": "News",
+      "social": "Social",
+      "statements": "Statements"
+    },
+    "noGroup": "Without a group in the curva there is no page, and nobody signs statements.",
+    "openFromGroup": "Public image: open Media",
+    "nothingNow": "Nothing to say right now.",
+    "opensOn": "Next possible date: {date, day}.",
+    "image": {
+      "value": "{value} out of 100",
+      "police": "Police",
+      "policeIs": {
+        "better": "more tolerant",
+        "same": "as usual",
+        "worse": "harsher"
+      },
+      "club": "Club",
+      "clubIs": {
+        "better": "closer",
+        "same": "as usual",
+        "worse": "more distant"
+      }
+    },
+    "crisis": {
+      "title": "Communications crisis, started on {date, day}.",
+      "fromPost": "It started from one of our posts.",
+      "fromOutside": "It did not start from one of our posts.",
+      "until": "It dies down by itself on {date, day}. Until then, every week, followers and public image drop.",
+      "notYours": "The answer is up to whoever signs the group's statements.",
+      "answer": "Answer with a statement"
+    },
+    "outletKind": {
+      "daily": "Newspaper",
+      "web": "Website",
+      "radio": "Radio",
+      "tv": "TV"
+    },
+    "newsTone": {
+      "critical": "Critical",
+      "neutral": "Neutral",
+      "favourable": "Favourable"
+    },
+    "news": {
+      "filter": "Which news",
+      "all": "All",
+      "us": "About us",
+      "noneAboutUs": "No news about the group so far."
+    },
+    "press": {
+      "title": "The press and us",
+      "about": "News about the group this season.",
+      "stance": {
+        "friendly": "close to the curva",
+        "balanced": "balanced",
+        "severe": "hard on the curva"
+      },
+      "none": "Nothing about us yet.",
+      "count": "Critical {bad} · Neutral {neutral} · Favourable {good}"
+    },
+    "topic": {
+      "nextHome": "Next home match",
+      "nextAway": "Next away match",
+      "win": "A win",
+      "noWin": "A match not won",
+      "rivals": "The rivals",
+      "community": "The group and the city",
+      "club": "The club"
+    },
+    "tone": {
+      "sober": "Sober",
+      "proud": "Proud",
+      "sharp": "Sharp"
+    },
+    "result": {
+      "good": "No trouble",
+      "viral": "Viral",
+      "crisis": "Ended in a crisis"
+    },
+    "social": {
+      "pageTitle": "The page",
+      "followers": "followers",
+      "trend": "{change} since the end of last month",
+      "noTrend": "Trend: it takes at least one month end to compare.",
+      "reach": {
+        "low": "Small following for a group of this size: posts and statements weigh less.",
+        "medium": "Following in line with the size of the group.",
+        "high": "Large following for a group of this size: posts and statements weigh more."
+      },
+      "manager": "Run by {name}.",
+      "noManager": "Nobody runs it today.",
+      "history": "Followers at month end",
+      "notYours": "The page is written by the social media manager, the head of communications, the deputy leader and the leader of the group.",
+      "composeTitle": "New post",
+      "topicLabel": "Topic",
+      "choose": "Choose the text to publish. The risk is that of a communications crisis.",
+      "confirmTitle": "Publish: {topic} · {tone}",
+      "confirm": "The post goes out today on the group's page. {risk}. {days} days must pass before another post.",
+      "postsTitle": "Latest posts",
+      "noPosts": "No posts yet.",
+      "postFollowers": "Followers: {change}"
+    },
+    "subject": {
+      "clash": "Clashes",
+      "sanction": "Sanction",
+      "restrictions": "Away travel limits",
+      "club": "The club",
+      "crisis": "Communications crisis"
+    },
+    "stance": {
+      "open": "Open line",
+      "firm": "Firm line",
+      "hard": "Hard line"
+    },
+    "effectOn": {
+      "image": "Public image",
+      "respect": "Respect",
+      "club": "Relation with the club",
+      "heat": "Police attention"
+    },
+    "effect": {
+      "up": "up",
+      "same": "unchanged",
+      "down": "down"
+    },
+    "statements": {
+      "notYours": "Statements are signed by the head of communications, the deputy leader or the leader of the group.",
+      "composeTitle": "New statement",
+      "subjectLabel": "Subject",
+      "about": "In answer to",
+      "choose": "Choose the line. What changes is under each text.",
+      "worth": {
+        "low": "Too many statements in a short time: the next one will weigh much less.",
+        "medium": "There has been a statement recently: the next one will weigh less."
+      },
+      "confirmTitle": "Statement: {subject} · {stance}",
+      "confirm": "The statement goes out today in the group's name and cannot be withdrawn. {days} days must pass before another one.",
+      "issuedTitle": "Statements issued",
+      "none": "No statements yet."
+    }
+  },
+  "lawMsg": {
+    "charge": {
+      "stop": "a detention",
+      "arrest": "an arrest",
+      "search": "a police search"
+    },
+    "lawyer": {
+      "appointed": "a court-appointed lawyer",
+      "trusted": "a trusted lawyer",
+      "renowned": "a well-known defence lawyer"
+    },
+    "ownOpened": {
+      "title": "You are under investigation",
+      "body": {
+        "v1": "After {charge} there is a file with your name on it. The investigation closes on {date, day}: either the case is dropped or it goes to trial. For now you have a court-appointed lawyer. If you want another one, think about it early.",
+        "v2": "The notice is a page and a half long, and the reason takes up one line: {charge}. They investigate until {date, day}, then you will know whether it ends there or in front of a judge. The court-appointed lawyer has left you a number and not much else."
+      }
+    },
+    "ownDismissed": {
+      "title": "Case dropped",
+      "body": {
+        "v1": "The investigation into you closes and the case is dropped. No trial, nothing on your record. The lawyer tells you in two lines, the best two he has ever written to you.",
+        "v2": "There was not enough to put you in front of a judge: your file goes into the archive. You waited weeks for this phone call, and it lasted a minute."
+      }
+    },
+    "ownHearing": {
+      "title": "Sent to trial",
+      "body": {
+        "v1": "The investigation is over and there will be a trial. The hearing is set for {date, day}. Until then, what counts is how you prepare and who you have beside you.",
+        "v2": "The case has not been dropped. On {date, day} you go before the judge, and it gets decided that day. Mark the calendar and talk to the lawyer before it is too late."
+      }
+    },
+    "ownAcquitted": {
+      "title": "Acquitted",
+      "body": {
+        "v1": "The judge reads a few lines, and at the end comes the word you were waiting for: acquitted. Outside the courtroom you shake hands without remembering whose. It is over.",
+        "v2": "Acquitted. After months of paperwork and waiting, you leave the court with nothing against you. At home, for one evening, football can be mentioned again."
+      }
+    },
+    "ownFined": {
+      "title": "Sentenced to a fine",
+      "body": {
+        "v1": "The judge finds you responsible and settles it with a fine of {fine} €. It could have gone worse, says the lawyer. The conviction stays on your record, and next time it will count.",
+        "v2": "A fine of {fine} €. The ruling says you were in the wrong, but says it quietly: no new ban. From today, though, you have a record."
+      }
+    },
+    "ownConvicted": {
+      "title": "Convicted",
+      "body": {
+        "v1": "The judge finds you responsible. The sentence is {months} months of DASPO with a duty to sign in: no stadium until {date, day}, and a trip to the questura for every match. You can still help the group, from outside.",
+        "v2": "Convicted: a ban of {months} months, and a signature at the questura whenever the team plays. It ends on {date, day}. In court you nodded at everything. Only now do you start counting the matches."
+      }
+    },
+    "memberOpened": {
+      "title": {
+        "v1": "{member} under investigation",
+        "v2": "A case against {member}"
+      },
+      "body": {
+        "v1": "After {charge} a case has been opened against {member}. The investigation ends on {date, day}. At the moment there is only a court-appointed lawyer: if the group wants a better one, the choice is yours and has to be made a few days ahead.",
+        "v2": "{member} calls you after {charge}: the papers have arrived, and the first date is {date, day}. There is no request, only the wait to hear whether the group will provide a lawyer. The longer you think, the less time there will be to study the file."
+      }
+    },
+    "memberDismissed": {
+      "title": "Case dropped for {member}",
+      "body": {
+        "v1": "The case against {member} closes without a trial. At the clubhouse they talk about it for five minutes, then go back to the next match.",
+        "v2": "{member} will not go to trial: the case has been dropped. \"Tell everyone the drinks are on me for a while,\" said the message to the group."
+      }
+    },
+    "memberHearing": {
+      "title": "{member} sent to trial",
+      "body": {
+        "v1": "{member} is going to trial. The hearing is set for {date, day}, and anyone who can be there would do well to keep the day free.",
+        "v2": "Investigation closed, case not dropped: {member} will be before the judge on {date, day}. Those close by talk of very little sleep."
+      }
+    },
+    "memberAcquitted": {
+      "title": "{member} acquitted",
+      "body": {
+        "v1": "{member} walks out of court acquitted. Half the group was waiting outside, and for once nobody was in a hurry to leave.",
+        "v2": "The judge sided with the defence: {member} has nothing left to answer for. The message had gone round the whole group before the hearing was even over."
+      }
+    },
+    "memberFined": {
+      "title": "A fine for {member}",
+      "body": {
+        "v1": "The trial of {member} ends with a fine of {fine} €. No bans, one more conviction on record. The stadium stays open, the wallet a little less so.",
+        "v2": "A light sentence for {member}: a fine of {fine} €. The lawyer is satisfied, {member} rather less."
+      }
+    },
+    "memberConvicted": {
+      "title": "{member} convicted",
+      "body": {
+        "v1": "{member} gets {months} months of DASPO with a duty to sign in. In the curva there is an empty place, and at the clubhouse one more person on matchdays.",
+        "v2": "The judge has convicted {member}: {months} months away from the stadium, signing in at every match. The whole group walked out of the courtroom without saying much."
+      }
+    },
+    "lawyerPaid": {
+      "title": "A defence for {member}",
+      "body": {
+        "v1": "{member} will be defended by {lawyer}. The group is covering the cost.",
+        "v2": "The group decided not to leave {member} with whichever lawyer happened to be on duty: from today there is {lawyer}. The bill gets paid together."
+      }
+    },
+    "hint": {
+      "title": "Too many coincidences",
+      "body": {
+        "v1": "One coincidence is normal, even two. But for some time the questura has been turning up where it should not, and asking about things said only among yourselves. It may be bad luck. It may not.",
+        "v2": "On the board they say it under their breath: \"They know too much.\" Times, places, who was there. Nobody accuses anybody, but people are starting to say less at meetings. If you want to get to the bottom of it, you can start a check."
+      }
+    },
+    "checkStarted": {
+      "title": "A check inside the group",
+      "body": {
+        "v1": "{member} has started asking questions: who knew what, who was there, who arrived later. Nobody likes answering, and it shows.",
+        "v2": "For a few days {member} has been taking people aside one at a time. There is no word on what the questions are for, but everyone has worked it out."
+      }
+    },
+    "checkNothing": {
+      "title": "No name",
+      "body": {
+        "v1": "The check closes without a name. Either there was nothing to find, or whoever had to be careful was. In the group, meanwhile, people look at each other a little sideways.",
+        "v2": "Questions, times compared, half answers. In the end you are left with nothing. The suspicion is still there, exactly as before."
+      }
+    },
+    "suspectExpelled": {
+      "title": "{member} is out of the group",
+      "body": {
+        "v1": "{member} denied it all the way to the door. Nobody showed any proof, one way or the other. The group has lost a person, and for now that is all it knows.",
+        "v2": "Out. {member} left the membership card on the table and said you are wrong. Some people looked down. Whether you were right, time will tell."
+      }
+    },
+    "suspectKept": {
+      "title": "The board says no",
+      "body": "You took the name of {member} to the board and the vote went against you: nobody gets thrown out over what you have in hand. {member} stays in the group, and word has got around."
+    },
+    "confessed": {
+      "title": "{member} admits everything",
+      "body": {
+        "v1": "First come the denials, then they stop. {member} was talking to the questura: there had been pressure, and in the beginning it was only a word or two. The membership card is handed over before anyone asks for it.",
+        "v2": "\"I know why you called me.\" {member} makes no excuses: the talks with the questura were real, and so were months of looking for a way out. This is it: out of the group the same evening."
+      }
+    },
+    "denied": {
+      "title": "{member} denies it",
+      "body": {
+        "v1": "{member} hears you out, then asks if you really believe it. Denies everything and leaves without a goodbye. You know as much as before, and something between you is broken.",
+        "v2": "\"After all these years. Me.\" {member} denies it, once, and adds nothing. It may be real anger, or a part played well. From tonight you two speak only when you have to."
+      }
+    },
+    "fedStarted": {
+      "title": "Only what we want heard",
+      "body": "From today {member} hears the wrong times, the wrong places and nothing else. Three people know. If there really is someone talking, the questura will get what you have chosen. If there is not, nothing will change. In a few months you will add it all up."
+    },
+    "fedRight": {
+      "title": "It was {member}",
+      "body": "The false news ended up exactly where it was meant to, and only {member} had heard it. The questura has noticed: they no longer trust what they are told, and they have lost their ear in the group. Now you know."
+    },
+    "fedWrong": {
+      "title": "It was not {member}",
+      "body": "Months of half-truths, and not one of them got out. {member} never talked to anyone, and has no idea of having been under suspicion. Perhaps it is better left that way."
+    },
+    "proved": {
+      "title": "You were right about {member}",
+      "body": "Confirmation comes from the papers of an old case: {member} really was talking to the questura. Those who had doubts on the day of the expulsion now admit it. The group breathes easier."
+    },
+    "truth": {
+      "title": "{member} had nothing to do with it",
+      "body": "It came out the way these things do, late and by chance: {member} never said a word to the questura. You threw out one of your own for nothing. At the clubhouse tonight nobody feels like talking."
+    },
+    "informerFound": {
+      "title": "{member} was talking to the questura",
+      "body": "The internal check ended with a name and a confirmation: {member} was passing information to the questura. The group decided on expulsion that same evening. Many had shared years of away trips with the person they were throwing out."
     }
   }
 }

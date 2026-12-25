@@ -2,6 +2,7 @@
  * Asking the club for something, and talking with its liaison officer. Formulas: header of
  * src/data/schemas/clubBalance.ts (`requests`, `talk`). Every answer is a lot of seed and date.
  */
+import { activeGroup } from '@/sim/group/queries';
 import { addDays, diffDays } from '@/core/date';
 import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
@@ -10,7 +11,6 @@ import type { GameData } from '@/data/loader';
 import type { RequestKind } from '@/data/schemas/clubBalance';
 import { clubState } from '@/sim/football/state';
 import { lot } from '@/sim/football/math';
-import { activeGroup } from '@/sim/rivals/ties';
 import { addClubRelation, clubRelation } from '@/sim/support/planBase';
 import { grantAgreement, hasAgreement } from './agreements';
 import { clubNews, tellGroup } from './news';

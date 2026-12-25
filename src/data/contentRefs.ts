@@ -14,7 +14,10 @@ export function walkEffects(effects: readonly Effect[], fn: (e: Effect) => void)
     if (e.type === 'delay') walkEffects(e.effects, fn);
     else if (e.type === 'split') walkEffects(e.after ?? [], fn);
     else if (e.type === 'random') for (const o of e.outcomes) walkEffects(o.effects, fn);
-    else if (e.type === 'check') {
+    else if (e.type === 'homeSearch') {
+      walkEffects(e.found, fn);
+      walkEffects(e.clean, fn);
+    } else if (e.type === 'check') {
       walkEffects(e.success, fn);
       walkEffects(e.failure, fn);
     }
@@ -92,7 +95,14 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
       if (e.type === 'task' && !taskIds.has(e.taskId)) issues.push(`${where}: unknown task ${e.taskId}`);
       if (e.type === 'role' && !roleIds.has(e.role)) issues.push(`${where}: unknown role ${e.role}`);
       if (e.type === 'relation' || e.type === 'split') actor(e.actor);
-      if (e.type === 'attribute' || e.type === 'stat' || e.type === 'check') actor(e.target);
+      if (
+        e.type === 'attribute' ||
+        e.type === 'stat' ||
+        e.type === 'check' ||
+        e.type === 'trialOdds' ||
+        e.type === 'informer'
+      )
+        actor(e.target);
       if (e.type === 'item' && !(e.itemType in data.balance.items.types))
         issues.push(`${where}: unknown item type ${e.itemType}`);
     });

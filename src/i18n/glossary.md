@@ -101,6 +101,17 @@ Reference for review and translation of `it.json` / `en.json`. Register: dry, se
 | avvocato | lawyer |
 | attenzione (delle forze dell'ordine) | police attention |
 | informatore | informer |
+| avvocato d'ufficio | court-appointed lawyer |
+| avvocato di fiducia | trusted lawyer |
+| noto penalista | well-known defence lawyer (the most expensive level) |
+| indagini / fascicolo | investigation / file, case |
+| archiviazione | case dropped |
+| rinvio a giudizio | sent to trial |
+| udienza | hearing |
+| assoluzione | acquittal / acquitted |
+| condanna | conviction / convicted; never prison: a fine, or DASPO with a duty to sign in |
+| chi parla con la questura | someone talking to the questura: inbox and speech, in both languages. News: "informatore" / "informer". "Infame" and "talpa" are not used |
+| verifica (interna) | (internal) check |
 | precedenti | prior record |
 | ordine pubblico | public order |
 | comitato per l'ordine pubblico | public order committee |
@@ -119,6 +130,16 @@ Reference for review and translation of `it.json` / `en.json`. Register: dry, se
 | Attenzione | Heat |
 | Passione, Lealtà, Coraggio... | Passion, Loyalty, Courage... |
 
+## Media and social
+
+| IT | EN |
+|---|---|
+| comunicato | statement |
+| testata | outlet |
+| pagina (social) | page |
+| seguaci / follower | followers |
+| crisi di comunicazione | communications crisis |
+
 ## Style notes
 
 - Past tense for news; present for inbox messages that describe the current situation.
@@ -127,5 +148,5 @@ Reference for review and translation of `it.json` / `en.json`. Register: dry, se
 - Newspapers are fictional and keep their Italian names (e.g. L'Eco del Gradone, La Voce dello Stadio, Il Corriere della Piazza).
 - Guillemets «...» become plain double quotes in English.
 - Gender and number: Italian `context` (`_f`) and plural suffixes are preserved key by key; English uses neutral forms where the Italian differs only by gender.
-- Invented newspaper and outlet names (Il Corriere della Piazza, La Voce dello Stadio, L'Eco del Gradone, Il Corriere della Provincia, Il Cronista Sportivo, Radio Quartiere, Tele Provincia) stay in Italian in English texts.
+- Invented newspaper and outlet names (Il Corriere della Piazza, La Voce dello Stadio, L'Eco del Gradone, Il Cronista Sportivo, Radio Quartiere, Tele Provincia) stay in Italian in English texts.
 - "telo" (cloth sheet used for banners and choreographies) is "cloth" or "sheet"; "striscione" is "banner"; "pezza" is "the group's historic banner" (see top table).

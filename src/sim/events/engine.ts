@@ -12,7 +12,7 @@
  * Quiet start: in the first balance noEventsDays days of a career the passes skip
  * events without `allowEarly` (chains and triggerEvent are not affected).
  * Decision events wait in world.events.pending until resolveDecision() or expiry.
- * 'chain' events fire only through chain effects (conditions checked, cooldown ignored).
+ * 'chain' events fire only through chain effects and from code (conditions checked, cooldown ignored).
  */
 import { addDays, diffDays } from '@/core/date';
 import type { CommandResult } from '@/core/commands';
@@ -150,7 +150,8 @@ export function isExhausted(ctx: SimContext, def: EventDef): boolean {
 export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectScope): EffectScope | null {
   const meta = index(ctx.data).meta.get(def.id);
   if (meta?.stand && sectorClosedToday(ctx.world)) return null;
-  const actors = bindActors(ctx, def.actors, inherited?.actors);
+  const trial = def.conditions.find((c) => c.type === 'trial' && c.who === 'member');
+  const actors = bindActors(ctx, def.actors, inherited?.actors, trial?.type === 'trial' ? trial : {});
   if (!actors) return null;
   const scope: EffectScope = { actors, params: {}, eventId: def.id };
   const opponent = meta?.opponent ?? 'auto';
@@ -253,11 +254,15 @@ export function fireChainedEvent(
   return true;
 }
 
-/** Fires an event by id from code (systems, tests, debug). Respects exhaustion unless `force`. */
-export function triggerEvent(ctx: SimContext, eventId: string, opts: { force?: boolean } = {}): boolean {
+/** Fires an event by id from code (systems, tests, debug). Respects exhaustion unless `force`. `actors`: already chosen. */
+export function triggerEvent(
+  ctx: SimContext,
+  eventId: string,
+  opts: { force?: boolean; actors?: Record<string, string> } = {},
+): boolean {
   const def = eventDef(ctx.data, eventId);
   if (!def || (!opts.force && isExhausted(ctx, def))) return false;
-  const scope = prepareEvent(ctx, def);
+  const scope = prepareEvent(ctx, def, opts.actors && { actors: opts.actors, params: {} });
   if (!scope) return false;
   fireEvent(ctx, def, scope);
   return true;

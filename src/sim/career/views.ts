@@ -8,7 +8,6 @@
  *   getTasksView(world, data)              active tasks with approaches, recent history
  *   getGroupView(world, data, groupId?)    group identity, stats, member rows (default: affiliated group)
  *   getMemberView(world, data, memberId)   one member (visible attributes, relation with protagonist)
- *   getNews(world, limit)                  newest first
  * Hidden attributes are never exposed (sez. 10: revealed over time, M3).
  */
 import type { GameDate } from '@/core/date';
@@ -23,7 +22,6 @@ import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
 import { groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { GroupStats, Headquarters } from '@/sim/group/types';
-import type { NewsItem } from '@/sim/media/news';
 import { fullName, getMember, getProtagonist, isInjured } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
@@ -373,9 +371,3 @@ export function getMemberView(world: World, data: GameData, memberId: string): M
   };
 }
 
-export function getNews(world: World, limit = 50): NewsItem[] {
-  return world.news
-    .slice(-limit)
-    .reverse()
-    .map((n) => ({ ...n, params: { ...n.params } }));
-}

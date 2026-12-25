@@ -9,6 +9,7 @@
  * M4a: liveMatch, matchReports (sim/football/liveTypes.ts).
  * M4b: matchdayPlans, chantKnowledge (sim/support/types.ts).
  * M5: rivalries (sim/rivals), clashes (sim/clashes), law (sim/law), trips (sim/trips).
+ * M7: diplomacy, curva, clubAffairs (optional, filled by their system), media (sim/media).
  * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
@@ -29,6 +30,8 @@ import type { RelationEdge } from '@/sim/members/relations';
 import type { Fanbase } from '@/sim/curva/types';
 import type { MatchdayPlan } from '@/sim/support/types';
 import type { NewsItem } from '@/sim/media/news';
+import { createMedia, emptyMediaState } from '@/sim/media/state';
+import type { MediaState } from '@/sim/media/types';
 import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
 import type { DiplomacyState, Rivalry } from '@/sim/rivals/types';
@@ -141,6 +144,8 @@ export interface World {
   fanbases: Record<ID, Fanbase>;
   /** Oldest first (sim/media/news.ts). */
   news: NewsItem[];
+  /** Pages of the groups, posts, statements, crisis (sim/media). */
+  media: MediaState;
   /** Story flags set by events and systems (numeric; 1 = set). */
   flags: Record<string, number>;
   /** Event engine: history, pending decisions, scheduled effects (sim/events). */
@@ -225,6 +230,7 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     factions: {},
     fanbases: {},
     news: [],
+    media: emptyMediaState(),
     flags: {},
     events: emptyEventsState(),
     textMemory: {},
@@ -240,5 +246,6 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
   generateFootballWorld(world, data, setup.followedClubId);
   generatePeopleWorld(world, data, setup.protagonist);
   seedRivalries(world, data);
+  world.media = createMedia(world, data);
   return world;
 }

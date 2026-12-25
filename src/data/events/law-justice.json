@@ -1,0 +1,708 @@
+{
+  "events": [
+    {
+      "id": "law-suspect-strong",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "conditions": [
+        {
+          "type": "judges",
+          "value": true
+        }
+      ],
+      "actors": {
+        "suspect": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "expel",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "expel",
+              "target": "suspect"
+            }
+          ]
+        },
+        {
+          "id": "confront",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "confront",
+              "target": "suspect"
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "feed",
+              "target": "suspect"
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "drop",
+              "target": "suspect"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drop",
+      "expiresInDays": 7
+    },
+    {
+      "id": "law-suspect-weak",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "conditions": [
+        {
+          "type": "judges",
+          "value": true
+        }
+      ],
+      "actors": {
+        "suspect": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "expel",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "expel",
+              "target": "suspect"
+            }
+          ]
+        },
+        {
+          "id": "confront",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "confront",
+              "target": "suspect"
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "feed",
+              "target": "suspect"
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "informer",
+              "op": "drop",
+              "target": "suspect"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drop",
+      "expiresInDays": 7
+    },
+    {
+      "id": "law-lawyer-advice",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "important": true,
+      "conditions": [
+        {
+          "type": "trial",
+          "who": "own",
+          "stage": "hearing",
+          "maxDays": 30
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "prepare",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "trialOdds",
+              "delta": 0.08
+            },
+            {
+              "type": "stat",
+              "key": "jobStanding",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.law-lawyer-advice.outcome.prepare"
+            }
+          ]
+        },
+        {
+          "id": "expert",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 120
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -120
+            },
+            {
+              "type": "trialOdds",
+              "delta": 0.1
+            },
+            {
+              "type": "message",
+              "key": "event.law-lawyer-advice.outcome.expert"
+            }
+          ]
+        },
+        {
+          "id": "witnesses",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "contacts",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "trialOdds",
+                  "delta": 0.12
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-lawyer-advice.outcome.witnessesOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "trialOdds",
+                  "delta": -0.04
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-lawyer-advice.outcome.witnessesBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "improvise",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "trialOdds",
+              "delta": -0.05
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.law-lawyer-advice.outcome.improvise"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "improvise",
+      "expiresInDays": 5
+    },
+    {
+      "id": "law-questura-offer",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "important": true,
+      "conditions": [
+        {
+          "type": "trial",
+          "who": "own",
+          "stage": "investigation"
+        },
+        {
+          "type": "stat",
+          "key": "heat",
+          "min": 30
+        },
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.law-questura-offer.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "pressureResistance"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "trialOdds",
+                  "delta": 0.05
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-questura-offer.outcome.listenOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "flag",
+                  "key": "misconduct",
+                  "op": "add",
+                  "value": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-questura-offer.outcome.listenBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "trialOdds",
+              "delta": 0.25
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -12
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -5
+            },
+            {
+              "type": "flag",
+              "key": "misconduct",
+              "op": "add",
+              "value": 4
+            },
+            {
+              "type": "message",
+              "key": "event.law-questura-offer.outcome.accept"
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 7,
+                  "effects": []
+                },
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "delay",
+                      "days": 25,
+                      "effects": [
+                        {
+                          "type": "flag",
+                          "key": "misconduct",
+                          "op": "add",
+                          "value": 3
+                        },
+                        {
+                          "type": "stat",
+                          "key": "respect",
+                          "delta": -8
+                        },
+                        {
+                          "type": "stat",
+                          "key": "morale",
+                          "delta": -4
+                        },
+                        {
+                          "type": "message",
+                          "key": "event.law-questura-offer.outcome.found"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 3
+    },
+    {
+      "id": "law-collection",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "trial",
+          "who": "member"
+        }
+      ],
+      "actors": {
+        "accused": {
+          "pick": "accused"
+        }
+      },
+      "choices": [
+        {
+          "id": "give",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -40
+            },
+            {
+              "type": "legalFund",
+              "delta": 40
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 0.5
+            },
+            {
+              "type": "relation",
+              "actor": "accused",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.law-collection.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "organize",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "sociability"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "legalFund",
+                  "delta": 150
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1.5
+                },
+                {
+                  "type": "relation",
+                  "actor": "accused",
+                  "delta": 6
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-collection.outcome.organizeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "money",
+                  "delta": -20
+                },
+                {
+                  "type": "legalFund",
+                  "delta": 40
+                },
+                {
+                  "type": "relation",
+                  "actor": "accused",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-collection.outcome.organizeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -0.5
+            },
+            {
+              "type": "relation",
+              "actor": "accused",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.law-collection.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip",
+      "expiresInDays": 5
+    },
+    {
+      "id": "law-witness",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "trial",
+          "who": "member",
+          "stage": "hearing",
+          "charges": ["stop", "arrest"]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "accused": {
+          "pick": "accused"
+        }
+      },
+      "choices": [
+        {
+          "id": "testify",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "trialOdds",
+                  "delta": 0.15,
+                  "target": "accused"
+                },
+                {
+                  "type": "relation",
+                  "actor": "accused",
+                  "delta": 10
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1.5
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-witness.outcome.testifyOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "trialOdds",
+                  "delta": -0.05,
+                  "target": "accused"
+                },
+                {
+                  "type": "relation",
+                  "actor": "accused",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.law-witness.outcome.testifyBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "statement",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "trialOdds",
+              "delta": 0.05,
+              "target": "accused"
+            },
+            {
+              "type": "relation",
+              "actor": "accused",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.law-witness.outcome.statement"
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "accused",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.law-witness.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline",
+      "expiresInDays": 5
+    }
+  ]
+}

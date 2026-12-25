@@ -6,7 +6,7 @@
  * saved games' outcomes); new ones use '<module>.<key>'.
  *
  * Usage: lot(world.seed, matchIdOrDate, lotKey('trips', 'draw'), ...parts).
- * Roller salts end with '-' and get an id appended (law/system.ts lotRoller).
+ * Roller salts end with '-' and get an id appended (law/chance.ts lotRoller).
  */
 export const LOT_SALTS = {
   support: { carried: 'carried' },
@@ -17,6 +17,23 @@ export const LOT_SALTS = {
     searchRoller: 'search-',
     convocation: 'convocation',
     questore: 'questore',
+    charged: 'law.charged',
+    hqCharge: 'law.hq-charge',
+    courtDay: 'law.court-day',
+    dismissal: 'law.dismissal',
+    guilt: 'law.guilt',
+    conviction: 'law.conviction',
+    informer: 'law.informer',
+    informerWho: 'law.informer-who',
+    check: 'law.check',
+    checkWrong: 'law.check-wrong',
+    checkWho: 'law.check-who',
+    clues: 'law.clues',
+    boardVote: 'law.board-vote',
+    truthDay: 'law.truth-day',
+    confess: 'law.confess',
+    homeSearch: 'law.home-search',
+    homeRoller: 'law.home-roller-',
   },
   clashes: { participants: 'clashes.participants', contingent: 'clashes.contingent', ambush: 'clashes.ambush', allies: 'clashes.allies' },
   rivals: {
@@ -64,6 +81,19 @@ export const LOT_SALTS = {
     groupLean: 'club.group-lean',
     groupDrift: 'club.group-drift',
     incident: 'club.incident',
+  },
+  media: {
+    outlet: 'media.outlet',
+    tone: 'media.tone',
+    followers: 'media.followers',
+    postText: 'media.post-text',
+    crisis: 'media.crisis',
+    viral: 'media.viral',
+    crisisEnd: 'media.crisis-end',
+    npcPost: 'media.npc-post',
+    npcStatement: 'media.npc-statement',
+    npcDelay: 'media.npc-delay',
+    npcStance: 'media.npc-stance',
   },
 } as const;
 

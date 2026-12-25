@@ -3,7 +3,7 @@
  * mandatory route, fixed schedule. Pure lots keyed by (seed, match, kind): no RNG stream.
  *   chance = clamp((base + perHostility * hostility + heatWeight * groupHeat/100) * severity, 0, max)
  * hostility comes from the rivalry type with the host fanbase (balance trips.prescriptions.hostility),
- * severity from the questore (law.severityFactor). The questura decides decideDays before the
+ * severity from the questore and the public image of the group (law.severityFactor). The questura decides decideDays before the
  * match; until then the view shows the provisional result (same lots: it only changes with heat,
  * rivalry and severity).
  */
@@ -33,7 +33,7 @@ export function prescriptionChance(
 ): number {
   const rule = data.balance.trips.prescriptions[kind];
   const heat = (group?.stats.heat ?? 0) / 100;
-  const p = (rule.base + rule.perHostility * hostilityOf(world, data, opponentId) + rule.heatWeight * heat) * severityFactor(world, data);
+  const p = (rule.base + rule.perHostility * hostilityOf(world, data, opponentId) + rule.heatWeight * heat) * severityFactor(world, data, group);
   return clamp(p, 0, rule.max);
 }
 

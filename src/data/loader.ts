@@ -12,6 +12,7 @@ import {
 } from './schemas/matchday';
 import { eventsFileSchema, type EventDef } from './schemas/events';
 import { rivalriesFileSchema, type RivalriesFile } from './schemas/rivalsBalance';
+import { outletsFileSchema, type OutletsFile } from './schemas/mediaBalance';
 import { tasksFileSchema, type TaskDef } from './schemas/tasks';
 import { buildTextCatalog, type TextCatalog } from './textCatalog';
 import { validateContentRefs } from './contentRefs';
@@ -38,6 +39,7 @@ export interface GameData {
     groups: GroupsFile;
     rivalries: RivalriesFile;
     neighbourhoods: NeighbourhoodsFile;
+    outlets: OutletsFile;
   };
   names: {
     it: NamePool[];
@@ -192,10 +194,12 @@ export function loadGameData(raw: RawGameData): GameData {
     matchday: check('balance/matchday.json', balanceShape.matchday, raw.balance.matchday, issues),
     items: check('balance/items.json', balanceShape.items, raw.balance.items, issues),
     clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
+    justice: check('balance/justice.json', balanceShape.justice, raw.balance.justice, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),
     rivals: check('balance/rivals.json', balanceShape.rivals, raw.balance.rivals, issues),
     curva: check('balance/curva.json', balanceShape.curva, raw.balance.curva, issues),
     club: check('balance/club.json', balanceShape.club, raw.balance.club, issues),
+    media: check('balance/media.json', balanceShape.media, raw.balance.media, issues),
     trips: check('balance/trips.json', balanceShape.trips, raw.balance.trips, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
@@ -218,13 +222,14 @@ export function loadGameData(raw: RawGameData): GameData {
   );
   const leagues = check('world/leagues.json', leaguesFileSchema, raw.world.leagues, issues);
   const clubs = check('world/clubs.json', clubsFileSchema, raw.world.clubs, issues);
+  const outlets = check('world/outlets.json', outletsFileSchema, raw.world.outlets, issues);
   const neighbourhoods = check('world/neighbourhoods.json', neighbourhoodsFileSchema, raw.world.neighbourhoods, issues);
   const it = check('names/it.json', namesFileSchema, raw.names.it, issues);
   const foreign = check('names/foreign.json', namesFileSchema, raw.names.foreign, issues);
   if (issues.length > 0) throw new DataValidationError(issues);
   const data: GameData = {
     balance,
-    world: { leagues, clubs, groups, rivalries, neighbourhoods },
+    world: { leagues, clubs, groups, rivalries, neighbourhoods, outlets },
     names: { it, foreign },
     content: { roles, chants, choreographies, bannerFilter },
     events,

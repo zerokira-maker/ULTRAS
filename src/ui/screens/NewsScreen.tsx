@@ -1,35 +1,63 @@
 import { useTranslation } from 'react-i18next';
-import { useGameStore } from '../store/gameStore';
+import { OptionGroup } from '../components/OptionGroup';
 import { useSimQuery } from '../sim/useSimQuery';
-import { formatDate } from '../format';
+import { useGameStore } from '../store/gameStore';
+import { uiStore, useUiStore } from '../uiStore';
 import { QueryView } from './football/common';
-import { useLanguage } from './shared';
+import { CrisisBanner } from './media/CrisisBanner';
+import { MediaHeader } from './media/MediaHeader';
+import { NewsTab } from './media/NewsTab';
+import { SocialTab } from './media/SocialTab';
+import { StatementsTab } from './media/StatementsTab';
+import { MEDIA_TABS, type MediaTab, type MediaUiState, type NewsFilter } from './media/logic';
 import styles from './screens.module.css';
+import mstyles from './media/media.module.css';
 
+const update = (change: Partial<MediaUiState>) =>
+  uiStore.setState((s) => ({ media: { ...s.media, ...change } }));
+
+/** Media (sez. 23): what is said of the group, its page and its statements. */
 export function NewsScreen() {
   const { t } = useTranslation();
-  const language = useLanguage();
   const snapshot = useGameStore((s) => s.snapshot);
-  const q = useSimQuery((c) => c.getNews(50), [snapshot]);
+  const { tab, filter } = useUiStore((s) => s.media);
+  const media = useSimQuery((c) => c.getMedia(), [snapshot]);
+  const news = useSimQuery((c) => c.getNews(50), [snapshot]);
+  const view = media.data;
   return (
     <section className={styles.screen} aria-labelledby="news-title">
-      <h1 id="news-title">{t('newsScreen.title')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null}>
-        {q.data && q.data.length === 0 ? (
-          <p className={styles.dim}>{t('newsScreen.empty')}</p>
-        ) : (
-          <ul className={styles.list}>
-            {q.data?.map((n) => (
-              <li key={n.id} className={styles.panel}>
-                <h2>{t(n.titleKey, n.params)}</h2>
-                <p className={styles.dim}>
-                  {formatDate(n.date, language)} · {t(`newsScreen.scope.${n.scope}`)}
-                  {n.important ? ` · ${t('inbox.important')}` : ''}
-                </p>
-                <p>{t(n.bodyKey, n.params)}</p>
-              </li>
-            ))}
-          </ul>
+      <MediaHeader view={view} />
+      <QueryView
+        loading={media.loading || news.loading}
+        errorKey={media.errorKey ?? news.errorKey}
+        hasData={view !== null && news.data !== null}
+      >
+        {view && news.data && (
+          <>
+            <CrisisBanner view={view} />
+            <div className={mstyles.header}>
+              <OptionGroup<MediaTab>
+                label={t('mediaUi.tabs')}
+                value={tab}
+                onChange={(next) => update({ tab: next })}
+                options={MEDIA_TABS.map((value) => ({ value, label: t(`mediaUi.tab.${value}`) }))}
+              />
+              {tab === 'news' && (
+                <OptionGroup<NewsFilter>
+                  label={t('mediaUi.news.filter')}
+                  value={filter}
+                  onChange={(next) => update({ filter: next })}
+                  options={[
+                    { value: 'all', label: t('mediaUi.news.all') },
+                    { value: 'us', label: t('mediaUi.news.us') },
+                  ]}
+                />
+              )}
+            </div>
+            {tab === 'news' && <NewsTab news={news.data} filter={filter} press={view.press} />}
+            {tab === 'social' && <SocialTab view={view} />}
+            {tab === 'statements' && <StatementsTab view={view} />}
+          </>
         )}
       </QueryView>
     </section>

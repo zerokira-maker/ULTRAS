@@ -3,6 +3,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
 import { memberLevel, roleDef } from '@/sim/career/roles';
+import { getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import type { Member, Protagonist } from '@/sim/members/types';
 import type { Group } from './types';
@@ -11,6 +12,33 @@ export function getGroup(world: World, id: string): Group {
   const g = world.groups[id];
   if (!g) throw Object.assign(new Error(`Unknown group ${id}`), { errorKey: 'error.group.unknown' });
   return g;
+}
+
+/** A group that still exists. */
+export function activeGroup(world: World, groupId: string | null | undefined): Group | null {
+  const group = groupId ? world.groups[groupId] : undefined;
+  return group && !group.dissolvedOn ? group : null;
+}
+
+/** Level of the leader (group leader, spokesperson, capo ultras). */
+const LEADER_LEVEL = 5;
+
+/** Is the protagonist the leader, who decides for this group? */
+export function protagonistLeads(world: World, data: GameData, groupId: string): boolean {
+  const p = getProtagonist(world);
+  return p.groupId === groupId && memberLevel(data, p) >= LEADER_LEVEL;
+}
+
+/** His group, when he leads it or holds one of these roles; else why it is not up to him. */
+export function groupRunBy(
+  world: World,
+  data: GameData,
+  roleIds: readonly string[],
+): Group | 'notMember' | 'role' {
+  const p = getProtagonist(world);
+  const group = activeGroup(world, p.groupId);
+  if (!group) return 'notMember';
+  return protagonistLeads(world, data, group.id) || p.roles.some((r) => roleIds.includes(r)) ? group : 'role';
 }
 
 export function groupLeaderId(group: Group): string | null {

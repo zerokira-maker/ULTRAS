@@ -37,6 +37,10 @@ export function formatCurrency(amount: number, language: Language): string {
   }).format(amount);
 }
 
+export function formatNumber(value: number, language: Language): string {
+  return new Intl.NumberFormat(language).format(value);
+}
+
 /** "A, B e C" */
 export function formatList(items: readonly string[], language: Language): string {
   return new Intl.ListFormat(language, { type: 'conjunction' }).format(items);

@@ -1,0 +1,763 @@
+{
+  "events": [
+    {
+      "id": "media-journalist-call",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "speaks": true
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "groupImage",
+                  "delta": 2
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -0.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-journalist-call.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-journalist-call.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "written",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 6,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": 0.5
+                    },
+                    {
+                      "type": "followers",
+                      "share": -0.01
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-journalist-call.outcome.writtenOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-journalist-call.outcome.writtenBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.media-journalist-call.outcome.decline"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline",
+      "expiresInDays": 3
+    },
+    {
+      "id": "media-leaked-chat",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "crisis": false
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "important": true,
+      "actors": {
+        "suspect": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "own",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.media-leaked-chat.outcome.own"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 6,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": -0.5
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-leaked-chat.outcome.waitOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "clubRelation",
+                      "delta": -2
+                    },
+                    {
+                      "type": "mediaCrisis",
+                      "op": "start"
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-leaked-chat.outcome.waitBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hunt",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "discretion",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "suspect",
+                  "delta": -10
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-leaked-chat.outcome.huntOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "suspect",
+                  "delta": -20
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "mediaCrisis",
+                  "op": "start"
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-leaked-chat.outcome.huntBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait",
+      "expiresInDays": 2
+    },
+    {
+      "id": "media-fake-page",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "manages": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "report",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "followers",
+              "share": -0.03
+            },
+            {
+              "type": "message",
+              "key": "event.media-fake-page.outcome.report"
+            }
+          ]
+        },
+        {
+          "id": "expose",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "technology",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "followers",
+                  "share": 0.03
+                },
+                {
+                  "type": "groupImage",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-fake-page.outcome.exposeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "followers",
+                  "share": -0.05
+                },
+                {
+                  "type": "groupImage",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-fake-page.outcome.exposeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "buy",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 150
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -150
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 6,
+                  "effects": [
+                    {
+                      "type": "followers",
+                      "share": 0.05
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-fake-page.outcome.buyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "group": "own",
+                      "delta": -1
+                    },
+                    {
+                      "type": "groupImage",
+                      "delta": -0.5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-fake-page.outcome.buyBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "report",
+      "expiresInDays": 4
+    },
+    {
+      "id": "media-hub-crew",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "activityToday",
+          "activity": "hub"
+        }
+      ],
+      "actors": {
+        "chair": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "welcome",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "groupImage",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-hub-crew.outcome.welcomeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -3
+                },
+                {
+                  "type": "relation",
+                  "actor": "chair",
+                  "delta": -6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-hub-crew.outcome.welcomeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "limits",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 0.5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -0.5
+            },
+            {
+              "type": "message",
+              "key": "event.media-hub-crew.outcome.limits"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": -1.5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.media-hub-crew.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 1
+    },
+    {
+      "id": "media-old-post",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "choices": [
+        {
+          "id": "own",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1.5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.media-old-post.outcome.own"
+            }
+          ]
+        },
+        {
+          "id": "defend",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "groupImage",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-old-post.outcome.defendOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -3
+                },
+                {
+                  "type": "groupImage",
+                  "delta": -1.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-old-post.outcome.defendBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "delete",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 6,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -0.5
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-old-post.outcome.deleteOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -3
+                    },
+                    {
+                      "type": "groupImage",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.media-old-post.outcome.deleteBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "delete",
+      "expiresInDays": 3
+    },
+    {
+      "id": "media-shop-ad",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 240,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "media",
+          "manages": true,
+          "minReach": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": 200
+            },
+            {
+              "type": "followers",
+              "share": -0.05
+            },
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.media-shop-ad.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "terms",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 120
+                },
+                {
+                  "type": "followers",
+                  "share": -0.02
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-shop-ad.outcome.termsOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -0.5
+                },
+                {
+                  "type": "groupRespect",
+                  "group": "own",
+                  "delta": -0.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.media-shop-ad.outcome.termsBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "group": "own",
+              "delta": 0.5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -0.5
+            },
+            {
+              "type": "message",
+              "key": "event.media-shop-ad.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 5
+    }
+  ]
+}

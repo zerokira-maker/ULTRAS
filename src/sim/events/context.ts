@@ -7,7 +7,7 @@ import type { SimContext } from '@/core/system';
 import { personParams } from '@/core/text';
 import type { MessagePerson, TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import type { ActorSelector } from '@/data/schemas/events';
+import type { ActorSelector, TrialFilter } from '@/data/schemas/events';
 import type { ConditionStatKey } from '@/data/schemas/people';
 import { holdsOrImplies, memberLevel, primaryRole } from '@/sim/career/roles';
 import { clubDef, hasClub } from '@/sim/football/defs';
@@ -16,6 +16,7 @@ import { bestContact, boardMemberIds, groupLeaderId, supervisorFor } from '@/sim
 import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
+import { accusedAmong } from '@/sim/law/eventEffects';
 import { closestFriend } from '@/sim/rivals/relations';
 import type { Protagonist } from '@/sim/members/types';
 import type { EffectScope, ScopeClubs, ScopeGroups } from './types';
@@ -149,12 +150,13 @@ function matchesFilters(ctx: SimContext, p: Protagonist, id: string, sel: ActorS
 /**
  * Binds actor names to member ids. Inherited bindings (chained events, tasks)
  * are kept when the member still exists. Returns null if an actor cannot be bound.
- * Consumes the RNG only for random picks (groupMember, boardMember).
+ * Consumes the RNG only for random picks (groupMember, boardMember). `trial`: the one an accused must have.
  */
 export function bindActors(
   ctx: SimContext,
   selectors: Record<string, ActorSelector>,
   inherited: Record<string, string> = {},
+  trial: TrialFilter = {},
 ): Record<string, string> | null {
   const names = Object.keys(selectors);
   if (names.length === 0) return {};
@@ -201,6 +203,9 @@ export function bindActors(
         picked = best;
         break;
       }
+      case 'accused':
+        picked = accusedAmong(ctx.world, pool, trial);
+        break;
     }
     if (!picked) return null;
     bound[name] = picked;

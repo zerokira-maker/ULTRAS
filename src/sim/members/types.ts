@@ -13,6 +13,7 @@
  */
 import type { GameDate } from '@/core/date';
 import type { TextParams } from '@/core/world';
+import type { TrialOutcome } from '@/data/schemas/justiceBalance';
 import type { AnyAttributeKey, AttributeKey, Gender, HiddenKey, Ideology } from '@/data/schemas/people';
 import type { CareerState } from '@/sim/career/types';
 import type { LeaveReason } from '@/sim/group/membership';
@@ -148,19 +149,22 @@ export interface PersonalLife {
   children: number;
 }
 
-/** Labels: law.case.<kind>. Trials (processi) are post-MVP: cases are records for now. */
+/** Labels: law.case.<kind>. */
 export const LEGAL_CASE_KINDS = ['stop', 'arrest', 'daspo', 'search', 'convocation'] as const;
 export type LegalCaseKind = (typeof LEGAL_CASE_KINDS)[number];
 
-/** Entry of the protagonist's legal record (sim/law). */
+/** Entry of the protagonist's legal record (sim/law). Open: DASPO in force, or a trial still to close it. */
 export interface LegalCase {
   id: ID;
   kind: LegalCaseKind | string;
   openedOn: GameDate;
   status: 'open' | 'closed';
-  /** DASPO cases: months and obbligo di firma. */
+  /** DASPO cases and convictions: months and obbligo di firma. */
   months?: number;
   reporting?: boolean;
+  /** How the trial ended, euro of the fine. */
+  outcome?: TrialOutcome;
+  fine?: number;
 }
 
 /** Placeholder: personal goals (sez. 8.4), generated from M3. */

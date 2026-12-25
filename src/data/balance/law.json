@@ -14,7 +14,7 @@
     "reportingPerGravity": 0.5
   },
   "stop": { "heat": 8, "daspoChance": 0.15, "legalCost": 150, "gravity": 0.3 },
-  "arrest": { "heat": 20, "daspoChance": 0.7, "legalCost": 800, "gravity": 0.8 },
+  "arrest": { "heat": 20, "daspoChance": 0.7, "legalCost": 300, "gravity": 0.8 },
   "questore": {
     "initial": 50,
     "min": 15,
@@ -24,5 +24,6 @@
     "noise": 4,
     "perIncident": 6,
     "effect": 0.4
-  }
+  },
+  "image": { "effect": 0.2 }
 }

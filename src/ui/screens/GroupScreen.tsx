@@ -34,6 +34,14 @@ function Stats({ g }: { g: GroupDetailView }) {
           <dd>{g.factionTension}</dd>
         </div>
       </dl>
+      {/* The media screen is about our group only. */}
+      {g.permissions.member && (
+        <div className={styles.actions}>
+          <FocusButton focusKey="group-media" onPress={() => uiStore.getState().setScreen('news')}>
+            {t('mediaUi.openFromGroup')}
+          </FocusButton>
+        </div>
+      )}
       {g.cohesionTerms && (
         <>
           <h3>{t('groupUi.cohesionTerms')}</h3>

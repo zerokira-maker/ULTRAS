@@ -21,20 +21,18 @@ import { ROLE } from '@/data/schemas/content';
 import { fireChainedEvent } from '@/sim/events/engine';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, lot, round1 } from '@/sim/football/math';
-import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
+import { activeGroup, groupLeaderId, protagonistGroupId, protagonistLeads } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import { changeRivalry, getRivalry, recordEpisode, thresholdBetween } from './relations';
 import {
   actingGroup,
-  activeGroup,
   answerOdds,
   answerTerms,
   boardLeaning,
   isFriend,
   memberFriction,
-  protagonistLeads,
   refusalReason,
   sidedFanbases,
   tieBlock,

@@ -48,6 +48,15 @@ const FLAG_LITERALS = new Set([
   'club.turnover',
   'club.drop',
   'club.incident',
+  // Lot salts of justice.
+  'law.charged',
+  'law.dismissal',
+  'law.guilt',
+  'law.conviction',
+  'law.informer',
+  'law.check',
+  'law.clues',
+  'law.confess',
   // On the day of a match outside the closed sector (sim/club/closure.ts).
   'club.outside',
 ]);
@@ -55,6 +64,13 @@ const placeholders = (s: string) =>
   [...s.matchAll(/\{(\w+)(?:, (?:(?:il|del|al)_day|day|(?:il|del|al|dal|nel|sul)(?:_cap)?))?\}/g)].map((m) => m[1]).sort();
 
 describe('i18n', () => {
+  it('the English texts never use the formatters that add an Italian article', () => {
+    const wrong = [...enKeys]
+      .filter(([, v]) => /\{\w+, (?:il|del|al|dal|nel|sul)(?:_|\})/.test(v))
+      .map(([k]) => k);
+    expect(wrong).toEqual([]);
+  });
+
   it('it.json and en.json have the same keys', () => {
     expect([...enKeys.keys()].sort()).toEqual([...itKeys.keys()].sort());
   });
