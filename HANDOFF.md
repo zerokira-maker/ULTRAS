@@ -12,11 +12,11 @@
 ### 0.0 Dove siamo (ripartire da qui)
 - **Tutte le voci della prova del 2026-12-23 sono fatte e committate:** Blocco 0 e 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`), P5 (`5872795`), P10 (`0e0addd`). Solo **P13 (allenamento) è rimandata**: non proporla se David non la chiede.
 - **P14 (schermata partita) e P15 (ingrandimento con lo schermo), prova del 2026-12-24, sono fatte e committate** («Fit the match on one screen and scale the interface (P14, P15)»): vedi 0.8.
-- **Verifiche all’ultima chiusura (M7, blocco 8 con le due correzioni sulle presenze):** typecheck ok, `eslint src tests e2e` pulito, Vitest 961 test in 91 file tutti verdi (lanciata in parti con `--shard`), Playwright 57/57, i 21 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano.
+- **Verifiche all’ultima chiusura (eventi allo stadio, sez. 0.11):** typecheck ok, `eslint src tests e2e` pulito, Vitest 1028/1028 (92 file), Playwright 57/57, i 24 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo, il primo da fare:** gli eventi ambientati allo stadio escono solo nei giorni in cui il protagonista va alla partita. Deciso da David il 2026-12-25, **codice non ancora iniziato**: tutto in sez. 0.11. Poi fermarsi.
-- **Dopo:** M7, blocco 9 (chiusura), **solo quando David lo dice**: sez. 0.10. Il piano è già approvato, non va ripresentato.
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) nel commit «Give the protagonist a partner and make match choices count (M7, block 8)». **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Eventi allo stadio solo se ci vai: fatto e committato** (`b0ce301`, sez. 0.11), da provare.
+- **Prossimo passo:** M7, blocco 9 (chiusura): cosa fare e con quali strumenti è in sez. 0.10, «Da dove parte il blocco 9». Il piano è già approvato, non va ripresentato. È l’ultimo blocco di M7.
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -36,13 +36,15 @@
 | M7, blocco 5 | schermata «Società»: richieste, contestazione, partita a settore chiuso (`blocco5-*`) |
 | M7, blocco 6 | schermata «Media» (prima «Notizie»): testate, post, comunicati, crisi di comunicazione (`blocco6-*`) |
 | M7, blocco 7 | schermata «Questura»: processi e avvocati, fughe di notizie, cassa legale; perquisizione a casa nell’inbox (`blocco7-*`) |
+| Eventi allo stadio | i tre salvataggi `stadio-*` (sez. 0.11): prima «Ci vado», poi «Non ci vado» |
 | M7, blocco 8 | «Vita privata» nella nuova partita e nel Profilo; incontro, crisi, nozze, processo raccontato a casa; scelte che decidono davvero se vai alla partita (`blocco8-*`) |
 
 **Aperto, senza decisione di David:**
 - **Attenzione del gruppo** a ~90: risolta in M7, blocco 1 (0.10).
 - **P6:** l’uscita con un posto libero ferma Continua una volta (circa una a stagione); il capo uscito lascia il posto vacante fino a 14 giorni se puoi candidarti. (Il testo di uscita è stato riscritto in M7, blocco 1.)
 - **P10:** dove il gemellato è vicino l’aiuto c’è a ogni scontro e non costa nulla; i gemellaggi iniziali restano 3 (David ha scelto di non aggiungerne).
-- **Eventi «allo stadio» a chi non ci va:** deciso da David, da fare per primo (sez. 0.11). I compiti restano come sono.
+- **Chi non va mai allo stadio vede meno decisioni** (sez. 0.11, misura): −8,5 a stagione se passa in sede, −11,5 se non passa nemmeno lì, con pause più lunghe. È l’effetto della regola; eventi nuovi «da casa» solo se David li chiede.
+- **`law-witness`** (testimone per un membro sotto processo) dice «Tu eri lì» anche a chi quel giorno non c’era. Non è un evento dello stadio, quindi non toccato.
 - **Piccoli limiti noti delle presenze:** `heavy-rain`/go non controlla i soldi del biglietto (senza soldi arriva «Partita saltata»); un biglietto pagato e poi una trasferta vietata non viene rimborsato.
 - **Sez. 7, punto 4:** discrepanza dopo un ricaricamento, mai riprodotta.
 
@@ -146,8 +148,8 @@ Un blocco alla volta: alla fine di ognuno suite completa e Playwright, HANDOFF a
 | 6 | Media e social: testate, tono, follower, comunicati (salvataggio v7→v8, con migrazione e test) | **Fatto e committato, da provare** |
 | 7 | Processi, avvocato, informatori, perquisizioni a casa (salvataggio v8→v9, con migrazione e test) | **Fatto e committato, da provare** |
 | 8 | Partner (salvataggio v9→v10), scelte e presenze allo stadio (v10→v11), con migrazioni e test | **Fatto e committato, da provare** |
-| 8 bis | Eventi allo stadio solo se ci vai (sez. 0.11) | **Da fare per primo** |
-| 9 | Chiusura: prova da 10 stagioni, `ultras-reviewer`, documenti (anche tabella 28.4) | da iniziare |
+| 8 bis | Eventi allo stadio solo se ci vai (sez. 0.11) | **Fatto e committato, da provare** |
+| 9 | Chiusura: prova da 10 stagioni, `ultras-reviewer`, documenti (anche tabella 28.4) | **prossimo** |
 
 Testi di tutta la fase (IT+EN), scritti: 54 eventi (10 blocco 3, 11 blocco 4, 9 blocco 5, 6 blocco 6, 6 blocco 7, 12 blocco 8), 36 notizie (`news.rivals`, `news.clubLife`, `news.media`, `news.law`), 15 comunicati, 42 post e 6 testate, più i messaggi sulla curva, sui media e sulla giustizia. Nel blocco 8 nessuna notizia: la vita privata non finisce sui giornali.
 
@@ -168,6 +170,7 @@ Testi di tutta la fase (IT+EN), scritti: 54 eventi (10 blocco 3, 11 blocco 4, 9 
 - Presenze: `presenze.sh` (stessi argomenti di `rinunce.sh`; `PLAN=0` = senza abbonamento né programmi) e `riassunto-presenze.cjs "PRIMA DOPO"`; `presenze-testi.cjs [parte/di]` elenca tutti gli eventi con scelte che parlano di partite, con i testi; `prima-presenze/src` è il codice prima della seconda correzione. `schermate-rinuncia.cjs <url> <cartella> [salvataggio] [scelta]`.
 - Rinunce alla partita: `rinunce.sh <stagioni> "<semi>" "<squadre>" "TAG:STYLE[:cartella src[:ALL]] …"` (`STYLE` = `stay` rinuncia sempre, `go` mai) e `riassunto-rinunce.cjs "TAG-STYLE …"`; `prima-rinunce/src` è il codice prima della correzione. `vecchio.config.ts` lancia un file di `tests/` su una copia di `src` (`SRC`), per provare che un test cade col codice vecchio.
 - Blocco 8: `partner.measure.ts` (`LOVE_MODE` = `single`, `couple`, `married`; `STYLE` = `curva`, `home`, `mixed`, `alone`; `TRAVEL=1` per chi va anche in trasferta) con `misura8.sh <TAG> <stagioni> "<semi>"` e `riassunto-partner.cjs <TAG> <modi> <stili> [log]`; `salvataggi8.measure.ts` crea i `blocco8-*` (**li riscrive**, `ONLY=<nome>` per uno); `verifica8.measure.ts` apre **tutti** i salvataggi, li gioca 200 giorni e li risalva (`PART=1/3` … per lanciarlo in parti); `schermate8.cjs <url> <cartella> [salvataggio]`. Non usare `MODE` come variabile: Vitest la riscrive.
+- Eventi allo stadio: `stadio.sh <TAG> [cartella src] ["semi"]` e `riassunto-stadio.cjs`; `prima-stadio/src` è il codice prima della regola. `salvataggi-presenza.measure.ts` crea i tre `stadio-*` (**li riscrive**), `schermate-stadio.cjs` li fotografa.
 
 **Scelte già riferite a David, senza una risposta esplicita** (non riaprirle di iniziativa; se dice qualcosa, si cambia)
 - Blocco 4: chi si unisce al tifo coordinato guadagna 1 punto di rispetto.
@@ -175,9 +178,18 @@ Testi di tutta la fase (IT+EN), scritti: 54 eventi (10 blocco 3, 11 blocco 4, 9 
 - Blocco 6: immagine neutra a 25, prezzo di toni e linee, voce di menu «Notizie» che diventa «Media», due funzioni spostate (vedi «Blocco 6, cosa c’è»).
 - Blocco 7: spese di un arresto da 800 a 300 € (l’avvocato ora si paga a parte), avvocati a 400 e 1200 €, parole usate per l’informatore («parla con la questura», mai «infame»), a un innocente cacciato la verità arriva dopo 2–4 mesi.
 - Blocco 8: età minima 18 anni, numeri della tolleranza, costi di nozze e separazione, nessuna notizia sulla vita privata.
+- Eventi allo stadio: `transport-strike` e `heavy-rain` escono anche a chi ha scelto «Non ci vado»; `law-witness` dice «Tu eri lì» a chi non c’era; i messaggi sul viaggio del gruppo arrivano anche a chi resta a casa; chi non va mai allo stadio vede meno decisioni.
 
 **Da dove parte il blocco 9**
-- Prova da 10 stagioni (rapporti, curva e società che si muovono senza saturare), `ultras-reviewer` su tutta la fase, tabella 28.4 di CLAUDE.md su «completata». Poi fermarsi: M8 la avvia David in un’altra chat.
+È una chiusura: nessuna funzione nuova. In ordine:
+1. **Prova da 10 stagioni** con tutti i blocchi insieme (le misure da 10 stagioni si fermano al blocco 4: dal 5 in poi carriere da 1 a 5 stagioni, e gli ultimi due lavori hanno cambiato quali eventi escono). Quattro squadre, almeno protagonista passivo e capo. Domanda: rapporti, curva, società, media e giustizia si muovono ancora senza fermarsi a 0 o a 100?
+   - `stagioni.measure.ts` con `SEASONS=10` copre già società, allenatori, presidenti, multe, statistiche del gruppo, scontri e tempo di un giorno. **Non** registra rapporti tra tifoserie, egemonia, immagine dei media e processi: vanno aggiunti lì.
+   - Valori da confrontare, già misurati (più sotto, nei blocchi): cambi di rapporto 1–3 a stagione in Italia, odi 33–38, gemellaggi 2–7, amicizie 5–9; egemonia cambiata in 8 partite su 12; scontri circa 7,5–8,3 a stagione; attenzione 25–65, rispetto 63–96, reputazione 46–87.
+   - Se qualcosa satura o esce da questi intervalli: misurare la causa e dirlo a David prima di cambiare un numero.
+2. **`ultras-reviewer` su tutta la fase:** `git diff 29f0ec9..HEAD` (blocchi 1–8 bis), con le sezioni 13, 14, 15, 19 e 23 di CLAUDE.md. È grande: conviene dividerlo in parti (curva e tifoserie; società e media; giustizia, partner e presenze). I rapporti vanno verificati nel codice prima di correggere. Bug veri: si correggono con il loro test. Cambi di gioco o di bilanciamento: si chiedono a David.
+3. **Verifiche finali:** typecheck, lint, suite completa in due metà, poi Playwright, poi `verifica8` sui 24 salvataggi.
+4. **Documenti:** riga M7 della tabella 28.4 di CLAUDE.md su «completata», questo file, e l’elenco di cosa provare in gioco per tutta M7.
+5. **Fermarsi.** M8 la avvia David in un’altra chat, con `/fase-m8`. Commit e push solo se li chiede.
 
 **Decisioni di David**
 1. Attenzione del gruppo: −6% a settimana. Rispetto sopra 60 e reputazione sopra 50: −5% al mese della parte in eccesso.
@@ -353,39 +365,54 @@ Testi di tutta la fase (IT+EN), scritti: 54 eventi (10 blocco 3, 11 blocco 4, 9 
 - **Non provato:** controller vero, touch, testo ingrandito, protagonista donna visto a schermo (i testi sono coperti dai test).
 - **Da sapere:** durante un DASPO senza obbligo di firma la tolleranza sale, perché si è a casa. Dopo un rifiuto si aspettano sei mesi prima di un altro incontro. L’e2e nuovo è in `e2e/partner.spec.ts`.
 
-### 0.11 Da fare per primo — eventi allo stadio solo se ci vai
+### 0.11 Eventi allo stadio solo se ci vai — fatto (2026-12-25), committato (`b0ce301`)
 
-**Decisione di David (2026-12-25), parole sue:** «Solo se ci vai. Escono solo i giorni in cui vai alla partita; i compiti restano come sono». Quindi si toccano gli eventi, **non i compiti**. Codice non ancora iniziato.
+**Decisione di David (2026-12-25), parole sue:** «Solo se ci vai. Escono solo i giorni in cui vai alla partita; i compiti restano come sono».
 
-**Il problema, misurato** (`presenze.sh`, una stagione, 33 eventi del mattino): ne escono circa 9 a stagione. Chi non ha abbonamento né programmi ne vive da casa l’84%, chi va sempre il 18% (infortuni, DASPO, rinunce).
+**Come funziona**
+- **Una regola sola:** `absenceReason` in `src/sim/career/attendance.ts` dice cosa tiene lontano il protagonista (settore chiuso, nessun programma, DASPO, infortunio, trasferta vietata, soldi) o `null` se ci va. La usano `processFollowedMatch` la sera e gli eventi del mattino, tramite `goesToday`.
+- **Mattino:** condizione nuova `{ "type": "goesToMatch", "value": true }` (34 eventi: tutto l’elenco di partenza, `unofficial-scarves` intero, perché le due varianti hanno le stesse scelte).
+- **Sera:** `{ "type": "activityToday", "activity": "match" }`. Ai 10 dell’elenco se ne sono aggiunti 4 trovati rileggendo i testi: `matchday-outflow`, `matchday-id-check`, `matchday-banner-damaged`, `curva-drums` (quest’ultimo esce anche in sede, come prima).
+- **Scontri:** `activityToday` ha anche `"clash"` (era nello scontro di oggi). Serve a `cl-found-material` e `cl-footage-id`, che uscivano anche a chi non c’era: il secondo poteva dare un DASPO a chi era rimasto a casa. Non si usa `match`, perché uno scontro dopo la partita si risolve il giorno dopo.
+- **Trasferte:** basta «ci va». Chi parte senza il pullman del gruppo (il gruppo non organizza) è raro: 1–2 volte su circa 470 presenze misurate.
+- **Non toccati:** gli eventi che decidono se ci va, quelli per chi resta fuori, quelli al telefono, al lavoro, in sede o in ospedale, i messaggi senza scelte, i compiti. L’elenco con il motivo è la tabella `ELSEWHERE` di `tests/stadiumEvents.test.ts`.
+- **Salvataggio:** formato invariato (v11). Una decisione già aperta resta rispondibile, anche se nel frattempo si cambia idea.
 
-**Come funziona oggi**
-- Mattino: `runEventPass` in `onDayStart`, prima della partita. Nessuna condizione guarda se il protagonista ci va. Serve una condizione nuova (schema in `src/data/schemas/events.ts`, controllo in `src/sim/events/conditions.ts`).
-- Sera: `onDayEnd`, dopo la carriera. **La condizione esiste già:** `{ "type": "activityToday", "activity": "match" }` (guarda `career.lastMatch.attended`). Basta aggiungerla agli eventi che non ce l’hanno.
-- Chi entra davvero lo decide `processFollowedMatch` (`src/sim/career/attendance.ts`): settore non chiuso, `plansToAttend`, niente DASPO, niente infortunio, trasferta non vietata, soldi per `matchCost`. Al mattino si sa già tutto. Conviene una funzione sola usata da entrambi, così le due regole non si separano.
-- `happensInStand` (`src/sim/events/engine.ts`) già esclude questi eventi quando il settore è chiuso: stesso punto, da tenere coerente.
+**Per un evento nuovo:** se chiede il giorno della partita (o di uno scontro) e ha scelte, deve avere una delle condizioni oppure stare in `ELSEWHERE`; altrimenti il test cade.
 
-**Eventi del mattino, elenco di partenza (34, da rileggere uno per uno)**
-- `career-basics`: scarf-seller. `curva-life`: curva-challenge-rank. `weather-rivalry`: heat-faint, police-checkpoint.
-- `matchday`: matchday-gathering, -gate, -meeting-point-change, -march-escort, -pole-check, -ticket-shortage, -drum-stuck, -visiting-bus, -slo-message, -forbidden-offer, -newcomer-lost, -cold-queue, -chant-rehearsal.
-- `stadium-matchday`, `mistakes-consequences`, `money-club`: gate-search, wrong-sector-ticket, chant-out-of-time, taken-spot, steward-warning, minute-of-silence, fare-dodger, unofficial-scarves (solo la variante v2 è davanti allo stadio).
-- Trasferte: en-march-provocation, en-banner-in-sight, tr-coach-breakdown, tr-motorway-jam, tr-route-checkpoint, tr-service-area-stop, tr-twin-welcome, tr-away-tickets-missing, tr-escort-rules. Parlano del pullman del gruppo: guardare se basta «ci va» o serve che viaggi col gruppo (`protagonistTravels` in `src/sim/trips/journey.ts`).
+**Misura** (una stagione, 16 coppie di carriere con lo stesso seme, ± errore; `stadio.sh`, `stadio.measure.ts`, `riassunto-stadio.cjs`; «prima» = `prove.local/prima-stadio/src`):
 
-**Eventi della sera senza `activityToday: match` (10, da rileggere):** gr-kids-in-the-stand, fa-banner-spot, found-wallet, lost-child, crowded-exit, fall-after-goal, whistles-after-loss, sleepless-away, matchday-win-celebration, matchday-loss-argument.
+| | Non va mai, passa in sede | Non va mai, nemmeno in sede | Va solo se invitato | Solo abbonamento | Va sempre |
+|---|---|---|---|---|---|
+| Decisioni | 35,2 → 26,7 (±1,3) | 27,8 → 16,3 (±1,1) | 37,1 → 30,9 (±1,1) | 40,9 → 34,5 (±1,6) | 46,8 → 45,8 (±1,0) |
+| di cui nei primi 90 giorni | 8,2 → 7,3 | 7,8 → 6,3 | 7,7 → 7,4 | 8,2 → 7,6 | 8,4 → 8,5 |
+| Pausa più lunga senza decisioni (giorni) | 34 → 41 | 42 → 72 | 34 → 40 | 33 → 37 | 30 → 31 |
+| Messaggi senza scelte | 81 → 91 | 84 → 96 | 82 → 88 | 78 → 84 | 70 → 72 |
+| Eventi dello stadio vissuti da casa | 10,9 → 0 | 12,0 → 0 | 10,3 → 0,1 | 6,5 → 0 | 1,8 → 0,1 |
+| Presenze | 0 | 0 | 5,5 → 6,9 (±0,5) | 18,7 → 18,3 | 29,1 → 30,1 (±1,2) |
+| Rispetto a fine stagione | 12,1 → 8,9 (±0,9) | 9,9 → 6,3 (±0,4) | 23,2 → 23,5 | 35,6 → 34,6 | 65,4 → 67,2 |
 
-**Da non toccare**
-- Quelli che decidono se ci va (tabella `PRESENCE` di `tests/matchPresence.test.ts`): devono poter uscire anche a chi non aveva programmi. Vale anche per `ticket-tout`, fatto per chi è senza biglietto.
-- Quelli scritti per chi resta fuori o a casa: lw-daspo-outside, partner-daspo, club-outside-gates.
-- Messaggi e notizie senza scelte (`msg-*`, `news-*`): arrivano a tutti. Quelli di lavoro o social: colleague-rival-fan, online-taunt.
-- I compiti.
+- **Cosa prende il posto:** in gran parte messaggi e notizie senza scelte. Tra le decisioni salgono, per chi non va mai, `heavy-rain` (0,1 → 0,7) e `transport-strike` (0,3 → 0,8), poi `rival-at-the-bar` (1,6 → 2,0) e `partner-weekend` (0,8 → 1,1): poco più di mezza volta in più a stagione al massimo.
+- **Il rispetto in meno** è quello che prima si guadagnava da casa rispondendo a scene di stadio.
+- **Lo 0,1 rimasto:** la mattina ci andava, poi qualcosa successo lo stesso giorno lo ha tenuto fuori. Con «prima» e «dopo» il livello raggiunto è uguale.
+- **Tempi:** metà dei giorni sotto 7 ms, 95% sotto 50 ms, il più lento 202 ms (4.800 giorni, con tre misure insieme sul computer; da soli non rimisurati).
 
-**Da misurare e dire a David:** al massimo un evento casuale per mattino, quindi tolti questi ne escono altri al loro posto, oppure niente. Guardare quanti eventi con scelta vede in una stagione chi non va quasi mai, soprattutto all’inizio della carriera, e quali diventano più frequenti. «Prima» = copia di `src` com’è ora (blocco 8 finito), da fare prima di scrivere codice.
+**Salvataggi di prova** in `prove.local/`, Genuense, membro attivo con abbonamento, «Ci vado» già scelto (`salvataggi-presenza.measure.ts`, che li cerca apposta: situazioni nate da sole, solo il ruolo è dato a mano):
+| Salvataggio | Da dove | Con «Ci vado» | Con «Non ci vado» |
+|---|---|---|---|
+| `stadio-mattina` | 24 ottobre 2026, vigilia di Genuense–Sassolo | Continua → controlli ai varchi | nessuna decisione |
+| `stadio-trasferta` | 28 novembre 2026, vigilia della trasferta con l’Atalanda | Continua → coda in autostrada | nessuna decisione |
+| `stadio-sera` | 1 novembre 2026, giorno della partita con la Cremonenze | Simula → deflusso | nessun evento dello stadio (arriva un compito, «Volantini») |
 
-**Attenzione**
-- Dopo l’evento del mattino il giocatore può ancora cambiare idea da «Prossime partite»: è già così, non è chiesto di impedirlo.
-- Il salvataggio non dovrebbe cambiare (resta v11). Una decisione già aperta in un salvataggio deve restare rispondibile.
-- Test: ogni evento dell’elenco non esce se non ci va ed esce se ci va; più un controllo che cada quando un evento nuovo ambientato allo stadio non ha la condizione.
-- `presenze.measure.ts` conta gli eventi da casa con la lista `STAND` (solo mattino): aggiungere quelli della sera.
+**Schermate** guardate a 1280×720 in italiano: i tre salvataggi, con «Ci vado» e con «Non ci vado», si comportano come in tabella (`schermate-stadio.cjs`).
+
+**Da sapere:** gli eventi che decidono se ci va (`transport-strike`, `heavy-rain`, …) escono anche a chi ha già scelto «Non ci vado», e la risposta può riportarlo alla partita: era così anche prima, lasciato com’era.
+
+**Test esistenti adattati** (cambia solo la preparazione, non cosa controllano): in `curvaTable.test.ts` il protagonista ora va alla partita, o è passato in sede; in `matchPresence.test.ts` la carriera di prova gira senza gli altri eventi che chiedono se andare, perché la risposta automatica a uno di quelli (`transport-strike`) lo rimandava alla partita appena saltata.
+
+**Da sapere:** i messaggi del viaggio del gruppo (`trips.msg.*`: partenza, guasto, controllo, «Incontrate i tifosi…») arrivano ancora anche a chi resta a casa, come tutti i messaggi senza scelte.
+
+**Non provato:** controller vero, touch.
 
 ---
 
@@ -398,7 +425,8 @@ Commit recenti:
 
 | Commit | Contenuto |
 |---|---|
-| «Give the protagonist a partner…» | M7, blocco 8: partner, scelte e presenze allo stadio (salvataggi v10 e v11) |
+| `b0ce301` | Eventi allo stadio solo nei giorni in cui il protagonista ci va (sez. 0.11) |
+| `ce933fe` | M7, blocco 8: partner, scelte e presenze allo stadio (salvataggi v10 e v11) |
 | `9c5882f` | M7, blocchi 6–7: media e social, processi, avvocati, informatori, perquisizioni a casa (salvataggio v9) |
 | `0b69b83` | M7, blocchi 1–5: valori che tornano alla normalità, tifoserie, gemellaggi, curva, società |
 | `29f0ec9` | Fasi M7–M9c preparate, solo Opus |
@@ -435,7 +463,7 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint .
-npx vitest run       # ~3,5–6 min, tutta la suite (961 test)
+npx vitest run       # ~3,5–6 min, tutta la suite (1028 test)
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
 npx playwright test  # 57 test, ~4 min
 ```
@@ -586,7 +614,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (ultimo commit di codice: «Give the protagonist a partner and make match choices count (M7, block 8)» o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `b0ce301` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
