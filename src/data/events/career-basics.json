@@ -32,6 +32,10 @@
         {
           "type": "matchday",
           "value": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [

@@ -94,7 +94,9 @@ describe('giving up a match', () => {
 
 /** Plays from November to the match given up, answering `choice` on the right day; which matches was he at? */
 function playThrough(c: (typeof CASES)[number], choice: string): { kind: Kind; attended: boolean }[] {
-  const engine = GameEngine.newGame(4, data, {}, {});
+  // Any other event that asks whether he goes would have the last word on the same match: only this one is left.
+  const only = { ...data, events: data.events.filter((e) => e.id === c.event || !mentions(e.choices.flatMap((x) => x.effects))) };
+  const engine = GameEngine.newGame(4, only, {}, {});
   const { ctx } = engine as unknown as { ctx: TestContext };
   const world = (): World => ctx.world;
   const seen: { kind: Kind; attended: boolean }[] = [];

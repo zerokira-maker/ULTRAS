@@ -803,6 +803,10 @@
           "home": false
         },
         {
+          "type": "activityToday",
+          "activity": "match"
+        },
+        {
           "type": "occupation",
           "kinds": ["worker", "shift-worker", "self-employed", "student"]
         }

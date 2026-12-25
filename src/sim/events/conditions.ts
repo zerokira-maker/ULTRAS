@@ -6,6 +6,7 @@
 import { dayOfMonth, diffDays, month, weekday } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import type { Condition } from '@/data/schemas/events';
+import { goesToday } from '@/sim/career/attendance';
 import { partnerCondition } from '@/sim/career/partner';
 import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
@@ -145,10 +146,12 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'trial':
     case 'judges':
       return lawCondition(world, data, c, scope.actors);
+    case 'goesToMatch':
+      return goesToday(world, data) === c.value;
     case 'activityToday':
-      return c.activity === 'hub'
-        ? p.career.hubVisits.lastOn === world.date
-        : p.career.lastMatch?.date === world.date && p.career.lastMatch.attended;
+      if (c.activity === 'hub') return p.career.hubVisits.lastOn === world.date;
+      if (c.activity === 'clash') return world.clashes.history.some((r) => r.date === world.date && r.protagonist !== null);
+      return p.career.lastMatch?.date === world.date && p.career.lastMatch.attended;
     case 'chance':
       return ctx.rng.chance(c.p);
     case 'any':

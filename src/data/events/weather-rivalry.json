@@ -190,6 +190,10 @@
           "value": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "month",
           "months": [7, 8, 9]
         }
@@ -697,6 +701,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",

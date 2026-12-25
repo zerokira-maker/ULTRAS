@@ -8,13 +8,13 @@
 import { agendaOn } from '@/core/agenda';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
-import type { ID, World } from '@/core/world';
+import type { ID, TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { AttributeKey } from '@/data/schemas/people';
 import { homeTicket } from '@/sim/club/agreements';
 import { tell as tellClub } from '@/sim/club/news';
 import { curvaOutOf, sectorClosed } from '@/sim/club/sector';
-import { affiliatedGroup } from '@/sim/events/context';
+import { affiliatedGroup, todaysMatch } from '@/sim/events/context';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, round1 } from '@/sim/football/math';
 import { findMatch, tierOfClub, type MatchLocation } from '@/sim/football/state';
@@ -95,6 +95,33 @@ export function plansToAttend(world: World, p: Protagonist, m: Match): boolean {
   return isHomeMatch(world, m) && p.career.seasonTicketSeason === world.season;
 }
 
+/** closed: his sector is, the curva decides where he is (closedStand). none: he was not going anyway. */
+export type AbsenceReason = 'closed' | 'none' | 'daspo' | 'injured' | 'banned' | 'money';
+
+/**
+ * What keeps him from the match, null when he goes. THE rule on who gets in: the evening counts the
+ * attendance with it, and the events of the morning ask it before the match (condition goesToMatch).
+ */
+export function absenceReason(world: World, data: GameData, p: Protagonist, m: Match): AbsenceReason | null {
+  if (standClosed(world, data, p, m)) return 'closed';
+  if (!plansToAttend(world, p, m)) return 'none';
+  // DASPO (sez. 19): no stadium; the protagonist can still work behind the scenes.
+  if (hasActiveDaspo(p, world.date)) return 'daspo';
+  if (isInjured(p, world.date)) return 'injured';
+  // Away ban (questura, sez. 17): no trip for anyone.
+  if (!isHomeMatch(world, m) && world.matchdayPlans?.[m.id]?.travel?.status === 'banned') return 'banned';
+  return p.personalMoney < matchCost(world, data, p, m) ? 'money' : null;
+}
+
+/** Is today a day at the match for him: before kick-off he is going, afterwards he was there. */
+export function goesToday(world: World, data: GameData): boolean {
+  const p = getProtagonist(world);
+  if (p.career.lastMatch?.date === world.date) return p.career.lastMatch.attended;
+  const ref = todaysMatch(world, data);
+  const m = ref && !ref.played ? findMatch(world, ref.matchId)?.match : undefined;
+  return m !== undefined && absenceReason(world, data, p, m) === null;
+}
+
 export function matchOutcome(world: World, m: Match): LastMatch['outcome'] | null {
   const r = m.result;
   if (!r) return null;
@@ -124,51 +151,16 @@ export function processFollowedMatch(ctx: SimContext): void {
   const p = getProtagonist(world);
   const cfg = data.balance.career;
   const home = isHomeMatch(world, m);
-  let attended = false;
-  let outside = false;
-
-  if (standClosed(world, data, p, m)) outside = closedStand(ctx, p, m);
-  else if (plansToAttend(world, p, m)) {
-    const cost = matchCost(world, data, p, m);
-    // DASPO (sez. 19): no stadium; the protagonist can still work behind the scenes.
-    if (hasActiveDaspo(p, world.date)) {
-      pushMessage(ctx, {
-        kind: 'info',
-        titleKey: 'inbox.career.missedMatch.title',
-        bodyKey: 'inbox.career.missedMatch.body.daspo',
-        params: { until: p.status.daspo?.until ?? '', reporting: p.status.daspo?.reporting ? 1 : 0 },
-      });
-    } else if (isInjured(p, world.date)) {
-      pushMessage(ctx, {
-        kind: 'info',
-        titleKey: 'inbox.career.missedMatch.title',
-        bodyKey: 'inbox.career.missedMatch.body.unavailable',
-        params: {},
-      });
-    } else if (!home && world.matchdayPlans?.[m.id]?.travel?.status === 'banned') {
-      // Away ban (questura, sez. 17): no trip for anyone.
-      pushMessage(ctx, {
-        kind: 'info',
-        titleKey: 'inbox.career.missedMatch.title',
-        bodyKey: 'trips.msg.missedBanned.body',
-        params: { opponent: clubDef(data, m.home).name },
-      });
-    } else if (p.personalMoney < cost) {
-      pushMessage(ctx, {
-        kind: 'info',
-        titleKey: 'inbox.career.missedMatch.title',
-        bodyKey: 'inbox.career.missedMatch.body.money',
-        params: { cost },
-      });
-    } else {
-      attended = true;
-      p.personalMoney -= cost;
-      const opponent = clubDef(data, home ? m.away : m.home).name;
-      rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
-      countAttendance(p, home);
-      stand(ctx, p, home);
-    }
-  }
+  const reason = absenceReason(world, data, p, m);
+  const attended = reason === null;
+  const outside = reason === 'closed' && closedStand(ctx, p, m);
+  if (attended) {
+    p.personalMoney -= matchCost(world, data, p, m);
+    const opponent = clubDef(data, home ? m.away : m.home).name;
+    rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
+    countAttendance(p, home);
+    stand(ctx, p, home);
+  } else if (reason !== 'closed' && reason !== 'none') tellMissed(ctx, p, m, reason);
   const moraleTable = attended || outside ? cfg.attendance.morale : cfg.attendance.absentMorale;
   p.status.morale = clamp(p.status.morale + moraleTable[outcome], 0, 100);
   const opponentId = m.home === world.followedClubId ? m.away : m.home;
@@ -177,6 +169,22 @@ export function processFollowedMatch(ctx: SimContext): void {
   delete p.career.matchPlan[m.id];
   delete p.career.paidAhead[m.id];
   refreshLadder(ctx);
+}
+
+/** He meant to go and could not: the message says why. */
+function tellMissed(ctx: SimContext, p: Protagonist, m: Match, reason: Exclude<AbsenceReason, 'closed' | 'none'>): void {
+  const { world, data } = ctx;
+  const texts: Record<typeof reason, [bodyKey: string, params: TextParams]> = {
+    daspo: [
+      'inbox.career.missedMatch.body.daspo',
+      { until: p.status.daspo?.until ?? '', reporting: p.status.daspo?.reporting ? 1 : 0 },
+    ],
+    injured: ['inbox.career.missedMatch.body.unavailable', {}],
+    banned: ['trips.msg.missedBanned.body', { opponent: clubDef(data, m.home).name }],
+    money: ['inbox.career.missedMatch.body.money', { cost: matchCost(world, data, p, m) }],
+  };
+  const [bodyKey, params] = texts[reason];
+  pushMessage(ctx, { kind: 'info', titleKey: 'inbox.career.missedMatch.title', bodyKey, params });
 }
 
 /**

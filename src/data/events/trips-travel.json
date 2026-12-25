@@ -10,6 +10,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "actors": {
@@ -128,6 +132,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [
@@ -210,6 +218,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [
@@ -344,6 +356,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [
@@ -528,6 +544,10 @@
           "home": false
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "level",
           "min": 1
         },
@@ -592,6 +612,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",
@@ -783,6 +807,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",

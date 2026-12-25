@@ -5,7 +5,10 @@
       "weight": 9,
       "repeatable": true,
       "cooldownDays": 21,
-      "conditions": [{ "type": "matchday", "value": true }],
+      "conditions": [
+        { "type": "matchday", "value": true },
+        { "type": "goesToMatch", "value": true }
+      ],
       "choices": [
         {
           "id": "wait",
@@ -46,7 +49,11 @@
       "weight": 8,
       "repeatable": true,
       "cooldownDays": 28,
-      "conditions": [{ "type": "matchday", "value": true }, { "type": "level", "min": 1 }],
+      "conditions": [
+        { "type": "matchday", "value": true },
+        { "type": "goesToMatch", "value": true },
+        { "type": "level", "min": 1 }
+      ],
       "choices": [
         {
           "id": "show",
@@ -91,7 +98,10 @@
       "repeatable": true,
       "cooldownDays": 14,
       "weightMods": [{ "when": [{ "type": "flag", "key": "mday.tension", "min": 1 }], "factor": 4 }],
-      "conditions": [{ "type": "flag", "key": "mday.played", "set": true }],
+      "conditions": [
+        { "type": "flag", "key": "mday.played", "set": true },
+        { "type": "activityToday", "activity": "match" }
+      ],
       "choices": [
         {
           "id": "withGroup",
@@ -170,6 +180,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",
@@ -265,6 +279,10 @@
           "value": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "level",
           "min": 1
         }
@@ -345,6 +363,10 @@
       "conditions": [
         {
           "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "goesToMatch",
           "value": true
         },
         {
@@ -441,6 +463,10 @@
           "home": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "level",
           "min": 1
         }
@@ -531,6 +557,10 @@
       "conditions": [
         {
           "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "goesToMatch",
           "value": true
         },
         {
@@ -637,6 +667,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [
@@ -713,6 +747,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",
@@ -810,6 +848,10 @@
       "conditions": [
         {
           "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "goesToMatch",
           "value": true
         },
         {
@@ -946,6 +988,10 @@
         {
           "type": "matchday",
           "value": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [
@@ -997,6 +1043,10 @@
       "conditions": [
         {
           "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "goesToMatch",
           "value": true
         },
         {
@@ -1085,6 +1135,10 @@
           "value": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "level",
           "min": 1
         }
@@ -1142,6 +1196,10 @@
           "type": "flag",
           "key": "mday.played",
           "set": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         },
         {
           "type": "recentResult",
@@ -1225,6 +1283,10 @@
           "type": "flag",
           "key": "mday.played",
           "set": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         },
         {
           "type": "recentResult",
@@ -1322,6 +1384,10 @@
           "type": "flag",
           "key": "mday.played",
           "set": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         },
         {
           "type": "stat",
@@ -1495,6 +1561,10 @@
           "type": "flag",
           "key": "mday.played",
           "set": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         },
         {
           "type": "level",

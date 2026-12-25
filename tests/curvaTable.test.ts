@@ -629,7 +629,12 @@ describe('the shipped events of the curva', () => {
     };
     const outside = id === 'curva-takeover' || id.startsWith('curva-common-vote');
     const { ctx, mine, others } = setup(roles[id] ?? [ROLE.groupLeader], { hegemon: !outside });
-    before(ctx, true, 0);
+    const today = before(ctx, true, 0);
+    const p = getProtagonist(ctx.world);
+    // He goes to the match (morning events), or was at the hub today (evening ones).
+    p.personalMoney = 1000;
+    p.career.matchPlan[today.id] = true;
+    if (id === 'curva-drums') p.career.hubVisits.lastOn = ctx.world.date;
     for (const g of others) g.stats.respect = mine.stats.respect;
     const [a, b] = others as [Group, Group];
     phase(ctx, a, id === 'curva-young-capo' ? 'rise' : 'fall');

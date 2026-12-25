@@ -136,6 +136,10 @@
           "home": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "level",
           "max": 1
         }
@@ -673,6 +677,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         }
       ],
       "actors": {
@@ -762,6 +770,10 @@
           "type": "matchday",
           "value": true,
           "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",

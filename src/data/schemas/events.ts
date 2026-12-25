@@ -53,7 +53,7 @@ import { RIVALRY_EVENT_KINDS, RIVALRY_TYPE_VALUES, type RivalryEventKind } from 
  *
  * EXAMPLE (see src/data/events/career-basics.json for working ones):
  * { "id": "lost-scarf", "phase": "evening", "weight": 5,
- *   "conditions": [{ "type": "matchday", "value": true }],
+ *   "conditions": [{ "type": "matchday", "value": true }, { "type": "activityToday", "activity": "match" }],
  *   "actors": { "friend": { "pick": "contact" } },
  *   "choices": [
  *     { "id": "help", "riskHint": "low", "effects": [{ "type": "relation", "actor": "friend", "delta": 5 }] },
@@ -130,8 +130,18 @@ export type Condition =
   | { type: 'event'; id: string; fired: boolean; withinDays?: number }
   | { type: 'seasonTicket'; value: boolean }
   | { type: 'injured'; value: boolean }
-  /** The protagonist did this today: went to the match / visited the group's hub. */
-  | { type: 'activityToday'; activity: 'match' | 'hub' }
+  /**
+   * The protagonist did this today: was at the match / visited the group's hub / was in a clash. For the
+   * evening: an event of the evening set at the stadium or on the way back needs activity 'match'.
+   */
+  | { type: 'activityToday'; activity: 'match' | 'hub' | 'clash' }
+  /**
+   * He goes (true) / does not go (false) to today's match, as things are now: his plans, DASPO, injury,
+   * away ban, money (sim/career/attendance.ts absenceReason). An event of the morning set at the
+   * stadium or on the way there needs it; what is set elsewhere goes in the table of
+   * tests/stadiumEvents.test.ts.
+   */
+  | { type: 'goesToMatch'; value: boolean }
   /** M5: units of an item type (balance items.json) in the protagonist's group stock. */
   | { type: 'item'; itemType: string; min?: number; max?: number }
   /** M5: the protagonist has an active DASPO (true) / has none (false). */
@@ -251,7 +261,8 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('seasonTicket'), value: z.boolean() }),
     z.object({ type: z.literal('injured'), value: z.boolean() }),
-    z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub']) }),
+    z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub', 'clash']) }),
+    z.object({ type: z.literal('goesToMatch'), value: z.boolean() }),
     z.object({ type: z.literal('item'), itemType: idSchema, ...range }),
     z.object({ type: z.literal('daspo'), value: z.boolean() }),
     z.object({

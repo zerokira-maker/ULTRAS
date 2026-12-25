@@ -633,6 +633,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         }
       ],
       "actors": {

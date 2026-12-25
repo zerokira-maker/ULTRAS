@@ -10,6 +10,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         }
       ],
       "choices": [
@@ -117,6 +121,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",
@@ -251,6 +259,10 @@
           "value": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "level",
           "max": 0
         },
@@ -351,6 +363,10 @@
         {
           "type": "matchday",
           "value": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         },
         {
           "type": "recentResult",
@@ -555,6 +571,10 @@
           "home": true
         },
         {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
           "type": "role",
           "roles": ["curva-fan", "sympathizer", "season-ticket-holder"]
         }
@@ -718,6 +738,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         }
       ],
       "choices": [
@@ -774,6 +798,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
         },
         {
           "type": "level",
@@ -955,6 +983,10 @@
           "type": "matchday",
           "value": true,
           "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         }
       ],
       "choices": [
@@ -1044,6 +1076,10 @@
         {
           "type": "matchday",
           "value": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
         },
         {
           "type": "recentResult",

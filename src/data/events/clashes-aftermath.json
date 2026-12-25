@@ -13,6 +13,10 @@
           "set": true
         },
         {
+          "type": "activityToday",
+          "activity": "clash"
+        },
+        {
           "type": "level",
           "min": 1
         }
@@ -621,6 +625,10 @@
           "type": "flag",
           "key": "clash.today",
           "set": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "clash"
         }
       ],
       "choices": [
