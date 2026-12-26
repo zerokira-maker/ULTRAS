@@ -544,6 +544,31 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 | `news-weather-away-cold` 2 → 8 | Non usciva mai | Lasciarla a 2 | Peso nell’evento |
 | Test del morale riscritto | Vedi «Test cambiato» | Cambiare seme | `tests/morale.test.ts` |
 
+#### Blocco 4 — bilancio (2026-12-26, committato in `7ea5b93`)
+- **Schermata «Economia»** (menu dopo «Trasferte»; in inglese «Finances»): in alto cassa, cassa legale, saldo del mese e della stagione, cassa prevista. Quattro sezioni: **Mesi** (stagione in corso, con il totale), **Stagioni** (fino a 10, una colonna ciascuna), **Previsione** (6 mesi), **Cassa legale** (mesi della stagione). Ci si arriva anche da «Gruppo» → «Apri i conti»; dalla cassa legale un pulsante porta in Questura, dove si versa, solo se spetta al protagonista. La vede chiunque abbia un gruppo, come la cassa in alto.
+- **Dove:** `src/sim/economy/ledger.ts` (registro), `views.ts` (tabelle), `forecast.ts` (previsione); `src/ui/screens/EconomyScreen.tsx`, `economy/BookTable.tsx`. 34 testi in `economyUi`, italiano e inglese.
+- **Registro:** `moveCash` e `moveLegalFund` sono gli unici modi di toccare `Group.treasury` e `Group.legalFund` (lo controlla un test che legge i sorgenti). Ogni movimento è scritto nel suo mese (`ledger`) **e** nella sua stagione (`ledgerSeasons`), con le voci della cassa (`lines`) e della cassa legale (`legal`). I saldi iniziali non si salvano: si ricavano all’indietro dalla cassa di oggi.
+- **Voci nuove:** «Eventi e compiti» è divisa in entrate e uscite; «Versati in cassa legale» è separata da «Spese legali». Il resoconto mensile ha lo stesso testo, ma se in un mese ci sono eventi dei due segni entrate e uscite sono più alte di prima (saldo uguale).
+- **Tabelle in euro interi che tornano sempre** (righe, colonne, saldo da un mese all’altro): ogni cifra dista meno di 1 € da quella vera (`wholeShares`).
+- **Previsione:** quote, tesseramenti, bar, affitto e materiale con i membri e la sede di oggi; trasferte in calendario; coreografie già nel piano. Da febbraio la finestra entra nella stagione nuova, che non ha ancora calendario: la schermata lo dice e la cifra in alto si ferma a giugno.
+- **Formato 12, senza migrazioni:** tolti `src/save/migrations/` e il codice che serviva solo a loro. Una partita vecchia è rifiutata con «…non si può più aprire. Iniziane una nuova»: importando un file, nella lista (scritta al posto di «Carica») e nel menu iniziale (se ci sono solo partite vecchie; «Riprendi» le salta). **Prima dell’uscita per tutti la compatibilità va rimessa:** le vecchie migrazioni sono in `1b67bd8`, e servirà quella da 11 a 12.
+- `Group.foundedOn`: giorno di nascita dei gruppi nati durante la carriera (`null` per gli altri). I conti di un gruppo nuovo partono da lì.
+- **Numeri nuovi** in `balance/economy.json`: `ledgerSeasons` 10, `forecastMonths` 6. **Nessun numero vecchio cambiato** (`ledgerMonths` resta 12, e lo schema ora chiede almeno 12).
+- **Nessuna regola di gioco cambiata:** stessa carriera prima e dopo (semi 31 e 32, venti mesi, confronto mese per mese di tutto il mondo tranne il registro: identico).
+
+**Revisione (`ultras-reviewer`):** nessun bloccante. Corretti: previsione oltre giugno, conti di un gruppo nato a metà stagione, test perso su `catchUpUntil`, commenti sui salvataggi vecchi, tabella più larga dello schermo con il testo grande (ora destra e sinistra la fanno scorrere anche da controller). Lasciato com’era: uno slot di una versione **più nuova** si può scegliere e dà il messaggio «versione più recente».
+
+**Limiti noti:**
+- Mese per mese si vede solo la stagione in corso; delle passate restano i totali. Per tenerne due basta portare `ledgerMonths` a 24 e aggiungere la scelta della stagione (numero vecchio: chiedere a David).
+- Nei salvataggi convertiti la stagione è la somma dei mesi che avevano, e la cassa legale parte da quella che c’è.
+- La previsione non conta spese legali, eventi, turni di coppa da sorteggiare e coreografie non scelte (scritto nella schermata).
+
+**Salvataggi di prova:** 28 sono stati convertiti al formato 12 con lo stesso nome (24 ora sono in `prove.local/archivio/`); gli originali sono in `prove.local/formato-vecchio/` (29, con `pubblicata-f4916fb`) e servono a vedere il rifiuto. Nuovo: `m8-blocco4-conti` (Genuense, Brigata Lanterna, protagonista capo; 20 marzo 2028: una stagione chiusa, nove mesi in corso, cassa legale con versamenti e spese). `prove.local/undefined.ultras.json.gz` non viene da questo lavoro: non toccato.
+
+**Verifiche del blocco 4:** typecheck e lint puliti; Vitest 1137/1137 (96 file: tolti i test di migrazione, aggiunti `tests/economyBooks.test.ts` e `tests/saveReload.test.ts`); Playwright 59/59 (2 nuovi in `e2e/economy.spec.ts`: schermata da tastiera, anche in inglese e con il testo più grande; partita vecchia rifiutata da file, lista e menu); 29 salvataggi di prova su 29 si aprono, giocano 200 giorni con i conti giusti ogni giorno e si risalvano identici; 29 vecchi su 29 rifiutati. Visti nell’interfaccia con `m8-blocco4-conti`, in italiano e inglese: le quattro sezioni, il pulsante in «Gruppo», il messaggio su un file vecchio vero. **Non visti nell’interfaccia:** i conti di un gruppo nato a metà stagione (solo test).
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `verifica-v12.measure.ts` (apre, gioca 200 giorni con i conti controllati ogni giorno, risalva; `PART=1/3`; controlla anche che i vecchi siano rifiutati; sostituisce `verifica8`), `converti-v12.measure.ts` (una volta sola, con `SRC=…/prove.local/dopo-m8b3/src`), `salvataggio-m8b4.measure.ts`, `comportamento.measure.ts` (stessa carriera prima e dopo), `schermate-economia.cjs`. Il codice «prima» è in `prove.local/dopo-m8b3`.
+
 ---
 
 ## 1. Commit fino a M7
