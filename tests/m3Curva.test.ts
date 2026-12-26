@@ -3,13 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import { createWorld } from '@/core/world';
 import { groupBalanceSchema } from '@/data/schemas/groupBalance';
-import { CURVA_REGEN_FLAG } from '@/sim/curva/generate';
 import { curvaGroups, followedCurvaGroupIds } from '@/sim/curva/queries';
 import { roleCapacity, roleDef } from '@/sim/career/roles';
 import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
 import { getProtagonist } from '@/sim/members/people';
-import type { RawWorld } from '@/save/migrations';
-import { v3ToV4 } from '@/save/migrations/v3-to-v4';
 import { pairIds } from '@/sim/members/relations';
 import { realData } from './helpers';
 
@@ -169,50 +166,5 @@ describe('long run stability', () => {
       }
       for (const e of Object.values(w.relations)) expect(Math.abs(e.value)).toBeLessThanOrEqual(100);
     }
-  });
-});
-
-describe('legacy (v3) curva regeneration', () => {
-  /** A v3-shaped world: the M2 minimal group only (8 members), no fanbases. */
-  function v3World(): RawWorld {
-    const w = structuredClone(createWorld(4, data)) as any;
-    const keep = w.members[w.protagonistId].career.affiliatedGroupId as string;
-    const group = w.groups[keep];
-    const small = group.memberIds.slice(0, 8);
-    for (const id of group.memberIds.slice(8)) delete w.members[id];
-    group.memberIds = small;
-    group.roles = {};
-    for (const id of small) for (const r of w.members[id].roles) (group.roles[r] ??= []).push(id);
-    for (const gid of Object.keys(w.groups)) if (gid !== keep) delete w.groups[gid];
-    for (const m of Object.values(w.members) as any[]) {
-      m.relations = {};
-      delete m.ideology;
-      delete m.status.attachment;
-    }
-    w.relations = {};
-    delete w.factions;
-    delete w.fanbases;
-    return w as RawWorld;
-  }
-
-  it('keeps the old group and members, grows the curva, clears the flag, deterministic', () => {
-    const raw = v3World() as any;
-    const oldGroupId = raw.members[raw.protagonistId].career.affiliatedGroupId as string;
-    const oldMembers = [...raw.groups[oldGroupId].memberIds];
-    const a = v3ToV4.migrate(raw) as any;
-    const b = v3ToV4.migrate(raw) as any;
-    expect(JSON.stringify(a)).toBe(JSON.stringify(b));
-    expect(a.flags[CURVA_REGEN_FLAG]).toBeUndefined();
-    const fb = a.fanbases[a.followedClubId];
-    expect(fb.groupIds.length).toBeGreaterThanOrEqual(2);
-    expect(fb.hegemonGroupId).toBe(oldGroupId);
-    for (const id of oldMembers) expect(a.groups[oldGroupId].memberIds).toContain(id);
-    expect(a.groups[oldGroupId].memberIds.length).toBeGreaterThanOrEqual(
-      data.balance.group.generation.followed.hegemonMembers.min,
-    );
-    for (const club of data.world.clubs.clubs)
-      if (club.id !== a.followedClubId) expect(a.fanbases[club.id].aggregateGroups.length).toBeGreaterThan(0);
-    const engine = GameEngine.fromWorld(a as any, data);
-    for (let i = 0; i < 40; i++) engine.advanceOneDay();
   });
 });

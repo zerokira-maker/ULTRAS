@@ -1,14 +1,13 @@
 /**
  * Save file envelope + parsing pipeline used by every load path
- * (IndexedDB slots, autosave, file import): format check -> migrate -> validate.
+ * (IndexedDB slots, autosave, file import): format check -> version check -> validate.
  */
 import { z } from 'zod';
 import type { World } from '@/core/world';
 import { INTERRUPT_REASONS } from '@/core/interrupts';
 import { gameDateSchema } from '@/data/schemas/common';
 import { autosaveFrequencySchema } from '@/data/schemas/balance';
-import { MIGRATIONS, migrateWorld, type RawWorld, type SaveMigration } from './migrations';
-import { CURRENT_SAVE_VERSION, SAVE_FORMAT } from './version';
+import { CURRENT_SAVE_VERSION, isOldSave, SAVE_FORMAT } from './version';
 
 export interface SaveFile {
   format: typeof SAVE_FORMAT;
@@ -33,9 +32,10 @@ const envelopeSchema = z.object({
 });
 
 const uint32 = z.number().int().min(0).max(0xffffffff);
+const ledgerLines = z.record(z.string(), z.number());
 
 /**
- * Structural check of the engine fields after migration. Loose: unknown fields
+ * Structural check of the engine fields. Loose: unknown fields
  * are kept. Domain phases may add checks for their own top-level fields.
  */
 const worldCoreSchema = z
@@ -68,7 +68,16 @@ const worldCoreSchema = z
     // v3 (M2): people, news, flags, events, text memory.
     members: z.record(z.string(), z.looseObject({ id: z.string(), roles: z.array(z.string()) })),
     protagonistId: z.string().min(1),
-    groups: z.record(z.string(), z.looseObject({ id: z.string(), memberIds: z.array(z.string()) })),
+    groups: z.record(
+      z.string(),
+      z.looseObject({
+        id: z.string(),
+        memberIds: z.array(z.string()),
+        // v12 (M8): the books of the group.
+        ledger: z.array(z.looseObject({ month: z.string(), lines: ledgerLines, legal: ledgerLines })),
+        ledgerSeasons: z.array(z.looseObject({ season: z.number().int(), lines: ledgerLines, legal: ledgerLines })),
+      }),
+    ),
     news: z.array(z.looseObject({ id: z.string(), date: gameDateSchema })),
     flags: z.record(z.string(), z.number()),
     events: z.looseObject({
@@ -117,20 +126,22 @@ export function createSaveFile(world: World): SaveFile {
   return { format: SAVE_FORMAT, version: CURRENT_SAVE_VERSION, world };
 }
 
-/** Accepts any parsed JSON / stored object; returns a current-version save. Throws SaveFormatError/SaveVersionError. */
-export function parseSaveFile(
-  input: unknown,
-  migrations: readonly SaveMigration[] = MIGRATIONS,
-  target: number = CURRENT_SAVE_VERSION,
-): SaveFile {
+/** Accepts any parsed JSON / stored object of the current version. Throws SaveFormatError. */
+export function parseSaveFile(input: unknown): SaveFile {
   const envelope = envelopeSchema.safeParse(input);
   if (!envelope.success) {
     throw new SaveFormatError('error.save.invalid', `Not an ULTRAS save: ${envelope.error.message}`);
   }
-  const migrated = migrateWorld(envelope.data.world as RawWorld, envelope.data.version, migrations, target);
-  const check = worldCoreSchema.safeParse(migrated);
+  const { version, world } = envelope.data;
+  if (version !== CURRENT_SAVE_VERSION) {
+    throw new SaveFormatError(
+      isOldSave({ version }) ? 'error.save.versionTooOld' : 'error.save.versionTooNew',
+      `Save version ${version}, supported ${CURRENT_SAVE_VERSION}`,
+    );
+  }
+  const check = worldCoreSchema.safeParse(world);
   if (!check.success) {
     throw new SaveFormatError('error.save.invalid', `Corrupted save: ${check.error.message}`);
   }
-  return { format: SAVE_FORMAT, version: target, world: migrated as unknown as World };
+  return { format: SAVE_FORMAT, version, world: world as unknown as World };
 }

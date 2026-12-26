@@ -29,6 +29,7 @@ import { SettingsScreen } from '../screens/SettingsScreen';
 import { SocietyScreen } from '../screens/SocietyScreen';
 import { StandingsScreen } from '../screens/StandingsScreen';
 import { TripsScreen } from '../screens/TripsScreen';
+import { EconomyScreen } from '../screens/EconomyScreen';
 import { InventoryScreen } from '../screens/InventoryScreen';
 import { JusticeScreen } from '../screens/JusticeScreen';
 import { AutosaveWarning, ErrorBanner } from './ErrorBanner';
@@ -53,6 +54,7 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   match: MatchScreen,
   matchplan: MatchdayPlanScreen,
   trips: TripsScreen,
+  economy: EconomyScreen,
   inventory: InventoryScreen,
   justice: JusticeScreen,
   cup: CupScreen,

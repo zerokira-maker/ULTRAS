@@ -10,7 +10,7 @@
  * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
  * Still to come (later phases): sections, hq functions (M8).
  */
-import type { LedgerMonth } from '@/sim/economy/ledger';
+import type { LedgerMonth, LedgerSeason } from '@/sim/economy/ledger';
 import type { GameDate } from '@/core/date';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
@@ -99,6 +99,8 @@ export interface Group {
   clubId: ID;
   name: string;
   founded: number;
+  /** Day it was born, for the groups born in this career; null: it was there before. */
+  foundedOn: GameDate | null;
   colors: [string, string];
   memberIds: ID[];
   /** roleId -> holders (member ids). Maintained by sim/career/roles.ts assignRole/removeRole. */
@@ -109,10 +111,11 @@ export interface Group {
   baseMembers: number;
   /** Cassa del gruppo (euro, sez. 21). */
   treasury: number;
-  /** Monthly cash movements, oldest first (sim/economy/ledger.ts). Missing in older saves. */
-  ledger?: LedgerMonth[];
   /** Cassa legale (euro, sez. 21). */
   legalFund: number;
+  /** What moved in the two funds, month by month and season by season, oldest first (sim/economy/ledger.ts). */
+  ledger: LedgerMonth[];
+  ledgerSeasons: LedgerSeason[];
   /** sez. 14.1: derived monthly from influential members and history (sim/ideology/group.ts). */
   ideology: Ideology;
   /** Continuous position -2..2 behind ideology.axis (symmetric rounding). */

@@ -119,6 +119,8 @@ export interface GroupDetailView {
   ideology: Ideology & { position: number };
   push: { position: number; intensity: number; onCooldown: boolean };
   size: { detailed: number; base: number; total: number };
+  /** The group the protagonist belongs to or frequents: its cash is in the top bar. */
+  ours: boolean;
   isHegemon: boolean;
   dissolved: boolean;
   leader: PersonRef | null;
@@ -166,6 +168,7 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
     ideology: { ...group.ideology, position: group.ideologyPosition },
     push: { ...group.ideologyPush, onCooldown: pushWait } as GroupDetailView['push'],
     size: { detailed, base: group.baseMembers, total: groupSize(group) },
+    ours: protagonistGroupId(world) === group.id,
     isHegemon: fb?.hegemonGroupId === group.id,
     dissolved: group.dissolvedOn !== null,
     leader: personRef(world, groupLeaderId(group)),
@@ -187,7 +190,7 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
       treasury: Math.round(group.treasury),
       legalFund: Math.round(group.legalFund),
       monthly: financeBreakdown(data, group, monthOf(world.date)),
-      ledger: (group.ledger ?? []).slice(-2).reverse(),
+      ledger: group.ledger.slice(-2).reverse(),
     },
     permissions: permissions(world, data, group),
     proposals: own || p.career.affiliatedGroupId === group.id

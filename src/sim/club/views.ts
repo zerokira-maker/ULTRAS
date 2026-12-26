@@ -27,7 +27,7 @@ import { clubErrorKey, clubGroup, leaderOf, speakerOf, type ClubError } from './
 export interface ClubPersonView {
   name: string;
   age: number;
-  /** Date of appointment; null: unknown (presidents of older saves). */
+  /** Date of appointment; null: in office since before the game. */
   since: GameDate | null;
 }
 

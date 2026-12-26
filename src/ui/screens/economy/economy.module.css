@@ -1,0 +1,37 @@
+/* One line, when there is room: the table below is what he came for. */
+.summary.summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Twelve months and their total stay on one screen at 1280 pixels. */
+.book.book th,
+.book.book td {
+  padding: 0.25rem;
+}
+
+/* The names stay in sight when a small screen scrolls the months. */
+.kind {
+  position: sticky;
+  left: 0;
+  background: var(--bg-panel);
+  font-weight: normal;
+}
+
+.total {
+  border-left: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.zero {
+  color: var(--text-dim);
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.first {
+  border-top: 2px solid var(--border);
+}

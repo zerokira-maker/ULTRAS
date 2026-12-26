@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import { INBOX_KINDS, type World } from '@/core/world';
-import { SAVE_FORMAT } from '@/save/version';
 import { createSaveFile, parseSaveFile } from '@/save/saveFile';
 import { contentTextKeys } from '@/data/contentRefs';
 import { hasTextKey } from '@/data/textCatalog';
@@ -81,28 +80,6 @@ describe('M2 career session', () => {
     while (engine.world.date < straight.world.date) engine = play(0, 1, engine);
     expect(engine.world.date).toBe(straight.world.date);
     expect(engine.stateHash()).toBe(straight.stateHash());
-  });
-});
-
-describe('save migration v2 -> v3', () => {
-  it('adds a deterministic default protagonist and the M2 state', () => {
-    const engine = GameEngine.newGame(11, realData());
-    engine.continue();
-    const v2 = engine.exportWorld() as unknown as Record<string, unknown>;
-    for (const k of ['members', 'protagonistId', 'groups', 'news', 'flags', 'events', 'textMemory'])
-      delete v2[k];
-    const raw = () => JSON.parse(JSON.stringify({ format: SAVE_FORMAT, version: 2, world: v2 }));
-    const a = parseSaveFile(raw()).world;
-    const b = parseSaveFile(raw()).world;
-    expect(a).toEqual(b);
-    expect(a.date).toBe(engine.world.date);
-    expect(a.rngState).toEqual(engine.world.rngState);
-    const p = getProtagonist(a);
-    expect(p.roles).toEqual(['occasional-fan']);
-    expect(p.career.startedOn).toBe(a.date);
-    expect(Object.keys(a.groups).length).toBeGreaterThanOrEqual(1);
-    const resumed = GameEngine.fromWorld(a, realData());
-    expect(resumed.continue().daysAdvanced).toBeGreaterThan(0);
   });
 });
 

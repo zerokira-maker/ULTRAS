@@ -22,6 +22,7 @@ export const SCREENS = [
   'match',
   'matchplan',
   'trips',
+  'economy',
   'inventory',
   'justice',
   'cup',

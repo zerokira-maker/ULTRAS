@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { SaveSlotMeta } from '@/save/db';
+import { isOldSave } from '@/save/version';
 import { gameStore, useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { formatDate, formatSeason } from '../format';
@@ -24,18 +25,20 @@ function BackButton() {
   );
 }
 
-/** Main choices. With a save on disk the first one resumes the most recent. */
+/** Main choices. With a save that can be opened the first one resumes the most recent. */
 function Menu() {
   const { t } = useTranslation();
   const language = useLanguage();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
-  const [latest, setLatest] = useState<SaveSlotMeta | null>(null);
+  const [slots, setSlots] = useState<SaveSlotMeta[]>([]);
+  // Newest first, autosave included.
+  const latest = slots.find((s) => !isOldSave(s));
+  const resumeId = latest?.id;
 
   useEffect(() => {
     let active = true;
-    // Newest first, autosave included.
-    void actions.listSaves().then((slots) => active && setLatest(slots[0] ?? null));
+    void actions.listSaves().then((list) => active && setSlots(list));
     return () => {
       active = false;
     };
@@ -43,8 +46,8 @@ function Menu() {
 
   // The list arrives after the menu took the focus: move it to the new first choice.
   useEffect(() => {
-    if (latest) void setFocus('start-resume');
-  }, [latest]);
+    if (resumeId) void setFocus('start-resume');
+  }, [resumeId]);
 
   const resume = async (slotId: string) => {
     await actions.load(slotId);
@@ -56,6 +59,11 @@ function Menu() {
     <div className={styles.center}>
       <h1>{t('app.title')}</h1>
       <p className={styles.dim}>{t('start.subtitle')}</p>
+      {!latest && slots.length > 0 && (
+        <p className={styles.notice} role="status" data-testid="old-saves">
+          {t('start.oldSaves')}
+        </p>
+      )}
       <div className={styles.menu}>
         {latest && (
           <FocusButton focusKey="start-resume" variant="primary" disabled={busy} onPress={() => void resume(latest.id)}>

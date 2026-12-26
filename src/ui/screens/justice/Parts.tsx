@@ -24,9 +24,24 @@ export function Cap({ children }: { children: ReactNode }) {
   return <span className={jstyles.cap}>{children}</span>;
 }
 
-/** Table row that only takes the focus, as FocusStop does in a list: a controller scrolls by moving it. */
+/** Moves the box of a table wider than it by half its width. False when there is nothing more on that side. */
+function scrollSideways(row: HTMLElement | null, direction: string): boolean {
+  const box = row?.closest('table')?.parentElement;
+  if (!box || (direction !== 'left' && direction !== 'right')) return false;
+  const room = direction === 'right' ? box.scrollWidth - box.clientWidth - box.scrollLeft : box.scrollLeft;
+  if (room < 1) return false;
+  box.scrollBy({ left: (direction === 'right' ? 1 : -1) * (box.clientWidth / 2) });
+  return true;
+}
+
+/**
+ * Table row that only takes the focus, as FocusStop does in a list: a controller scrolls by moving it.
+ * Left and right scroll a table that does not fit, before leaving it.
+ */
 export function FocusRow({ children }: { children: ReactNode }) {
-  const { ref, focused } = useFocusable<object, HTMLTableRowElement>();
+  const { ref, focused } = useFocusable<object, HTMLTableRowElement>({
+    onArrowPress: (direction): boolean => !scrollSideways(ref.current, direction),
+  });
   return (
     <tr ref={ref} tabIndex={-1} className={focused ? `${uiStyles.focused} ${jstyles.row}` : undefined}>
       {children}

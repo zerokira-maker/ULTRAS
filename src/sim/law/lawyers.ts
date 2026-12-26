@@ -12,7 +12,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { LAWYERS, type Lawyer } from '@/data/schemas/justiceBalance';
 import { clubGroup } from '@/sim/club/who';
-import { moveCash } from '@/sim/economy/ledger';
+import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
 import { round1 } from '@/sim/football/math';
 import { activeGroup } from '@/sim/group/queries';
 import { getProtagonist, isProtagonist } from '@/sim/members/people';
@@ -60,7 +60,7 @@ export function hireLawyer(ctx: SimContext, trial: Trial, lawyer: Lawyer): void 
   const { world, data } = ctx;
   const { cost, fromFund, fromRest } = lawyerBill(world, data, trial, lawyer);
   const group = accusedGroup(world, trial);
-  if (group) group.legalFund = round1(group.legalFund - fromFund);
+  if (group) moveLegalFund(world, data, group, 'lawyers', -fromFund);
   if (isProtagonist(world, trial.memberId)) {
     const p = getProtagonist(world);
     p.personalMoney = round1(p.personalMoney - fromRest);

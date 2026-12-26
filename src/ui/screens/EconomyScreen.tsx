@@ -1,0 +1,139 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { GroupBooks } from '@/sim/economy/views';
+import { FocusButton } from '../components/FocusButton';
+import { OptionGroup } from '../components/OptionGroup';
+import { formatCurrency, formatMonth, formatSeason, formatShortMonth } from '../format';
+import { useSimQuery } from '../sim/useSimQuery';
+import { useGameStore } from '../store/gameStore';
+import { uiStore } from '../uiStore';
+import { BookTable } from './economy/BookTable';
+import { QueryView } from './football/common';
+import { useLanguage } from './shared';
+import styles from './screens.module.css';
+import cstyles from './career/career.module.css';
+import estyles from './economy/economy.module.css';
+import mstyles from './media/media.module.css';
+
+const TABS = ['months', 'seasons', 'forecast', 'legal'] as const;
+type Tab = (typeof TABS)[number];
+
+const monthNumber = (period: string): number => Number(period.slice(5, 7));
+
+function openFund(): void {
+  uiStore.setState((s) => ({ justice: { ...s.justice, tab: 'group' } }));
+  uiStore.getState().setScreen('justice');
+}
+
+function Summary({ books }: { books: GroupBooks }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const { months, expected } = books;
+  const signed = (n: number) => `${n > 0 ? '+' : ''}${formatCurrency(n, language)}`;
+  const facts: [string, string, string][] = [
+    ['cash', t('groupUi.treasury'), formatCurrency(books.cash, language)],
+    ['legal-fund', t('groupUi.legalFund'), formatCurrency(books.legalFund, language)],
+    ['month', t('economyUi.thisMonth'), signed(months.net.at(-1) ?? 0)],
+    ['season', t('economyUi.thisSeason'), signed(months.net.reduce((a, b) => a + b, 0))],
+    [
+      'expected',
+      t('economyUi.expected', { month: formatMonth(monthNumber(expected.month), language) }),
+      formatCurrency(expected.cash, language),
+    ],
+  ];
+  return (
+    <div className={styles.panel}>
+      <dl className={`${cstyles.stats} ${estyles.summary}`}>
+        {facts.map(([id, label, value]) => (
+          <div key={id}>
+            <dt>{label}</dt>
+            <dd data-testid={`economy-${id}`}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function Book({ books, tab }: { books: GroupBooks; tab: Tab }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const book = books[tab];
+  const season = formatSeason(books.season);
+  const title = t(`economyUi.${tab}Title`, { season });
+  const ofSeason = tab === 'months' || tab === 'legal';
+  return (
+    <section className={styles.panel} aria-labelledby="economy-book-title">
+      <h2 id="economy-book-title">{title}</h2>
+      {ofSeason && (
+        <p className={styles.dim}>
+          {t(books.newborn ? 'economyUi.openingBorn' : 'economyUi.opening', { amount: formatCurrency(book.opening, language) })}
+        </p>
+      )}
+      {book.rows.length === 0 ? (
+        <p className={styles.dim}>{t('economyUi.empty')}</p>
+      ) : (
+        <BookTable
+          book={book}
+          label={title}
+          heading={(p) =>
+            tab === 'seasons' ? formatSeason(Number(p)) : formatShortMonth(monthNumber(p), language)
+          }
+          kindLabel={(kind) => t(tab === 'legal' ? `economyUi.fund.${kind}` : `groupUi.finance.${kind}`)}
+          total={ofSeason}
+          inAndOut={tab !== 'legal'}
+          testId={`book-${tab}`}
+        />
+      )}
+      {tab === 'seasons' && <p className={styles.dim}>{t('economyUi.seasonsNote')}</p>}
+      {tab === 'forecast' && books.pastCalendar && <p>{t('economyUi.forecastBeyond')}</p>}
+      {tab === 'forecast' && <p className={styles.dim}>{t('economyUi.forecastNote')}</p>}
+      {tab === 'legal' && (
+        <>
+          <p className={styles.dim}>
+            {t('economyUi.legalNote', { amount: formatCurrency(books.legalShare, language) })}
+          </p>
+          {books.canFund && (
+            <div className={styles.actions}>
+              <FocusButton focusKey="economy-fund" onPress={openFund}>
+                {t('economyUi.openJustice')}
+              </FocusButton>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Economy (sez. 21): months, seasons and forecast of the group cash, legal fund. */
+export function EconomyScreen() {
+  const { t } = useTranslation();
+  const snapshot = useGameStore((s) => s.snapshot);
+  const [tab, setTab] = useState<Tab>('months');
+  const q = useSimQuery((c) => c.getEconomy(), [snapshot]);
+  const books = q.data?.books;
+  return (
+    <section className={styles.screen} aria-labelledby="economy-title">
+      <div className={mstyles.header}>
+        <h1 id="economy-title">{t('economyUi.title')}</h1>
+        <OptionGroup<Tab>
+          label={t('economyUi.tabs')}
+          value={tab}
+          onChange={setTab}
+          options={TABS.map((value) => ({ value, label: t(`economyUi.tab.${value}`) }))}
+        />
+      </div>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null}>
+        {books ? (
+          <>
+            <Summary books={books} />
+            <Book books={books} tab={tab} />
+          </>
+        ) : (
+          <p className={styles.notice}>{t('economyUi.noGroup')}</p>
+        )}
+      </QueryView>
+    </section>
+  );
+}

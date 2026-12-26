@@ -11,8 +11,7 @@ import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
 import { LAWYERS } from '@/data/schemas/justiceBalance';
-import { moveCash } from '@/sim/economy/ledger';
-import { round1 } from '@/sim/football/math';
+import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
 import { isProtagonist } from '@/sim/members/people';
 import { checkBlock, startCheck } from './check';
 import { hireBlock, hireLawyer } from './lawyers';
@@ -59,8 +58,7 @@ export const LAW_COMMAND_HANDLERS = {
     if (typeof group === 'string') return fail(group);
     const block = fundBlock(group, amount);
     if (block) return fail(block);
-    moveCash(world, data, group, 'legal', -amount);
-    group.legalFund = round1(group.legalFund + amount);
+    moveLegalFund(world, data, group, 'transfer', -moveCash(world, data, group, 'legalFund', -amount));
     return { ok: true };
   },
 

@@ -98,6 +98,14 @@ function Finance({ g }: { g: GroupDetailView }) {
         </div>
       </dl>
       {g.finance.ledger.length > 0 && <CashMovements months={g.finance.ledger} />}
+      {/* The economy screen has the books of our group only. */}
+      {g.ours && (
+        <div className={styles.actions}>
+          <FocusButton focusKey="group-economy" onPress={() => uiStore.getState().setScreen('economy')}>
+            {t('groupUi.openEconomy')}
+          </FocusButton>
+        </div>
+      )}
     </div>
   );
 }

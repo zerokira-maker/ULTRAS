@@ -1,5 +1,5 @@
 /**
- * world.clubAffairs: created on first use (new games and older saves have none). Its first content
+ * world.clubAffairs: created on first use (a new game has none). Its first content
  * depends only on seed and club, so the screen can show it before the day that stores it.
  */
 import { lotKey } from '@/core/lots';

@@ -21,7 +21,7 @@ export interface RivalryHistoryEntry {
   kind: RivalryEventKind;
   /** Change of value applied. */
   delta: number;
-  /** Set when the episode changed the type of the relation (absent in older saves). */
+  /** Set when the episode changed the type of the relation. */
   change?: { from: RivalryType; to: RivalryType };
 }
 
@@ -42,7 +42,7 @@ export interface TieMotion {
   dueOn: GameDate;
 }
 
-/** world.diplomacy. Absent in older saves and until the first motion. */
+/** world.diplomacy. Absent until the first motion. */
 export interface DiplomacyState {
   motion: TieMotion | null;
   /** No new motion before this day. */

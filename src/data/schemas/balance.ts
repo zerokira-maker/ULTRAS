@@ -66,8 +66,12 @@ export const economyBalanceSchema = z.object({
   startingTreasury: z.number().int().min(0),
   /** Group.legalFund (cassa legale, sez. 21) at the start of a new game. */
   startingLegalFund: z.number().int().min(0),
-  /** Months of group cash movements kept (Group.ledger). */
-  ledgerMonths: z.number().int().min(1),
+  /** Months of the group's books kept (Group.ledger): the whole season in progress, at least. */
+  ledgerMonths: z.number().int().min(12),
+  /** Seasons of the group's books kept, totals only (Group.ledgerSeasons). */
+  ledgerSeasons: z.number().int().min(1),
+  /** Months in the forecast of the economy screen, this one included (sim/economy/forecast.ts). */
+  forecastMonths: z.number().int().min(1),
   /**
    * Basic group cash (sez. 21), monthly per active detailed group (sim/economy/groupFinance.ts):
    *   income  = duesPerMember * collection * size            (quote)

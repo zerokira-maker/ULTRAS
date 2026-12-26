@@ -128,7 +128,7 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
             {
               id: task.assignedBy.id,
               name: task.assignedBy.name,
-              // Older saves have no people on the message: the screen then opens the own group.
+              // Not among the people of the message: the screen then opens the own group.
               groupId: message.people?.find((x) => x.id === task.assignedBy?.id)?.groupId ?? null,
               former: message.people?.find((x) => x.id === task.assignedBy?.id)?.former,
             },

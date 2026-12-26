@@ -11,7 +11,7 @@ import { newId, type World } from '@/core/world';
 import { clamp, normal } from './math';
 import type { Coach, Footballer, NpcCharacter, President } from './types';
 
-/** Fields of the World the generators need (lets the save migration reuse them). */
+/** Fields of the World the generators need. */
 export type IdSource = Pick<World, 'nextId'>;
 
 export interface GeneratedName {

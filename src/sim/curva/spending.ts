@@ -50,7 +50,7 @@ export function payShared(world: World, data: GameData, matchId: string, group: 
 /** One a month: a common choreography is in the ledger too. */
 function shownThisMonth(world: World, group: Group): boolean {
   const month = world.date.slice(0, 7);
-  return !!group.ledger?.find((e) => e.month === month)?.lines.choreography;
+  return !!group.ledger.find((e) => e.month === month)?.lines.choreography;
 }
 
 /** Day end, after football: the match has been played. */

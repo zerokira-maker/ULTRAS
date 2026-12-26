@@ -5,9 +5,9 @@ import { UltrasDb } from '@/save/db';
 import { AUTOSAVE_SLOT_ID, SaveStore } from '@/save/saveStore';
 import { createSaveFile, parseSaveFile } from '@/save/saveFile';
 import { exportSaveFile, gzipText, importSaveFile } from '@/save/exportImport';
-import { MIGRATIONS, migrateWorld } from '@/save/migrations';
-import { exampleMigration } from '@/save/migrations/example';
-import { CURRENT_SAVE_VERSION } from '@/save/version';
+import { CURRENT_SAVE_VERSION, isOldSave, SAVE_FORMAT } from '@/save/version';
+import enJson from '@/i18n/en.json';
+import itJson from '@/i18n/it.json';
 import { createSimService } from '@/worker/simService';
 import { dataWithContent, realData } from './helpers';
 
@@ -54,23 +54,41 @@ describe('SaveStore (IndexedDB)', () => {
   });
 });
 
-describe('migrations', () => {
-  it('current version has a migration chain from 1', () => {
-    expect(MIGRATIONS.length).toBe(CURRENT_SAVE_VERSION - 1);
+describe('save version', () => {
+  const file = () => createSaveFile(GameEngine.newGame(1, realData()).exportWorld());
+
+  it('refuses every older version and says to start again', async () => {
+    for (let version = 0; version < CURRENT_SAVE_VERSION; version++) {
+      expect(isOldSave({ version })).toBe(true);
+      expect(() => parseSaveFile({ ...file(), version }), `v${version}`).toThrow(
+        expect.objectContaining({ errorKey: 'error.save.versionTooOld' }),
+      );
+    }
+    for (const texts of [itJson, enJson]) expect(texts.error.save.versionTooOld).toMatch(/nuova|new/);
+    // Also when nothing in it looks like a world of today.
+    const old = await gzipText(JSON.stringify({ format: SAVE_FORMAT, version: 11, world: { date: '2027-01-01' } }));
+    await expect(importSaveFile(old)).rejects.toMatchObject({ errorKey: 'error.save.versionTooOld' });
   });
 
-  it('runs the example migration up to a target version', () => {
-    const world = GameEngine.newGame(1, realData()).exportWorld();
-    const raw = JSON.parse(JSON.stringify(createSaveFile(world)));
-    raw.version = 1; // pretend it is an older save so the example step runs
-    const file = parseSaveFile(raw, [exampleMigration], 2);
-    expect(file.version).toBe(2);
-    expect((file.world.settings as unknown as Record<string, unknown>).exampleFlag).toBe(false);
+  it('refuses a newer version', () => {
+    expect(isOldSave(file())).toBe(false);
+    expect(() => parseSaveFile({ ...file(), version: CURRENT_SAVE_VERSION + 1 })).toThrow(
+      expect.objectContaining({ errorKey: 'error.save.versionTooNew' }),
+    );
   });
 
-  it('rejects newer versions and missing steps', () => {
-    expect(() => migrateWorld({}, CURRENT_SAVE_VERSION + 1)).toThrow(/version/);
-    expect(() => migrateWorld({}, 1, [], 3)).toThrow(/No migration/);
+  it('the service tells the reason and leaves the game in progress alone', async () => {
+    const store = freshStore();
+    const service = createSimService({ loadData: realData, store });
+    await service.newGame(3);
+    const before = await service.getSnapshot();
+    const old = { ...file(), version: CURRENT_SAVE_VERSION - 1 };
+    await expect(service.importSave(await gzipText(JSON.stringify(old)))).rejects.toThrow('error.save.versionTooOld');
+    // As a slot written by the version before.
+    const db = new UltrasDb(`ultras-test-${dbCounter}`);
+    await db.saves.put({ id: 'old', file: old });
+    await expect(service.load('old')).rejects.toThrow('error.save.versionTooOld');
+    expect(await service.getSnapshot()).toEqual(before);
   });
 
   it('rejects invalid or corrupted saves', () => {

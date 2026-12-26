@@ -1,11 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- raw save JSON reshaped between versions */
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import { createWorld } from '@/core/world';
-import { migrateWorld } from '@/save/migrations';
-import { v6ToV7 } from '@/save/migrations/v6-to-v7';
-import { parseSaveFile } from '@/save/saveFile';
-import { CURRENT_SAVE_VERSION } from '@/save/version';
 import { round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { addItems, findItem, moveItems, removeItems, stockOf } from '@/sim/group/inventory';
@@ -233,34 +228,5 @@ describe('inventory and carried material', () => {
     engine.dispatch({ type: 'finishLiveMatch' });
     expect(engine.world.matchdayPlans[matchId]!.settled).toBe(true);
     expect(stockOf(plannerGroup(engine.world)!, 'flare')).toBe(2);
-  });
-});
-
-describe('save v6 -> v7', () => {
-  it('adds rivalries, clashes, law, trips, inventory and pezza; old saves keep playing', () => {
-    const w = createWorld(6, real) as unknown as Record<string, any>;
-    for (const k of ['rivalries', 'clashes', 'law', 'trips']) delete w[k];
-    for (const g of Object.values(w.groups) as any[]) {
-      delete g.inventory;
-      delete g.historicBanner;
-      delete g.capturedBanners;
-    }
-    for (const fb of Object.values(w.fanbases) as any[]) for (const a of fb.aggregateGroups) delete a.bannerHeld;
-    const migrated = migrateWorld(w, 6) as any;
-    expect(migrated.clashes).toEqual({ pending: [], history: [] });
-    expect(migrated.law.questore.severity).toBe(real.balance.law.questore.initial);
-    expect(migrated.trips).toEqual({ history: [] });
-    expect(Object.keys(migrated.rivalries)).toHaveLength(real.world.rivalries.rivalries.length);
-    const g = Object.values(migrated.groups)[0] as any;
-    expect(g.historicBanner.state).toBe('held');
-    expect(g.inventory.length).toBeGreaterThan(0);
-    expect(JSON.stringify(v6ToV7.migrate(w))).toBe(JSON.stringify(migrated));
-    // Same shape as a fresh v7 world.
-    expect(JSON.stringify(migrated)).toBe(JSON.stringify(createWorld(6, real)));
-    const file = parseSaveFile({ format: 'ultras-save', version: 6, world: w });
-    expect(file.version).toBe(CURRENT_SAVE_VERSION);
-    const engine = GameEngine.fromWorld(file.world, real);
-    for (let i = 0; i < 40; i++) engine.advanceOneDay();
-    expect(engine.world.date > file.world.date).toBe(true);
   });
 });

@@ -371,7 +371,8 @@ describe('births and endings', () => {
       Object.assign(into, { treasury: 500, legalFund: 15 });
       addItems(ctx.data, from, 'smoke', 4, 'home');
     }
-    const cashOf = (g: Group) => g.ledger?.at(-1)?.lines.merger;
+    const cashOf = (g: Group) => g.ledger.at(-1)?.lines.merger;
+    const fundOf = (g: Group) => g.ledger.at(-1)?.legal.merger;
 
     it('cash, legal fund and every piece of material, nothing made up and nothing lost', () => {
       const ctx = setup();
@@ -382,6 +383,7 @@ describe('births and endings', () => {
       expect(b).toMatchObject({ treasury: 1734.5, legalFund: 95 });
       expect(a).toMatchObject({ treasury: 0, legalFund: 0, inventory: [] });
       expect([cashOf(a), cashOf(b)]).toEqual([-1234.5, 1234.5]);
+      expect([fundOf(a), fundOf(b)]).toEqual([-80, 80]);
       for (const [type, n] of Object.entries(owned(b))) expect(n, type).toBe(before[type]! + more[type]!);
       expect(b.stats.respect).toBeLessThanOrEqual(100);
     });

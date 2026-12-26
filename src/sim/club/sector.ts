@@ -11,8 +11,7 @@ import type { ClosureChoice } from './types';
 
 /** Where the curva is during the match: null = in its sector. Not decided = home. */
 export function curvaOutOf(world: World, match: { id: string }): ClosureChoice | null {
-  // Optional chaining: old saves replay matches in migrations before the field exists.
-  const sealed = world.matchdayPlans?.[match.id]?.prematch;
+  const sealed = world.matchdayPlans[match.id]?.prematch;
   if (sealed) return sealed.closed ?? null;
   const closure = world.clubAffairs?.closure;
   return closure && closure.matchId === match.id ? (closure.choice ?? 'home') : null;

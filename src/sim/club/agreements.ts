@@ -21,7 +21,6 @@ import type { Agreement } from './types';
 export const requestName = (kind: RequestKind): string => `$t(society.request.${kind}.name)`;
 
 export function agreementsOf(world: World, groupId: string | null | undefined): Agreement[] {
-  // Optional chaining: old saves replay matches in migrations before the field exists.
   return (world.clubAffairs?.agreements ?? []).filter((a) => a.groupId === groupId && a.until >= world.date);
 }
 

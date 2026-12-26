@@ -61,8 +61,7 @@ const flag = (world: World, key: string): boolean => (world.flags[key] ?? 0) > 0
 
 /** Locks the plan and resolves what happens before the first minute. Idempotent. */
 export function sealPrematch(world: World, data: GameData, match: Match): PrematchOutcome | null {
-  // `?.`: old saves replay matches in migrations before the v6 field exists.
-  if (!world.matchdayPlans || !isFollowedClub(world, match)) return null;
+  if (!isFollowedClub(world, match)) return null;
   const plan = planOf(world, match.id);
   if (plan.prematch) return plan.prematch;
   const out = curvaOutOf(world, match);

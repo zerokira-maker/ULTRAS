@@ -3,8 +3,7 @@
  * coaches, key footballers, then the competitions of the first season.
  *
  * Uses its own RNG stream derived from the seed (not the main stream), so the
- * football world is a pure function of (seed, data, followed club, season):
- * a new game and a migrated old save with the same seed get the same world.
+ * football world is a pure function of (seed, data, followed club, season).
  */
 import { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
@@ -21,7 +20,7 @@ export function worldgenRng(seed: number): Rng {
   return Rng.fromSeed((seed ^ WORLDGEN_SALT) >>> 0);
 }
 
-/** Default followed club when none is chosen (old saves, tests): first top-tier club of clubs.json. */
+/** Default followed club when none is chosen (tests): first top-tier club of clubs.json. */
 export function defaultFollowedClubId(data: GameData): string {
   const top = leaguesByTier(data)[0]?.id;
   const club =

@@ -43,7 +43,7 @@ export class SaveStore {
     return this.save(AUTOSAVE_SLOT_ID, world, { name: AUTOSAVE_SLOT_ID, autosave: true });
   }
 
-  /** Returns a migrated, validated world. Throws SaveFormatError('error.save.notFound') if missing. */
+  /** Returns a validated world. Throws SaveFormatError('error.save.notFound') if missing. */
   async load(slotId: string): Promise<World> {
     const record = await this.db.saves.get(slotId);
     if (!record) throw new SaveFormatError('error.save.notFound', `No save in slot ${slotId}`);

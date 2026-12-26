@@ -5,7 +5,7 @@
  * Template for every system: a stateless object, hooks that read/write ctx.world,
  * text only through i18n keys + params, registration in src/core/systemOrder.ts.
  * M3: the treasury is Group.treasury of the protagonist's (affiliated) group.
- * M8 replaces this with the full monthly balance (income/expense breakdown).
+ * The whole books are in the economy screen (sim/economy/views.ts).
  */
 import { pushMessage } from '@/core/inbox';
 import { month, year } from '@/core/date';
@@ -21,10 +21,11 @@ export const monthlyReportSystem: SimSystem = {
     applyGroupFinance(world, data, month(world.date));
     // Everything that moved the cash this month (trips, legal costs, events...), not only the fixed lines.
     const gid = protagonistGroupId(world);
-    const entry = gid ? world.groups[gid]?.ledger?.at(-1) : undefined;
+    const entry = gid ? world.groups[gid]?.ledger.at(-1) : undefined;
     const lines = entry && entry.month === world.date.slice(0, 7) ? entry.lines : {};
     const net = {} as Record<CashKind, number>;
     for (const kind of CASH_KINDS) net[kind] = Math.round(lines[kind] ?? 0);
+    const events = net.eventsIn + net.eventsOut;
     const sum = (sign: 1 | -1): number =>
       CASH_KINDS.reduce((total, kind) => total + Math.max(0, sign * net[kind]), 0);
     pushMessage(ctx, {
@@ -44,9 +45,10 @@ export const monthlyReportSystem: SimSystem = {
         rent: -net.rent,
         material: -net.material,
         trips: -net.trips,
-        legal: -net.legal,
+        // What goes to the legal fund is for the same costs, paid ahead.
+        legal: -(net.legal + net.legalFund),
         choreography: -net.choreography,
-        events: net.events > 0 ? `+${net.events}` : String(net.events),
+        events: events > 0 ? `+${events}` : String(events),
         merger: net.merger,
       },
       important: true,

@@ -30,7 +30,7 @@ export async function exportSaveFile(file: SaveFile): Promise<Uint8Array> {
   return gzipText(JSON.stringify(file));
 }
 
-/** Decompresses (if needed), parses, migrates and validates. */
+/** Decompresses (if needed), parses and validates. */
 export async function importSaveFile(bytes: Uint8Array): Promise<SaveFile> {
   const text = isGzip(bytes) ? await gunzipText(bytes) : new TextDecoder().decode(bytes);
   let json: unknown;

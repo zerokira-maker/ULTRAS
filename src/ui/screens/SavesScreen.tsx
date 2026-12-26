@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SaveSlotMeta } from '@/save/db';
+import { isOldSave } from '@/save/version';
 import { gameStore, useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
@@ -160,11 +161,14 @@ export function SavesScreen() {
                   {' · '}
                   {t('saves.savedAt', { time: formatTimestamp(slot.savedAt, language) })}
                 </div>
+                {isOldSave(slot) && <div data-testid="old-save">{t('saves.old')}</div>}
               </div>
               <div className={styles.actions}>
-                <FocusButton onPress={() => (inGame ? setPending({ kind: 'load', slot }) : void run({ kind: 'load', slot }))}>
-                  {t('saves.load')}
-                </FocusButton>
+                {!isOldSave(slot) && (
+                  <FocusButton onPress={() => (inGame ? setPending({ kind: 'load', slot }) : void run({ kind: 'load', slot }))}>
+                    {t('saves.load')}
+                  </FocusButton>
+                )}
                 {inGame && !slot.autosave && (
                   <FocusButton onPress={() => setPending({ kind: 'overwrite', slot })}>{t('saves.overwrite')}</FocusButton>
                 )}

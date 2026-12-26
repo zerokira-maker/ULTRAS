@@ -1,11 +1,9 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import { CURRENT_SAVE_VERSION } from '@/save/version';
 import { GameEngine } from '@/core/engine';
 import { Rng } from '@/core/rng';
 import { weekday } from '@/core/date';
 import { createWorld, type World } from '@/core/world';
-import { createSaveFile, parseSaveFile } from '@/save/saveFile';
 import { UltrasDb } from '@/save/db';
 import { SaveStore } from '@/save/saveStore';
 import { createSimService } from '@/worker/simService';
@@ -15,7 +13,7 @@ import it_ from '@/i18n/it.json';
 import { doubleRoundRobin, planLeagueDates, leagueWindow } from '@/sim/football/fixtures';
 import { expectedGoals, homeAdvantage, newShootout, shootoutKick } from '@/sim/football/matchEngine';
 import { simulateLiveMatch, type LiveMatchSetup } from '@/sim/football/liveEngine';
-import { engineConfig } from '@/sim/football/day';
+import { catchUpUntil, engineConfig } from '@/sim/football/day';
 import { computeStandings } from '@/sim/football/standings';
 import { firstPlayoffRound, pairBestVsWorst } from '@/sim/football/knockout';
 import { sackProbability } from '@/sim/football/coach';
@@ -341,42 +339,22 @@ describe('football world and seasons', () => {
   });
 });
 
-describe('save migration v1 -> v2', () => {
-  it('generates the football world and replays the season up to the save date', () => {
-    const world = GameEngine.newGame(4, data).exportWorld() as unknown as Record<string, unknown>;
-    for (const k of ['followedClubId', 'clubs', 'footballers', 'football']) delete world[k];
-    world.date = '2026-10-15';
-    world.agenda = [];
-    const file = parseSaveFile({ format: 'ultras-save', version: 1, world });
-    const w = file.world;
-    expect(w.followedClubId).toBeTruthy();
-    for (const loc of allMatches(w)) {
-      expect(loc.match.result === null).toBe(loc.match.date >= '2026-10-15');
-    }
-    expect(w.agenda.every((e) => e.date >= '2026-10-15')).toBe(true);
-    expect(w.agenda.some((e) => e.kind === 'match')).toBe(true);
-    // Agenda and state stay consistent after catchUpUntil: every upcoming match of the
-    // followed club (all competitions drawn so far) has exactly one agenda entry, and
-    // every match entry points to an existing, unplayed match.
+describe('catch-up (safety net at the end of a season)', () => {
+  it('plays every match before the day, cup included, and leaves the agenda consistent', () => {
+    const w = GameEngine.newGame(4, data).exportWorld();
+    const day = '2026-10-15';
+    catchUpUntil(w, data, day, Rng.fromSeed(1));
+    expect(w.date).toBe('2026-07-01');
+    for (const { match } of allMatches(w)) expect(match.result === null).toBe(match.date >= day);
+    for (const r of w.football.cup.rounds)
+      if (r.date < day && r.drawn) expect(r.matches.every((m) => m.result !== null)).toBe(true);
+    // Every upcoming match of the followed club has one entry in the agenda, and only one.
     const upcoming = [...allMatches(w)]
       .map((l) => l.match)
       .filter((m) => m.result === null && (m.home === w.followedClubId || m.away === w.followedClubId));
-    const refs = w.agenda.filter((e) => e.kind === 'match').map((e) => e.refId);
+    const refs = w.agenda.filter((e) => e.kind === 'match' && e.date >= day).map((e) => e.refId);
     expect(refs.slice().sort()).toEqual(upcoming.map((m) => m.id).sort());
     expect(new Set(refs).size).toBe(refs.length);
-    // The cup advanced past the played rounds, and the date and season are untouched.
-    for (const r of w.football.cup.rounds)
-      if (r.date < '2026-10-15' && r.drawn) {
-        expect(r.matches.every((m) => m.result !== null)).toBe(true);
-      }
-    expect(w.date).toBe('2026-10-15');
-    expect(w.football.season).toBe(2026);
-    // The migrated save runs.
-    const engine = GameEngine.fromWorld(w, data);
-    engine.continue();
-    expect(JSON.parse(JSON.stringify(createSaveFile(engine.exportWorld()))).version).toBe(
-      CURRENT_SAVE_VERSION,
-    );
   });
 });
 

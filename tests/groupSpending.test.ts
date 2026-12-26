@@ -9,7 +9,6 @@ import type { World } from '@/core/world';
 import { loadGameData, type GameData } from '@/data/loader';
 import { rawGameData } from '@/data';
 import { ROLE } from '@/data/schemas/content';
-import { createSaveFile, parseSaveFile } from '@/save/saveFile';
 import { materialCost, prepDays } from '@/sim/club/agreements';
 import { clubSystem } from '@/sim/club/system';
 import { commonFor } from '@/sim/curva/common';
@@ -50,7 +49,7 @@ const reserveOf = (data: GameData, g: Group): number => {
 const rentAside = (data: GameData, g: Group): number =>
   data.balance.economy.spending.reserve.rentMonths * data.balance.economy.group.rent[g.hq?.level ?? 'none'];
 const moved = (ctx: { world: World }, g: Group, kind: CashKind): number =>
-  g.ledger?.find((e) => e.month === month(ctx.world.date))?.lines[kind] ?? 0;
+  g.ledger.find((e) => e.month === month(ctx.world.date))?.lines[kind] ?? 0;
 const defs = (data: GameData) => data.content.choreographies.choreographies;
 const defOf = (data: GameData, id: string | null) => defs(data).find((c) => c.id === id)!;
 const npcs = (ctx: TestContext): Group[] => followedGroups(ctx.world).filter((g) => isNpcGroup(ctx.world, g));
@@ -323,7 +322,7 @@ describe('choreographies of the other groups', () => {
     expect(npcs(ctx).map((g) => moved(ctx, g, 'choreography'))).toEqual(paid);
     play(ctx, next);
     const [sharer, ...others] = npcs(ctx) as [Group, ...Group[]];
-    sharer.ledger!.push({ month: month(next.date), lines: { choreography: -10 } });
+    sharer.ledger.push({ month: month(next.date), lines: { choreography: -10 }, legal: {} });
     evening(ctx);
     expect(moved(ctx, sharer, 'choreography')).toBe(-10);
     for (const g of others) expect(moved(ctx, g, 'choreography')).toBeLessThan(0);
@@ -544,19 +543,19 @@ describe('a season with everybody spending', () => {
     const engine = GameEngine.newGame(4242, data);
     // A new game starts with too little in every fund for a choreography.
     for (const g of followedGroups(engine.world as World)) g.treasury = reserveOf(data, g) + 1000;
-    const start = new Map(followedGroups(engine.world as World).map((g) => [g.id, g.treasury - sum(g.ledger?.[0]?.lines ?? {})]));
+    const start = new Map(followedGroups(engine.world as World).map((g) => [g.id, g.treasury - sum(g.ledger[0]?.lines ?? {})]));
     const world = run(engine, '2027-06-30', (w) => {
       for (const g of followedGroups(w)) expect(g.treasury).toBeGreaterThanOrEqual(0);
     });
     const alive = followedGroups(world).filter((g) => start.has(g.id));
     expect(alive.length).toBeGreaterThan(1);
     for (const g of alive) {
-      expect(g.ledger!.length).toBeLessThanOrEqual(data.balance.economy.ledgerMonths);
-      const total = g.ledger!.reduce((t, e) => t + sum(e.lines), 0);
+      expect(g.ledger.length).toBeLessThanOrEqual(data.balance.economy.ledgerMonths);
+      const total = g.ledger.reduce((t, e) => t + sum(e.lines), 0);
       expect(g.treasury - start.get(g.id)!, g.name).toBeCloseTo(total, 0);
     }
     const others = alive.filter((g) => isNpcGroup(world, g));
-    const spent = (g: Group, kind: CashKind): number => g.ledger!.reduce((t, e) => t + (e.lines[kind] ?? 0), 0);
+    const spent = (g: Group, kind: CashKind): number => g.ledger.reduce((t, e) => t + (e.lines[kind] ?? 0), 0);
     for (const g of others) expect(spent(g, 'trips'), g.name).toBeLessThan(0);
     expect(others.some((g) => spent(g, 'choreography') < 0)).toBe(true);
   }, 60_000);
@@ -568,18 +567,5 @@ describe('a season with everybody spending', () => {
       return engine.stateHash();
     };
     expect(hash()).toBe(hash());
-  }, 60_000);
-
-  it('a save without the new fields loads and goes on', () => {
-    const engine = GameEngine.newGame(5, data);
-    run(engine, '2026-11-15');
-    const old = engine.exportWorld();
-    for (const plan of Object.values(old.matchdayPlans)) {
-      delete plan.choreographyBy;
-      if (plan.prematch?.choreography) delete plan.prematch.choreography.partnersPaid;
-    }
-    const json = JSON.stringify(createSaveFile(old));
-    const loaded = GameEngine.fromWorld(parseSaveFile(JSON.parse(json)).world, data);
-    expect(run(loaded, '2027-01-15').date).toBe('2027-01-15');
   }, 60_000);
 });

@@ -12,15 +12,9 @@
  *
  * generateAggregateFanbases(world, data, rng)
  *   Every other club: 2-5 lightweight AggregateGroup entries (no Member records).
- *
- * regenerateLegacyCurva(world, data)
- *   v3 -> v4 migration: a pure function of world.seed. KEEPS the protagonist and every
- *   existing group and member: the existing groups are grown to the generation sizes
- *   (the protagonist's one becomes the 70-member hegemon), missing groups are created,
- *   aggregate fanbases of the other clubs are generated. Clears CURVA_REGEN_FLAG.
  */
 import { addDays, DAYS_PER_YEAR, year } from '@/core/date';
-import { Rng } from '@/core/rng';
+import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Ideology } from '@/data/schemas/people';
@@ -38,18 +32,11 @@ import { deriveGroupIdeology } from '@/sim/ideology/group';
 import { positionAxis } from '@/sim/ideology/math';
 import { generateNpcMember } from '@/sim/members/generate';
 import { getRelation, setRelation } from '@/sim/members/relations';
-import type { Protagonist } from '@/sim/members/types';
 import { createAggregateGroup, ensureFanbase } from './create';
 import { computeHegemon, refreshFanbaseAggregate } from './hegemony';
 import { updateCurvaRelations } from './relations';
 
 const ACTIVE_MEMBER = 'active-member';
-
-/** Set by the v3 -> v4 migration: the save still has the M2 minimal curva. */
-export const CURVA_REGEN_FLAG = 'sys.curvaRegenPending';
-
-/** Salt of the legacy regeneration stream (a constant of the code). */
-const REGEN_SALT = 0x4c75_0a03;
 
 interface Range {
   min: number;
@@ -305,33 +292,4 @@ export function generateAggregateFanbases(world: World, data: GameData, rng: Rng
     }
     refreshFanbaseAggregate(world, club.id);
   }
-}
-
-export function regenerateLegacyCurva(world: World, data: GameData): void {
-  const rng = Rng.fromSeed(((world.seed as number) ^ REGEN_SALT) >>> 0);
-  const clubId = world.followedClubId;
-  const cfg = data.balance.group.generation.followed;
-  ensureFanbase(world, clubId);
-  const protagonist = world.members[world.protagonistId] as Protagonist | undefined;
-  const homeId = protagonist?.groupId ?? protagonist?.career?.affiliatedGroupId ?? null;
-  const existing = Object.values(world.groups).filter((g) => g.clubId === clubId && !g.dissolvedOn);
-
-  const hegemon = existing.find((g) => g.id === homeId) ?? existing[0];
-  for (const g of existing) {
-    const lean = {
-      position: g.ideologyPosition,
-      intensity: g.ideology.intensity || data.balance.ideology.members.defaultIntensity,
-    };
-    const isHome = g === hegemon;
-    populateGroup(world, data, rng, g, { size: intIn(rng, isHome ? cfg.hegemonMembers : cfg.otherMembers), lean });
-    if (g.baseMembers === 0) g.baseMembers = intIn(rng, isHome ? cfg.hegemonBaseMembers : cfg.otherBaseMembers);
-    finishGroup(world, data, g);
-  }
-  const target = Math.min(cfg.maxGroups, Math.max(existing.length, intIn(rng, cfg.groupCount)));
-  for (let i = existing.length; i < target; i++)
-    createDetailedGroup(world, data, rng, clubId, { hegemon: existing.length === 0 && i === 0, historicIndex: null });
-
-  generateAggregateFanbases(world, data, rng);
-  finishCurva(world, data, clubId);
-  delete world.flags[CURVA_REGEN_FLAG];
 }

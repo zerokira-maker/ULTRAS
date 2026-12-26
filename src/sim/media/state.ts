@@ -1,7 +1,7 @@
 /**
  * world.media: pages of the groups of our curva, our posts and statements, the crisis in progress.
  * Formulas: header of src/data/schemas/mediaBalance.ts. No RNG; only light imports, because
- * core/world.ts and the save migration create the state from here.
+ * core/world.ts creates the state from here.
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
@@ -28,7 +28,7 @@ export function emptyMediaState(): MediaState {
   return { social: {}, posts: [], statements: [], crisis: null, crisisEndedOn: null };
 }
 
-/** New game (once the groups exist) and older saves. */
+/** New game, once the groups exist. */
 export function createMedia(world: World, data: GameData): MediaState {
   return {
     ...emptyMediaState(),

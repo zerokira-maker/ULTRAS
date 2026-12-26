@@ -17,7 +17,7 @@ import type { SimContext } from '@/core/system';
 import { ROLE } from '@/data/schemas/content';
 import { assignRole } from '@/sim/career/roles';
 import { withCashNotice } from '@/sim/economy/cashNotice';
-import { moveCash } from '@/sim/economy/ledger';
+import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
 import { fireChainedEvent } from '@/sim/events/engine';
 import { lot, clamp, round1 } from '@/sim/football/math';
 import { createGroup } from '@/sim/group/create';
@@ -59,8 +59,7 @@ function close(ctx: SimContext, group: Group, into?: Group): void {
 function handOver(ctx: SimContext, group: Group, into: Group): void {
   const { world, data } = ctx;
   moveCash(world, data, into, 'merger', -moveCash(world, data, group, 'merger', -group.treasury));
-  into.legalFund = round1(into.legalFund + group.legalFund);
-  group.legalFund = 0;
+  moveLegalFund(world, data, into, 'merger', -moveLegalFund(world, data, group, 'merger', -group.legalFund));
   handOverItems(data, group, into);
 }
 
@@ -167,6 +166,7 @@ export function bornGroup(ctx: SimContext): Group {
     clubId,
     name: newGroupName(world, data, rng, clubId),
     founded: year(world.date),
+    foundedOn: world.date,
     colors: near.colors,
     stats: { respect: rng.int(cfg.respect.min, cfg.respect.max) },
     baseMembers: rng.int(cfg.baseMembers.min, cfg.baseMembers.max),

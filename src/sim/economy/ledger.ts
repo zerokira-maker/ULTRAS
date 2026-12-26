@@ -1,52 +1,102 @@
 /**
- * Group cash ledger (sez. 21). moveCash() is the only way a system changes
- * Group.treasury: it keeps the cash from going below zero and records what was
- * actually moved, per month and per kind, so the UI and the monthly report can
- * show where the money went. RNG-free.
+ * The books of a group (sez. 21). moveCash() and moveLegalFund() are the only ways a system
+ * changes Group.treasury and Group.legalFund: they keep them from going below zero and write down
+ * what was actually moved, per kind, in its month (Group.ledger) and in its season
+ * (Group.ledgerSeasons). So the months of a season always add up to it. RNG-free.
  */
-import type { World } from '@/core/world';
+import { seasonOf, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Group } from '@/sim/group/types';
 import { round1 } from '@/sim/football/math';
 
+/** Labels: groupUi.finance.<kind>. For our group each kind only comes in or only goes out, in this order. */
 export const CASH_KINDS = [
   'dues',
   'cards',
   'bar',
+  'eventsIn',
+  'merger',
   'rent',
   'material',
   'trips',
-  'legal',
   'choreography',
-  'events',
-  'merger',
+  'legal',
+  'legalFund',
+  'eventsOut',
 ] as const;
 export type CashKind = (typeof CASH_KINDS)[number];
 
-export interface LedgerMonth {
-  /** 'YYYY-MM'. */
-  month: string;
-  /** Net euro moved in the month, per kind (positive = in). */
-  lines: Partial<Record<CashKind, number>>;
+/** Labels: economyUi.fund.<kind>. */
+export const LEGAL_KINDS = ['dues', 'transfer', 'merger', 'events', 'lawyers', 'costs', 'search'] as const;
+export type LegalKind = (typeof LEGAL_KINDS)[number];
+
+/** Net euro moved, per kind (positive = in). */
+export type Lines<K extends string> = Partial<Record<K, number>>;
+
+export interface LedgerEntry {
+  /** Cassa del gruppo. */
+  lines: Lines<CashKind>;
+  /** Cassa legale. */
+  legal: Lines<LegalKind>;
 }
 
-/**
- * Adds `delta` to the group's treasury. An expense takes at most what is there
- * (nothing is owed, nothing is forgiven later). Returns the amount actually moved.
- */
+export interface LedgerMonth extends LedgerEntry {
+  /** 'YYYY-MM'. */
+  month: string;
+}
+
+export interface LedgerSeason extends LedgerEntry {
+  /** Year in which it starts. */
+  season: number;
+}
+
+/** The last entry when it is the right one, else a new one; the oldest beyond `max` go. */
+function entryFor<T extends LedgerEntry>(entries: T[], isIt: (entry: T) => boolean, make: () => T, max: number): T {
+  const last = entries.at(-1);
+  if (last && isIt(last)) return last;
+  const entry = make();
+  entries.push(entry);
+  if (entries.length > max) entries.splice(0, entries.length - max);
+  return entry;
+}
+
+function write(world: World, data: GameData, group: Group, add: (entry: LedgerEntry) => void): void {
+  const { ledgerMonths, ledgerSeasons } = data.balance.economy;
+  const month = world.date.slice(0, 7);
+  const season = seasonOf(world.date, data.balance.time.seasonStart);
+  const empty = (): LedgerEntry => ({ lines: {}, legal: {} });
+  add(entryFor(group.ledger, (e) => e.month === month, () => ({ month, ...empty() }), ledgerMonths));
+  add(entryFor(group.ledgerSeasons, (e) => e.season === season, () => ({ season, ...empty() }), ledgerSeasons));
+}
+
+const addTo = <K extends string>(lines: Lines<K>, kind: K, amount: number): void => {
+  lines[kind] = round1((lines[kind] ?? 0) + amount);
+};
+
+/** What really moves: an expense takes at most what is there (nothing is owed, nothing is forgiven later). */
+const movable = (there: number, delta: number): number =>
+  round1(delta < 0 ? Math.max(delta, -Math.max(0, there)) : delta);
+
+/** Adds `delta` to the group's treasury. Returns the amount actually moved. */
 export function moveCash(world: World, data: GameData, group: Group, kind: CashKind, delta: number): number {
-  const applied = round1(delta < 0 ? Math.max(delta, -Math.max(0, group.treasury)) : delta);
+  const applied = movable(group.treasury, delta);
   if (applied === 0) return 0;
   group.treasury = round1(group.treasury + applied);
-  const month = world.date.slice(0, 7);
-  const ledger = (group.ledger ??= []);
-  let entry = ledger.at(-1);
-  if (!entry || entry.month !== month) {
-    entry = { month, lines: {} };
-    ledger.push(entry);
-    const max = data.balance.economy.ledgerMonths;
-    if (ledger.length > max) ledger.splice(0, ledger.length - max);
-  }
-  entry.lines[kind] = round1((entry.lines[kind] ?? 0) + applied);
+  write(world, data, group, (entry) => addTo(entry.lines, kind, applied));
   return applied;
+}
+
+/** The same for the group's legal fund. */
+export function moveLegalFund(world: World, data: GameData, group: Group, kind: LegalKind, delta: number): number {
+  const applied = movable(group.legalFund, delta);
+  if (applied === 0) return 0;
+  group.legalFund = round1(group.legalFund + applied);
+  write(world, data, group, (entry) => addTo(entry.legal, kind, applied));
+  return applied;
+}
+
+export function sumOf(lines: Lines<string>): number {
+  let total = 0;
+  for (const amount of Object.values(lines)) total += amount ?? 0;
+  return round1(total);
 }

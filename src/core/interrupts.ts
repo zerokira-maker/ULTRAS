@@ -4,7 +4,6 @@
  *
  * To add a reason: append it here, add its default in balance/time.json
  * (continue.defaultInterrupts) and its label key `interrupt.<reason>` in i18n.
- * Old saves get the default through a save migration.
  */
 export const INTERRUPT_REASONS = ['importantMessage', 'decision', 'matchday', 'deadline'] as const;
 

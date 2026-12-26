@@ -152,7 +152,7 @@ export interface PanelSetup {
   choreographyId: ID | null;
   /** Planned protest (starts at kick-off). */
   protest: ProtestType | null;
-  /** M7: factor on the barometer of the planned protest when the whole curva joins. Missing in older saves: 1. */
+  /** M7: factor on the barometer of the planned protest when the whole curva joins. Missing: 1. */
   protestLevel?: number;
   /** 0-1 coverage x skill of the assigned flag wavers / stewards. */
   flagSkill: number;

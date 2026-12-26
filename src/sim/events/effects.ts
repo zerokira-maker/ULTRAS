@@ -116,7 +116,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'treasury': {
       // The protagonist's (affiliated) group cash (Group.treasury, M3).
       const group = affiliatedGroup(world);
-      if (group) moveCash(world, data, group, 'events', e.delta);
+      if (group) moveCash(world, data, group, e.delta < 0 ? 'eventsOut' : 'eventsIn', e.delta);
       return;
     }
     case 'relation': {

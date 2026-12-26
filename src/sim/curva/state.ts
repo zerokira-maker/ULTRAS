@@ -1,4 +1,4 @@
-/** world.curva: created on first use (older saves and new games have none), story of the curva. */
+/** world.curva: created on first use (a new game has none), story of the curva. */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { CurvaEpisode, CurvaState } from './types';

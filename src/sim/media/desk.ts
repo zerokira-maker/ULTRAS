@@ -1,7 +1,7 @@
 /**
  * The desk: which outlet tells a news item, and what it says of our group. Formulas: header of
  * src/data/schemas/mediaBalance.ts (OUTLETS, `tone`). Pure: seed, news id, keys, scope and state;
- * lots only. Used by pushNews and by the save migration: light imports only.
+ * lots only. Used by pushNews: light imports only.
  */
 import { lotKey } from '@/core/lots';
 import type { World } from '@/core/world';

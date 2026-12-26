@@ -113,8 +113,7 @@ export function memberPresence(cfg: SupportBalance, m: Member, date: string): nu
 
 /** Detailed groups of a curva, hegemon first (it leads the chants, sez. 13). */
 function detailedGroups(world: World, clubId: string): Group[] {
-  // Optional chaining: old saves replay matches in migrations before fanbases exist (v1 -> v2).
-  const fb = world.fanbases?.[clubId];
+  const fb = world.fanbases[clubId];
   if (!fb) return [];
   const out: Group[] = [];
   for (const id of fb.groupIds) {
@@ -245,8 +244,7 @@ export function planModifiers(
     coordination: clamp(base.coordination + together, 0, 1),
     presence: base.presence,
   };
-  // Optional chaining: old saves replay matches in migrations before the v6 field exists.
-  const plan = world.matchdayPlans?.[match.id];
+  const plan = world.matchdayPlans[match.id];
   if (!plan || !ours) return none;
   const mod = data.balance.matchday;
   const bonus = setlistBonus(world, data, plan.prematch ? plan.prematch.setlist : plan.chantSetlist);

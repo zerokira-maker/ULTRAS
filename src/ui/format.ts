@@ -29,6 +29,18 @@ export function formatMonth(month: number, language: Language): string {
   );
 }
 
+/** "lug", month in 1-12. */
+export function formatShortMonth(month: number, language: Language): string {
+  return new Intl.DateTimeFormat(language, { timeZone: 'UTC', month: 'short' }).format(
+    new Date(Date.UTC(2000, month - 1, 1)),
+  );
+}
+
+/** "+120", "-60": for the cells of a table of movements. */
+export function formatSigned(value: number, language: Language): string {
+  return new Intl.NumberFormat(language, { signDisplay: 'exceptZero' }).format(value);
+}
+
 export function formatCurrency(amount: number, language: Language): string {
   return new Intl.NumberFormat(language, {
     style: 'currency',

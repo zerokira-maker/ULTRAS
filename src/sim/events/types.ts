@@ -31,7 +31,7 @@ export interface ScopeStrangers {
 export interface EffectScope {
   actors: Record<string, ID>;
   params: TextParams;
-  /** Clubs behind {opponent} and {friend}: an answer given days later hits the same fanbase. Absent in older saves. */
+  /** Clubs behind {opponent} and {friend}: an answer given days later hits the same fanbase. */
   clubs?: ScopeClubs;
   /** Groups behind {otherGroup} and {thirdGroup}, kept the same way. */
   groups?: ScopeGroups;

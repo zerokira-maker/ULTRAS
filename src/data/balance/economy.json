@@ -2,6 +2,8 @@
   "startingTreasury": 500,
   "startingLegalFund": 0,
   "ledgerMonths": 12,
+  "ledgerSeasons": 10,
+  "forecastMonths": 6,
   "group": {
     "duesPerMember": 4,
     "collection": 0.8,

@@ -1,10 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- raw save JSON reshaped between versions */
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import { Rng } from '@/core/rng';
 import { createWorld, type World } from '@/core/world';
 import { createSaveFile, parseSaveFile } from '@/save/saveFile';
-import { CURRENT_SAVE_VERSION } from '@/save/version';
 import { engineConfig, liveSetupFor, processFootballDay } from '@/sim/football/day';
 import {
   advanceLiveMatch,
@@ -329,21 +327,5 @@ describe('performance', () => {
     const t0 = performance.now();
     processFootballDay(w, data, date, Rng.fromSeed(1));
     expect(performance.now() - t0).toBeLessThan(100);
-  });
-});
-
-describe('save v4 -> v5', () => {
-  it('adds liveMatch = null and matchReports = []', () => {
-    const w = createWorld(5, data) as unknown as Record<string, any>;
-    delete w.liveMatch;
-    delete w.matchReports;
-    const file = parseSaveFile({ format: 'ultras-save', version: 4, world: w });
-    expect(CURRENT_SAVE_VERSION).toBeGreaterThanOrEqual(5);
-    expect(file.world.liveMatch).toBeNull();
-    expect(file.world.matchReports).toEqual([]);
-    // The migrated save plays on.
-    const engine = GameEngine.fromWorld(file.world, data);
-    for (let i = 0; i < 30; i++) engine.advanceOneDay();
-    expect(engine.world.date > file.world.date).toBe(true);
   });
 });

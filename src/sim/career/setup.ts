@@ -5,8 +5,7 @@
  * The protagonist starts frequenting the hegemon group (decision B).
  *
  * Uses its own RNG stream derived from the seed (like football worldgen), so the
- * people world is a pure function of (seed, data, setup): the v2->v3 save
- * migration rebuilds the same default protagonist for a given seed.
+ * people world is a pure function of (seed, data, setup).
  *
  * UI: validate the form with protagonistSetupSchema + validateProtagonistSetup()
  * (the worker's newGame does it too and rejects with the returned error key).

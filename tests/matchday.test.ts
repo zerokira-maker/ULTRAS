@@ -1,11 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- raw save JSON reshaped between versions */
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
-import { parseSaveFile } from '@/save/saveFile';
-import { migrateWorld } from '@/save/migrations';
-import { v5ToV6 } from '@/save/migrations/v5-to-v6';
-import { CURRENT_SAVE_VERSION } from '@/save/version';
-import { createWorld } from '@/core/world';
 import { engineConfig, liveSetupFor } from '@/sim/football/day';
 import { advanceLiveMatch, createLiveMatch, simulateLiveMatch } from '@/sim/football/liveEngine';
 import { findMatch } from '@/sim/football/state';
@@ -414,40 +408,6 @@ describe('plan view', () => {
     toKickoff(engine, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     expect(getMatchdayPlanView(engine.world, data, matchId).lockedReason).toBe('locked');
-  });
-});
-
-describe('save v5 -> v6', () => {
-  it('adds empty plans and knowledge; a live match without panel still plays', () => {
-    const w = createWorld(5, data) as unknown as Record<string, any>;
-    delete w.matchdayPlans;
-    delete w.chantKnowledge;
-    const migrated = migrateWorld(w, 5) as any;
-    expect(migrated.matchdayPlans).toEqual({});
-    expect(migrated.chantKnowledge).toEqual({});
-    expect(JSON.stringify(v5ToV6.migrate(w))).toBe(JSON.stringify(migrated));
-    const file = parseSaveFile({ format: 'ultras-save', version: 5, world: w });
-    expect(file.version).toBe(CURRENT_SAVE_VERSION);
-    const engine = GameEngine.fromWorld(file.world, data);
-    for (let i = 0; i < 60; i++) engine.advanceOneDay();
-    expect(engine.world.date > file.world.date).toBe(true);
-  });
-
-  it('a live match saved before the panel can be finished', () => {
-    const engine = GameEngine.newGame(62, data);
-    const matchId = nearMatch(engine, 14);
-    toKickoff(engine, matchId);
-    engine.dispatch({ type: 'startLiveMatch', matchId });
-    engine.dispatch({ type: 'advanceLiveMatch', minutes: 30 });
-    const w = JSON.parse(JSON.stringify(engine.world));
-    delete w.liveMatch.panel;
-    delete w.matchdayPlans;
-    delete w.chantKnowledge;
-    const file = parseSaveFile({ format: 'ultras-save', version: 5, world: w });
-    const resumed = GameEngine.fromWorld(file.world, data);
-    expect(resumed.dispatch({ type: 'curvaAction', action: 'clap' })).toMatchObject({ errorKey: 'error.matchday.panel.unavailable' });
-    expect(resumed.dispatch({ type: 'finishLiveMatch' })).toEqual({ ok: true });
-    expect(resumed.world.liveMatch).toBeNull();
   });
 });
 

@@ -29,8 +29,7 @@ export function buildReport(s: LiveMatchState, played: boolean): MatchReport {
 
 /** Appends (or replaces) a report, keeping the newest balance liveMatch.keepReports. */
 export function storeReport(world: World, data: GameData, report: MatchReport): void {
-  // `?? []`: old saves replay matches in migrations before the v5 field exists.
-  world.matchReports = (world.matchReports ?? []).filter((r) => r.matchId !== report.matchId);
+  world.matchReports = world.matchReports.filter((r) => r.matchId !== report.matchId);
   world.matchReports.push(report);
   const keep = data.balance.football.liveMatch.keepReports;
   if (world.matchReports.length > keep) world.matchReports.splice(0, world.matchReports.length - keep);

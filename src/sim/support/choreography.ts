@@ -60,6 +60,17 @@ export interface ChoreographyOdds {
   hint: 'low' | 'medium' | 'high';
 }
 
+/** What our group pays for it: the materials, less what the others put in when the whole curva does it. */
+export function choreographyCost(
+  world: World,
+  data: GameData,
+  matchId: string,
+  def: ChoreographyDef,
+  together = commonChoreography(world, data, matchId, plannerGroup(world)),
+): number {
+  return Math.round(materialCost(world, data, def.cost) * together.cost);
+}
+
 export function choreographyOdds(
   world: World,
   data: GameData,
@@ -78,7 +89,7 @@ export function choreographyOdds(
       : Math.min(1, Math.max(0, daysBetween(plan.choreographySetOn, match.date)) / days);
   const treasury = group?.treasury ?? 0;
   const together = commonChoreography(world, data, match.id, group);
-  const cost = Math.round(materialCost(world, data, def.cost) * together.cost);
+  const cost = choreographyCost(world, data, match.id, def, together);
   const materials = cost > 0 ? Math.min(1, Math.max(0, treasury) / cost) : 1;
   const sev = weatherSeverity(world, data, match);
   const weather = def.weatherSensitivity.wind * sev.wind + def.weatherSensitivity.rain * sev.rain;

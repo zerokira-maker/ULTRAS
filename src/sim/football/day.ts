@@ -1,8 +1,7 @@
 /**
  * Daily football processing: plays every unplayed match dated today (all
  * leagues, cup, playoffs) with the event engine (liveEngine.ts), then advances
- * the cup and the playoffs. Used by the football system (onDayEnd) and by the
- * save migration catch-up.
+ * the cup and the playoffs. Used by the football system (onDayEnd).
  *
  * Followed club: its match runs `detailed` (events + report in world.matchReports).
  * If the protagonist is following it live (world.liveMatch, commands in live.ts),
@@ -234,7 +233,7 @@ export function processFootballDay(
   return { played };
 }
 
-/** Plays every unplayed match dated before `date` (save migration, safety at season end). */
+/** Plays every unplayed match dated before `date` (safety at season end). */
 export function catchUpUntil(world: World, data: GameData, date: GameDate, rng: Rng): void {
   for (let guard = 0; guard < 1000; guard++) {
     let next: GameDate | null = null;

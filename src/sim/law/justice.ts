@@ -17,7 +17,7 @@
  * Text keys (content agent): inbox.law.{stop|arrest|daspo|daspoExpired}.{title|body}
  *   params: {months} {until} {reporting} (0/1) {cost}.
  */
-import { moveCash } from '@/sim/economy/ledger';
+import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
 import { addDays, daysInMonth, parseDate, formatDate, type GameDate } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import { lotKey } from '@/core/lots';
@@ -145,9 +145,7 @@ export function payLegalCost(world: World, data: GameData, m: Member, cost: numb
   let left = cost;
   const g = m.groupId ? world.groups[m.groupId] : undefined;
   if (g) {
-    const fromFund = Math.min(Math.max(0, g.legalFund), left);
-    g.legalFund = round1(g.legalFund - fromFund);
-    left -= fromFund;
+    left += moveLegalFund(world, data, g, 'costs', -left);
   }
   const p = protagonistOf(world, m);
   if (left > 0 && p) {

@@ -340,7 +340,7 @@ export interface PanelActionView {
 }
 
 export interface CurvaPanelView {
-  /** False when there is no live match or the panel is not available for it (old save, no plan group). */
+  /** False when there is no live match or the panel is not available for it (no plan group). */
   available: boolean;
   /** Protagonist level too low (balance matchday.access.panel). */
   forbidden: boolean;

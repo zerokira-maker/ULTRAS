@@ -90,6 +90,7 @@ export function foundGroup(
     clubId: parent?.clubId ?? world.followedClubId,
     name: opts.name ?? newGroupName(world, data, ctx.rng, parent?.clubId ?? world.followedClubId),
     founded: year(world.date),
+    foundedOn: world.date,
     colors: parent ? parent.colors : [club.colors[0], club.colors[1]],
     stats: parent
       ? {

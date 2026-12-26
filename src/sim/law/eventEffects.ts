@@ -4,7 +4,8 @@ import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Condition, Effect, TrialFilter } from '@/data/schemas/events';
-import { clamp, round1 } from '@/sim/football/math';
+import { moveLegalFund } from '@/sim/economy/ledger';
+import { clamp } from '@/sim/football/math';
 import { activeGroup, protagonistGroupId } from '@/sim/group/queries';
 import { answerSuspect } from './suspect';
 import { openTrialOf, openTrials } from './trials';
@@ -48,7 +49,7 @@ export function applyLawEffect(ctx: SimContext, e: LawEffect, actors: Actors): v
     }
     case 'legalFund': {
       const group = activeGroup(world, protagonistGroupId(world));
-      if (group) group.legalFund = round1(Math.max(0, group.legalFund + e.delta));
+      if (group) moveLegalFund(world, data, group, 'events', e.delta);
       return;
     }
     case 'informer':

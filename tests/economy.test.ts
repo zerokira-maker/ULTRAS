@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import type { World } from '@/core/world';
 import { assignTask } from '@/sim/career/tasks';
-import { CASH_KINDS, moveCash, type LedgerMonth } from '@/sim/economy/ledger';
+import { moveCash, sumOf, type LedgerMonth } from '@/sim/economy/ledger';
 import { applyEffects } from '@/sim/events/effects';
 import { payLegalCost } from '@/sim/law/justice';
 import { protagonistGroupId } from '@/sim/group/queries';
@@ -11,8 +11,7 @@ import type { Protagonist } from '@/sim/members/types';
 import { groupContribution } from '@/sim/trips/plan';
 import { realData, testContext } from './helpers';
 
-const monthSum = (entry: LedgerMonth | undefined): number =>
-  CASH_KINDS.reduce((total, kind) => total + (entry?.lines[kind] ?? 0), 0);
+const monthSum = (entry: LedgerMonth | undefined): number => sumOf(entry?.lines ?? {});
 
 function ownGroup(world: Parameters<typeof protagonistGroupId>[0]): Group {
   return world.groups[protagonistGroupId(world)!]!;
@@ -30,12 +29,11 @@ describe('group cash ledger', () => {
     const ctx = testContext();
     const group = ownGroup(newGame(1).world);
     group.treasury = 100;
-    group.ledger = [];
-    expect(moveCash(ctx.world, ctx.data, group, 'events', -250)).toBe(-100);
+    expect(moveCash(ctx.world, ctx.data, group, 'eventsOut', -250)).toBe(-100);
     expect(group.treasury).toBe(0);
-    expect(moveCash(ctx.world, ctx.data, group, 'events', -10)).toBe(0);
+    expect(moveCash(ctx.world, ctx.data, group, 'eventsOut', -10)).toBe(0);
     expect(moveCash(ctx.world, ctx.data, group, 'dues', 40)).toBe(40);
-    expect(group.ledger.at(-1)?.lines).toEqual({ events: -100, dues: 40 });
+    expect(group.ledger.at(-1)?.lines).toEqual({ eventsOut: -100, dues: 40 });
   });
 });
 
@@ -120,8 +118,8 @@ describe('three seasons of group cash', () => {
       if (now === month) continue;
       // Every euro that moved is in the ledger (rounded to 10 cents per movement).
       // The first day of the new month may already have moved money, under `now`.
-      const closed = group.ledger?.find((e) => e.month === month);
-      const next = group.ledger?.find((e) => e.month === now);
+      const closed = group.ledger.find((e) => e.month === month);
+      const next = group.ledger.find((e) => e.month === now);
       expect(group.treasury - monthSum(next) - opening).toBeCloseTo(monthSum(closed), 0);
       opening = group.treasury - monthSum(next);
       month = now;
@@ -142,7 +140,7 @@ describe('three seasons of group cash', () => {
     }
     const reports = world.inbox.filter((m) => m.bodyKey === 'inbox.monthlyReport.detail');
     const last = reports.at(-1)!;
-    const entry = group.ledger!.find((e) => e.month === '2026-11');
+    const entry = group.ledger.find((e) => e.month === '2026-11');
     expect(Number(last.params.income) - Number(last.params.expenses)).toBeCloseTo(monthSum(entry), -0.5);
   });
 });

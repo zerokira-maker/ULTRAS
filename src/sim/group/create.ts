@@ -22,6 +22,8 @@ export interface NewGroupInit {
   clubId: string;
   name: string;
   founded: number;
+  /** Only for a group born in this career. */
+  foundedOn?: string;
   colors: [string, string];
   stats?: Partial<GroupStats>;
   hq?: Headquarters | null;
@@ -44,6 +46,7 @@ export function createGroup(world: World, data: GameData, init: NewGroupInit): G
     clubId: init.clubId,
     name: init.name,
     founded: init.founded,
+    foundedOn: init.foundedOn ?? null,
     colors: [init.colors[0], init.colors[1]],
     memberIds: [],
     roles: {},
@@ -52,6 +55,8 @@ export function createGroup(world: World, data: GameData, init: NewGroupInit): G
     baseMembers: init.baseMembers ?? 0,
     treasury: init.treasury ?? cfg.treasury,
     legalFund: init.legalFund ?? cfg.legalFund,
+    ledger: [],
+    ledgerSeasons: [],
     ideology: { ...ideology },
     ideologyPosition: axisPosition(ideology.axis),
     ideologyPush: { position: 0, intensity: 0, lastOn: null },

@@ -16,9 +16,9 @@ import { pushMessage } from '@/core/inbox';
 import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
 import { clubGroup } from '@/sim/club/who';
-import { moveCash } from '@/sim/economy/ledger';
+import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
 import { ROLE } from '@/data/schemas/content';
-import { clamp, lot, round1 } from '@/sim/football/math';
+import { clamp, lot } from '@/sim/football/math';
 import { findRoleHolder, protagonistGroupId } from '@/sim/group/queries';
 import { findItem, removeItems } from '@/sim/group/inventory';
 import type { Group, ItemStorage } from '@/sim/group/types';
@@ -43,10 +43,9 @@ function confiscate(ctx: SimContext, group: Group, finds: SearchFind[]): void {
   for (const f of finds) units += f.quantity;
   addGroupHeat(group, cfg.heatPerUnit * units);
   const cost = cfg.costPerStack * finds.length;
-  const fromFund = Math.min(Math.max(0, group.legalFund), cost);
-  group.legalFund = round1(group.legalFund - fromFund);
+  const left = cost + moveLegalFund(ctx.world, ctx.data, group, 'search', -cost);
   const cap = Math.max(0, group.treasury) * ctx.data.balance.law.maxTreasuryShare;
-  moveCash(ctx.world, ctx.data, group, 'legal', -Math.min(cap, cost - fromFund));
+  moveCash(ctx.world, ctx.data, group, 'legal', -Math.min(cap, left));
   ctx.bus.emit('law:search', { groupId: group.id, units });
 }
 

@@ -535,7 +535,7 @@
       "invalid": "The save is invalid or corrupted.",
       "notFound": "Save not found.",
       "versionTooNew": "The save comes from a newer version of the game.",
-      "migrationMissing": "This save cannot be upgraded."
+      "versionTooOld": "This game was saved with an earlier version and can no longer be opened. Start a new one."
     },
     "data": "The game data is not valid: the game cannot start.",
     "retry": "Retry",
@@ -1078,6 +1078,7 @@
   "nav": {
     "label": "Navigation",
     "trips": "Away trips",
+    "economy": "Finances",
     "inventory": "Inventory",
     "justice": "Questura",
     "home": "Home",
@@ -1105,6 +1106,7 @@
   "start": {
     "subtitle": "Terrace management",
     "resume": "Resume",
+    "oldSaves": "Your games were saved with an earlier version and can no longer be opened. Start a new one.",
     "load": "Load game",
     "settings": "Settings",
     "newGameTitle": "New game",
@@ -1184,6 +1186,7 @@
     "autosave": "Autosave",
     "meta": "{date} · season {season}",
     "savedAt": "Saved on {time}",
+    "old": "Earlier version of the game: it can no longer be opened. Start a new game.",
     "load": "Load",
     "overwrite": "Overwrite",
     "delete": "Delete",
@@ -9150,7 +9153,9 @@
       "trips": "Away trips",
       "legal": "Legal costs",
       "choreography": "Choreographies",
-      "events": "Events and tasks",
+      "legalFund": "Paid into the legal fund",
+      "eventsIn": "Events and tasks, income",
+      "eventsOut": "Events and tasks, expenses",
       "merger": "Groups that joined us"
     },
     "lineTitle": "Group line",
@@ -9216,7 +9221,8 @@
       "curva": "curva"
     },
     "cashMovements": "Cash movements",
-    "cashMonth": "{month}: balance {amount}"
+    "cashMonth": "{month}: balance {amount}",
+    "openEconomy": "Open the books"
   },
   "membersUi": {
     "backToMessage": "Back to the message",
@@ -14008,5 +14014,45 @@
     "uncertain": "Forecast for {city}: {weather}. It can still change.",
     "unknown": "Weather: the forecast comes out a few days before the game.",
     "windy": "strong wind"
+  },
+  "economyUi": {
+    "title": "Finances",
+    "tabs": "Sections of the books",
+    "tab": {
+      "months": "Months",
+      "seasons": "Seasons",
+      "forecast": "Forecast",
+      "legal": "Legal fund"
+    },
+    "thisMonth": "Balance of the month",
+    "thisSeason": "Balance of the season",
+    "expected": "Cash expected at the end of {month}",
+    "monthsTitle": "Season {season}, month by month",
+    "seasonsTitle": "Season by season",
+    "forecastTitle": "The months ahead",
+    "legalTitle": "Legal fund, season {season}",
+    "unit": "Euro",
+    "total": "Season",
+    "income": "Income",
+    "expenses": "Expenses",
+    "closing": "Cash at the end",
+    "opening": "The season started with {amount}.",
+    "openingBorn": "The group was born with {amount}.",
+    "empty": "No movements yet.",
+    "seasonsNote": "Only the totals of past seasons are kept.",
+    "forecastNote": "Based on the members and headquarters of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn and choreographies yet to be decided are not included.",
+    "forecastBeyond": "The calendar of next season is not out yet: from then on, away trips are not counted.",
+    "legalNote": "Part of the dues goes here at the end of the month: with the members of today, {amount}.",
+    "openJustice": "Pay in from the group cash",
+    "noGroup": "You have no group: there are no books to look at.",
+    "fund": {
+      "dues": "Share of the dues",
+      "transfer": "Paid in from the cash",
+      "merger": "Groups that joined us",
+      "events": "Events and tasks",
+      "lawyers": "Lawyers",
+      "costs": "Stops, arrests and fines",
+      "search": "Searches"
+    }
   }
 }

@@ -535,7 +535,7 @@
       "invalid": "Il salvataggio non è valido o è danneggiato.",
       "notFound": "Salvataggio non trovato.",
       "versionTooNew": "Il salvataggio proviene da una versione più recente del gioco.",
-      "migrationMissing": "Impossibile aggiornare questo salvataggio."
+      "versionTooOld": "Questa partita è stata salvata con una versione precedente del gioco e non si può più aprire. Iniziane una nuova."
     },
     "data": "I dati di gioco non sono validi: impossibile avviare la partita.",
     "retry": "Riprova",
@@ -1078,6 +1078,7 @@
   "nav": {
     "label": "Navigazione",
     "trips": "Trasferte",
+    "economy": "Economia",
     "inventory": "Inventario",
     "justice": "Questura",
     "home": "Home",
@@ -1105,6 +1106,7 @@
   "start": {
     "subtitle": "Gestionale della curva",
     "resume": "Riprendi",
+    "oldSaves": "Le tue partite sono state salvate con una versione precedente del gioco e non si possono più aprire. Iniziane una nuova.",
     "load": "Carica partita",
     "settings": "Impostazioni",
     "newGameTitle": "Nuova partita",
@@ -1184,6 +1186,7 @@
     "autosave": "Automatico",
     "meta": "{date} · stagione {season}",
     "savedAt": "Salvato il {time}",
+    "old": "Versione precedente del gioco: non si può più aprire. Inizia una nuova partita.",
     "load": "Carica",
     "overwrite": "Sovrascrivi",
     "delete": "Elimina",
@@ -9150,7 +9153,9 @@
       "trips": "Trasferte",
       "legal": "Spese legali",
       "choreography": "Coreografie",
-      "events": "Eventi e compiti",
+      "legalFund": "Versati in cassa legale",
+      "eventsIn": "Eventi e compiti, entrate",
+      "eventsOut": "Eventi e compiti, uscite",
       "merger": "Gruppi uniti a noi"
     },
     "lineTitle": "Linea del gruppo",
@@ -9216,7 +9221,8 @@
       "curva": "curva"
     },
     "cashMovements": "Movimenti di cassa",
-    "cashMonth": "{month}: saldo {amount}"
+    "cashMonth": "{month}: saldo {amount}",
+    "openEconomy": "Apri i conti"
   },
   "membersUi": {
     "backToMessage": "Torna al messaggio",
@@ -14008,5 +14014,45 @@
     "uncertain": "Previsioni per {city}: {weather}. Possono ancora cambiare.",
     "unknown": "Tempo: le previsioni escono pochi giorni prima della partita.",
     "windy": "vento forte"
+  },
+  "economyUi": {
+    "title": "Economia",
+    "tabs": "Sezioni dei conti",
+    "tab": {
+      "months": "Mesi",
+      "seasons": "Stagioni",
+      "forecast": "Previsione",
+      "legal": "Cassa legale"
+    },
+    "thisMonth": "Saldo del mese",
+    "thisSeason": "Saldo della stagione",
+    "expected": "Cassa prevista a fine {month}",
+    "monthsTitle": "Stagione {season}, mese per mese",
+    "seasonsTitle": "Stagione per stagione",
+    "forecastTitle": "I prossimi mesi",
+    "legalTitle": "Cassa legale, stagione {season}",
+    "unit": "Euro",
+    "total": "Stagione",
+    "income": "Entrate",
+    "expenses": "Uscite",
+    "closing": "In cassa alla fine",
+    "opening": "A inizio stagione c'erano {amount}.",
+    "openingBorn": "Alla nascita del gruppo c'erano {amount}.",
+    "empty": "Ancora nessun movimento.",
+    "seasonsNote": "Delle stagioni passate restano solo i totali.",
+    "forecastNote": "Conta i membri e la sede di oggi, le trasferte in calendario e le coreografie già nel piano. Del mese in corso c'è solo quello che manca. Spese legali, eventi, turni di coppa da sorteggiare e coreografie ancora da decidere non sono compresi.",
+    "forecastBeyond": "Il calendario della prossima stagione non è ancora uscito: da lì in poi le trasferte non sono contate.",
+    "legalNote": "A fine mese ci va una parte delle quote: con i membri di oggi, {amount}.",
+    "openJustice": "Versa dalla cassa del gruppo",
+    "noGroup": "Non hai un gruppo: non ci sono conti da guardare.",
+    "fund": {
+      "dues": "Parte delle quote",
+      "transfer": "Versati dalla cassa",
+      "merger": "Gruppi uniti a noi",
+      "events": "Eventi e compiti",
+      "lawyers": "Avvocati",
+      "costs": "Fermi, arresti e multe",
+      "search": "Perquisizioni"
+    }
   }
 }

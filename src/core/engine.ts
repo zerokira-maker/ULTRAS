@@ -76,7 +76,7 @@ export class GameEngine {
   }
 
   /**
-   * Resumes from a saved (already migrated) world. The world is cloned, so the
+   * Resumes from a saved world. The world is cloned, so the
    * caller's object is never mutated. The current day was already started
    * when saved, so no hook runs here.
    */

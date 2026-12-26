@@ -171,7 +171,7 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
   const kept = CLUB_NAMES.filter((name) => inherited?.params[name] !== undefined && isClub(name));
   const bindClubs = (names: readonly ClubName[]): void => {
     for (const name of names) {
-      // Named by the parent without its id (older saves): looked up when the effects run.
+      // Named by the parent without its id: looked up when the effects run.
       if (clubs[name] || kept.includes(name)) continue;
       const id =
         name === 'friend'

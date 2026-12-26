@@ -11,7 +11,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { activeGroups } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
-import { moveCash } from './ledger';
+import { moveCash, moveLegalFund } from './ledger';
 
 export interface FinanceBreakdown {
   dues: number;
@@ -64,7 +64,7 @@ export function applyGroupFinance(world: World, data: GameData, month: number): 
     moveCash(world, data, group, 'cards', b.cards);
     moveCash(world, data, group, 'rent', -b.rent);
     moveCash(world, data, group, 'material', -b.material);
-    group.legalFund += b.legalFund;
+    moveLegalFund(world, data, group, 'dues', b.legalFund);
     out[group.id] = b;
   }
   return out;

@@ -13,8 +13,7 @@
  * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
  * members, protagonistId, rivalries, politics, news...). Every new field needs:
- * a default in createWorld(), and a save migration (src/save/migrations) that
- * adds it to older saves.
+ * a default in createWorld() and a new CURRENT_SAVE_VERSION (src/save/version.ts).
  */
 import { Rng, normalizeSeed, type RngState } from './rng';
 import { addDays, parseDate, type GameDate } from './date';
@@ -69,7 +68,7 @@ export interface InboxMessage {
   titleKey: string;
   bodyKey: string;
   params: TextParams;
-  /** Characters named in the texts (absent in older saves). */
+  /** Characters named in the texts. */
   people?: MessagePerson[];
   /** Limited roles this message says were just freed: it offers to apply for them. */
   vacancies?: string[];
@@ -134,7 +133,7 @@ export interface World {
   members: Record<ID, Member>;
   protagonistId: ID;
   groups: Record<ID, Group>;
-  /** Cards of who left the protagonist's group (absent: none yet, or an older save). */
+  /** Cards of who left the protagonist's group (absent: none yet). */
   formerMembers?: FormerMember[];
   /** Sparse social graph: pairKey(a, b) -> edge. Only through sim/members/relations.ts. */
   relations: Record<string, RelationEdge>;
@@ -162,11 +161,11 @@ export interface World {
   chantKnowledge: Record<ID, number>;
   /** Sparse fanbase relations: pairKey(clubA, clubB) -> rivalry (sim/rivals). Missing = baseline. */
   rivalries: Record<string, Rivalry>;
-  /** Motions on our twinnings (sim/rivals/diplomacy.ts). Absent: none yet, or an older save. */
+  /** Motions on our twinnings (sim/rivals/diplomacy.ts). Absent: none yet. */
   diplomacy?: DiplomacyState;
-  /** Life of the followed curva and its common decisions (sim/curva). Absent: older save, filled at the first month end. */
+  /** Life of the followed curva and its common decisions (sim/curva). Absent until its first use. */
   curva?: CurvaState;
-  /** Our dealings with the followed club (sim/club). Absent: older save or first day, filled at the first day start. */
+  /** Our dealings with the followed club (sim/club). Absent until its first use. */
   clubAffairs?: ClubAffairs;
   /** Pending clash decisions and recent clashes (sim/clashes). */
   clashes: ClashesState;
@@ -176,7 +175,7 @@ export interface World {
   trips: TripsState;
 }
 
-/** Choices made on the new game screen. Every field has a default (tests, old saves). */
+/** Choices made on the new game screen. Every field has a default (tests). */
 export interface NewGameSetup {
   /** Club of the protagonist. Default: first top-tier club of clubs.json. */
   followedClubId?: ID;
