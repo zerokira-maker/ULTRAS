@@ -16,8 +16,8 @@
 - **Verifiche all’ultima chiusura (M7, blocco 9):** typecheck ok, `eslint src tests e2e` pulito, Vitest 1077/1077 (94 file), Playwright 57/57, i 25 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano identici. I test nuovi cadono tutti sul codice di prima.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
 - **Eventi allo stadio solo se ci vai: fatto e committato** (`b0ce301`, sez. 0.11), da provare.
-- **Prossimo passo:** M8, **blocco 5** (sede): piano già approvato in 0.13, David lo avvia in una chat nuova; da dove parte è in fondo a 0.13. Blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) committati, da provare; **blocco 4 fatto, non committato**, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`; **il blocco 4 è solo nella cartella di lavoro** (commit quando David lo chiede). **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 5** (sede): piano già approvato in 0.13, David lo avvia in una chat nuova; da dove parte è in fondo a 0.13. Blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`) e 4 (`7ea5b93`) committati, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -485,7 +485,7 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco typecheck, lint, suite, Playwright e tutti i salvataggi di prova; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) **fatti e committati**, da provare; blocco 4 **fatto, non committato**, da provare; blocchi 5–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`) e 4 (`7ea5b93`) **fatti e committati**, da provare; blocchi 5–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
@@ -667,7 +667,7 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa.** Sostituisce la riga «Salvataggi» del piano qui sopra per la parte sulla migrazione a v12.
 
-#### Blocco 4 — bilancio (2026-12-26, **non committato**)
+#### Blocco 4 — bilancio (2026-12-26, committato in `7ea5b93`)
 - **Schermata «Economia»** (menu dopo «Trasferte»; in inglese «Finances»): in alto cassa, cassa legale, saldo del mese e della stagione, cassa prevista. Quattro sezioni: **Mesi** (stagione in corso, con il totale), **Stagioni** (fino a 10, una colonna ciascuna), **Previsione** (6 mesi), **Cassa legale** (mesi della stagione). Ci si arriva anche da «Gruppo» → «Apri i conti»; dalla cassa legale un pulsante porta in Questura, dove si versa, solo se spetta al protagonista. La vede chiunque abbia un gruppo, come la cassa in alto.
 - **Dove:** `src/sim/economy/ledger.ts` (registro), `views.ts` (tabelle), `forecast.ts` (previsione); `src/ui/screens/EconomyScreen.tsx`, `economy/BookTable.tsx`. 34 testi in `economyUi`, italiano e inglese.
 - **Registro:** `moveCash` e `moveLegalFund` sono gli unici modi di toccare `Group.treasury` e `Group.legalFund` (lo controlla un test che legge i sorgenti). Ogni movimento è scritto nel suo mese (`ledger`) **e** nella sua stagione (`ledgerSeasons`), con le voci della cassa (`lines`) e della cassa legale (`legal`). I saldi iniziali non si salvano: si ricavano all’indietro dalla cassa di oggi.
@@ -900,7 +900,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (ultimo commit di codice: `1b67bd8` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `7ea5b93` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
