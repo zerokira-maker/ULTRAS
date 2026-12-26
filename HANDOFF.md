@@ -12,12 +12,12 @@
 ### 0.0 Dove siamo (ripartire da qui)
 - **Tutte le voci della prova del 2026-12-23 sono fatte e committate:** Blocco 0 e 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`), P5 (`5872795`), P10 (`0e0addd`). Solo **P13 (allenamento) è rimandata**: non proporla se David non la chiede.
 - **P14 (schermata partita) e P15 (ingrandimento con lo schermo), prova del 2026-12-24, sono fatte e committate** («Fit the match on one screen and scale the interface (P14, P15)»): vedi 0.8.
-- **Verifiche dell’ultimo blocco (M8, blocco 3):** in 0.13.
+- **Verifiche dell’ultimo blocco (M8, blocco 4):** in 0.13.
 - **Verifiche all’ultima chiusura (M7, blocco 9):** typecheck ok, `eslint src tests e2e` pulito, Vitest 1077/1077 (94 file), Playwright 57/57, i 25 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano identici. I test nuovi cadono tutti sul codice di prima.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
 - **Eventi allo stadio solo se ci vai: fatto e committato** (`b0ce301`, sez. 0.11), da provare.
-- **Prossimo passo:** M8, **blocco 4** (bilancio): piano già approvato in 0.13, David lo avvia in una chat nuova; da dove parte è in fondo a 0.13. Blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) committati, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 5** (sede): piano già approvato in 0.13, David lo avvia in una chat nuova; da dove parte è in fondo a 0.13. Blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) committati, da provare; **blocco 4 fatto, non committato**, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`; **il blocco 4 è solo nella cartella di lavoro** (commit quando David lo chiede). **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -42,6 +42,7 @@
 | M8, blocco 1 | coreografia scelta dal nostro capo e notizie su quelle degli altri gruppi (`m8-blocco1-coreografia`); conto diviso di una coreografia comune (`m8-blocco1-divisa`) |
 | M8, blocco 2 | tempo e previsioni in Home, Piano partita, Trasferte e Partita; la cronaca dice lo stesso tempo (`m8-blocco2-previsioni`) |
 | M8, blocco 3 | Piano partita due giorni prima di una partita sotto la pioggia forte: effetti previsti e coreografie a rischio (`m8-blocco3-rischio`) |
+| M8, blocco 4 | schermata «Economia»: mesi, stagioni, previsione, cassa legale (`m8-blocco4-conti`); una partita vecchia rifiutata con il messaggio (un file qualsiasi di `prove.local/formato-vecchio/`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -484,14 +485,14 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco typecheck, lint, suite, Playwright e tutti i salvataggi di prova; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) **fatti e committati**, da provare; blocchi 4–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) **fatti e committati**, da provare; blocco 4 **fatto, non committato**, da provare; blocchi 5–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
 | 1 | Gli altri gruppi spendono (**fatto**) | Pagano trasferte, coreografie e la loro quota di quelle comuni; le fusioni portano cifre normali | `economy`, `curva`, `trips`, `support/matchday` | 4 notizie, 2 messaggi |
 | 2 | Meteo vero, senza effetti (**fatto**) | Tempo e temperatura in Home, Piano partita, Trasferte e Partita; cronaca, eventi e notizie concordano | nuovo `sim/weather`, `balance/weather.json`, `football/chronicle.ts`, condizioni degli eventi | 4 eventi, 6 notizie, circa 50 righe di cronaca, circa 15 testi ritoccati |
 | 3 | Effetti del meteo (**fatto**) | Contano presenze, energia, sbandierate e coreografie; il rischio si vede prima | `support`, pannello della curva | 6 messaggi |
-| 4 | Bilancio | Schermata «Economia»: mesi, stagioni, previsione, cassa legale | `economy`, nuova schermata | circa 25 etichette |
+| 4 | Bilancio (**fatto**) | Schermata «Economia»: mesi, stagioni, previsione, cassa legale | `economy`, nuova schermata | circa 25 etichette |
 | 5 | Sede | Prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni | `group`, `inventory`, `law/search` | 8 eventi, 6 messaggi, 4 notizie |
 | 6 | Materiale | Bandiere, tamburi e megafoni servono, si consumano e si comprano | `inventory`, `support` | 2 eventi, 4 messaggi |
 | 7 | Merchandising, raccolte, feste | Produci, tieni in magazzino, vendi; rischio di invenduto | `economy`, `media` | 10 eventi, 4 messaggi, 4 notizie |
@@ -514,7 +515,7 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 - **Salvataggi:** i blocchi 2–3 non dovrebbero richiedere un formato nuovo (il meteo si ricava da seme, città e data). Dal blocco 4 si passa a v12, con migrazione e test sull’importazione vera.
 - **Come si è lavorato nel blocco 1:** contratto breve in `prove.local/contratti/`, codice a `ultras-dev-opus` e testi a `ultras-content` in parallelo su file diversi, poi misura, verifiche e controllo nell’interfaccia.
-- **Trovato nel codice, utile più avanti:** `legalFund` si muove fuori dal registro della cassa (blocco 4); l’onestà del tesoriere conta solo nella candidatura, ed è 8 o meno in 6 gruppi su 98 alla partenza (blocco 8); gli altri gruppi partono con garage (41), nessuna sede (26) o locale piccolo (7) (blocco 5).
+- **Trovato nel codice, utile più avanti:** l’onestà del tesoriere conta solo nella candidatura, ed è 8 o meno in 6 gruppi su 98 alla partenza (blocco 8); gli altri gruppi partono con garage (41), nessuna sede (26) o locale piccolo (7) (blocco 5).
 
 **Decisioni di David (tutte confermate):**
 1. Il nostro gruppo, quando il capo è un altro, prepara coreografie con le stesse regole degli altri; contano per il tifo.
@@ -664,14 +665,39 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 | `news-weather-away-cold` 2 → 8 | Non usciva mai | Lasciarla a 2 | Peso nell’evento |
 | Test del morale riscritto | Vedi «Test cambiato» | Cambiare seme | `tests/morale.test.ts` |
 
-**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti si tolgono al **blocco 4**, non prima. Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa.** Sostituisce la riga «Salvataggi» del piano qui sopra per la parte sulla migrazione a v12.
+**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa.** Sostituisce la riga «Salvataggi» del piano qui sopra per la parte sulla migrazione a v12.
 
-#### Da dove parte il blocco 4 (bilancio)
-- **Cosa fare:** schermata «Economia» con mesi, stagioni, previsione e cassa legale, circa 25 etichette (IT e EN). Test principali: la somma dei mesi è uguale alla stagione; salvare e ricaricare funziona.
-- **Da leggere:** `src/sim/economy/` (`moveCash` in `ledger.ts`, `spending.ts`), `Group.ledger`, la nota «Sistema dei soldi» in sez. 8. `legalFund` oggi si muove fuori dal registro della cassa: va portato dentro.
-- **Formato:** è il primo blocco che cambia il salvataggio (v12). Niente migrazione v11 → v12: si tolgono quelle esistenti (`src/save/migrations`), una partita vecchia non si apre e un messaggio chiaro invita a iniziarne una nuova (vedi «Vecchie partite» qui sopra).
-- **Conseguenza sui salvataggi di prova:** quelli in `prove.local/` sono v11 o più vecchi e smetteranno di aprirsi. Vanno ricreati con il formato nuovo, oppure convertiti una volta con uno strumento locale prima di togliere le migrazioni.
-- **Lo storico parte solo da quel momento:** per le stagioni già giocate non ci sono dati mese per mese.
+#### Blocco 4 — bilancio (2026-12-26, **non committato**)
+- **Schermata «Economia»** (menu dopo «Trasferte»; in inglese «Finances»): in alto cassa, cassa legale, saldo del mese e della stagione, cassa prevista. Quattro sezioni: **Mesi** (stagione in corso, con il totale), **Stagioni** (fino a 10, una colonna ciascuna), **Previsione** (6 mesi), **Cassa legale** (mesi della stagione). Ci si arriva anche da «Gruppo» → «Apri i conti»; dalla cassa legale un pulsante porta in Questura, dove si versa, solo se spetta al protagonista. La vede chiunque abbia un gruppo, come la cassa in alto.
+- **Dove:** `src/sim/economy/ledger.ts` (registro), `views.ts` (tabelle), `forecast.ts` (previsione); `src/ui/screens/EconomyScreen.tsx`, `economy/BookTable.tsx`. 34 testi in `economyUi`, italiano e inglese.
+- **Registro:** `moveCash` e `moveLegalFund` sono gli unici modi di toccare `Group.treasury` e `Group.legalFund` (lo controlla un test che legge i sorgenti). Ogni movimento è scritto nel suo mese (`ledger`) **e** nella sua stagione (`ledgerSeasons`), con le voci della cassa (`lines`) e della cassa legale (`legal`). I saldi iniziali non si salvano: si ricavano all’indietro dalla cassa di oggi.
+- **Voci nuove:** «Eventi e compiti» è divisa in entrate e uscite; «Versati in cassa legale» è separata da «Spese legali». Il resoconto mensile ha lo stesso testo, ma se in un mese ci sono eventi dei due segni entrate e uscite sono più alte di prima (saldo uguale).
+- **Tabelle in euro interi che tornano sempre** (righe, colonne, saldo da un mese all’altro): ogni cifra dista meno di 1 € da quella vera (`wholeShares`).
+- **Previsione:** quote, tesseramenti, bar, affitto e materiale con i membri e la sede di oggi; trasferte in calendario; coreografie già nel piano. Da febbraio la finestra entra nella stagione nuova, che non ha ancora calendario: la schermata lo dice e la cifra in alto si ferma a giugno.
+- **Formato 12, senza migrazioni:** tolti `src/save/migrations/` e il codice che serviva solo a loro. Una partita vecchia è rifiutata con «…non si può più aprire. Iniziane una nuova»: importando un file, nella lista (scritta al posto di «Carica») e nel menu iniziale (se ci sono solo partite vecchie; «Riprendi» le salta). **Prima dell’uscita per tutti la compatibilità va rimessa:** le vecchie migrazioni sono in `1b67bd8`, e servirà quella da 11 a 12.
+- `Group.foundedOn`: giorno di nascita dei gruppi nati durante la carriera (`null` per gli altri). I conti di un gruppo nuovo partono da lì.
+- **Numeri nuovi** in `balance/economy.json`: `ledgerSeasons` 10, `forecastMonths` 6. **Nessun numero vecchio cambiato** (`ledgerMonths` resta 12, e lo schema ora chiede almeno 12).
+- **Nessuna regola di gioco cambiata:** stessa carriera prima e dopo (semi 31 e 32, venti mesi, confronto mese per mese di tutto il mondo tranne il registro: identico).
+
+**Revisione (`ultras-reviewer`):** nessun bloccante. Corretti: previsione oltre giugno, conti di un gruppo nato a metà stagione, test perso su `catchUpUntil`, commenti sui salvataggi vecchi, tabella più larga dello schermo con il testo grande (ora destra e sinistra la fanno scorrere anche da controller). Lasciato com’era: uno slot di una versione **più nuova** si può scegliere e dà il messaggio «versione più recente».
+
+**Limiti noti:**
+- Mese per mese si vede solo la stagione in corso; delle passate restano i totali. Per tenerne due basta portare `ledgerMonths` a 24 e aggiungere la scelta della stagione (numero vecchio: chiedere a David).
+- Nei salvataggi convertiti la stagione è la somma dei mesi che avevano, e la cassa legale parte da quella che c’è.
+- La previsione non conta spese legali, eventi, turni di coppa da sorteggiare e coreografie non scelte (scritto nella schermata).
+
+**Salvataggi di prova:** i 28 ancora da provare sono stati convertiti al formato 12 con lo stesso nome; gli originali sono in `prove.local/formato-vecchio/` (29, con `pubblicata-f4916fb`) e servono a vedere il rifiuto. Nuovo: `m8-blocco4-conti` (Genuense, Brigata Lanterna, protagonista capo; 20 marzo 2028: una stagione chiusa, nove mesi in corso, cassa legale con versamenti e spese). `prove.local/undefined.ultras.json.gz` non viene da questo lavoro: non toccato.
+
+**Verifiche del blocco 4:** typecheck e lint puliti; Vitest 1137/1137 (96 file: tolti i test di migrazione, aggiunti `tests/economyBooks.test.ts` e `tests/saveReload.test.ts`); Playwright 59/59 (2 nuovi in `e2e/economy.spec.ts`: schermata da tastiera, anche in inglese e con il testo più grande; partita vecchia rifiutata da file, lista e menu); 29 salvataggi di prova su 29 si aprono, giocano 200 giorni con i conti giusti ogni giorno e si risalvano identici; 29 vecchi su 29 rifiutati. Visti nell’interfaccia con `m8-blocco4-conti`, in italiano e inglese: le quattro sezioni, il pulsante in «Gruppo», il messaggio su un file vecchio vero. **Non visti nell’interfaccia:** i conti di un gruppo nato a metà stagione (solo test).
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `verifica-v12.measure.ts` (apre, gioca 200 giorni con i conti controllati ogni giorno, risalva; `PART=1/3`; controlla anche che i vecchi siano rifiutati; sostituisce `verifica8`), `converti-v12.measure.ts` (una volta sola, con `SRC=…/prove.local/dopo-m8b3/src`), `salvataggio-m8b4.measure.ts`, `comportamento.measure.ts` (stessa carriera prima e dopo), `schermate-economia.cjs`. Il codice «prima» è in `prove.local/dopo-m8b3`.
+
+#### Da dove parte il blocco 5 (sede)
+- **Cosa fare:** prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni; 8 eventi, 6 messaggi, 4 notizie. Decide il capo, il responsabile sede propone; si perde dopo 2 mesi di affitto non pagato (decisione 4).
+- **Cosa c’è già:** `Group.hq` (`null`, `garage`, `small`, `full`), assegnata solo alla creazione; affitto e bar in `balance/economy.json`; magazzino e spostamenti in `sim/group/inventory.ts`, con `relocateWithoutHq` pronta e mai usata; perquisizioni in sede in `sim/law/search.ts`. Alla partenza: garage 41 gruppi, nessuna 26, locale piccolo 7.
+- **Attenzione:** l’affitto passa da `moveCash`, che prende al massimo quello che c’è: oggi un affitto pagato a metà non lascia traccia. Per contare i mesi non pagati serve uno stato nuovo in `Group.hq`.
+- **Formato:** uno stato nuovo obbligatorio vuole la versione 13, sempre senza migrazione; i salvataggi di prova si riconvertono come nel blocco 4.
+- **Conti:** una voce nuova va in `CASH_KINDS` con un solo segno, più le etichette `groupUi.finance.*`; la previsione usa la sede di oggi.
 
 ---
 
@@ -723,9 +749,9 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint .
-npx vitest run       # ~3,5–6 min, tutta la suite (1028 test)
+npx vitest run       # ~5–8 min, tutta la suite (1137 test); da sola, altrimenti qualche test va fuori tempo
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 57 test, ~4 min
+npx playwright test  # 59 test, ~4 min
 ```
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**
@@ -748,7 +774,7 @@ npx playwright test  # 57 test, ~4 min
 - `src/data/balance/*.json` **tutti** i numeri di bilanciamento; `src/data/schemas/*` schemi zod; `src/data/events|tasks|content|world|names`.
 - `src/i18n/it.json`, `en.json` (stesse chiavi, ~4900) + `glossary.md` (lessico IT→EN: *telo* = cloth/sheet, *striscione* = banner, *pezza* = historic banner; i nomi delle testate inventate restano in italiano anche in EN).
 - `src/ui/screens/*` schermate; `src/ui/store/gameStore.ts` (Zustand, parla col worker); `src/worker/simService.ts` (engine + `SaveStore`).
-- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; migrazioni in `save/migrations`).
+- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v12, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
 - `tests/*` Vitest, `e2e/*` Playwright.
 
 **Regole non negoziabili (CLAUDE.md sez. 0):**
@@ -858,7 +884,7 @@ Altre note dalla prova (cassa all'avvio 500 €: coerente, sale a 555 € al 1 a
 **Sistema dei soldi (2026-12-22, valori approvati dall’utente).**
 - Cause trovate: margine ordinario quasi nullo, trasferte automatiche che prendevano tutta la cassa, spese legali senza tetto.
 - Bilanciamento: quota 4 €, tessera 20 € spalmata (lug/ago/set/gen), affitti 150/380, quota gruppo sul mezzo 25%, fermo/arresto 150/800, tetto 25% della cassa per trasferta e spesa legale.
-- Ogni movimento di cassa passa da `moveCash` (`src/sim/economy/ledger.ts`): niente sotto zero, registro in `Group.ledger` (facoltativo, nessuna migrazione). Effetti su soldi: `InboxMessage.money`.
+- Ogni movimento di cassa passa da `moveCash` (`src/sim/economy/ledger.ts`): niente sotto zero, registro in `Group.ledger`. Da M8, blocco 4: anche la cassa legale (`moveLegalFund`) e i totali di stagione (`Group.ledgerSeasons`), vedi 0.13. Effetti su soldi: `InboxMessage.money`.
 - Test: `tests/economy.test.ts`. Da riprovare in gioco: club di Serie B/C, coreografie come spesa, andamento della cassa nei club ricchi.
 
 **Articolo davanti ai nomi dei club** (visto: "il ritiro del AC Genuense"): **Fatto** (`05dd84e`). Ogni club ha il suo `article` in `clubs.json`; nei testi italiani si scrive `{club, del}`, `{club, il_cap}`… (`src/i18n/articles.ts`), valido anche per i messaggi già salvati. Uniti all’articolo anche «a», «di», «da», «su»; dove «a» indicava un luogo il testo dice «trasferta contro…» o «sul campo…». «{club}-{opponent}» (nome della partita) resta senza articolo, come «con», «contro», «per», «tra». Test: `tests/clubArticle.test.ts`
