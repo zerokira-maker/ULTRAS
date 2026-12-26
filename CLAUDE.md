@@ -670,7 +670,7 @@ L'obiettivo immediato è un **MVP giocabile** al costo più basso possibile.
 - **Modello predefinito della sessione: Sonnet** (`.claude/settings.json`). Opus entra solo tramite i comandi di fase che lo prevedono e il subagent `ultras-dev-opus`.
 - **Abitudini per risparmiare token:**
   - All'avvio di una fase leggi solo le sezioni di CLAUDE.md indicate dal comando, non tutto il file.
-  - Non stampare file interi o output lunghi se non serve; esegui solo i test pertinenti durante il lavoro e la suite completa a fine blocco.
+  - Non stampare file interi o output lunghi se non serve; esegui solo i test pertinenti durante il lavoro. A fine blocco prima la revisione e le correzioni, poi una volta sola: typecheck, lint, `npm run test:fast`, i test lenti dei sistemi toccati e Playwright sulle schermate cambiate. Suite completa e tutto Playwright ogni 2–3 blocchi e a fine fase (dettagli in `HANDOFF.md`, 0.1).
   - Per ampliare i file di contenuto aggiungi elementi, non riscrivere il file.
   - Deleghe ai subagent con istruzioni precise e perimetro chiuso.
   - Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra.
