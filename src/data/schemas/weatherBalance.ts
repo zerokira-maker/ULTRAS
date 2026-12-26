@@ -14,6 +14,19 @@ const prob = z.number().min(0).max(1);
 const byMonth = <T extends z.ZodType>(item: T) => z.array(item).length(12);
 const hour = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Expected HH:MM');
 
+/** What one kind of weather (or hour) does to a curva. */
+const effectSchema = z.object({
+  /** Share of the usual crowd that comes. */
+  presence: prob,
+  /** Points of the support index. */
+  support: z.number().max(0),
+  /** Points of energy at kick-off. */
+  energy: z.number().max(0),
+  /** Factor on the skill of the flag wavers. */
+  flags: prob,
+});
+export type WeatherEffect = z.infer<typeof effectSchema>;
+
 const climateSchema = z.object({
   /** Mean afternoon temperature (degrees) in the middle of each month, January first. */
   temp: byMonth(z.number().min(-20).max(45)),
@@ -50,6 +63,32 @@ export const weatherBalanceSchema = z.object({
     exactDays: z.number().int().min(0),
     /** Share of error of the forecasts of the days before those: nothing is known earlier. */
     noise: z.array(prob),
+  }),
+  /** Effects on the curve (sim/weather/effects.ts). They add up; heavyRain replaces rain. */
+  effects: z.object({
+    rain: effectSchema,
+    heavyRain: effectSchema,
+    cold: effectSchema,
+    heat: effectSchema,
+    wind: effectSchema,
+    /** Evening kick-off in one of winterMonths. */
+    winterEvening: effectSchema,
+    winterMonths: z.array(z.number().int().min(1).max(12)),
+    /** Any day but Saturday and Sunday. */
+    midweek: effectSchema,
+    /** Share of the lost crowd that an away sector feels. */
+    awayShare: prob,
+    /** Floors of the four effects together. */
+    minPresence: prob,
+    minSupport: z.number().max(0),
+    minEnergy: z.number().max(0),
+    minFlags: prob,
+    /** How bad rain and wind are for a choreography (0-1); the wind grows from windFrom to windFull km/h. */
+    severity: z
+      .object({ rain: prob, heavyRain: prob, windFrom: z.number().min(0), windFull: z.number().positive() })
+      .refine((s) => s.windFull > s.windFrom, 'windFull must be above windFrom'),
+    /** Severity x sensitivity from which the match plan warns about a choreography. */
+    warn: z.object({ medium: prob, high: prob }),
   }),
 });
 

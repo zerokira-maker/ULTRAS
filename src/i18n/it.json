@@ -8802,6 +8802,48 @@
           "body": "{keeper} rimette tutto nelle sacche senza commentare. Se qualcosa si rovina, si ricorderà chi ha deciso."
         }
       }
+    },
+    "msg-weather-paper": {
+      "title": "Carta e pioggia",
+      "body": {
+        "v1": "Per la partita con {opponent, il} mettono pioggia. Chi prepara la coreografia lo sa: i cartoncini bagnati si piegano e non si leggono più. Meglio stoffa o sciarpe.",
+        "v2": "Dalla sede: se contro {opponent, il} piove, niente carta. L'ultima volta le file in basso avevano in mano solo poltiglia."
+      }
+    },
+    "msg-weather-cloths": {
+      "title": "Teli e vento",
+      "body": {
+        "v1": "Con {opponent, il} si gioca con il vento. Teloni e bandieroni diventano difficili da tenere: servono più mani, o qualcosa di più piccolo.",
+        "v2": "Raffiche previste per la partita con {opponent, il}. Un telone che si gira a metà lo vede tutto lo stadio. Pensateci prima."
+      }
+    },
+    "msg-weather-hot-curva": {
+      "title": "Caldo sui gradoni",
+      "body": {
+        "v1": "Previsto caldo per la partita con {opponent, il}. In curva si parte già stanchi: acqua per tutti e cori lunghi solo quando servono.",
+        "v2": "Con questo caldo la voce finisce prima della partita. Chi lancia i cori tenga da parte qualcosa per il secondo tempo."
+      }
+    },
+    "msg-weather-flags-cold": {
+      "title": "Turni alle bandiere",
+      "body": {
+        "v1": "Contro {opponent, il} farà freddo. Con le mani gelate un'asta pesa il doppio: chi sbandiera si dia il cambio ogni quarto d'ora.",
+        "v2": "Guanti per chi porta le bandiere e due persone per ogni asta. Con il freddo previsto, da soli non si arriva alla fine."
+      }
+    },
+    "msg-weather-half-empty": {
+      "title": "Vuoti sui gradoni",
+      "body": {
+        "v1": "Con la pioggia di oggi in curva c'erano dei vuoti. Chi è rimasto a casa si è perso {opponent, il}, e in sede si comincia a fare qualche nome.",
+        "v2": "La pioggia si è portata via una parte del settore. Meno voci, meno mani, e si è sentito."
+      }
+    },
+    "msg-weather-winter-night": {
+      "title": "Di sera, in mezzo alla settimana",
+      "body": {
+        "v1": "Stasera si gioca, e domani si lavora. Tra orario e stagione qualcuno mancherà: chi può porti un amico.",
+        "v2": "Partita serale d'inverno, in mezzo alla settimana: ai gradoni pieni non ci crede nessuno. Quelli che ci sono, si stringano al centro."
+      }
     }
   },
   "newGame": {
@@ -13944,16 +13986,27 @@
     }
   },
   "weatherUi": {
+    "certain": "Tempo per la partita, a {city}: {weather}",
+    "choreography": {
+      "medium": "Il tempo può rovinarla",
+      "high": "Con questo tempo rischia grosso"
+    },
+    "effect": {
+      "line": "Effetto di tempo e orario sulla curva: {list}.",
+      "presence": "presenze {value}%",
+      "energy": "energia iniziale {value}",
+      "flags": "sbandierate {value}%"
+    },
     "line": "{sky}, {temp}°",
-    "windy": "vento forte",
     "sky": {
       "clear": "sereno",
       "cloudy": "nuvoloso",
       "rain": "pioggia",
       "heavyRain": "pioggia forte"
     },
-    "certain": "Tempo a {city}: {weather}",
+    "today": "Oggi a {city}: {weather}",
     "uncertain": "Previsioni per {city}: {weather}. Possono ancora cambiare.",
-    "unknown": "Tempo: le previsioni escono pochi giorni prima della partita."
+    "unknown": "Tempo: le previsioni escono pochi giorni prima della partita.",
+    "windy": "vento forte"
   }
 }

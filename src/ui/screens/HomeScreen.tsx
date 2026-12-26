@@ -89,7 +89,7 @@ export function HomeScreen() {
         <div className={styles.panel}>
           <p className={styles.big}>{formatDate(snapshot.date, language)}</p>
           <p data-testid="todays-weather">
-            {t('weatherUi.certain', { city: snapshot.weather.city, weather: weatherText(t, snapshot.weather) })}
+            {t('weatherUi.today', { city: snapshot.weather.city, weather: weatherText(t, snapshot.weather) })}
           </p>
           <p>{t('app.treasury', { amount: formatCurrency(snapshot.treasury, language) })}</p>
           <p>{t('app.unread', { count: snapshot.unreadCount })}</p>

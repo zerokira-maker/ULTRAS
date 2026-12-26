@@ -12,7 +12,7 @@
  *   coordination  chant leader (Leadership, Voice) and drummers (Rhythm, count)
  *   choreography  match plan (planModifiers: choreography.ts), 0 without a plan
  *   morale        mean morale of the present / 100
- *   weather       signed IT points, M8 (weather system), 0 for now
+ *   weather       signed IT points (sim/weather/effects.ts), the same for both curve
  *   moment        signed IT points, live only (sim/support/barometer.ts)
  *
  * Followed club: computed from the Member records of the curva's detailed groups.
@@ -30,6 +30,7 @@ import type { SupportInput } from '@/sim/football/matchEngine';
 import { tierOfClub } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
+import { weatherPresence, weatherSupport } from '@/sim/weather/effects';
 import { drummerBonus, setlistBonus } from './chants';
 import { choreographyTerm } from './choreography';
 import { followedSideOf, isFollowedClub } from './planBase';
@@ -80,12 +81,14 @@ export function computeSupportIndex(cfg: SupportBalance, t: SupportTerms): numbe
 const norm20 = (v: number): number => clamp((v - 1) / 19, 0, 1);
 
 /** Share of a curva that follows the team to this match. */
-export function turnoutFor(data: GameData, match: Match, side: CurvaSide): number {
+export function turnoutFor(world: World, data: GameData, match: Match, side: CurvaSide): number {
   const cfg = data.balance.support.presence;
-  if (match.neutral) return cfg.neutralTurnout;
-  if (side === 'home') return 1;
+  // On neutral ground both curve travel.
+  if (match.neutral) return cfg.neutralTurnout * weatherPresence(world, data, match, 'away');
+  const weather = weatherPresence(world, data, match, side);
+  if (side === 'home') return weather;
   const km = clubDistanceKm(data, match.home, match.away);
-  return clamp(cfg.awayBase * Math.exp(-km / cfg.awayDecayKm), cfg.awayMin, 1);
+  return clamp(cfg.awayBase * Math.exp(-km / cfg.awayDecayKm), cfg.awayMin, 1) * weather;
 }
 
 function referenceFor(world: World, data: GameData, clubId: string, travelling: boolean): number {
@@ -222,7 +225,7 @@ function aggregateTerms(
  *   choreography  match plan (sealed result at kick-off, else the expectation), 0-1 (choreography.ts)
  *   coordination  base + setlist bonus (chants.ts)
  *   presence      minus the gate delay penalty once sealed (matchday.ts)
- *   weather       IT points, M8 (weather system), 0 for now
+ *   weather       IT points of the day (sim/weather/effects.ts)
  * Pure: reads the plan, never draws RNG. Other curve and matches without a plan: choreography 0.
  */
 export function planModifiers(
@@ -235,9 +238,10 @@ export function planModifiers(
   const ours = side === followedSideOf(world, match) && isFollowedClub(world, match);
   // One voice for the whole curva, decided by the leaders (sim/curva/common.ts): plan or not.
   const together = ours ? commonCoordination(world, data, match.id) : 0;
+  const weather = weatherSupport(world, data, match);
   const none = {
     choreography: 0,
-    weather: 0,
+    weather,
     coordination: clamp(base.coordination + together, 0, 1),
     presence: base.presence,
   };
@@ -250,7 +254,7 @@ export function planModifiers(
     plan.prematch?.delayed === true ? mod.gate.delayPenalty / Math.max(1, data.balance.support.weights.presence) : 0;
   return {
     choreography: choreographyTerm(world, data, match, plan, base.present),
-    weather: 0,
+    weather,
     coordination: clamp(base.coordination + together + bonus + drummerBonus(world, data, plan), 0, 1),
     presence: clamp(base.presence - delay, 0, 1),
   };
@@ -260,7 +264,7 @@ export function planModifiers(
 export function baseSupportTerms(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
   const clubId = side === 'home' ? match.home : match.away;
   const travelling = match.neutral || side === 'away';
-  const turnout = turnoutFor(data, match, side);
+  const turnout = turnoutFor(world, data, match, side);
   const reference = referenceFor(world, data, clubId, travelling);
   const groups = detailedGroups(world, clubId);
   return groups.length > 0

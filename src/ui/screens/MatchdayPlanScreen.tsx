@@ -9,7 +9,7 @@ import { FocusButton } from '../components/FocusButton';
 import { FocusInput } from '../components/FocusInput';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
-import { forecastText, useLanguage } from './shared';
+import { forecastText, impactText, useLanguage } from './shared';
 import { CommonLine } from './curva/CommonLine';
 import { CarriedPanel } from './matchplan/CarriedPanel';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
@@ -101,6 +101,11 @@ export function MatchdayPlanScreen() {
             <h2>{t('matchday.previewTitle')}</h2>
             <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>
             <p data-testid="plan-weather">{forecastText(t, view.match.weather)}</p>
+            {impactText(t, view.match.impact) && (
+              <p className={styles.dim} data-testid="plan-weather-effects">
+                {impactText(t, view.match.impact)}
+              </p>
+            )}
             <p className={styles.dim}>
               {t('matchday.standing', { relation: view.clubRelation, heat: view.groupHeat })}
             </p>
@@ -145,6 +150,11 @@ export function MatchdayPlanScreen() {
                       {t('matchday.choreography.risk', { risk: t(`matchday.hint.${c.risk}`) })}
                       {c.illegal ? ` · ${t('matchday.choreography.illegal')}` : ''}
                     </span>
+                    {c.weatherRisk && (
+                      <span className={hintClass(c.weatherRisk)} data-testid="choreo-weather">
+                        {t(`weatherUi.choreography.${c.weatherRisk}`)}
+                      </span>
+                    )}
                   </FocusButton>
                 ))}
               </div>

@@ -8802,6 +8802,48 @@
           "body": "{keeper} puts everything back in the bags without a word. If something gets ruined, they will remember who decided."
         }
       }
+    },
+    "msg-weather-paper": {
+      "title": "Paper and rain",
+      "body": {
+        "v1": "Rain is forecast for the game with {opponent}. Whoever is preparing the choreography knows it: wet cards bend and can no longer be read. Cloth or scarves are safer.",
+        "v2": "From the hub: if it rains against {opponent}, no paper. Last time the lower rows were left holding pulp."
+      }
+    },
+    "msg-weather-cloths": {
+      "title": "Cloths and wind",
+      "body": {
+        "v1": "The game with {opponent} will be played in the wind. Big cloths and flags become hard to hold: it takes more hands, or something smaller.",
+        "v2": "Gusts are forecast for the game with {opponent}. A cloth that flips halfway is seen by the whole stadium. Think about it beforehand."
+      }
+    },
+    "msg-weather-hot-curva": {
+      "title": "Heat on the terraces",
+      "body": {
+        "v1": "Heat is forecast for the game with {opponent}. The curva starts off tired: water for everyone, and long chants only when they are needed.",
+        "v2": "In this heat the voice runs out before the game does. Whoever leads the chants should keep something for the second half."
+      }
+    },
+    "msg-weather-flags-cold": {
+      "title": "Shifts at the flags",
+      "body": {
+        "v1": "It will be cold against {opponent}. With frozen hands a pole weighs twice as much: flag wavers should swap every quarter of an hour.",
+        "v2": "Gloves for those carrying the flags and two people for every pole. In the cold they forecast, nobody lasts to the end alone."
+      }
+    },
+    "msg-weather-half-empty": {
+      "title": "Gaps on the terraces",
+      "body": {
+        "v1": "In today's rain there were gaps in the curva. Those who stayed at home missed {opponent}, and at the hub a few names are being mentioned.",
+        "v2": "The rain took away part of the sector. Fewer voices, fewer hands, and you could hear it."
+      }
+    },
+    "msg-weather-winter-night": {
+      "title": "A night game in midweek",
+      "body": {
+        "v1": "We play tonight, and tomorrow is a working day. With the hour and the season, some will be missing: bring a friend if you can.",
+        "v2": "A winter night game in the middle of the week: nobody believes in full terraces. Those who are there, close up in the middle."
+      }
     }
   },
   "newGame": {
@@ -13944,16 +13986,27 @@
     }
   },
   "weatherUi": {
+    "certain": "Weather for the game, in {city}: {weather}",
+    "choreography": {
+      "medium": "The weather may ruin it",
+      "high": "In this weather it is at serious risk"
+    },
+    "effect": {
+      "line": "Effect of the weather and the hour on the curva: {list}.",
+      "presence": "attendance {value}%",
+      "energy": "starting energy {value}",
+      "flags": "flag waving {value}%"
+    },
     "line": "{sky}, {temp}°",
-    "windy": "strong wind",
     "sky": {
       "clear": "clear",
       "cloudy": "cloudy",
       "rain": "rain",
       "heavyRain": "heavy rain"
     },
-    "certain": "Weather in {city}: {weather}",
+    "today": "Today in {city}: {weather}",
     "uncertain": "Forecast for {city}: {weather}. It can still change.",
-    "unknown": "Weather: the forecast comes out a few days before the game."
+    "unknown": "Weather: the forecast comes out a few days before the game.",
+    "windy": "strong wind"
   }
 }

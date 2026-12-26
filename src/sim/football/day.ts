@@ -15,6 +15,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { curvaOutOf } from '@/sim/club/sector';
 import { supportIndexForMatch } from '@/sim/support';
+import { weatherEnergy } from '@/sim/weather/effects';
 import { panelSetupFor, sealPrematch, storeLiveSummary } from '@/sim/support/matchday';
 import { advanceCup } from './cup';
 import {
@@ -62,6 +63,7 @@ export function liveSetupFor(
   if (isFollowedMatch(world, match)) sealPrematch(world, data, match);
   const support = supportIndexFor(world, data, match);
   const out = detailed ? curvaOutOf(world, match) : null;
+  const energy = data.balance.support.live.energy.start + weatherEnergy(world, data, match);
   const side = (clubId: string, it: number) => {
     const club = clubState(world, clubId);
     return {
@@ -73,6 +75,7 @@ export function liveSetupFor(
         .filter((f) => f !== undefined)
         .map((f) => ({ id: f.id, position: f.position, rating: f.rating })),
       support: it,
+      energy,
     };
   };
   return {

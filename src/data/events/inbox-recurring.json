@@ -718,6 +718,162 @@
           "value": false
         }
       ]
+    },
+    {
+      "id": "msg-weather-paper",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": true
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msg-weather-cloths",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": true
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "wind"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msg-weather-hot-curva",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "heat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msg-weather-flags-cold",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": true
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "cold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msg-weather-half-empty",
+      "phase": "evening",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "rain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "msg-weather-winter-night",
+      "weight": 16,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true,
+          "evening": true
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        },
+        {
+          "type": "weekday",
+          "days": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "month",
+          "months": [
+            11,
+            12,
+            1,
+            2
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,6 @@
 import type { TFunction } from 'i18next';
 import type { StopReason } from '@/core/interrupts';
+import type { WeatherImpact } from '@/sim/weather/effects';
 import type { WeatherView } from '@/sim/weather/views';
 import { usePrefs } from '../prefs';
 
@@ -17,6 +18,12 @@ export function weatherText(t: TFunction, w: WeatherView): string {
 export function forecastText(t: TFunction, w: WeatherView | null): string {
   if (!w) return t('weatherUi.unknown');
   return t(w.certain ? 'weatherUi.certain' : 'weatherUi.uncertain', { city: w.city, weather: weatherText(t, w) });
+}
+
+/** What the weather and the hour take away from our curva; empty when nothing. */
+export function impactText(t: TFunction, i: WeatherImpact): string {
+  const parts = (['presence', 'energy', 'flags'] as const).filter((k) => i[k] !== 0).map((k) => t(`weatherUi.effect.${k}`, { value: i[k] }));
+  return parts.length > 0 ? t('weatherUi.effect.line', { list: parts.join(', ') }) : '';
 }
 
 export function useLanguage() {

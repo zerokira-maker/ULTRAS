@@ -60,11 +60,6 @@ export function planOf(world: World, matchId: string): MatchdayPlan {
   return (world.matchdayPlans[matchId] ??= emptyPlan(world, matchId));
 }
 
-/** Weather severity 0-1 (wind, rain) of a match. M8 (weather system) fills it; 0 until then. */
-export function weatherSeverity(): { wind: number; rain: number } {
-  return { wind: 0, rain: 0 };
-}
-
 /** Days between two game dates (b - a). */
 export function daysBetween(a: string, b: string): number {
   return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);

@@ -26,7 +26,8 @@ import type { ChoreographyDef } from '@/data/schemas/matchday';
 import type { MatchdayBalance } from '@/data/schemas/matchdayBalance';
 import type { Match } from '@/sim/football/types';
 import { addDays } from '@/core/date';
-import { clubRelation, daysBetween, plannerGroup, weatherSeverity } from './planBase';
+import { weatherSeverity } from '@/sim/weather/effects';
+import { clubRelation, daysBetween, plannerGroup } from './planBase';
 import type { ChoreographyCause, ChoreographyOutcome, ChoreographyResult, MatchdayPlan } from './types';
 
 export function choreographyDef(data: GameData, id: string): ChoreographyDef | undefined {
@@ -79,7 +80,7 @@ export function choreographyOdds(
   const together = commonChoreography(world, data, match.id, group);
   const cost = Math.round(materialCost(world, data, def.cost) * together.cost);
   const materials = cost > 0 ? Math.min(1, Math.max(0, treasury) / cost) : 1;
-  const sev = weatherSeverity();
+  const sev = weatherSeverity(world, data, match);
   const weather = def.weatherSensitivity.wind * sev.wind + def.weatherSensitivity.rain * sev.rain;
   const pBase = clamp(
     c.baseSuccess +

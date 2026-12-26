@@ -38,5 +38,22 @@
     { "from": "20:00", "temp": -5 }
   ],
   "traits": { "coldMax": 7, "coolMax": 12, "heatMin": 27, "windMin": 30 },
-  "forecast": { "exactDays": 2, "noise": [0.45, 0.65, 0.8] }
+  "forecast": { "exactDays": 2, "noise": [0.45, 0.65, 0.8] },
+  "effects": {
+    "rain": { "presence": 0.92, "support": -1.5, "energy": -5, "flags": 0.9 },
+    "heavyRain": { "presence": 0.82, "support": -3, "energy": -12, "flags": 0.75 },
+    "cold": { "presence": 0.93, "support": -1.5, "energy": -6, "flags": 0.85 },
+    "heat": { "presence": 0.95, "support": -2, "energy": -14, "flags": 1 },
+    "wind": { "presence": 0.97, "support": -1, "energy": 0, "flags": 0.7 },
+    "winterEvening": { "presence": 0.95, "support": 0, "energy": 0, "flags": 1 },
+    "winterMonths": [11, 12, 1, 2],
+    "midweek": { "presence": 0.95, "support": 0, "energy": 0, "flags": 1 },
+    "awayShare": 0.5,
+    "minPresence": 0.65,
+    "minSupport": -5,
+    "minEnergy": -30,
+    "minFlags": 0.4,
+    "severity": { "rain": 0.45, "heavyRain": 1, "windFrom": 20, "windFull": 55 },
+    "warn": { "medium": 0.15, "high": 0.45 }
+  }
 }

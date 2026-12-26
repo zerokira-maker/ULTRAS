@@ -12,6 +12,7 @@ import { BANNER_TOPICS, PANEL_ACTIONS, PROTEST_TYPES } from '@/data/schemas/matc
 import type { ChantType, ChoreographyKind, Authorization } from '@/data/schemas/matchday';
 import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
+import type { Match } from '@/sim/football/types';
 import { memberLevel } from '@/sim/career/roles';
 import { fullName } from '@/sim/members/people';
 import { prepDays } from '@/sim/club/agreements';
@@ -23,6 +24,7 @@ import { choreographyOdds, readyBy } from './choreography';
 import { actionBlock } from './panel';
 import { itemConfiscationChance, pyroLeft } from './carried';
 import { strictChecks } from '@/sim/law/heat';
+import { weatherImpact, type WeatherImpact } from '@/sim/weather/effects';
 import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { daysBetween, clubRelation, followedSideOf, isFollowedClub, plannerGroup } from './planBase';
 import { canEditPart, isPlanLocked, type PlanPart } from './plan';
@@ -38,6 +40,8 @@ export interface PlanMatchRef {
   home: boolean;
   /** Null: too early for a forecast. */
   weather: WeatherView | null;
+  /** What the weather as known today, the hour and the day take away. */
+  impact: WeatherImpact;
 }
 
 export interface ChoreographyOption {
@@ -56,6 +60,8 @@ export interface ChoreographyOption {
   readiness: number;
   materialsCover: number;
   authorized: number;
+  /** Risk that comes from the weather alone, null when it hardly matters. */
+  weatherRisk: 'medium' | 'high' | null;
   /** Expected IT points added by the choreography term. */
   itGain: number;
 }
@@ -137,7 +143,7 @@ export interface MatchdayPlanView {
   prematch: PrematchOutcome | null;
 }
 
-function matchRef(world: World, data: GameData, m: { id: string; date: string; kickoff: string; home: string; away: string }): PlanMatchRef {
+function matchRef(world: World, data: GameData, m: Match): PlanMatchRef {
   const home = m.home === world.followedClubId;
   return {
     matchId: m.id,
@@ -146,6 +152,7 @@ function matchRef(world: World, data: GameData, m: { id: string; date: string; k
     opponentName: clubDef(data, home ? m.away : m.home).name,
     home,
     weather: matchWeatherView(world, data, m),
+    impact: weatherImpact(world, data, m, home && !m.neutral ? 'home' : 'away'),
   };
 }
 
@@ -194,6 +201,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
   const base = target ? baseSupportTerms(world, data, target, side) : null;
   const present = base?.present ?? 0;
   const choreographies: ChoreographyOption[] = [];
+  const { warn } = data.balance.weather.effects;
   if (target) {
     const probe = plan ?? {
       ...empty,
@@ -226,6 +234,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
         readiness: o.readiness,
         materialsCover: o.materials,
         authorized: o.pAuthorized,
+        weatherRisk: o.weather >= warn.high ? 'high' : o.weather >= warn.medium ? 'medium' : null,
         itGain: Math.round(def.itImpact * o.expected * data.balance.support.weights.choreography * 10) / 10,
       });
     }

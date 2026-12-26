@@ -37,6 +37,7 @@ import { clamp, lot } from '@/sim/football/math';
 import { clubState, findMatch } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { pushNews } from '@/sim/media/news';
+import { weatherFlags } from '@/sim/weather/effects';
 import { baseSupportTerms } from './index';
 import { topicEffects, confiscationChance } from './banners';
 import { learnChant } from './chants';
@@ -132,7 +133,7 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     choreographyId: out ? out.id : null,
     protest: plan.protest,
     protestLevel: commonProtestLevel(world, data, match.id),
-    flagSkill: clamp(flagSkill, 0, 1),
+    flagSkill: clamp(flagSkill * weatherFlags(world, data, match), 0, 1),
     stewardCover: clamp(stewards.length / need.stewards, 0, 1),
     delayed: plan.prematch.delayed,
     items: panelItems(data, plannerGroup(world), plan.prematch.carried ?? []),

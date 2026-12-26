@@ -58,7 +58,7 @@ export interface LiveSideSetup {
   squad: SquadEntry[];
   /** Pre-match IT (0-100). */
   support: number;
-  /** Curva energy at kickoff (M4b/M8: weather, fatigue); default balance support.live.energy.start. */
+  /** Curva energy at kickoff (weather, sim/weather/effects.ts); default balance support.live.energy.start. */
   energy?: number;
 }
 
