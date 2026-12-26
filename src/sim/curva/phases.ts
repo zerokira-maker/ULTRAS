@@ -16,13 +16,9 @@ import { followedGroups, isNpcGroup, sizeOf } from './queries';
 import { curvaState } from './state';
 import { FALL_CAUSES, PHASE_KINDS, RISE_CAUSES, type CurvaPhase, type PhaseCause, type PhaseKind } from './types';
 
-/** Ages of the facts `youth` and `aging`. */
-const YOUNG_UP_TO = 25;
-const OLD_FROM = 40;
-
 /** What speaks for a rise or a fall, 0-1 each: a typical group is around 0.5. */
 export function phaseFacts(world: World, data: GameData, group: Group): Record<PhaseCause, number> {
-  const ranges = data.balance.curva.phases.factRanges;
+  const { factRanges: ranges, ages } = data.balance.curva.phases;
   const scale = (key: keyof typeof ranges, raw: number): number =>
     clamp((raw - ranges[key].from) / (ranges[key].to - ranges[key].from), 0, 1);
   const people = groupMembers(world, group);
@@ -33,10 +29,10 @@ export function phaseFacts(world: World, data: GameData, group: Group): Record<P
   const unity = scale('unity', group.stats.cohesion / 100);
   return {
     captain,
-    youth: scale('youth', share((age) => age <= YOUNG_UP_TO)),
+    youth: scale('youth', share((age) => age <= ages.youngUpTo)),
     unity,
     weakLeader: 1 - captain,
-    aging: scale('aging', share((age) => age >= OLD_FROM)),
+    aging: scale('aging', share((age) => age >= ages.oldFrom)),
     quarrels: 1 - unity,
   };
 }

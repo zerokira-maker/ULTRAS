@@ -6,6 +6,7 @@
       "repeatable": true,
       "cooldownDays": 0,
       "important": true,
+      "leaderOnly": true,
       "choices": [
         {
           "id": "outside",
@@ -112,7 +113,7 @@
         },
         {
           "type": "clubAffairs",
-          "sanctionedWithin": 14
+          "finedWithin": 14
         }
       ],
       "choices": [
@@ -403,6 +404,10 @@
             "loss"
           ],
           "withinDays": 4
+        },
+        {
+          "type": "clubAffairs",
+          "coachPlayed": true
         }
       ],
       "choices": [

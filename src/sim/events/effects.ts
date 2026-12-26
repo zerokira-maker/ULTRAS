@@ -18,7 +18,7 @@ import { clamp, round1 } from '@/sim/football/math';
 import { shiftIdeology } from '@/sim/ideology/shift';
 import { pushNews } from '@/sim/media/news';
 import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
-import { affiliatedGroup, nextMatch, peopleNamed, resolveOpponent, todaysMatch } from './context';
+import { affiliatedGroup, matchOfEffect, nextMatch, peopleNamed, resolveOpponent, todaysMatch } from './context';
 import { applyClubEffect } from '@/sim/club/eventEffects';
 import { applyMediaEffect } from '@/sim/media/eventEffects';
 import { applyCurvaEffect } from '@/sim/curva/eventEffects';
@@ -290,8 +290,8 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       return;
     case 'skipMatch':
     case 'attendMatch': {
-      const next = nextMatch(world, data, 0, e.home);
-      if (!next || (e.which === 'today' && next.date !== world.date)) return;
+      const next = matchOfEffect(world, data, e);
+      if (!next) return;
       p.career.matchPlan[next.matchId] = e.type === 'attendMatch';
       if (e.type === 'attendMatch' && e.price) payAhead(p, next.matchId, e.price);
       return;

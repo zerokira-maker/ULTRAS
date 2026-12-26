@@ -92,6 +92,7 @@
       "repeatable": true,
       "cooldownDays": 0,
       "important": true,
+      "leaderOnly": true,
       "actors": {
         "proposer": {
           "pick": "groupMember"
@@ -134,6 +135,7 @@
       "repeatable": true,
       "cooldownDays": 0,
       "important": true,
+      "leaderOnly": true,
       "actors": {
         "proposer": {
           "pick": "groupMember"

@@ -44,8 +44,9 @@ export function pickCurvaGroups(world: World, data: GameData, pick: CurvaGroupPi
       return one(inPhase(world, others, 'fall'));
     case 'newest': {
       const days = data.balance.curva.keep.newGroupDays;
+      // Who has just left our group does not come and ask us for a place.
       const born = world.curva?.story.findLast(
-        (e) => (e.kind === 'born' || e.kind === 'split') && diffDays(e.date, world.date) <= days,
+        (e) => (e.kind === 'born' || (e.kind === 'split' && e.group !== ours.name)) && diffDays(e.date, world.date) <= days,
       );
       return one(others.find((g) => born && g.name === (born.kind === 'born' ? born.group : born.other)));
     }

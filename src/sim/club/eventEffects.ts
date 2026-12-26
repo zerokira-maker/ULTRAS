@@ -6,6 +6,7 @@ import type { Condition, Effect } from '@/data/schemas/events';
 import { nextMatch, todaysMatch } from '@/sim/events/context';
 import { activeGroup, protagonistGroupId } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
+import { getProtagonist } from '@/sim/members/people';
 import { addClubRelation, clubRelation } from '@/sim/support/planBase';
 import { agreementsOf, grantAgreement, withdrawAgreement } from './agreements';
 import { activeCampaign, pushPressure } from './campaign';
@@ -29,6 +30,13 @@ function closedNext(world: World, data: GameData): boolean {
   return match !== null && sectorClosed(world, { id: match.matchId });
 }
 
+/** The coach was already there on the day of the last match: nobody asks the new one about the old defeats. */
+function coachPlayed(world: World): boolean {
+  const last = getProtagonist(world).career.lastMatch;
+  const coach = world.clubs[world.followedClubId]?.coach;
+  return !!last && !!coach && coach.appointedOn < last.date;
+}
+
 export function clubCondition(world: World, data: GameData, c: ClubCondition): boolean {
   const group = ours(world);
   switch (c.type) {
@@ -46,7 +54,8 @@ export function clubCondition(world: World, data: GameData, c: ClubCondition): b
       return (
         campaign &&
         (c.agreement === undefined || agreed === c.agreement) &&
-        (c.sanctionedWithin === undefined || recentSanctions(world, c.sanctionedWithin) > 0)
+        (c.finedWithin === undefined || recentSanctions(world, c.finedWithin, 'fine') > 0) &&
+        (c.coachPlayed === undefined || coachPlayed(world) === c.coachPlayed)
       );
     }
   }

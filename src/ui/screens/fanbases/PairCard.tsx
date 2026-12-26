@@ -1,6 +1,7 @@
 import type { Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { FanbasePairView } from '@/sim/rivals/views';
+import { FocusStop } from '../../components/FocusStop';
 import { formatDate } from '../../format';
 import { ClubLink } from '../football/common';
 import { useLanguage } from '../shared';
@@ -45,7 +46,7 @@ export function PairCard({
       ) : (
         <ul className={styles.list} data-testid="fanbase-history">
           {pair.history.map((h, i) => (
-            <li key={pair.history.length - i} className={fstyles.item}>
+            <FocusStop key={pair.history.length - i} className={fstyles.item}>
               {t(`rivalry.event.${h.kind}`)} ({signedDelta(h.delta)})
               <span className={fstyles.sub}>
                 {formatDate(h.date, language, false)}
@@ -55,7 +56,7 @@ export function PairCard({
                     to: t(`rivalry.type.${h.change.to}`),
                   })}`}
               </span>
-            </li>
+            </FocusStop>
           ))}
         </ul>
       )}

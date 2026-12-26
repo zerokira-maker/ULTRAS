@@ -34,7 +34,7 @@ import { applyEffects } from '@/sim/events/effects';
 import type { EffectScope } from '@/sim/events/types';
 import { bestContact, groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import { practice } from '@/sim/members/growth';
-import { getProtagonist } from '@/sim/members/people';
+import { canPay, getProtagonist } from '@/sim/members/people';
 import type { Protagonist } from '@/sim/members/types';
 import { holdsOrImplies, memberLevel, primaryRole } from './roles';
 import type { ActiveTask, TaskOutcome } from './types';
@@ -200,7 +200,7 @@ export function chooseTaskApproach(ctx: SimContext, taskId: string, approachId: 
   if (!def || !approach) return { ok: false, errorKey: 'error.career.unknownApproach' };
   if (!conditionsHold(ctx, approach.requires, scopeFor(ctx, def.id, task.assignedBy)))
     return { ok: false, errorKey: 'error.career.approachUnavailable' };
-  if (p.personalMoney < approach.cost) return { ok: false, errorKey: 'error.career.money' };
+  if (!canPay(p, approach.cost)) return { ok: false, errorKey: 'error.career.money' };
   p.personalMoney -= approach.cost;
   task.approachId = approachId;
   return { ok: true };

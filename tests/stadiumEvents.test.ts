@@ -2,16 +2,19 @@
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import type { World } from '@/core/world';
-import type { Condition, EventDef } from '@/data/schemas/events';
+import { walkEffects } from '@/data/contentRefs';
+import type { Condition, Effect, EventDef } from '@/data/schemas/events';
 import { absenceReason, goesToday, type AbsenceReason } from '@/sim/career/attendance';
 import type { ClashRecord } from '@/sim/clashes/types';
 import { evaluateCondition } from '@/sim/events/conditions';
 import { nextMatch, todaysMatch } from '@/sim/events/context';
-import { eventDef, fireEvent, prepareEvent, resolveDecision } from '@/sim/events/engine';
+import { eventDef, eventNeeds, fireEvent, prepareEvent, resolveDecision } from '@/sim/events/engine';
 import { findMatch } from '@/sim/football/state';
-import { getProtagonist } from '@/sim/members/people';
+import { canPay, getProtagonist } from '@/sim/members/people';
+import { protagonistTravels } from '@/sim/trips/journey';
 import type { TripPlan } from '@/sim/trips/types';
 import { answerPending, realData, testContext, type TestContext } from './helpers';
+import { together } from './partnerHelpers';
 
 const data = realData();
 const noScope = { actors: {}, params: {} };
@@ -140,6 +143,98 @@ describe('decisions set at the stadium', () => {
     fireEvent(ctx, def, prepareEvent(ctx, def)!);
     keepAway(ctx, 'none');
     expect(resolveDecision(ctx, ctx.world.events.pending[0]!.messageId, def.choices[0]!.id)).toEqual({ ok: true });
+  });
+});
+
+/** Events that offer him a match (effect attendMatch): there is nothing to choose for who cannot get in. */
+describe('decisions about going to the match', () => {
+  const attends = (e: EventDef) => {
+    const list: Extract<Effect, { type: 'attendMatch' }>[] = [];
+    walkEffects([...e.effects, ...e.choices.flatMap((c) => c.effects)], (fx) => {
+      if (fx.type === 'attendMatch') list.push(fx);
+    });
+    return list;
+  };
+  const offers = data.events.filter((e) => attends(e).length > 0);
+  /** Nothing left to ask but which match it is. */
+  const plain = (def: EventDef): EventDef => ({ ...def, conditions: [], actors: {} });
+  const eligible = (ctx: TestContext, def: EventDef): boolean => {
+    together(ctx, 'partner');
+    const names = Object.fromEntries(eventNeeds(data, def).map((n) => [n, 'X']));
+    return prepareEvent(ctx, plain(def), { actors: {}, params: names, strangers: undefined } as never) !== null;
+  };
+
+  it('are these ones', () => {
+    expect(offers.map((e) => e.id).sort()).toEqual(
+      ['away-ticket-queue', 'away-trip-offer', 'exam-week', 'father-old-scarf', 'freezing-midweek', 'heavy-rain', 'partner-sunday', 'ticket-tout', 'transport-strike'],
+    );
+  });
+
+  it.each(offers.map((e) => [e.id, e] as const))('%s: not with a DASPO, not injured, not when the trip is banned', (_, def) => {
+    const away = attends(def)[0]!.home === false || isAway(def);
+    expect(eligible(matchMorning(!away), def)).toBe(true);
+    for (const reason of ['daspo', 'injured', ...(away ? (['banned'] as const) : [])] as const) {
+      const out = matchMorning(!away);
+      keepAway(out, reason);
+      expect(eligible(out, def), reason).toBe(false);
+    }
+  });
+
+  it('an injury that ends before the match keeps nobody away', () => {
+    const ctx = matchMorning(false);
+    const p = getProtagonist(ctx.world);
+    p.status.injuryUntil = ctx.world.date;
+    const def = offers.find((e) => e.id === 'father-old-scarf')!;
+    expect(nextMatch(ctx.world, data, 0, true)!.date > ctx.world.date).toBe(true);
+    expect(eligible(ctx, def)).toBe(true);
+  });
+
+  it('the evening after the trip is told only to who was on it', () => {
+    const def = eventDef(data, 'away-trip-offer-followup')!;
+    for (const there of [true, false]) {
+      const ctx = matchMorning(false);
+      evening(ctx, there);
+      const scope = { actors: { friend: Object.keys(ctx.world.members).find((id) => id !== ctx.world.protagonistId)! }, params: {} };
+      expect(prepareEvent(ctx, def, scope) !== null, String(there)).toBe(there);
+    }
+  });
+
+  it('partner-daspo is for who has the afternoon free: not with the duty to report', () => {
+    const daspo = eventDef(data, 'partner-daspo')!.conditions.find((c) => c.type === 'daspo')!;
+    const ctx = matchMorning();
+    expect(evaluateCondition(ctx, daspo, noScope)).toBe(false);
+    for (const reporting of [false, true]) {
+      getProtagonist(ctx.world).status.daspo = { from: '2026-10-01', until: '2027-06-30', reporting };
+      expect(evaluateCondition(ctx, daspo, noScope)).toBe(!reporting);
+    }
+  });
+});
+
+describe('in debt', () => {
+  it('a match already paid for is still his, one to pay is not', () => {
+    const ctx = matchMorning();
+    const p = getProtagonist(ctx.world);
+    p.personalMoney = -20;
+    p.career.seasonTicketSeason = ctx.world.season;
+    expect(absenceReason(ctx.world, data, p, todayOf(ctx))).toBeNull();
+    p.career.seasonTicketSeason = null;
+    expect(absenceReason(ctx.world, data, p, todayOf(ctx))).toBe('money');
+    p.career.paidAhead[todayOf(ctx).id] = 1000;
+    expect(absenceReason(ctx.world, data, p, todayOf(ctx))).toBeNull();
+  });
+
+  it('the group takes him along when his share is paid', () => {
+    const ctx = matchMorning(false);
+    const p = getProtagonist(ctx.world);
+    const travel = { status: 'planned', perHead: 50 } as TripPlan;
+    p.personalMoney = -20;
+    expect(protagonistTravels(ctx.world, todayOf(ctx), travel)).toBe(false);
+    p.career.paidAhead[todayOf(ctx).id] = 50;
+    expect(protagonistTravels(ctx.world, todayOf(ctx), travel)).toBe(true);
+  });
+
+  it('what costs nothing can always be chosen', () => {
+    expect([canPay({ personalMoney: -1 }, 0), canPay({ personalMoney: -1 }, 1), canPay({ personalMoney: 5 }, 5)]).toEqual([true, false, true]);
   });
 });
 

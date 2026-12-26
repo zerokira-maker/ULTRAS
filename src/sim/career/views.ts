@@ -22,7 +22,7 @@ import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
 import { groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { GroupStats, Headquarters } from '@/sim/group/types';
-import { fullName, getMember, getProtagonist, isInjured } from '@/sim/members/people';
+import { canPay, fullName, getMember, getProtagonist, isInjured } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
@@ -279,7 +279,7 @@ export function getTasksView(world: World, data: GameData): TasksView {
         riskHint: a.riskHint ?? null,
         cost: a.cost,
         available:
-          t.approachId === null && p.personalMoney >= a.cost && conditionsHold(ctx, a.requires, scope),
+          t.approachId === null && canPay(p, a.cost) && conditionsHold(ctx, a.requires, scope),
         successHint: chanceHint(data, checkChance(data, p, a.check)),
       })),
     };

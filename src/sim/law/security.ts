@@ -9,6 +9,7 @@ import { groupLeaderId } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { settleCheck } from './check';
 import { stopInformer } from './informer';
+import { tellGroup } from './messages';
 import { clearSuspect, settleFed, settleTruth, suspectWaits } from './suspect';
 import { emptySecurity } from './types';
 import { protagonistJudges } from './who';
@@ -29,7 +30,12 @@ function syncPeople(ctx: SimContext, group: Group): void {
   const { security } = world.law;
   const { informer, suspect } = security;
   const gone = (id: string): boolean => !group.memberIds.includes(id);
-  if (security.fed && gone(security.fed.memberId)) security.fed = null;
+  const { fed } = security;
+  if (fed && gone(fed.memberId)) {
+    security.fed = null;
+    // Whether he talked or not: the message gives nothing away.
+    tellGroup(ctx, group, 'fedGone', { member: world.members[fed.memberId], params: { member: fed.name } });
+  }
   if (informer) {
     const tired =
       security.fed?.memberId !== informer.memberId &&

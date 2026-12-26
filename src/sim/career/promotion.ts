@@ -24,11 +24,12 @@ import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { getProtagonist } from '@/sim/members/people';
+import { canPay, getProtagonist } from '@/sim/members/people';
 import { average } from '@/sim/members/growth';
 import { getRelation } from '@/sim/members/relations';
 import type { Member } from '@/sim/members/types';
 import { affiliatedGroup } from '@/sim/events/context';
+import { dropLeaderDecisions } from '@/sim/events/engine';
 import { supervisorFor } from '@/sim/group/queries';
 import { ROLE } from '@/data/schemas/content';
 import { hasVacancyFor, npcCandidates } from './appointments';
@@ -120,7 +121,7 @@ export function applicationBlockers(world: World, data: GameData, roleId: string
   if (days < def.requires.minDaysInGroup) out.push('daysInGroup');
   if (def.applicationMonths.length > 0 && !def.applicationMonths.includes(month(world.date)))
     out.push('window');
-  if (p.personalMoney < def.fee) out.push('money');
+  if (!canPay(p, def.fee)) out.push('money');
   if (p.career.applications.some((a) => a.roleId === roleId)) out.push('pending');
   const rejected = p.career.rejections[roleId];
   if (rejected && diffDays(rejected, world.date) < cfg.reapplyCooldownDays) out.push('cooldown');
@@ -164,6 +165,7 @@ export function resignProtagonistRole(ctx: SimContext, roleId: string): boolean 
   for (const spell of p.career.roleHistory)
     if (spell.to === null && change.removed.includes(spell.roleId)) spell.to = world.date;
   if (p.roles.length === 0) grantProtagonistRole(ctx, ROLE.cardHolder, 'event');
+  dropLeaderDecisions(world, data);
   return true;
 }
 

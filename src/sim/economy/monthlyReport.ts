@@ -30,7 +30,8 @@ export const monthlyReportSystem: SimSystem = {
     pushMessage(ctx, {
       kind: 'info',
       titleKey: 'inbox.monthlyReport.title',
-      bodyKey: 'inbox.monthlyReport.detail',
+      // A group that joined ours this month brought its cash: a line of its own (sim/curva/lifecycle.ts).
+      bodyKey: net.merger ? 'inbox.monthlyReport.detailMerger' : 'inbox.monthlyReport.detail',
       params: {
         month: month(world.date),
         year: year(world.date),
@@ -46,6 +47,7 @@ export const monthlyReportSystem: SimSystem = {
         legal: -net.legal,
         choreography: -net.choreography,
         events: net.events > 0 ? `+${net.events}` : String(net.events),
+        merger: net.merger,
       },
       important: true,
     });

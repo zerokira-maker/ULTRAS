@@ -6,6 +6,7 @@
       "repeatable": true,
       "cooldownDays": 0,
       "important": true,
+      "leaderOnly": true,
       "actors": {
         "proposer": {
           "pick": "groupMember"
@@ -49,6 +50,7 @@
       "repeatable": true,
       "cooldownDays": 0,
       "important": true,
+      "leaderOnly": true,
       "actors": {
         "proposer": {
           "pick": "groupMember"
@@ -92,6 +94,7 @@
       "repeatable": true,
       "cooldownDays": 0,
       "important": true,
+      "leaderOnly": true,
       "choices": [
         {
           "id": "accept",
@@ -541,7 +544,8 @@
         },
         {
           "type": "curvaGroup",
-          "pick": "falling"
+          "pick": "falling",
+          "minPeople": 6
         }
       ],
       "choices": [

@@ -266,6 +266,7 @@
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
       "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
+      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale {material} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
       "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale {material} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
@@ -502,7 +503,8 @@
       "invalidQuantity": "Quantità non valida.",
       "noHq": "Il gruppo non ha una sede.",
       "sameStorage": "Il materiale è già lì.",
-      "tooMany": "Non ce n'è abbastanza."
+      "tooMany": "Non ce n'è abbastanza.",
+      "searchAtTheDoor": "La polizia è alla porta: da casa non esce più niente."
     },
     "clash": {
       "noGroup": "Per prendere parte a uno scontro serve un gruppo.",
@@ -7594,7 +7596,7 @@
     "curva-common-vote-support": {
       "title": "Una voce sola, ai voti",
       "body": {
-        "v1": "Il gruppo {otherGroup}, che guida la curva, vuole un tifo coordinato contro {opponent, il}: un solo lanciacori, un solo ritmo. {proposer} raduna i capi e chiede un voto. Per il gruppo {group} rispondi tu. Chi vota contro e perde si tiene fuori.",
+        "v1": "Il gruppo {otherGroup}, che guida la curva, vuole un tifo coordinato contro {opponent, il}: un solo lanciacori, un solo ritmo. {proposer} raduna i capi e chiede un voto. Per il gruppo {group} rispondi tu. Se passa con il tuo voto contrario, ne restate fuori.",
         "v2": "«Contro {opponent, il} si canta tutti insieme o non ci sente nessuno.» {proposer} parla a nome del gruppo {otherGroup} e vuole sapere chi ci sta. Vorrebbe dire seguire il loro lanciacori. Tocca a te dire cosa farà il gruppo {group}.",
         "v3": "{proposer} fa il giro dei gruppi prima della partita contro {opponent, il}. La proposta è del gruppo {otherGroup}: una scaletta unica, decisa da loro. Nel gruppo {group} qualcuno è d'accordo, altri non vogliono prendere il tempo da nessuno. Il voto è il tuo."
       },
@@ -8412,7 +8414,7 @@
       "title": "Una colletta per {accused}",
       "body": {
         "v1": "Al bancone della sede c'è una scatola di scarpe con una fessura nel coperchio. Sopra, a pennarello, il nome di {accused}. Il procedimento costa, e la cassa legale da sola non ci arriva.",
-        "v2": "{accused} non ha chiesto niente a nessuno. Lo ha fatto {leader} al suo posto, in due parole: «Chi può, metta.» I soldi vanno nella cassa legale, e l'avvocato vuole un anticipo."
+        "v2": "{accused} non ha chiesto niente a nessuno. Lo hanno fatto gli altri, in due parole: «Chi può, metta.» I soldi vanno nella cassa legale, e l'avvocato vuole un anticipo."
       },
       "choice": {
         "give": "Metti la tua parte (40 €)",
@@ -8975,7 +8977,8 @@
       "trips": "Trasferte",
       "legal": "Spese legali",
       "choreography": "Coreografie",
-      "events": "Eventi e compiti"
+      "events": "Eventi e compiti",
+      "merger": "Gruppi uniti a noi"
     },
     "lineTitle": "Linea del gruppo",
     "ideology": "{axis} · intensità {intensity}",
@@ -9223,7 +9226,7 @@
     },
     "requests": {
       "title": "Richieste alla società",
-      "intro": "Una richiesta alla volta, tramite l'SLO. Un accordo vale fino a fine stagione.",
+      "intro": "Una richiesta alla volta, tramite l'SLO. Un accordo vale fino a fine stagione; se arriva quando il campionato è agli sgoccioli, fino alla fine della prossima.",
       "chance": "Probabilità di un sì",
       "chances": {
         "low": "Bassa",
@@ -11907,7 +11910,7 @@
           "v3": "Il gruppo {group} tratta con la società"
         },
         "body": {
-          "v1": "La società e il gruppo {group} hanno trovato un accordo, valido fino a fine stagione. Nessuna delle due parti lo chiama amicizia.",
+          "v1": "La società e il gruppo {group} hanno trovato un accordo. Nessuna delle due parti lo chiama amicizia.",
           "v2": "Dopo una trattativa discreta il gruppo {group} ottiene qualcosa {club, dal}. Tra gli altri tifosi c'è chi approva e chi teme una curva più tranquilla.",
           "v3": "Un'intesa scritta tra {club, il} e il gruppo {group}, seguita dall'ufficio che cura i rapporti con i tifosi. Il primo episodio in curva dirà quanto vale."
         }
@@ -12634,8 +12637,8 @@
     "mergedUs": {
       "title": "Il gruppo {group} si unisce a noi",
       "body": {
-        "v1": "Il gruppo {group} non esiste più: la sua gente entra nel gruppo {other}. Più braccia, più voci, e qualche abitudine da mettere d'accordo.",
-        "v2": "L'accordo è fatto: il gruppo {group} confluisce nel gruppo {other}. Le prime riunioni saranno affollate, e non tutti si saluteranno."
+        "v1": "Il gruppo {group} non esiste più: la sua gente entra nel gruppo {other}. Più braccia, più voci, e qualche abitudine da mettere d'accordo. Cassa e materiale passano a noi.",
+        "v2": "L'accordo è fatto: il gruppo {group} confluisce nel gruppo {other}. Cassa e materiale diventano di tutti. Le prime riunioni saranno affollate, e non tutti si saluteranno."
       }
     },
     "yes": {
@@ -12820,8 +12823,8 @@
       "talkBad": "Un colloquio con l'SLO finisce male.",
       "campaign": "Il gruppo apre la contestazione contro {name}.",
       "campaignOver": "Finisce la contestazione contro {name}.",
-      "coachGone": "{name} lascia la panchina durante la contestazione.",
-      "presidentGone": "{name} lascia la presidenza durante la contestazione.",
+      "coachGone": "{name} lascia la panchina.",
+      "presidentGone": "{name} lascia la presidenza.",
       "newPresident": "Nuova presidenza: {name}.",
       "newSlo": "Nuovo SLO: {name}.",
       "closure": "Il giudice sportivo chiude il settore della curva.",
@@ -12970,14 +12973,14 @@
         "title": "Il direttivo contesta",
         "body": {
           "v1": "Voti a favore {yes}, contrari {no}: il direttivo approva la contestazione contro {name}. Dalla prossima in casa si fa sul serio.",
-          "v2": "Si contesta {name}. La proposta passa con {yes} voti a favore e {no} contrari, e chi ha perso uscirà con gli stessi striscioni degli altri."
+          "v2": "Si contesta {name}. La proposta passa (a favore {yes}, contrari {no}), e chi ha perso uscirà con gli stessi striscioni degli altri."
         }
       },
       "voteNo": {
         "title": "Il direttivo dice no",
         "body": {
           "v1": "Voti a favore {yes}, contrari {no}. La contestazione contro {name} si ferma in riunione.",
-          "v2": "Contro {name} non si muove niente, almeno per adesso: {yes} voti a favore, {no} contrari. Fuori dalla porta la discussione continua."
+          "v2": "Contro {name} non si muove niente, almeno per adesso: a favore {yes}, contrari {no}. Fuori dalla porta la discussione continua."
         }
       },
       "end": {
@@ -13062,8 +13065,8 @@
       "noMatch": {
         "title": "Settore chiuso, ma non subito",
         "body": {
-          "v1": "Il giudice sportivo chiude la curva {club, del}. In casa non si gioca più per questa stagione: la sanzione si sconterà alla prima della prossima.",
-          "v2": "La chiusura della curva {club, del} arriva a calendario finito. Si comincerà la prossima stagione con i gradoni vuoti."
+          "v1": "Il giudice sportivo chiude la curva {club, del}. Per questa stagione non restano partite in casa da chiudere: la sanzione si sconterà all'inizio della prossima.",
+          "v2": "La chiusura della curva {club, del} arriva troppo tardi per questa stagione. La prossima comincerà con i gradoni vuoti."
         }
       },
       "repeat": {
@@ -13124,7 +13127,7 @@
       "nextHome": {
         "sober": {
           "v1": "Contro {opponent, il} si gioca in casa. Ci vediamo in curva, con la sciarpa al collo e la voce pronta.",
-          "v2": "La prossima è in casa contro {opponent, il}. Chi vuole dare una mano con il materiale lo dica ai ragazzi del gruppo."
+          "v2": "Contro {opponent, il} giochiamo in casa. Chi vuole dare una mano con il materiale lo dica ai ragazzi del gruppo."
         },
         "proud": {
           "v1": "Arriva {opponent, il} e trova casa nostra. La curva {club, del} non ha mai avuto bisogno di inviti.",
@@ -13138,7 +13141,7 @@
       "nextAway": {
         "sober": {
           "v1": "Si va sul campo {opponent, del}. Chi vuole partire lo dica per tempo ai ragazzi del gruppo.",
-          "v2": "La prossima è in casa {opponent, del}. Si parte insieme e si torna insieme, come sempre."
+          "v2": "Si gioca in casa {opponent, del}. Si parte insieme e si torna insieme, come sempre."
         },
         "proud": {
           "v1": "Lontano da casa la voce pesa di più. Contro {opponent, il} il settore ospiti avrà i nostri colori.",
@@ -13568,7 +13571,7 @@
     "memberFined": {
       "title": "Multa per {member}",
       "body": {
-        "v1": "Il processo a {member} finisce con una multa di {fine} €. Niente divieti, un precedente in più. Lo stadio resta aperto, il portafoglio meno.",
+        "v1": "Il processo a {member} finisce con una multa di {fine} €. Nessun nuovo divieto, un precedente in più e il portafoglio più leggero.",
         "v2": "Condanna leggera per {member}: {fine} € di multa. L'avvocato è soddisfatto, {member} un po' meno."
       }
     },
@@ -13635,6 +13638,10 @@
     "fedStarted": {
       "title": "Solo quello che vogliamo noi",
       "body": "Da oggi {member} sente orari sbagliati, posti sbagliati e nient'altro. Lo sanno in tre. Se parla, in questura arriverà quello che avete deciso voi. Se non parla, non cambierà niente. Tra qualche mese si tirano le somme."
+    },
+    "fedGone": {
+      "title": "Una prova lasciata a metà",
+      "body": "{member} non fa più parte del gruppo, e le notizie false non hanno più nessuno a cui arrivare. Se finivano in questura, per questa strada non lo saprete."
     },
     "fedRight": {
       "title": "Era {member}",

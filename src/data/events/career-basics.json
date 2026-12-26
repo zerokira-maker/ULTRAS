@@ -222,6 +222,18 @@
     {
       "id": "away-trip-offer-followup",
       "phase": "chain",
+      "conditions": [
+        {
+          "type": "recentResult",
+          "results": [
+            "win",
+            "draw",
+            "loss"
+          ],
+          "withinDays": 3,
+          "attended": true
+        }
+      ],
       "actors": {
         "friend": {
           "pick": "contact"

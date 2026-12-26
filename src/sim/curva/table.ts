@@ -176,8 +176,7 @@ function npcProposal(world: World, data: GameData): (CommonProposal & { matchId:
   const cfg = data.balance.curva.common.npc;
   const match = commonMatch(world, data, cfg.leadDays);
   if (!match || sectorClosed(world, { id: match.matchId }) || !npcMonths(world, data).includes(month(match.date))) return null;
-  // The vote ends two days before the match, at the latest.
-  const lastDay = addDays(match.date, -2);
+  const lastDay = addDays(match.date, -cfg.closeDays);
   const group = followedGroups(world).find((g) => g.id === world.fanbases[world.followedClubId]?.hegemonGroupId);
   const leader = group ? groupLeaderId(group) : null;
   if (!group || !leader || leader === world.protagonistId || world.date > lastDay) return null;

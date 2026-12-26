@@ -41,7 +41,7 @@ import { z } from 'zod';
  *   share = size of the groups that take part (ours included) / size of the curva, 0-1
  *
  * `npc` (in common): an NPC hegemon proposes from leadDays before the match, once in each month drawn; the
- *   protagonist who leads another group has voteDays to answer (never later than two days before it).
+ *   protagonist who leads another group has voteDays to answer (never later than closeDays before it).
  *
  * `mediation`: P = 1 / (1 + exp(-slope * s)), s = base + skill * (as above) + personal * mean relation
  *   of the mediator with the two leaders / 100 + capo (when he is capo ultras) - grudge * grudge / 100
@@ -76,6 +76,8 @@ export const curvaBalanceSchema = z.object({
     facts: z.number().min(0),
     /** Raw values worth 0 and 1: leadership and charisma / 20, shares of members, cohesion / 100. */
     factRanges: z.object({ captain: between, youth: between, unity: between, aging: between }),
+    /** Who counts for the facts youth and aging. */
+    ages: z.object({ youngUpTo: z.number().int(), oldFrom: z.number().int() }),
     respect: byPhase,
     reputation: byPhase,
     size: byPhase,
@@ -137,6 +139,7 @@ export const curvaBalanceSchema = z.object({
       kinds: z.array(z.enum(['support', 'trip'])).min(1),
       leadDays: z.number().int().min(1),
       voteDays: z.number().int().min(1),
+      closeDays: z.number().int().min(1),
     }),
   }),
   mediation: z.object({

@@ -24,6 +24,11 @@ export function fullName(m: Pick<Member, 'firstName' | 'lastName'>): string {
   return `${m.firstName} ${m.lastName}`;
 }
 
+/** He has the money for it. What costs nothing (or is paid already) never stops him, not even in debt. */
+export function canPay(p: Pick<Protagonist, 'personalMoney'>, cost: number): boolean {
+  return cost <= 0 || p.personalMoney >= cost;
+}
+
 /** True while injuryUntil is today or later. */
 export function isInjured(m: Member, date: string): boolean {
   return m.status.injuryUntil !== null && m.status.injuryUntil >= date;

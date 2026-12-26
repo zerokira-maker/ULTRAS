@@ -90,18 +90,37 @@ describe('events', () => {
     expect(holds({ type: 'clubRelation', max: -30 })).toBe(true);
     expect(holds({ type: 'clubRelation', min: 0 })).toBe(false);
     expect(holds({ type: 'clubAffairs', campaign: 'none', agreement: false })).toBe(true);
-    expect(holds({ type: 'clubAffairs', sanctionedWithin: 10 })).toBe(false);
+    expect(holds({ type: 'clubAffairs', finedWithin: 10 })).toBe(false);
     expect(holds({ type: 'sectorClosed', value: false })).toBe(true);
     ctx.world.clubs[ctx.world.followedClubId]!.sanctions.push({ id: 's', date: ctx.world.date, kind: 'fine', amount: 1, matches: 0 });
     applyEffect(ctx, { type: 'clubAgreement', op: 'grant', kind: 'banners' }, scope);
     playRounds(ctx, 12);
     send(ctx, 'startCampaign', { target: 'coach' });
     expect(holds({ type: 'clubAffairs', campaign: 'coach', agreement: true })).toBe(true);
-    expect(holds({ type: 'clubAffairs', campaign: 'any', sanctionedWithin: 200 })).toBe(true);
+    expect(holds({ type: 'clubAffairs', campaign: 'any', finedWithin: 200 })).toBe(true);
     expect(holds({ type: 'clubAffairs', campaign: 'president' })).toBe(false);
     p.groupId = null;
     p.career.affiliatedGroupId = null;
     expect(holds({ type: 'clubRelation' })).toBe(false);
+  });
+
+  it('a closure is not a fine to share; a coach just appointed has lost nothing yet', () => {
+    const ctx = setup(plain);
+    const { p } = as(ctx, ROLE.groupLeader);
+    const holds = (c: Condition) => evaluateCondition(ctx, c, scope);
+    const club = ctx.world.clubs[ctx.world.followedClubId]!;
+    club.sanctions.push({ id: 's', date: ctx.world.date, kind: 'sectorClosure', amount: 0, matches: 1 });
+    expect(holds({ type: 'clubAffairs', finedWithin: 10 })).toBe(false);
+    expect(holds({ type: 'clubAffairs', coachPlayed: true })).toBe(false);
+    const last = { matchId: 'm', date: ctx.world.date, home: true, opponentId: 'x', outcome: 'loss', attended: true } as const;
+    p.career.lastMatch = last;
+    club.coach.appointedOn = '2026-01-10';
+    expect(holds({ type: 'clubAffairs', coachPlayed: true })).toBe(true);
+    // Sacked on the evening of the defeat, the new one was not there.
+    club.coach.appointedOn = ctx.world.date;
+    expect(holds({ type: 'clubAffairs', coachPlayed: true })).toBe(false);
+    const asks = (id: string) => realData().events.find((e) => e.id === id)!.conditions.filter((c) => c.type === 'clubAffairs');
+    expect([asks('club-fine-bill'), asks('club-coach-gate')]).toMatchObject([[{ finedWithin: 14 }], [{ coachPlayed: true }]]);
   });
 
   it('effects move relation, pressure and agreements', () => {

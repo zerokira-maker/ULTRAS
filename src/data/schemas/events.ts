@@ -105,9 +105,9 @@ export type Condition =
   | { type: 'matchday'; value: boolean; home?: boolean }
   /**
    * Last followed-club result is one of `results`, played within N days.
-   * Also makes {opponent} the opponent of that match.
+   * Also makes {opponent} the opponent of that match. attended: he was (true) / was not (false) there.
    */
-  | { type: 'recentResult'; results: MatchResultKind[]; withinDays: number }
+  | { type: 'recentResult'; results: MatchResultKind[]; withinDays: number; attended?: boolean }
   /**
    * The followed club has a match still to play (today's before kickoff, or later),
    * optionally within N days (0 = today). Negate with `not` for "no match coming".
@@ -144,8 +144,8 @@ export type Condition =
   | { type: 'goesToMatch'; value: boolean }
   /** M5: units of an item type (balance items.json) in the protagonist's group stock. */
   | { type: 'item'; itemType: string; min?: number; max?: number }
-  /** M5: the protagonist has an active DASPO (true) / has none (false). */
-  | { type: 'daspo'; value: boolean }
+  /** M5: the protagonist has an active DASPO (true) / has none (false). reporting: with (true) / without (false) the duty to report. */
+  | { type: 'daspo'; value: boolean; reporting?: boolean }
   /**
    * M7: relation of the followed fanbase with the match opponent ('match', the {opponent} of the
    * texts) or with our closest friend ('friend', the {friend} of the texts: best relation among
@@ -161,9 +161,10 @@ export type Condition =
    *   ally / tense   best / worst relation with ours (alliance; tension or conflict)
    *   pair        worst relation between two groups that are not ours (tension or conflict): the
    *               second one is {thirdGroup}
-   * maxGap: highest |respect of ours - respect of {otherGroup}|. False when there is no such group.
+   * maxGap: highest |respect of ours - respect of {otherGroup}|. minPeople: fewest people it has besides
+   * those we know by name (the ones the effect curvaPeople moves). False when there is no such group.
    */
-  | { type: 'curvaGroup'; pick: CurvaGroupPick; maxGap?: number }
+  | { type: 'curvaGroup'; pick: CurvaGroupPick; maxGap?: number; minPeople?: number }
   /** M7: the protagonist's group leads (true) / does not lead (false) the curva. */
   | { type: 'hegemony'; value: boolean }
   /** M7: relation of the followed club with the protagonist's group (-100..100). False without a group. */
@@ -172,9 +173,16 @@ export type Condition =
    * M7: dealings of the protagonist's group with the club, every field given must hold.
    *   campaign            contest in force against that target ('any'), or none ('none')
    *   agreement           at least one agreement in force / none
-   *   sanctionedWithin    the club was sanctioned because of the curva in the last N days
+   *   finedWithin         the club paid a fine because of the curva in the last N days
+   *   coachPlayed         the coach was already (true) / was not yet (false) on the bench in the last match
    */
-  | { type: 'clubAffairs'; campaign?: CampaignTarget | 'any' | 'none'; agreement?: boolean; sanctionedWithin?: number }
+  | {
+      type: 'clubAffairs';
+      campaign?: CampaignTarget | 'any' | 'none';
+      agreement?: boolean;
+      finedWithin?: number;
+      coachPlayed?: boolean;
+    }
   /**
    * M7: our sector is closed for the next match (today's before and after it is played included).
    * An event with matchday true (at home or anywhere) never fires on such a day unless it has this
@@ -235,6 +243,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       type: z.literal('recentResult'),
       results: z.array(z.enum(['win', 'draw', 'loss'])).min(1),
       withinDays: z.number().int().min(0),
+      attended: z.boolean().optional(),
     }),
     z.object({ type: z.literal('hasNextMatch'), withinDays: z.number().int().min(0).optional(), home: z.boolean().optional() }),
     z.object({ type: z.literal('flag'), key: flagKeySchema, set: z.boolean().optional(), ...range }),
@@ -264,21 +273,27 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub', 'clash']) }),
     z.object({ type: z.literal('goesToMatch'), value: z.boolean() }),
     z.object({ type: z.literal('item'), itemType: idSchema, ...range }),
-    z.object({ type: z.literal('daspo'), value: z.boolean() }),
+    z.object({ type: z.literal('daspo'), value: z.boolean(), reporting: z.boolean().optional() }),
     z.object({
       type: z.literal('rivalry'),
       with: z.enum(['match', 'friend']),
       types: z.array(z.enum(RIVALRY_TYPE_VALUES)).min(1),
       ...range,
     }),
-    z.object({ type: z.literal('curvaGroup'), pick: z.enum(CURVA_GROUP_PICKS), maxGap: z.number().min(0).optional() }),
+    z.object({
+      type: z.literal('curvaGroup'),
+      pick: z.enum(CURVA_GROUP_PICKS),
+      maxGap: z.number().min(0).optional(),
+      minPeople: z.number().int().min(1).optional(),
+    }),
     z.object({ type: z.literal('hegemony'), value: z.boolean() }),
     z.object({ type: z.literal('clubRelation'), ...range }),
     z.object({
       type: z.literal('clubAffairs'),
       campaign: z.enum([...CAMPAIGN_TARGETS, 'any', 'none']).optional(),
       agreement: z.boolean().optional(),
-      sanctionedWithin: z.number().int().min(0).optional(),
+      finedWithin: z.number().int().min(0).optional(),
+      coachPlayed: z.boolean().optional(),
     }),
     z.object({ type: z.literal('sectorClosed'), value: z.boolean() }),
     z.object({
@@ -651,6 +666,8 @@ export const eventDefSchema = z
     choices: z.array(eventChoiceSchema).default([]),
     /** Choice applied when the decision expires unanswered (default: last available choice). */
     defaultChoice: choiceIdSchema.optional(),
+    /** It asks the leader of the protagonist's group: withdrawn as soon as he no longer leads one. */
+    leaderOnly: z.boolean().default(false),
     /** Days to answer (default balance events.decisionExpiryDays). */
     expiresInDays: z.number().int().min(1).optional(),
   })

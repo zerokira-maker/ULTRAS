@@ -44,6 +44,12 @@ function solved(ctx: SimContext, memberId: string, by: 'protagonist' | 'npc'): v
   ctx.bus.emit('law:informerFound', { memberId, by });
 }
 
+/** He is out because of what he did or was thought to do: the test with the false news is over, told elsewhere. */
+function stopFeeding(world: World, memberId: string): void {
+  const { security } = world.law;
+  if (security.fed?.memberId === memberId) security.fed = null;
+}
+
 export function giveName(ctx: SimContext, group: Group, memberId: string, clues: Clues): void {
   const { world, data } = ctx;
   const { security } = world.law;
@@ -54,6 +60,7 @@ export function giveName(ctx: SimContext, group: Group, memberId: string, clues:
   } else if (security.informer?.memberId === memberId) {
     const member = world.members[memberId];
     solved(ctx, memberId, 'npc');
+    stopFeeding(world, memberId);
     expelMember(ctx, memberId);
     nudge(group, data.balance.justice.check.gain);
     tellGroup(ctx, group, 'informerFound', { member });
@@ -99,6 +106,7 @@ function expel(ctx: SimContext, group: Group, m: Member, clues: Clues): void {
   const u = lot(world.seed, world.date, lotKey('law', 'truthDay'), m.id);
   const on = addDays(world.date, min + Math.floor(u * (max - min + 1)));
   if (guilty) stopInformer(world);
+  stopFeeding(world, m.id);
   expelMember(ctx, m.id);
   shakeGroup(world, group, cfg.loss);
   security.expelled.push({ memberId: m.id, name: fullName(m), guilty, on });
@@ -114,6 +122,7 @@ function confront(ctx: SimContext, group: Group, m: Member): void {
   const guilty = world.law.security.informer?.memberId === m.id;
   if (guilty && lot(world.seed, world.date, lotKey('law', 'confess'), m.id) < chance) {
     solved(ctx, m.id, 'protagonist');
+    stopFeeding(world, m.id);
     removeMemberFromGroup(ctx, m.id, 'quit');
     tellGroup(ctx, group, 'confessed', { member: m });
     return;

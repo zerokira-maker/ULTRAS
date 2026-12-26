@@ -37,9 +37,11 @@ function listening(world: World, data: GameData, groupId: string, speakerId: str
   );
 }
 
-/** Sanctions of the followed club in the last `days` days. */
-export function recentSanctions(world: World, days: number): number {
-  return clubState(world, world.followedClubId).sanctions.filter((s) => diffDays(s.date, world.date) <= days).length;
+/** Sanctions of the followed club in the last `days` days, of one kind or of any. */
+export function recentSanctions(world: World, days: number, kind?: string): number {
+  return clubState(world, world.followedClubId).sanctions.filter(
+    (s) => diffDays(s.date, world.date) <= days && (kind === undefined || s.kind === kind),
+  ).length;
 }
 
 const contested = (world: World, groupId: string): boolean => {

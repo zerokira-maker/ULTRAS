@@ -13,6 +13,7 @@
  *   removeItems(group, itemId, qty)               consume / lose / confiscate; returns removed
  *   findItem(group, itemId), stockOf(group, type), itemsWithUse(data, group, use)
  *   moveItems(data, group, itemId, storage, qty)  hq <-> home (Sonnet: inventory screen)
+ *   handOverItems(data, from, into)               everything, kept where the other keeps its own
  *   defaultStorage(group)                         'hq' if the group has one
  */
 import type { GameData } from '@/data/loader';
@@ -104,6 +105,11 @@ export function moveItems(
   const n = removeItems(group, id, quantity);
   if (n > 0) addItems(data, group, type, n, storage);
   return n;
+}
+
+/** A group that ends leaves its whole stock to another one. */
+export function handOverItems(data: GameData, from: Pick<Group, 'inventory'>, into: Pick<Group, 'inventory' | 'hq'>): void {
+  for (const item of [...from.inventory]) addItems(data, into, item.type, removeItems(from, item.id, item.quantity));
 }
 
 /** Without an hq nothing can stay there: everything goes home (call when the hq is lost, M8). */

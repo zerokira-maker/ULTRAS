@@ -20,7 +20,7 @@ import { clamp, round1 } from '@/sim/football/math';
 import { findMatch, tierOfClub, type MatchLocation } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { practice } from '@/sim/members/growth';
-import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
+import { canPay, getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import type { Protagonist } from '@/sim/members/types';
 import { matchSlot, rollAbsence } from './job';
@@ -98,6 +98,16 @@ export function plansToAttend(world: World, p: Protagonist, m: Match): boolean {
 /** closed: his sector is, the curva decides where he is (closedStand). none: he was not going anyway. */
 export type AbsenceReason = 'closed' | 'none' | 'daspo' | 'injured' | 'banned' | 'money';
 
+/** What shuts him out of a match whatever he decides, as far as is known today: he can still work behind the scenes. */
+export function shutOutOf(world: World, p: Protagonist, m: Match): 'daspo' | 'injured' | 'banned' | null {
+  // DASPO (sez. 19): no stadium.
+  if (hasActiveDaspo(p, m.date)) return 'daspo';
+  if (isInjured(p, m.date)) return 'injured';
+  // Away ban (questura, sez. 17): no trip for anyone.
+  if (!isHomeMatch(world, m) && world.matchdayPlans?.[m.id]?.travel?.status === 'banned') return 'banned';
+  return null;
+}
+
 /**
  * What keeps him from the match, null when he goes. THE rule on who gets in: the evening counts the
  * attendance with it, and the events of the morning ask it before the match (condition goesToMatch).
@@ -105,12 +115,7 @@ export type AbsenceReason = 'closed' | 'none' | 'daspo' | 'injured' | 'banned' |
 export function absenceReason(world: World, data: GameData, p: Protagonist, m: Match): AbsenceReason | null {
   if (standClosed(world, data, p, m)) return 'closed';
   if (!plansToAttend(world, p, m)) return 'none';
-  // DASPO (sez. 19): no stadium; the protagonist can still work behind the scenes.
-  if (hasActiveDaspo(p, world.date)) return 'daspo';
-  if (isInjured(p, world.date)) return 'injured';
-  // Away ban (questura, sez. 17): no trip for anyone.
-  if (!isHomeMatch(world, m) && world.matchdayPlans?.[m.id]?.travel?.status === 'banned') return 'banned';
-  return p.personalMoney < matchCost(world, data, p, m) ? 'money' : null;
+  return shutOutOf(world, p, m) ?? (canPay(p, matchCost(world, data, p, m)) ? null : 'money');
 }
 
 /** Is today a day at the match for him: before kick-off he is going, afterwards he was there. */

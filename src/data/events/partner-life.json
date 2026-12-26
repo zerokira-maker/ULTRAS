@@ -654,7 +654,8 @@
         },
         {
           "type": "daspo",
-          "value": true
+          "value": true,
+          "reporting": false
         },
         {
           "type": "matchday",

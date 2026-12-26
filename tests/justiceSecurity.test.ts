@@ -13,6 +13,7 @@ import { checkChance } from '@/sim/law/check';
 import { homeSearchChance, knockAtHome, weeklyHomeSearch } from '@/sim/law/homeSearch';
 import { informerMonth, informerWeight, leakFactor, leakOf, noteLeak, policeTip } from '@/sim/law/informer';
 import { searchStorage } from '@/sim/law/search';
+import { answerSuspect } from '@/sim/law/suspect';
 import { lawSystem } from '@/sim/law/system';
 import { getJusticeView } from '@/sim/law/views';
 import { getRelation } from '@/sim/members/relations';
@@ -323,6 +324,34 @@ describe('what is done with the name', () => {
     }
   });
 
+  it('feed: if he leaves before the end somebody says so, with the same words right or wrong', () => {
+    const last = (['right', 'wrong'] as const).map((how) => {
+      const s = scene(checkData(how));
+      const name = runCheck(s)!;
+      decide(s, 'feed');
+      s.group.memberIds = s.group.memberIds.filter((id) => id !== name);
+      later(s.ctx, 1);
+      lawSystem.onDayStart!(s.ctx);
+      expect(s.ctx.world.law.security.fed).toBeNull();
+      expect(told(s.ctx)).toEqual(['fedStarted', 'fedGone']);
+      later(s.ctx, 1);
+      lawSystem.onDayStart!(s.ctx);
+      return told(s.ctx).length;
+    });
+    expect(last).toEqual([2, 2]);
+  });
+
+  it('feed: expelled in the meantime, the truth comes from there only', () => {
+    const s = scene(checkData('right'));
+    const name = runCheck(s)!;
+    decide(s, 'feed');
+    s.ctx.world.law.security.suspect = { memberId: name, clues: 'strong' };
+    answerSuspect(s.ctx, 'expel', name);
+    later(s.ctx, 1);
+    lawSystem.onDayStart!(s.ctx);
+    expect(told(s.ctx)).toEqual(['fedStarted', 'suspectExpelled']);
+  });
+
   it('drop: less suspicion, he stays', () => {
     const s = scene(checkData('right'));
     s.ctx.world.law.security.suspicion = 60;
@@ -417,6 +446,23 @@ describe('searches', () => {
     expect(ctx.world.law.trials).toMatchObject([{ memberId: p.id, charge: 'search', stage: 'investigation' }]);
     expect(p.legalRecord.at(-1)).toMatchObject({ kind: 'search', status: 'open' });
     expect(getJusticeView(ctx.world, ctx.data).home?.lastOwnSearch).toBe(ctx.world.date);
+  });
+
+  it('nothing leaves his home while they are at the door', () => {
+    const { ctx, group } = scene(justiceData(), ROLE.groupLeader);
+    group.hq ??= { level: 'garage' } as never;
+    stock(ctx, group, 'home');
+    addItems(ctx.data, group, 'flare', 3, 'hq');
+    const [home, hq] = (['home', 'hq'] as const).map((storage) => group.inventory.find((i) => i.type === 'flare' && i.storage === storage)!);
+    knockAtHome(ctx);
+    const locked = { ok: false, errorKey: 'error.inventory.searchAtTheDoor' };
+    expect(send(ctx, 'moveItems', { itemId: home!.id, storage: 'hq', quantity: 4 })).toEqual(locked);
+    expect(send(ctx, 'discardItems', { itemId: home!.id, quantity: 4 })).toEqual(locked);
+    expect(send(ctx, 'discardItems', { itemId: hq!.id, quantity: 1 })).toEqual(OK);
+    send(ctx, 'resolveDecision', { messageId: homeEvent(ctx)!.messageId, choiceId: 'cooperate' });
+    expect(homeEvent(ctx)).toBeUndefined();
+    const left = group.inventory.find((i) => i.type === 'flare' && i.storage === 'home');
+    if (left) expect(send(ctx, 'discardItems', { itemId: left.id, quantity: 1 })).toEqual(OK);
   });
 
   it('who does not keep the material has nothing to find', () => {

@@ -24,15 +24,18 @@ import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import type { Condition, CurvaGroupPick, EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
+import type { Condition, CurvaGroupPick, Effect, EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
+import { shutOutOf } from '@/sim/career/attendance';
 import { meetTwo } from '@/sim/career/partner';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
 import { sectorClosedToday } from '@/sim/club/sector';
 import { withCashNotice } from '@/sim/economy/cashNotice';
 import { pickCurvaGroups } from '@/sim/curva/picks';
+import { protagonistLeads } from '@/sim/group/queries';
 import { closestFriend } from '@/sim/rivals/relations';
-import { bindActors, buildParams, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
+import { findMatch } from '@/sim/football/state';
+import { bindActors, buildParams, matchOfEffect, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
 import type { EffectScope, PendingDecision, ScopeClubs } from './types';
@@ -56,6 +59,8 @@ interface EventMeta {
   curvaPicks: CurvaGroupPick[];
   /** It happens in the stand of a match day: not when our sector is closed. */
   stand: boolean;
+  /** Matches it offers him to go to (effect attendMatch): not when he could not get in. */
+  offers: Extract<Effect, { type: 'attendMatch' }>[];
 }
 
 interface EventIndex {
@@ -91,6 +96,7 @@ function index(data: GameData): EventIndex {
       let postMatch = false;
       const conditionClubs = new Set<ClubName>();
       const curvaPicks: CurvaGroupPick[] = [];
+      const offers: EventMeta['offers'] = [];
       walkConditions(e.conditions, (c) => {
         if (c.type === 'recentResult') postMatch = true;
         if (c.type === 'curvaGroup') curvaPicks.push(c.pick);
@@ -100,6 +106,7 @@ function index(data: GameData): EventIndex {
       const clubs = new Set([...conditionClubs, ...CLUB_NAMES.filter((name) => needs.includes(name) && !(name in e.actors))]);
       walkEffects([...e.effects, ...e.choices.flatMap((c) => c.effects)], (fx) => {
         if (fx.type === 'rivalry' && fx.opponent !== 'rival') clubs.add(fx.opponent === 'friend' ? 'friend' : 'opponent');
+        if (fx.type === 'attendMatch') offers.push(fx);
       });
       idx.meta.set(e.id, {
         needs,
@@ -108,6 +115,7 @@ function index(data: GameData): EventIndex {
         clubs: [...clubs],
         curvaPicks,
         stand: happensInStand(e.conditions),
+        offers,
       });
     }
     cache.set(data, idx);
@@ -151,6 +159,7 @@ export function isExhausted(ctx: SimContext, def: EventDef): boolean {
 export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectScope): EffectScope | null {
   const meta = index(ctx.data).meta.get(def.id);
   if (meta?.stand && sectorClosedToday(ctx.world)) return null;
+  if (meta?.offers.some((offer) => cannotEnter(ctx, offer))) return null;
   const trial = def.conditions.find((c) => c.type === 'trial' && c.who === 'member');
   const actors = bindActors(ctx, def.actors, inherited?.actors, trial?.type === 'trial' ? trial : {});
   if (!actors) return null;
@@ -203,6 +212,13 @@ function effectiveWeight(ctx: SimContext, def: EventDef, scope: EffectScope): nu
   let w = def.weight;
   for (const mod of def.weightMods) if (conditionsHold(ctx, mod.when, scope)) w *= mod.factor;
   return w;
+}
+
+/** The match an event offers him is one he is shut out of (DASPO, injury, away ban): there is nothing to choose. */
+function cannotEnter(ctx: SimContext, offer: EventMeta['offers'][number]): boolean {
+  const ref = matchOfEffect(ctx.world, ctx.data, offer);
+  const loc = ref && findMatch(ctx.world, ref.matchId);
+  return !!loc && shutOutOf(ctx.world, getProtagonist(ctx.world), loc.match) !== null;
 }
 
 /** Fires a prepared event: history, immediate effects, then decision or notice. */
@@ -378,6 +394,7 @@ export function resolveDecision(
   msg.read = true;
   msg.resolution = { choiceId: choice.id, textKey: choiceTextKey(def, choice), auto };
   withCashNotice(ctx, msg, () => applyEffects(ctx, choice.effects, pending.scope));
+  dropLeaderDecisions(world, data);
   ctx.bus.emit('events:decisionResolved', { eventId: def.id, choiceId: choice.id, auto });
   return { ok: true };
 }
@@ -392,6 +409,13 @@ export function withdrawDecision(world: World, eventId: string): void {
       m.resolved = true;
       m.read = true;
     }
+}
+
+/** The protagonist no longer leads his group: what its leader was asked is not his to answer any more. */
+export function dropLeaderDecisions(world: World, data: GameData): void {
+  const { groupId } = getProtagonist(world);
+  if (groupId !== null && protagonistLeads(world, data, groupId)) return;
+  for (const { eventId } of [...world.events.pending]) if (eventDef(data, eventId)?.leaderOnly) withdrawDecision(world, eventId);
 }
 
 /** Decisions not answered by expiresOn are resolved with the default choice. */

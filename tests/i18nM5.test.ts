@@ -19,6 +19,7 @@ import { CLUB_EPISODES } from '@/sim/club/types';
 import { CLUB_ERRORS } from '@/sim/club/who';
 import { CURVA_ERRORS } from '@/sim/curva/common';
 import { CURVA_EPISODES, FALL_CAUSES, PHASE_KINDS, RISE_CAUSES } from '@/sim/curva/types';
+import { CASH_KINDS } from '@/sim/economy/ledger';
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
 import { TIE_ERRORS } from '@/sim/rivals/ties';
 import { RIVALRY_TYPES, TIE_FACTORS } from '@/sim/rivals/types';
@@ -71,6 +72,8 @@ function m5Keys(): string[] {
   for (const k of TIE_FACTORS) keys.push(`rivalsMsg.refused.reason.${k}`, `fanbasesUi.tie.factor.${k}.bad`);
   // The other terms are never in favour (sim/rivals/ties.ts answerTerms).
   for (const k of ['bond', 'reputation', 'negotiation']) keys.push(`fanbasesUi.tie.factor.${k}.good`);
+  // Cash movements of the group (GroupScreen).
+  for (const k of CASH_KINDS) keys.push(`groupUi.finance.${k}`);
   // Life of the curva and its common decisions (sim/curva).
   for (const k of PHASE_KINDS) keys.push(`curva.phase.${k}`);
   for (const k of [...RISE_CAUSES, ...FALL_CAUSES]) keys.push(`curva.cause.${k}`);

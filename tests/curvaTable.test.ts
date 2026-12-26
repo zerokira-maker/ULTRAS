@@ -43,6 +43,7 @@ import { panelSetupFor, sealPrematch, settleMatchday } from '@/sim/support/match
 import { clubRelation, planOf } from '@/sim/support/planBase';
 import { ensureTripPlan } from '@/sim/trips/plan';
 import { tripsSystem } from '@/sim/trips/system';
+import { pickCurvaGroups } from '@/sim/curva/picks';
 import { dataWith, realData, testContext, type TestContext } from './helpers';
 
 const real = realData();
@@ -563,6 +564,29 @@ describe('events about the groups of the curva', () => {
     for (const pick of ['rising', 'falling', 'newest', 'tense', 'pair', 'ally']) expect(holds(ctx, pick), pick).toBe(true);
     ctx.setDate(addDays(ctx.world.date, cfg.keep.newGroupDays + 1));
     expect(holds(ctx, 'newest')).toBe(false);
+  });
+
+  it('who has just left our group does not ask us for a place, who has left another does', () => {
+    const { ctx, mine, others } = setup();
+    const [a, b] = others as [Group, Group];
+    const story = curvaState(ctx.world).story;
+    story.push({ date: ctx.world.date, kind: 'split', group: mine.name, other: a.name });
+    expect(holds(ctx, 'newest')).toBe(false);
+    story.push({ date: ctx.world.date, kind: 'split', group: a.name, other: b.name });
+    expect(pickCurvaGroups(ctx.world, ctx.data, 'newest')).toEqual({ other: b.id });
+  });
+
+  it('a group without six people to spare does not send six of them', () => {
+    const { ctx, others } = setup();
+    const a = others[0]!;
+    phase(ctx, a, 'fall');
+    const def = realData().events.find((e) => e.id === 'curva-newcomers')!;
+    const asked = def.conditions.find((c) => c.type === 'curvaGroup')!;
+    const most = Math.max(...def.choices.flatMap((c) => c.effects.map((e) => (e.type === 'curvaPeople' ? e.delta : 0))));
+    for (const [people, ok] of [[most - 1, false], [most, true]] as const) {
+      a.baseMembers = people;
+      expect(evaluateCondition(ctx, asked, noScope), String(people)).toBe(ok);
+    }
   });
 
   it('effects move the group named by the texts, also days later and through chains', () => {

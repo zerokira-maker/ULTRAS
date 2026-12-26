@@ -74,7 +74,10 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'recentResult': {
       const last = p.career.lastMatch;
       return (
-        last !== null && c.results.includes(last.outcome) && diffDays(last.date, world.date) <= c.withinDays
+        last !== null &&
+        c.results.includes(last.outcome) &&
+        diffDays(last.date, world.date) <= c.withinDays &&
+        (c.attended === undefined || last.attended === c.attended)
       );
     }
     case 'flag': {
@@ -111,7 +114,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return inRange(g ? stockOf(g, c.itemType) : 0, c.min, c.max);
     }
     case 'daspo':
-      return hasActiveDaspo(p, world.date) === c.value;
+      if (hasActiveDaspo(p, world.date) !== c.value) return false;
+      return c.reporting === undefined || (p.status.daspo?.reporting ?? false) === c.reporting;
     case 'rivalry': {
       const us = world.followedClubId;
       const other =
@@ -129,6 +133,7 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       const other = active.find((g) => g.id === groups?.other);
       const ours = active.find((g) => g.id === affiliatedGroup(world)?.id);
       if (!other || !ours || (c.pick === 'pair' && !active.some((g) => g.id === groups?.third))) return false;
+      if (other.baseMembers < (c.minPeople ?? 0)) return false;
       return inRange(Math.abs(ours.stats.respect - other.stats.respect), undefined, c.maxGap);
     }
     case 'hegemony': {

@@ -29,7 +29,7 @@ import { protagonistGroupId } from '@/sim/group/queries';
 import { severityFactor } from '@/sim/law/heat';
 import { lotRoller } from '@/sim/law/chance';
 import { searchCarried } from '@/sim/law/search';
-import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
+import { canPay, getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { changeRivalry, getRivalry, twinnedClubs } from '@/sim/rivals/relations';
 import type { Group } from '@/sim/group/types';
 import { hostilityOf } from './prescriptions';
@@ -52,7 +52,7 @@ export function protagonistTravels(world: World, match: Match, travel: TripPlan)
   if (travel.status === 'banned' || travel.status === 'cancelled') return false;
   if (!plansToAttend(world, p, match)) return false;
   if (isInjured(p, world.date) || hasActiveDaspo(p, world.date)) return false;
-  return p.personalMoney >= stillToPay(p, match.id, travel.perHead);
+  return canPay(p, stillToPay(p, match.id, travel.perHead));
 }
 
 const draw = (world: World, matchId: string, ...parts: (string | number)[]): number => lot(world.seed, matchId, lotKey('trips', 'draw'), ...parts);

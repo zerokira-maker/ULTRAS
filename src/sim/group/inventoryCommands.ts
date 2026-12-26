@@ -4,7 +4,7 @@
  *
  *   { type: 'moveItems', itemId, storage: 'hq' | 'home', quantity }   moves units between the hq and members' homes
  *   { type: 'discardItems', itemId, quantity }                         throws units away (no risk left behind)
- * Errors: error.inventory.{noGroup|forbidden|unknownItem|invalidQuantity|noHq|sameStorage|tooMany}
+ * Errors: error.inventory.{noGroup|forbidden|unknownItem|invalidQuantity|noHq|sameStorage|tooMany|searchAtTheDoor}
  */
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
@@ -12,6 +12,7 @@ import type { SimContext } from '@/core/system';
 import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
 import { protagonistLevel } from '@/sim/support/plan';
 import { plannerGroup } from '@/sim/support/planBase';
+import { searchAtTheDoor } from '@/sim/law/homeSearch';
 import { findItem, moveItems, removeItems } from './inventory';
 
 export const moveItemsSchema = z.object({
@@ -39,6 +40,7 @@ export const INVENTORY_COMMAND_HANDLERS = {
     const item = findItem(group, cmd.itemId);
     if (!item) return fail('unknownItem');
     if (item.storage === cmd.storage) return fail('sameStorage');
+    if (item.storage === 'home' && searchAtTheDoor(ctx.world)) return fail('searchAtTheDoor');
     if (cmd.storage === 'hq' && !group.hq) return fail('noHq');
     if (cmd.quantity > item.quantity) return fail('tooMany');
     moveItems(ctx.data, group, cmd.itemId, cmd.storage, cmd.quantity);
@@ -50,6 +52,7 @@ export const INVENTORY_COMMAND_HANDLERS = {
     if (protagonistLevel(ctx) < ctx.data.balance.items.manageLevel) return fail('forbidden');
     const item = findItem(group, cmd.itemId);
     if (!item) return fail('unknownItem');
+    if (item.storage === 'home' && searchAtTheDoor(ctx.world)) return fail('searchAtTheDoor');
     if (cmd.quantity > item.quantity) return fail('tooMany');
     removeItems(group, cmd.itemId, cmd.quantity);
     return { ok: true };

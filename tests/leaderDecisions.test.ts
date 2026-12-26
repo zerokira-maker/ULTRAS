@@ -1,0 +1,94 @@
+/** What only the leader of the group can answer is taken back as soon as he no longer leads it (EventDef.leaderOnly). */
+import { describe, expect, it } from 'vitest';
+import { executeCommand } from '@/core/commands';
+import { ROLE } from '@/data/schemas/content';
+import { grantProtagonistRole } from '@/sim/career/promotion';
+import { removeRole } from '@/sim/career/roles';
+import { revokeRole } from '@/sim/career/appointments';
+import { followedGroups } from '@/sim/curva/queries';
+import { eventDef, fireEvent, resolveDecision } from '@/sim/events/engine';
+import { eventsSystem } from '@/sim/events/system';
+import { groupLeaderId } from '@/sim/group/queries';
+import { settleClosure } from '@/sim/club/closure';
+import { clubAffairs } from '@/sim/club/state';
+import { nextMatch } from '@/sim/events/context';
+import { getProtagonist } from '@/sim/members/people';
+import { continueUntil, realData, testContext, type TestContext } from './helpers';
+import { GameEngine } from '@/core/engine';
+
+const data = realData();
+const LEADER_ONLY = [
+  'club-closure-leader',
+  'curva-common-vote-support',
+  'curva-common-vote-trip',
+  'curva-merge-ask',
+  'tie-leader-break',
+  'tie-leader-twin',
+];
+
+/** The protagonist leads a group and has this question on the table. */
+function asked(eventId: string): TestContext {
+  const ctx = testContext(data, 7, { followedClubId: 'bolognia' });
+  const { world } = ctx;
+  grantProtagonistRole(ctx, ROLE.cardHolder);
+  const group = world.groups[getProtagonist(world).groupId!]!;
+  for (const id of [...(group.roles[ROLE.groupLeader] ?? [])]) removeRole(world, data, id, ROLE.groupLeader);
+  grantProtagonistRole(ctx, ROLE.groupLeader);
+  expect(groupLeaderId(group)).toBe(world.protagonistId);
+  const other = followedGroups(world).find((g) => g !== group)!;
+  fireEvent(ctx, eventDef(data, eventId)!, { actors: {}, params: {}, groups: { other: other.id } });
+  expect(world.events.pending.map((d) => d.eventId)).toEqual([eventId]);
+  return ctx;
+}
+
+const waiting = ({ world }: TestContext): string[] => world.events.pending.map((d) => d.eventId);
+
+describe('decisions of the leader', () => {
+  it('are these ones', () => {
+    expect(data.events.filter((e) => e.leaderOnly).map((e) => e.id).sort()).toEqual(LEADER_ONLY);
+  });
+
+  it.each(LEADER_ONLY)('%s: gone when he resigns, with its message closed', (eventId) => {
+    const ctx = asked(eventId);
+    const { messageId } = ctx.world.events.pending[0]!;
+    expect(executeCommand(ctx, { type: 'resignRole', roleId: ROLE.groupLeader })).toEqual({ ok: true });
+    expect(waiting(ctx)).toEqual([]);
+    expect(ctx.world.inbox.find((m) => m.id === messageId)).toMatchObject({ resolved: true, read: true });
+  });
+
+  it('gone the next morning when the assembly has chosen somebody else', () => {
+    const ctx = asked('tie-leader-twin');
+    revokeRole(ctx, ctx.world.protagonistId, ROLE.groupLeader);
+    eventsSystem.onDayStart!(ctx);
+    expect(waiting(ctx)).not.toContain('tie-leader-twin');
+  });
+
+  it('stays while he leads, whatever else he answers', () => {
+    const ctx = asked('tie-leader-twin');
+    const def = eventDef(data, 'heavy-rain')!;
+    fireEvent(ctx, def, { actors: {}, params: {} });
+    resolveDecision(ctx, ctx.world.events.pending[1]!.messageId, def.choices[0]!.id);
+    eventsSystem.onDayStart!(ctx);
+    expect(waiting(ctx)).toContain('tie-leader-twin');
+  });
+
+  it('closed sector: once he has resigned, the new leader decides', () => {
+    const engine = GameEngine.newGame(7, data, {}, { followedClubId: 'bolognia' });
+    continueUntil(engine, '2026-09-20');
+    const ctx = testContext(data, 7, { followedClubId: 'bolognia' });
+    Object.assign(ctx.world, structuredClone(engine.world));
+    const { world } = ctx;
+    world.events.pending = [];
+    grantProtagonistRole(ctx, ROLE.cardHolder);
+    grantProtagonistRole(ctx, ROLE.groupLeader);
+    const match = nextMatch(world, data, 0, true)!;
+    clubAffairs(world, data).closure = { sanctionId: 's', matchId: match.matchId, left: 1, choice: null, attends: null };
+    ctx.setDate(match.date.slice(0, 8) + String(Number(match.date.slice(8)) - 1).padStart(2, '0'));
+    settleClosure(ctx);
+    expect(waiting(ctx)).toEqual(['club-closure-leader']);
+    executeCommand(ctx, { type: 'resignRole', roleId: ROLE.groupLeader });
+    settleClosure(ctx);
+    expect(waiting(ctx)).not.toContain('club-closure-leader');
+    expect(clubAffairs(world, data).closure!.choice).not.toBeNull();
+  });
+});

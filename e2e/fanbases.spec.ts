@@ -91,6 +91,12 @@ test('fanbases: our relations, the whole country, the history of a pair', async 
   await expect(row).toHaveAttribute('aria-selected', 'true');
   await expect(row.getByRole('button')).toBeFocused();
 
+  // What happened between the two has nothing to press: the arrows go through it all the same.
+  await card.getByRole('button').last().focus();
+  for (let i = 0; i < 8 && !(await history.last().evaluate((el) => el === document.activeElement)); i++)
+    await page.keyboard.press('ArrowDown');
+  await expect(history.last()).toBeFocused();
+
   // Latest changes, newest first: the pair of others opens in the whole country.
   await filter.getByRole('radio').first().click();
   await expect(rows).toHaveCount(ours);

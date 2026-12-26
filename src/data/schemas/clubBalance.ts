@@ -67,7 +67,8 @@ import { z } from 'zod';
  * `others`: relation of the club with the other groups of our curva, every month end:
  *   target    = mean + spread * (2 * lot(seed, group) - 1)          constant for the group
  *   relation += pull * (target - relation) + noise * (2 * lot(seed, date, group) - 1)
- *   Ours moves only with what it does.
+ *   Ours has no such target: it moves with what it does and, like that of every group, with the
+ *   monthly drift of group.json (sim/group/standing.ts).
  */
 
 const num = z.number();

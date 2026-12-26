@@ -2,7 +2,7 @@
  * Births and endings in the followed curva (sez. 13, balance curva.lifecycle). Month end.
  *
  *   liveCycle(ctx)            endings first, then at most one birth
- *   mergeGroups(ctx, ...)     a group ends into another one
+ *   mergeGroups(ctx, ...)     a group ends into another one: people, cash, legal fund and material
  *   answerMerge(ctx, accept)  the protagonist answers, as leader, a group that asks to join his
  *
  * A group that is falling and too small or too little respected ends: it joins the group it gets on
@@ -16,9 +16,12 @@ import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
 import { ROLE } from '@/data/schemas/content';
 import { assignRole } from '@/sim/career/roles';
+import { withCashNotice } from '@/sim/economy/cashNotice';
+import { moveCash } from '@/sim/economy/ledger';
 import { fireChainedEvent } from '@/sim/events/engine';
 import { lot, clamp, round1 } from '@/sim/football/math';
 import { createGroup } from '@/sim/group/create';
+import { handOverItems } from '@/sim/group/inventory';
 import { moveMemberToGroup, removeMemberFromGroup } from '@/sim/group/membership';
 import { detailedCap, groupLeaderId, memberInfluence, protagonistGroupId } from '@/sim/group/queries';
 import { newcomerIdeology } from '@/sim/group/recruitment';
@@ -52,6 +55,15 @@ function close(ctx: SimContext, group: Group, into?: Group): void {
   ctx.bus.emit('group:dissolved', { groupId: group.id, ...(into && { mergedInto: into.id }) });
 }
 
+/** What it owned goes with its people. Its banner does not: they fold it, there is one banner only. */
+function handOver(ctx: SimContext, group: Group, into: Group): void {
+  const { world, data } = ctx;
+  moveCash(world, data, into, 'merger', -moveCash(world, data, group, 'merger', -group.treasury));
+  into.legalFund = round1(into.legalFund + group.legalFund);
+  group.legalFund = 0;
+  handOverItems(data, group, into);
+}
+
 /** The records with more influence move up to the detailed cap, the others become base members. */
 export function mergeGroups(ctx: SimContext, group: Group, into: Group): void {
   const { world, data } = ctx;
@@ -69,6 +81,7 @@ export function mergeGroups(ctx: SimContext, group: Group, into: Group): void {
       into.baseMembers += 1;
     }
   }
+  handOver(ctx, group, into);
   into.stats.respect = round1(clamp(into.stats.respect + cfg.respect, 0, 100));
   into.stats.cohesion = round1(clamp(into.stats.cohesion + cfg.cohesion, 0, 100));
   close(ctx, group, into);
@@ -100,7 +113,9 @@ function endGroup(ctx: SimContext, group: Group, refusedBy: string | null): void
     if (askToMerge(ctx, group)) return;
     into = mergePartner(ctx, group, into.id);
   }
-  if (into) mergeGroups(ctx, group, into);
+  const partner = into;
+  // The answer of the leader (answerMerge) is an event choice: the engine already tells the cash it moved.
+  if (partner) withCashNotice(ctx, null, () => mergeGroups(ctx, group, partner));
   else dissolve(ctx, group);
 }
 

@@ -266,6 +266,7 @@
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
       "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}.",
+      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, material €{material}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
       "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, material €{material}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. The group has €{treasury} in cash."
     },
     "title": "Inbox",
@@ -502,7 +503,8 @@
       "invalidQuantity": "Invalid quantity.",
       "noHq": "The group has no headquarters.",
       "sameStorage": "The material is already there.",
-      "tooMany": "There is not enough."
+      "tooMany": "There is not enough.",
+      "searchAtTheDoor": "The police are at the door: nothing leaves the house any more."
     },
     "clash": {
       "noGroup": "You need a group to take part in a clash.",
@@ -7594,7 +7596,7 @@
     "curva-common-vote-support": {
       "title": "One voice, put to the vote",
       "body": {
-        "v1": "{otherGroup}, the group that leads the curva, wants coordinated support against {opponent}: one chant leader, one rhythm. {proposer} gathers the leaders and asks for a vote. You answer for {group}. Whoever votes against and loses stays out.",
+        "v1": "{otherGroup}, the group that leads the curva, wants coordinated support against {opponent}: one chant leader, one rhythm. {proposer} gathers the leaders and asks for a vote. You answer for {group}. If it passes with your vote against, you stay out of it.",
         "v2": "\"Against {opponent} we all sing together or nobody hears us.\" {proposer} speaks for {otherGroup} and wants to know who is in. It would mean following their chant leader. It is up to you to say what {group} will do.",
         "v3": "{proposer} does the rounds of the groups before the match against {opponent}. The proposal comes from {otherGroup}: a single setlist, decided by them. At {group} some agree, others do not want to take their cue from anybody. The vote is yours."
       },
@@ -8412,7 +8414,7 @@
       "title": "A collection for {accused}",
       "body": {
         "v1": "On the clubhouse counter there is a shoebox with a slot in the lid. On top, in marker pen, the name of {accused}. The case is expensive, and the legal fund cannot cover it alone.",
-        "v2": "{accused} has not asked anyone for anything. {leader} did the asking instead, in a few words: \"Whoever can, put something in.\" The money goes to the legal fund, and the lawyer wants an advance."
+        "v2": "{accused} has not asked anyone for anything. The others did the asking, in a few words: \"Whoever can, put something in.\" The money goes to the legal fund, and the lawyer wants an advance."
       },
       "choice": {
         "give": "Put in your share (40 €)",
@@ -8975,7 +8977,8 @@
       "trips": "Away trips",
       "legal": "Legal costs",
       "choreography": "Choreographies",
-      "events": "Events and tasks"
+      "events": "Events and tasks",
+      "merger": "Groups that joined us"
     },
     "lineTitle": "Group line",
     "ideology": "{axis} · intensity {intensity}",
@@ -9223,7 +9226,7 @@
     },
     "requests": {
       "title": "Requests to the club",
-      "intro": "One request at a time, through the SLO. An agreement lasts until the end of the season.",
+      "intro": "One request at a time, through the SLO. An agreement lasts until the end of the season; one made in its last weeks, until the end of the next.",
       "chance": "Likelihood of a yes",
       "chances": {
         "low": "Low",
@@ -11907,7 +11910,7 @@
           "v3": "{group} at the table with the club"
         },
         "body": {
-          "v1": "The club and {group} have reached an agreement, valid until the end of the season. Neither side is calling it friendship.",
+          "v1": "The club and {group} have reached an agreement. Neither side is calling it friendship.",
           "v2": "After discreet negotiations {group} gets something from {club}. Among the other supporters some approve, and some fear a quieter curva.",
           "v3": "A written understanding between {club} and {group}, handled by the office in charge of supporter relations. The first incident in the curva will show what it is worth."
         }
@@ -12634,8 +12637,8 @@
     "mergedUs": {
       "title": "{group} joins us",
       "body": {
-        "v1": "{group} is no more: its people join {other}. More arms, more voices, and a few habits to reconcile.",
-        "v2": "The deal is done: {group} becomes part of {other}. The first meetings will be crowded, and not everybody will say hello."
+        "v1": "{group} is no more: its people join {other}. More arms, more voices, and a few habits to reconcile. Their cash and material are ours now.",
+        "v2": "The deal is done: {group} becomes part of {other}. Cash and material are shared from now on. The first meetings will be crowded, and not everybody will say hello."
       }
     },
     "yes": {
@@ -12820,8 +12823,8 @@
       "talkBad": "A talk with the SLO ends badly.",
       "campaign": "The group opens a protest campaign against {name}.",
       "campaignOver": "The protest campaign against {name} ends.",
-      "coachGone": "{name} leaves the bench during the protest campaign.",
-      "presidentGone": "{name} leaves the presidency during the protest campaign.",
+      "coachGone": "{name} leaves the bench.",
+      "presidentGone": "{name} leaves the presidency.",
       "newPresident": "New president: {name}.",
       "newSlo": "New SLO: {name}.",
       "closure": "The sports judge closes the curva sector.",
@@ -12970,14 +12973,14 @@
         "title": "The board votes to protest",
         "body": {
           "v1": "{yes} in favour, {no} against: the board approves the protest campaign against {name}. From the next home match it gets serious.",
-          "v2": "The target is {name}. The proposal goes through with {yes} votes in favour and {no} against, and those who lost will carry the same banners as the rest."
+          "v2": "The target is {name}. The proposal goes through ({yes} in favour, {no} against), and those who lost will carry the same banners as the rest."
         }
       },
       "voteNo": {
         "title": "The board says no",
         "body": {
           "v1": "{yes} in favour, {no} against. The campaign against {name} stops at the meeting.",
-          "v2": "Nothing moves against {name}, at least for now: {yes} votes in favour, {no} against. Outside the door the discussion goes on."
+          "v2": "Nothing moves against {name}, at least for now: {yes} in favour, {no} against. Outside the door the discussion goes on."
         }
       },
       "end": {
@@ -13062,8 +13065,8 @@
       "noMatch": {
         "title": "Sector closed, but not yet",
         "body": {
-          "v1": "The sports judge closes the {club} curva. There are no home matches left this season: the ban will be served at the first one of the next.",
-          "v2": "The closure of the {club} curva comes with the fixtures over. Next season will start with empty steps."
+          "v1": "The sports judge closes the {club} curva. No home match is left to close this season: the ban will be served at the start of the next one.",
+          "v2": "The closure of the {club} curva comes too late for this season. The next one will start with empty steps."
         }
       },
       "repeat": {
@@ -13124,7 +13127,7 @@
       "nextHome": {
         "sober": {
           "v1": "At home against {opponent}. See you in the curva, scarf round your neck and voice ready.",
-          "v2": "The next one is at home against {opponent}. If you want to help with the material, tell the lads from the group."
+          "v2": "We are at home to {opponent}. If you want to help with the material, tell the lads from the group."
         },
         "proud": {
           "v1": "{opponent} come to visit and this is our home. The {club} curva has never needed an invitation.",
@@ -13138,7 +13141,7 @@
       "nextAway": {
         "sober": {
           "v1": "We are off to the {opponent} ground. If you want to travel, tell the lads from the group in good time.",
-          "v2": "The next one is away to {opponent}. We leave together and we come back together, as always."
+          "v2": "We are away to {opponent}. We leave together and we come back together, as always."
         },
         "proud": {
           "v1": "Away from home a voice weighs more. Against {opponent} the away end will wear our colours.",
@@ -13568,7 +13571,7 @@
     "memberFined": {
       "title": "A fine for {member}",
       "body": {
-        "v1": "The trial of {member} ends with a fine of {fine} €. No bans, one more conviction on record. The stadium stays open, the wallet a little less so.",
+        "v1": "The trial of {member} ends with a fine of {fine} €. No new bans, one more conviction on record and a lighter wallet.",
         "v2": "A light sentence for {member}: a fine of {fine} €. The lawyer is satisfied, {member} rather less."
       }
     },
@@ -13635,6 +13638,10 @@
     "fedStarted": {
       "title": "Only what we want heard",
       "body": "From today {member} hears the wrong times, the wrong places and nothing else. Three people know. If there really is someone talking, the questura will get what you have chosen. If there is not, nothing will change. In a few months you will add it all up."
+    },
+    "fedGone": {
+      "title": "A test cut short",
+      "body": "{member} is no longer in the group, and the false news has nobody left to reach. If it was ending up at the questura, this is not how you will find out."
     },
     "fedRight": {
       "title": "It was {member}",

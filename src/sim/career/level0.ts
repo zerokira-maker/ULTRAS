@@ -18,7 +18,7 @@ import { affiliatedGroup } from '@/sim/events/context';
 import { findMatch, tierOfClub } from '@/sim/football/state';
 import { bestContact } from '@/sim/group/queries';
 import { practice } from '@/sim/members/growth';
-import { getProtagonist } from '@/sim/members/people';
+import { canPay, getProtagonist } from '@/sim/members/people';
 import { changeRelation, getRelation } from '@/sim/members/relations';
 import type { AttributeKey } from '@/data/schemas/people';
 import { followedCurvaGroupIds } from '@/sim/curva/queries';
@@ -113,7 +113,7 @@ export function visitHub(ctx: SimContext): CommandResult {
   const group = affiliatedGroup(world);
   if (!group || !group.hq) return { ok: false, errorKey: 'error.career.noHub' };
   if (p.career.hubVisits.lastOn === world.date) return { ok: false, errorKey: 'error.career.hubVisited' };
-  if (p.personalMoney < cfg.cost) return { ok: false, errorKey: 'error.career.money' };
+  if (!canPay(p, cfg.cost)) return { ok: false, errorKey: 'error.career.money' };
   p.personalMoney -= cfg.cost;
   p.career.hubVisits.season += 1;
   p.career.hubVisits.career += 1;

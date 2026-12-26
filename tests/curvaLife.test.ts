@@ -25,6 +25,8 @@ import { curvaState } from '@/sim/curva/state';
 import { curvaSystem } from '@/sim/curva/system';
 import { recordPoints, trendOf } from '@/sim/curva/trend';
 import { FALL_CAUSES, RISE_CAUSES, type PhaseKind } from '@/sim/curva/types';
+import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
+import { addItems, stockOf } from '@/sim/group/inventory';
 import { groupSystem } from '@/sim/group/system';
 import { driftStanding } from '@/sim/group/standing';
 import { detailedCap, protagonistGroupId } from '@/sim/group/queries';
@@ -357,6 +359,83 @@ describe('births and endings', () => {
       expect(a.dissolvedOn).toBe('2026-11-30');
       expect(ctx.world.curva!.mergeOffer).toBeNull();
       expect(titles(ctx)).toContain('groupMsg.dissolved');
+    });
+  });
+
+  describe('what the group that ends had goes to the one that takes it in', () => {
+    const owned = (g: Group): Record<string, number> =>
+      Object.fromEntries(Object.keys(real.balance.items.types).map((type) => [type, stockOf(g, type)]));
+    /** Cash, legal fund and material of both, not the same for the two. */
+    function stocked(ctx: TestContext, from: Group, into: Group): void {
+      Object.assign(from, { treasury: 1234.5, legalFund: 80 });
+      Object.assign(into, { treasury: 500, legalFund: 15 });
+      addItems(ctx.data, from, 'smoke', 4, 'home');
+    }
+    const cashOf = (g: Group) => g.ledger?.at(-1)?.lines.merger;
+
+    it('cash, legal fund and every piece of material, nothing made up and nothing lost', () => {
+      const ctx = setup();
+      const [a, b] = npcs(ctx) as [Group, Group];
+      stocked(ctx, a, b);
+      const [before, more] = [owned(b), owned(a)];
+      mergeGroups(ctx, a, b);
+      expect(b).toMatchObject({ treasury: 1734.5, legalFund: 95 });
+      expect(a).toMatchObject({ treasury: 0, legalFund: 0, inventory: [] });
+      expect([cashOf(a), cashOf(b)]).toEqual([-1234.5, 1234.5]);
+      for (const [type, n] of Object.entries(owned(b))) expect(n, type).toBe(before[type]! + more[type]!);
+      expect(b.stats.respect).toBeLessThanOrEqual(100);
+    });
+
+    it('the material is kept where the group that takes it in keeps its own', () => {
+      for (const hq of [true, false]) {
+        const ctx = setup();
+        const [a, b] = npcs(ctx) as [Group, Group];
+        if (!hq) Object.assign(b, { hq: null, inventory: [] });
+        else b.hq ??= structuredClone(followedGroups(ctx.world).find((g) => g.hq)!.hq);
+        b.inventory = [];
+        stocked(ctx, a, b);
+        mergeGroups(ctx, a, b);
+        expect(b.inventory.length).toBeGreaterThan(0);
+        expect(new Set(b.inventory.map((i) => i.storage))).toEqual(new Set([hq ? 'hq' : 'home']));
+      }
+    });
+
+    it.each([false, true])('ours: the message says how much cash came in, once (he leads: %s)', (leads) => {
+      const ctx = setup();
+      const mine = leads ? lead(ctx) : ours(ctx);
+      const a = npcs(ctx)[0]!;
+      dying(ctx, a);
+      stocked(ctx, a, mine);
+      for (const g of followedGroups(ctx.world)) if (g !== a) relate(ctx, a, g, g === mine ? 80 : -50);
+      liveCycle(ctx);
+      if (leads) {
+        const { messageId } = ctx.world.events.pending[0]!;
+        expect(executeCommand(ctx, { type: 'resolveDecision', messageId, choiceId: 'accept' })).toEqual({ ok: true });
+      }
+      expect(mine.treasury).toBe(1734.5);
+      const told = ctx.world.inbox.filter((m) => m.money);
+      expect(told.map((m) => [m.titleKey, m.money])).toEqual([[`${MSG}.mergedUs.title`, { group: 1234.5, personal: 0 }]]);
+      // The month's report has a line for it, and only then.
+      const report = () => {
+        monthlyReportSystem.onMonthEnd!(ctx);
+        return ctx.world.inbox.at(-1)!;
+      };
+      expect(report()).toMatchObject({ bodyKey: 'inbox.monthlyReport.detailMerger', params: { merger: 1235 } });
+      ctx.setDate('2026-11-30');
+      expect(report().bodyKey).toBe('inbox.monthlyReport.detail');
+    });
+
+    it('a merger between two others moves no money of ours', () => {
+      const ctx = setup();
+      const [a, b] = npcs(ctx) as [Group, Group];
+      dying(ctx, a);
+      stocked(ctx, a, b);
+      const treasury = ours(ctx).treasury;
+      for (const g of followedGroups(ctx.world)) if (g !== a) relate(ctx, a, g, g === b ? 80 : 20);
+      liveCycle(ctx);
+      expect(b.treasury).toBe(1734.5);
+      expect(ours(ctx).treasury).toBe(treasury);
+      expect(ctx.world.inbox.filter((m) => m.money)).toEqual([]);
     });
   });
 

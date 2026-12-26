@@ -115,6 +115,16 @@ export function nextMatch(world: World, data: GameData, fromDays = 0, home?: boo
   return null;
 }
 
+/** The match an effect skipMatch / attendMatch is about, null when there is none. */
+export function matchOfEffect(
+  world: World,
+  data: GameData,
+  e: { which: 'today' | 'next'; home?: boolean | undefined },
+): FollowedMatchRef | null {
+  const next = nextMatch(world, data, 0, e.home);
+  return next && e.which === 'today' && next.date !== world.date ? null : next;
+}
+
 /**
  * Which match {opponent} refers to:
  *   last  the protagonist's career.lastMatch (post-match events)

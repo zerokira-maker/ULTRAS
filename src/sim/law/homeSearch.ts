@@ -26,6 +26,11 @@ const EVENT = 'lw-home-search';
 /** The questura knows who runs a department as well as who keeps the material. */
 const KNOWN_LEVEL = 3;
 
+/** They are at the door: nothing leaves his home until he has answered them. */
+export function searchAtTheDoor(world: World): boolean {
+  return world.events.pending.some((d) => d.eventId === EVENT);
+}
+
 /** `quiet`: the branch of the event tells what was found. */
 export function searchHome(ctx: SimContext, factor: number, quiet = true): boolean {
   const { world } = ctx;
