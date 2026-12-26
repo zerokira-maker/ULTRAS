@@ -6,6 +6,7 @@ import { removeRole } from '@/sim/career/roles';
 import { applyGroupFinance, financeBreakdown } from '@/sim/economy/groupFinance';
 import { registerGroupMessages } from '@/sim/group/messages';
 import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
+import { newHq } from '@/sim/group/types';
 import {
   getCurvaView,
   getGroupDetail,
@@ -135,7 +136,7 @@ describe('group cash (sez. 21)', () => {
     expect(financeBreakdown(ctx.data, g, 3).cards).toBe(0);
     expect(b.net).toBe(b.dues + b.bar + b.cards - b.rent - b.material);
     g.treasury = 0;
-    g.hq = { level: 'full' };
+    g.hq = newHq('full');
     g.baseMembers = 0;
     g.memberIds = g.memberIds.slice(0, 3);
     applyGroupFinance(ctx.world, ctx.data, 1);

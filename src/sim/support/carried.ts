@@ -22,8 +22,9 @@ import { sectorClosed } from '@/sim/club/sector';
 import { findMatch } from '@/sim/football/state';
 import { lotKey } from '@/core/lots';
 import { lot } from '@/sim/football/math';
-import { findItem, hasUse, removeItems } from '@/sim/group/inventory';
-import type { Group, Item } from '@/sim/group/types';
+import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
+import { findItem, hasUse, itemId, removeItems, stockOf, typeOfStack } from '@/sim/group/inventory';
+import type { Group, Item, ItemStorage } from '@/sim/group/types';
 import { strictChecks } from '@/sim/law/heat';
 import { daysBetween, isFollowedClub, planOf, plannerGroup } from './planBase';
 import { canEditPart, isPlanLocked, SECTOR_CLOSED } from './plan';
@@ -108,6 +109,31 @@ export function pyroLeft(p: Pick<PanelState, 'setup' | 'summary'>): number {
   let n = 0;
   for (const it of p.setup.items ?? []) n += Math.max(0, it.quantity - (p.summary.itemsUsed?.[it.itemId] ?? 0));
   return n;
+}
+
+/**
+ * Units moved between the hq and the homes change stack: what was chosen for the coming matches goes
+ * with them, never more than there is. Call it after every move of the protagonist's group.
+ */
+export function followStock(world: World, data: GameData, group: Group): void {
+  if (plannerGroup(world)?.id !== group.id) return;
+  const there = (type: string, storage: ItemStorage): number => stockOf(group, type, storage);
+  for (const plan of Object.values(world.matchdayPlans)) {
+    if (plan.prematch || plan.settled || Object.keys(plan.carried).length === 0) continue;
+    const wanted: Record<string, number> = {};
+    for (const [id, n] of Object.entries(plan.carried)) wanted[typeOfStack(id)] = (wanted[typeOfStack(id)] ?? 0) + n;
+    const next: Record<string, number> = {};
+    for (const [type, units] of Object.entries(wanted).sort(([a], [b]) => (a < b ? -1 : 1))) {
+      const kept = (s: ItemStorage): number => Math.min(plan.carried[itemId(type, s)] ?? 0, there(type, s));
+      let left = units - kept('hq') - kept('home');
+      for (const s of ITEM_STORAGES) {
+        const extra = Math.max(0, Math.min(left, Math.min(there(type, s), data.balance.items.maxCarried) - kept(s)));
+        left -= extra;
+        if (kept(s) + extra > 0) next[itemId(type, s)] = kept(s) + extra;
+      }
+    }
+    plan.carried = next;
+  }
 }
 
 export const setCarriedSchema = z.object({

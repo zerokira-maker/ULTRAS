@@ -6,6 +6,7 @@
       "repeatable": true,
       "cooldownDays": 40,
       "conditions": [
+        { "type": "hq", "value": true },
         { "type": "matchday", "value": true, "home": true },
         { "type": "weather", "at": "match", "is": ["rain"] }
       ],

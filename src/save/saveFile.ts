@@ -7,6 +7,7 @@ import type { World } from '@/core/world';
 import { INTERRUPT_REASONS } from '@/core/interrupts';
 import { gameDateSchema } from '@/data/schemas/common';
 import { autosaveFrequencySchema } from '@/data/schemas/balance';
+import { HQ_LEVELS } from '@/data/schemas/hqBalance';
 import { CURRENT_SAVE_VERSION, isOldSave, SAVE_FORMAT } from './version';
 
 export interface SaveFile {
@@ -76,6 +77,10 @@ const worldCoreSchema = z
         // v12 (M8): the books of the group.
         ledger: z.array(z.looseObject({ month: z.string(), lines: ledgerLines, legal: ledgerLines })),
         ledgerSeasons: z.array(z.looseObject({ season: z.number().int(), lines: ledgerLines, legal: ledgerLines })),
+        // v13 (M8): the place of the group.
+        hq: z.looseObject({ level: z.enum(HQ_LEVELS), owed: z.number() }).nullable(),
+        hqChangedOn: gameDateSchema.nullable(),
+        hqRefusedOn: gameDateSchema.nullable(),
       }),
     ),
     news: z.array(z.looseObject({ id: z.string(), date: gameDateSchema })),

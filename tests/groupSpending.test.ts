@@ -19,7 +19,7 @@ import { CASH_KINDS, type CashKind } from '@/sim/economy/ledger';
 import { clubDef } from '@/sim/football/defs';
 import type { Match } from '@/sim/football/types';
 import { groupLeaderId } from '@/sim/group/queries';
-import type { Group } from '@/sim/group/types';
+import { newHq, type Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { choreographyOdds } from '@/sim/support/choreography';
 import { sealPrematch, settleMatchday } from '@/sim/support/matchday';
@@ -134,7 +134,7 @@ describe('away trips of the other groups', () => {
     morning(ctx, match);
     fill(ctx, 0);
     const tenants = npcs(ctx);
-    for (const g of tenants) g.hq = { level: 'small' };
+    for (const g of tenants) g.hq = newHq('small');
     const aside = rentAside(ctx.data, tenants[0]!);
     expect(aside).toBeGreaterThan(0);
     const spare = 40;

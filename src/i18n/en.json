@@ -56,7 +56,7 @@
       "firecracker": "Firecracker"
     },
     "storage": {
-      "hq": "At the hub",
+      "hq": "At the clubhouse",
       "home": "At home"
     }
   },
@@ -219,7 +219,7 @@
       },
       "pezzaLost": {
         "title": "The pezza has been lost",
-        "body": "In the clash with {opponent} the {group} pezza ended up in the hands of {holder}. The group's Respect drops and the atmosphere at the hub is heavy."
+        "body": "In the clash with {opponent} the {group} pezza ended up in the hands of {holder}. The group's Respect drops and the atmosphere in the group is heavy."
       },
       "pezzaTaken": {
         "title": "Their pezza is ours",
@@ -401,7 +401,7 @@
         },
         "failed": {
           "title": "Choreography failed",
-          "body": "The choreography “{choreography}” failed: days of work ended badly and morale at the hub is low."
+          "body": "The choreography “{choreography}” failed: days of work ended badly and morale in the group is low."
         }
       },
       "leaderChoreography": {
@@ -516,7 +516,8 @@
       "forbidden": "Your role is not enough to manage the material.",
       "unknownItem": "Material not found.",
       "invalidQuantity": "Invalid quantity.",
-      "noHq": "The group has no headquarters.",
+      "noHq": "The group has no clubhouse.",
+      "hqFull": "The clubhouse has no room for that many.",
       "sameStorage": "The material is already there.",
       "tooMany": "There is not enough.",
       "searchAtTheDoor": "The police are at the door: nothing leaves the house any more."
@@ -572,8 +573,8 @@
       "unknownPosition": "Invalid position.",
       "unknownMatch": "Match not found.",
       "matchPlayed": "The match has already been played.",
-      "noHub": "The group has no headquarters.",
-      "hubVisited": "You already went to the headquarters today.",
+      "noHub": "The group has no clubhouse.",
+      "hubVisited": "You have already been to the clubhouse today.",
       "noApplication": "No application to withdraw.",
       "unknownTask": "Task not found.",
       "approachChosen": "You already chose how to handle this task.",
@@ -732,6 +733,13 @@
       "suspectOpen": "There is already a name on the table: that has to be decided first.",
       "checkPause": "The last check is too recent: another one now would only do damage.",
       "feeding": "You are already controlling what one person gets to hear: a check now would ruin everything."
+    },
+    "hq": {
+      "notMember": "You do not belong to a group.",
+      "role": "The clubhouse is up to the leader and whoever runs it.",
+      "same": "The group is already there.",
+      "noMoney": "There is not enough money in the fund.",
+      "refused": "The leader has just said no: try again later."
     }
   },
   "common": {
@@ -1032,15 +1040,9 @@
     }
   },
   "inventory": {
-    "title": "Inventory",
+    "title": "Clubhouse and inventory",
     "noGroup": "You do not follow any group: there is no store.",
-    "hq": "Headquarters: {level}",
-    "noHq": "No headquarters: the material is kept at the members' homes.",
-    "hqLevel": {
-      "garage": "garage",
-      "small": "small room",
-      "full": "full headquarters"
-    },
+    "stock": "Material",
     "totals": "Legal material: {legal} · illegal: {illegal}",
     "searchInfo": "Group attention {heat}/100: searches can happen above {threshold}.",
     "lastSearch": "last search on {date, day}",
@@ -1079,7 +1081,7 @@
     "label": "Navigation",
     "trips": "Away trips",
     "economy": "Finances",
-    "inventory": "Inventory",
+    "inventory": "Clubhouse",
     "justice": "Questura",
     "home": "Home",
     "inbox": "Inbox",
@@ -1477,7 +1479,7 @@
       "description": "Coaches, trains, stops, schedules. A successful trip is one nobody talks about on Monday: your job is to make it go unnoticed, and to make it cost as little as possible."
     },
     "hq-manager": {
-      "name": "Headquarters manager",
+      "name": "Clubhouse manager",
       "description": "The hub is yours: keys, cleaning, bills, bar. The mood of those who spend their evenings there depends on how it is kept, and so does what is said outside the door."
     },
     "security-team": {
@@ -2320,7 +2322,7 @@
         "title": "Cloth ready",
         "body": {
           "v1": "The cloth was finished the evening before the game: straight letters, clean colours. {supervisor} folds it carefully.",
-          "v2": "The lettering is legible even from far away. Someone at the clubhouse says it came out better than the sketch."
+          "v2": "The lettering is legible even from far away. Someone in the group says it came out better than the sketch."
         }
       },
       "failure": {
@@ -2495,7 +2497,7 @@
         "title": "Set delivered",
         "body": {
           "v1": "Around fifty good shots, three outstanding. {supervisor} picks a dozen for the archive.",
-          "v2": "The photos capture the mood of the day. Someone at the clubhouse asks for copies."
+          "v2": "The photos capture the mood of the day. Someone in the group asks for copies."
         }
       },
       "failure": {
@@ -2519,7 +2521,7 @@
       "success": {
         "title": "Video a success",
         "body": {
-          "v1": "At the screening in the clubhouse the room stays silent for a minute, then the applause starts.",
+          "v1": "At the screening the room stays silent for a minute, then the applause starts.",
           "v2": "A simple, well-made video: the group watches it twice."
         }
       },
@@ -2527,7 +2529,7 @@
         "title": "Video gone wrong",
         "body": {
           "v1": "The edit has the wrong timing and a couple of shots nobody wants to see. {supervisor} asks for it to be redone.",
-          "v2": "The file will not open on the clubhouse projector. It will take another evening."
+          "v2": "The file will not open on the projector. It will take another evening."
         }
       }
     },
@@ -2544,14 +2546,14 @@
       "success": {
         "title": "Stickers distributed",
         "body": {
-          "v1": "Within a week the stickers are everywhere. At the clubhouse someone finds one on their own car.",
+          "v1": "Within a week the stickers are everywhere. Someone in the group finds one on their own car.",
           "v2": "The neighbourhood has taken on the group's mark without anyone complaining."
         }
       },
       "failure": {
         "title": "Warned by the local police",
         "body": {
-          "v1": "An officer stopped you over one question too many. The stickers ended up in your pocket, the trouble at the clubhouse.",
+          "v1": "An officer stopped you over one question too many. The stickers ended up in your pocket, the trouble with the group.",
           "v2": "A shopkeeper complained to the local police. {supervisor} has to apologise on your behalf."
         }
       }
@@ -2745,7 +2747,7 @@
         "title": "Plan approved",
         "body": {
           "v1": "The schedule passes with few changes and everyone knows what to do.",
-          "v2": "{supervisor} reads it all, fixes two dates and pins it up in the clubhouse."
+          "v2": "{supervisor} reads it all, fixes two dates and sends it round to everyone."
         }
       },
       "failure": {
@@ -3160,7 +3162,7 @@
       "outcome": {
         "refuse": {
           "title": "A negative answer",
-          "body": "The other side takes note. At the hub some think it could have been a yes, others that it was right."
+          "body": "The other side takes note. In the group some think it could have been a yes, others that it was right."
         },
         "leader": {
           "title": "The leader takes it",
@@ -3241,7 +3243,7 @@
       },
       "choice": {
         "discard": "Throw it away, no discussion",
-        "keepSome": "Keep part of it for the hub",
+        "keepSome": "Keep part of it for the group",
         "keepAll": "Keep everything: it may come in useful"
       },
       "outcome": {
@@ -3255,15 +3257,15 @@
         },
         "keepAll": {
           "title": "All in inventory",
-          "body": "All the material ends up at the hub. More impact later, more risk at every check. Some in the group disagree."
+          "body": "All the material stays with the group. More impact later, more risk at every check. Some in the group disagree."
         }
       }
     },
     "cl-pezza-lost": {
       "title": "The pezza is no longer ours",
       "body": {
-        "v1": "Nobody speaks at the hub. {leader} stays standing in front of the wall where the {group} pezza used to hang: now there are four nails and a lighter rectangle. {leader} waits for someone to say something.",
-        "v2": "The day after the news is everywhere. At the hub they look for someone to blame and someone to ask what to do. {leader} has called everybody in, but the eyes fall on those who were there."
+        "v1": "Nobody speaks. {leader} is holding the poles of the {group} pezza, and the cloth is gone. {leader} waits for someone to say something.",
+        "v2": "The day after the news is everywhere. In the group they look for someone to blame and someone to ask what to do. {leader} has called everybody in, but the eyes fall on those who were there."
       },
       "choice": {
         "blame": "Take part of the blame on yourself",
@@ -3315,7 +3317,7 @@
       "title": "For the legal fund",
       "body": {
         "v1": "Among tonight's detainees there are lads without a lawyer. {leader} asks for a contribution to the legal fund: nobody is forced, but a list is kept in mind.",
-        "v2": "The hub phone has been ringing for two hours: relatives, a duty lawyer, someone from the questura. The legal fund is low and {leader} asks for a hand from those who can."
+        "v2": "The group's phones have been ringing for two hours: relatives, a duty lawyer, someone from the questura. The legal fund is low and {leader} asks for a hand from those who can."
       },
       "choice": {
         "give": "Pay your share (30 €)",
@@ -3460,7 +3462,7 @@
     "lw-daspo-outside": {
       "title": "Outside the gates",
       "body": {
-        "v1": "It is matchday and the DASPO applies to you. Your place in the stand is empty and by two in the afternoon you have already looked at the clock three times. The hub is open, and the stadium ten minutes away.",
+        "v1": "It is matchday and the DASPO applies to you. Your place in the stand is empty and by two in the afternoon you have already looked at the clock three times. The stadium is ten minutes away.",
         "v2": "From the balcony you already hear the stadium loudspeakers. Your team's ticket is in the drawer, useless. You cannot go in, but nobody stops you being somewhere."
       },
       "choice": {
@@ -4328,7 +4330,7 @@
       "outcome": {
         "run": {
           "title": "The candidacy",
-          "body": "You make yourself available. From tonight every word at the hub weighs differently: you know it and everybody knows it."
+          "body": "You make yourself available. From tonight every word in front of the others weighs differently: you know it and everybody knows it."
         },
         "wait": {
           "title": "Another time",
@@ -4425,7 +4427,7 @@
     "sp-ultimatum": {
       "title": "With us or with them",
       "body": {
-        "v1": "{rebel} waits for you outside the hub, alone. \"We have decided: after the next match we leave and set up a group of our own. There are a lot of us and we want you. Answer me by the end of the week.\"",
+        "v1": "{rebel} is waiting outside your home and gets straight to the point. \"We have decided: after the next match we leave and set up a group of our own. There are a lot of us and we want you. Answer me by the end of the week.\"",
         "v2": "In a steady voice and without circling, {rebel} tells you part of the group is preparing to leave. They want you with them. \"Nothing gets decided here any more, you know it too.\" A little further off, {peer} pretends to look elsewhere."
       },
       "choice": {
@@ -4436,7 +4438,7 @@
       "outcome": {
         "stay": {
           "title": "A choice of side",
-          "body": "They look at you a moment. \"Then we know where we stand.\" They leave without shaking your hand. For some weeks, in the hub, it is as if people were breathing halfway."
+          "body": "They look at you a moment. \"Then we know where we stand.\" They leave without shaking your hand. For some weeks, at the meetings, it is as if people were breathing halfway."
         },
         "mediateOk": {
           "title": "A week of phone calls",
@@ -4448,7 +4450,7 @@
         },
         "follow": {
           "title": "A new beginning",
-          "body": "After the match you leave the hub with them. Nobody stops you, nobody greets you. The old group already seems very far, and the new one very small."
+          "body": "After the match you leave with them. Nobody stops you, nobody greets you. The old group already seems very far, and the new one very small."
         }
       }
     },
@@ -5784,7 +5786,7 @@
         },
         "offer": {
           "title": "Hours to make up",
-          "body": "The manager nods without smiling. The next weekend you are at work while the clubhouse prepares for the game."
+          "body": "The manager nods without smiling. The next weekend you are at work while the group prepares for the game."
         }
       }
     },
@@ -5964,7 +5966,7 @@
         },
         "joke": {
           "title": "Laughter",
-          "body": "The joke goes round the clubhouse for a week, and someone repeats it as their own."
+          "body": "The joke goes round the group for a week, and someone repeats it as their own."
         }
       }
     },
@@ -6265,7 +6267,7 @@
       "choice": {
         "banter": "Answer in kind, laughing",
         "leave": "Finish your beer and leave",
-        "report": "Warn the clubhouse that they are about"
+        "report": "Warn the group that they are about"
       },
       "title": "The other side's fan",
       "body": {
@@ -6287,7 +6289,7 @@
         },
         "report": {
           "title": "Word passed on",
-          "body": "At the clubhouse they thank you, then someone goes out to have a look. You stop there."
+          "body": "They thank you, then someone goes out to have a look. You stop there."
         }
       }
     },
@@ -6380,7 +6382,7 @@
       "choice": {
         "reply": "Reply with a joke",
         "ignore": "Do not reply",
-        "share": "Forward the screenshot to the clubhouse"
+        "share": "Forward the screenshot to the group"
       },
       "title": "Taunts on social media",
       "body": {
@@ -6401,8 +6403,8 @@
           "body": "You switch off your phone and go to bed. By morning it is all over."
         },
         "share": {
-          "title": "Passed to the clubhouse",
-          "body": "{mate} laughs, someone gets angry. For a few hours the clubhouse has a common enemy."
+          "title": "Passed to the group",
+          "body": "{mate} laughs, someone gets angry. For a few hours the group has a common enemy."
         }
       }
     },
@@ -6517,7 +6519,7 @@
       },
       "title": "The day after",
       "body": {
-        "v1": "The next day a message arrives from {elder}: \"Come by the clubhouse. We need to talk about yesterday.\"",
+        "v1": "The next day a message arrives from {elder}: \"Let us meet tonight. We need to talk about yesterday.\"",
         "v2": "{elder} calls you in mid-morning. The voice is not angry, which is worse: it is tired."
       },
       "outcome": {
@@ -6535,7 +6537,7 @@
         },
         "avoid": {
           "title": "Silence",
-          "body": "You do not turn up. At the clubhouse nobody mentions that evening, but everyone knows."
+          "body": "You do not turn up. In the group nobody mentions that evening, but everyone knows."
         }
       }
     },
@@ -6692,7 +6694,7 @@
       },
       "title": "The promise not kept",
       "body": {
-        "v1": "{mate} stops you at the clubhouse: the deadline has passed and the flags are not there. They do not raise their voice, but are colder than before.",
+        "v1": "{mate} stops you after the meeting: the deadline has passed and the flags are not there. They do not raise their voice, but are colder than before.",
         "v2": "Time is almost up and the equipment you promised is not there. {mate} is waiting for you at the door."
       },
       "outcome": {
@@ -7025,7 +7027,7 @@
         },
         "explainBad": {
           "title": "The meeting went badly",
-          "body": "The SLO expected something else: the meeting ends quickly and it is the talk of the hub for days."
+          "body": "The SLO expected something else: the meeting ends quickly and it is the talk of the group for days."
         }
       }
     },
@@ -7908,7 +7910,7 @@
       "body": {
         "v1": "The curva stays closed against {opponent}. In {group} some want to gather outside the gates and sing anyway, and some say that means putting yourselves on display for the questura. The decision is yours.",
         "v2": "\"If we stay at home, they have won.\" \"If we go, they will count us one by one.\" The {group} meeting has been going round in circles for an hour. The match against {opponent} is getting closer, and everyone is looking at you.",
-        "v3": "For the match against {opponent} the drums are at the hub and the steps are closed. {group} is waiting for a word: meet in front of the stadium, or everyone at home."
+        "v3": "For the match against {opponent} the drums stay silent and the steps are closed. {group} is waiting for a word: meet in front of the stadium, or everyone at home."
       },
       "choice": {
         "outside": "We go and sing outside the gates",
@@ -8420,11 +8422,11 @@
         },
         "accept": {
           "title": "All right",
-          "body": "You start with things they already know. Then one they did not. Your file will get lighter, and nobody will ask you why. At the clubhouse that evening you sit in your usual place, and they have kept you a beer as always."
+          "body": "You start with things they already know. Then one they did not. Your file will get lighter, and nobody will ask you why. That evening, with the others, you sit in your usual place, and they have kept you a beer as always."
         },
         "found": {
           "title": "Someone has worked it out",
-          "body": "A leak, a time that does not add up, and your name starts going round in low voices. When you walk into the clubhouse the conversation changes. Nobody has said it to your face yet."
+          "body": "A leak, a time that does not add up, and your name starts going round in low voices. When you arrive, the conversation changes. Nobody has said it to your face yet."
         }
       }
     },
@@ -8523,7 +8525,7 @@
         },
         "later": {
           "title": "Another time",
-          "body": "The numbers stay in your phone. Between the clubhouse and the matches, the week was already full."
+          "body": "The numbers stay in your phone. Between the group and the matches, the week was already full."
         }
       }
     },
@@ -8618,7 +8620,7 @@
       "choice": {
         "go": "Go away together (€160)",
         "day": "A day out of town (€40)",
-        "decline": "You already have something on at the clubhouse"
+        "decline": "You already have something on with the group"
       },
       "outcome": {
         "go": {
@@ -8784,7 +8786,7 @@
       },
       "choice": {
         "cover": "Buy plastic sheets to cover everything (€10)",
-        "leave": "Leave the biggest cloths at the hub",
+        "leave": "Leave the biggest cloths at home",
         "trust": "Bring everything, as always"
       },
       "outcome": {
@@ -8798,7 +8800,7 @@
         },
         "leaveBad": {
           "title": "Two cloths fewer",
-          "body": "\"Then next time we will stay at home too.\" The line goes round the hub, and it already has your name on it."
+          "body": "\"Then next time we will stay at home too.\" The line goes round the group, and it already has your name on it."
         },
         "trust": {
           "title": "As always",
@@ -8846,6 +8848,212 @@
       "body": {
         "v1": "We play tonight, and tomorrow is a working day. With the hour and the season, some will be missing: bring a friend if you can.",
         "v2": "A winter night game in the middle of the week: nobody believes in full terraces. Those who are there, close up in the middle."
+      }
+    },
+    "hq-bigger-offer": {
+      "title": "A bigger place",
+      "body": {
+        "v1": "{manager} puts a bunch of keys on the table, and they are not yours. \"I have seen {newPlace}. The owner knows who we are and does not mind. It is €{newRent} a month, €{newCost} to get in.\" Then a pause, to see the look on your face.",
+        "v2": "\"We no longer fit in here, and you know it.\" {manager} has done the sums on the back of a flyer: {newPlace}, €{newRent} a month, €{newCost} due on signing. At the bottom one line is underlined twice: the fund can take it."
+      },
+      "choice": {
+        "take": "Sign",
+        "wait": "Not now: the money stays in the fund"
+      },
+      "outcome": {
+        "wait": {
+          "title": "Same as before",
+          "body": "{manager} folds the sheet and puts it away. \"All right. But that place will not wait for us.\""
+        }
+      }
+    },
+    "hq-cheaper-offer": {
+      "title": "The cost of the clubhouse",
+      "body": {
+        "v1": "{manager} has turned the notebook towards you. The rent is €{rent} a month, what comes in is not enough and the fund is running dry. \"We will not last long like this. I say: {newPlace}, before the owner decides for us.\" At the bottom of the page, the cost of the change: €{newCost}.",
+        "v2": "No beating about the bush this time. \"We cannot manage €{rent} a month.\" {manager} already has the alternative in mind: {newPlace}. The cost of the change is on the sheet too, €{newCost}. The rest is pride, and pride does not pay the rent."
+      },
+      "choice": {
+        "move": "Do as proposed",
+        "resist": "We stay: the money will turn up"
+      },
+      "outcome": {
+        "resist": {
+          "title": "We stay",
+          "body": "You say it in front of everyone and someone claps. Not {manager}, who closes the notebook and only asks who will talk to the owner once the money is gone."
+        }
+      }
+    },
+    "hq-rent-late": {
+      "title": "The rent has not been paid",
+      "body": {
+        "v1": "The owner has called twice. €{owed} of rent is missing and {keeper} is in no mood to make up excuses. An envelope goes round the table: so far there is mostly air in it.",
+        "v2": "{keeper} says it when the meeting is almost over and half the room already has a jacket on: the group is €{owed} behind with the rent. \"If this goes on, we hand back the keys.\" Few of the jackets come off."
+      },
+      "choice": {
+        "pay": "Put in €50 of your own",
+        "collect": "Go round the curva with a collection",
+        "nothing": "Let the envelope go by"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Fifty euros",
+          "body": "You slip the money into the envelope without saying it aloud. {keeper} writes the name down all the same. After you, someone else gets up."
+        },
+        "collectOk": {
+          "title": "The envelope fills up",
+          "body": "One step at a time, explaining what it is for and looking people in the eye. By the end the envelope no longer closes, and {keeper} counts it twice."
+        },
+        "collectBad": {
+          "title": "Loose change",
+          "body": "Many have already given, many say they have already given. You come back with a few dozen euros and the feeling of having begged for something that belongs to everyone."
+        },
+        "nothing": {
+          "title": "Someone else's problem",
+          "body": "The envelope comes and you pass it on. {keeper} notices, as with everyone else who did the same."
+        }
+      }
+    },
+    "hq-neighbours": {
+      "title": "The people upstairs",
+      "body": {
+        "v1": "Under the door there is a handwritten sheet: noise until two, chairs dragged about, a drum \"at eleven at night, with people who have work in the morning\". At the bottom are six signatures and the promise to call the local police. {warden} reads it aloud and nobody laughs as much as they would like to.",
+        "v2": "The lady on the second floor has stopped {warden} on the stairs. She has nothing against the fans, she says, she has something against one o'clock in the morning. Next time she will talk to the building manager."
+      },
+      "choice": {
+        "talk": "Go up and talk to them",
+        "early": "Suggest closing earlier for a while",
+        "ignore": "The sheet goes in the bin"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "A coffee",
+          "body": "They let you in, they make you a coffee, they tell you about when they used to go to the stadium too. You agree on the drum and the chairs. {warden} can hardly believe it."
+        },
+        "talkBad": {
+          "title": "Door ajar",
+          "body": "You talk with a taut door chain in front of your face. Every sentence makes the last one worse, and on the way down you can already hear someone dialling."
+        },
+        "early": {
+          "title": "Lights out at midnight",
+          "body": "The place closes earlier, and not everyone takes it well. Upstairs they notice: the next sheet is a thank you, in the same handwriting."
+        },
+        "ignore": {
+          "title": "The local police turn up",
+          "body": "A few evenings later two of them knock, in uniform, notepad in hand. They do not stay long, but the whole street has seen them."
+        }
+      }
+    },
+    "hq-break-in": {
+      "title": "The lock has been forced",
+      "body": {
+        "v1": "The door of the clubhouse is ajar and the lock is on the floor. Inside they have pulled down the shelves: three flags are missing. The cash box of the bar, empty, was left where it was. {warden} picks up the pieces and keeps quiet about who comes to mind.",
+        "v2": "{warden} calls at seven in the morning: someone got into the clubhouse during the night. They touched neither the fridge nor the radio. They took three flags, and whoever takes only that knew what to look for."
+      },
+      "choice": {
+        "lock": "A new lock, at once, with money from the fund",
+        "watch": "Someone has to sleep there: you will",
+        "search": "Ask around who did it"
+      },
+      "outcome": {
+        "lock": {
+          "title": "Three turns of the key",
+          "body": "The locksmith works in silence and leaves the bill on the table: the fund pays it. The door now takes three turns of the key. Nobody brings the flags back."
+        },
+        "watch": {
+          "title": "A week on the couch",
+          "body": "Seven nights with a crooked back and the light on. Nobody turns up. But when the group arrives in the morning, you are there."
+        },
+        "searchOk": {
+          "title": "The flags come back",
+          "body": "One name comes from the barman, another from someone who sells second-hand stuff. There is no need to raise your voice: two days later three rolled-up flags are lying at the door."
+        },
+        "searchBad": {
+          "title": "Nobody knows anything",
+          "body": "Everyone has heard something, nobody has seen anything. After a week of questions the only sure thing is that word has got round: someone walked into your home."
+        }
+      }
+    },
+    "hq-leak": {
+      "title": "Water from the ceiling",
+      "body": {
+        "v1": "It is raining, and it is raining inside too. In one corner of the clubhouse the ceiling has gone dark, and under it, neatly folded, is a section banner. {mate} is already wet up to the knees.",
+        "v2": "{mate} sends a photo without a comment: a puddle in the middle of the clubhouse floor, and the edge of a banner dipping into it. Outside it shows no sign of stopping."
+      },
+      "choice": {
+        "move": "Go and move everything, now",
+        "repair": "Call someone to fix it: the fund pays",
+        "bucket": "Put a bucket under it"
+      },
+      "outcome": {
+        "moveOk": {
+          "title": "In the dry",
+          "body": "Two hours back and forth, cloths on your shoulder and a torch in your mouth. By eleven it is all in the dry. {mate} wrings out a scarf and suggests telling no one, since they would not believe it."
+        },
+        "moveBad": {
+          "title": "One is beyond saving",
+          "body": "You pull almost everything out. The banner at the bottom, once you open it, has lost its colour from one side to the other. {mate} folds it up all the same."
+        },
+        "repair": {
+          "title": "A hundred and twenty euros",
+          "body": "The workman goes up, looks, comes down, goes up again. A hundred and twenty euros, receipt on request. The stain stays, the water does not."
+        },
+        "bucket": {
+          "title": "The bucket was small",
+          "body": "In the morning the bucket is overflowing and the banner is fit for the bin. Someone asks whose idea it was, and someone else tells them."
+        }
+      }
+    },
+    "hq-moving-day": {
+      "title": "Moving day",
+      "body": {
+        "v1": "The group has the keys and now everything has to go in: poles, cloths, shelves, the table that never fits through any door. {mate} has got hold of a van until evening and is counting hands.",
+        "v2": "{mate} writes the same thing to everyone: nine tomorrow morning, gloves, no excuses. The place is empty and smells stale. By evening it has to look like your clubhouse."
+      },
+      "choice": {
+        "carry": "You are there from start to finish",
+        "hour": "You drop in for an hour, then you have to go",
+        "skip": "You have other things to do"
+      },
+      "outcome": {
+        "carry": {
+          "title": "The last trip",
+          "body": "It is dark when you finish. The table made it through, taken apart in four pieces. {mate} hangs a scarf on the first nail and for a moment nobody has anything to say."
+        },
+        "hour": {
+          "title": "An hour is an hour",
+          "body": "You carry in the poles and two boxes, then look at the clock. {mate} thanks you: some did not even do that much."
+        },
+        "skip": {
+          "title": "You were missed",
+          "body": "The day after, the photos of the move are on everyone's phone. People enjoy counting who was there, and above all who was not."
+        }
+      }
+    },
+    "hq-nowhere": {
+      "title": "So where do we meet tonight?",
+      "body": {
+        "v1": "At nine, out of habit, some have walked past the old door. Now there are twelve of you on a pavement and {elder} is looking at the street lamps: \"This is how I started, out in the street. I did not think I would have to go back to it.\"",
+        "v2": "Without a place, the meeting is a string of messages nobody answers. {elder} calls people one by one: \"If we do not meet tonight, in a month we will not meet at all. You tell me where.\""
+      },
+      "choice": {
+        "bar": "The bar on the corner: the first round is on you",
+        "home": "Your place",
+        "leave": "For tonight everyone goes home"
+      },
+      "outcome": {
+        "bar": {
+          "title": "Two tables together",
+          "body": "The barman turns the television down and pushes two tables together. You talk quietly, because there are people around, but you talk. {elder} pays for the second round."
+        },
+        "home": {
+          "title": "Fifteen in the kitchen",
+          "body": "The chairs run out, then the glasses. More gets decided in two hours in a kitchen than in a month of meetings. Down in the street, someone has slowed down to look at the lit windows."
+        },
+        "leave": {
+          "title": "Everyone for themselves",
+          "body": "You say goodbye without fixing a date. {elder} stays on the pavement a little longer, as if someone still had to come."
+        }
       }
     }
   },
@@ -9139,6 +9347,7 @@
       "factions": "Factions",
       "ideology": "Political line"
     },
+    "meetingRoom": "Meeting room",
     "financeTitle": "Cash",
     "treasury": "Group treasury",
     "legalFund": "Legal fund",
@@ -9175,7 +9384,7 @@
     "hq": {
       "none": "None",
       "garage": "Garage",
-      "small": "Small premises",
+      "small": "Small venue",
       "full": "Full clubhouse"
     },
     "yourLevel": "Your level",
@@ -9183,6 +9392,7 @@
     "openMembers": "Members",
     "openOrgChart": "Org chart",
     "openCurva": "Curva",
+    "openHq": "Clubhouse and inventory",
     "offersTitle": "Offers",
     "offerClosed": "The offer is no longer valid.",
     "proposal": {
@@ -10899,18 +11109,18 @@
         "v2": "Pezza taken: the blow that weighs on {club}"
       },
       "body": {
-        "v1": "Images of the {group} pezza displayed by another group circulate online. No official confirmation from the group; the silence at the hub says more than a statement.",
+        "v1": "Images of the {group} pezza displayed by another group circulate online. No official confirmation from the group; that silence says more than a statement.",
         "v2": "For a historic group it is the deepest wound. The {group} pezza, taken in recent days, is now somebody else's trophy. In the stand a response is awaited; the rest of {club}'s support watches."
       }
     },
     "pezza-exhibit": {
       "title": {
         "v1": "The historic {group} pezza on show",
-        "v2": "At the hub, the {group} pezza for the anniversary"
+        "v2": "On display, the {group} pezza for the anniversary"
       },
       "body": {
-        "v1": "For the group's anniversary, the historic pezza has been shown at the hub to members and guests. A sober ceremony, a witness reports, with a few old supporters moved.",
-        "v2": "Exhibition of historic material at the hub in {city}: photos, scarves and the {group} pezza. Visitors also from the rest of {club}'s curva."
+        "v1": "For the group's anniversary, the historic pezza has been shown to members and guests. A sober ceremony, a witness reports, with a few old supporters moved.",
+        "v2": "Exhibition of historic material in {city}: photos, scarves and the {group} pezza. Visitors also from the rest of {club}'s curva."
       }
     },
     "security-plan": {
@@ -11140,7 +11350,7 @@
       },
       "body": {
         "v1": "{group} organised a fundraiser for a local children's ward. Hundreds of euros were raised within a few days.",
-        "v2": "A stall outside the clubhouse, a collection among the terraces and a cheque handed over at the hospital. That is how {group} express their solidarity."
+        "v2": "A stall in the street, a collection among the terraces and a cheque handed over at the hospital. That is how {group} express their solidarity."
       }
     },
     "group-choreo": {
@@ -11853,7 +12063,7 @@
         "v2": "{group}, another year in the curva"
       },
       "body": {
-        "v1": "The {group} group marks its founding with a dinner at the clubhouse and a banner displayed in the curva at the next home game. Former members are present too.",
+        "v1": "The {group} group marks its founding with a dinner and a banner displayed in the curva at the next home game. Former members are present too.",
         "v2": "With old photographs and testimonies, {group} retrace their history. The club sent a message of congratulations; from the curva, applause."
       }
     },
@@ -12119,7 +12329,7 @@
         "body": {
           "v1": "{club} and {name} part ways. The club points to the results, but in recent weeks the protest by {group} had also carried weight.",
           "v2": "The decision had been in the air. {name} pays for the table and for a climate that had become difficult, with {group} in open protest.",
-          "v3": "A short statement and the customary thanks to {name}. {group} has no comment: outside the hub, someone has already taken the banner down."
+          "v3": "A short statement and the customary thanks to {name}. {group} has no comment: outside the stadium, someone has already taken the banner down."
         }
       },
       "president-gone": {
@@ -12459,6 +12669,48 @@
       "body": {
         "v1": "A cold away day at {opponent}. Those who travelled with {club} stayed to the end, covered up to the eyes.",
         "v2": "Gloves, scarves and an away end stamping its feet: that is how the {club} fans followed the game with {opponent}."
+      }
+    },
+    "hq": {
+      "taken": {
+        "title": {
+          "v1": "{group} opens a clubhouse",
+          "v2": "A door and a sign for {group}"
+        },
+        "body": {
+          "v1": "As of today {group} has a place of its own: {place}, rented with money from the fund. Until yesterday they met in bars and in people's homes.",
+          "v2": "No more meetings standing up: {group} has signed for {place}. People living in the street have already seen the first flags go by."
+        }
+      },
+      "changed": {
+        "title": {
+          "v1": "{group} moves clubhouse",
+          "v2": "Moving day for {group}"
+        },
+        "body": {
+          "v1": "Boxes, poles and cloths: {group} has a new address, rented like the old one: {place}.",
+          "v2": "Anyone looking for {group} at the old door found it shut. The group has moved: it now has {place}."
+        }
+      },
+      "left": {
+        "title": {
+          "v1": "{group} gives up its clubhouse",
+          "v2": "Keys handed back: {group} is without a clubhouse"
+        },
+        "body": {
+          "v1": "{group} has given up its clubhouse. The curva says it is a matter of money, and that the meetings will go on all the same.",
+          "v2": "No quarrel with the owner, just a rent that was no longer worth paying: {group} has handed back the keys. The material has gone back to people's homes."
+        }
+      },
+      "evicted": {
+        "title": {
+          "v1": "Rent unpaid: {group} loses its clubhouse",
+          "v2": "{group} evicted"
+        },
+        "body": {
+          "v1": "Rent in arrears for too long, then a changed lock: {group} no longer has a clubhouse. In the curva the news went round the steps in one morning.",
+          "v2": "The owner had waited, then he stopped waiting. {group} had to take everything away in a few hours, and passers-by saw the flags being loaded into cars."
+        }
       }
     }
   },
@@ -12847,7 +13099,7 @@
     },
     "anniversary-tarp": {
       "name": "Anniversary tarp",
-      "description": "A tarp with the founding date and the group’s symbol, prepared for weeks at the hub."
+      "description": "A tarp with the founding date and the group’s symbol, prepared for weeks."
     },
     "giant-banner": {
       "name": "Giant banner",
@@ -13224,7 +13476,7 @@
       "tickets": {
         "title": "No discounts",
         "body": {
-          "v1": "{slo} brings the answer: prices stay as they are. The club talks about its accounts; at the hub they talk about something else.",
+          "v1": "{slo} brings the answer: prices stay as they are. The club talks about its accounts; in the group they talk about something else.",
           "v2": "The club will not touch ticket prices. {slo} claims to have tried, and it may be true."
         }
       },
@@ -13342,7 +13594,7 @@
           },
           "body": {
             "v1": "{name} is leaving. The club speaks of personal reasons. {group} has its own, and has been writing them on banners for months.",
-            "v2": "The end of a presidency: {name} steps aside. At the hub of {group} they raise a glass, with an eye on who comes next."
+            "v2": "The end of a presidency: {name} steps aside. In {group} they raise a glass, with an eye on who comes next."
           }
         }
       },
@@ -13428,8 +13680,8 @@
         "home": {
           "title": "A match watched from afar",
           "body": {
-            "v1": "{group} watched the match against {opponent} at the hub, or did not watch it. Some took it badly, and not because of the result.",
-            "v2": "An empty curva against {opponent}, and nobody from {group} outside the gates. The club appreciated it. There was little singing at the hub."
+            "v1": "{group} watched the match against {opponent} on television, or did not watch it. Some took it badly, and not because of the result.",
+            "v2": "An empty curva against {opponent}, and nobody from {group} outside the gates. The club appreciated it. There was little singing that evening."
           }
         }
       },
@@ -13877,7 +14129,7 @@
     "memberDismissed": {
       "title": "Case dropped for {member}",
       "body": {
-        "v1": "The case against {member} closes without a trial. At the clubhouse they talk about it for five minutes, then go back to the next match.",
+        "v1": "The case against {member} closes without a trial. In the group they talk about it for five minutes, then go back to the next match.",
         "v2": "{member} will not go to trial: the case has been dropped. \"Tell everyone the drinks are on me for a while,\" said the message to the group."
       }
     },
@@ -13905,7 +14157,7 @@
     "memberConvicted": {
       "title": "{member} convicted",
       "body": {
-        "v1": "{member} gets {months} months of DASPO with a duty to sign in. In the curva there is an empty place, and at the clubhouse one more person on matchdays.",
+        "v1": "{member} gets {months} months of DASPO with a duty to sign in. In the curva there is an empty place, and on matchdays one more person waiting for news.",
         "v2": "The judge has convicted {member}: {months} months away from the stadium, signing in at every match. The whole group walked out of the courtroom without saying much."
       }
     },
@@ -13984,7 +14236,7 @@
     },
     "truth": {
       "title": "{member} had nothing to do with it",
-      "body": "It came out the way these things do, late and by chance: {member} never said a word to the questura. You threw out one of your own for nothing. At the clubhouse tonight nobody feels like talking."
+      "body": "It came out the way these things do, late and by chance: {member} never said a word to the questura. You threw out one of your own for nothing. Tonight nobody feels like talking."
     },
     "informerFound": {
       "title": "{member} was talking to the questura",
@@ -14040,7 +14292,7 @@
     "openingBorn": "The group was born with {amount}.",
     "empty": "No movements yet.",
     "seasonsNote": "Only the totals of past seasons are kept.",
-    "forecastNote": "Based on the members and headquarters of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn and choreographies yet to be decided are not included.",
+    "forecastNote": "Based on the members and clubhouse of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn and choreographies yet to be decided are not included.",
     "forecastBeyond": "The calendar of next season is not out yet: from then on, away trips are not counted.",
     "legalNote": "Part of the dues goes here at the end of the month: with the members of today, {amount}.",
     "openJustice": "Pay in from the group cash",
@@ -14053,6 +14305,100 @@
       "lawyers": "Lawyers",
       "costs": "Stops, arrests and fines",
       "search": "Searches"
+    }
+  },
+  "hqMsg": {
+    "taken": {
+      "title": "The group has a clubhouse",
+      "body": "The keys are yours: {place}, €{rent} a month. Getting in cost the fund €{cost}, which will not come back. The material that was in people's homes goes on the shelves, as much of it as fits.",
+      "bodySearch": "The keys are yours: {place}, €{rent} a month. Getting in cost the fund €{cost}, which will not come back. For now the material stays in people's homes: with a search at the door nothing gets moved."
+    },
+    "changed": {
+      "title": "A new clubhouse",
+      "body": "The old keys are handed in and the new ones picked up: the group now has {place}, €{rent} a month. The change cost €{cost}. The material comes with you.",
+      "bodyHome": "The old keys are handed in and the new ones picked up: the group now has {place}, €{rent} a month. The change cost €{cost}. Not everything fits: what is left over goes to members' homes."
+    },
+    "left": {
+      "title": "No clubhouse any more",
+      "body": "You give up {old}. The owner takes back the keys and the material returns to members' homes, where a search does more damage. The fund can breathe, meetings will be held wherever they can."
+    },
+    "refused": {
+      "title": "The leader says no",
+      "body": {
+        "v1": "\"And who pays for {place} in six months?\" {leader} hears you out and the answer is no. Better not to raise it again for a while.",
+        "v2": "{leader} looks at the accounts, looks at you, looks at the accounts again. The proposal was clear, and so is the answer: no. You can talk about it again later on."
+      },
+      "bodySmaller": "Squeeze into something smaller, now? {leader} will not hear of it: the group is not giving up {old}. Better not to raise it again for a while."
+    },
+    "refusedNone": {
+      "title": "The clubhouse stays",
+      "body": "Give up the clubhouse? {leader} does not even let you finish. \"A group without a door to close is not a group.\" Better not to raise it again for a while."
+    },
+    "late": {
+      "title": "Rent not paid",
+      "body": {
+        "v1": "This month the fund was not enough: the group still owes €{owed} for the clubhouse. The owner will wait, but not for ever: at €{limit} he takes back the keys. The bill comes back with the next rent.",
+        "v2": "The owner got less than he was due, and pointed it out. There is still €{owed} to pay. When it reaches €{limit}, he will change the lock."
+      }
+    },
+    "evicted": {
+      "title": "The group loses its clubhouse",
+      "body": {
+        "v1": "The lock has been changed. With €{owed} of rent unpaid the owner would not hear another word: {old} no longer belongs to the group. The material ends up in members' homes. Word has already reached the curva.",
+        "v2": "They gave you an hour to take everything away. With €{owed} of rent in arrears the matter is closed: you have lost {old}. Poles and cloths go to whoever has room, and in the curva people are talking."
+      }
+    }
+  },
+  "hqUi": {
+    "title": "The clubhouse",
+    "today": "Your place",
+    "rent": "Rent a month",
+    "store": "Store",
+    "used": "{used} items out of {capacity}",
+    "owed": "Rent in arrears: {owed}. It is due with the next one; when it reaches {limit}, the clubhouse is lost.",
+    "who": {
+      "leader": "You decide. Taking a place means paying some months of rent in advance, and they do not come back.",
+      "manager": "The leader decides: you propose and get an answer at once. After a no, there is no insisting for a few weeks.",
+      "none": "The leader of the group decides; whoever runs the clubhouse can propose."
+    },
+    "current": "the current one",
+    "take": "Take it",
+    "move": "Move here",
+    "leave": "Give it up",
+    "propose": "Propose",
+    "capacity": "Store for {units} items",
+    "noCapacity": "The material is kept at members' homes, more exposed to searches",
+    "workshop": "workshop: choreographies ready in {percent}% fewer days",
+    "meetingRoom": "meeting room: +{points} cohesion",
+    "bar": "bar: {amount} a month",
+    "rentLine": "Rent: {amount} a month",
+    "balance": "dues, cards and bar, less the fixed costs: {amount} a month on average",
+    "cost": "To move: {amount}",
+    "costOwed": "To move: {amount}, arrears included",
+    "chance": "Would the leader agree",
+    "chances": {
+      "likely": "likely",
+      "uncertain": "uncertain",
+      "unlikely": "unlikely"
+    },
+    "confirm": "{cost} leaves the fund at once and does not come back. Then {rent} a month.",
+    "confirmNone": "The group is left without a place of its own.",
+    "confirmOwed": "The rent in arrears is paid first: {cost}.",
+    "confirmHome": "Items that do not fit and go to members' homes: {units}.",
+    "confirmProposal": "You propose it to the leader: if the answer is yes, it is done at once."
+  },
+  "hqPlace": {
+    "a": {
+      "none": "no clubhouse",
+      "garage": "a garage",
+      "small": "a small venue",
+      "full": "a full clubhouse"
+    },
+    "the": {
+      "none": "the clubhouse",
+      "garage": "the garage",
+      "small": "the small venue",
+      "full": "the clubhouse"
     }
   }
 }

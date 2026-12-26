@@ -25,6 +25,7 @@ import { applyCurvaEffect } from '@/sim/curva/eventEffects';
 import { answerMerge } from '@/sim/curva/lifecycle';
 import { answerCommonVote } from '@/sim/curva/table';
 import { openClash } from '@/sim/clashes/open';
+import { takeOffer } from '@/sim/group/hqEvents';
 import { addItems, removeItems } from '@/sim/group/inventory';
 import { announcedSplit } from '@/sim/group/split';
 import { applyLawEffect } from '@/sim/law/eventEffects';
@@ -214,7 +215,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       if (e.delta > 0) addItems(data, group, e.itemType, e.delta, e.storage);
       else {
         let left = -e.delta;
-        for (const item of group.inventory.filter((i) => i.type === e.itemType))
+        for (const item of group.inventory.filter((i) => i.type === e.itemType && (!e.storage || i.storage === e.storage)))
           if (left > 0) left -= removeItems(group, item.id, left);
       }
       return;
@@ -285,6 +286,11 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'curvaMerge':
       answerMerge(ctx, e.accept);
       return;
+    case 'hqMove': {
+      const group = affiliatedGroup(world);
+      if (group) takeOffer(ctx, group, scope.place);
+      return;
+    }
     case 'partner':
       applyPartnerEffect(world, data, e, scope.strangers);
       return;

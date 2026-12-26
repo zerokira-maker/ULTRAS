@@ -52,6 +52,8 @@ export function createGroup(world: World, data: GameData, init: NewGroupInit): G
     roles: {},
     stats: { ...cfg.stats, ...(init.stats ?? {}) },
     hq: init.hq ?? null,
+    hqChangedOn: null,
+    hqRefusedOn: null,
     baseMembers: init.baseMembers ?? 0,
     treasury: init.treasury ?? cfg.treasury,
     legalFund: init.legalFund ?? cfg.legalFund,

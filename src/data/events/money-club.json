@@ -6,6 +6,7 @@
       "repeatable": true,
       "cooldownDays": 180,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "max": 1
@@ -402,6 +403,7 @@
         },
         {
           "id": "comment",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "medium",
           "effects": [
             {

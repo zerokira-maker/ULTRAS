@@ -21,7 +21,9 @@ export function CarriedPanel({
   const carried = view.plan.carried;
   const hintClass = (h: 'low' | 'medium' | 'high') => (h === 'low' ? pstyles.hintLow : h === 'high' ? pstyles.hintHigh : '');
   const change = (itemId: string, delta: number, stock: number): void => {
-    const next = { ...carried };
+    // Only what is still in stock: units may have gone since they were chosen.
+    const next: Record<string, number> = {};
+    for (const s of view.stock) if (carried[s.itemId]) next[s.itemId] = Math.min(carried[s.itemId]!, s.quantity);
     const value = Math.min(Math.min(stock, maxCarried), Math.max(0, (next[itemId] ?? 0) + delta));
     if (value <= 0) delete next[itemId];
     else next[itemId] = value;

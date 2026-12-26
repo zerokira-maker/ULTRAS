@@ -19,6 +19,7 @@ import {
 import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
 import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
+import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
 import { RIVALRY_EVENT_KINDS, RIVALRY_TYPE_VALUES, type RivalryEventKind } from './rivalsBalance';
@@ -76,6 +77,10 @@ export type EventPhase = 'morning' | 'evening' | 'chain';
 /** Groups of our curva an event can be about (condition curvaGroup). */
 export const CURVA_GROUP_PICKS = ['challenger', 'hegemon', 'rising', 'falling', 'newest', 'ally', 'tense', 'pair'] as const;
 export type CurvaGroupPick = (typeof CURVA_GROUP_PICKS)[number];
+
+/** Places a sensible leader would take instead of today's (condition hq, sim/group/hq.ts). */
+export const HQ_OFFERS = ['bigger', 'cheaper'] as const;
+export type HqOffer = (typeof HQ_OFFERS)[number];
 
 /** Which open trials a condition is about, every field given must hold. maxDays: days left to the next date. */
 export interface TrialFilter {
@@ -143,8 +148,8 @@ export type Condition =
    * tests/stadiumEvents.test.ts.
    */
   | { type: 'goesToMatch'; value: boolean }
-  /** M5: units of an item type (balance items.json) in the protagonist's group stock. */
-  | { type: 'item'; itemType: string; min?: number; max?: number }
+  /** M5: units of an item type (balance items.json) in the protagonist's group stock. `storage`: only the ones kept there. */
+  | { type: 'item'; itemType: string; storage?: ItemStorage; min?: number; max?: number }
   /** M5: the protagonist has an active DASPO (true) / has none (false). reporting: with (true) / without (false) the duty to report. */
   | { type: 'daspo'; value: boolean; reporting?: boolean }
   /**
@@ -217,6 +222,14 @@ export type Condition =
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /**
+   * M8: the place of the protagonist's group, every field given must hold. With one, texts can use {rent} and {owed}.
+   *   value        it has one (true) / none;
+   *   levels       it is one of these;  owed: it has rent to pay (true) / none;  movedWithin: days since it changed
+   *   offer        there is a better place to take: kept in the scope for {newPlace} {newRent} {newCost} and the effect
+   *                hqMove. In a choice's `requires`: that place can still be taken.
+   */
+  | { type: 'hq'; value?: boolean; levels?: HqLevel[]; owed?: boolean; movedWithin?: number; offer?: HqOffer }
+  /**
    * M8: the weather (sim/weather). A text that says what the weather is like needs it.
    *   match  today's match, where and when it is played, before and after it
    *   next   next match (today's before kick-off) as forecast today; false while there is no forecast
@@ -282,7 +295,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     z.object({ type: z.literal('injured'), value: z.boolean() }),
     z.object({ type: z.literal('activityToday'), activity: z.enum(['match', 'hub', 'clash']) }),
     z.object({ type: z.literal('goesToMatch'), value: z.boolean() }),
-    z.object({ type: z.literal('item'), itemType: idSchema, ...range }),
+    z.object({ type: z.literal('item'), itemType: idSchema, storage: z.enum(ITEM_STORAGES).optional(), ...range }),
     z.object({ type: z.literal('daspo'), value: z.boolean(), reporting: z.boolean().optional() }),
     z.object({
       type: z.literal('rivalry'),
@@ -325,6 +338,14 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('judges'), value: z.boolean() }),
     z.object({ type: z.literal('pezza'), state: z.enum(['held', 'lost', 'captured']) }),
+    z.object({
+      type: z.literal('hq'),
+      value: z.boolean().optional(),
+      levels: z.array(z.enum(HQ_LEVELS)).min(1).optional(),
+      owed: z.boolean().optional(),
+      movedWithin: z.number().int().min(0).optional(),
+      offer: z.enum(HQ_OFFERS).optional(),
+    }),
     z.object({
       type: z.literal('weather'),
       at: z.enum(WEATHER_PLACES),
@@ -387,7 +408,8 @@ export type Effect =
   | { type: 'ideology'; shift?: number; intensity?: number }
   /**
    * M5: material of the protagonist's group (balance items.json types). delta > 0 adds to
-   * `storage` (default: hq if the group has one, else home); delta < 0 removes from any storage.
+   * `storage` (default: hq if the group has one, else home); delta < 0 removes
+   * from `storage` (default: any).
    */
   | { type: 'item'; itemType: string; delta: number; storage?: ItemStorage }
   /**
@@ -422,6 +444,8 @@ export type Effect =
   | { type: 'curvaVote'; vote: 'yes' | 'no' | 'abstain' }
   /** M7: his answer to a group that asks to merge with ours (sim/curva/lifecycle.ts). */
   | { type: 'curvaMerge'; accept: boolean }
+  /** M8: the protagonist's group moves to the place of the condition hq `offer`, if it still can (sim/group/hqMoves.ts). */
+  | { type: 'hqMove' }
   /** M7: relation of the followed club with the protagonist's group. */
   | { type: 'clubRelation'; delta: number }
   /** M7: pressure of the campaign of the protagonist's group. Nothing without one. */
@@ -578,6 +602,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({ type: z.literal('curvaPeople'), delta: z.number().int() }),
     z.object({ type: z.literal('curvaVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
     z.object({ type: z.literal('curvaMerge'), accept: z.boolean() }),
+    z.object({ type: z.literal('hqMove') }),
     z.object({ type: z.literal('clubRelation'), delta: z.number() }),
     z.object({ type: z.literal('clubPressure'), delta: z.number() }),
     z.object({ type: z.literal('clubAgreement'), op: z.enum(['grant', 'withdraw']), kind: z.enum(REQUEST_KINDS).optional() }),

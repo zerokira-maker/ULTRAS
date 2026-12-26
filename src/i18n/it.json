@@ -219,7 +219,7 @@
       },
       "pezzaLost": {
         "title": "La pezza è andata persa",
-        "body": "Nello scontro con {opponent} la pezza di {group} è finita nelle mani di {holder}. Il Rispetto del gruppo cala e in sede il clima è pesante."
+        "body": "Nello scontro con {opponent} la pezza di {group} è finita nelle mani di {holder}. Il Rispetto del gruppo cala e nel gruppo il clima è pesante."
       },
       "pezzaTaken": {
         "title": "La loro pezza è nostra",
@@ -401,7 +401,7 @@
         },
         "failed": {
           "title": "Coreografia fallita",
-          "body": "La coreografia «{choreography}» non è andata: il lavoro di giorni è finito male e in sede il morale è basso."
+          "body": "La coreografia «{choreography}» non è andata: il lavoro di giorni è finito male e nel gruppo il morale è basso."
         }
       },
       "leaderChoreography": {
@@ -517,6 +517,7 @@
       "unknownItem": "Materiale non trovato.",
       "invalidQuantity": "Quantità non valida.",
       "noHq": "Il gruppo non ha una sede.",
+      "hqFull": "In sede non c'è posto per tutto.",
       "sameStorage": "Il materiale è già lì.",
       "tooMany": "Non ce n'è abbastanza.",
       "searchAtTheDoor": "La polizia è alla porta: da casa non esce più niente."
@@ -732,6 +733,13 @@
       "suspectOpen": "C'è già un nome sul tavolo: prima bisogna decidere su quello.",
       "checkPause": "L'ultima verifica è troppo recente: un'altra adesso farebbe solo danni.",
       "feeding": "State già controllando quello che arriva a una persona: una verifica adesso manderebbe tutto all'aria."
+    },
+    "hq": {
+      "notMember": "Non fai parte di un gruppo.",
+      "role": "Della sede si occupano il capo e il responsabile sede.",
+      "same": "È già il posto del gruppo.",
+      "noMoney": "In cassa non ci sono abbastanza soldi.",
+      "refused": "Il capo ha appena detto di no: riprova più avanti."
     }
   },
   "common": {
@@ -1032,15 +1040,9 @@
     }
   },
   "inventory": {
-    "title": "Inventario",
+    "title": "Sede e inventario",
     "noGroup": "Non frequenti nessun gruppo: non c'è un magazzino.",
-    "hq": "Sede: {level}",
-    "noHq": "Nessuna sede: il materiale sta a casa dei membri.",
-    "hqLevel": {
-      "garage": "garage",
-      "small": "locale piccolo",
-      "full": "sede completa"
-    },
+    "stock": "Materiale",
     "totals": "Materiale lecito: {legal} · illegale: {illegal}",
     "searchInfo": "Attenzione del gruppo {heat}/100: le perquisizioni possono arrivare oltre {threshold}.",
     "lastSearch": "ultima perquisizione {date, il_day}",
@@ -1079,7 +1081,7 @@
     "label": "Navigazione",
     "trips": "Trasferte",
     "economy": "Economia",
-    "inventory": "Inventario",
+    "inventory": "Sede",
     "justice": "Questura",
     "home": "Home",
     "inbox": "Inbox",
@@ -2320,7 +2322,7 @@
         "title": "Telo pronto",
         "body": {
           "v1": "Il telo è finito la sera prima della gara: lettere dritte, colori puliti. {supervisor} lo ripiega con cura.",
-          "v2": "La scritta è leggibile anche da lontano. Qualcuno in sede dice che è venuta meglio del bozzetto."
+          "v2": "La scritta è leggibile anche da lontano. Qualcuno del gruppo dice che è venuta meglio del bozzetto."
         }
       },
       "failure": {
@@ -2495,7 +2497,7 @@
         "title": "Raccolta consegnata",
         "body": {
           "v1": "Una cinquantina di scatti buoni, tre eccezionali. {supervisor} ne sceglie una dozzina per l'archivio.",
-          "v2": "Le foto restituiscono il clima della giornata. Qualcuno in sede ne chiede copie."
+          "v2": "Le foto restituiscono il clima della giornata. Qualcuno del gruppo ne chiede copie."
         }
       },
       "failure": {
@@ -2519,7 +2521,7 @@
       "success": {
         "title": "Video riuscito",
         "body": {
-          "v1": "Alla proiezione in sede la stanza resta zitta per un minuto, poi parte l'applauso.",
+          "v1": "Alla proiezione la stanza resta zitta per un minuto, poi parte l'applauso.",
           "v2": "Un video semplice e ben fatto: il gruppo lo guarda due volte."
         }
       },
@@ -2527,7 +2529,7 @@
         "title": "Video sbagliato",
         "body": {
           "v1": "Il montaggio ha tempi sbagliati e un paio di inquadrature che nessuno vuole vedere. {supervisor} chiede di rifarlo.",
-          "v2": "Il file non si apre sul proiettore della sede. Ci vorrà un'altra serata."
+          "v2": "Il file non si apre sul proiettore. Ci vorrà un'altra serata."
         }
       }
     },
@@ -2544,14 +2546,14 @@
       "success": {
         "title": "Adesivi distribuiti",
         "body": {
-          "v1": "In una settimana gli adesivi sono dappertutto. In sede qualcuno ne trova uno anche sulla propria macchina.",
+          "v1": "In una settimana gli adesivi sono dappertutto. Uno del gruppo ne trova uno anche sulla propria macchina.",
           "v2": "Il quartiere ha preso il segno del gruppo senza che nessuno protestasse."
         }
       },
       "failure": {
         "title": "Richiamo dei vigili",
         "body": {
-          "v1": "Un vigile ti ha fermato per una domanda di troppo. Gli adesivi sono finiti in tasca, i guai in sede.",
+          "v1": "Un vigile ti ha fermato per una domanda di troppo. Gli adesivi sono finiti in tasca, i guai al gruppo.",
           "v2": "Un negoziante si è lamentato con la polizia locale. {supervisor} deve scusarsi al posto tuo."
         }
       }
@@ -2745,7 +2747,7 @@
         "title": "Piano approvato",
         "body": {
           "v1": "Il programma passa senza grandi modifiche e ognuno sa cosa deve fare.",
-          "v2": "{supervisor} legge tutto, corregge due date e lo appende in sede."
+          "v2": "{supervisor} legge tutto, corregge due date e lo gira a tutti."
         }
       },
       "failure": {
@@ -3160,7 +3162,7 @@
       "outcome": {
         "refuse": {
           "title": "Risposta negativa",
-          "body": "L'altra parte prende atto. In sede c'è chi pensa che si potesse dire di sì, chi che sia stato giusto."
+          "body": "L'altra parte prende atto. Nel gruppo c'è chi pensa che si potesse dire di sì, chi che sia stato giusto."
         },
         "leader": {
           "title": "Se ne occupa il capo",
@@ -3241,7 +3243,7 @@
       },
       "choice": {
         "discard": "Buttalo, senza discutere",
-        "keepSome": "Tieni una parte per la sede",
+        "keepSome": "Tieni una parte per il gruppo",
         "keepAll": "Tieni tutto: potrà servire"
       },
       "outcome": {
@@ -3255,15 +3257,15 @@
         },
         "keepAll": {
           "title": "Tutto in inventario",
-          "body": "Tutto il materiale finisce in sede. Più impatto in futuro, più rischio a ogni controllo. In gruppo qualcuno non è d'accordo."
+          "body": "Tutto il materiale resta al gruppo. Più impatto in futuro, più rischio a ogni controllo. In gruppo qualcuno non è d'accordo."
         }
       }
     },
     "cl-pezza-lost": {
       "title": "La pezza non è più nostra",
       "body": {
-        "v1": "In sede nessuno parla. {leader} sta in piedi davanti alla parete dove stava appesa la pezza di {group}: ora ci sono quattro chiodi e un rettangolo più chiaro. {leader} aspetta che qualcuno dica qualcosa.",
-        "v2": "Il giorno dopo la notizia è ovunque. Alla sede si cerca qualcuno da incolpare e qualcuno a cui chiedere cosa fare. {leader} ha convocato tutti, ma lo sguardo cade su chi c'era."
+        "v1": "Nessuno parla. {leader} ha in mano le aste della pezza di {group}, e la stoffa non c'è più. {leader} aspetta che qualcuno dica qualcosa.",
+        "v2": "Il giorno dopo la notizia è ovunque. Nel gruppo si cerca qualcuno da incolpare e qualcuno a cui chiedere cosa fare. {leader} ha convocato tutti, ma lo sguardo cade su chi c'era."
       },
       "choice": {
         "blame": "Prendi su di te una parte della colpa",
@@ -3315,7 +3317,7 @@
       "title": "Per la cassa legale",
       "body": {
         "v1": "Tra i fermati di stasera ci sono ragazzi che non hanno un avvocato. {leader} chiede un contributo alla cassa legale: nessuno è obbligato, ma un elenco si tiene a mente.",
-        "v2": "Il telefono della sede squilla da due ore: parenti, un avvocato d'ufficio, qualcuno dalla questura. La cassa legale è bassa e {leader} chiede una mano a chi può."
+        "v2": "I telefoni del gruppo squillano da due ore: parenti, un avvocato d'ufficio, qualcuno dalla questura. La cassa legale è bassa e {leader} chiede una mano a chi può."
       },
       "choice": {
         "give": "Versa la tua parte (30 €)",
@@ -3460,7 +3462,7 @@
     "lw-daspo-outside": {
       "title": "Fuori dai cancelli",
       "body": {
-        "v1": "È giorno di partita e per te vale il DASPO. Il tuo posto in curva è vuoto e alle due del pomeriggio ti sei già alzato tre volte per guardare l'orologio. La sede è aperta, e lo stadio a dieci minuti.",
+        "v1": "È giorno di partita e per te vale il DASPO. Il tuo posto in curva è vuoto e alle due del pomeriggio ti sei già alzato tre volte per guardare l'orologio. Lo stadio è a dieci minuti.",
         "v2": "Dal balcone senti già il rumore degli altoparlanti dello stadio. Hai il biglietto della tua squadra nel cassetto, inutile. Non si può entrare, ma nessuno ti impedisce di stare da qualche parte."
       },
       "choice": {
@@ -4328,7 +4330,7 @@
       "outcome": {
         "run": {
           "title": "La candidatura",
-          "body": "Dai la tua disponibilità. Da stasera ogni parola in sede ha un peso diverso: lo sai tu e lo sanno tutti."
+          "body": "Dai la tua disponibilità. Da stasera ogni parola davanti agli altri ha un peso diverso: lo sai tu e lo sanno tutti."
         },
         "wait": {
           "title": "Un'altra volta",
@@ -4425,7 +4427,7 @@
     "sp-ultimatum": {
       "title": "Con noi o con loro",
       "body": {
-        "v1": "{rebel} ti aspetta fuori dalla sede, da solo. «Abbiamo deciso: dopo la prossima partita ce ne andiamo e facciamo un gruppo nostro. Siamo in tanti e vogliamo te. Rispondimi entro la fine della settimana.»",
+        "v1": "{rebel} ti aspetta sotto casa e viene subito al punto. «Abbiamo deciso: dopo la prossima partita ce ne andiamo e facciamo un gruppo nostro. Siamo in tanti e vogliamo te. Rispondimi entro la fine della settimana.»",
         "v2": "Con voce ferma e senza girarci intorno, {rebel} ti dice che una parte del gruppo si sta preparando a uscire. Ti vuole con sé. «Qui non si decide più niente, lo sai anche tu.» Poco distante, {peer} finge di guardare altrove."
       },
       "choice": {
@@ -4436,7 +4438,7 @@
       "outcome": {
         "stay": {
           "title": "Una scelta di campo",
-          "body": "Ti guarda un momento. «Allora sappiamo come stanno le cose.» Se ne va senza stringerti la mano. Per qualche settimana, in sede, è come se si respirasse a metà."
+          "body": "Ti guarda un momento. «Allora sappiamo come stanno le cose.» Se ne va senza stringerti la mano. Per qualche settimana, alle riunioni, è come se si respirasse a metà."
         },
         "mediateOk": {
           "title": "Una settimana di telefonate",
@@ -4448,7 +4450,7 @@
         },
         "follow": {
           "title": "Un nuovo inizio",
-          "body": "Dopo la partita lasci la sede con loro. Nessuno ti ferma, nessuno ti saluta. Il vecchio gruppo ti sembra già molto lontano, e il nuovo molto piccolo."
+          "body": "Dopo la partita te ne vai con loro. Nessuno ti ferma, nessuno ti saluta. Il vecchio gruppo ti sembra già molto lontano, e il nuovo molto piccolo."
         }
       }
     },
@@ -5784,7 +5786,7 @@
         },
         "offer": {
           "title": "Ore da recuperare",
-          "body": "Il responsabile annuisce senza sorridere. Il weekend successivo sei al lavoro mentre la sede si prepara alla partita."
+          "body": "Il responsabile annuisce senza sorridere. Il weekend successivo sei al lavoro mentre il gruppo si prepara alla partita."
         }
       }
     },
@@ -5964,7 +5966,7 @@
         },
         "joke": {
           "title": "Si ride",
-          "body": "La battuta gira in sede per una settimana, e qualcuno la ripete come sua."
+          "body": "La battuta gira nel gruppo per una settimana, e qualcuno la ripete come sua."
         }
       }
     },
@@ -6265,7 +6267,7 @@
       "choice": {
         "banter": "Rispondi a tono, ridendo",
         "leave": "Finisci la birra ed esci",
-        "report": "Avvisa in sede che sono in giro"
+        "report": "Avvisa il gruppo che sono in giro"
       },
       "title": "Il tifoso dell'altra squadra",
       "body": {
@@ -6287,7 +6289,7 @@
         },
         "report": {
           "title": "Passata la voce",
-          "body": "In sede ti ringraziano, poi qualcuno esce a vedere. Tu ti fermi lì."
+          "body": "Ti ringraziano, poi qualcuno esce a vedere. Tu ti fermi lì."
         }
       }
     },
@@ -6380,7 +6382,7 @@
       "choice": {
         "reply": "Rispondi con una battuta",
         "ignore": "Non rispondere",
-        "share": "Gira lo screenshot in sede"
+        "share": "Gira lo screenshot al gruppo"
       },
       "title": "Sfottò sui social",
       "body": {
@@ -6401,8 +6403,8 @@
           "body": "Spegni il telefono e vai a letto. Alla mattina è già tutto passato."
         },
         "share": {
-          "title": "Passato in sede",
-          "body": "{mate} ride, qualcuno si arrabbia. Per qualche ora la sede ha un nemico comune."
+          "title": "Passato al gruppo",
+          "body": "{mate} ride, qualcuno si arrabbia. Per qualche ora il gruppo ha un nemico comune."
         }
       }
     },
@@ -6517,7 +6519,7 @@
       },
       "title": "Il giorno dopo",
       "body": {
-        "v1": "Il giorno dopo ti arriva un messaggio di {elder}: «Passa in sede. Dobbiamo parlare di ieri.»",
+        "v1": "Il giorno dopo ti arriva un messaggio di {elder}: «Stasera vediamoci. Dobbiamo parlare di ieri.»",
         "v2": "{elder} ti chiama a metà mattina. La voce non è arrabbiata, è peggio: è stanca."
       },
       "outcome": {
@@ -6535,7 +6537,7 @@
         },
         "avoid": {
           "title": "Silenzio",
-          "body": "Non ti presenti. In sede nessuno nomina quella sera, ma tutti sanno."
+          "body": "Non ti presenti. Nel gruppo nessuno nomina quella sera, ma tutti sanno."
         }
       }
     },
@@ -6692,7 +6694,7 @@
       },
       "title": "La promessa non mantenuta",
       "body": {
-        "v1": "{mate} ti ferma in sede: la scadenza è passata e le bandiere non ci sono. Non alza il tono, ma è più freddo di prima.",
+        "v1": "{mate} ti ferma dopo la riunione: la scadenza è passata e le bandiere non ci sono. Non alza il tono, ma è più freddo di prima.",
         "v2": "Il tempo è quasi scaduto e il materiale che avevi promesso non c'è. {mate} ti aspetta sulla porta."
       },
       "outcome": {
@@ -7025,7 +7027,7 @@
         },
         "explainBad": {
           "title": "Incontro andato male",
-          "body": "L’SLO si aspettava altro: l’incontro finisce in fretta e in sede se ne parla per giorni."
+          "body": "L’SLO si aspettava altro: l’incontro finisce in fretta e nel gruppo se ne parla per giorni."
         }
       }
     },
@@ -7908,7 +7910,7 @@
       "body": {
         "v1": "Contro {opponent, il} la curva resta chiusa. Nel gruppo {group} c'è chi vuole ritrovarsi fuori dai cancelli e cantare lo stesso, e chi dice che così ci si mette in vetrina per la questura. Decidi tu.",
         "v2": "«Se restiamo a casa, hanno vinto loro.» «Se andiamo, ci contano uno per uno.» La riunione del gruppo {group} gira in tondo da un'ora. La partita contro {opponent, il} si avvicina, e guardano tutti te.",
-        "v3": "Per la partita contro {opponent, il} i tamburi sono in sede, i gradoni chiusi. Il gruppo {group} aspetta una parola: appuntamento davanti allo stadio, oppure ognuno a casa sua."
+        "v3": "Per la partita contro {opponent, il} i tamburi restano fermi, i gradoni chiusi. Il gruppo {group} aspetta una parola: appuntamento davanti allo stadio, oppure ognuno a casa sua."
       },
       "choice": {
         "outside": "Si va fuori dai cancelli a cantare",
@@ -8420,11 +8422,11 @@
         },
         "accept": {
           "title": "D'accordo",
-          "body": "Cominci con cose che sanno già. Poi una che non sapevano. Il tuo fascicolo diventerà più leggero, e nessuno ti chiederà perché. In sede quella sera ti siedi al solito posto, e ti tengono da parte una birra come sempre."
+          "body": "Cominci con cose che sanno già. Poi una che non sapevano. Il tuo fascicolo diventerà più leggero, e nessuno ti chiederà perché. Quella sera, con gli altri, ti siedi al solito posto, e ti tengono da parte una birra come sempre."
         },
         "found": {
           "title": "Qualcuno ha capito",
-          "body": "Un'indiscrezione, un orario che non quadra, e il tuo nome comincia a girare a bassa voce. Quando entri in sede la conversazione cambia. Nessuno te lo ha ancora detto in faccia."
+          "body": "Un'indiscrezione, un orario che non quadra, e il tuo nome comincia a girare a bassa voce. Quando arrivi tu, la conversazione cambia. Nessuno te lo ha ancora detto in faccia."
         }
       }
     },
@@ -8523,7 +8525,7 @@
         },
         "later": {
           "title": "Un'altra volta",
-          "body": "I numeri restano in rubrica. Tra la sede e le partite, la settimana era già piena così."
+          "body": "I numeri restano in rubrica. Tra il gruppo e le partite, la settimana era già piena così."
         }
       }
     },
@@ -8618,7 +8620,7 @@
       "choice": {
         "go": "Partite (160 €)",
         "day": "Una giornata fuori porta (40 €)",
-        "decline": "Hai già preso un impegno in sede"
+        "decline": "Hai già preso un impegno con il gruppo"
       },
       "outcome": {
         "go": {
@@ -8784,7 +8786,7 @@
       },
       "choice": {
         "cover": "Compri teli di plastica per coprire tutto (10 €)",
-        "leave": "Lasciate in sede i teli più grandi",
+        "leave": "Lasciate a casa i teli più grandi",
         "trust": "Si porta tutto, come sempre"
       },
       "outcome": {
@@ -8798,7 +8800,7 @@
         },
         "leaveBad": {
           "title": "Due teli in meno",
-          "body": "«Allora la prossima volta restiamo a casa anche noi.» La battuta gira per la sede e ha già il tuo nome sopra."
+          "body": "«Allora la prossima volta restiamo a casa anche noi.» La battuta fa il giro del gruppo e ha già il tuo nome sopra."
         },
         "trust": {
           "title": "Come sempre",
@@ -8846,6 +8848,212 @@
       "body": {
         "v1": "Stasera si gioca, e domani si lavora. Tra orario e stagione qualcuno mancherà: chi può porti un amico.",
         "v2": "Partita serale d'inverno, in mezzo alla settimana: ai gradoni pieni non ci crede nessuno. Quelli che ci sono, si stringano al centro."
+      }
+    },
+    "hq-bigger-offer": {
+      "title": "Un posto più grande",
+      "body": {
+        "v1": "{manager} appoggia sul tavolo un mazzo di chiavi che non è il vostro. «Ho visto {newPlace}. Il proprietario sa chi siamo e gli va bene lo stesso. Sono {newRent} € al mese, {newCost} € per entrare.» Aspetta di vedere che faccia fai.",
+        "v2": "«Qui non ci stiamo più, e lo sai.» {manager} ha fatto due conti sul retro di una locandina: {newPlace}, {newRent} € al mese, {newCost} € da versare alla firma. In fondo al foglio c'è una riga sottolineata due volte: la cassa regge."
+      },
+      "choice": {
+        "take": "Firmate",
+        "wait": "Non adesso: i soldi restano in cassa"
+      },
+      "outcome": {
+        "wait": {
+          "title": "Tutto come prima",
+          "body": "{manager} piega il foglio e lo rimette in tasca. «Va bene. Quel posto però non ci aspetta.»"
+        }
+      }
+    },
+    "hq-cheaper-offer": {
+      "title": "I conti della sede",
+      "body": {
+        "v1": "{manager} ha girato il quaderno verso di te. L'affitto è di {rent} € al mese, le entrate non bastano e la cassa si svuota. «Così duriamo poco. Io dico: {newPlace}, prima che lo decida il proprietario.» In fondo alla pagina, il costo del cambio: {newCost} €.",
+        "v2": "Niente giri di parole, stavolta. «Con {rent} € al mese non ce la facciamo.» {manager} ha già in mente l'alternativa: {newPlace}. Sul foglio ha segnato anche il costo del cambio, {newCost} €. Il resto è orgoglio, e quello non paga l'affitto."
+      },
+      "choice": {
+        "move": "Fate come propone",
+        "resist": "Si resta: i soldi si trovano"
+      },
+      "outcome": {
+        "resist": {
+          "title": "Si resta",
+          "body": "Lo dici davanti a tutti e qualcuno applaude. {manager} no: chiude il quaderno e chiede solo chi andrà a parlare con il proprietario quando i soldi saranno finiti."
+        }
+      }
+    },
+    "hq-rent-late": {
+      "title": "L'affitto non è pagato",
+      "body": {
+        "v1": "Il proprietario ha chiamato due volte. Mancano {owed} € di affitto e {keeper} non ha voglia di inventare scuse. Sul tavolo gira una busta: per ora dentro c'è soprattutto aria.",
+        "v2": "{keeper} lo dice a riunione quasi finita, quando metà della gente ha già la giacca addosso: con l'affitto si è indietro di {owed} €. «Se va avanti così, le chiavi le ridiamo.» La giacca se la tolgono in pochi."
+      },
+      "choice": {
+        "pay": "Metti 50 € di tasca tua",
+        "collect": "Fai il giro della curva per una colletta",
+        "nothing": "Lasci passare la busta"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Cinquanta euro",
+          "body": "Infili i soldi nella busta senza dirlo a voce alta. {keeper} segna il nome lo stesso. Dopo di te si muove qualcun altro."
+        },
+        "collectOk": {
+          "title": "La busta si riempie",
+          "body": "Un gradone alla volta, spiegando a cosa serve e guardando in faccia chi risponde. A fine giro la busta non si chiude più, e {keeper} la conta due volte."
+        },
+        "collectBad": {
+          "title": "Monete",
+          "body": "Molti hanno già dato, molti dicono di aver già dato. Torni con qualche decina di euro e la sensazione di aver chiesto l'elemosina per una cosa che è di tutti."
+        },
+        "nothing": {
+          "title": "Il problema di qualcun altro",
+          "body": "La busta passa e tu la passi. {keeper} se ne accorge, come si accorge di tutti quelli che hanno fatto lo stesso."
+        }
+      }
+    },
+    "hq-neighbours": {
+      "title": "Quelli del piano di sopra",
+      "body": {
+        "v1": "Sotto la porta c'è un foglio scritto a mano: rumore fino alle due, sedie trascinate, un tamburo «alle undici di sera, con la gente che lavora». In calce ci sono sei firme e la promessa di chiamare i vigili. {warden} lo legge ad alta voce e nessuno ride quanto vorrebbe.",
+        "v2": "La signora del secondo piano ha fermato {warden} sulle scale. Non ce l'ha con il tifo, dice, ce l'ha con l'una di notte. La prossima volta parla con l'amministratore."
+      },
+      "choice": {
+        "talk": "Sali a parlarci",
+        "early": "Proponi di chiudere prima, per un po'",
+        "ignore": "Il foglio finisce nel cestino"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Un caffè",
+          "body": "Ti fanno entrare, ti offrono un caffè, ti raccontano di quando allo stadio ci andavano anche loro. Vi accordate sul tamburo e sulle sedie. {warden} stenta a crederci."
+        },
+        "talkBad": {
+          "title": "Porta socchiusa",
+          "body": "Parli con una catenella tesa davanti alla faccia. Ogni frase peggiora la precedente, e quando scendi le scale senti già comporre un numero."
+        },
+        "early": {
+          "title": "Luci spente a mezzanotte",
+          "body": "Si chiude prima, e non a tutti va giù. Di sopra se ne accorgono: il foglio successivo è un grazie, scritto dalla stessa mano."
+        },
+        "ignore": {
+          "title": "Arrivano i vigili",
+          "body": "Qualche sera dopo bussano in due, in divisa, con il blocchetto in mano. Se ne vanno presto, ma nella via lo hanno visto tutti."
+        }
+      }
+    },
+    "hq-break-in": {
+      "title": "La serratura è saltata",
+      "body": {
+        "v1": "La porta della sede è accostata e la serratura è per terra. Dentro hanno rovesciato gli scaffali: mancano tre bandiere. La cassetta del bar, vuota, l'hanno lasciata lì. {warden} raccoglie i pezzi e non dice quello che pensa.",
+        "v2": "{warden} chiama alle sette del mattino: nella notte sono entrati in sede. Non hanno toccato né il frigo né la radio. Hanno preso tre bandiere, e chi prende solo quello sapeva che cosa cercava."
+      },
+      "choice": {
+        "lock": "Una serratura nuova, subito, con i soldi della cassa",
+        "watch": "Qualcuno deve dormire lì: tu ci stai",
+        "search": "Chiedi in giro chi è stato"
+      },
+      "outcome": {
+        "lock": {
+          "title": "Tre mandate",
+          "body": "Il fabbro lavora in silenzio e lascia il conto sul tavolo: lo paga la cassa. La porta adesso chiude con tre mandate. Le bandiere non le riporta nessuno."
+        },
+        "watch": {
+          "title": "Una settimana sul divano",
+          "body": "Sette notti con la schiena storta e la luce accesa. Non si presenta nessuno. Ma quando il gruppo arriva, la mattina, ti trova lì."
+        },
+        "searchOk": {
+          "title": "Le bandiere tornano",
+          "body": "Un nome te lo fa il barista, un altro chi vende roba usata. Non serve alzare la voce: due giorni dopo, davanti alla porta, ci sono tre bandiere arrotolate."
+        },
+        "searchBad": {
+          "title": "Nessuno sa niente",
+          "body": "Tutti hanno sentito dire, nessuno ha visto. Dopo una settimana di domande l'unica cosa certa è che in giro lo sanno: vi sono entrati in casa."
+        }
+      }
+    },
+    "hq-leak": {
+      "title": "Acqua dal soffitto",
+      "body": {
+        "v1": "Piove, e piove anche dentro. In un angolo della sede il soffitto è diventato scuro e sotto, piegato con cura, c'è uno striscione di sezione. {mate} ha già i pantaloni bagnati fino al ginocchio.",
+        "v2": "{mate} manda una foto senza commento: una pozza in mezzo al pavimento della sede, e il bordo di uno striscione che ci pesca dentro. Fuori non accenna a smettere."
+      },
+      "choice": {
+        "move": "Vai a spostare tutto, adesso",
+        "repair": "Chiami qualcuno che ripari: paga la cassa",
+        "bucket": "Ci metti un secchio sotto"
+      },
+      "outcome": {
+        "moveOk": {
+          "title": "All'asciutto",
+          "body": "Due ore avanti e indietro, con i teli in spalla e la torcia in bocca. Alle undici è tutto all'asciutto. {mate} strizza la sciarpa e propone di non dirlo a nessuno, tanto non ci crederebbero."
+        },
+        "moveBad": {
+          "title": "Uno non si salva",
+          "body": "Tirate via quasi tutto. Lo striscione che stava sotto, quando lo aprite, ha perso il colore da un lato all'altro. {mate} lo ripiega lo stesso."
+        },
+        "repair": {
+          "title": "Centoventi euro",
+          "body": "L'operaio sale, guarda, scende, risale. Centoventi euro, ricevuta su richiesta. La macchia resta, l'acqua no."
+        },
+        "bucket": {
+          "title": "Il secchio era piccolo",
+          "body": "Al mattino il secchio trabocca e lo striscione è da buttare. Qualcuno chiede chi ha avuto l'idea, e qualcun altro glielo dice."
+        }
+      }
+    },
+    "hq-moving-day": {
+      "title": "Il giorno del trasloco",
+      "body": {
+        "v1": "Le chiavi sono in mano al gruppo e adesso c'è da portare dentro tutto: aste, teli, scaffali, il tavolo che non passa mai da nessuna porta. {mate} ha rimediato un furgone fino a sera e conta le braccia.",
+        "v2": "{mate} scrive a tutti la stessa cosa: domattina alle nove, guanti, niente scuse. Il posto è vuoto e sa di chiuso. Entro sera deve sembrare la vostra sede."
+      },
+      "choice": {
+        "carry": "Ci sei dall'inizio alla fine",
+        "hour": "Passi un'ora, poi devi andare",
+        "skip": "Hai altro da fare"
+      },
+      "outcome": {
+        "carry": {
+          "title": "L'ultimo viaggio",
+          "body": "Finite che è buio. Il tavolo è passato, smontato in quattro pezzi. {mate} appende una sciarpa al primo chiodo e per un momento nessuno ha niente da dire."
+        },
+        "hour": {
+          "title": "Un'ora è un'ora",
+          "body": "Porti dentro le aste e due scatoloni, poi guardi l'orologio. {mate} ti ringrazia: c'è chi non ha fatto neanche quello."
+        },
+        "skip": {
+          "title": "Mancavi",
+          "body": "Il giorno dopo le foto del trasloco girano sul telefono di tutti. Ci si diverte a contare chi c'era, e soprattutto chi no."
+        }
+      }
+    },
+    "hq-nowhere": {
+      "title": "E stasera dove ci si vede?",
+      "body": {
+        "v1": "Alle nove, per abitudine, qualcuno è passato davanti alla vecchia porta. Adesso siete in dodici su un marciapiede e {elder} guarda i lampioni: «Ho cominciato così, in mezzo alla strada. Non pensavo di doverci tornare.»",
+        "v2": "Senza un posto, la riunione è una fila di messaggi a cui nessuno risponde. {elder} chiama uno per uno: «Se non ci vediamo stasera, tra un mese non ci vediamo più. Dimmi tu dove.»"
+      },
+      "choice": {
+        "bar": "Al bar all'angolo: il primo giro lo offri tu",
+        "home": "A casa tua",
+        "leave": "Per stasera si torna a casa"
+      },
+      "outcome": {
+        "bar": {
+          "title": "Due tavoli uniti",
+          "body": "Il barista abbassa la televisione e unisce due tavoli. Si parla piano, perché intorno c'è gente, ma si parla. {elder} paga il secondo giro."
+        },
+        "home": {
+          "title": "In quindici in cucina",
+          "body": "Finiscono le sedie, poi i bicchieri. Si decide più in due ore di cucina che in un mese di riunioni. Qualcuno, sotto, ha rallentato per guardare le finestre accese."
+        },
+        "leave": {
+          "title": "Ognuno per sé",
+          "body": "Vi salutate senza un appuntamento. {elder} resta sul marciapiede ancora un po', come se dovesse arrivare qualcuno."
+        }
       }
     }
   },
@@ -9139,6 +9347,7 @@
       "factions": "Fazioni",
       "ideology": "Linea politica"
     },
+    "meetingRoom": "Sala riunioni",
     "financeTitle": "Cassa",
     "treasury": "Cassa del gruppo",
     "legalFund": "Cassa legale",
@@ -9183,6 +9392,7 @@
     "openMembers": "Membri",
     "openOrgChart": "Organigramma",
     "openCurva": "Curva",
+    "openHq": "Sede e inventario",
     "offersTitle": "Proposte",
     "offerClosed": "La proposta non è più valida.",
     "proposal": {
@@ -10899,18 +11109,18 @@
         "v2": "Pezza sottratta: il colpo che pesa {club, sul}"
       },
       "body": {
-        "v1": "Circolano online le immagini della pezza del {group} esposta da un altro gruppo. Nessuna conferma ufficiale dal gruppo; il silenzio in sede dice più di un comunicato.",
+        "v1": "Circolano online le immagini della pezza del {group} esposta da un altro gruppo. Nessuna conferma ufficiale dal gruppo; quel silenzio dice più di un comunicato.",
         "v2": "Per un gruppo storico è la ferita più profonda. La pezza del {group}, tolta nei giorni scorsi, ora è trofeo altrui. In curva si attende una risposta; il resto del tifo {club, del} osserva."
       }
     },
     "pezza-exhibit": {
       "title": {
         "v1": "La pezza storica di {group} in mostra",
-        "v2": "In sede, la pezza di {group} per la ricorrenza"
+        "v2": "In mostra la pezza di {group} per la ricorrenza"
       },
       "body": {
-        "v1": "Per la ricorrenza del gruppo, la pezza storica è stata esposta in sede ai soci e agli ospiti. Una cerimonia sobria, riferisce un testimone, con qualche vecchio tifoso emozionato.",
-        "v2": "Mostra di materiali storici in sede a {city}: foto, sciarpe e la pezza di {group}. Visitatori anche dal resto della curva {club, del}."
+        "v1": "Per la ricorrenza del gruppo, la pezza storica è stata esposta ai soci e agli ospiti. Una cerimonia sobria, riferisce un testimone, con qualche vecchio tifoso emozionato.",
+        "v2": "Mostra di materiali storici a {city}: foto, sciarpe e la pezza di {group}. Visitatori anche dal resto della curva {club, del}."
       }
     },
     "security-plan": {
@@ -11140,7 +11350,7 @@
       },
       "body": {
         "v1": "Il {group} ha organizzato una raccolta fondi per un reparto pediatrico locale. In pochi giorni sono stati raccolti centinaia di euro.",
-        "v2": "Un banchetto fuori dalla sede, una colletta tra i gradoni e un assegno consegnato in ospedale. Il {group} racconta così la propria solidarietà."
+        "v2": "Un banchetto in strada, una colletta tra i gradoni e un assegno consegnato in ospedale. Il {group} racconta così la propria solidarietà."
       }
     },
     "group-choreo": {
@@ -11853,7 +12063,7 @@
         "v2": "{group}, un altro anno in curva"
       },
       "body": {
-        "v1": "Il gruppo {group} ricorda la propria fondazione con una cena in sede e uno striscione esposto in curva alla prossima gara casalinga. Presenti anche ex membri.",
+        "v1": "Il gruppo {group} ricorda la propria fondazione con una cena e uno striscione esposto in curva alla prossima gara casalinga. Presenti anche ex membri.",
         "v2": "Tra foto d'epoca e testimonianze, {group} ripercorre la propria storia. La società ha inviato un messaggio di auguri; dalla curva, un applauso."
       }
     },
@@ -12119,7 +12329,7 @@
         "body": {
           "v1": "{club, il_cap} e {name} si separano. La società indica i risultati, ma nelle ultime settimane anche la contestazione del gruppo {group} aveva avuto il suo peso.",
           "v2": "La decisione era nell'aria. {name} paga la classifica e un ambiente diventato difficile, con il gruppo {group} in contestazione aperta.",
-          "v3": "Poche righe di comunicato e un ringraziamento di rito a {name}. Il gruppo {group} non commenta: fuori dalla sede, qualcuno ha già tolto lo striscione."
+          "v3": "Poche righe di comunicato e un ringraziamento di rito a {name}. Il gruppo {group} non commenta: fuori dallo stadio, qualcuno ha già tolto lo striscione."
         }
       },
       "president-gone": {
@@ -12459,6 +12669,48 @@
       "body": {
         "v1": "Trasferta fredda sul campo {opponent, del}. Chi ha viaggiato con {club, il} è rimasto fino alla fine, coperto fino agli occhi.",
         "v2": "Guanti, sciarpe e un settore ospiti che batte i piedi: così i tifosi {club, del} hanno seguito la gara con {opponent, il}."
+      }
+    },
+    "hq": {
+      "taken": {
+        "title": {
+          "v1": "Il gruppo {group} apre una sede",
+          "v2": "Una porta e un'insegna per il gruppo {group}"
+        },
+        "body": {
+          "v1": "Il gruppo {group} ha da oggi un posto suo: {place}, preso in affitto con i soldi della cassa. Fino a ieri ci si vedeva nei bar e nelle case.",
+          "v2": "Niente più riunioni in piedi: il gruppo {group} ha firmato per {place}. Chi abita nella via ha già visto passare le prime bandiere."
+        }
+      },
+      "changed": {
+        "title": {
+          "v1": "Il gruppo {group} cambia sede",
+          "v2": "Trasloco per il gruppo {group}"
+        },
+        "body": {
+          "v1": "Scatoloni, aste e teli: il gruppo {group} ha cambiato indirizzo. Ora è in affitto altrove: {place}.",
+          "v2": "Chi cercava il gruppo {group} alla vecchia porta l'ha trovata chiusa. Il gruppo si è spostato: adesso ha {place}."
+        }
+      },
+      "left": {
+        "title": {
+          "v1": "Il gruppo {group} lascia la sede",
+          "v2": "Chiavi riconsegnate: il gruppo {group} resta senza sede"
+        },
+        "body": {
+          "v1": "Il gruppo {group} ha rinunciato alla sua sede. Dalla curva dicono che è una questione di conti, e che le riunioni si faranno lo stesso.",
+          "v2": "Nessun litigio con il proprietario, solo un affitto che non conveniva più: il gruppo {group} ha riconsegnato le chiavi. Il materiale è tornato nelle case."
+        }
+      },
+      "evicted": {
+        "title": {
+          "v1": "Affitto non pagato: il gruppo {group} perde la sede",
+          "v2": "Sfrattato il gruppo {group}"
+        },
+        "body": {
+          "v1": "Affitto arretrato da troppo tempo, poi la serratura cambiata: il gruppo {group} non ha più una sede. In curva la notizia ha fatto il giro dei gradoni in una mattina.",
+          "v2": "Il proprietario aveva aspettato, poi ha smesso. Il gruppo {group} ha dovuto portare via tutto in poche ore, e chi passava ha visto le bandiere caricate in macchina."
+        }
       }
     }
   },
@@ -12847,7 +13099,7 @@
     },
     "anniversary-tarp": {
       "name": "Telone per l’anniversario",
-      "description": "Un telone con la data di fondazione e il simbolo del gruppo, preparato per settimane in sede."
+      "description": "Un telone con la data di fondazione e il simbolo del gruppo, preparato per settimane."
     },
     "giant-banner": {
       "name": "Striscione gigante",
@@ -13224,7 +13476,7 @@
       "tickets": {
         "title": "Niente sconti",
         "body": {
-          "v1": "{slo} porta la risposta: i prezzi restano quelli. La società parla di bilancio, in sede si parla d'altro.",
+          "v1": "{slo} porta la risposta: i prezzi restano quelli. La società parla di bilancio, nel gruppo si parla d'altro.",
           "v2": "La società non tocca il prezzo dei biglietti. {slo} dice di averci provato, e forse è vero."
         }
       },
@@ -13342,7 +13594,7 @@
           },
           "body": {
             "v1": "{name} se ne va. La società parla di motivi personali. Il gruppo {group} ha i suoi, e li ha scritti sugli striscioni per mesi.",
-            "v2": "Fine di una presidenza: {name} passa la mano. Nella sede del gruppo {group} si brinda, con un occhio a chi arriverà."
+            "v2": "Fine di una presidenza: {name} passa la mano. Nel gruppo {group} si brinda, con un occhio a chi arriverà."
           }
         }
       },
@@ -13428,8 +13680,8 @@
         "home": {
           "title": "Una partita guardata da lontano",
           "body": {
-            "v1": "La partita contro {opponent, il} il gruppo {group} l'ha vista in sede, o non l'ha vista. Qualcuno è rimasto male, e non per il risultato.",
-            "v2": "Curva vuota contro {opponent, il}, e fuori dai cancelli nessuno del gruppo {group}. La società ha apprezzato. In sede si è cantato poco."
+            "v1": "La partita contro {opponent, il} il gruppo {group} l'ha vista in televisione, o non l'ha vista. Qualcuno è rimasto male, e non per il risultato.",
+            "v2": "Curva vuota contro {opponent, il}, e fuori dai cancelli nessuno del gruppo {group}. La società ha apprezzato. Quella sera si è cantato poco."
           }
         }
       },
@@ -13877,7 +14129,7 @@
     "memberDismissed": {
       "title": "Archiviazione per {member}",
       "body": {
-        "v1": "Il fascicolo su {member} si chiude senza processo. In sede se ne parla cinque minuti, poi si torna alla prossima partita.",
+        "v1": "Il fascicolo su {member} si chiude senza processo. Nel gruppo se ne parla cinque minuti, poi si torna alla prossima partita.",
         "v2": "{member} non andrà a processo: archiviazione. «Dite che per un po' offro io», ha scritto a tutti."
       }
     },
@@ -13905,7 +14157,7 @@
     "memberConvicted": {
       "title": "Condanna per {member}",
       "body": {
-        "v1": "{member} prende {months} mesi di DASPO con obbligo di firma. In curva resta un posto vuoto, e in sede una persona in più nei giorni di partita.",
+        "v1": "{member} prende {months} mesi di DASPO con obbligo di firma. In curva resta un posto vuoto, e nei giorni di partita una persona in più ad aspettare notizie.",
         "v2": "Il giudice ha condannato {member}: {months} mesi lontano dallo stadio, con la firma a ogni partita. Dall'aula è uscito il gruppo intero, senza dire molto."
       }
     },
@@ -13984,7 +14236,7 @@
     },
     "truth": {
       "title": "{member} non c'entrava",
-      "body": "Si è saputo, come si sanno queste cose, tardi e per caso: {member} non ha mai detto una parola alla questura. L'avete {member_g, gender(m: cacciato; f: cacciata)} per niente. In sede, stasera, nessuno ha voglia di parlare."
+      "body": "Si è saputo, come si sanno queste cose, tardi e per caso: {member} non ha mai detto una parola alla questura. L'avete {member_g, gender(m: cacciato; f: cacciata)} per niente. Stasera nessuno ha voglia di parlare."
     },
     "informerFound": {
       "title": "{member} parlava con la questura",
@@ -14053,6 +14305,100 @@
       "lawyers": "Avvocati",
       "costs": "Fermi, arresti e multe",
       "search": "Perquisizioni"
+    }
+  },
+  "hqMsg": {
+    "taken": {
+      "title": "Il gruppo ha una sede",
+      "body": "Le chiavi sono vostre: {place}, {rent} € al mese. Per entrare sono usciti dalla cassa {cost} €, che non tornano indietro. Il materiale che era nelle case va sugli scaffali, per quanto ce ne sta.",
+      "bodySearch": "Le chiavi sono vostre: {place}, {rent} € al mese. Per entrare sono usciti dalla cassa {cost} €, che non tornano indietro. Il materiale per ora resta nelle case: con una perquisizione alla porta non si sposta niente."
+    },
+    "changed": {
+      "title": "Si cambia sede",
+      "body": "Consegnate le vecchie chiavi e prese le nuove: adesso il gruppo ha {place}, {rent} € al mese. Il cambio è costato {cost} €. Il materiale viene con voi.",
+      "bodyHome": "Consegnate le vecchie chiavi e prese le nuove: adesso il gruppo ha {place}, {rent} € al mese. Il cambio è costato {cost} €. Non ci sta tutto: quello che avanza va nelle case dei membri."
+    },
+    "left": {
+      "title": "Niente più sede",
+      "body": "Lasciate {old}. Il proprietario riprende le chiavi e il materiale torna nelle case dei membri, dove una perquisizione fa più danni. La cassa respira, le riunioni si faranno dove capita."
+    },
+    "refused": {
+      "title": "Il capo dice di no",
+      "body": {
+        "v1": "«E chi paga {place}, tra sei mesi?» {leader} ascolta tutto e alla fine dice di no. Per un po' è meglio non tornarci sopra.",
+        "v2": "{leader} guarda i conti, guarda te, guarda di nuovo i conti. La proposta era chiara, la risposta anche: no. Se ne riparla più avanti."
+      },
+      "bodySmaller": "Stringersi, adesso? {leader} non ne vuole sapere: {old} non si lascia. Per un po' è meglio non tornarci sopra."
+    },
+    "refusedNone": {
+      "title": "La sede resta",
+      "body": "Lasciare la sede? {leader} non ti fa neanche finire. «Un gruppo senza una porta da chiudere non è un gruppo.» Per un po' è meglio non tornarci sopra."
+    },
+    "late": {
+      "title": "Affitto non pagato",
+      "body": {
+        "v1": "Questo mese la cassa non è bastata: per la sede il gruppo deve ancora {owed} €. Il proprietario aspetta, ma non all'infinito: a {limit} € si riprende le chiavi. Il conto torna insieme al prossimo affitto.",
+        "v2": "Il proprietario ha avuto meno di quanto gli spettava, e lo ha fatto notare. Restano da pagare {owed} €. Quando saranno {limit} €, cambierà la serratura."
+      }
+    },
+    "evicted": {
+      "title": "Il gruppo perde la sede",
+      "body": {
+        "v1": "La serratura è stata cambiata. Con {owed} € di affitto non pagato il proprietario non ha voluto sentire altro: {old} non è più del gruppo. Il materiale finisce nelle case dei membri. In curva si è già saputo.",
+        "v2": "Vi hanno lasciato un'ora per portare via tutto. Con {owed} € di affitto arretrato il discorso è chiuso: avete perso {old}. Aste e teli vanno nelle case di chi ha posto, e in curva se ne parla."
+      }
+    }
+  },
+  "hqUi": {
+    "title": "La sede",
+    "today": "Il vostro posto",
+    "rent": "Affitto al mese",
+    "store": "Magazzino",
+    "used": "{used} pezzi su {capacity}",
+    "owed": "Affitto arretrato: {owed}. Si paga insieme al prossimo; quando arriva a {limit}, la sede è persa.",
+    "who": {
+      "leader": "Decidi tu. Chi prende un posto paga in anticipo alcuni mesi di affitto, che non tornano indietro.",
+      "manager": "Decide il capo: tu proponi, e lui risponde subito. Dopo un no, per qualche settimana non si insiste.",
+      "none": "Decide il capo del gruppo; il responsabile sede può proporre."
+    },
+    "current": "quello di adesso",
+    "take": "Prendi",
+    "move": "Passa qui",
+    "leave": "Lascia la sede",
+    "propose": "Proponi",
+    "capacity": "Magazzino per {units} pezzi",
+    "noCapacity": "Il materiale sta nelle case dei membri, più esposto alle perquisizioni",
+    "workshop": "laboratorio: coreografie pronte nel {percent}% di giorni in meno",
+    "meetingRoom": "sala riunioni: +{points} alla coesione",
+    "bar": "bar: {amount} al mese",
+    "rentLine": "Affitto: {amount} al mese",
+    "balance": "quote, tessere e bar, tolte le spese fisse: {amount} al mese in media",
+    "cost": "Per il cambio: {amount}",
+    "costOwed": "Per il cambio: {amount}, arretrati compresi",
+    "chance": "Il capo direbbe di sì",
+    "chances": {
+      "likely": "probabile",
+      "uncertain": "incerto",
+      "unlikely": "difficile"
+    },
+    "confirm": "Dalla cassa escono subito {cost}, che non tornano indietro. Poi {rent} al mese.",
+    "confirmNone": "Il gruppo resta senza un posto suo.",
+    "confirmOwed": "Prima si paga l'affitto arretrato: {cost}.",
+    "confirmHome": "Pezzi che non ci stanno e vanno a casa dei membri: {units}.",
+    "confirmProposal": "Lo proponi al capo: se dice di sì, si fa subito."
+  },
+  "hqPlace": {
+    "a": {
+      "none": "nessuna sede",
+      "garage": "un garage",
+      "small": "un locale piccolo",
+      "full": "una sede completa"
+    },
+    "the": {
+      "none": "la sede",
+      "garage": "il garage",
+      "small": "il locale",
+      "full": "la sede"
     }
   }
 }

@@ -7,6 +7,7 @@
       "repeatable": true,
       "cooldownDays": 40,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 1
@@ -138,6 +139,7 @@
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 1
@@ -261,6 +263,7 @@
       "repeatable": true,
       "cooldownDays": 50,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 1
@@ -538,6 +541,7 @@
         },
         {
           "id": "night",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "medium",
           "effects": [
             {
@@ -722,6 +726,7 @@
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 1,
@@ -934,6 +939,7 @@
       "choices": [
         {
           "id": "dinner",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "low",
           "effects": [
             {
@@ -1275,6 +1281,7 @@
       "repeatable": true,
       "cooldownDays": 150,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 1

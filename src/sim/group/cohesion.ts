@@ -5,7 +5,7 @@
  *   morale    = mean member morale
  *   factions  = 100 - group.factionTension
  *   ideology  = 100 - mean friction(member, group) * 100
- *   target    = sum(weight * term) / sum(weights)
+ *   target    = sum(weight * term) / sum(weights) + meeting room of the hq (balance hq.meetingRoom)
  *   cohesion += (target - cohesion) * inertia
  * The terms are stored in group.cohesionTerms for the UI. No RNG.
  */
@@ -62,7 +62,8 @@ export function cohesionTerms(world: World, data: GameData, group: Group): Cohes
   };
   const w = cfg.weights;
   const wSum = w.relations + w.results + w.morale + w.factions + w.ideology || 1;
-  const target =
+  const meetingRoom = data.balance.hq.meetingRoom[group.hq?.level ?? 'none'];
+  const mean =
     (w.relations * terms.relations +
       w.results * terms.results +
       w.morale * terms.morale +
@@ -75,7 +76,8 @@ export function cohesionTerms(world: World, data: GameData, group: Group): Cohes
     morale: round1(terms.morale),
     factions: round1(terms.factions),
     ideology: round1(terms.ideology),
-    target: round1(target),
+    meetingRoom,
+    target: round1(clamp(mean + meetingRoom, 0, 100)),
   };
 }
 

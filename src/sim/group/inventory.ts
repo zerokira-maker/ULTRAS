@@ -2,22 +2,26 @@
  * Group material stock (sez. 12, 18.5). The ONLY place that changes Group.inventory.
  *
  * Model (decided with the owner): the material lives in the group stock, kept in the hq
- * (group.hq) or, without one, at members' homes ('home': higher search risk). For every
+ * (group.hq, as much as fits: balance hq.capacity) or at members' homes ('home': higher
+ * search risk). For every
  * match the plan chooses what to bring (MatchdayPlan.carried, sim/support/carried.ts);
  * carried illegal items face the gate check, used ones are consumed.
  *
  * Stacks: one per (type, storage), id `${type}@${storage}`, kept sorted by id (stable
  * order = deterministic iteration). Stats come from balance items.json `types`.
  *
- *   addItems(data, group, type, qty, storage?)   stock up (loot, events, purchases)
+ *   addItems(data, group, type, qty, storage?)   stock up (loot, events, purchases); what does not fit goes home
  *   removeItems(group, itemId, qty)               consume / lose / confiscate; returns removed
  *   findItem(group, itemId), stockOf(group, type), itemsWithUse(data, group, use)
- *   moveItems(data, group, itemId, storage, qty)  hq <-> home (Sonnet: inventory screen)
+ *   moveItems(data, group, itemId, storage, qty)  hq <-> home
+ *   fitStock(data, group)                         after a change of place: the surplus goes home
+ *   moveIntoHq(data, group)                       first place: everything that fits
  *   handOverItems(data, from, into)               everything, kept where the other keeps its own
  *   defaultStorage(group)                         'hq' if the group has one
  */
 import type { GameData } from '@/data/loader';
 import type { ItemTypeDef, ItemUse } from '@/data/schemas/itemsBalance';
+import { capacityOf, placeOf } from './hq';
 import type { Group, Item, ItemStorage } from './types';
 
 export function itemTypeDef(data: GameData, type: string): ItemTypeDef | undefined {
@@ -28,6 +32,8 @@ export function itemId(type: string, storage: ItemStorage): string {
   return `${type}@${storage}`;
 }
 
+export const typeOfStack = (id: string): string => id.slice(0, id.lastIndexOf('@'));
+
 export function defaultStorage(group: Pick<Group, 'hq'>): ItemStorage {
   return group.hq ? 'hq' : 'home';
 }
@@ -36,10 +42,10 @@ export function findItem(group: Pick<Group, 'inventory'>, id: string): Item | un
   return group.inventory.find((i) => i.id === id);
 }
 
-/** Units of a type across storages. */
-export function stockOf(group: Pick<Group, 'inventory'>, type: string): number {
+/** Units of a type, in one storage or across them. */
+export function stockOf(group: Pick<Group, 'inventory'>, type: string, storage?: ItemStorage): number {
   let n = 0;
-  for (const i of group.inventory) if (i.type === type) n += i.quantity;
+  for (const i of group.inventory) if (i.type === type && (!storage || i.storage === storage)) n += i.quantity;
   return n;
 }
 
@@ -51,16 +57,19 @@ export function itemsWithUse(data: GameData, group: Pick<Group, 'inventory'>, us
   return group.inventory.filter((i) => i.quantity > 0 && hasUse(data, i.type, use));
 }
 
-/** Adds units (unknown types are ignored: content removed in a newer version). Returns the stack. */
-export function addItems(
-  data: GameData,
-  group: Pick<Group, 'inventory' | 'hq'>,
-  type: string,
-  quantity: number,
-  storage: ItemStorage = defaultStorage(group),
-): Item | null {
-  const def = itemTypeDef(data, type);
-  if (!def || quantity <= 0) return null;
+/** Units kept in the hq. */
+export function unitsInHq(group: Pick<Group, 'inventory'>): number {
+  let n = 0;
+  for (const i of group.inventory) if (i.storage === 'hq') n += i.quantity;
+  return n;
+}
+
+/** Units that still fit in the hq. */
+export const roomInHq = (data: GameData, group: Pick<Group, 'inventory' | 'hq'>): number =>
+  Math.max(0, capacityOf(data, placeOf(group)) - unitsInHq(group));
+
+function put(group: Pick<Group, 'inventory'>, type: string, def: ItemTypeDef, quantity: number, storage: ItemStorage): void {
+  if (quantity <= 0) return;
   const id = itemId(type, storage);
   let item = findItem(group, id);
   if (!item) {
@@ -77,8 +86,26 @@ export function addItems(
     group.inventory.push(item);
     group.inventory.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
-  item.quantity += Math.round(quantity);
-  return item;
+  item.quantity += quantity;
+}
+
+/**
+ * Adds units (unknown types are ignored: content removed in a newer version). In the hq only as many as
+ * fit, the others go home.
+ */
+export function addItems(
+  data: GameData,
+  group: Pick<Group, 'inventory' | 'hq'>,
+  type: string,
+  quantity: number,
+  storage: ItemStorage = defaultStorage(group),
+): void {
+  const def = itemTypeDef(data, type);
+  if (!def) return;
+  const units = Math.round(quantity);
+  const inside = storage === 'hq' ? Math.min(units, roomInHq(data, group)) : 0;
+  put(group, type, def, inside, 'hq');
+  put(group, type, def, units - inside, 'home');
 }
 
 /** Removes up to `quantity` units; empty stacks are dropped. Returns the units removed. */
@@ -91,7 +118,7 @@ export function removeItems(group: Pick<Group, 'inventory'>, id: string, quantit
   return n;
 }
 
-/** Moves units between hq and home. 'hq' requires group.hq. Returns the units moved. */
+/** Moves units between hq and home. Into the hq only as many as fit, none without one. Returns the units moved. */
 export function moveItems(
   data: GameData,
   group: Pick<Group, 'inventory' | 'hq'>,
@@ -100,9 +127,9 @@ export function moveItems(
   quantity: number,
 ): number {
   const item = findItem(group, id);
-  if (!item || item.storage === storage || (storage === 'hq' && !group.hq)) return 0;
+  if (!item || item.storage === storage) return 0;
   const type = item.type;
-  const n = removeItems(group, id, quantity);
+  const n = removeItems(group, id, storage === 'hq' ? Math.min(quantity, roomInHq(data, group)) : quantity);
   if (n > 0) addItems(data, group, type, n, storage);
   return n;
 }
@@ -112,14 +139,21 @@ export function handOverItems(data: GameData, from: Pick<Group, 'inventory'>, in
   for (const item of [...from.inventory]) addItems(data, into, item.type, removeItems(from, item.id, item.quantity));
 }
 
-/** Without an hq nothing can stay there: everything goes home (call when the hq is lost, M8). */
-export function relocateWithoutHq(data: GameData, group: Pick<Group, 'inventory' | 'hq'>): void {
-  if (group.hq) return;
-  for (const item of [...group.inventory]) {
-    if (item.storage !== 'hq') continue;
-    const n = removeItems(group, item.id, item.quantity);
-    addItems(data, group, item.type, n, 'home');
-  }
+/** The stacks of a storage, illegal ones first (they are safer in the hq) or last. */
+const stacksIn = (group: Pick<Group, 'inventory'>, storage: ItemStorage, illegalFirst: boolean): Item[] =>
+  [false, true].flatMap((legal) => group.inventory.filter((i) => i.storage === storage && i.illegal === (legal !== illegalFirst)));
+
+/** What does not fit any more goes home, legal material first. Without an hq nothing fits. Returns the units moved. */
+export function fitStock(data: GameData, group: Pick<Group, 'inventory' | 'hq'>): number {
+  const surplus = unitsInHq(group) - capacityOf(data, placeOf(group));
+  let left = surplus;
+  for (const item of stacksIn(group, 'hq', false)) if (left > 0) left -= moveItems(data, group, item.id, 'home', left);
+  return Math.max(0, surplus);
+}
+
+/** A group that had no place takes its material out of the homes, illegal first, as much as fits. */
+export function moveIntoHq(data: GameData, group: Pick<Group, 'inventory' | 'hq'>): void {
+  for (const item of stacksIn(group, 'home', true)) moveItems(data, group, item.id, 'hq', item.quantity);
 }
 
 /** Stock of a new group (balance items.startingInventory). */

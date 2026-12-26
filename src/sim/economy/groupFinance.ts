@@ -5,10 +5,12 @@
  *   breakdown(world, data, group, month)   pure: the lines of one month (UI projection and the real run)
  *   applyGroupFinance(world, data)         month end: applies the breakdown to treasury/legalFund
  *
- * The treasury never goes negative: expenses are capped by what is available (ledger.ts).
+ * The treasury never goes negative: expenses are capped by what is available (ledger.ts). The rent it could
+ * not pay stays in group.hq.owed and is asked for again (balance/hq.json; sim/group/hqSystem.ts acts on it).
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { round1 } from '@/sim/football/math';
 import { activeGroups } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { moveCash, moveLegalFund } from './ledger';
@@ -54,6 +56,13 @@ export function financeBreakdown(data: GameData, group: Group, month: number): F
   return out;
 }
 
+/** This month's rent and what was owed; what it cannot pay is owed again. */
+function payRent(world: World, data: GameData, group: Group, rent: number): void {
+  const due = round1(rent + (group.hq?.owed ?? 0));
+  const paid = -moveCash(world, data, group, 'rent', -due);
+  if (group.hq) group.hq.owed = round1(due - paid);
+}
+
 /** Applies one month of finance to every active detailed group; returns the breakdown per group id. */
 export function applyGroupFinance(world: World, data: GameData, month: number): Record<string, FinanceBreakdown> {
   const out: Record<string, FinanceBreakdown> = {};
@@ -62,7 +71,7 @@ export function applyGroupFinance(world: World, data: GameData, month: number): 
     moveCash(world, data, group, 'dues', b.dues);
     moveCash(world, data, group, 'bar', b.bar);
     moveCash(world, data, group, 'cards', b.cards);
-    moveCash(world, data, group, 'rent', -b.rent);
+    payRent(world, data, group, b.rent);
     moveCash(world, data, group, 'material', -b.material);
     moveLegalFund(world, data, group, 'dues', b.legalFund);
     out[group.id] = b;

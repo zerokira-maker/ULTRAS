@@ -13,7 +13,8 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ClubBalance, RequestKind } from '@/data/schemas/clubBalance';
 import { lot } from '@/sim/football/math';
-import { protagonistGroupId } from '@/sim/group/queries';
+import { workshopDays } from '@/sim/group/hq';
+import { activeGroup, protagonistGroupId } from '@/sim/group/queries';
 import { tellGroup } from './news';
 import { clubAffairs, nameOf, tellStory } from './state';
 import type { Agreement } from './types';
@@ -39,9 +40,13 @@ export const homeTicket = (world: World, data: GameData, price: number): number 
 export const awayTicket = (world: World, data: GameData, price: number): number =>
   ours(world, 'tickets') ? Math.round(price * data.balance.club.agreements.tickets.away) : price;
 
-/** Days needed to prepare a choreography. */
+/** Days our group needs to prepare a choreography, with its workshop. */
 export const prepDays = (world: World, data: GameData, days: number): number =>
-  ours(world, 'storage') ? Math.ceil(days * data.balance.club.agreements.storage.prepDays) : days;
+  workshopDays(
+    data,
+    activeGroup(world, protagonistGroupId(world)),
+    ours(world, 'storage') ? days * data.balance.club.agreements.storage.prepDays : days,
+  );
 
 export const materialCost = (world: World, data: GameData, cost: number): number =>
   ours(world, 'storage') ? cost * data.balance.club.agreements.storage.cost : cost;

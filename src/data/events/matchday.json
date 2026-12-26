@@ -1177,6 +1177,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "flag",
           "key": "mday.played",

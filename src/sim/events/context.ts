@@ -12,6 +12,7 @@ import type { ConditionStatKey } from '@/data/schemas/people';
 import { holdsOrImplies, memberLevel, primaryRole } from '@/sim/career/roles';
 import { clubDef, hasClub } from '@/sim/football/defs';
 import { clubState, findMatch } from '@/sim/football/state';
+import { hqParams } from '@/sim/group/hqEvents';
 import { bestContact, boardMemberIds, groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
@@ -238,6 +239,8 @@ export interface ParamOptions {
   groups?: ScopeGroups;
   /** People he has just met, bound to {woman} and {man}. */
   strangers?: ScopeStrangers;
+  /** Place offered to our group, bound to {newPlace}, {newRent} and {newCost}. */
+  place?: EffectScope['place'];
   /** Params the texts actually use: lets expensive ones ({opponent}, {friend}) be skipped. Omit = all. */
   needs?: readonly string[];
 }
@@ -245,7 +248,7 @@ export interface ParamOptions {
 /**
  * Standard params of every event/task text: {protagonist} {protagonistFirst} {club}
  * {city} {group} {leader} {opponent} {friend} (closest friendly fanbase), {otherGroup} {otherLeader}
- * {thirdGroup} (condition curvaGroup), {president} {coach} {slo} of the followed club, {partner} (first name) while he
+ * {thirdGroup} (condition curvaGroup), {rent} {owed} {newPlace} {newRent} {newCost} (condition hq), {president} {coach} {slo} of the followed club, {partner} (first name) while he
  * has one, {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
@@ -256,7 +259,7 @@ export function buildParams(
   actors: Record<string, string>,
   opts: ParamOptions = {},
 ): TextParams {
-  const { subject, opponent = 'auto', clubs, groups, strangers, needs } = opts;
+  const { subject, opponent = 'auto', clubs, groups, strangers, place, needs } = opts;
   const { world, data } = ctx;
   const p = getProtagonist(world);
   const club = clubDef(data, world.followedClubId);
@@ -277,6 +280,7 @@ export function buildParams(
     const leaderId = groupLeaderId(group);
     const leader = leaderId ? world.members[leaderId] : undefined;
     if (leader) Object.assign(params, personParams('leader', fullName(leader), leader.gender));
+    Object.assign(params, hqParams(data, group, place));
   }
   if (!needs || needs.includes('opponent')) {
     const opp = clubs?.opponent ?? resolveOpponent(world, data, opponent);

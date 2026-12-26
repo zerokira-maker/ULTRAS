@@ -32,6 +32,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "weekday",
           "days": [2, 3, 4]
@@ -94,6 +95,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "weekday",
           "days": [3, 4]
@@ -110,6 +112,7 @@
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "month",
           "months": [7, 8, 9]
@@ -146,6 +149,7 @@
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "month",
           "months": [7, 8, 1]
@@ -192,6 +196,7 @@
       "repeatable": true,
       "cooldownDays": 21,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "weekday",
           "days": [1]
@@ -249,6 +254,7 @@
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
+        { "type": "hq", "value": true },
         { "type": "weather", "at": "next", "is": ["cold"] }
       ]
     },
@@ -258,6 +264,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "month",
           "months": [6, 7]
@@ -270,6 +277,7 @@
       "repeatable": true,
       "cooldownDays": 30,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "weekday",
           "days": [2, 3]
@@ -287,6 +295,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "recentResult",
           "results": ["win"],
@@ -301,6 +310,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "recentResult",
           "results": ["loss"],
@@ -315,6 +325,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "recentResult",
           "results": ["draw"],
@@ -328,6 +339,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "stat",
           "key": "treasury",
@@ -395,6 +407,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "hq", "value": true },
         { "type": "weather", "at": "next", "is": ["heavyRain", "wind"] }
       ]
     },
@@ -404,6 +417,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "matchday",
           "value": true
@@ -421,6 +435,7 @@
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "recentResult",
           "results": ["draw", "win"],
@@ -452,6 +467,7 @@
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "month",
           "months": [5, 6, 9, 10]
@@ -481,6 +497,7 @@
       "repeatable": true,
       "cooldownDays": 21,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "matchday",
           "value": true,
@@ -540,6 +557,7 @@
       "repeatable": true,
       "cooldownDays": 10,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "flag",
           "key": "mday.played",
@@ -603,6 +621,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "flag",
           "key": "mday.played",
@@ -648,6 +667,7 @@
       "repeatable": true,
       "cooldownDays": 10,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "flag",
           "key": "mday.tension",
@@ -662,6 +682,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "flag",
           "key": "mday.sanctioned",
@@ -676,6 +697,7 @@
       "repeatable": true,
       "cooldownDays": 14,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "matchday",
           "value": false
@@ -725,6 +747,7 @@
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "matchday",
           "value": false
@@ -821,6 +844,7 @@
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "matchday",
           "value": true,

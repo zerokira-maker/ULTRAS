@@ -50,6 +50,7 @@ function close(ctx: SimContext, group: Group, into?: Group): void {
   const { world } = ctx;
   group.dissolvedOn = world.date;
   group.baseMembers = 0;
+  group.hq = null;
   for (const id of group.factionIds) delete world.factions[id];
   group.factionIds = [];
   ctx.bus.emit('group:dissolved', { groupId: group.id, ...(into && { mergedInto: into.id }) });

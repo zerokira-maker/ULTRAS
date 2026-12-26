@@ -5,6 +5,7 @@ import { round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { addItems, findItem, moveItems, removeItems, stockOf } from '@/sim/group/inventory';
 import { protagonistGroupId } from '@/sim/group/queries';
+import { newHq } from '@/sim/group/types';
 import { decayHeat, driftQuestore } from '@/sim/law/heat';
 import { arrestMember, assignDaspo, daspoMonths, expireDaspos } from '@/sim/law/justice';
 import { searchStorage } from '@/sim/law/search';
@@ -75,7 +76,7 @@ describe('law: heat, DASPO, arrests, searches (sez. 19)', () => {
   it('a search takes the illegal stock of the searched place only', () => {
     const ctx = testContext(real, 24);
     const g = ctx.world.groups[protagonistGroupId(ctx.world)!]!;
-    g.hq = { level: 'garage' };
+    g.hq = newHq('garage');
     addItems(real, g, 'flare', 4, 'home');
     addItems(real, g, 'smoke', 2, 'hq');
     const heat0 = g.stats.heat;
@@ -152,7 +153,7 @@ describe('inventory and carried material', () => {
     addItems(real, g, 'flare', 3);
     expect(findItem(g, 'flare@home')?.quantity).toBe(3);
     expect(moveItems(real, g, 'flare@home', 'hq', 2)).toBe(0);
-    g.hq = { level: 'small' };
+    g.hq = newHq('small');
     expect(moveItems(real, g, 'flare@home', 'hq', 2)).toBe(2);
     expect(findItem(g, 'flare@hq')?.quantity).toBe(2);
     expect(removeItems(g, 'flare@home', 5)).toBe(1);

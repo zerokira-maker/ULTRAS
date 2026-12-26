@@ -487,6 +487,7 @@
       "repeatable": true,
       "cooldownDays": 90,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 3
@@ -847,6 +848,7 @@
       "repeatable": true,
       "cooldownDays": 90,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "level",
           "min": 1

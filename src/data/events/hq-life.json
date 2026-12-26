@@ -1,0 +1,848 @@
+{
+  "events": [
+    {
+      "id": "hq-bigger-offer",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "important": true,
+      "leaderOnly": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "hq",
+          "value": true,
+          "offer": "bigger"
+        }
+      ],
+      "actors": {
+        "manager": {
+          "pick": "groupMember",
+          "roles": [
+            "hq-manager"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "take",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "hq",
+              "offer": "bigger"
+            }
+          ],
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "manager",
+              "delta": 4
+            },
+            {
+              "type": "hqMove"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "manager",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hq-bigger-offer.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "hq-cheaper-offer",
+      "phase": "morning",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "important": true,
+      "leaderOnly": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "hq",
+          "value": true,
+          "offer": "cheaper"
+        }
+      ],
+      "actors": {
+        "manager": {
+          "pick": "groupMember",
+          "roles": [
+            "hq-manager"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "move",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "hq",
+              "offer": "cheaper"
+            }
+          ],
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "manager",
+              "delta": 3
+            },
+            {
+              "type": "hqMove"
+            }
+          ]
+        },
+        {
+          "id": "resist",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "manager",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-cheaper-offer.outcome.resist"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "resist"
+    },
+    {
+      "id": "hq-rent-late",
+      "phase": "morning",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 25,
+      "important": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "hq",
+          "value": true,
+          "owed": true
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 50
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -50
+            },
+            {
+              "type": "treasury",
+              "delta": 50
+            },
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.hq-rent-late.outcome.pay"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 180
+                },
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-rent-late.outcome.collectOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "treasury",
+                  "delta": 40
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-rent-late.outcome.collectBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-rent-late.outcome.nothing"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "hq-neighbours",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "hq",
+          "value": true,
+          "levels": [
+            "small",
+            "full"
+          ]
+        }
+      ],
+      "actors": {
+        "warden": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "groupImage",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "warden",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-neighbours.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "warden",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-neighbours.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "warden",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-neighbours.outcome.early"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hq-neighbours.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "hq-break-in",
+      "phase": "morning",
+      "weight": 1,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "important": true,
+      "effects": [
+        {
+          "type": "item",
+          "itemType": "flag",
+          "delta": -3,
+          "storage": "hq"
+        }
+      ],
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "hq",
+          "value": true
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 90
+        },
+        {
+          "type": "item",
+          "itemType": "flag",
+          "storage": "hq",
+          "min": 4
+        }
+      ],
+      "actors": {
+        "warden": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "lock",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -90
+            },
+            {
+              "type": "relation",
+              "actor": "warden",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.hq-break-in.outcome.lock"
+            }
+          ]
+        },
+        {
+          "id": "watch",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "warden",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hq-break-in.outcome.watch"
+            }
+          ]
+        },
+        {
+          "id": "search",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "contacts",
+                "discretion"
+              ],
+              "difficulty": 13,
+              "success": [
+                {
+                  "type": "item",
+                  "itemType": "flag",
+                  "delta": 3,
+                  "storage": "hq"
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-break-in.outcome.searchOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "warden",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-break-in.outcome.searchBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "lock"
+    },
+    {
+      "id": "hq-leak",
+      "phase": "morning",
+      "weight": 6,
+      "repeatable": true,
+      "cooldownDays": 250,
+      "expiresInDays": 2,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "hq",
+          "value": true,
+          "levels": [
+            "garage",
+            "small"
+          ]
+        },
+        {
+          "type": "weather",
+          "at": "home",
+          "is": [
+            "rain"
+          ]
+        },
+        {
+          "type": "item",
+          "itemType": "section-banner",
+          "storage": "hq",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "move",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "reliability",
+                "physique"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-leak.outcome.moveOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "item",
+                  "itemType": "section-banner",
+                  "delta": -1,
+                  "storage": "hq"
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.hq-leak.outcome.moveBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "repair",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 120
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -120
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-leak.outcome.repair"
+            }
+          ]
+        },
+        {
+          "id": "bucket",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "item",
+              "itemType": "section-banner",
+              "delta": -1,
+              "storage": "hq"
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-leak.outcome.bucket"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "bucket"
+    },
+    {
+      "id": "hq-moving-day",
+      "phase": "morning",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "expiresInDays": 4,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "hq",
+          "value": true,
+          "movedWithin": 6
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "carry",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.hq-moving-day.outcome.carry"
+            }
+          ]
+        },
+        {
+          "id": "hour",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-moving-day.outcome.hour"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hq-moving-day.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "hq-nowhere",
+      "phase": "morning",
+      "forced": true,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "hq",
+          "value": false,
+          "movedWithin": 21
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "bar",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hq-nowhere.outcome.bar"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.hq-nowhere.outcome.home"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hq-nowhere.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    }
+  ]
+}

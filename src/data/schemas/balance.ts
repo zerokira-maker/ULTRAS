@@ -7,6 +7,7 @@ import { supportBalanceSchema } from './supportBalance';
 import { chronicleBalanceSchema } from './chronicleBalance';
 import { matchdayBalanceSchema } from './matchdayBalance';
 import { itemsBalanceSchema } from './itemsBalance';
+import { hqBalanceSchema } from './hqBalance';
 import { clashesBalanceSchema } from './clashesBalance';
 import { justiceBalanceSchema } from './justiceBalance';
 import { lawBalanceSchema } from './lawBalance';
@@ -79,7 +80,8 @@ export const economyBalanceSchema = z.object({
    *           + cardFee * size * cardShares[month]             (tesseramenti)
    *   expense = rent[hq] + materialPerMember * size           (affitto, materiale)
    * legalFundShare of the dues goes to the legal fund instead of the treasury. The
-   * treasury never goes below zero: unpaid expenses are simply not paid. cardShares:
+   * treasury never goes below zero: the rent not paid is owed (hqBalance.ts), the material is
+   * simply not bought. cardShares:
    * month (1-12) -> share of the yearly card fee collected at that month end.
    */
   group: z.object({
@@ -147,6 +149,7 @@ export const balanceSchema = z.object({
   chronicle: chronicleBalanceSchema,
   matchday: matchdayBalanceSchema,
   items: itemsBalanceSchema,
+  hq: hqBalanceSchema,
   clashes: clashesBalanceSchema,
   justice: justiceBalanceSchema,
   law: lawBalanceSchema,
@@ -168,6 +171,7 @@ export type { SupportBalance } from './supportBalance';
 export type { ChronicleBalance } from './chronicleBalance';
 export type { MatchdayBalance } from './matchdayBalance';
 export type { ItemsBalance } from './itemsBalance';
+export type { HqBalance } from './hqBalance';
 export type { ClashesBalance } from './clashesBalance';
 export type { JusticeBalance } from './justiceBalance';
 export type { LawBalance } from './lawBalance';

@@ -11,10 +11,11 @@ import { lot } from '@/sim/football/math';
 import type { Group } from '@/sim/group/types';
 import { groupSize } from './groupFinance';
 
-/** Cash left once the rent of the next months is set aside: who pays for a place does not lose it for a trip. */
+/** Cash left once the rent owed and that of the next months are set aside: who pays for a place does not lose it for a trip. */
 export function cashOverRent(data: GameData, group: Group): number {
   const { spending, group: cfg } = data.balance.economy;
-  return group.treasury - spending.reserve.rentMonths * cfg.rent[group.hq?.level ?? 'none'];
+  if (!group.hq) return group.treasury;
+  return group.treasury - group.hq.owed - spending.reserve.rentMonths * cfg.rent[group.hq.level];
 }
 
 /** Cash it can spend without touching the reserve; negative when it is already below. */

@@ -8,7 +8,7 @@ import { applyEffect } from '@/sim/events/effects';
 import { getDecision } from '@/sim/events/views';
 import { policeChance } from '@/sim/clashes/resolve';
 import { addItems, stockOf } from '@/sim/group/inventory';
-import type { Group } from '@/sim/group/types';
+import { newHq, type Group } from '@/sim/group/types';
 import { checkChance } from '@/sim/law/check';
 import { homeSearchChance, knockAtHome, weeklyHomeSearch } from '@/sim/law/homeSearch';
 import { informerMonth, informerWeight, leakFactor, leakOf, noteLeak, policeTip } from '@/sim/law/informer';
@@ -450,7 +450,7 @@ describe('searches', () => {
 
   it('nothing leaves his home while they are at the door', () => {
     const { ctx, group } = scene(justiceData(), ROLE.groupLeader);
-    group.hq ??= { level: 'garage' } as never;
+    group.hq ??= newHq('garage');
     stock(ctx, group, 'home');
     addItems(ctx.data, group, 'flare', 3, 'hq');
     const [home, hq] = (['home', 'hq'] as const).map((storage) => group.inventory.find((i) => i.type === 'flare' && i.storage === storage)!);

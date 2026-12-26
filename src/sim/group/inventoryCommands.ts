@@ -4,16 +4,17 @@
  *
  *   { type: 'moveItems', itemId, storage: 'hq' | 'home', quantity }   moves units between the hq and members' homes
  *   { type: 'discardItems', itemId, quantity }                         throws units away (no risk left behind)
- * Errors: error.inventory.{noGroup|forbidden|unknownItem|invalidQuantity|noHq|sameStorage|tooMany|searchAtTheDoor}
+ * Errors: error.inventory.{noGroup|forbidden|unknownItem|invalidQuantity|noHq|hqFull|sameStorage|tooMany|searchAtTheDoor}
  */
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
 import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
+import { followStock } from '@/sim/support/carried';
 import { protagonistLevel } from '@/sim/support/plan';
 import { plannerGroup } from '@/sim/support/planBase';
 import { searchAtTheDoor } from '@/sim/law/homeSearch';
-import { findItem, moveItems, removeItems } from './inventory';
+import { findItem, moveItems, removeItems, roomInHq } from './inventory';
 
 export const moveItemsSchema = z.object({
   type: z.literal('moveItems'),
@@ -43,7 +44,9 @@ export const INVENTORY_COMMAND_HANDLERS = {
     if (item.storage === 'home' && searchAtTheDoor(ctx.world)) return fail('searchAtTheDoor');
     if (cmd.storage === 'hq' && !group.hq) return fail('noHq');
     if (cmd.quantity > item.quantity) return fail('tooMany');
+    if (cmd.storage === 'hq' && cmd.quantity > roomInHq(ctx.data, group)) return fail('hqFull');
     moveItems(ctx.data, group, cmd.itemId, cmd.storage, cmd.quantity);
+    followStock(ctx.world, ctx.data, group);
     return { ok: true };
   },
   discardItems(ctx: SimContext, cmd: z.infer<typeof discardItemsSchema>): CommandResult {

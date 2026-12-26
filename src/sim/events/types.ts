@@ -5,6 +5,7 @@
 import type { GameDate } from '@/core/date';
 import type { TextParams } from '@/core/world';
 import type { Effect } from '@/data/schemas/events';
+import type { HqLevel } from '@/data/schemas/hqBalance';
 import type { PartnerPerson } from '@/sim/members/types';
 
 type ID = string;
@@ -37,6 +38,8 @@ export interface EffectScope {
   groups?: ScopeGroups;
   /** People behind {woman} and {man}, kept until the story ends. */
   strangers?: ScopeStrangers;
+  /** Place offered to our group (condition hq, `offer`): the one the texts name. */
+  place?: HqLevel | 'none';
   /** Source, for chained events and debugging. */
   eventId?: string;
   taskId?: string;

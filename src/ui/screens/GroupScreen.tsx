@@ -52,6 +52,12 @@ function Stats({ g }: { g: GroupDetailView }) {
                 <dd>{Math.round(g.cohesionTerms![k])}</dd>
               </div>
             ))}
+            {g.cohesionTerms.meetingRoom > 0 && (
+              <div>
+                <dt>{t('groupUi.meetingRoom')}</dt>
+                <dd>+{g.cohesionTerms.meetingRoom}</dd>
+              </div>
+            )}
           </dl>
         </>
       )}
@@ -230,6 +236,11 @@ function Body({ g }: { g: GroupDetailView }) {
           <FocusButton onPress={() => uiStore.getState().setScreen('curva')}>
             {t('groupUi.openCurva')}
           </FocusButton>
+          {g.ours && (
+            <FocusButton onPress={() => uiStore.getState().setScreen('inventory')}>
+              {t('groupUi.openHq')}
+            </FocusButton>
+          )}
         </div>
       </div>
 

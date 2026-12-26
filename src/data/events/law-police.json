@@ -157,6 +157,7 @@
       "choices": [
         {
           "id": "hub",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "low",
           "effects": [
             {
@@ -475,6 +476,7 @@
         }
       },
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "hasNextMatch",
           "withinDays": 4

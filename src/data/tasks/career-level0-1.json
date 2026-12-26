@@ -191,6 +191,7 @@
     },
     {
       "id": "paint-hub-sign",
+      "conditions": [{ "type": "hq", "value": true }],
       "minLevel": 0,
       "maxLevel": 0,
       "assigner": "contact",
@@ -391,6 +392,7 @@
       ],
       "dueBeforeMatch": 0,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "hasNextMatch",
           "withinDays": 5
@@ -534,6 +536,7 @@
         },
         {
           "id": "hub",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "low",
           "check": {
             "attributes": [
@@ -614,6 +617,7 @@
     },
     {
       "id": "welcome-newcomers",
+      "conditions": [{ "type": "hq", "value": true }],
       "minLevel": 1,
       "maxLevel": 1,
       "assigner": "supervisor",
@@ -1594,6 +1598,7 @@
       "approaches": [
         {
           "id": "hang",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "low",
           "check": {
             "attributes": [

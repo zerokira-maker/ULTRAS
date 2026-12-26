@@ -8,10 +8,11 @@
  *
  * Create groups ONLY with createGroup() (sim/group/create.ts): it fills every field.
  * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
- * Still to come (later phases): sections, hq functions (M8).
+ * M8: headquarters (sim/group/hq.ts). Still to come (later phases): sections.
  */
 import type { LedgerMonth, LedgerSeason } from '@/sim/economy/ledger';
 import type { GameDate } from '@/core/date';
+import type { HqLevel } from '@/data/schemas/hqBalance';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
 
@@ -27,9 +28,14 @@ export interface GroupStats {
   heat: number;
 }
 
+/** The place it rents. Change it only through sim/group/hqMoves.ts. */
 export interface Headquarters {
-  level: 'garage' | 'small' | 'full';
+  level: HqLevel;
+  /** Rent it could not pay (euro): asked for again with the next one, too much of it and the place is lost. */
+  owed: number;
 }
+
+export const newHq = (level: HqLevel): Headquarters => ({ level, owed: 0 });
 
 /**
  * A stack of material in the group stock (sez. 12, 18.5, 27). One stack per (type, storage):
@@ -84,6 +90,8 @@ export interface CohesionTerms {
   morale: number;
   factions: number;
   ideology: number;
+  /** Points the meeting room of the hq adds to the target. */
+  meetingRoom: number;
   target: number;
 }
 
@@ -107,6 +115,10 @@ export interface Group {
   roles: Record<string, ID[]>;
   stats: GroupStats;
   hq: Headquarters | null;
+  /** Last day it took, changed, gave up or lost its place in this career. */
+  hqChangedOn: GameDate | null;
+  /** Last day the leader said no to a place the protagonist proposed. */
+  hqRefusedOn: GameDate | null;
   /** Card holders without a Member record (decision A). Total size = memberIds.length + baseMembers. */
   baseMembers: number;
   /** Cassa del gruppo (euro, sez. 21). */

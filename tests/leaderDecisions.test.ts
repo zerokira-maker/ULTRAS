@@ -22,6 +22,8 @@ const LEADER_ONLY = [
   'curva-common-vote-support',
   'curva-common-vote-trip',
   'curva-merge-ask',
+  'hq-bigger-offer',
+  'hq-cheaper-offer',
   'tie-leader-break',
   'tie-leader-twin',
 ];

@@ -58,18 +58,20 @@ function planned(world: World, data: GameData, group: Group) {
 export function cashForecast(world: World, data: GameData, group: Group): ForecastMonth[] {
   const costs = planned(world, data, group);
   let cash = group.treasury;
+  let owed = group.hq?.owed ?? 0;
   const out: ForecastMonth[] = [];
   for (let i = 0; i < data.balance.economy.forecastMonths; i++) {
     const index = yearOf(world.date) * 12 + monthOf(world.date) - 1 + i;
     const number = (index % 12) + 1;
     const month = `${Math.floor(index / 12)}-${String(number).padStart(2, '0')}`;
     const lines: Lines<CashKind> = {};
-    /** As moveCash(): an expense takes at most what is there. */
-    const move = (kind: CashKind, amount: number): void => {
+    /** As moveCash(): an expense takes at most what is there. Returns what it moved. */
+    const move = (kind: CashKind, amount: number): number => {
       const applied = round1(Math.max(amount, -cash));
-      if (applied === 0) return;
+      if (applied === 0) return 0;
       cash = round1(cash + applied);
       lines[kind] = round1((lines[kind] ?? 0) + applied);
+      return applied;
     };
     for (const c of costs) if (c.date.startsWith(month)) move(c.kind, -c.cost(cash));
     // Month end, in the order of applyGroupFinance().
@@ -77,7 +79,8 @@ export function cashForecast(world: World, data: GameData, group: Group): Foreca
     move('dues', fixed.dues);
     move('bar', fixed.bar);
     move('cards', fixed.cards);
-    move('rent', -fixed.rent);
+    const due = fixed.rent + owed;
+    owed = round1(due + move('rent', -due));
     move('material', -fixed.material);
     out.push({ month, lines });
   }

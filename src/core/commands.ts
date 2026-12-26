@@ -21,6 +21,7 @@ import { GROUP_COMMAND_HANDLERS, GROUP_COMMAND_SCHEMAS } from '@/sim/group/comma
 import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/commands';
 import { FOOTBALL_COMMAND_HANDLERS, FOOTBALL_COMMAND_SCHEMAS } from '@/sim/football/live';
 import { SUPPORT_COMMAND_HANDLERS, SUPPORT_COMMAND_SCHEMAS } from '@/sim/support/commands';
+import { HQ_COMMAND_HANDLERS, HQ_COMMAND_SCHEMAS } from '@/sim/group/hqCommands';
 import { INVENTORY_COMMAND_HANDLERS, INVENTORY_COMMAND_SCHEMAS } from '@/sim/group/inventoryCommands';
 import { RIVALS_COMMAND_HANDLERS, RIVALS_COMMAND_SCHEMAS } from '@/sim/rivals/commands';
 import { CURVA_COMMAND_HANDLERS, CURVA_COMMAND_SCHEMAS } from '@/sim/curva/commands';
@@ -51,6 +52,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...FOOTBALL_COMMAND_SCHEMAS,
   ...SUPPORT_COMMAND_SCHEMAS,
   ...INVENTORY_COMMAND_SCHEMAS,
+  ...HQ_COMMAND_SCHEMAS,
   ...TRIPS_COMMAND_SCHEMAS,
   ...RIVALS_COMMAND_SCHEMAS,
   ...CURVA_COMMAND_SCHEMAS,
@@ -93,6 +95,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...FOOTBALL_COMMAND_HANDLERS,
   ...SUPPORT_COMMAND_HANDLERS,
   ...INVENTORY_COMMAND_HANDLERS,
+  ...HQ_COMMAND_HANDLERS,
   ...TRIPS_COMMAND_HANDLERS,
   ...RIVALS_COMMAND_HANDLERS,
   ...CURVA_COMMAND_HANDLERS,

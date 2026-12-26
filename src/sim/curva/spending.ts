@@ -8,6 +8,7 @@
  *
  * Cash and news only: nothing here moves the support index, respect or reputation.
  */
+import { diffDays } from '@/core/date';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
@@ -16,6 +17,7 @@ import { moveCash } from '@/sim/economy/ledger';
 import { cashOverRent, pickChoreography, wantsChoreography, type ChoreographyPick } from '@/sim/economy/spending';
 import { clubDef } from '@/sim/football/defs';
 import { round1 } from '@/sim/football/math';
+import { workshopDays } from '@/sim/group/hq';
 import type { Group } from '@/sim/group/types';
 import { pushNews } from '@/sim/media/news';
 import { defaultParticipants, defaultTransport, groupContribution, quote } from '@/sim/trips/plan';
@@ -56,12 +58,24 @@ function shownThisMonth(world: World, group: Group): boolean {
 /** Day end, after football: the match has been played. */
 export function npcChoreographies(ctx: SimContext): void {
   const { world, data } = ctx;
-  const match = homeSchedule(world).find((m) => m.date === world.date && m.result);
+  const schedule = homeSchedule(world);
+  const match = schedule.find((m) => m.date === world.date && m.result);
   if (!match || sectorClosed(world, match)) return;
+  // They start when the last home match is over.
+  const before = schedule.findLast((m) => m.date < match.date);
+  const horizon = data.balance.matchday.plan.horizonDays;
+  const days = before ? Math.min(horizon, diffDays(before.date, match.date)) : horizon;
   let best: (ChoreographyPick & { group: Group }) | null = null;
   for (const group of npcGroups(world)) {
     if (shownThisMonth(world, group) || !wantsChoreography(world, data, match.id, group)) continue;
-    const pick = pickChoreography(world, data, match.id, group);
+    const pick = pickChoreography(
+      world,
+      data,
+      match.id,
+      group,
+      (def) => def.cost,
+      (def) => workshopDays(data, group, def.prepDays) <= days,
+    );
     if (!pick) continue;
     moveCash(world, data, group, 'choreography', -pick.cost);
     if (!best || pick.cost > best.cost) best = { ...pick, group };

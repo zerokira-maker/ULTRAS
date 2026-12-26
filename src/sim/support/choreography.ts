@@ -3,7 +3,8 @@
  *
  * Odds (balance matchday.choreography), for a choreography def D and a match:
  *   staff      = min(1, expected present / D.people)
- *   readiness  = min(1, days since chosen / D.prepDays); prepDays and cost less with a storage agreement
+ *   readiness  = min(1, days since chosen / D.prepDays); prepDays are fewer with a workshop (hq)
+ *                and with a storage agreement, that lowers the cost too
  *   cost       = D.cost, or our share of it when the whole curva prepares it (sim/curva/common.ts)
  *   materials  = min(1, group treasury / cost)
  *   pBase      = clamp(baseSuccess + staffW (staff-1) + prepW (readiness-1) + matW (materials-1)

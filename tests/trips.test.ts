@@ -11,6 +11,7 @@ import { groupSize } from '@/sim/clashes/power';
 import { protagonistGroupId } from '@/sim/group/queries';
 import { stockOf } from '@/sim/group/inventory';
 import { getInventoryView } from '@/sim/group/inventoryViews';
+import { newHq } from '@/sim/group/types';
 import { getJusticeView } from '@/sim/law/views';
 import { getProtagonist } from '@/sim/members/people';
 import { pairKey } from '@/sim/members/relations';
@@ -408,7 +409,7 @@ describe('inventory commands and views', () => {
     const f = g.inventory.find((i) => i.type === 'flare' && i.storage === 'home')!;
     g.hq = null;
     expect(executeCommand(c2, { type: 'moveItems', itemId: f.id, storage: 'hq', quantity: 1 })).toEqual({ ok: false, errorKey: 'error.inventory.noHq' });
-    g.hq = { level: 'garage' };
+    g.hq = newHq('garage');
     expect(executeCommand(c2, { type: 'moveItems', itemId: f.id, storage: 'hq', quantity: 1 })).toEqual({ ok: true });
     const view = getInventoryView(c2.world, open);
     const hq = view.stacks.find((s) => s.type === 'flare' && s.storage === 'hq')!;
@@ -544,7 +545,7 @@ describe('trip texts exist', () => {
       ...['distanceShort', 'distanceLong', 'sea'].map((b) => `trips.block.${b}`),
       ...['banned', 'departed', 'tooFar', 'locked'].map((b) => `trips.locked.${b}`),
       ...['open', 'closed'].map((s) => `justice.status.${s}`),
-      ...['garage', 'small', 'full'].map((s) => `inventory.hqLevel.${s}`),
+      ...['garage', 'small', 'full'].map((s) => `groupUi.hq.${s}`),
       ...['banned', 'prescriptions', 'capped', 'departed', 'breakdown', 'delay', 'hospitality', 'returned'].flatMap((m) => [`trips.msg.${m}.title`, `trips.msg.${m}.body`]),
       'trips.msg.check.found.title',
       'trips.msg.check.clean.body',
@@ -552,7 +553,7 @@ describe('trip texts exist', () => {
       'inbox.career.missedMatch.body.daspo',
       ...['group', 'stance', 'loot'].map((s) => `inboxExt.clashFacts.${s}`),
       ...['notFound', 'notAway', 'forbidden', 'banned', 'transportUnavailable', 'tooMany', 'tooFew', 'tooFar'].map((e) => `error.trips.${e}`),
-      ...['noGroup', 'forbidden', 'unknownItem', 'noHq', 'sameStorage', 'tooMany'].map((e) => `error.inventory.${e}`),
+      ...['noGroup', 'forbidden', 'unknownItem', 'noHq', 'hqFull', 'sameStorage', 'tooMany'].map((e) => `error.inventory.${e}`),
     ];
     for (const k of keys) {
       expect(has(it_, k), `it ${k}`).toBe(true);

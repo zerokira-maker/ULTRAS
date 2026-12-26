@@ -429,6 +429,7 @@
       },
       "cooldownDays": 120,
       "conditions": [
+        { "type": "hq", "value": true },
         { "type": "month", "months": [10, 11, 12] },
         { "type": "weather", "at": "home", "is": ["cool"] }
       ],
@@ -680,6 +681,7 @@
         },
         {
           "id": "rehearse",
+          "requires": [{ "type": "hq", "value": true }],
           "riskHint": "medium",
           "check": {
             "attributes": [
@@ -1141,6 +1143,7 @@
     },
     {
       "id": "open-evening",
+      "conditions": [{ "type": "hq", "value": true }],
       "minLevel": 3,
       "maxLevel": 3,
       "roles": [

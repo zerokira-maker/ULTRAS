@@ -15,7 +15,7 @@ import { roleDef } from '@/sim/career/roles';
 import { deriveGroupIdeology } from '@/sim/ideology/group';
 import { generateNpcMember } from '@/sim/members/generate';
 import { createGroup } from './create';
-import type { Group } from './types';
+import { newHq, type Group } from './types';
 
 export function generateMinimalGroup(world: World, data: GameData, rng: Rng, clubId: string): Group {
   const club = clubDef(data, clubId);
@@ -28,7 +28,7 @@ export function generateMinimalGroup(world: World, data: GameData, rng: Rng, clu
     founded: historic?.founded ?? startYear - rng.int(cfg.foundedYearsAgo.min, cfg.foundedYearsAgo.max),
     colors: historic?.colors ?? [club.colors[0], club.colors[1]],
     stats: { ...cfg.stats },
-    hq: cfg.hasHq ? { level: 'small' } : null,
+    hq: cfg.hasHq ? newHq('small') : null,
     treasury: data.balance.economy.startingTreasury,
     legalFund: data.balance.economy.startingLegalFund,
   });

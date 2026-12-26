@@ -24,7 +24,7 @@ import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import type { Condition, CurvaGroupPick, Effect, EventChoice, EventDef, EventPhase } from '@/data/schemas/events';
+import type { Condition, CurvaGroupPick, Effect, EventChoice, EventDef, EventPhase, HqOffer } from '@/data/schemas/events';
 import { shutOutOf } from '@/sim/career/attendance';
 import { meetTwo } from '@/sim/career/partner';
 import { getProtagonist } from '@/sim/members/people';
@@ -32,10 +32,11 @@ import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
 import { sectorClosedToday } from '@/sim/club/sector';
 import { withCashNotice } from '@/sim/economy/cashNotice';
 import { pickCurvaGroups } from '@/sim/curva/picks';
+import { hqOffer } from '@/sim/group/hqEvents';
 import { protagonistLeads } from '@/sim/group/queries';
 import { closestFriend } from '@/sim/rivals/relations';
 import { findMatch } from '@/sim/football/state';
-import { bindActors, buildParams, matchOfEffect, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
+import { affiliatedGroup, bindActors, buildParams, matchOfEffect, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
 import type { EffectScope, PendingDecision, ScopeClubs } from './types';
@@ -57,6 +58,8 @@ interface EventMeta {
   clubs: ClubName[];
   /** Groups of our curva it is about: bound before the conditions are checked, first pick that finds one. */
   curvaPicks: CurvaGroupPick[];
+  /** Place it offers our group: bound before the conditions are checked. */
+  hqOffer: HqOffer | null;
   /** It happens in the stand of a match day: not when our sector is closed. */
   stand: boolean;
   /** Matches it offers him to go to (effect attendMatch): not when he could not get in. */
@@ -97,9 +100,11 @@ function index(data: GameData): EventIndex {
       const conditionClubs = new Set<ClubName>();
       const curvaPicks: CurvaGroupPick[] = [];
       const offers: EventMeta['offers'] = [];
+      let hqOffer: HqOffer | null = null;
       walkConditions(e.conditions, (c) => {
         if (c.type === 'recentResult') postMatch = true;
         if (c.type === 'curvaGroup') curvaPicks.push(c.pick);
+        if (c.type === 'hq') hqOffer ??= c.offer ?? null;
         if (c.type === 'rivalry') conditionClubs.add(c.with === 'friend' ? 'friend' : 'opponent');
       });
       const needs = paramsOfKeys(data.text, eventTextKeys(e));
@@ -114,6 +119,7 @@ function index(data: GameData): EventIndex {
         conditionClubs: [...conditionClubs],
         clubs: [...clubs],
         curvaPicks,
+        hqOffer,
         stand: happensInStand(e.conditions),
         offers,
       });
@@ -185,6 +191,8 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
   let groups = inherited?.groups ?? null;
   for (const pick of meta?.curvaPicks ?? []) groups ??= pickCurvaGroups(ctx.world, ctx.data, pick);
   if (groups) scope.groups = { ...groups };
+  const place = inherited?.place ?? (meta?.hqOffer ? hqOffer(ctx.world, ctx.data, affiliatedGroup(ctx.world), meta.hqOffer) : undefined);
+  if (place !== undefined) scope.place = place;
   if (!conditionsHold(ctx, def.conditions, scope)) return null;
   bindClubs(meta?.clubs ?? []);
   const needs = meta?.needs ?? [];
@@ -196,6 +204,7 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
     clubs,
     ...(groups && { groups }),
     ...(strangers && { strangers }),
+    ...(place !== undefined && { place }),
     needs: needs.filter((n) => !kept.some((name) => name === n)),
   });
   for (const name of kept) scope.params[name] = inherited!.params[name]!;
@@ -409,6 +418,12 @@ export function withdrawDecision(world: World, eventId: string): void {
       m.resolved = true;
       m.read = true;
     }
+}
+
+/** The place of his group has changed: what was offered before is out of date. */
+export function withdrawPlaceOffers(world: World, data: GameData): void {
+  for (const { eventId } of [...world.events.pending])
+    if (eventDef(data, eventId)?.conditions.some((c) => c.type === 'hq' && c.offer)) withdrawDecision(world, eventId);
 }
 
 /** The protagonist no longer leads his group: what its leader was asked is not his to answer any more. */

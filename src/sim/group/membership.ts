@@ -97,6 +97,7 @@ export function moveMemberToGroup(
 export function dissolveIfEmpty(ctx: SimContext, group: Group): boolean {
   if (group.dissolvedOn || group.memberIds.length > 0) return false;
   group.dissolvedOn = ctx.world.date;
+  group.hq = null;
   for (const id of group.factionIds) delete ctx.world.factions[id];
   group.factionIds = [];
   ctx.bus.emit('group:dissolved', { groupId: group.id });

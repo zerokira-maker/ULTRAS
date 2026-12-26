@@ -405,6 +405,7 @@
       "repeatable": true,
       "cooldownDays": 35,
       "conditions": [
+        { "type": "hq", "value": true },
         {
           "type": "flag",
           "key": "clash.today",

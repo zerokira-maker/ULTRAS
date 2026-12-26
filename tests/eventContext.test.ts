@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import i18next from 'i18next';
+import type { EventDef } from '@/data/schemas/events';
 import { addDays, diffDays } from '@/core/date';
 import { GameEngine } from '@/core/engine';
 import { personParams } from '@/core/text';
@@ -333,6 +334,15 @@ describe('shipped texts render without raw placeholders', () => {
       context: gender,
     };
   }
+  /** Params about the place of the group (sim/group/hqEvents.ts): only events that ask for one can use them. */
+  function placeParams(e: EventDef): TextParams {
+    const asked = e.conditions.flatMap((c) => (c.type === 'hq' ? [c] : []));
+    return {
+      ...(asked.some((c) => c.value) && { rent: 150 }),
+      ...(asked.some((c) => c.owed) && { owed: 90 }),
+      ...(asked.some((c) => c.offer) && { newPlace: '$t(hqPlace.a.small)', newRent: 150, newCost: 450 }),
+    };
+  }
   function withActors(base: TextParams, names: readonly string[], gender: 'm' | 'f'): TextParams {
     const p = { ...base };
     names.forEach((n, i) => Object.assign(p, personParams(n, `Attore${i} Prova`, gender)));
@@ -349,7 +359,7 @@ describe('shipped texts render without raw placeholders', () => {
     const std = Object.keys(standardParams('m'));
     const bad: string[] = [];
     for (const e of data.events) {
-      const allowed = new Set(Object.keys(withActors(standardParams('m'), Object.keys(e.actors), 'm')));
+      const allowed = new Set(Object.keys(withActors({ ...standardParams('m'), ...placeParams(e) }, Object.keys(e.actors), 'm')));
       for (const n of paramsOfKeys(data.text, eventTextKeys(e)))
         if (!allowed.has(n)) bad.push(`event ${e.id}: {${n}}`);
       // {partner} exists only while he is in a couple.
@@ -381,7 +391,7 @@ describe('shipped texts render without raw placeholders', () => {
     };
     for (const g of ['m', 'f'] as const) {
       for (const e of data.events) {
-        const params = withActors(standardParams(g), Object.keys(e.actors), g);
+        const params = withActors({ ...standardParams(g), ...placeParams(e) }, Object.keys(e.actors), g);
         for (const key of expand(eventTextKeys(e))) check(key, params);
       }
       for (const t of data.tasks) {

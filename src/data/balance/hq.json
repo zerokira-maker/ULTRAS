@@ -1,0 +1,18 @@
+{
+  "advanceMonths": 3,
+  "evictionMonths": 2,
+  "capacity": { "garage": 20, "small": 50, "full": 150 },
+  "workshop": { "none": 1, "garage": 0.9, "small": 0.8, "full": 0.65 },
+  "meetingRoom": { "none": 0, "garage": 0, "small": 2, "full": 5 },
+  "evicted": { "respect": -3, "cohesion": -5, "morale": -4, "leaderRespect": -4 },
+  "npc": { "day": 5, "restDays": 120, "keepMonths": 6, "worryMonths": 3, "spare": 1, "growChance": 0.1 },
+  "proposal": {
+    "slope": 3,
+    "sense": 0.9,
+    "relation": 0.5,
+    "skill": 0.5,
+    "restDays": 45,
+    "likely": 0.65,
+    "unlikely": 0.35
+  }
+}

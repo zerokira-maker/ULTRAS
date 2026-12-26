@@ -197,6 +197,7 @@ export function loadGameData(raw: RawGameData): GameData {
     chronicle: check('balance/chronicle.json', balanceShape.chronicle, raw.balance.chronicle, issues),
     matchday: check('balance/matchday.json', balanceShape.matchday, raw.balance.matchday, issues),
     items: check('balance/items.json', balanceShape.items, raw.balance.items, issues),
+    hq: check('balance/hq.json', balanceShape.hq, raw.balance.hq, issues),
     clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
     justice: check('balance/justice.json', balanceShape.justice, raw.balance.justice, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),

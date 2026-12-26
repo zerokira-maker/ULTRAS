@@ -12,6 +12,7 @@ import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { isEveningKickoff } from '@/sim/football/fixtures';
+import { hqCondition } from '@/sim/group/hqEvents';
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
@@ -117,7 +118,7 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return isInjured(p, world.date) === c.value;
     case 'item': {
       const g = affiliatedGroup(world);
-      return inRange(g ? stockOf(g, c.itemType) : 0, c.min, c.max);
+      return inRange(g ? stockOf(g, c.itemType, c.storage) : 0, c.min, c.max);
     }
     case 'daspo':
       if (hasActiveDaspo(p, world.date) !== c.value) return false;
@@ -148,6 +149,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     }
     case 'pezza':
       return affiliatedGroup(world)?.historicBanner.state === c.state;
+    case 'hq':
+      return hqCondition(world, data, affiliatedGroup(world), c, scope.place);
     case 'clubRelation':
     case 'clubAffairs':
     case 'sectorClosed':

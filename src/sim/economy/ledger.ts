@@ -73,7 +73,7 @@ const addTo = <K extends string>(lines: Lines<K>, kind: K, amount: number): void
   lines[kind] = round1((lines[kind] ?? 0) + amount);
 };
 
-/** What really moves: an expense takes at most what is there (nothing is owed, nothing is forgiven later). */
+/** What really moves: an expense takes at most what is there (who asks for the rest keeps the account: Group.hq.owed). */
 const movable = (there: number, delta: number): number =>
   round1(delta < 0 ? Math.max(delta, -Math.max(0, there)) : delta);
 

@@ -1,6 +1,6 @@
 /**
- * View model of the group stock screen (sez. 12, 18.5). Read-only.
- *   getInventoryView(world, data)   stacks by storage with their risk hints
+ * View model of the screen of the hq and the group stock (sez. 12, 18.5). Read-only.
+ *   getInventoryView(world, data)   the hq (hqViews.ts) and the stacks by storage with their risk hints
  * Labels: item.type.<type>, item.storage.<storage>.
  */
 import type { World } from '@/core/world';
@@ -8,7 +8,8 @@ import type { GameData } from '@/data/loader';
 import type { ItemUse } from '@/data/schemas/itemsBalance';
 import { protagonistLevel } from '@/sim/support/plan';
 import { plannerGroup } from '@/sim/support/planBase';
-import { itemTypeDef } from './inventory';
+import { getHqView, type HqView } from './hqViews';
+import { itemTypeDef, roomInHq } from './inventory';
 import type { ItemStorage } from './types';
 
 type Hint = 'low' | 'medium' | 'high';
@@ -28,8 +29,9 @@ export interface StackView {
 
 export interface InventoryView {
   hasGroup: boolean;
-  hasHq: boolean;
-  hqLevel: 'garage' | 'small' | 'full' | null;
+  hq: HqView | null;
+  /** Units that still fit in the hq. */
+  hqRoom: number;
   canManage: boolean;
   stacks: StackView[];
   legalUnits: number;
@@ -60,8 +62,8 @@ export function getInventoryView(world: World, data: GameData): InventoryView {
   });
   return {
     hasGroup: group !== null,
-    hasHq: group?.hq != null,
-    hqLevel: group?.hq?.level ?? null,
+    hq: group && getHqView(world, data, group),
+    hqRoom: group ? roomInHq(data, group) : 0,
     canManage: protagonistLevel({ world, data }) >= items.manageLevel,
     stacks,
     legalUnits: stacks.filter((s) => !s.illegal).reduce((a, s) => a + s.quantity, 0),

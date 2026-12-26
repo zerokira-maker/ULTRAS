@@ -5,11 +5,12 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { formatDate } from '../format';
 import { QueryView } from './football/common';
+import { HqPanel } from './group/HqPanel';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
 
-/** Group stock (sez. 12, 18.5): hq and home storage, move and throw away. */
+/** Place and stock of the group (sez. 12, 18.5): take or change the hq; hq and home storage, move and throw away. */
 export function InventoryScreen() {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -30,11 +31,9 @@ export function InventoryScreen() {
         {v && (
           <>
             {!v.hasGroup && <p className={styles.notice}>{t('inventory.noGroup')}</p>}
-            <p className={styles.dim}>
-              {v.hasHq && v.hqLevel ? t('inventory.hq', { level: t(`inventory.hqLevel.${v.hqLevel}`) }) : t('inventory.noHq')}
-              {' · '}
-              {t('inventory.totals', { legal: v.legalUnits, illegal: v.illegalUnits })}
-            </p>
+            {v.hq && <HqPanel hq={v.hq} />}
+            <h2>{t('inventory.stock')}</h2>
+            <p className={styles.dim}>{t('inventory.totals', { legal: v.legalUnits, illegal: v.illegalUnits })}</p>
             <p className={styles.dim}>
               {t('inventory.searchInfo', { heat: v.groupHeat, threshold: v.searchThreshold })}
               {v.lastSearch ? ` · ${t('inventory.lastSearch', { date: formatDate(v.lastSearch, language, false) })}` : ''}
@@ -66,7 +65,9 @@ export function InventoryScreen() {
                   <tbody>
                     {v.stacks.map((s) => {
                       const other = s.storage === 'hq' ? 'home' : 'hq';
-                      const canMove = v.canManage && !busy && (other === 'home' || v.hasHq);
+                      const canMove = v.canManage && !busy && (other === 'home' || v.hqRoom > 0);
+                      // Into the hq, only as many as fit.
+                      const all = other === 'home' ? s.quantity : Math.min(s.quantity, v.hqRoom);
                       return (
                         <tr key={s.itemId}>
                           <td className={gstyles.left}>
@@ -88,7 +89,7 @@ export function InventoryScreen() {
                             <FocusButton
                               disabled={!canMove}
                               aria-label={t('inventory.moveAll', { item: t(`item.type.${s.type}`), storage: t(`item.storage.${other}`) })}
-                              onPress={() => void run({ type: 'moveItems', itemId: s.itemId, storage: other, quantity: s.quantity })}
+                              onPress={() => void run({ type: 'moveItems', itemId: s.itemId, storage: other, quantity: all })}
                             >
                               {t('inventory.moveAllShort', { storage: t(`item.storage.${other}`) })}
                             </FocusButton>

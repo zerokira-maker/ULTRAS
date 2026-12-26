@@ -17,6 +17,7 @@ import { addDays, DAYS_PER_YEAR, year } from '@/core/date';
 import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { HQ_LEVELS, type HqLevel } from '@/data/schemas/hqBalance';
 import type { Ideology } from '@/data/schemas/people';
 import type { RoleDef } from '@/data/schemas/content';
 import { ROLE } from '@/data/schemas/content';
@@ -27,7 +28,7 @@ import { updateCohesion } from '@/sim/group/cohesion';
 import { createGroup } from '@/sim/group/create';
 import { recomputeFactions } from '@/sim/group/factions';
 import { groupMembers } from '@/sim/group/queries';
-import type { Group, Headquarters } from '@/sim/group/types';
+import { newHq, type Group } from '@/sim/group/types';
 import { deriveGroupIdeology } from '@/sim/ideology/group';
 import { positionAxis } from '@/sim/ideology/math';
 import { generateNpcMember } from '@/sim/members/generate';
@@ -70,7 +71,8 @@ function drawLean(data: GameData, rng: Rng): Lean {
   return { position, intensity };
 }
 
-const HQ_LEVELS: (Headquarters['level'] | null)[] = [null, 'garage', 'small', 'full'];
+/** In the order of the weights (balance group.generation.followed.hqWeights). */
+const PLACES: readonly (HqLevel | null)[] = [null, ...HQ_LEVELS];
 
 function usedNames(world: World, clubId: string): Set<string> {
   const out = new Set<string>();
@@ -214,7 +216,7 @@ function createDetailedGroup(
   const historic = spec.historicIndex === null ? undefined : data.world.groups.historic.filter((g) => g.clubId === clubId)[spec.historicIndex];
   const lean = drawLean(data, rng);
   const hqIndex = weighted(rng, spec.hegemon ? cfg.hqWeights.hegemon : cfg.hqWeights.other);
-  const level = HQ_LEVELS[hqIndex] ?? null;
+  const level = PLACES[hqIndex] ?? null;
   const stat = (r: Range): number => floatIn(rng, r);
   const group = createGroup(world, data, {
     clubId,
@@ -228,7 +230,7 @@ function createDetailedGroup(
       cohesion: stat(cfg.cohesion),
       heat: stat(cfg.heat),
     },
-    hq: level ? { level } : null,
+    hq: level && newHq(level),
     treasury: spec.hegemon ? data.balance.economy.startingTreasury : floatIn(rng, cfg.otherTreasury),
     legalFund: data.balance.economy.startingLegalFund,
     baseMembers: intIn(rng, spec.hegemon ? cfg.hegemonBaseMembers : cfg.otherBaseMembers),
