@@ -12,12 +12,12 @@
 ### 0.0 Dove siamo (ripartire da qui)
 - **Tutte le voci della prova del 2026-12-23 sono fatte e committate:** Blocco 0 e 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`), P5 (`5872795`), P10 (`0e0addd`). Solo **P13 (allenamento) è rimandata**: non proporla se David non la chiede.
 - **P14 (schermata partita) e P15 (ingrandimento con lo schermo), prova del 2026-12-24, sono fatte e committate** («Fit the match on one screen and scale the interface (P14, P15)»): vedi 0.8.
-- **Verifiche dell’ultimo blocco (M8, blocco 1):** in fondo a 0.13.
+- **Verifiche dell’ultimo blocco (M8, blocco 3):** in 0.13.
 - **Verifiche all’ultima chiusura (M7, blocco 9):** typecheck ok, `eslint src tests e2e` pulito, Vitest 1077/1077 (94 file), Playwright 57/57, i 25 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano identici. I test nuovi cadono tutti sul codice di prima.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
 - **Eventi allo stadio solo se ci vai: fatto e committato** (`b0ce301`, sez. 0.11), da provare.
-- **Prossimo passo:** M8, **blocco 3** (effetti del meteo): approvato, contratto in `prove.local/contratti/m8-blocco3.md`. Blocchi 1 (`a09de9e`) e 2 (`393b826`) committati, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 4** (bilancio): piano già approvato in 0.13, David lo avvia in una chat nuova; da dove parte è in fondo a 0.13. Blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) committati, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -41,6 +41,7 @@
 | M7, blocco 8 | «Vita privata» nella nuova partita e nel Profilo; incontro, crisi, nozze, processo raccontato a casa; scelte che decidono davvero se vai alla partita (`blocco8-*`) |
 | M8, blocco 1 | coreografia scelta dal nostro capo e notizie su quelle degli altri gruppi (`m8-blocco1-coreografia`); conto diviso di una coreografia comune (`m8-blocco1-divisa`) |
 | M8, blocco 2 | tempo e previsioni in Home, Piano partita, Trasferte e Partita; la cronaca dice lo stesso tempo (`m8-blocco2-previsioni`) |
+| M8, blocco 3 | Piano partita due giorni prima di una partita sotto la pioggia forte: effetti previsti e coreografie a rischio (`m8-blocco3-rischio`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -483,13 +484,13 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco typecheck, lint, suite, Playwright e tutti i salvataggi di prova; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocchi 1 (`a09de9e`) e 2 (`393b826`) **fatti e committati**, da provare; blocchi 3–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`) e 3 (`1b67bd8`) **fatti e committati**, da provare; blocchi 4–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
 | 1 | Gli altri gruppi spendono (**fatto**) | Pagano trasferte, coreografie e la loro quota di quelle comuni; le fusioni portano cifre normali | `economy`, `curva`, `trips`, `support/matchday` | 4 notizie, 2 messaggi |
 | 2 | Meteo vero, senza effetti (**fatto**) | Tempo e temperatura in Home, Piano partita, Trasferte e Partita; cronaca, eventi e notizie concordano | nuovo `sim/weather`, `balance/weather.json`, `football/chronicle.ts`, condizioni degli eventi | 4 eventi, 6 notizie, circa 50 righe di cronaca, circa 15 testi ritoccati |
-| 3 | Effetti del meteo | Contano presenze, energia, sbandierate e coreografie; il rischio si vede prima | `support`, pannello della curva | 6 messaggi |
+| 3 | Effetti del meteo (**fatto**) | Contano presenze, energia, sbandierate e coreografie; il rischio si vede prima | `support`, pannello della curva | 6 messaggi |
 | 4 | Bilancio | Schermata «Economia»: mesi, stagioni, previsione, cassa legale | `economy`, nuova schermata | circa 25 etichette |
 | 5 | Sede | Prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni | `group`, `inventory`, `law/search` | 8 eventi, 6 messaggi, 4 notizie |
 | 6 | Materiale | Bandiere, tamburi e megafoni servono, si consumano e si comprano | `inventory`, `support` | 2 eventi, 4 messaggi |
@@ -597,6 +598,53 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Verifiche del blocco 2:** typecheck e lint puliti; Vitest 1116/1116 (96 file, 13 test nuovi in `tests/weather.test.ts`); Playwright 57/57; 29 salvataggi di prova su 29 si aprono, giocano 200 giorni e si risalvano identici (fatto prima di alzare il peso di `news-weather-away-cold`). Visti nell’interfaccia, in italiano e inglese: Home, Piano partita e Partita con `m8-blocco2-previsioni` (quattro giorni prima la previsione dice pioggia, il giorno della partita è pioggia forte), Trasferte senza previsione. **Non visti nell’interfaccia:** i quattro eventi nuovi, una trasferta con previsione.
 
+#### Blocco 3 — effetti del meteo (2026-12-26, committato in `1b67bd8`)
+- **Dove:** `src/sim/weather/effects.ts`, numeri in `balance/weather.json` → `effects`. Valgono per le due curve e per tutte le partite d’Italia. Prima della partita usano la previsione, al fischio d’inizio il tempo vero.
+
+| | Presenze | Indice di tifo | Energia iniziale | Sbandierate |
+|---|---|---|---|---|
+| Pioggia | −8% | −1,5 | −5 | −10% |
+| Pioggia forte (al posto di pioggia) | −18% | −3 | −12 | −25% |
+| Freddo (fino a 7°) | −7% | −1,5 | −6 | −15% |
+| Caldo (da 27°) | −5% | −2 | −14 | — |
+| Vento (da 30 km/h) | −3% | −1 | — | −30% |
+| Sera, da novembre a febbraio | −5% | — | — | — |
+| Dal lunedì al venerdì | −5% | — | — | — |
+
+- Gli effetti si combinano, con un limite: presenze mai sotto il 65%, tifo −5, energia −30, sbandierate 40%. Chi va in trasferta sente metà della perdita di presenze. L’indice di tifo resta tra 0 e 100 e il vantaggio campo ha il tetto di prima.
+- **Coreografie:** pioggia e vento contano secondo la sensibilità che ogni coreografia aveva già nei dati; il peso (`weatherWeight` 0,6) non è cambiato.
+- **Piano partita:** riga con gli effetti previsti e avviso sulle coreografie a rischio («Il tempo può rovinarla», «Con questo tempo rischia grosso»).
+- **6 messaggi:** `msg-weather-paper`, `-cloths`, `-hot-curva`, `-flags-cold`, `-half-empty`, `-winter-night` (in tutto circa 1,3 a stagione).
+- **Nessun numero vecchio cambiato** in questo blocco.
+
+**Misura** (16 carriere da 10 stagioni; `riassunto-meteo.cjs dopo2b dopo3`):
+
+| | Senza effetti | Con effetti |
+|---|---|---|
+| Italia: gol in casa / fuori | 1,44 / 1,10 | 1,44 / 1,10 |
+| Italia: vittorie in casa / pareggi | 44,5% / 26,8% | 44,4% / 26,9% |
+| Noi in casa: gol fatti / subiti, punti | 1,75 / 0,92, 1,93 | 1,77 / 0,91, 1,94 |
+| Presenti in casa / fuori | 199 / 34 | 186 / 33 |
+| Indice di tifo in casa / fuori | 49,1 / 32,0 | 46,9 / 30,7 |
+| Coreografie riuscite / parziali / fallite | 61,8 / 13,8 / 24,4% | 55,1 / 16,4 / 28,4% |
+| Nostra cassa, media / massimo | 3.710 / 15.813 | 4.022 / 18.500 |
+| Rispetto / reputazione / immagine / attenzione | 77,2 / 78,8 / 26,0 / 46,5 | 74,9 / 76,9 / 28,1 / 44,3 |
+
+- I risultati non si spostano perché il tempo pesa su entrambe le curve: i numeri non sono stati ritoccati. Su 244 coreografie fallite, 30 lo sono per il tempo.
+- Rispetto, reputazione e cassa variano di quantità simili anche tra due misure senza effetti (`prima` e `dopo2b`): non è dimostrato che dipenda dal meteo.
+- Un giorno simulato a computer libero: mediana 3,8 ms, massimo 73 (limite 200).
+
+**Verifiche del blocco 3:** typecheck e lint puliti; Vitest 1143/1143 (97 file; un test per effetto in `tests/weatherEffects.test.ts`); Playwright 57/57; 30 salvataggi di prova su 30 si aprono, giocano 200 giorni e si risalvano identici. Visti nell’interfaccia con `m8-blocco3-rischio`, in italiano e inglese: Home, Piano partita, Partita (energia 88 al via). **Non visti nell’interfaccia:** i 6 messaggi, una coreografia fallita per il tempo.
+
+**Limiti noti di meteo ed effetti:**
+- Il numero di chi parte per una trasferta (`sim/trips`) non guarda il meteo: cambia solo la presenza nel settore.
+- Le sbandierate risentono del tempo solo se nel piano ci sono sbandieratori assegnati.
+- Il capo NPC sceglie la coreografia senza un ragionamento apposta sul tempo.
+- Diversi eventi sul tempo restano rari (meno di uno ogni 10 stagioni), come prima di questo blocco: `away-open-sector`, `news-weather-material`, `news-weather-winter-evening`.
+- Le temperature e le piogge della tabella `climate` sono valori plausibili scritti a mano, non presi da una fonte.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `meteo.sh` + `riassunto-meteo.cjs TAG1 TAG2`, `morale.measure.ts`, `tratti.measure.ts` (quanto spesso capita ogni tempo), `salvataggi-m8meteo.measure.ts`, `schermate-meteo.cjs`. Il codice «prima» è in `prove.local/dopo-m8b1` e `dopo-m8b2`. L’anteprima su un’altra porta va chiusa prima di Playwright, altrimenti non parte.
+
 #### Decisioni prese di notte (2026-12-26, David non c’era)
 
 | Scelta | Perché | Scartata | Come tornare indietro |
@@ -609,9 +657,21 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 | `heavy-rain` («Pioggia») esce con qualunque pioggia | Con la sola pioggia forte sarebbe quasi sparito | Solo pioggia forte | Condizione nell’evento |
 | Caldo da 27° (non 28°) | A 28° gli eventi sul caldo erano quasi a zero | Lasciare 28° | `traits.heatMin` |
 | Pesi degli eventi legati al tempo alzati | Misura: `heavy-rain` al 28%, `heat-faint` a zero | Lasciarli rari | Tabella qui sopra |
+| Effetti del tempo su entrambe le curve | Realistico, e i risultati restano fermi | Solo sulla nostra | `effects.ts` |
+| Chi viaggia sente metà della perdita | Ha già deciso e pagato | Uguale per tutti | `awayShare` |
+| Sera d’inverno e giorni feriali tolgono solo presenze | Freddo e pioggia contano già a parte | Anche energia e tifo | `winterEvening`, `midweek` |
+| Effetti mostrati con i numeri nel Piano partita; rischio delle coreografie a parole | Le presenze si leggono già in numeri, il rischio era già a parole | Tutto a parole | `impactText` in `shared.ts` |
+| `news-weather-away-cold` 2 → 8 | Non usciva mai | Lasciarla a 2 | Peso nell’evento |
 | Test del morale riscritto | Vedi «Test cambiato» | Cambiare seme | `tests/morale.test.ts` |
 
 **Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti si tolgono al **blocco 4**, non prima. Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa.** Sostituisce la riga «Salvataggi» del piano qui sopra per la parte sulla migrazione a v12.
+
+#### Da dove parte il blocco 4 (bilancio)
+- **Cosa fare:** schermata «Economia» con mesi, stagioni, previsione e cassa legale, circa 25 etichette (IT e EN). Test principali: la somma dei mesi è uguale alla stagione; salvare e ricaricare funziona.
+- **Da leggere:** `src/sim/economy/` (`moveCash` in `ledger.ts`, `spending.ts`), `Group.ledger`, la nota «Sistema dei soldi» in sez. 8. `legalFund` oggi si muove fuori dal registro della cassa: va portato dentro.
+- **Formato:** è il primo blocco che cambia il salvataggio (v12). Niente migrazione v11 → v12: si tolgono quelle esistenti (`src/save/migrations`), una partita vecchia non si apre e un messaggio chiaro invita a iniziarne una nuova (vedi «Vecchie partite» qui sopra).
+- **Conseguenza sui salvataggi di prova:** quelli in `prove.local/` sono v11 o più vecchi e smetteranno di aprirsi. Vanno ricreati con il formato nuovo, oppure convertiti una volta con uno strumento locale prima di togliere le migrazioni.
+- **Lo storico parte solo da quel momento:** per le stagioni già giocate non ci sono dati mese per mese.
 
 ---
 
@@ -814,7 +874,7 @@ Dopo ogni gruppo: `npx tsc --noEmit`, test pertinenti; a fine blocco suite compl
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (ultimo commit di codice: `7d304cc` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `1b67bd8` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; suite completa solo a fine blocco.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
