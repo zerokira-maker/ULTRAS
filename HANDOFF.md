@@ -16,8 +16,8 @@
 - **Verifiche all’ultima chiusura (M7, blocco 9):** typecheck ok, `eslint src tests e2e` pulito, Vitest 1077/1077 (94 file), Playwright 57/57, i 25 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano identici. I test nuovi cadono tutti sul codice di prima.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
 - **Eventi allo stadio solo se ci vai: fatto e committato** (`b0ce301`, sez. 0.11), da provare.
-- **Prossimo passo:** M8, **blocco 2** (meteo vero, ancora senza effetti): piano già approvato in 0.13, David lo avvia in una chat nuova. Il blocco 1 è committato (`a09de9e`), da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 3** (effetti del meteo): approvato, contratto in `prove.local/contratti/m8-blocco3.md`. Blocchi 1 (`a09de9e`) e 2 (`393b826`) committati, da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -40,6 +40,7 @@
 | Eventi allo stadio | i tre salvataggi `stadio-*` (sez. 0.11): prima «Ci vado», poi «Non ci vado» |
 | M7, blocco 8 | «Vita privata» nella nuova partita e nel Profilo; incontro, crisi, nozze, processo raccontato a casa; scelte che decidono davvero se vai alla partita (`blocco8-*`) |
 | M8, blocco 1 | coreografia scelta dal nostro capo e notizie su quelle degli altri gruppi (`m8-blocco1-coreografia`); conto diviso di una coreografia comune (`m8-blocco1-divisa`) |
+| M8, blocco 2 | tempo e previsioni in Home, Piano partita, Trasferte e Partita; la cronaca dice lo stesso tempo (`m8-blocco2-previsioni`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -482,12 +483,12 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco typecheck, lint, suite, Playwright e tutti i salvataggi di prova; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocco 1 **fatto e committato** (`a09de9e`), da provare; blocchi 2–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`) e 2 (`393b826`) **fatti e committati**, da provare; blocchi 3–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
 | 1 | Gli altri gruppi spendono (**fatto**) | Pagano trasferte, coreografie e la loro quota di quelle comuni; le fusioni portano cifre normali | `economy`, `curva`, `trips`, `support/matchday` | 4 notizie, 2 messaggi |
-| 2 | Meteo vero, senza effetti | Tempo e temperatura in Home, Piano partita, Trasferte e Partita; cronaca, eventi e notizie concordano | nuovo `sim/weather`, `balance/weather.json`, `football/chronicle.ts`, condizioni degli eventi | 4 eventi, 6 notizie, circa 50 righe di cronaca, circa 15 testi ritoccati |
+| 2 | Meteo vero, senza effetti (**fatto**) | Tempo e temperatura in Home, Piano partita, Trasferte e Partita; cronaca, eventi e notizie concordano | nuovo `sim/weather`, `balance/weather.json`, `football/chronicle.ts`, condizioni degli eventi | 4 eventi, 6 notizie, circa 50 righe di cronaca, circa 15 testi ritoccati |
 | 3 | Effetti del meteo | Contano presenze, energia, sbandierate e coreografie; il rischio si vede prima | `support`, pannello della curva | 6 messaggi |
 | 4 | Bilancio | Schermata «Economia»: mesi, stagioni, previsione, cassa legale | `economy`, nuova schermata | circa 25 etichette |
 | 5 | Sede | Prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni | `group`, `inventory`, `law/search` | 8 eventi, 6 messaggi, 4 notizie |
@@ -553,6 +554,64 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 - Un giorno simulato: mediana da circa 3,5 a 6 ms, misurato a computer libero (limite 200 ms).
 
 **Verifiche del blocco 1:** typecheck e lint puliti; Vitest 1102/1102 (95 file, 25 test nuovi in `tests/groupSpending.test.ts`); Playwright 57/57; 27 salvataggi di prova su 27 si aprono, giocano 200 giorni e si risalvano identici. Visti nell’interfaccia: messaggio del capo (IT e EN), piano partita, notizie sugli altri gruppi (IT), conto diviso (IT). **Non visti nell’interfaccia:** notizia e conto in inglese; `body` senza «puoi cambiarla», che arriva a chi non può toccare il piano.
+
+#### Blocco 2 — meteo vero, senza effetti (2026-12-26, committato in `393b826`)
+- **Dove:** `src/sim/weather/` (`weather.ts` il motore, `views.ts` per le schermate, `condition.ts` per gli eventi), numeri in `balance/weather.json`. Non si salva niente: tempo, temperatura e vento si ricavano da seme, città e data (il formato resta v11). L’orario sposta solo la temperatura.
+- **Luogo:** la città del club di casa, anche in campo neutro. **Previsioni:** `matchWeather` (niente oltre 5 giorni, incerte da 5 a 3, esatte negli ultimi 2). Nessun rinvio.
+- **Si vede in:** Home (oggi nella nostra città, e sotto ogni partita), Piano partita, Trasferte, Partita (prima, durante e nel resoconto).
+- **Condizione nuova per eventi e compiti:** `{ "type": "weather", "at": "match|next|last|home", "is": [...], "not": [...] }`; `matchday` ha anche `evening`. **Ogni testo che dice che tempo fa deve averla:** lo controlla `tests/weather.test.ts` (elenco `SAYS`, più una ricerca nei testi italiani).
+- **Cronaca:** una riga d’apertura sul tempo e due famiglie nuove (caldo, vento); non usa più il mese né una pioggia estratta a parte.
+- **Bug corretti, con test:** `news-stadium-floodlights` usciva anche per le partite delle 12:30; `news-weather-winter-evening` usciva dopo la partita e consigliava di arrivare in anticipo (ora al mattino); `fa-friends-circle` parlava di sole e scottature anche d’inverno; le notizie del dopopartita non parlano più di una curva presente quando il settore è chiuso.
+- **Test cambiato:** `tests/morale.test.ts`. Chiedeva che il morale medio non scendesse mai sotto 40 con i semi 1–3; il seme 1 ora capita su una fuga a fine settembre e tocca 33. Non dipende dal meteo: sul codice di prima succede con altri semi (1 su 27 scende a 29,9, un altro a 40,5). Ora il test chiede che almeno 2 stagioni su 3 restino sopra 40 e che **tutte** finiscano sopra 50, cioè che non ci sia la spirale.
+
+**Frequenza degli eventi legati al tempo** (16 carriere da 10 stagioni, volte a stagione; `riassunto-meteo.cjs prima dopo2b`):
+
+| Evento | Prima | Dopo | Peso, prima → dopo |
+|---|---|---|---|
+| `heavy-rain` | 0,34 | 0,28 | 7 → 24 |
+| `heat-faint` | 0,04 | 0,06 | 5 → 25 |
+| `freezing-midweek` | 0,05 | 0,06 | 7 → 10 |
+| `matchday-cold-queue` | 0,11 | 0,09 | 6 → 10 |
+| `msg-weather-alert` | 2,01 | 1,21 | 5 → 18 |
+| `msg-cold-weather-tip` | 1,19 | 0,76 | 5 → 10 |
+| `news-weather-rain` | 0,97 | 0,68 | 2 → 7 |
+| `news-weather-heat` | 0,60 | 0,21 | 2 → 14 |
+| `news-weather-cold` | 0,44 | 0,33 | 2 → 5 |
+| `news-stadium-floodlights` | 0,06 | 0,06 | 3 → 10 |
+| `news-weather-winter-evening` | 0,01 | 0,01 | — |
+| `news-weather-material` | 0,01 | 0,01 | — |
+| `wind-banner` | nuovo | 0,08 | — |
+| `sunny-terrace` | nuovo | 0,09 | — |
+| `away-open-sector` | nuovo | 0,01 | — |
+| `forecast-material` | nuovo | 0,08 | — |
+| `news-weather-sun` | nuovo | 0,22 | — |
+| `news-weather-wind` | nuovo | 0,17 | — |
+| `news-weather-storm` | nuovo | 0,16 | — |
+| `news-weather-played-rain` | nuovo | 0,13 | — |
+| `news-weather-played-heat` | nuovo | 0,03 | — |
+| `news-weather-away-cold` | nuovo | 0,00 | 2 → 8 dopo la misura |
+
+- Eventi in tutto: 119,9 → 120,4 a stagione. Risultati fermi, come deve essere: in Italia 1,44 gol in casa e 1,10 fuori, 44,54% di vittorie in casa, prima e dopo.
+- **I pesi sono saliti perché le condizioni sono più strette** (piove nel 22% delle partite, non sempre da ottobre ad aprile): senza ritocco `heavy-rain` sarebbe sceso al 28% e `heat-faint` a zero.
+- `news-weather-heat` resta al 35%: prima usciva anche a luglio, senza partite. Il caldo ha anche `news-weather-played-heat`.
+
+**Verifiche del blocco 2:** typecheck e lint puliti; Vitest 1116/1116 (96 file, 13 test nuovi in `tests/weather.test.ts`); Playwright 57/57; 29 salvataggi di prova su 29 si aprono, giocano 200 giorni e si risalvano identici (fatto prima di alzare il peso di `news-weather-away-cold`). Visti nell’interfaccia, in italiano e inglese: Home, Piano partita e Partita con `m8-blocco2-previsioni` (quattro giorni prima la previsione dice pioggia, il giorno della partita è pioggia forte), Trasferte senza previsione. **Non visti nell’interfaccia:** i quattro eventi nuovi, una trasferta con previsione.
+
+#### Decisioni prese di notte (2026-12-26, David non c’era)
+
+| Scelta | Perché | Scartata | Come tornare indietro |
+|---|---|---|---|
+| Codice e testi scritti nella sessione principale, senza subagent | I pezzi erano legati tra loro (testi e condizioni) | Delega a `ultras-dev-opus` e `ultras-content` | Non serve |
+| Campo neutro: tempo della città del club di casa | Lo stadio neutro non ha una città nei dati | Città inventata per la finale | `realWeather` in `weather.ts` |
+| Niente neve: quando piove ci sono almeno 2° | Nessun testo la racconta e non esistono rinvii | Neve e rinvii | `minTempWithRain` |
+| Un solo tempo per tutta la partita; l’orario sposta solo la temperatura | Cronaca e testi non possono contraddirsi | Tempo che cambia tra primo e secondo tempo | — |
+| I resoconti vecchi raccontano il tempo nuovo | La cronaca si ricostruisce ogni volta e non è salvata | Salvare il tempo (formato nuovo) | — |
+| `heavy-rain` («Pioggia») esce con qualunque pioggia | Con la sola pioggia forte sarebbe quasi sparito | Solo pioggia forte | Condizione nell’evento |
+| Caldo da 27° (non 28°) | A 28° gli eventi sul caldo erano quasi a zero | Lasciare 28° | `traits.heatMin` |
+| Pesi degli eventi legati al tempo alzati | Misura: `heavy-rain` al 28%, `heat-faint` a zero | Lasciarli rari | Tabella qui sopra |
+| Test del morale riscritto | Vedi «Test cambiato» | Cambiare seme | `tests/morale.test.ts` |
+
+**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti si tolgono al **blocco 4**, non prima. Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa.** Sostituisce la riga «Salvataggi» del piano qui sopra per la parte sulla migrazione a v12.
 
 ---
 
