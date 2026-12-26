@@ -88,6 +88,9 @@ function m5Keys(): string[] {
   for (const k of ['support', 'trip']) for (const m of ['npcYes', 'npcNo']) titleBody(`curvaMsg.${m}.${k}`);
   for (const k of ['merged', 'mergedUs', 'mediation.yes', 'mediation.no', 'lostSeat']) titleBody(`curvaMsg.${k}`);
   for (const r of [ROLE.curvaSpokesperson, ROLE.capoUltras]) for (const m of ['confirmed', 'lost']) titleBody(`curvaMsg.${m}.${r}`);
+  // Spending of the groups he does not lead (sim/curva/spending.ts, sim/support/leaderPlan.ts).
+  for (const k of ['news.curvaChoreography', 'inbox.matchday.leaderChoreography', 'inbox.matchday.sharedCost']) titleBody(k);
+  keys.push('inbox.matchday.leaderChoreography.bodyOpen');
   // Dealings with the club (sim/club).
   for (const e of CLUB_ERRORS) keys.push(`error.club.${e}`);
   keys.push('matchday.locked.sectorClosed', 'matchday.panel.closed');

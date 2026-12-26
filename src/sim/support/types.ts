@@ -59,6 +59,8 @@ export interface ChoreographyOutcome {
   strength: number;
   /** Euro actually spent. */
   paid: number;
+  /** M8: euro paid by the groups that share it (sim/curva/spending.ts). Absent: nobody did. */
+  partnersPaid?: number;
 }
 
 export interface BannerOutcome {
@@ -116,6 +118,11 @@ export interface MatchdayPlan {
   choreographyId: ID | null;
   /** Day the choreography was chosen (preparation time counts from here). */
   choreographySetOn: GameDate | null;
+  /**
+   * M8: who had the last word on the choreography, the leader (sim/support/leaderPlan.ts) or the
+   * protagonist (also when he takes it away). Once it is there, the leader does nothing more.
+   */
+  choreographyBy?: ID;
   choreographyCustom: ChoreographyCustom;
   /** Chant ids in singing order. */
   chantSetlist: ID[];

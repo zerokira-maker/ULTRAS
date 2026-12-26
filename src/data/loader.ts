@@ -167,6 +167,10 @@ function crossValidate(data: GameData, issues: string[]): void {
   // Items: starting inventory uses known types.
   for (const s of data.balance.items.startingInventory)
     if (!(s.type in data.balance.items.types)) issues.push(`balance/items.json: unknown startingInventory type ${s.type}`);
+  // Choreographies the groups never pick by themselves: they exist.
+  const choreographyIds = new Set(data.content.choreographies.choreographies.map((c) => c.id));
+  for (const id of data.balance.economy.spending.choreography.exclude)
+    if (!choreographyIds.has(id)) issues.push(`balance/economy.json: spending.choreography.exclude unknown choreography ${id}`);
 
   // Names: one Italian pool, unique nationality codes.
   const codes = [...data.names.it, ...data.names.foreign].map((p) => p.nationality);

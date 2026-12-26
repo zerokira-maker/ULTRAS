@@ -163,6 +163,8 @@ export function updatePlan(ctx: SimContext, matchId: string, patch: Patch): Comm
     if (patch.choreographyId !== plan.choreographyId)
       plan.choreographySetOn = patch.choreographyId === null ? null : world.date;
     plan.choreographyId = patch.choreographyId;
+    // His word is the last one: the leader does not plan another (leaderPlan.ts).
+    plan.choreographyBy = world.protagonistId;
   }
   if (patch.choreographyCustom) plan.choreographyCustom = patch.choreographyCustom;
   if (patch.chantSetlist) plan.chantSetlist = [...patch.chantSetlist];

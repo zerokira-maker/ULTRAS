@@ -2,7 +2,8 @@
  * Trips system (sez. 17). Order: ... ideology -> TRIPS -> clashes -> law ...
  *   onDayStart   closes the trips of matches already played; the group's default plan and the
  *                questura's prescriptions for the next away matches; on the match day the group
- *                departs (treasury pays, hazards, meetings: sim/trips/journey.ts).
+ *                departs (treasury pays, hazards, meetings: sim/trips/journey.ts), the other groups
+ *                pay for theirs (sim/curva/spending.ts).
  *                On home match days the visitors may offer an ambush (sim/trips/visitors.ts).
  *   onDayEnd     the match was played: way back, away attendance of the members, national
  *                reputation, TripRecord in world.trips.history.
@@ -20,6 +21,7 @@ import { findMatch } from '@/sim/football/state';
 import { groupSize } from '@/sim/clashes/power';
 import { moveCash } from '@/sim/economy/ledger';
 import { commonFor, partnersOf } from '@/sim/curva/common';
+import { payTrips } from '@/sim/curva/spending';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { plannerGroup } from '@/sim/support/planBase';
 import { homeward, outbound, travellers, type TripCtx } from './journey';
@@ -153,7 +155,10 @@ export const tripsSystem: SimSystem = {
     for (const f of upcomingAway(ctx.world, 2)) {
       ensureTripPlan(ctx, f.match.id);
       decidePrescriptions(ctx, f.match.id);
-      if (f.match.date === ctx.world.date) depart(ctx, f.match.id);
+      if (f.match.date !== ctx.world.date) continue;
+      depart(ctx, f.match.id);
+      // A ban is for the whole curva; a trip we called off is our business.
+      if (ctx.world.matchdayPlans[f.match.id]?.travel?.status !== 'banned') payTrips(ctx, f.opponentId);
     }
     visitorsAmbush(ctx, 'arrival');
   },

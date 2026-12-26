@@ -404,6 +404,21 @@
           "body": "The choreography “{choreography}” failed: days of work ended badly and morale at the hub is low."
         }
       },
+      "leaderChoreography": {
+        "title": "The group is preparing a choreography",
+        "body": {
+          "v1": "{leader} has chosen the choreography for the home match against {opponent}: “{choreography}”. It will cost about {cost} euros, taken from the group fund.",
+          "v2": "At home against {opponent} the choreography will be “{choreography}”: that is what {leader} has decided. About {cost} euros will leave the group fund."
+        },
+        "bodyOpen": {
+          "v1": "{leader} has chosen the choreography for the home match against {opponent}: “{choreography}”, about {cost} euros from the group fund. If you have a different idea, you can still change it in the match plan.",
+          "v2": "At home against {opponent} the choreography will be “{choreography}”: that is what {leader} has decided. It will cost the group fund about {cost} euros. It is already in the match plan, and you can still make changes there."
+        }
+      },
+      "sharedCost": {
+        "title": "The bill for the choreography",
+        "body": "The choreography “{choreography}” was a joint decision of the curva, and the cost was split: {own} euros from our fund, {partners} euros from those who joined."
+      },
       "sanction": {
         "fine": {
           "title": "Fine for the club",
@@ -11378,6 +11393,20 @@
           "title": "Sector closed",
           "body": "The sporting judge ordered the closure of the {club} curva sector for {matches} match."
         }
+      }
+    },
+    "curvaChoreography": {
+      "title": {
+        "v1": "A choreography by {group} in the curva",
+        "v2": "“{choreography}”, signed {group}",
+        "v3": "{club} curva: {group} shows its choreography",
+        "v4": "{group} pays for its own choreography"
+      },
+      "body": {
+        "v1": "For the home match against {opponent}, {group} prepared a choreography, “{choreography}”, and showed it in the {club} curva. The bill was paid from the group fund.",
+        "v2": "The choreography “{choreography}”, seen in the {club} curva against {opponent}, was signed by {group}. The idea, the work and the money all came from the group.",
+        "v3": "Among the pictures from the home match against {opponent} is the choreography “{choreography}”, prepared by {group}. The costs, according to the {club} curva, came out of the group fund.",
+        "v4": "Against {opponent}, {group} dipped into its own fund. The money went on the choreography “{choreography}”, prepared by the group itself and brought to the {club} curva."
       }
     },
     "choreo-material-denied": {

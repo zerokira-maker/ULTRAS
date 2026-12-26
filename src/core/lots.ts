@@ -96,6 +96,7 @@ export const LOT_SALTS = {
     npcStance: 'media.npc-stance',
   },
   partner: { person: 'partner.person' },
+  economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
 } as const;
 
 export type LotModule = keyof typeof LOT_SALTS;

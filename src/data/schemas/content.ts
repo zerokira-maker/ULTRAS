@@ -122,6 +122,7 @@ export const ROLE = {
   communicationsHead: 'communications-head',
   treasurer: 'treasurer',
   legalHead: 'legal-head',
+  choreoHead: 'choreo-head',
   boardMember: 'board-member',
   viceLeader: 'vice-leader',
   groupLeader: 'group-leader',

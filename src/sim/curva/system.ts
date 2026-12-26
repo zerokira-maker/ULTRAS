@@ -2,6 +2,7 @@
  * Curva system (sez. 13). Order: football -> members -> group -> CURVA -> ideology...
  *   init         bus: story of the curva, morale of the groups that win or lose its centre
  *   onDayStart   common decisions of the curva: bond after the match, late ballots, NPC proposals
+ *   onDayEnd     the other groups pay the choreography they have shown today
  *   onSeasonEnd  the other groups confirm the protagonist in his curva roles (after the assembly)
  *   onMonthEnd   followed curva: phases, contest, endings and births, then relations, hegemony,
  *                points of the trend. Other clubs: numbers only (aggregate.ts), then the same.
@@ -16,6 +17,7 @@ import { refreshFanbaseAggregate, updateHegemony } from './hegemony';
 import { liveCycle } from './lifecycle';
 import { livePhases } from './phases';
 import { updateCurvaRelations } from './relations';
+import { npcChoreographies } from './spending';
 import { tellStory } from './state';
 import { npcCommon, settleCommon } from './table';
 import { recordPoints } from './trend';
@@ -50,6 +52,10 @@ export const curvaSystem: SimSystem = {
   onDayStart(ctx) {
     settleCommon(ctx);
     npcCommon(ctx);
+  },
+
+  onDayEnd(ctx) {
+    npcChoreographies(ctx);
   },
 
   onMonthEnd(ctx) {

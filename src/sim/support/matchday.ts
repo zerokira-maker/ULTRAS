@@ -26,12 +26,13 @@ import { lotKey } from '@/core/lots';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { breachAgreements, gateFactor, relationLoss } from '@/sim/club/agreements';
+import { breachAgreements, gateFactor, materialCost, relationLoss } from '@/sim/club/agreements';
 import { protestFatigue, recordProtest } from '@/sim/club/campaign';
 import { openClosure, settleClosedMatch } from '@/sim/club/closure';
 import { curvaOutOf } from '@/sim/club/sector';
 import { clubGroup } from '@/sim/club/who';
 import { commonFor, commonProtestLevel, partnersOf } from '@/sim/curva/common';
+import { payShared } from '@/sim/curva/spending';
 import { clamp, lot } from '@/sim/football/math';
 import { clubState, findMatch } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
@@ -41,7 +42,7 @@ import { topicEffects, confiscationChance } from './banners';
 import { learnChant } from './chants';
 import { checkCarried, panelItems } from './carried';
 import { removeItems } from '@/sim/group/inventory';
-import { choreographyDef, resolveOutcome } from './choreography';
+import { choreographyDef, choreographyOdds, resolveOutcome } from './choreography';
 import {
   addClubRelation,
   clubRelation,
@@ -50,7 +51,7 @@ import {
   planOf,
   plannerGroup,
 } from './planBase';
-import type { LivePanelSummary, MatchdayPlan, PanelSetup, PrematchOutcome } from './types';
+import type { ChoreographyOutcome, LivePanelSummary, MatchdayPlan, PanelSetup, PrematchOutcome } from './types';
 import type { LiveMatchState } from '@/sim/football/liveTypes';
 
 const NEWS_NS = ['news', 'matchday'].join('.');
@@ -87,11 +88,16 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
   });
 
   const def = plan.choreographyId && group ? choreographyDef(data, plan.choreographyId) : undefined;
-  let choreography = null;
+  let choreography: ChoreographyOutcome | null = null;
   if (def && group) {
     const present = baseSupportTerms(world, data, match, followedSideOf(world, match)).present;
     choreography = resolveOutcome(world, data, match, plan, def, present);
     moveCash(world, data, group, 'choreography', -choreography.paid);
+    if (choreography.cause !== 'denied') {
+      const { cost } = choreographyOdds(world, data, match, plan, def, present);
+      const partnersPaid = payShared(world, data, match.id, group, materialCost(world, data, def.cost) - cost);
+      if (partnersPaid > 0) choreography.partnersPaid = partnersPaid;
+    }
   }
   const delayed = lot(...key, 'delay') < cfg.gate.delayChance * arrivalFactor * gate;
   const carried = checkCarried(world, data, plan, group, { relation, arrivalFactor, heated });
@@ -202,6 +208,17 @@ export function settleMatchday(ctx: SimContext, matchId: string): void {
       bodyKey: `${msg}.body`,
       params: { club: clubName(data, world.followedClubId), choreography: `$t(choreography.${choreo.id}.name)` },
     });
+    if (choreo.partnersPaid)
+      pushMessage(ctx, {
+        kind: 'info',
+        titleKey: 'inbox.matchday.sharedCost.title',
+        bodyKey: 'inbox.matchday.sharedCost.body',
+        params: {
+          choreography: `$t(choreography.${choreo.id}.name)`,
+          own: Math.round(choreo.paid),
+          partners: Math.round(choreo.partnersPaid),
+        },
+      });
     const shared = commonFor(world, matchId, 'choreography');
     if (choreo.result === 'success' && shared?.joined.includes(group.id)) {
       const { reputation } = data.balance.curva.common.choreography;

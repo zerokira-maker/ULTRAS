@@ -2,13 +2,14 @@
  * Club system (sez. 15). Order: football -> support -> CLUB -> members...: the results and the
  * settlement of the matchday come first, the other systems read what the club has decided.
  *   init         bus: the coach of our club was sacked
- *   onDayStart   answer of the club, campaign left alone, closed sector, NPC leader
+ *   onDayStart   answer of the club, campaign left alone, closed sector, NPC leader (protest, choreography)
  *   onWeekEnd    pressure fades, the NPC leader may stop (the coach is judged by football)
  *   onMonthEnd   price of a campaign, president under pressure, NPC leader, the club with the other groups
  *   onSeasonEnd  agreements end, presidents and SLO change, then the campaign ends, old sanctions are forgotten
  */
 import type { SimSystem } from '@/core/system';
 import { clubState } from '@/sim/football/state';
+import { leaderChoreography } from '@/sim/support/leaderPlan';
 import { endAgreements, seasonStart } from './agreements';
 import { closeCampaign, decayPressure, payCampaign, settleCampaign } from './campaign';
 import { settleClosure } from './closure';
@@ -33,6 +34,7 @@ export const clubSystem: SimSystem = {
     settleCampaign(ctx);
     settleClosure(ctx);
     npcDay(ctx);
+    leaderChoreography(ctx);
   },
 
   onWeekEnd(ctx) {

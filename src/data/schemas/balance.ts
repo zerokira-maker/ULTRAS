@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { INTERRUPT_REASONS } from '@/core/interrupts';
-import { gameDateSchema } from './common';
+import { gameDateSchema, idSchema } from './common';
 import { footballBalanceSchema } from './footballBalance';
 import { groupBalanceSchema } from './groupBalance';
 import { supportBalanceSchema } from './supportBalance';
@@ -97,6 +97,27 @@ export const economyBalanceSchema = z.object({
       garage: z.number().min(0),
       small: z.number().min(0),
       full: z.number().min(0),
+    }),
+  }),
+  /**
+   * What a group spends by choice when the protagonist does not lead it (sim/economy/spending.ts):
+   *   rent aside = rentMonths * monthly rent of the hq   (never touched, not even for a trip)
+   *   reserve    = rent aside + base + perPerson * size  (never touched for a choreography)
+   *   budget     = treasury - reserve
+   * Choreography of a home match, at most one per calendar month and group:
+   *   chance      of preparing one, per match (pure lot)
+   *   candidates  = not illegal, not in `exclude`, people <= size, cost <= budget,
+   *                 cost >= minShare * the highest cost among them; one is drawn
+   *   newsFrom    cost from which the choreography of another group is in the news (euro)
+   *   exclude     choreographies made for a special day: nobody does them on any Sunday
+   */
+  spending: z.object({
+    reserve: z.object({ rentMonths: z.number().min(0), base: z.number().min(0), perPerson: z.number().min(0) }),
+    choreography: z.object({
+      chance: z.number().min(0).max(1),
+      minShare: z.number().min(0).max(1),
+      newsFrom: z.number().min(0),
+      exclude: z.array(idSchema),
     }),
   }),
 });

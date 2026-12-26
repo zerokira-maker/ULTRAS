@@ -404,6 +404,21 @@
           "body": "La coreografia «{choreography}» non è andata: il lavoro di giorni è finito male e in sede il morale è basso."
         }
       },
+      "leaderChoreography": {
+        "title": "Il gruppo prepara una coreografia",
+        "body": {
+          "v1": "{leader} ha scelto la coreografia per la partita in casa contro {opponent, il}: «{choreography}». Costerà circa {cost} euro, presi dalla cassa del gruppo.",
+          "v2": "In casa contro {opponent, il} si farà la coreografia «{choreography}»: così ha deciso {leader}. Dalla cassa del gruppo usciranno circa {cost} euro."
+        },
+        "bodyOpen": {
+          "v1": "{leader} ha scelto la coreografia per la partita in casa contro {opponent, il}: «{choreography}», circa {cost} euro dalla cassa del gruppo. Se hai un'idea diversa, puoi ancora cambiarla nel piano partita.",
+          "v2": "In casa contro {opponent, il} si farà la coreografia «{choreography}»: così ha deciso {leader}. La spesa per la cassa del gruppo è di circa {cost} euro. È già nel piano partita, e lì puoi ancora metterci mano."
+        }
+      },
+      "sharedCost": {
+        "title": "Il conto della coreografia",
+        "body": "La coreografia «{choreography}» era una decisione comune della curva, e la spesa si è divisa: {own} euro dalla nostra cassa, {partners} euro da chi ha aderito."
+      },
       "sanction": {
         "fine": {
           "title": "Multa alla società",
@@ -11378,6 +11393,20 @@
           "title": "Settore chiuso",
           "body": "Il giudice sportivo ha disposto la chiusura del settore della curva {club, del} per {matches} partita."
         }
+      }
+    },
+    "curvaChoreography": {
+      "title": {
+        "v1": "Coreografia del gruppo {group} in curva",
+        "v2": "«{choreography}»: la firma è del gruppo {group}",
+        "v3": "Curva {club, del}: il gruppo {group} mostra la sua coreografia",
+        "v4": "Il gruppo {group} si paga la coreografia"
+      },
+      "body": {
+        "v1": "Per la partita in casa contro {opponent, il} il gruppo {group} ha preparato una coreografia, «{choreography}», e l'ha mostrata nella curva {club, del}. Il conto l'ha pagato la cassa del gruppo.",
+        "v2": "Portava la firma del gruppo {group} la coreografia «{choreography}», vista nella curva {club, del} contro {opponent, il}. Del gruppo erano l'idea, il lavoro e i soldi.",
+        "v3": "Tra le immagini della gara casalinga contro {opponent, il} c'è la coreografia «{choreography}», preparata dal gruppo {group}. Le spese, fanno sapere dalla curva {club, del}, sono uscite dalla cassa del gruppo.",
+        "v4": "Contro {opponent, il} il gruppo {group} ha messo mano alla propria cassa. I soldi sono serviti per la coreografia «{choreography}», preparata in proprio e portata nella curva {club, del}."
       }
     },
     "choreo-material-denied": {
