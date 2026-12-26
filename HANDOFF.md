@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-26. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **Stato attuale nella sezione 0.** L’MVP, tutte le correzioni richieste e la **fase M7** sono completati (sez. 0.10); M8 non è iniziata. Le sezioni 7 e 8 sono lo storico delle prove precedenti.
+> **Stato attuale nella sezione 0.** L’MVP, tutte le correzioni richieste e la **fase M7** sono completati (sez. 0.10); **M8 è in corso**, un blocco alla volta (sez. 0.13). Le sezioni 7 e 8 sono lo storico delle prove precedenti.
 
 ---
 
@@ -12,11 +12,12 @@
 ### 0.0 Dove siamo (ripartire da qui)
 - **Tutte le voci della prova del 2026-12-23 sono fatte e committate:** Blocco 0 e 1 (`67d94f1`), P7 e P4 (`2f3ddb3`), P11 (`9106553`), P9 e P1 (`fab9942`), P6 (`6321097`), P5 (`5872795`), P10 (`0e0addd`). Solo **P13 (allenamento) è rimandata**: non proporla se David non la chiede.
 - **P14 (schermata partita) e P15 (ingrandimento con lo schermo), prova del 2026-12-24, sono fatte e committate** («Fit the match on one screen and scale the interface (P14, P15)»): vedi 0.8.
+- **Verifiche dell’ultimo blocco (M8, blocco 1):** in fondo a 0.13.
 - **Verifiche all’ultima chiusura (M7, blocco 9):** typecheck ok, `eslint src tests e2e` pulito, Vitest 1077/1077 (94 file), Playwright 57/57, i 25 salvataggi di prova (formati da v7 a v11) si aprono, giocano 200 giorni e si risalvano identici. I test nuovi cadono tutti sul codice di prima.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
 - **Eventi allo stadio solo se ci vai: fatto e committato** (`b0ce301`, sez. 0.11), da provare.
-- **Prossimo passo:** M7 è chiusa e committata. **M8** la avvia David in una chat nuova con `/fase-m8`: da dove parte è in 0.12. Restano le domande in 0.10, «Blocco 9, domande per David».
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 2** (meteo vero, ancora senza effetti): piano già approvato in 0.13, David lo avvia in una chat nuova. Il blocco 1 è committato (`a09de9e`), da provare. Restano le domande in 0.10, «Blocco 9, domande per David».
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-24 David non ha riferito prove di queste voci, salvo il cambio di campo di P14):
 
@@ -38,6 +39,7 @@
 | M7, blocco 7 | schermata «Questura»: processi e avvocati, fughe di notizie, cassa legale; perquisizione a casa nell’inbox (`blocco7-*`) |
 | Eventi allo stadio | i tre salvataggi `stadio-*` (sez. 0.11): prima «Ci vado», poi «Non ci vado» |
 | M7, blocco 8 | «Vita privata» nella nuova partita e nel Profilo; incontro, crisi, nozze, processo raccontato a casa; scelte che decidono davvero se vai alla partita (`blocco8-*`) |
+| M8, blocco 1 | coreografia scelta dal nostro capo e notizie su quelle degli altri gruppi (`m8-blocco1-coreografia`); conto diviso di una coreografia comune (`m8-blocco1-divisa`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -139,340 +141,77 @@ P13 (allenamento) resta rimandata: non proporla.
 
 Un blocco alla volta: alla fine di ognuno suite completa e Playwright, HANDOFF aggiornato, poi ci si ferma e si dice a David cosa guardare. Codice a `ultras-dev-opus`, testi a `ultras-content`, revisione finale a `ultras-reviewer`. Nessun commit o push se non lo chiede.
 
-| # | Blocco | Stato |
+**Stato:** blocco 1 **fatto e committato** (`a09de9e`), da provare; blocchi 2–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+
+| # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
+|---|---|---|---|---|
+| 1 | Gli altri gruppi spendono (**fatto**) | Pagano trasferte, coreografie e la loro quota di quelle comuni; le fusioni portano cifre normali | `economy`, `curva`, `trips`, `support/matchday` | 4 notizie, 2 messaggi |
+| 2 | Meteo vero, senza effetti | Tempo e temperatura in Home, Piano partita, Trasferte e Partita; cronaca, eventi e notizie concordano | nuovo `sim/weather`, `balance/weather.json`, `football/chronicle.ts`, condizioni degli eventi | 4 eventi, 6 notizie, circa 50 righe di cronaca, circa 15 testi ritoccati |
+| 3 | Effetti del meteo | Contano presenze, energia, sbandierate e coreografie; il rischio si vede prima | `support`, pannello della curva | 6 messaggi |
+| 4 | Bilancio | Schermata «Economia»: mesi, stagioni, previsione, cassa legale | `economy`, nuova schermata | circa 25 etichette |
+| 5 | Sede | Prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni | `group`, `inventory`, `law/search` | 8 eventi, 6 messaggi, 4 notizie |
+| 6 | Materiale | Bandiere, tamburi e megafoni servono, si consumano e si comprano | `inventory`, `support` | 2 eventi, 4 messaggi |
+| 7 | Merchandising, raccolte, feste | Produci, tieni in magazzino, vendi; rischio di invenduto | `economy`, `media` | 10 eventi, 4 messaggi, 4 notizie |
+| 8 | Il tesoriere che ruba | Ammanchi, sospetti, controllo dei conti, scoperta | `economy`, `members`, eventi | 5 eventi, 4 messaggi, 2 notizie |
+| 9 | Soldi personali | Registro nel Profilo, versamenti alla cassa, lavoretti | `career`, Profilo | 5 eventi |
+| 10 | Misure governative | Divieti e limiti nazionali o regionali, con durata ed effetti visibili | nuovo `sim/politics`, `trips`, `law`, `club` | 8 misure, 6 eventi, 12 notizie |
+| 11 | Chiusura | Prova da 10 stagioni, revisione (`ultras-reviewer`), documenti | tutto | correzioni |
+
+| # | Test principali | Rischio |
 |---|---|---|
-| 1 | Valori che tornano verso la normalità; testo di uscita dal gruppo | **Fatto e committato, da provare** |
-| 2 | Rapporti tra tifoserie che evolvono da soli in tutta Italia; schermata «Tifoserie» | **Fatto e committato, da provare** |
-| 3 | Gemellaggi attivi: proporre, rompere, ospitalità | **Fatto e committato, da provare** |
-| 4 | Curva viva: gli altri gruppi crescono e calano; poteri di portavoce e capo ultras | **Fatto e committato, da provare** |
-| 5 | Società: schermata, SLO, richieste, chiusura del settore vera, pressione limitata su allenatore e presidente | **Fatto e committato, da provare** |
-| 6 | Media e social: testate, tono, follower, comunicati (salvataggio v7→v8, con migrazione e test) | **Fatto e committato, da provare** |
-| 7 | Processi, avvocato, informatori, perquisizioni a casa (salvataggio v8→v9, con migrazione e test) | **Fatto e committato, da provare** |
-| 8 | Partner (salvataggio v9→v10), scelte e presenze allo stadio (v10→v11), con migrazioni e test | **Fatto e committato, da provare** |
-| 8 bis | Eventi allo stadio solo se ci vai (sez. 0.11) | **Fatto e committato, da provare** |
-| 9 | Chiusura: prova da 10 stagioni, `ultras-reviewer`, documenti (anche tabella 28.4) | Fatto (`7d304cc`), **da provare** |
+| 2 | Stesso seme, stesso tempo; nessun testo contraddice il meteo; in trasferta vale la città ospite | Eventi più rari: misurarne la frequenza |
+| 3 | Ogni effetto da solo; il tifo resta entro i tetti | Cambia i risultati: misurare gol e punti in casa |
+| 4 | Somma dei mesi uguale alla stagione; vecchi salvataggi | Lo storico parte solo da adesso |
+| 5 | Materiale spostato se perdi la sede; capienza rispettata | Affitto troppo caro per i gruppi piccoli |
+| 6 | Effetto con e senza materiale; usura | Si somma al bonus dei tamburini già presente |
+| 7 | Magazzino e cassa coerenti; mai sotto zero | Soldi facili: serve un limite alla domanda |
+| 8 | Un onesto non ruba; ogni ammanco è nel registro | Accuse che sembrano arbitrarie |
+| 9 | Registro uguale ai soldi; versamenti corretti | Rendere i soldi personali irrilevanti |
+| 10 | Inizio, fine, ambito; nessun blocco totale | Troppe trasferte vietate insieme |
 
-Testi di tutta la fase (IT+EN), scritti: 54 eventi (10 blocco 3, 11 blocco 4, 9 blocco 5, 6 blocco 6, 6 blocco 7, 12 blocco 8), 36 notizie (`news.rivals`, `news.clubLife`, `news.media`, `news.law`), 15 comunicati, 42 post e 6 testate, più i messaggi sulla curva, sui media e sulla giustizia. Nel blocco 8 nessuna notizia: la vita privata non finisce sui giornali.
+- **Salvataggi:** i blocchi 2–3 non dovrebbero richiedere un formato nuovo (il meteo si ricava da seme, città e data). Dal blocco 4 si passa a v12, con migrazione e test sull’importazione vera.
+- **Come si è lavorato nel blocco 1:** contratto breve in `prove.local/contratti/`, codice a `ultras-dev-opus` e testi a `ultras-content` in parallelo su file diversi, poi misura, verifiche e controllo nell’interfaccia.
+- **Trovato nel codice, utile più avanti:** `legalFund` si muove fuori dal registro della cassa (blocco 4); l’onestà del tesoriere conta solo nella candidatura, ed è 8 o meno in 6 gruppi su 98 alla partenza (blocco 8); gli altri gruppi partono con garage (41), nessuna sede (26) o locale piccolo (7) (blocco 5).
 
-**Come si lavora a un blocco** (ha funzionato nei blocchi 4 e 5)
-1. Guardare cosa esiste, poi misurare com’è adesso: serve il «prima».
-2. Fissare insieme regole, numeri, tipi della vista e chiavi dei testi in un contratto breve, fuori dal progetto. Formule nell’intestazione dello schema in `src/data/schemas/`.
-3. In parallelo, su file diversi: motore a `ultras-dev-opus` (prima i test), testi ed eventi a `ultras-content`. Poi la schermata a `ultras-dev-opus`, con il suo e2e.
-4. Rileggere il codice, rimisurare, ritoccare i numeri, guardare le schermate a 1280×720 in italiano e inglese.
-5. Typecheck, lint, suite completa in due metà parallele (`npx vitest run --shard=1/2 --maxWorkers=2` e `2/2`: circa 5 minuti), poi Playwright da solo (`--workers=3`, meno di 3 minuti). La macchina ha 4 core: niente misure di tempo mentre gira altro.
-6. Salvataggi di prova in `prove.local/`, HANDOFF, poi fermarsi e dire a David cosa guardare e quali scelte confermare.
+**Decisioni di David (tutte confermate):**
+1. Il nostro gruppo, quando il capo è un altro, prepara coreografie con le stesse regole degli altri; contano per il tifo.
+2. Gli altri gruppi tengono di solito 1.000–3.000 € e spendono di più quando ne hanno di più; nessun tetto fisso.
+3. Previsioni del tempo da 5 giorni prima, certe solo negli ultimi 2; nessuna partita rinviata.
+4. Sede: decide il capo, il responsabile sede propone; si perde dopo 2 mesi di affitto non pagato.
+5. Merchandising: sciarpe, felpe, magliette, adesivi; lo gestisce l’addetto, il capo può sempre intervenire.
+6. Tesoriere scoperto: il capo sceglie tra espulsione, restituzione e silenzio; se il tesoriere è il protagonista può rubare anche lui, con lo stesso rischio.
+7. `away-trip-offer` a 40 €: mostrare e far pagare subito il prezzo vero (blocco 9).
+8. Misure governative: 0–2 a stagione, 4–12 settimane, mai più di due insieme, nate da fatti gravi o dal clima politico, senza partiti.
+9. Sezioni territoriali: fuori da M8.
 
-**Strumenti di misura** in `prove.local/strumenti/` (ignorata da git, solo su questo computer). Si lanciano con `npx vitest run --config prove.local/strumenti/vitest.config.ts <file>`:
-- `stagioni.measure.ts`: stagioni simulate col protagonista passivo, capo che tratta o capo di una curva dura (`CLUB_MODE` = `passive`, `soft`, `hard`; poi `CLUB`, `SEASONS`, `TAG`); `node prove.local/strumenti/riassunto.cjs <TAG> 700 <modi>` stampa le medie di quattro squadre (`atalanda`, `romula`, `bolognia`, `neapolis`).
-- Per il «prima»: `git archive <commit> src | tar -x -C <cartella>` dentro `prove.local/` e `SRC=<percorso assoluto>/src`.
-- `salvataggi.measure.ts` crea i salvataggi `blocco5-*` (**li riscrive**), `verifica.measure.ts` apre salvataggi vecchi e nuovi e li fa avanzare di due mesi, `schermate.cjs <url> <cartella>` fa le schermate con Edge. Sono modelli da copiare per il blocco nuovo.
-- Blocco 6: `media.measure.ts` (`MEDIA_MODE` = `passive`, `soft`, `hard`; `CLUB`, `SEED0`, `SEASONS`, `TAG`) con `node prove.local/strumenti/riassunto-media.cjs <TAG> <semi> <modi>`; `salvataggi6.measure.ts` crea i `blocco6-*` (**li riscrive**); `verifica6.measure.ts` apre **tutti** i salvataggi di `prove.local/`, li gioca due mesi, li risalva e misura il tempo di un giorno (va lanciato da solo); `schermate6.cjs <url> <cartella>` fotografa «Media» in italiano e inglese.
-- Blocco 7: `giustizia.measure.ts` con `misura7.sh <TAG> "<semi>"` (passivo, capo, capo che paga gli avvocati e fa verifiche; quattro squadre, 3 stagioni) e `node prove.local/strumenti/riassunto-giustizia.cjs <TAG> <semi con la virgola> passive leader leadercare`; `salvataggi7.measure.ts` crea i `blocco7-*` (**li riscrive**); `schermate7.cjs <url> <cartella>` e `fogli7.cjs <cartella>` fotografano «Questura» e raccolgono le schermate quattro per foglio.
-- Presenze: `presenze.sh` (stessi argomenti di `rinunce.sh`; `PLAN=0` = senza abbonamento né programmi) e `riassunto-presenze.cjs "PRIMA DOPO"`; `presenze-testi.cjs [parte/di]` elenca tutti gli eventi con scelte che parlano di partite, con i testi; `prima-presenze/src` è il codice prima della seconda correzione. `schermate-rinuncia.cjs <url> <cartella> [salvataggio] [scelta]`.
-- Rinunce alla partita: `rinunce.sh <stagioni> "<semi>" "<squadre>" "TAG:STYLE[:cartella src[:ALL]] …"` (`STYLE` = `stay` rinuncia sempre, `go` mai) e `riassunto-rinunce.cjs "TAG-STYLE …"`; `prima-rinunce/src` è il codice prima della correzione. `vecchio.config.ts` lancia un file di `tests/` su una copia di `src` (`SRC`), per provare che un test cade col codice vecchio.
-- Blocco 8: `partner.measure.ts` (`LOVE_MODE` = `single`, `couple`, `married`; `STYLE` = `curva`, `home`, `mixed`, `alone`; `TRAVEL=1` per chi va anche in trasferta) con `misura8.sh <TAG> <stagioni> "<semi>"` e `riassunto-partner.cjs <TAG> <modi> <stili> [log]`; `salvataggi8.measure.ts` crea i `blocco8-*` (**li riscrive**, `ONLY=<nome>` per uno); `verifica8.measure.ts` apre **tutti** i salvataggi, li gioca 200 giorni e li risalva (`PART=1/3` … per lanciarlo in parti); `schermate8.cjs <url> <cartella> [salvataggio]`. Non usare `MODE` come variabile: Vitest la riscrive.
-- Blocco 9: `chiusura.sh <TAG> <stagioni> "<semi>" "<squadre>" "<modi>"` (`passive`, `leader` = tutto ciò che concilia appena può, `hard` = linea dura, `normal` = capo senza fretta) e `riassunto-chiusura.cjs <TAG> <semi con la virgola> <modi…>`: tutti i sistemi di M7 insieme. `CAUSE=1` registra quale funzione muove rispetto, reputazione, immagine, attenzione e rapporto con la società (campo `cause` dei file in `strumenti/out/`).
-  I file in `strumenti/out/` hanno anche `mergers` (cassa arrivata a ogni fusione) e `npcCash` (cassa degli altri gruppi, per anno).
-- Eventi allo stadio: `stadio.sh <TAG> [cartella src] ["semi"]` e `riassunto-stadio.cjs`; `prima-stadio/src` è il codice prima della regola. `salvataggi-presenza.measure.ts` crea i tre `stadio-*` (**li riscrive**), `schermate-stadio.cjs` li fotografa.
+**Trovato per il blocco 2:** la notizia `news-stadium-floodlights` parla di «gara serale» senza controllare l’orario (può uscire per una partita delle 12:30). Altri testi che dicono il tempo, oltre a quelli in 0.12: `heat-faint`, `msg-weather-alert`, `msg-cold-weather-tip`, `away-ticket-queue`, `news-weather-winter-evening`, `news-weather-winter-material`, la cronaca `cold` e `chronicle.closed.curva.cold/rain`, i compiti `dry-the-banners`, `cold-night-on-the-road`, `hub-boiler`, `summer-retreat-convoy`.
 
-**Scelte già riferite a David, senza una risposta esplicita** (non riaprirle di iniziativa; se dice qualcosa, si cambia)
-- Blocco 4: chi si unisce al tifo coordinato guadagna 1 punto di rispetto.
-- Blocco 5: prezzo e durata degli accordi, colloquio con l’SLO, stanchezza da troppe proteste, recidiva delle multe (35%), presidenti che cambiano.
-- Blocco 6: immagine neutra a 25, prezzo di toni e linee, voce di menu «Notizie» che diventa «Media», due funzioni spostate (vedi «Blocco 6, cosa c’è»).
-- Blocco 7: spese di un arresto da 800 a 300 € (l’avvocato ora si paga a parte), avvocati a 400 e 1200 €, parole usate per l’informatore («parla con la questura», mai «infame»), a un innocente cacciato la verità arriva dopo 2–4 mesi.
-- Blocco 8: età minima 18 anni, numeri della tolleranza, costi di nozze e separazione, nessuna notizia sulla vita privata.
-- Eventi allo stadio: `transport-strike` e `heavy-rain` escono anche a chi ha scelto «Non ci vado»; `law-witness` dice «Tu eri lì» a chi non c’era; i messaggi sul viaggio del gruppo arrivano anche a chi resta a casa; chi non va mai allo stadio vede meno decisioni.
+#### Blocco 1 — gli altri gruppi spendono (2026-12-26, committato in `a09de9e`)
+- **Regola comune** in `src/sim/economy/spending.ts`, numeri in `balance/economy.json` → `spending`: tre mesi d’affitto non si toccano mai; per una coreografia resta anche una riserva di 1.000 € + 8 € a persona; al massimo una coreografia al mese; mai quelle illegali né `anniversary-tarp` e `tribute-banner`, legate a un giorno preciso.
+- **Altri gruppi** (`src/sim/curva/spending.ts`): pagano la loro parte di ogni trasferta non vietata e le proprie coreografie, la sera della partita in casa. Le loro coreografie sono **solo cassa e notizie**: non spostano tifo, rispetto o reputazione.
+- **Coreografia comune:** chi aderisce paga la parte che non paghiamo noi, divisa per numero di persone; un messaggio dice il conto.
+- **Il nostro capo**, se non è il protagonista (`src/sim/support/leaderPlan.ts`, sul modello di `npcDay`): la scrive nel piano partita e manda un messaggio. Mai sopra una scelta del protagonista (`plan.choreographyBy`, campo facoltativo: il formato resta v11), mai se il protagonista è responsabile coreografie.
+- **Trovato misurando e corretto:** un gruppo di circa 50 persone con una sede da 150 € al mese finiva a zero per le trasferte. Da qui i tre mesi d’affitto messi da parte.
+- **Limiti noti:** nella prima stagione gli altri fanno poche coreografie (0,18 a gruppo), perché partono con 200–650 €; la riserva del nostro gruppo si controlla quando il capo sceglie, non quando si paga; una contestazione che parte dopo può finire sulla stessa partita di una coreografia già scelta dal capo.
+- **Strumenti** (in `prove.local/strumenti/`, fuori da git): `chiusura.sh` + `riassunto-m8.cjs "TAG1 TAG2" "semi" "modi"` per il confronto, `stagioni.measure.ts` per le coreografie a stagione, `salvataggi-m8b1.measure.ts`. Il codice «prima» è in `prove.local/prima-m8/src` (variabile `SRC`).
 
-**Blocco 9, cosa c’è** (2026-12-26, `7d304cc`)
-Nessuna funzione nuova (tranne la cassa dei gruppi che si uniscono, chiesta da David), nessun numero di bilanciamento cambiato, formato v11 invariato.
+**Misura** (16 carriere da 10 stagioni, 4 squadre, semi 900 e 901; file `fine-m8prima-*` e `fine-m8b1fine-*`):
 
-*Prova da 10 stagioni* (4 squadre, seme 900, medie a stagione; colonna «normale» = capo che tratta senza fretta: coreografia ogni 3 partite in casa, un post ogni 14 giorni, metà dei comunicati). Ultime due colonne: casi estremi, misurati prima delle correzioni; le prime due sono sul codice corretto.
-
-| | Passivo | Capo normale | Capo che concilia sempre | Linea dura sempre (6 stagioni) |
+| | Passivo, prima | Passivo, dopo | Capo normale, prima | Capo normale, dopo |
 |---|---|---|---|---|
-| Rispetto | 83 | 70 | 36 (51 → 25) | 93 |
-| Reputazione | 68 | 80 (dal 4º anno 88–92) | 90 (dal 4º anno 97) | 93 (dal 3º anno 98) |
-| Immagine | 26 | 28 | 51 | 7 |
-| Attenzione | 44 | 46 | 41 | 79 |
-| Rapporto con la società | −25 | −17 | +8 | −93 |
-| Coesione | 72 | 72 | 74 | – |
-| Egemonia cambiata (partite su 4) | 2 | 3 | 4 | 0 |
-| Scontri | 7,6 | 8,1 | 7,9 | 7,0 |
-| Multe / chiusure | 3,5 / 0,2 | 3,0 / 0,1 | 3,5 / 0,1 | 7,5 / 1,5 |
+| Altri gruppi, cassa mediana 2026 → 2034 | 1.258 → 10.685 | 846 → 1.209 | 1.204 → 11.700 | 839 → 1.126 |
+| Altri gruppi, cassa massima | 29.685 | 2.963 | 32.364 | 3.428 |
+| Fusioni con noi, la più ricca | 15.458 | 1.160 | 18.702 | 1.371 |
+| Nostra cassa, media / massimo | 13.113 / 36.080 | 4.378 / 17.539 | 4.749 / 36.901 | 4.011 / 29.432 |
+| Nostra reputazione, media | 67,1 | 75,0 | 82,0 | 82,1 |
+| Rispetto / immagine / attenzione | 80,5 / 25,4 / 45,5 | 79,8 / 27,1 / 44,6 | 71,6 / 27,6 / 46,0 | 71,8 / 27,4 / 46,6 |
 
-- **In Italia, uguale per tutti:** 1–3 cambi di rapporto a stagione (media 2,2), odi 31–41, gemellaggi 2–5, amicizie 3–15, 15 episodi minori, 29 allenatori e 6–7 presidenti nuovi. Giustizia: arresti 1,6–2, processi 2,4–2,9, quattro esiti tutti presenti, informatori 0,2.
-- **Risposta alla domanda del blocco:** per chi gioca da passivo o da capo normale niente resta fermo a 0 o a 100 e i valori stanno negli intervalli già misurati. Restano agli estremi solo gli stili spinti al massimo.
-- **Da dove vengono gli estremi** (punti a stagione): *reputazione dei capi attivi*, trasferte +8/+12 e coreografie +11/+24 contro un ritorno di −24/−28; *rispetto di chi concilia sempre*, comunicati concilianti −9, richieste e colloqui con la società −6, eventi della curva −4, e sotto 60 il rispetto non risale da solo; *società con la linea dura*, partite con sciopero e fumogeni −93, comunicati e post −21, contro un ritorno di +109. Numeri non toccati: è materia di M9c.
+- Nessun altro gruppo resta a zero. La reputazione sale solo da passivi: ora il gruppo fa coreografie anche senza il protagonista.
+- **La nostra cassa cresce ancora** quando tutto va bene (massimo 29.432 € da capo): sede, materiale e merchandising (blocchi 5–7) dovranno tenerne conto.
+- **Da ricontrollare in chiusura:** condanne dal 18,5% al 22,4% dei processi. Potrebbe pesare che gli altri gruppi hanno meno soldi per gli avvocati, ma le due misure intermedie davano 17,9% e 20,0% e tra una carriera e l’altra si va da 0 a 34%: non è dimostrato.
+- Un giorno simulato: mediana da circa 3,5 a 6 ms, misurato a computer libero (limite 200 ms).
 
-*Revisione di tutta la fase* (`ultras-reviewer`, tre parti, `29f0ec9..37a18fb`): nessun problema bloccante. Ogni segnalazione è stata verificata nel codice. **Corretto, ognuno con il suo test:**
-- **Inviti alla partita a chi non può entrare** (DASPO, infortunio, trasferta vietata): 9 eventi con effetto `attendMatch`. La regola è `shutOutOf` in `attendance.ts`, applicata a tutti in `prepareEvent`; un evento nuovo non deve fare niente. `away-trip-offer-followup` esce solo a chi c’era.
-- **Soldi sotto zero:** bloccavano anche ciò che è gratis o già pagato (partita con abbonamento, compiti, sede). Ora si usa `canPay` (`members/people.ts`).
-- **Domande al capo rimaste a chi non è più capo** (fusione, gemellaggi, voto comune, settore chiuso): campo `leaderOnly` negli eventi e `dropLeaderDecisions`; la decisione si ritira da sola e il gruppo decide senza di lui.
-- **Perquisizione a casa:** con la polizia alla porta si poteva svuotare la casa dall’Inventario. Ora è bloccato.
-- **Curva:** il gruppo nato da una scissione dal nostro non viene più a chiederci un posto; `curva-newcomers` esce solo se l’altro gruppo ha davvero sei persone da perdere.
-- **Società:** `club-fine-bill` solo dopo una multa vera (non una chiusura); `club-coach-gate` non chiede conto della sconfitta a un allenatore appena arrivato.
-- **`partner-daspo`** non esce a chi ha l’obbligo di firma (il testo parla di un pomeriggio libero).
-- **Sospettato a cui si danno notizie false che lascia il gruppo:** adesso un messaggio (`lawMsg.fedGone`), che non rivela se parlava.
-- **Testi** che potevano dire il falso, IT+EN (`tests/m7Texts.test.ts`): addii di allenatore e presidente, voto sulla contestazione («1 voti»), due post, durata degli accordi, chiusura a fine calendario, multa a un membro, colletta, voto comune.
-- **Controller e tastiera:** la storia di una coppia in «Tifoserie» si scorre con le frecce.
-- **Numeri nel codice** spostati nei JSON con gli stessi valori: `curva.json` → `phases.ages`, `common.npc.closeDays`.
-
-*Un gruppo che si unisce a un altro gli porta cassa e materiale* (David, 2026-12-26: «Sì, passano»; prima sparivano)
-- `handOver` in `sim/curva/lifecycle.ts`: cassa, cassa legale e tutto l’inventario, torce comprese, messo dove tiene il suo chi accoglie (in sede, o a casa se non ne ha una). Vale anche tra due gruppi guidati da altri. **Lo striscione no**: i testi dicono che lo piegano loro.
-- Si vede nel messaggio («Cassa del gruppo: +1622 €»), in «Gruppo» → Movimenti di cassa («Gruppi uniti a noi», voce `merger` del registro) e nel resoconto del mese (`inbox.monthlyReport.detailMerger`, solo quel mese). Test in `tests/curvaLife.test.ts`.
-- **Misura:** cassa arrivata 1.956–2.580 € nel primo anno, 5.942 € nel terzo, 18.702 € nell’ottavo, quando un capo normale tiene in media 2.700 €. Causa: gli altri gruppi non pagano trasferte né coreografie, quindi accumulano (mediana 1.000 € nel 2026, 9.000 € nel 2034; massimo 32.000 €). A noi capita circa una volta ogni 10–20 stagioni, più spesso nei primi anni (stima su poche carriere).
-- Salvataggio `blocco9-fusione` (Genuense, capo, 1º gennaio 2027, la richiesta è già aperta; la situazione è stata messa a mano): `salvataggi9.measure.ts`. Guardato a 1280×720 in italiano con `schermate9.cjs`: cassa da 2.946 a 4.568 €, torce da 3 a 6.
-
-**Blocco 9, domande per David** (cambi di gioco: non toccati)
-1. `away-trip-offer` chiede 40 €, ma il 69% delle trasferte possibili costa di più (media 62, massimo 141): il resto si paga il giorno della partita, e chi non ce l’ha resta a casa. I 40 € devono coprire tutto?
-2. I valori agli estremi per gli stili spinti: proposta, lasciarli a M9c.
-
-Già deciso (2026-12-26): la cassa enorme delle fusioni tardive **non si tocca adesso**, niente tetto; si risolve in M8 facendo spendere anche gli altri gruppi («Lo vediamo in M8»).
-
-**Da sapere:** un gruppo guidato da altri paga l’avvocato di un membro solo al terzo giorno del processo, e non riprova se quel giorno mancano i soldi (scritto nello schema, lasciato così).
-**Non provato:** controller vero, touch, testo ingrandito; le correzioni sono coperte dai test, non guardate a schermo una per una.
-
-**Decisioni di David**
-1. Attenzione del gruppo: −6% a settimana. Rispetto sopra 60 e reputazione sopra 50: −5% al mese della parte in eccesso.
-2. Odi storici e gemellaggi iniziali possono cambiare, ma di rado: 1–3 cambi di tipo a stagione in tutta Italia.
-3. Gemellaggio: lo propone il responsabile relazioni esterne con voto del direttivo; il capo decide da solo.
-4. Chiusura del settore vera: la curva resta fuori per quella partita e può scegliere di sostenere da fuori.
-5. Processi del protagonista: archiviazione, assoluzione, multa o condanna con DASPO più lungo; mai un blocco del gioco.
-6. Partner: scelta alla creazione (default single) più un evento in gioco; rottura e matrimonio possibili, figli rimandati. Nelle partite già iniziate arriva solo con l’evento. Il 2026-12-25: il partner ha un nome e il genere lo sceglie il giocatore; alla creazione solo single o in coppia, sposarsi si può solo giocando.
-
-**Blocco 1, cosa c’è**
-- `law.json` → `heat.weeklyDecayGroup { rate, min }` (`sim/law/heat.ts`); i membri restano a −1,5 fisso.
-- `group.json` → `drift` (`sim/group/standing.ts`, a fine mese per ogni gruppo attivo): immagine verso 45 e rapporto col club verso 0 al 10%; rispetto e reputazione solo in calo sopra soglia. Nessun campo nuovo nel salvataggio, nessuna migrazione.
-- `groupMsg.memberLeft.reason.*`: una frase per motivo. Le chiavi del corpo non cambiano, quindi si correggono anche i messaggi già ricevuti. I motivi `switched` e `dissolved` oggi non sono usati da nessuno.
-- **Misura** (4 club, 10 stagioni, abbonato, sempre la prima scelta). Prima, dalla 2ª–3ª stagione: attenzione 80–95, immagine 0, rapporto −100, rispetto e reputazione 100. Ora, medie di stagione: attenzione 25–65, immagine 5–39, rapporto tra −6 e −38, rispetto 63–96, reputazione 46–87; perquisizioni 0–2 a stagione.
-- **Da sapere:** l’immagine resta sotto il traguardo di 45 perché gli episodi pesano più del ritorno; una partita con attenzione a 90 scende sotto 55 in circa 8–9 settimane solo se tranquille. L’egemone non è mai cambiato e gli altri gruppi della curva hanno rispetto fermo: è il blocco 4.
-
-**Blocco 2, cosa c’è**
-- `sim/rivals/evolution.ts`, a fine mese, **solo coppie senza la tifoseria seguita** (la nostra storia cambia solo per ciò che succede a noi). Tutto con `lot()`: nessuno stato salvato, nessuna migrazione, RNG del motore non toccato.
-  - *Svolte:* 1–3 cambi di tipo a stagione, per costruzione (`rivals.json` → `evolution`). Odi, rivalità e coppie neutrali cambiano solo se si sono affrontate in quel mese; dopo un cambio la coppia riposa due stagioni intere. Una svolta senza candidati è persa (mai successo nelle misure).
-  - *Episodi minori:* incidenti e visite tra chi si è affrontato; muovono il valore ma mai il tipo.
-- `relations.ts` → `recordEpisode` è l’unico punto che scrive la storia; `change {from, to}` (facoltativo) segna il cambio di tipo. Il ritorno mensile verso la base resta silenzioso: l’ultimo cambio in storia può dire «odio» mentre il rapporto è già tornato «rivalità». Lo stato attuale è sempre `type`.
-- `news.ts`: il giorno dopo ogni cambio esce una notizia `news.rivals.<better|worse>-<tipo>` (3 varianti, IT+EN), «Importante» se riguarda noi. Vale anche per i cambi causati dagli scontri del giocatore.
-- Schermata `fanbases` (menu dopo «Curva»): vista `sim/rivals/views.ts`, UI in `ui/screens/FanbasesScreen.tsx` e `ui/screens/fanbases/`. Scelta, filtro e coppia restano aperti andando alla Scheda club e tornando.
-- **Misura** (4 club, 10 stagioni vere): 1–3 cambi in ogni stagione, media 2,1; 6–22 episodi minori; odi da 33 a 34–38, gemellaggi da 3 a 2–7, amicizie da 7 a 5–9; scontri a stagione invariati (7,4 contro 7,8 del blocco 1, dentro la variabilità).
-- **Da sapere:** i nostri rapporti cambiano tipo di rado (3 volte in 40 stagioni misurate): per farli muovere serve il blocco 3. (fatto).
-- **Non provato:** controller vero e touch; con il testo ingrandito a 1280 le ultime colonne di «I nostri rapporti» richiedono lo scorrimento della tabella.
-
-**Blocco 3, cosa c’è**
-- **Dove:** schermata «Tifoserie» → una coppia nostra → «Diplomazia» (`ui/screens/fanbases/Diplomacy.tsx`). Comandi `proposeTwinning` e `breakTie` (`sim/rivals/commands.ts`); regole in `sim/rivals/{ties,diplomacy}.ts`; numeri in `rivals.json` → `twinning`.
-- **Chi:** il responsabile relazioni esterne propone e il direttivo vota subito, contando le teste; il capo (e il livello 5) decide da solo, ma chi era contrario se la prende (relazione −4, coesione fino a −4).
-- **Proporre** solo da «amicizia»; al massimo 3 gemellaggi nostri, una proposta alla volta, 60 giorni tra due proposte, un anno con la stessa tifoseria. Risposta dopo 3–10 giorni. Accettato: reputazione +2, rispetto +1, morale +2, ma i nemici del nuovo gemellato peggiorano con noi. Rifiutato: reputazione −1.
-- **Rompere** scende di un gradino (gemellaggio → amicizia → neutralità): reputazione −3, rispetto −1, morale −2 (metà per un’amicizia).
-- I **nostri** gemellaggi nascono solo da un patto e finiscono solo per un atto: favori, ospitalità e tempo non superano mai la soglia (`recordEpisode`, `driftRivalries`).
-- **Proposte degli altri:** al massimo una a stagione, tra ottobre e aprile. Dal direttivo si vota, da capo si decide (eventi `tie-motion-*`, `tie-leader-*`).
-- **Ospitalità:** in trasferta da un gemellato ti aspettano sempre, da un’amica una volta su due (`trips.json` → `journey.hospitality`). 10 eventi in `data/events/fanbase-ties.json`. Condizione evento `rivalry`, effetti `rivalry` con `opponent: "friend"` e `tieVote`, parametro `{friend}`.
-- `world.diplomacy` è facoltativo: formato v7 invariato, nessuna migrazione.
-- `ui/components/Dialog.tsx`: chiusa una finestra, il focus torna al pulsante che l’aveva aperta (prima saltava al primo comando). Vale per tutte le finestre.
-- **Misura** (4 club, 10 stagioni, 3 semi). Protagonista che non propone: scontri a stagione 8,3 contro 7,9 con gli eventi del blocco 2 (120 stagioni per parte, dentro la variabilità). Capo che propone appena può (7 partite da 10 stagioni): 1–3 patti e 0–6 rifiuti in 10 stagioni, scontri 5,6–8,4 a stagione, rispetto, reputazione e cassa negli stessi intervalli. Dopo le misure: `npc.breakChance` da 0,35 a 0,15 (in una partita il direttivo aveva sciolto da solo un gemellaggio storico) e pause più lunghe per tre eventi con gli amici, che si ripetevano.
-- **Da sapere:** all’inizio, in 9 delle 14 amicizie di partenza il sì è sotto il 50% (dal 4% al 44%): prima servono favori e trasferte. Chi parte senza amici (es. `romula`) può restarci per anni: nella misura la prima amicizia è arrivata alla nona stagione.
-- **Salvataggi di prova** in `prove.local/` (ignorata da git), da importare in «Salvataggi»: `blocco3-capo` e `blocco3-relazioni-esterne`, Genuense, 16 dicembre 2026, 4 giorni prima di Genuense–Atalanda.
-- **Non provato:** controller vero, touch, schermata in inglese. A 1280×720 la scheda della coppia può superare lo schermo e la pagina scorre.
-
-**Blocco 4, cosa c’è**
-- **Dove:** `sim/curva/` (fasi, contesa, nascite e fusioni, aggregati, decisioni comuni, mediazione, conferma di giugno), numeri e formule in `curva.json` e `schemas/curvaBalance.ts`, 11 eventi in `data/events/curva-life.json`, schermata in `ui/screens/curva/`. `world.curva` è facoltativo: formato v7 invariato.
-- **Regole:** propongono il capo del gruppo egemone e il portavoce, con voto dei capi per teste; il capo ultras decide da solo e chi era contrario se la prende. Una decisione a partita, 28 giorni tra due nostre. Coreografia, trasferta e contestazione comuni chiedono che quella cosa sia già nel piano partita. L’egemone NPC propone 1–2 volte a stagione; il protagonista che guida un altro gruppo vota con un evento. Mediazione solo per portavoce e capo ultras. A giugno gli altri gruppi confermano o tolgono i due ruoli.
-- **Scelta da riferire a David:** il tifo coordinato passava quasi sempre e non costava nulla; ora i gruppi che si uniscono guadagnano 1 punto di rispetto (`common.support.respect`).
-- **Misura, protagonista passivo** (12 partite da 10 stagioni, prima di questo ritocco e delle pause più lunghe di due eventi): egemonia cambiata in 8 partite su 12, sfidante entro 10 punti nel 10% dei giorni, 5–9 cambi a stagione in Italia, scontri 7,5 a stagione (prima 8,3 su 4 partite). Prima del blocco l’egemonia non cambiava mai.
-- **Misura, portavoce con piani partita** (4 partite da 10 stagioni per parte): con le decisioni comuni scontri 289 contro 276, vinti 76 contro 56; rispetto medio 84 contro 80, reputazione 90 contro 88.
-- **Tempi:** giorno più lento 115 ms misurato da solo (6 stagioni); con più simulazioni in parallelo i picchi salgono e non fanno testo.
-- **Chiusura:** `curva-dispute` ha 300 giorni di pausa (nella partita peggiore da 11 a 5 volte in 10 stagioni). `curva-challenge-rank` resta raro (circa una volta in 10 stagioni): richiede livello 1–3 nel gruppo egemone con uno sfidante vicino.
-- **Nomi che cominciano con «Gruppo»:** «il gruppo Gruppo Caruggi» diventa «il Gruppo Caruggi» in tutti i testi (`groupNames` in `src/i18n/index.ts`, test `tests/groupNames.test.ts`). Nei testi si continua a scrivere «il gruppo {group}».
-- **Da sapere:** chi arriva al vertice trova quasi tutti i gruppi contrari: prima servono rapporti (mediazione, eventi, decisioni passate). Coreografia comune e trasferta comune sono state misurate, la contestazione comune solo nei test. Il nostro gruppo cresce molto in 10 stagioni (+47/+80% senza intervenire): c’era già prima, da vedere in M9c.
-- **Salvataggi di prova** in `prove.local/`: `blocco4-centro-conteso`, `blocco4-portavoce`, `blocco4-capo-ultras`, Genuense, 2 dicembre 2026, 4 giorni prima di Genuense–Romula in casa. Importati e fatti avanzare di due mesi via codice, controllati anche a schermo.
-- **Non provato:** controller vero, touch, voto su una proposta altrui visto nell’interfaccia (coperto dai test).
-
-**Blocco 5, cosa c’è**
-- **Dove:** `sim/club/` (richieste e colloquio con l’SLO, accordi, contestazione, persone, settore chiuso, capo NPC, altri gruppi), numeri in `club.json`, formule nell’intestazione di `schemas/clubBalance.ts`, recidiva in `matchday.json` (`sanctions.repeat`), 9 eventi in `data/events/club-life.json`, schermata in `ui/screens/society/`. `world.clubAffairs` è facoltativo: formato v7 invariato, nessuna migrazione.
-- **Chi decide:** richieste e colloqui il responsabile dei rapporti istituzionali, il vice capo o il capo; contestazione, presidio e settore chiuso solo il capo. Se non guida il protagonista fa il capo NPC, con voto in direttivo sulla contestazione.
-- **Accordi:** biglietti, spazio per il materiale, via libera alle coreografie, striscioni ai varchi. Una richiesta alla volta, costano 1 punto di rispetto, valgono fino al 30 giugno (se ottenuti negli ultimi 60 giorni, fino alla fine della stagione dopo) e possono saltare dopo multe, chiusure e proteste.
-- **Contestazione:** dà un bersaglio alle proteste. Alza di poco la probabilità di un addio, solo se i risultati danno ragione a chi contesta; finisce comunque a fine stagione. Senza contestazione le proteste non fanno pressione. Dalla quarta partita di protesta in 60 giorni rendono un quarto e costano coesione.
-- **Settore chiuso:** `sim/club/sector.ts` è l’unico punto che dice se la curva è fuori. Quel giorno niente piano, pannello, striscioni, compiti ed eventi dello stadio; il tifo di casa vale 10, più un quarto del solito se il gruppo canta fuori. La cronaca usa le righe `chronicle.closed.*` (elenco in `chronicle.json`, `closedFamilies`): una famiglia nuova che nomina la nostra curva va aggiunta lì.
-- **Presidenti:** adesso cambiano, per età in tutta Italia e per pressione da noi; chi arriva dimezza i rapporti e può ritirare gli accordi.
-- **Misura** (4 squadre da 4 stagioni per stile, medie a stagione; tra parentesi prima del blocco):
-
-| Stile | Multe | Chiusure | Cambi in panchina | Rapporto | Rispetto | Tifo in casa |
-|---|---|---|---|---|---|---|
-| Senza intervenire | 3,1 (3,2) | 0,06 (0) | 0,13 (0,19) | −17 (−17) | 77 (75) | 47 (47) |
-| Chi tratta | 2,9 | 0,06 | 0,25 | −2 | 67 | 52 |
-| Curva dura: sciopero e fumogeni a ogni partita, contro l’allenatore | 7,1 (9,2) | 1,25 (0,5) | 0,56 (0,31) | −86 (−87) | 88 (96) | 49 (50) |
-
-- **Tempi:** giorno più lento 80 ms misurato da solo (2 stagioni).
-- **Contro il presidente** (misurato prima degli ultimi ritocchi, che accorciano la contestazione all’estate): 3 addii in 16 stagioni, contro 2 senza contestare.
-- **Corretto per strada:** «Saranno 1 i minuti di recupero» in tutte le righe del recupero, italiano e inglese.
-- **Salvataggi di prova** in `prove.local/`, Genuense: `blocco5-rapporti-istituzionali` e `blocco5-settore-chiuso` (15 novembre 2026, Genuense–Pisana in casa il 22), `blocco5-capo-contesta` (1º dicembre 2026, squadra sotto le attese, Genuense–Romula il 6). Importati e fatti avanzare di due mesi via codice; la partita a settore chiuso è stata giocata nel browser con tutte e due le scelte.
-- **Non provato:** controller vero, touch, voto del direttivo sulla contestazione visto nell’interfaccia (coperto dai test), chiusura arrivata a calendario finito.
-- **Da sapere:** se l’allenatore va via senza una contestazione vinta esce solo il messaggio che c’era già, non una notizia; gli ospiti possono ancora tendere un agguato anche a settore chiuso.
-
-**Blocco 6, cosa c’è**
-- **Dove:** `sim/media/` (testate e tono in `desk.ts`, pagina in `social.ts` e `posts.ts`, `statements.ts`, `crisis.ts`, gruppo guidato da altri in `npc.ts`), numeri in `media.json`, testate in `data/world/outlets.json`, formule nell’intestazione di `schemas/mediaBalance.ts`, 6 eventi in `data/events/media-life.json`. La schermata `news` ora si chiama «Media»: `ui/screens/NewsScreen.tsx` e `ui/screens/media/`, schede Notizie, Social e Comunicati.
-- **Salvataggio v8:** `world.media` è obbligatorio; la migrazione `v7-to-v8.ts` lo crea e dà una testata alle notizie già uscite, senza tono. Test: `tests/mediaSave.test.ts`.
-- **Testate:** 4 locali e 2 nazionali. Solo le notizie sul nostro gruppo hanno un tono (critica, neutra, favorevole), che muove l’immagine pubblica: 0,3 punti le locali, 0,8 le nazionali. Un testo nuovo che nomina una testata va legato a quella in `pins`; un argomento nuovo che parla di noi va in `topics`.
-- **Chi:** post il social media manager, il responsabile comunicazione, il vice capo o il capo; comunicati gli stessi tranne il social media manager. Altrimenti fanno da soli (post dopo 10 giorni di silenzio, comunicati 1–3 giorni dopo il fatto).
-- **Post:** 7 argomenti e 3 toni, uno ogni 6 giorni. **Comunicati:** scontri, sanzioni, limiti alla trasferta, società, crisi, con 3 linee; uno ogni 5 giorni, un fatto si commenta una volta sola e tanti comunicati ravvicinati pesano meno. **Crisi:** può nascere da un post o da un evento, dura 28 giorni o finisce prima con un comunicato.
-- **Follower:** quelli attesi dipendono da grandezza e reputazione del gruppo. Chi ne ha più del previsto pesa di più con post e comunicati, e ha qualche candidato in più a luglio.
-- **Effetti a catena dell’immagine pubblica** (prima contava solo nel reclutamento): severità di polizia e DASPO da +10% (immagine 0) a −30% (immagine 100), e un traguardo per il rapporto con la società da −10 a +30. Neutra a 25, la media di una carriera senza interventi. Le variazioni pesano meno vicino a 0 e a 100.
-- **Misura** (medie a stagione su carriere da 5 stagioni; 40 stagioni per le prime due colonne, 10 per le altre due, quindi più incerte):
-
-| | Prima del blocco | Senza intervenire | Chi dialoga | Linea dura |
-|---|---|---|---|---|
-| Immagine | 26 | 28 | 47 | 13 |
-| Attenzione | 41 | 41 | 40 | 54 |
-| Rapporto con la società | −21 | −20 | +5 | −44 |
-| Rispetto | 70 | 74 | 61 | 85 |
-| Reputazione | 61 | 64 | 66 | 74 |
-| Scontri | 7,7 | 7,6 | 8,7 | 7,1 |
-| DASPO | 5,1 | 4,2 | 2,6 | 4,6 |
-| Giorni in crisi | – | 5 | 7 | 51 |
-| Follower | – | 9.500 | 9.800 | 12.100 |
-
-  «Chi dialoga» e «Linea dura» sono un capo che pubblica appena può (59 post e 21 comunicati a stagione), quindi il caso estremo.
-- **Tempi:** giorno più lento 92 ms, metà dei giorni sotto 4 ms (660 giorni misurati da soli).
-- **Fuori piano:** `activeGroup` e `protagonistLeads` sono passati da `rivals/ties.ts` a `group/queries.ts`, per evitare import circolari. Comportamento invariato.
-- **Salvataggi di prova** in `prove.local/`, Genuense: `blocco6-pagina` (social media manager, 15 ottobre 2026, 3 giorni prima di Genuense–Ellas Verona), `blocco6-capo-comunicati` (capo, 25 gennaio 2027, scontro e multa a cui rispondere), `blocco6-crisi` (responsabile comunicazione, 2 novembre 2026, crisi appena iniziata; la crisi è stata avviata a mano). Tutti gli 11 salvataggi di prova, compresi gli 8 in formato v7, si aprono, giocano due mesi e si risalvano identici. Lo stesso per una partita creata col codice pubblicato (`f4916fb`, formato v7): `pubblicata-f4916fb`, da `pubblicata.measure.ts`.
-- **Schermate** guardate a 1280×720 in italiano e inglese.
-- **Non provato:** controller vero, touch, testo ingrandito.
-- **Da sapere:** le schede di «Media» si cambiano col focus, non con i dorsali (in tutto il gioco non c’è ancora il cambio scheda coi dorsali: M9b). In tutte le finestre di conferma il testo sta attaccato ai pulsanti, perché `FocusRegion` annulla lo spazio di `.dialog`: c’era già prima, da rifinire in M9a.
-
-**Blocco 7, cosa c’è**
-- **Dove:** `sim/law/` (processi in `trials.ts`, `odds.ts`, `verdict.ts`, avvocati in `lawyers.ts`, informatore in `informer.ts`, verifica in `check.ts` e `suspect.ts`, perquisizione in casa in `homeSearch.ts`, comandi in `commands.ts`), numeri in `justice.json`, **tutte le regole nell’intestazione di `schemas/justiceBalance.ts`**, 6 eventi in `data/events/law-justice.json`, `lw-home-search` rifatto. Schermata `ui/screens/JusticeScreen.tsx` e `ui/screens/justice/`: schede Situazione, Processi, Gruppo (l’ultima solo per chi decide).
-- **Salvataggio v9:** `world.law` ha `trials`, `security`, `lastHomeSearch`. La migrazione `v8-to-v9.ts` dà un processo a ogni arresto del protagonista rimasto aperto, in giorni diversi. Test: `tests/justiceSave.test.ts`.
-- **Processi:** nascono da un arresto, da un fermo con denuncia (20%) o da materiale trovato in una perquisizione, per il protagonista e per i membri del nostro gruppo. Indagini (50–120 giorni), poi archiviazione o udienza (60–150 giorni): assoluzione, multa, condanna con DASPO e obbligo di firma di 6–18 mesi in coda a quello già in corso, mai oltre il tetto di `law.json`. **Nessun esito ferma il gioco**, nemmeno senza soldi o fuori dai gruppi. Contano gravità, precedenti, questore, immagine pubblica e avvocato.
-- **Avvocati:** d’ufficio (gratis), di fiducia (400 €), noto penalista (1200 €); si cambia solo in meglio, fino a 7 giorni prima della data. Per sé: cassa legale fino a 400 €, il resto di tasca propria. Per i membri decide il responsabile legale, il vice o il capo (cassa legale, poi cassa del gruppo); un membro lasciato con l’avvocato d’ufficio quando si poteva pagare se la prende. Le prospettive hanno 5 gradi larghi quanto il salto tra due avvocati: chi paga di più vede cosa cambia.
-- **Informatore:** al massimo uno, tra chi ha `informantRisk` alto, più facile se è sotto processo o giù di morale. Porta perquisizioni e polizia. **Il giocatore vede solo i sospetti**, che possono salire anche per coincidenza; nessuna vista contiene il nome. Verifica interna (10 giorni, costa coesione e morale) → un nome, giusto o sbagliato, con indizi forti o deboli → cacciarlo, affrontarlo, usarlo per far sapere quello che si vuole, lasciar perdere. Messaggi uguali per colpevole e innocente finché non esce la verità.
-- **Perquisizioni a casa:** il materiale «a casa» sta dal responsabile materiale (o dal capo). Se è il protagonista si trovano le scorte vere; chi non custodisce niente non rischia niente. Quelle di fine settimana sono al massimo una ogni 120 giorni; quella che nasce da una perquisizione al gruppo può arrivare anche prima.
-- **Misura** (medie a stagione, 24 stagioni per colonna: le differenze piccole sono caso):
-
-| | Prima, senza intervenire | Prima, capo | Senza intervenire | Capo che non paga avvocati | Capo che paga e fa verifiche |
-|---|---|---|---|---|---|
-| Arresti | 1,6 | 1,5 | 1,8 | 1,8 | 2,3 |
-| DASPO | 1,8 | 2,1 | 2,0 | 2,8 | 3,4 |
-| Diffidati in media | 2,0 | 3,2 | 1,9 | 3,0 | 3,8 |
-| Scontri | 7,8 | 8,4 | 8,5 | 8,6 | 8,5 |
-| Attenzione | 39 | 41 | 42 | 44 | 45 |
-| Coesione | 71 | 70 | 72 | 69 | 68 |
-| Cassa del gruppo | 4.870 | 4.470 | 4.180 | 4.760 | 2.830 |
-| Cassa legale | 385 | 380 | 220 | 300 | 190 |
-| Processi aperti | – | – | 3,0 | 2,6 | 3,3 |
-| Archiviati o assolti | – | – | 71% | 49% | 73% |
-| Informatori nati | – | – | 0,3 | 0,25 | 0,3 |
-| Perquisizioni a casa | – | – | 0,1 | 0,5 | 0,6 |
-
-  Misurato prima di due ritocchi piccoli: la prova di `law-witness` da 12 a 10 (testimoniare andava male 20 volte su 21) e l’evento limitato a fermi e arresti.
-- **Tempi:** giorno più lento 123 ms, metà dei giorni sotto 7 ms (1.440 giorni misurati da soli, con tutti i salvataggi di prova).
-- **Equilibrio degli scontri:** `tests/clashBalance.test.ts` guardava una sola carriera e superava la soglia per caso. Misurate 8 carriere (`equilibrio.measure.ts`): a parità di numeri si vince il 57,8% prima del blocco e il 56,5% dopo, nessuna deriva. Il test ora fa la media di 4 carriere, **stessa soglia**.
-- **Fuori piano:** nove testi inglesi mostravano la data grezza («2026-07-01») in Questura, Profilo, Inventario, Home, Inbox e Gruppo: corretti con `{date, day}`.
-- **Salvataggi di prova** in `prove.local/`, Genuense, protagonista Michele Martini: `blocco7-processo` (membro attivo, 19 ottobre 2026, appena arrestato), `blocco7-responsabile-legale` (9 novembre 2026, tre membri da difendere e sospetti forti: l’informatore c’è davvero, è Ferrari), `blocco7-perquisizione` (responsabile materiale, 23 novembre 2026, polizia alla porta con 6 torce in casa). Le situazioni sono state messe a mano. Tutti i 15 salvataggi di prova (formati v7, v8 e v9) si aprono, avanzano (due mesi; otto i `blocco7-*`, fino alle sentenze) e si risalvano identici: `verifica7.measure.ts`.
-- **Schermate** guardate a 1280×720 in italiano e inglese.
-- **Non provato:** controller vero, touch, testo ingrandito. La revisione di `ultras-reviewer` è prevista nel blocco 9 per tutta la fase.
-
-**Blocco 8, cosa c’è**
-- **Dove:** `sim/career/partner.ts`, numeri in `career.json` → `partner`, **regole nel commento di quella sezione in `schemas/peopleBalance.ts`**, 12 eventi in `data/events/partner-life.json`. Scelta in `NewGameForm.tsx` («Vita privata»: single, con una compagna, con un compagno; nascosta sotto i 18 anni), riquadro «Vita privata» nel Profilo.
-- **Salvataggio v10:** `personalLife` ha `person` (nome, cognome, genere) e `since`. La migrazione `v9-to-v10.ts` lascia single le partite già iniziate. Test: `tests/partnerSave.test.ts`.
-- **Incontro** (`partner-meet`): dal 75º giorno, da single da almeno 90 giorni, ogni 180 giorni al massimo. Si conoscono una donna e un uomo e si sceglie a chi scrivere, o si lascia stare; se la risposta arriva, dopo tre settimane si sta insieme.
-- **Tolleranza** (da 0 a 100): scende un po’ a ogni partita in casa e di più a ogni trasferta, sale quando si resta a casa, torna piano verso 65. Arresti, DASPO, condanne e lavoro perso pesano. Sopra 60 aiuta un po’ il morale, sotto 35 lo abbassa.
-- **Crisi** sotto 32: saltare la prossima partita, parlarne, mettere la curva davanti, chiudere. Se si insiste, può andarsene. **Nozze** dopo 18 mesi, dai 24 anni, con tolleranza da 60 in su: festa grande 2500 €, in comune 400 €, o aspettare; ci si sposa 70 giorni dopo. **Separazione** da sposati: 1000 €.
-- **Testi:** condizione `partner` con `married` e `minDays`, effetti `partner` e `skipMatch`, parametri `{partner}`, `{partner_g}`, `{woman}`, `{man}`. `{partner}` si può usare solo in eventi che chiedono una coppia (lo controlla `tests/eventContext.test.ts`). `partner-sunday` e `partner-meets-curva` usano il nome e concordano col genere.
-- **Scelta e presenza allo stadio combaciano** (David: «Correggile» e poi «Tutti», 2026-12-25). Effetti `skipMatch` e `attendMatch` (`which`: `today` o `next`; `home` per la prossima in casa o fuori; `price` = quanto si paga subito). Tutti i casi stanno nella tabella `PRESENCE` di `tests/matchPresence.test.ts`, che cade se un evento nuovo usa gli effetti senza esserci.
-  - **Non ci va:** pioggia, sciopero, caro biglietti, coda per la trasferta, gelo, turno extra, studio per l’esame, domenica in coppia; più gli esiti auto in panne, treno soppresso, biglietti finiti, biglietto falso.
-  - **Ci va, anche se non era in programma:** pioggia, gelo, esame, domenica in coppia, auto, bus o treno dello sciopero, padre portato allo stadio, biglietto della coda (preso da solo o dall’amico), posto in macchina, bagarino.
-  - **Si paga una volta:** `career.paidAhead` (salvataggio **v11**, migrazione `v10-to-v11.ts`, test `tests/paidAheadSave.test.ts`) ricorda quanto già versato e `matchCost` lo scala. Se i biglietti finiscono, i 25 € non si spendono più.
-  - **Ritocchi collegati:** `away-trip-offer` esce solo se la prossima partita è fuori ed entro 2 giorni, e il seguito («Siete rientrati a notte fonda») arriva 3 giorni dopo, quindi sempre dopo la partita; il testo v1 di `exam-week` non dice più «tra due giorni».
-  - Il giocatore può ripensarci da «Prossime partite» (Home).
-  - **Misura, seconda correzione** (coppie con lo stesso seme, una stagione): chi non ha abbonamento né programmi e accetta ogni invito passa da 0 a 5,3 presenze (±0,3) e da 10 a 24 punti di rispetto (±1,5): prima comprava circa 5 biglietti a stagione e non vedeva una partita. Per chi va sempre nessuna differenza sicura (6 coppie: presenze −3 ±3, rispetto −11 ±10).
-  - **Misura, prima correzione** (20 coppie di carriere con lo stesso seme, una stagione, protagonista che va dappertutto e rinuncia *sempre*, circa 5 volte a stagione, quasi tutte per la coda della trasferta): prima risultava presente 4,2 volte su 5, ora mai. A fine stagione 4 presenze in meno (±2) e circa 12 punti di rispetto in meno (±4; mediana 9). Morale uguale; nessuna differenza misurabile sull’ingresso nel gruppo (5 carriere su 20 prima, 7 su 20 dopo). Chi non rinuncia mai non vede cambiamenti.
-  - Quante volte a stagione escono gli eventi: coda 3,6, caro biglietti 0,9, pioggia 0,3, sciopero 0,25; turno 0,15, gelo 0,03, esame 0 (la misura usa un operaio, l’esame è solo per studenti).
-  - Salvataggio `blocco8-biglietto` (5 novembre 2026): coda per la trasferta aperta, prima una partita in casa (8 novembre) e poi Milano Rossonera fuori (22 novembre). Guardato a schermo: col biglietto dell’amico la trasferta passa a «Ci vado» e il costo da 29 a 4 €.
-  - Salvataggio `blocco8-rinuncia` (29 ottobre 2026, Ubaldo Delmonte): caro biglietti aperto, prima una trasferta (1 novembre) e poi la partita in casa (8 novembre). Guardato a schermo: la trasferta resta «Ci vado», quella in casa passa a «Non ci vado».
-- **Misura** (medie a stagione, 16 stagioni per colonna, protagonista che va anche in trasferta; differenze piccole = caso):
-
-| | Prima la curva | Un po’ e un po’ | Prima la coppia | Single che rifiuta |
-|---|---|---|---|---|
-| Tolleranza media | 50 | 52 | 61 | – |
-| Rotture | 0,5 | 0,06 | 0 | – |
-| Matrimoni | 0 | 0,13 | 0,25 | – |
-| Decisioni di coppia | 4,2 | 4,0 | 3,9 | 1,8 |
-| Morale | 83 | 81 | 83 | 83 |
-| Rendimento al lavoro | 94 | 95 | 95 | 95 |
-
-  Prima del blocco la coppia (scritta a mano nello stato) non aveva conseguenze: nessuna rottura nemmeno a tolleranza 38. Le decisioni del single sono misurate dopo l’ultimo ritocco dell’incontro (8 stagioni; prima erano 3,2), le altre colonne prima: quel ritocco tocca solo chi è single. Con gli stessi numeri nuovi, 4 single che scrivono a qualcuno sono in coppia tra ottobre e maggio della prima stagione.
-- **Tempi:** giorno più lento 72 ms, metà dei giorni sotto 4 ms (1.400 giorni misurati da soli).
-- **Salvataggi di prova** in `prove.local/`, Genuense, protagonista Ubaldo Delmonte, 27 anni: `blocco8-incontro` (21 ottobre 2026), `blocco8-crisi` (25 novembre 2026, 4 giorni prima di una partita in casa), `blocco8-nozze` (27 gennaio 2027), `blocco8-processo` (21 ottobre 2026, arrestato il giorno prima). Le situazioni sono state messe a mano. Tutti i 19 salvataggi di prova (formati da v7 a v10) si aprono, avanzano 200 giorni e si risalvano identici.
-- **Schermate** guardate a 1280×720: modulo in italiano; decisioni, risposte e Profilo in italiano, più un campione in inglese.
-- **Non provato:** controller vero, touch, testo ingrandito, protagonista donna visto a schermo (i testi sono coperti dai test).
-- **Da sapere:** durante un DASPO senza obbligo di firma la tolleranza sale, perché si è a casa. Dopo un rifiuto si aspettano sei mesi prima di un altro incontro. L’e2e nuovo è in `e2e/partner.spec.ts`.
-
-### 0.11 Eventi allo stadio solo se ci vai — fatto (2026-12-25), committato (`b0ce301`)
-
-**Decisione di David (2026-12-25), parole sue:** «Solo se ci vai. Escono solo i giorni in cui vai alla partita; i compiti restano come sono».
-
-**Come funziona**
-- **Una regola sola:** `absenceReason` in `src/sim/career/attendance.ts` dice cosa tiene lontano il protagonista (settore chiuso, nessun programma, DASPO, infortunio, trasferta vietata, soldi) o `null` se ci va. La usano `processFollowedMatch` la sera e gli eventi del mattino, tramite `goesToday`.
-- **Mattino:** condizione nuova `{ "type": "goesToMatch", "value": true }` (34 eventi: tutto l’elenco di partenza, `unofficial-scarves` intero, perché le due varianti hanno le stesse scelte).
-- **Sera:** `{ "type": "activityToday", "activity": "match" }`. Ai 10 dell’elenco se ne sono aggiunti 4 trovati rileggendo i testi: `matchday-outflow`, `matchday-id-check`, `matchday-banner-damaged`, `curva-drums` (quest’ultimo esce anche in sede, come prima).
-- **Scontri:** `activityToday` ha anche `"clash"` (era nello scontro di oggi). Serve a `cl-found-material` e `cl-footage-id`, che uscivano anche a chi non c’era: il secondo poteva dare un DASPO a chi era rimasto a casa. Non si usa `match`, perché uno scontro dopo la partita si risolve il giorno dopo.
-- **Trasferte:** basta «ci va». Chi parte senza il pullman del gruppo (il gruppo non organizza) è raro: 1–2 volte su circa 470 presenze misurate.
-- **Non toccati:** gli eventi che decidono se ci va, quelli per chi resta fuori, quelli al telefono, al lavoro, in sede o in ospedale, i messaggi senza scelte, i compiti. L’elenco con il motivo è la tabella `ELSEWHERE` di `tests/stadiumEvents.test.ts`.
-- **Salvataggio:** formato invariato (v11). Una decisione già aperta resta rispondibile, anche se nel frattempo si cambia idea.
-
-**Per un evento nuovo:** se chiede il giorno della partita (o di uno scontro) e ha scelte, deve avere una delle condizioni oppure stare in `ELSEWHERE`; altrimenti il test cade.
-
-**Misura** (una stagione, 16 coppie di carriere con lo stesso seme, ± errore; `stadio.sh`, `stadio.measure.ts`, `riassunto-stadio.cjs`; «prima» = `prove.local/prima-stadio/src`):
-
-| | Non va mai, passa in sede | Non va mai, nemmeno in sede | Va solo se invitato | Solo abbonamento | Va sempre |
-|---|---|---|---|---|---|
-| Decisioni | 35,2 → 26,7 (±1,3) | 27,8 → 16,3 (±1,1) | 37,1 → 30,9 (±1,1) | 40,9 → 34,5 (±1,6) | 46,8 → 45,8 (±1,0) |
-| di cui nei primi 90 giorni | 8,2 → 7,3 | 7,8 → 6,3 | 7,7 → 7,4 | 8,2 → 7,6 | 8,4 → 8,5 |
-| Pausa più lunga senza decisioni (giorni) | 34 → 41 | 42 → 72 | 34 → 40 | 33 → 37 | 30 → 31 |
-| Messaggi senza scelte | 81 → 91 | 84 → 96 | 82 → 88 | 78 → 84 | 70 → 72 |
-| Eventi dello stadio vissuti da casa | 10,9 → 0 | 12,0 → 0 | 10,3 → 0,1 | 6,5 → 0 | 1,8 → 0,1 |
-| Presenze | 0 | 0 | 5,5 → 6,9 (±0,5) | 18,7 → 18,3 | 29,1 → 30,1 (±1,2) |
-| Rispetto a fine stagione | 12,1 → 8,9 (±0,9) | 9,9 → 6,3 (±0,4) | 23,2 → 23,5 | 35,6 → 34,6 | 65,4 → 67,2 |
-
-- **Cosa prende il posto:** in gran parte messaggi e notizie senza scelte. Tra le decisioni salgono, per chi non va mai, `heavy-rain` (0,1 → 0,7) e `transport-strike` (0,3 → 0,8), poi `rival-at-the-bar` (1,6 → 2,0) e `partner-weekend` (0,8 → 1,1): poco più di mezza volta in più a stagione al massimo.
-- **Il rispetto in meno** è quello che prima si guadagnava da casa rispondendo a scene di stadio.
-- **Lo 0,1 rimasto:** la mattina ci andava, poi qualcosa successo lo stesso giorno lo ha tenuto fuori. Con «prima» e «dopo» il livello raggiunto è uguale.
-- **Tempi:** metà dei giorni sotto 7 ms, 95% sotto 50 ms, il più lento 202 ms (4.800 giorni, con tre misure insieme sul computer; da soli non rimisurati).
-
-**Salvataggi di prova** in `prove.local/`, Genuense, membro attivo con abbonamento, «Ci vado» già scelto (`salvataggi-presenza.measure.ts`, che li cerca apposta: situazioni nate da sole, solo il ruolo è dato a mano):
-| Salvataggio | Da dove | Con «Ci vado» | Con «Non ci vado» |
-|---|---|---|---|
-| `stadio-mattina` | 24 ottobre 2026, vigilia di Genuense–Sassolo | Continua → controlli ai varchi | nessuna decisione |
-| `stadio-trasferta` | 28 novembre 2026, vigilia della trasferta con l’Atalanda | Continua → coda in autostrada | nessuna decisione |
-| `stadio-sera` | 1 novembre 2026, giorno della partita con la Cremonenze | Simula → deflusso | nessun evento dello stadio (arriva un compito, «Volantini») |
-
-**Schermate** guardate a 1280×720 in italiano: i tre salvataggi, con «Ci vado» e con «Non ci vado», si comportano come in tabella (`schermate-stadio.cjs`).
-
-**Da sapere:** gli eventi che decidono se ci va (`transport-strike`, `heavy-rain`, …) escono anche a chi ha già scelto «Non ci vado», e la risposta può riportarlo alla partita: era così anche prima, lasciato com’era.
-
-**Test esistenti adattati** (cambia solo la preparazione, non cosa controllano): in `curvaTable.test.ts` il protagonista ora va alla partita, o è passato in sede; in `matchPresence.test.ts` la carriera di prova gira senza gli altri eventi che chiedono se andare, perché la risposta automatica a uno di quelli (`transport-strike`) lo rimandava alla partita appena saltata.
-
-**Da sapere:** i messaggi del viaggio del gruppo (`trips.msg.*`: partenza, guasto, controllo, «Incontrate i tifosi…») arrivano ancora anche a chi resta a casa, come tutti i messaggi senza scelte.
-
-**Non provato:** controller vero, touch.
-
-### 0.12 M8 — da dove parte (non iniziata, piano da fare e da confermare)
-
-Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo sostituisce.
-
-| Area (CLAUDE.md) | Cosa c’è già | Cosa manca |
-|---|---|---|
-| Economia (21) | `src/sim/economy/`: `moveCash` è l’unico modo di toccare la cassa, `Group.ledger` tiene 12 mesi, `groupFinance.ts` calcola quote, tessere, bar, affitto e materiale, `monthlyReport.ts` manda il resoconto | Merchandising, bilancio con storico, raccolte e feste; il tesoriere che sottrae fondi (nessun sistema in `src/sim` legge `honesty`) |
-| Altri gruppi della curva | Pagano solo affitto e materiale | **Deciso da David:** spendono anche per trasferte e coreografie. Poi rimisurare le fusioni |
-| Soldi personali (9.3, 21) | Stipendio per lavoro in `career.json`, `canPay`, `career.paidAhead` | Da decidere nel piano cosa aggiungere |
-| Sede e inventario (12) | `Headquarters.level` (`garage`, `small`, `full`) dalla nascita del gruppo; affitto e bar per livello; `relocateWithoutHq` in `group/inventory.ts` è pronta | Prendere, cambiare o perdere la sede; capienza, laboratorio, sala riunioni |
-| Materiale (20) | Bandiere, tamburi, megafoni e striscioni di sezione sono in inventario, ma nessuna regola li usa (`itemsBalance.ts`, uso `support`) | L’effetto sul tifo |
-| Meteo (22.1) | Agganci già pronti e a zero: `weatherSeverity()` in `support/planBase.ts` (coreografie) e il termine `weather` dell’indice di tifo. Le città hanno `area` in `clubs.json` | Il sistema, `balance/weather.json`, gli effetti |
-| Pioggia finta | `isRainyMatch` in `football/chronicle.ts` decide da sola se piove; gli eventi `heavy-rain`, `freezing-midweek`, `matchday-cold-queue` e le notizie `news-weather-*` escono senza sapere che tempo fa | Devono leggere il meteo vero, altrimenti cronaca, eventi e notizie si contraddicono |
-| Politica (22.2) | Solo i divieti della questura per singola trasferta (`trips.json`, `residentsBan`) e il settore chiuso (`club/sector.ts`). Il nome `politics` è libero; `ideology` è un’altra cosa | Misure nazionali e regionali con durata ed effetti |
-
-- **Salvataggio:** oggi formato v11; uno stato nuovo vuole v12 con la sua migrazione e il test sull’importazione vera.
-- **Tetti da non rompere:** `tests/economy.test.ts` controlla che i conti tornino per tre stagioni e che la cassa non finisca. Prima e dopo ogni blocco: `chiusura.sh` con `passive` e `normal`.
-- **Un evento nuovo del giorno di partita** con scelte segue la regola di 0.11; uno rivolto al capo vuole `leaderOnly`.
+**Verifiche del blocco 1:** typecheck e lint puliti; Vitest 1102/1102 (95 file, 25 test nuovi in `tests/groupSpending.test.ts`); Playwright 57/57; 27 salvataggi di prova su 27 si aprono, giocano 200 giorni e si risalvano identici. Visti nell’interfaccia: messaggio del capo (IT e EN), piano partita, notizie sugli altri gruppi (IT), conto diviso (IT). **Non visti nell’interfaccia:** notizia e conto in inglese; `body` senza «puoi cambiarla», che arriva a chi non può toccare il piano.
 
 ---
 
