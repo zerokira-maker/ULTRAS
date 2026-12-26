@@ -11,6 +11,7 @@ import { partnerCondition } from '@/sim/career/partner';
 import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
+import { isEveningKickoff } from '@/sim/football/fixtures';
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
@@ -20,6 +21,7 @@ import { lawCondition } from '@/sim/law/eventEffects';
 import { mediaCondition } from '@/sim/media/eventEffects';
 import { pickCurvaGroups } from '@/sim/curva/picks';
 import { followedGroups } from '@/sim/curva/queries';
+import { weatherCondition } from '@/sim/weather/condition';
 import { affiliatedGroup, nextMatch, resolveOpponent, statValue, todaysMatch } from './context';
 import type { EffectScope } from './types';
 
@@ -59,9 +61,13 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'matchday': {
       const today = isMatchday(world);
       if (!today) return !c.value;
-      if (c.home === undefined) return c.value;
+      if (c.home === undefined && c.evening === undefined) return c.value;
       const match = todaysMatch(world, data);
-      return c.value === (match !== null && match.home === c.home);
+      const same =
+        match !== null &&
+        (c.home === undefined || match.home === c.home) &&
+        (c.evening === undefined || isEveningKickoff(data, match.kickoff) === c.evening);
+      return c.value === same;
     }
     case 'hasNextMatch': {
       const next = nextMatch(world, data);
@@ -157,6 +163,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       if (c.activity === 'hub') return p.career.hubVisits.lastOn === world.date;
       if (c.activity === 'clash') return world.clashes.history.some((r) => r.date === world.date && r.protagonist !== null);
       return p.career.lastMatch?.date === world.date && p.career.lastMatch.attended;
+    case 'weather':
+      return weatherCondition(world, data, c);
     case 'chance':
       return ctx.rng.chance(c.p);
     case 'any':

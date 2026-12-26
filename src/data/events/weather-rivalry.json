@@ -2,19 +2,12 @@
   "events": [
     {
       "id": "heavy-rain",
-      "weight": 7,
+      "weight": 24,
       "repeatable": true,
       "cooldownDays": 40,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true,
-          "home": true
-        },
-        {
-          "type": "month",
-          "months": [10, 11, 12, 1, 2, 3, 4]
-        }
+        { "type": "matchday", "value": true, "home": true },
+        { "type": "weather", "at": "match", "is": ["rain"] }
       ],
       "choices": [
         {
@@ -82,22 +75,13 @@
     },
     {
       "id": "freezing-midweek",
-      "weight": 7,
+      "weight": 10,
       "repeatable": true,
       "cooldownDays": 40,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true
-        },
-        {
-          "type": "weekday",
-          "days": [2, 3]
-        },
-        {
-          "type": "month",
-          "months": [12, 1, 2]
-        }
+        { "type": "matchday", "value": true, "evening": true },
+        { "type": "weekday", "days": [2, 3] },
+        { "type": "weather", "at": "match", "is": ["cold"] }
       ],
       "choices": [
         {
@@ -181,22 +165,13 @@
     },
     {
       "id": "heat-faint",
-      "weight": 5,
+      "weight": 25,
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true
-        },
-        {
-          "type": "goesToMatch",
-          "value": true
-        },
-        {
-          "type": "month",
-          "months": [7, 8, 9]
-        }
+        { "type": "matchday", "value": true },
+        { "type": "goesToMatch", "value": true },
+        { "type": "weather", "at": "match", "is": ["heat"] }
       ],
       "choices": [
         {
@@ -1072,6 +1047,472 @@
         }
       ],
       "defaultChoice": "bus"
+    },
+    {
+      "id": "wind-banner",
+      "weight": 20,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "wind"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "hold",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "physique",
+                "stamina"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "physique",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.wind-banner.outcome.holdOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.wind-banner.outcome.holdBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hands",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.wind-banner.outcome.hands"
+            }
+          ]
+        },
+        {
+          "id": "lower",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.wind-banner.outcome.lower"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "hands"
+    },
+    {
+      "id": "sunny-terrace",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 75,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true,
+          "evening": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "clear"
+          ],
+          "not": [
+            "cold"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "front",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "composure"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.sunny-terrace.outcome.frontOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.sunny-terrace.outcome.frontBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.sunny-terrace.outcome.side"
+            }
+          ]
+        },
+        {
+          "id": "nod",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "side"
+    },
+    {
+      "id": "away-open-sector",
+      "weight": 18,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "rain"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "share",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.away-open-sector.outcome.share"
+            }
+          ]
+        },
+        {
+          "id": "sing",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "voice",
+                "charisma"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "voice",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.away-open-sector.outcome.singOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.away-open-sector.outcome.singBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelter",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.away-open-sector.outcome.shelter"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "share"
+    },
+    {
+      "id": "forecast-material",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 3
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "heavyRain",
+            "wind"
+          ]
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "supervisor"
+        }
+      },
+      "choices": [
+        {
+          "id": "cover",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.forecast-material.outcome.cover"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "organization"
+              ],
+              "difficulty": 9,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "organization",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.forecast-material.outcome.leaveOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.forecast-material.outcome.leaveBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.forecast-material.outcome.trust"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "trust"
     }
   ]
 }

@@ -302,18 +302,12 @@
     },
     {
       "id": "news-weather-rain",
-      "weight": 2,
+      "weight": 7,
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
-        {
-          "type": "month",
-          "months": [10, 11, 12, 1, 2, 3]
-        },
-        {
-          "type": "matchday",
-          "value": false
-        }
+        { "type": "matchday", "value": false },
+        { "type": "weather", "at": "next", "is": ["rain"] }
       ],
       "silent": true,
       "effects": [
@@ -326,14 +320,12 @@
     },
     {
       "id": "news-weather-heat",
-      "weight": 2,
+      "weight": 14,
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
-        {
-          "type": "month",
-          "months": [7, 8, 9]
-        }
+        { "type": "hasNextMatch", "withinDays": 5, "home": true },
+        { "type": "weather", "at": "next", "is": ["heat"] }
       ],
       "silent": true,
       "effects": [
@@ -1542,20 +1534,13 @@
     },
     {
       "id": "news-weather-winter-evening",
-      "phase": "evening",
+      "phase": "morning",
       "weight": 2,
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true,
-          "home": true
-        },
-        {
-          "type": "month",
-          "months": [11, 12, 1]
-        }
+        { "type": "matchday", "value": true, "home": true, "evening": true },
+        { "type": "month", "months": [11, 12, 1] }
       ],
       "silent": true,
       "effects": [
@@ -1569,18 +1554,13 @@
     {
       "id": "news-weather-cold",
       "phase": "morning",
-      "weight": 2,
+      "weight": 5,
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
-        {
-          "type": "month",
-          "months": [12, 1, 2]
-        },
-        {
-          "type": "matchday",
-          "value": false
-        }
+        { "type": "month", "months": [11, 12, 1, 2, 3] },
+        { "type": "matchday", "value": false },
+        { "type": "weather", "at": "next", "is": ["cold"] }
       ],
       "silent": true,
       "effects": [
@@ -1598,15 +1578,8 @@
       "repeatable": true,
       "cooldownDays": 120,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true,
-          "home": true
-        },
-        {
-          "type": "month",
-          "months": [3, 4, 10, 11]
-        }
+        { "type": "matchday", "value": true, "home": true },
+        { "type": "weather", "at": "match", "is": ["wind", "rain"] }
       ],
       "silent": true,
       "effects": [
@@ -1837,19 +1810,13 @@
     {
       "id": "news-stadium-floodlights",
       "phase": "evening",
-      "weight": 3,
+      "weight": 10,
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true,
-          "home": true
-        },
-        {
-          "type": "month",
-          "months": [10, 11, 12, 1, 2]
-        }
+        { "type": "sectorClosed", "value": false },
+        { "type": "matchday", "value": true, "home": true, "evening": true },
+        { "type": "weather", "at": "match", "is": ["cold"] }
       ],
       "silent": true,
       "effects": [
@@ -2146,6 +2113,187 @@
           "type": "news",
           "key": "news.law.lawyers-appeal",
           "scope": "national"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-wind",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "wind"
+          ]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-wind",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-sun",
+      "phase": "morning",
+      "weight": 2,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": true
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "clear"
+          ],
+          "not": [
+            "cold",
+            "heat",
+            "wind"
+          ]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-sun",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-storm",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "weather",
+          "at": "next",
+          "is": [
+            "heavyRain"
+          ]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-storm",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-played-rain",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        { "type": "sectorClosed", "value": false },
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "rain"
+          ]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-played-rain",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-played-heat",
+      "phase": "evening",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        { "type": "sectorClosed", "value": false },
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "heat"
+          ]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-played-heat",
+          "scope": "local"
+        }
+      ]
+    },
+    {
+      "id": "news-weather-away-cold",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": false
+        },
+        {
+          "type": "weather",
+          "at": "match",
+          "is": [
+            "cold"
+          ]
+        }
+      ],
+      "silent": true,
+      "effects": [
+        {
+          "type": "news",
+          "key": "news.weather-away-cold",
+          "scope": "local"
         }
       ]
     }

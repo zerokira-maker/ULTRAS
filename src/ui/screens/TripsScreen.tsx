@@ -8,7 +8,7 @@ import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
 import { QueryView } from './football/common';
-import { useLanguage } from './shared';
+import { forecastText, useLanguage } from './shared';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
 
@@ -91,6 +91,7 @@ export function TripsScreen() {
                     rivalry: t(`rivalry.type.${match.rivalry}`),
                   })}
                 </p>
+                <p data-testid="trip-weather">{forecastText(t, match.weather)}</p>
                 <p data-testid="trip-status">{t(`trips.status.${match.status}`)}</p>
                 {match.lockedReason && match.lockedReason !== 'level' && (
                   <p className={styles.notice} role="status">

@@ -7,7 +7,8 @@
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ChronicleBalance } from '@/data/schemas/chronicleBalance';
-import { buildChronicle, type ChronicleContext, type ChronicleLine } from './chronicle';
+import { hasTrait, realWeather, type Weather } from '@/sim/weather/weather';
+import { buildChronicle, type ChronicleContext, type ChronicleLine, type ChronicleWeather } from './chronicle';
 import { clubDef } from './defs';
 import { getMatchCentre, type MatchCentreView } from './liveViews';
 import type { MatchReport, Side } from './liveTypes';
@@ -22,6 +23,13 @@ export interface MatchChronicleView {
   lines: ChronicleLine[];
   lastSeq: number;
   pacing: ChronicleBalance['pacing'];
+}
+
+/** The opening says the strongest thing: rain, then heat or cold, then wind, then the sky. */
+export function chronicleWeather(data: GameData, w: Weather): ChronicleWeather {
+  const [rain, heat, cold, wind] = (['rain', 'heat', 'cold', 'wind'] as const).map((x) => hasTrait(data, w, x)) as [boolean, boolean, boolean, boolean];
+  const opening = rain ? w.sky : heat ? 'heat' : cold ? 'cold' : wind ? 'wind' : w.sky;
+  return { opening, rain, heat, cold, wind };
 }
 
 function recordOf(world: World, matchId: string): Pick<MatchReport, 'events' | 'curvaOut'> | null {
@@ -46,7 +54,7 @@ export function getMatchChronicle(
     followedClubId: world.followedClubId,
     club: clubDef(data, own.id).name,
     opponent: clubDef(data, rival.id).name,
-    month: Number(full.date.split('-')[1]),
+    weather: chronicleWeather(data, realWeather(world, data, { home: full.home.club.id, date: full.date, kickoff: full.kickoff })),
     footballers: Object.fromEntries(Object.entries(full.footballers).map(([id, f]) => [id, { name: f.name }])),
     text: data.text,
     cfg: data.balance.chronicle,

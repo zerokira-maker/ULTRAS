@@ -96,6 +96,7 @@ export const LOT_SALTS = {
     npcStance: 'media.npc-stance',
   },
   partner: { person: 'partner.person' },
+  weather: { rain: 'weather.rain', temp: 'weather.temp', wind: 'weather.wind', forecast: 'weather.forecast' },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
 } as const;
 

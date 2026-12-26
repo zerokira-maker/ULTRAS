@@ -7,7 +7,6 @@ import { z } from 'zod';
  */
 
 const prob = z.number().min(0).max(1);
-const month = z.number().int().min(1).max(12);
 const weight = z.number().int().min(0).max(3);
 
 export const chronicleBalanceSchema = z.object({
@@ -39,6 +38,8 @@ export const chronicleBalanceSchema = z.object({
       tension: z.number().min(0),
       cold: z.number().min(0),
       rain: z.number().min(0),
+      heat: z.number().min(0),
+      wind: z.number().min(0),
       /** Only with our sector closed and the curva singing outside. */
       outside: z.number().min(0),
     }),
@@ -50,10 +51,6 @@ export const chronicleBalanceSchema = z.object({
     swingFloor: z.number().min(0),
     /** Extra weight of whistles/silence when the followed club is behind. */
     losingBoost: z.number().min(0),
-    coldMonths: z.array(month),
-    /** Placeholder until the weather system (M8): stable pseudo-weather per match. */
-    rainMonths: z.array(month),
-    rainChance: prob,
   }),
   /** Rules of the match-result news choice. */
   news: z.object({

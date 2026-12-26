@@ -245,14 +245,11 @@
     },
     {
       "id": "msg-cold-weather-tip",
-      "weight": 5,
+      "weight": 10,
       "repeatable": true,
       "cooldownDays": 60,
       "conditions": [
-        {
-          "type": "month",
-          "months": [11, 12, 1, 2]
-        }
+        { "type": "weather", "at": "next", "is": ["cold"] }
       ]
     },
     {
@@ -394,14 +391,11 @@
     },
     {
       "id": "msg-weather-alert",
-      "weight": 5,
+      "weight": 18,
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
-        {
-          "type": "month",
-          "months": [10, 11, 12, 1, 2, 3]
-        }
+        { "type": "weather", "at": "next", "is": ["heavyRain", "wind"] }
       ]
     },
     {

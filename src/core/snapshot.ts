@@ -18,6 +18,7 @@ import type { Gender } from '@/data/schemas/people';
 import { getProtagonist } from '@/sim/members/people';
 import { formerRecord } from '@/sim/group/former';
 import { protagonistTreasury } from '@/sim/group/queries';
+import { todaysWeatherView, type WeatherView } from '@/sim/weather/views';
 
 const AGENDA_PREVIEW = 10;
 
@@ -26,6 +27,8 @@ export interface Snapshot {
   date: GameDate;
   weekday: Weekday;
   season: number;
+  /** Our city today. */
+  weather: WeatherView;
   /** Treasury of the protagonist's (affiliated) group, Group.treasury. */
   treasury: number;
   /** Newest first. */
@@ -84,6 +87,7 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
     date: world.date,
     weekday: weekday(world.date),
     season: world.season,
+    weather: todaysWeatherView(world, data),
     treasury: protagonistTreasury(world),
     inbox,
     unreadCount: inbox.filter((m) => !m.read).length,

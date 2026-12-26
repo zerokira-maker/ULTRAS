@@ -2004,7 +2004,7 @@
     "cold-night-on-the-road": {
       "title": "Una notte di ritorno",
       "body": {
-        "v1": "Il ritorno da una trasferta lunga rischia di allungarsi per un guasto. {supervisor} ti chiede di gestire le cose finché non arriva il mezzo sostitutivo: persone infreddolite, orari che saltano, telefonate a casa. Entro {due, il_day} tutti devono essere rientrati.",
+        "v1": "Il ritorno da una trasferta lunga rischia di allungarsi per un guasto. {supervisor} ti chiede di gestire le cose finché non arriva il mezzo sostitutivo: persone stanche, orari che saltano, telefonate a casa. Entro {due, il_day} tutti devono essere rientrati.",
         "v2": "Il pullman si ferma in autostrada a mezzanotte e {supervisor} ti incarica di tenere insieme gli altri fino alla ripartenza. Entro {due, il_day} vuole un resoconto di cosa è successo e come è stato gestito."
       },
       "approach": {
@@ -2774,7 +2774,7 @@
         "title": "Gente a piedi",
         "body": {
           "v1": "All’ultimo mancano due macchine e qualcuno resta a casa.",
-          "v2": "Appuntamento confuso, un’ora di attesa sotto il sole e parecchi malumori."
+          "v2": "Appuntamento confuso, un’ora di attesa in un parcheggio e parecchi malumori."
         }
       }
     },
@@ -4205,8 +4205,8 @@
       },
       "outcome": {
         "join": {
-          "title": "Una giornata di sole",
-          "body": "Si mangia, si ride, si parla poco di tifo. Torni a casa con tre numeri di telefono e una scottatura sul collo."
+          "title": "Una bella giornata",
+          "body": "Si mangia, si ride, si parla poco di tifo. Torni a casa con tre numeri di telefono e la voce roca."
         },
         "decline": {
           "title": "Un'altra volta",
@@ -5060,13 +5060,13 @@
       },
       "title": "Fila per il biglietto della trasferta",
       "body": {
-        "v1": "La prevendita per il settore ospiti apre alle sette. Alle cinque c'è già una fila lunga che si lamenta del freddo.",
+        "v1": "La prevendita per il settore ospiti apre alle sette. Alle cinque c'è già una fila lunga, e nessuno ha dormito abbastanza.",
         "v2": "Per la prossima trasferta i tagliandi sono pochi e vanno via in fretta. Chi vuole andare deve presentarsi all'alba."
       },
       "outcome": {
         "queueOk": {
           "title": "Biglietto preso",
-          "body": "Alle otto hai in mano il tagliando, le dita gelate e un posto nel pullman dei ragazzi."
+          "body": "Alle otto hai in mano il tagliando, le gambe pesanti e un posto nel pullman dei ragazzi."
         },
         "queueFail": {
           "title": "Finiti",
@@ -6143,10 +6143,10 @@
         "go": "Vai allo stadio comunque",
         "stay": "Resta a casa"
       },
-      "title": "Pioggia battente",
+      "title": "Pioggia",
       "body": {
-        "v1": "Dal pomeriggio piove a dirotto e il settore è mezzo vuoto. Chi arriva lo fa con il cappuccio calato e il bavero alzato.",
-        "v2": "Un temporale ha allagato mezzo piazzale. Allo stadio si va comunque, ma l'umore è quello di chi ha scelto di bagnarsi."
+        "v1": "Piove dalla mattina e non accenna a smettere. In sede si contano già quelli che hanno trovato una scusa.",
+        "v2": "Il piazzale dello stadio è una pozzanghera sola. Si va comunque, ma l'umore è quello di chi ha scelto di bagnarsi."
       },
       "outcome": {
         "goOk": {
@@ -6171,8 +6171,8 @@
       },
       "title": "Infrasettimanale al gelo",
       "body": {
-        "v1": "Infrasettimanale di sera, tre gradi e vento. Sul gradone la birra gela nel bicchiere.",
-        "v2": "Serata glaciale e partita in notturna. I più accorti si portano due strati di maglia e una sciarpa lunga."
+        "v1": "Infrasettimanale di sera, con il freddo che sale dai gradoni. La birra resta gelata fino in fondo al bicchiere.",
+        "v2": "Serata fredda e partita in notturna. I più accorti si portano due strati di maglia e una sciarpa lunga."
       },
       "outcome": {
         "goOk": {
@@ -6202,8 +6202,8 @@
       },
       "title": "Caldo in curva",
       "body": {
-        "v1": "Il sole batte sul settore e l'acqua finisce presto. Poco più in basso qualcuno si siede a terra, pallido.",
-        "v2": "Prima partita di agosto, trentacinque gradi. La curva è un forno e una ragazza accanto a te vacilla."
+        "v1": "Sui gradoni non si respira e l'acqua finisce presto. Poco più in basso qualcuno si siede a terra, pallido.",
+        "v2": "Un caldo che toglie il fiato, e la partita deve ancora cominciare. La curva è un forno e una ragazza accanto a te vacilla."
       },
       "outcome": {
         "helpOk": {
@@ -6842,8 +6842,8 @@
     "msg-cold-weather-tip": {
       "title": "Freddo",
       "body": {
-        "v1": "Messaggio dal gruppo: per le partite serali portatevi due strati e qualcosa di caldo. Sul gradone fa più freddo di quanto sembri.",
-        "v2": "Qualcuno in sede ha preparato un thermos di tè per le partite serali. Avviso a chi sale: vestitevi."
+        "v1": "Messaggio dal gruppo: per la prossima partita portatevi due strati e qualcosa di caldo. Sul gradone fa più freddo di quanto sembri.",
+        "v2": "Per la prossima partita qualcuno in sede prepara i thermos di tè. Le previsioni parlano di freddo: vestitevi."
       }
     },
     "msg-summer-pause": {
@@ -6912,8 +6912,8 @@
     "msg-weather-alert": {
       "title": "Allerta meteo",
       "body": {
-        "v1": "Per domani è prevista allerta meteo. L'organizzazione della partita non cambia, ma in curva si consiglia di muoversi in anticipo.",
-        "v2": "Previsioni brutte per il fine settimana: pioggia e vento. In sede si discute di cosa lasciare a casa."
+        "v1": "Per la partita con {opponent, il} è previsto maltempo. L'organizzazione non cambia, ma in curva si consiglia di muoversi in anticipo.",
+        "v2": "Le previsioni per la prossima partita sono brutte. In sede si discute di che cosa portare e che cosa lasciare a casa."
       }
     },
     "msg-police-notice": {
@@ -8603,7 +8603,7 @@
       "title": "Oggi vi sposate",
       "body": {
         "v1": "Venti minuti in comune, due testimoni, un pranzo in otto. {partner} aveva chiesto una cosa semplice, e semplice è stata. Il telefono l'hai lasciato in macchina.",
-        "v2": "Un'impiegata legge gli articoli a voce bassa, tu e {partner} firmate, fuori piove. A tavola qualcuno chiede chi ha vinto ieri e si prende una gomitata."
+        "v2": "Un'impiegata legge gli articoli a voce bassa, tu e {partner} firmate, in corridoio aspettano già i prossimi. A tavola qualcuno chiede chi ha vinto ieri e si prende una gomitata."
       }
     },
     "partner-weekend": {
@@ -8686,6 +8686,122 @@
     "partner-trial-truth": {
       "title": "Non era una formalità",
       "body": "{partner} ha chiamato l'avvocato. Due minuti di telefonata, e della formalità non è rimasto niente. Non è il processo, ti dice: è averlo saputo da un altro."
+    },
+    "wind-banner": {
+      "title": "Vento sui gradoni",
+      "body": {
+        "v1": "Lo striscione grande prende il vento come una vela. In due non lo tengono, e {mate} ti fa segno di prendere un lembo.",
+        "v2": "Una raffica strappa due legature e il telo comincia a sbattere contro la balaustra. {mate} si guarda intorno in cerca di mani."
+      },
+      "choice": {
+        "hold": "Afferri il lembo e lo tieni tu",
+        "hands": "Chiami gente dalle file dietro",
+        "lower": "Proponi di tirarlo giù"
+      },
+      "outcome": {
+        "holdOk": {
+          "title": "Il telo regge",
+          "body": "Resti con le braccia tese finché {mate} non rifà le legature. Domani ti faranno male le spalle, ma lo striscione è al suo posto."
+        },
+        "holdBad": {
+          "title": "Strappato di mano",
+          "body": "La raffica dopo te lo porta via e il telo finisce due file più in basso. Lo recuperano, con uno strappo in un angolo."
+        },
+        "hands": {
+          "title": "Dieci mani",
+          "body": "Arrivano in cinque e il telo smette di sbattere. {mate} annuisce verso di te: non serviva forza, serviva gente."
+        },
+        "lower": {
+          "title": "Telo a terra",
+          "body": "Lo arrotolate e resta contro il muretto. Era la cosa prudente, ma qualcuno guarda il posto vuoto sulla balaustra e scuote la testa."
+        }
+      }
+    },
+    "sunny-terrace": {
+      "title": "Sole in curva",
+      "body": {
+        "v1": "C'è il sole e il settore si riempie presto. {mate} arriva con un nipote di otto anni, alla prima partita in curva, e cerca un posto da cui si veda.",
+        "v2": "Giornata di sole, maniche corte o giacche aperte. {mate} ti presenta un nipote: ha otto anni, una sciarpa più lunga di lui e mille domande."
+      },
+      "choice": {
+        "front": "Li fai passare davanti, vicino ai tamburi",
+        "side": "Li accompagni di lato, dove si sta più larghi",
+        "nod": "Un saluto e torni al tuo posto"
+      },
+      "outcome": {
+        "frontOk": {
+          "title": "Prima fila",
+          "body": "Il bambino passa la partita a guardare le mani di chi suona, più che il campo. {mate} se lo ricorderà, e anche lui."
+        },
+        "frontBad": {
+          "title": "Troppo stretto",
+          "body": "Al primo coro si salta tutti e il bambino sparisce tra le gambe. {mate} lo tira fuori e si sposta senza dire niente."
+        },
+        "side": {
+          "title": "Un posto tranquillo",
+          "body": "Dal lato si vede bene e si canta lo stesso. All'uscita il bambino sa già mezzo coro, e {mate} ti offre da bere."
+        }
+      }
+    },
+    "away-open-sector": {
+      "title": "Settore ospiti senza copertura",
+      "body": {
+        "v1": "Piove e il settore ospiti è tutto scoperto. {mate} è in felpa e fa finta di niente.",
+        "v2": "Tanti chilometri per un settore senza un metro di tettoia, e l'acqua che scende. {mate} batte i piedi accanto a te, con le scarpe già zuppe."
+      },
+      "choice": {
+        "share": "Dividi con {mate} il tuo impermeabile",
+        "sing": "Fai partire un coro",
+        "shelter": "Ti ripari sotto la scala"
+      },
+      "outcome": {
+        "share": {
+          "title": "In due sotto un telo",
+          "body": "Vi bagnate a metà tutti e due. Sul pullman {mate} ti tiene il posto accanto."
+        },
+        "singOk": {
+          "title": "Sotto l'acqua",
+          "body": "Parte in tre, poi lo prende tutto il settore. Dalla tribuna di casa si voltano a guardare chi canta sotto quell'acqua."
+        },
+        "singBad": {
+          "title": "Voce sprecata",
+          "body": "Il coro muore dopo due giri e la gola ti resta in fiamme per giorni."
+        },
+        "shelter": {
+          "title": "All'asciutto",
+          "body": "Da sotto la scala il campo si vede a metà. Quando risali, chi è rimasto fuori ti guarda le spalle asciutte."
+        }
+      }
+    },
+    "forecast-material": {
+      "title": "Brutte previsioni",
+      "body": {
+        "v1": "Le previsioni per la partita con {opponent, il} non promettono niente di buono. {keeper} ti chiede che cosa fare del materiale del gruppo.",
+        "v2": "«Hai visto che tempo mettono?» {keeper} ha già steso per terra tamburi, teli e aste, e aspetta un parere."
+      },
+      "choice": {
+        "cover": "Compri teli di plastica per coprire tutto (10 €)",
+        "leave": "Lasciate in sede i teli più grandi",
+        "trust": "Si porta tutto, come sempre"
+      },
+      "outcome": {
+        "cover": {
+          "title": "Tutto impacchettato",
+          "body": "Un'ora di nastro adesivo e bestemmie a mezza voce. {keeper} controlla ogni nodo, poi ti dà una pacca sulla spalla."
+        },
+        "leaveOk": {
+          "title": "Scelta condivisa",
+          "body": "Spieghi il perché e nessuno discute: un telo rovinato costa più di una partita senza. {keeper} segna sul registro che cosa resta."
+        },
+        "leaveBad": {
+          "title": "Due teli in meno",
+          "body": "«Allora la prossima volta restiamo a casa anche noi.» La battuta gira per la sede e ha già il tuo nome sopra."
+        },
+        "trust": {
+          "title": "Come sempre",
+          "body": "{keeper} rimette tutto nelle sacche senza commentare. Se qualcosa si rovina, si ricorderà chi ha deciso."
+        }
+      }
     }
   },
   "newGame": {
@@ -10194,7 +10310,7 @@
         "v4": "Il gelo si fa sentire in curva, i tamburi perdono qualche battuta.",
         "v5": "Il freddo svuota le file più alte del settore.",
         "v6": "Il fiato si condensa sopra la curva mentre il coro riparte.",
-        "v7": "Faticano a tenere i colori alti, il vento taglia la curva.",
+        "v7": "Le mani intirizzite reggono a fatica le aste, ma i colori restano alti.",
         "v8": "Giornata fredda, la curva canta a denti stretti.",
         "v9": "Il freddo rallenta anche i tamburi.",
         "v10": "Il gelo si prende le voci più deboli."
@@ -10207,9 +10323,29 @@
         "v5": "L'acqua rende scivolosi i gradoni, gli steward invitano a fare attenzione.",
         "v6": "Una pioggia fitta svuota le file più alte.",
         "v7": "Le bandiere si afflosciano per la pioggia, la curva canta più forte.",
-        "v8": "Pioggia e vento, la curva resiste a ranghi serrati.",
+        "v8": "L'acqua cola dalle balaustre, la curva resiste a ranghi serrati.",
         "v9": "Il campo è pesante e il tifo si fa fradicio ma ostinato.",
         "v10": "Con la pioggia i tamburi suonano più sordi."
+      },
+      "heat": {
+        "v1": "Il caldo toglie il fiato, tra un coro e l'altro passano le bottiglie.",
+        "v2": "Maglie legate in testa, la curva canta e suda.",
+        "v3": "Qualcuno si siede sui gradoni a riprendere aria.",
+        "v4": "Con quest'afa i cori si accorciano.",
+        "v5": "I tamburini si danno il cambio: con questo caldo nessuno regge a lungo.",
+        "v6": "Una bottiglia d'acqua gira di mano in mano, fila dopo fila.",
+        "v7": "La curva è un forno, ma il coro riparte dal basso.",
+        "v8": "Voci secche, gole arse: il caldo pesa più del risultato."
+      },
+      "wind": {
+        "v1": "Il vento gonfia i teli, in quattro li tengono per i lembi.",
+        "v2": "Le bandiere si attorcigliano alle aste, serve forza per tenerle aperte.",
+        "v3": "Il vento si porta via metà del coro.",
+        "v4": "Una raffica strappa una bandierina, che vola verso la pista.",
+        "v5": "Con questo vento gli sbandieratori lavorano il doppio.",
+        "v6": "Lo striscione sbatte contro la balaustra, qualcuno rifà le legature.",
+        "v7": "Le raffiche tagliano la curva, ci si stringe spalla a spalla.",
+        "v8": "Il suono dei tamburi arriva a ondate, dipende dal vento."
       }
     },
     "anonymousFootballer": "un giocatore",
@@ -10560,7 +10696,61 @@
           "v4": "Cantano dalla strada. La partita non la vedono, il coro continua lo stesso.",
           "v5": "Per qualche secondo il coro da fuori copre quello dei tifosi {opponent, del}.",
           "v6": "Dietro la curva chiusa si alza una voce sola, poi tutte le altre."
+        },
+        "heat": {
+          "v1": "Caldo in tribuna: più ventagli che applausi.",
+          "v2": "Fa caldo e ai bar dei distinti c'è la fila. La curva resta vuota.",
+          "v3": "Nelle tribune si cercano aria e acqua, in quest'ordine."
+        },
+        "wind": {
+          "v1": "Il vento fischia tra i gradoni vuoti della curva.",
+          "v2": "Una busta di plastica attraversa la curva vuota, spinta dal vento.",
+          "v3": "Raffiche sulle tribune, e il richiamo delle panchine si perde."
         }
+      }
+    },
+    "weather": {
+      "clear": {
+        "v1": "Cielo sereno sullo stadio, si comincia.",
+        "v2": "Tempo buono, campo in ordine. Nessuno avrà scuse.",
+        "v3": "Neanche una nuvola sopra lo stadio.",
+        "v4": "Aria pulita e campo asciutto per il calcio d'inizio."
+      },
+      "cloudy": {
+        "v1": "Cielo coperto, ma non piove.",
+        "v2": "Nuvole basse sopra lo stadio, qualcuno ha l'ombrello sotto il braccio.",
+        "v3": "Si gioca sotto un cielo grigio.",
+        "v4": "Nuvoloso. Per ora l'acqua resta dov'è."
+      },
+      "rain": {
+        "v1": "Si comincia sotto la pioggia.",
+        "v2": "Piove sullo stadio: palla veloce, primi passi incerti.",
+        "v3": "Pioggia sul campo e cappucci alzati sugli spalti.",
+        "v4": "Piove. L'erba brilla sotto i tacchetti."
+      },
+      "heavyRain": {
+        "v1": "Acqua a secchiate sul calcio d'inizio.",
+        "v2": "Piove forte: vicino alle linee il pallone si ferma nelle pozzanghere.",
+        "v3": "Si gioca sotto un muro d'acqua.",
+        "v4": "Pioggia battente, dal lato opposto le maglie si distinguono appena."
+      },
+      "cold": {
+        "v1": "Fa freddo: calciatori in guanti e fiato bianco.",
+        "v2": "Si comincia al freddo, con le panchine sotto le coperte.",
+        "v3": "Aria gelida sul campo, i primi scatti sono prudenti.",
+        "v4": "Freddo secco sullo stadio. Chi può, si muove."
+      },
+      "heat": {
+        "v1": "Caldo pesante, le borracce sono già a bordo campo.",
+        "v2": "Si gioca in un forno: il ritmo ne risentirà.",
+        "v3": "Aria ferma e maglie già bagnate al calcio d'inizio.",
+        "v4": "Gran caldo sullo stadio, e ombra per pochi."
+      },
+      "wind": {
+        "v1": "Vento forte: le bandierine del corner sono piegate.",
+        "v2": "Raffiche sul campo, ogni lancio lungo è una scommessa.",
+        "v3": "Il vento la fa da padrone già al calcio d'inizio.",
+        "v4": "Tira vento: il pallone sul dischetto non sta fermo."
       }
     }
   },
@@ -10937,12 +11127,12 @@
     },
     "weather-rain": {
       "title": {
-        "v1": "Allerta pioggia nel weekend",
+        "v1": "Pioggia in arrivo per la partita",
         "v2": "Maltempo: partita a rischio disagi"
       },
       "body": {
-        "v1": "Una perturbazione attraversa la regione. Possibili ritardi nel traffico verso lo stadio e in tribuna è consigliato portare un ombrello.",
-        "v2": "Il meteo non dà tregua e il campo potrebbe presentarsi pesante. Gli addetti stanno già lavorando sul manto."
+        "v1": "Le previsioni danno pioggia per la gara con {opponent, il}. Possibili ritardi nel traffico verso lo stadio: in tribuna è consigliato un ombrello.",
+        "v2": "Contro {opponent, il} si annuncia pioggia e il campo potrebbe presentarsi pesante. Gli addetti stanno già lavorando sul manto."
       }
     },
     "weather-heat": {
@@ -11592,7 +11782,7 @@
     "stadium-floodlights": {
       "title": {
         "v1": "Gara serale con il freddo: curva meno piena",
-        "v2": "Freddo e anticipo: presenze in calo {club, al}"
+        "v2": "Il freddo svuota i gradoni {club, del}"
       },
       "body": {
         "v1": "Il freddo e l'orario serale hanno ridotto il pubblico. Per i gruppi, però, la voce non è mancata: i cori sono andati avanti per tutta la gara.",
@@ -12161,6 +12351,66 @@
           "v1": "Un gruppo di avvocati che difende tifosi di diverse città chiede tempi certi. Chi viene assolto, sostengono, ha spesso già scontato il divieto per intero.",
           "v2": "Fascicoli fermi, date rinviate, assistiti che nel frattempo restano fuori dagli stadi. I legali chiedono un incontro. Dai tribunali rispondono che manca il personale."
         }
+      }
+    },
+    "weather-wind": {
+      "title": {
+        "v1": "Vento forte in arrivo: attenzione a teli e bandiere",
+        "v2": "Raffiche previste per la partita"
+      },
+      "body": {
+        "v1": "Per la gara con {opponent, il} sono previste raffiche di vento. I gruppi verificano aste e legature, lo stadio le coperture.",
+        "v2": "Contro {opponent, il} si giocherà con il vento. In curva qualcuno pensa già di lasciare a casa i teli più grandi."
+      }
+    },
+    "weather-sun": {
+      "title": {
+        "v1": "Tempo buono per la partita: si aspettano gradoni pieni",
+        "v2": "Cielo sereno per {club, il}"
+      },
+      "body": {
+        "v1": "Le previsioni per la gara in casa con {opponent, il} danno sereno. Alle biglietterie si lavora più del solito.",
+        "v2": "Niente pioggia in vista per {opponent, il}. Chi di solito guarda la partita dal divano, stavolta ha una scusa in meno."
+      }
+    },
+    "weather-storm": {
+      "title": {
+        "v1": "Pioggia forte sulla partita: le raccomandazioni ai tifosi",
+        "v2": "Acqua in arrivo, si guarda al drenaggio del campo"
+      },
+      "body": {
+        "v1": "È prevista pioggia forte per la gara con {opponent, il}. La partita resta in programma: si consiglia di partire prima e di evitare i sottopassi.",
+        "v2": "Le previsioni annunciano molta acqua per la partita con {opponent, il}. Nessun rinvio in vista, ma il campo sarà messo alla prova."
+      }
+    },
+    "weather-played-rain": {
+      "title": {
+        "v1": "Sotto l'acqua fino al novantesimo",
+        "v2": "Pioggia sulla partita, cori lo stesso"
+      },
+      "body": {
+        "v1": "La gara con {opponent, il} si è giocata sotto la pioggia. All'uscita, bandiere arrotolate e scarpe zuppe.",
+        "v2": "Tribune a macchie e ombrelli aperti contro {opponent, il}. Dietro la porta è rimasto chi resta sempre."
+      }
+    },
+    "weather-played-heat": {
+      "title": {
+        "v1": "Partita nel forno: acqua esaurita ai bar",
+        "v2": "Gran caldo sui gradoni"
+      },
+      "body": {
+        "v1": "Il caldo ha accompagnato la gara con {opponent, il} dal primo minuto. Qualche malore leggero, nessun ricovero.",
+        "v2": "Contro {opponent, il} si è cantato a torso nudo e con le bottiglie in mano. Ai bar dello stadio l'acqua è finita nell'intervallo."
+      }
+    },
+    "weather-away-cold": {
+      "title": {
+        "v1": "Settore ospiti al freddo",
+        "v2": "In trasferta con i guanti"
+      },
+      "body": {
+        "v1": "Trasferta fredda sul campo {opponent, del}. Chi ha viaggiato con {club, il} è rimasto fino alla fine, coperto fino agli occhi.",
+        "v2": "Guanti, sciarpe e un settore ospiti che batte i piedi: così i tifosi {club, del} hanno seguito la gara con {opponent, il}."
       }
     }
   },
@@ -13692,5 +13942,18 @@
       "title": "{member} parlava con la questura",
       "body": "La verifica interna si è chiusa con un nome e con una conferma: {member} passava notizie alla questura. Il gruppo ha deciso l'espulsione la sera stessa. In tanti ci avevano diviso anni di trasferte."
     }
+  },
+  "weatherUi": {
+    "line": "{sky}, {temp}°",
+    "windy": "vento forte",
+    "sky": {
+      "clear": "sereno",
+      "cloudy": "nuvoloso",
+      "rain": "pioggia",
+      "heavyRain": "pioggia forte"
+    },
+    "certain": "Tempo a {city}: {weather}",
+    "uncertain": "Previsioni per {city}: {weather}. Possono ancora cambiare.",
+    "unknown": "Tempo: le previsioni escono pochi giorni prima della partita."
   }
 }

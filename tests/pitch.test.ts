@@ -21,7 +21,7 @@ const matches: ChronicleLine[][] = [...allMatches(world)]
       followedClubId: s.home.clubId,
       club: 'A',
       opponent: 'B',
-      month: 9,
+      weather: { opening: 'cloudy', rain: false, cold: false, heat: false, wind: false },
       footballers: {},
       text: data.text,
       cfg: data.balance.chronicle,

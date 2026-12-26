@@ -25,6 +25,7 @@ import type { GroupStats, Headquarters } from '@/sim/group/types';
 import { canPay, fullName, getMember, getProtagonist, isInjured } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
+import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
 import { absenceRisk, matchSlot } from './job';
 import { seasonTicketPrice, seasonTicketTarget } from './level0';
@@ -198,6 +199,8 @@ export interface MatchPlanView {
   slot: MatchSlot;
   /** % chance of no clash with work/study. */
   availability: number;
+  /** Null: too early for a forecast. */
+  weather: WeatherView | null;
 }
 
 export function getMatchPlans(world: World, data: GameData, limit = 10): MatchPlanView[] {
@@ -220,6 +223,7 @@ export function getMatchPlans(world: World, data: GameData, limit = 10): MatchPl
       cost: matchCost(world, data, p, m),
       slot,
       availability: Math.round(100 - absenceRisk(data, p, slot)),
+      weather: matchWeatherView(world, data, m),
     });
   }
   return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).slice(0, limit);

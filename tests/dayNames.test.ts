@@ -28,7 +28,6 @@ const ALLOWED: Record<string, string[]> = {
     'event.gr-hub-keys',
     'event.msg-banner-storage.body',
     'event.msg-dues-reminder.body',
-    'event.msg-weather-alert.body',
     'event.msg-work-deadline.body',
     'event.msg-young-turnout.body',
     'event.partner-meets-curva.body',
@@ -37,7 +36,6 @@ const ALLOWED: Record<string, string[]> = {
     'news.daspo-wave.body',
     'news.stadium-works.title',
     'news.transport-strike',
-    'news.weather-rain.title',
   ],
   'an appointment that is not a match': [
     'event.fa-old-guard-dinner.body',

@@ -429,14 +429,8 @@
       },
       "cooldownDays": 120,
       "conditions": [
-        {
-          "type": "month",
-          "months": [
-            10,
-            11,
-            12
-          ]
-        }
+        { "type": "month", "months": [10, 11, 12] },
+        { "type": "weather", "at": "home", "is": ["cool"] }
       ],
       "approaches": [
         {

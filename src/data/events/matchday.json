@@ -1037,28 +1037,13 @@
     },
     {
       "id": "matchday-cold-queue",
-      "weight": 6,
+      "weight": 10,
       "repeatable": true,
       "cooldownDays": 25,
       "conditions": [
-        {
-          "type": "matchday",
-          "value": true
-        },
-        {
-          "type": "goesToMatch",
-          "value": true
-        },
-        {
-          "type": "month",
-          "months": [
-            11,
-            12,
-            1,
-            2,
-            3
-          ]
-        }
+        { "type": "matchday", "value": true },
+        { "type": "goesToMatch", "value": true },
+        { "type": "weather", "at": "match", "is": ["cold"] }
       ],
       "choices": [
         {

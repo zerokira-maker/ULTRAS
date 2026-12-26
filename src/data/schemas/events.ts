@@ -20,6 +20,7 @@ import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
 import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
+import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
 import { RIVALRY_EVENT_KINDS, RIVALRY_TYPE_VALUES, type RivalryEventKind } from './rivalsBalance';
 
 /**
@@ -101,8 +102,8 @@ export type Condition =
   | { type: 'stat'; key: ConditionStatKey; min?: number; max?: number }
   /** Relation protagonist <-> actor (-100..100). */
   | { type: 'relation'; actor: string; min?: number; max?: number }
-  /** Followed club plays today (home: only home/away matches). */
-  | { type: 'matchday'; value: boolean; home?: boolean }
+  /** Followed club plays today (home: only home/away matches; evening: only those that kick off in the evening, or do not). */
+  | { type: 'matchday'; value: boolean; home?: boolean; evening?: boolean }
   /**
    * Last followed-club result is one of `results`, played within N days.
    * Also makes {opponent} the opponent of that match. attended: he was (true) / was not (false) there.
@@ -215,6 +216,15 @@ export type Condition =
   | { type: 'judges'; value: boolean }
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
+  /**
+   * M8: the weather (sim/weather). A text that says what the weather is like needs it.
+   *   match  today's match, where and when it is played, before and after it
+   *   next   next match (today's before kick-off) as forecast today; false while there is no forecast
+   *   last   last match played
+   *   home   our city today
+   * is: at least one of these holds. not: none of these does. False when there is no such match.
+   */
+  | { type: 'weather'; at: (typeof WEATHER_PLACES)[number]; is?: WeatherTrait[]; not?: WeatherTrait[] }
   /** Extra random gate (consumes the engine RNG). Use sparingly: prefer weight. */
   | { type: 'chance'; p: number }
   | { type: 'any'; conditions: Condition[] }
@@ -238,7 +248,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('stat'), key: conditionStatKeySchema, ...range }),
     z.object({ type: z.literal('relation'), actor: actorNameSchema, ...range }),
-    z.object({ type: z.literal('matchday'), value: z.boolean(), home: z.boolean().optional() }),
+    z.object({ type: z.literal('matchday'), value: z.boolean(), home: z.boolean().optional(), evening: z.boolean().optional() }),
     z.object({
       type: z.literal('recentResult'),
       results: z.array(z.enum(['win', 'draw', 'loss'])).min(1),
@@ -315,6 +325,12 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('judges'), value: z.boolean() }),
     z.object({ type: z.literal('pezza'), state: z.enum(['held', 'lost', 'captured']) }),
+    z.object({
+      type: z.literal('weather'),
+      at: z.enum(WEATHER_PLACES),
+      is: z.array(z.enum(WEATHER_TRAITS)).min(1).optional(),
+      not: z.array(z.enum(WEATHER_TRAITS)).min(1).optional(),
+    }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
     z.object({ type: z.literal('not'), condition: conditionSchema }),

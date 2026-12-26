@@ -9,7 +9,7 @@ import { FocusButton } from '../components/FocusButton';
 import { FocusInput } from '../components/FocusInput';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
-import { useLanguage } from './shared';
+import { forecastText, useLanguage } from './shared';
 import { CommonLine } from './curva/CommonLine';
 import { CarriedPanel } from './matchplan/CarriedPanel';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
@@ -100,6 +100,7 @@ export function MatchdayPlanScreen() {
           <div className={styles.panel}>
             <h2>{t('matchday.previewTitle')}</h2>
             <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>
+            <p data-testid="plan-weather">{forecastText(t, view.match.weather)}</p>
             <p className={styles.dim}>
               {t('matchday.standing', { relation: view.clubRelation, heat: view.groupHeat })}
             </p>

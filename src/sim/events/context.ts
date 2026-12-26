@@ -76,8 +76,11 @@ const nameOf = (person: { firstName: string; lastName: string }): string => `${p
 export interface FollowedMatchRef {
   matchId: string;
   date: string;
+  kickoff: string;
   /** Opponent club id. */
   clubId: string;
+  /** Club of the home side: the match is in its city. */
+  hostId: string;
   home: boolean;
   played: boolean;
 }
@@ -89,7 +92,7 @@ function followedRef(world: World, data: GameData, matchId: string): FollowedMat
   const home = m.home === world.followedClubId;
   const clubId = home ? m.away : m.home;
   if (!clubId || !hasClub(data, clubId)) return null; // undrawn cup slot
-  return { matchId: m.id, date: m.date, clubId, home, played: m.result !== null };
+  return { matchId: m.id, date: m.date, kickoff: m.kickoff, clubId, hostId: m.home, home, played: m.result !== null };
 }
 
 /** The followed club's match scheduled today (played or not), from the agenda. */

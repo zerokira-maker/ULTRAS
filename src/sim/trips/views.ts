@@ -27,6 +27,7 @@ import {
   upcomingAway,
   type TransportBlock,
 } from './plan';
+import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { TRANSPORTS, type Transport, type TripPrescriptions, type TripStatus } from './types';
 
 export interface TripOptionView {
@@ -49,6 +50,8 @@ export interface TripMatchView {
   opponentId: string;
   opponentName: string;
   km: number;
+  /** Where the match is played. Null: too early for a forecast. */
+  weather: WeatherView | null;
   rivalry: RivalryType;
   /** 'unplanned' = the group has not organised it yet (beyond the horizon). */
   status: TripStatus | 'unplanned';
@@ -142,6 +145,7 @@ export function getTripsView(world: World, data: GameData): TripsView {
       opponentId,
       opponentName: clubDef(data, opponentId).name,
       km,
+      weather: matchWeatherView(world, data, match),
       rivalry: getRivalry(world, data, world.followedClubId, opponentId).type,
       status,
       plan: travel

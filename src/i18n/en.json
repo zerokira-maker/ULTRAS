@@ -2004,7 +2004,7 @@
     "cold-night-on-the-road": {
       "title": "A night on the way back",
       "body": {
-        "v1": "The return from a long trip risks lasting longer than planned because of a breakdown. {supervisor} asks you to manage things until the replacement vehicle arrives: cold people, schedules slipping, phone calls home. By {due, day} everyone must be back.",
+        "v1": "The return from a long trip risks lasting longer than planned because of a breakdown. {supervisor} asks you to manage things until the replacement vehicle arrives: tired people, schedules slipping, phone calls home. By {due, day} everyone must be back.",
         "v2": "The coach stops on the motorway at midnight and {supervisor} tasks you with keeping the others together until it leaves again. By {due, day} they want a report on what happened and how it was handled."
       },
       "approach": {
@@ -2774,7 +2774,7 @@
         "title": "People left behind",
         "body": {
           "v1": "At the last moment two cars are missing and some stay at home.",
-          "v2": "A muddled meeting point, an hour in the sun and plenty of bad feeling."
+          "v2": "A muddled meeting point, an hour waiting in a car park and plenty of bad feeling."
         }
       }
     },
@@ -4205,8 +4205,8 @@
       },
       "outcome": {
         "join": {
-          "title": "A sunny day",
-          "body": "You eat, you laugh, there is little talk of the curva. You go home with three phone numbers and a sunburnt neck."
+          "title": "A good day",
+          "body": "You eat, you laugh, you hardly talk about football. You go home with three phone numbers and a hoarse voice."
         },
         "decline": {
           "title": "Another time",
@@ -5060,13 +5060,13 @@
       },
       "title": "Queue for the away ticket",
       "body": {
-        "v1": "Advance sales for the away end open at seven. At five there is already a long queue complaining about the cold.",
+        "v1": "Advance sales for the away end open at seven. At five there is already a long queue, and nobody has slept enough.",
         "v2": "For the next away trip tickets are few and go quickly. Anyone who wants to go has to turn up at dawn."
       },
       "outcome": {
         "queueOk": {
           "title": "Ticket secured",
-          "body": "By eight you have the ticket in hand, frozen fingers and a seat on the lads' coach."
+          "body": "By eight you have the ticket in hand, heavy legs and a seat on the lads' coach."
         },
         "queueFail": {
           "title": "Sold out",
@@ -6143,10 +6143,10 @@
         "go": "Go to the stadium anyway",
         "stay": "Stay at home"
       },
-      "title": "Pouring rain",
+      "title": "Rain",
       "body": {
-        "v1": "It has been pouring since the afternoon and the sector is half empty. Those who arrive do so with hoods up and collars turned.",
-        "v2": "A storm has flooded half the forecourt. People go to the stadium all the same, but the mood is that of people who chose to get wet."
+        "v1": "It has been raining since the morning and shows no sign of stopping. At the clubhouse they are already counting those who have found an excuse.",
+        "v2": "The stadium forecourt is one big puddle. People go all the same, but the mood is that of people who chose to get wet."
       },
       "outcome": {
         "goOk": {
@@ -6171,8 +6171,8 @@
       },
       "title": "Freezing midweek game",
       "body": {
-        "v1": "A midweek night game, three degrees and wind. On the terrace the beer freezes in the cup.",
-        "v2": "An icy evening and a night game. The wise ones bring two layers of shirts and a long scarf."
+        "v1": "A midweek night game, with the cold coming up from the terrace. The beer stays icy to the bottom of the cup.",
+        "v2": "A cold evening and a night game. The wise ones bring two layers of shirts and a long scarf."
       },
       "outcome": {
         "goOk": {
@@ -6202,8 +6202,8 @@
       },
       "title": "Heat in the curva",
       "body": {
-        "v1": "The sun beats down on the sector and the water runs out early. A little further down someone sits on the ground, pale.",
-        "v2": "The first game in August, thirty-five degrees. The curva is an oven and a girl next to you sways."
+        "v1": "There is no air on the terrace and the water runs out early. A little further down someone sits on the ground, pale.",
+        "v2": "A heat that takes your breath away, and the game has yet to start. The curva is an oven and a girl next to you sways."
       },
       "outcome": {
         "helpOk": {
@@ -6842,8 +6842,8 @@
     "msg-cold-weather-tip": {
       "title": "Cold",
       "body": {
-        "v1": "Message from the group: for evening games bring two layers and something warm. It is colder on the terrace than it looks.",
-        "v2": "Someone at the clubhouse has prepared a thermos of tea for the evening games. A notice to those coming up: dress warmly."
+        "v1": "Message from the group: for the next game bring two layers and something warm. It is colder on the terrace than it looks.",
+        "v2": "For the next game someone at the clubhouse is preparing thermoses of tea. The forecast says cold: dress warmly."
       }
     },
     "msg-summer-pause": {
@@ -6912,8 +6912,8 @@
     "msg-weather-alert": {
       "title": "Weather alert",
       "body": {
-        "v1": "A weather alert is forecast for tomorrow. The game arrangements do not change, but in the curva it is advised to move early.",
-        "v2": "Bad forecast for the weekend: rain and wind. At the clubhouse they discuss what to leave at home."
+        "v1": "Bad weather is forecast for the game with {opponent}. The arrangements do not change, but in the curva it is advised to move early.",
+        "v2": "The forecast for the next game is bad. At the clubhouse they discuss what to bring and what to leave at home."
       }
     },
     "msg-police-notice": {
@@ -8603,7 +8603,7 @@
       "title": "Your wedding day",
       "body": {
         "v1": "Twenty minutes at the town hall, two witnesses, lunch for eight. {partner} had asked for something simple, and simple it was. You left your phone in the car.",
-        "v2": "A clerk reads the articles in a low voice, you and {partner} sign, outside it is raining. At the table somebody asks who won yesterday and gets an elbow in the ribs."
+        "v2": "A clerk reads the articles in a low voice, you and {partner} sign, and the next couple is already waiting in the corridor. At the table someone asks who won yesterday and gets an elbow in the ribs."
       }
     },
     "partner-weekend": {
@@ -8686,6 +8686,122 @@
     "partner-trial-truth": {
       "title": "It was not a formality",
       "body": "{partner} called the lawyer. Two minutes on the phone, and nothing was left of the formality. It is not the trial, you are told: it is hearing about it from somebody else."
+    },
+    "wind-banner": {
+      "title": "Wind on the terrace",
+      "body": {
+        "v1": "The big banner catches the wind like a sail. Two people cannot hold it, and {mate} signals to you to grab an edge.",
+        "v2": "A gust snaps two ties and the cloth starts slamming against the railing. {mate} looks around for hands."
+      },
+      "choice": {
+        "hold": "Grab the edge and hold it yourself",
+        "hands": "Call people from the rows behind",
+        "lower": "Suggest taking it down"
+      },
+      "outcome": {
+        "holdOk": {
+          "title": "The cloth holds",
+          "body": "You keep your arms stretched until {mate} has redone the ties. Your shoulders will ache tomorrow, but the banner is in its place."
+        },
+        "holdBad": {
+          "title": "Torn from your hands",
+          "body": "The next gust takes it from you and the cloth lands two rows down. They get it back, with a tear in one corner."
+        },
+        "hands": {
+          "title": "Ten hands",
+          "body": "Five people come and the cloth stops slamming. {mate} nods at you: it did not take strength, it took people."
+        },
+        "lower": {
+          "title": "Cloth on the ground",
+          "body": "You roll it up and it stays against the wall. It was the careful thing to do, but someone looks at the empty spot on the railing and shakes their head."
+        }
+      }
+    },
+    "sunny-terrace": {
+      "title": "Sun on the curva",
+      "body": {
+        "v1": "The sun is out and the sector fills up early. {mate} arrives with an eight-year-old nephew, at his first game in the curva, and looks for a spot with a view.",
+        "v2": "A sunny day, jackets open. {mate} introduces a nephew: eight years old, a scarf longer than he is and a thousand questions."
+      },
+      "choice": {
+        "front": "Let them through to the front, near the drums",
+        "side": "Take them to the side, where there is more room",
+        "nod": "Say hello and go back to your spot"
+      },
+      "outcome": {
+        "frontOk": {
+          "title": "Front row",
+          "body": "The boy spends the game watching the drummers' hands more than the pitch. {mate} will remember it, and so will he."
+        },
+        "frontBad": {
+          "title": "Too tight",
+          "body": "At the first chant everyone jumps and the boy disappears among the legs. {mate} pulls him out and moves away without a word."
+        },
+        "side": {
+          "title": "A quiet spot",
+          "body": "From the side the view is good and people sing all the same. By the end the boy already knows half a chant, and {mate} buys you a drink."
+        }
+      }
+    },
+    "away-open-sector": {
+      "title": "An away end with no roof",
+      "body": {
+        "v1": "It is raining and the away end has no roof at all. {mate} is in a sweatshirt and pretends not to notice.",
+        "v2": "All those kilometres for an away end without a metre of roof, and the rain coming down. {mate} stamps next to you, shoes already soaked."
+      },
+      "choice": {
+        "share": "Share your raincoat with {mate}",
+        "sing": "Start a chant",
+        "shelter": "Shelter under the stairs"
+      },
+      "outcome": {
+        "share": {
+          "title": "Two under one sheet",
+          "body": "You both get half wet. On the coach {mate} keeps you the next seat."
+        },
+        "singOk": {
+          "title": "In the rain",
+          "body": "Three people start it, then the whole end picks it up. In the home stand they turn to look at who is singing in that rain."
+        },
+        "singBad": {
+          "title": "Wasted voice",
+          "body": "The chant dies after two rounds and your throat burns for days."
+        },
+        "shelter": {
+          "title": "In the dry",
+          "body": "From under the stairs you see half the pitch. When you come back up, those who stayed out look at your dry shoulders."
+        }
+      }
+    },
+    "forecast-material": {
+      "title": "A bad forecast",
+      "body": {
+        "v1": "The forecast for the game with {opponent} promises nothing good. {keeper} asks you what to do with the group's material.",
+        "v2": "\"Have you seen the forecast?\" {keeper} has already laid out drums, cloths and poles on the floor, and waits for an opinion."
+      },
+      "choice": {
+        "cover": "Buy plastic sheets to cover everything (€10)",
+        "leave": "Leave the biggest cloths at the hub",
+        "trust": "Bring everything, as always"
+      },
+      "outcome": {
+        "cover": {
+          "title": "All wrapped up",
+          "body": "An hour of tape and muttered curses. {keeper} checks every knot, then gives you a pat on the shoulder."
+        },
+        "leaveOk": {
+          "title": "An agreed choice",
+          "body": "You explain why and nobody argues: a ruined cloth costs more than one game without it. {keeper} notes down what stays."
+        },
+        "leaveBad": {
+          "title": "Two cloths fewer",
+          "body": "\"Then next time we will stay at home too.\" The line goes round the hub, and it already has your name on it."
+        },
+        "trust": {
+          "title": "As always",
+          "body": "{keeper} puts everything back in the bags without a word. If something gets ruined, they will remember who decided."
+        }
+      }
     }
   },
   "newGame": {
@@ -10194,7 +10310,7 @@
         "v4": "The frost is felt in the curva, and the drums drop a beat or two.",
         "v5": "The cold empties the upper rows of the sector.",
         "v6": "Breath condenses above the curva as the chant starts again.",
-        "v7": "They struggle to keep the colours high, with the wind cutting through the curva.",
+        "v7": "Numb hands struggle to hold the poles, but the colours stay up.",
         "v8": "A cold day, the curva sings through clenched teeth.",
         "v9": "The cold slows even the drums.",
         "v10": "The frost takes the weaker voices."
@@ -10207,9 +10323,29 @@
         "v5": "The water makes the steps slippery, and the stewards urge caution.",
         "v6": "Heavy rain empties the higher rows.",
         "v7": "The flags droop in the rain and the curva sings louder.",
-        "v8": "Rain and wind, and the curva holds on with ranks closed.",
+        "v8": "Water runs off the railings, and the curva holds on with ranks closed.",
         "v9": "The pitch is heavy and the support is soaked but stubborn.",
         "v10": "In the rain the drums sound duller."
+      },
+      "heat": {
+        "v1": "The heat takes the breath away, and bottles go round between chants.",
+        "v2": "Shirts tied round heads, the curva sings and sweats.",
+        "v3": "Someone sits down on the terrace to get some air.",
+        "v4": "In this heat the chants get shorter.",
+        "v5": "The drummers take turns: nobody lasts long in this heat.",
+        "v6": "A bottle of water goes from hand to hand, row after row.",
+        "v7": "The curva is an oven, but the chant starts again from below.",
+        "v8": "Dry voices, parched throats: the heat weighs more than the score."
+      },
+      "wind": {
+        "v1": "The wind swells the cloths, and four people hold them by the edges.",
+        "v2": "The flags wrap round their poles, and it takes strength to keep them open.",
+        "v3": "The wind carries off half the chant.",
+        "v4": "A gust tears away a small flag, which flies off towards the pitch.",
+        "v5": "In this wind the flag wavers work twice as hard.",
+        "v6": "The banner slams against the railing, and someone redoes the ties.",
+        "v7": "The gusts cut through the curva, and people close up shoulder to shoulder.",
+        "v8": "The sound of the drums comes in waves, depending on the wind."
       }
     },
     "anonymousFootballer": "a player",
@@ -10560,7 +10696,61 @@
           "v4": "They are singing from the street. They cannot see the match, and the chant goes on all the same.",
           "v5": "For a few seconds the chant from outside covers that of the {opponent} fans.",
           "v6": "Behind the closed curva a single voice goes up, then all the others."
+        },
+        "heat": {
+          "v1": "Heat in the main stand: more fanning than clapping.",
+          "v2": "It is hot and there is a queue at the side-stand bars. The curva stays empty.",
+          "v3": "In the stands they look for air and water, in that order."
+        },
+        "wind": {
+          "v1": "The wind whistles across the empty steps of the curva.",
+          "v2": "A plastic bag crosses the empty curva, pushed by the wind.",
+          "v3": "Gusts over the stands, and the calls from the benches get lost."
         }
+      }
+    },
+    "weather": {
+      "clear": {
+        "v1": "Clear sky over the stadium, and off we go.",
+        "v2": "Good weather, a good pitch. Nobody will have excuses.",
+        "v3": "Not a cloud above the stadium.",
+        "v4": "Clean air and a dry pitch for kick-off."
+      },
+      "cloudy": {
+        "v1": "An overcast sky, but no rain.",
+        "v2": "Low clouds over the stadium, and a few umbrellas under arms.",
+        "v3": "They play under a grey sky.",
+        "v4": "Cloudy. For now the rain stays where it is."
+      },
+      "rain": {
+        "v1": "They kick off in the rain.",
+        "v2": "Rain on the stadium: a fast ball, uncertain first steps.",
+        "v3": "Rain on the pitch and hoods up in the stands.",
+        "v4": "It is raining. The grass shines under the studs."
+      },
+      "heavyRain": {
+        "v1": "It is bucketing down at kick-off.",
+        "v2": "Heavy rain: near the lines the ball stops in the puddles.",
+        "v3": "They play under a wall of water.",
+        "v4": "Driving rain: from the far side you can barely tell the shirts apart."
+      },
+      "cold": {
+        "v1": "It is cold: players in gloves, white breath.",
+        "v2": "They start in the cold, with the benches under blankets.",
+        "v3": "Icy air on the pitch, and the first sprints are careful.",
+        "v4": "A dry cold over the stadium. Those who can keep moving."
+      },
+      "heat": {
+        "v1": "Heavy heat, and the bottles are already by the touchline.",
+        "v2": "They play in an oven: the pace will suffer.",
+        "v3": "Still air and shirts already wet at kick-off.",
+        "v4": "Great heat over the stadium, and little relief for anyone."
+      },
+      "wind": {
+        "v1": "Strong wind: the corner flags are bent over.",
+        "v2": "Gusts across the pitch, every long ball is a gamble.",
+        "v3": "The wind is in charge from kick-off.",
+        "v4": "It is windy: the ball will not stay still on the spot."
       }
     }
   },
@@ -10937,12 +11127,12 @@
     },
     "weather-rain": {
       "title": {
-        "v1": "Rain alert for the weekend",
+        "v1": "Rain on the way for the game",
         "v2": "Bad weather: game at risk of disruption"
       },
       "body": {
-        "v1": "A front is crossing the region. Possible traffic delays towards the stadium, and an umbrella is advised in the stands.",
-        "v2": "The weather gives no respite and the pitch could be heavy. Groundstaff are already working on the surface."
+        "v1": "The forecast is for rain at the game with {opponent}. Traffic towards the stadium may be slow, and an umbrella is advised in the stands.",
+        "v2": "Rain is expected against {opponent} and the pitch could be heavy. Groundstaff are already working on the surface."
       }
     },
     "weather-heat": {
@@ -11592,7 +11782,7 @@
     "stadium-floodlights": {
       "title": {
         "v1": "Cold evening game: curva less full",
-        "v2": "Cold and kick-off times: attendance down at {club}"
+        "v2": "The cold empties the terraces at {club}"
       },
       "body": {
         "v1": "The cold and the evening kick-off cut the crowd. For the groups, though, the voice did not fail: the chants went on for the whole game.",
@@ -12161,6 +12351,66 @@
           "v1": "A group of lawyers defending fans from several cities is asking for definite timescales. Those who are acquitted, they argue, have often already served the whole ban.",
           "v2": "Files at a standstill, postponed dates, clients who meanwhile stay out of the stadiums. The lawyers are asking for a meeting. The courts reply that they are short of staff."
         }
+      }
+    },
+    "weather-wind": {
+      "title": {
+        "v1": "Strong wind on the way: watch cloths and flags",
+        "v2": "Gusts forecast for the game"
+      },
+      "body": {
+        "v1": "Gusts of wind are forecast for the game with {opponent}. The groups are checking poles and ties, the stadium its roofing.",
+        "v2": "The game with {opponent} will be played in the wind. In the curva some are already thinking of leaving the biggest cloths at home."
+      }
+    },
+    "weather-sun": {
+      "title": {
+        "v1": "Good weather for the game: full terraces expected",
+        "v2": "Clear skies for {club}"
+      },
+      "body": {
+        "v1": "The forecast for the home game with {opponent} is clear. The ticket offices are busier than usual.",
+        "v2": "No rain in sight for {opponent}. Those who usually watch from the sofa have one excuse fewer this time."
+      }
+    },
+    "weather-storm": {
+      "title": {
+        "v1": "Heavy rain on the game: advice for the fans",
+        "v2": "Rain coming, eyes on the drainage"
+      },
+      "body": {
+        "v1": "Heavy rain is forecast for the game with {opponent}. The match is still on: fans are advised to leave early and avoid underpasses.",
+        "v2": "The forecast announces a lot of rain for the game with {opponent}. No postponement in sight, but the pitch will be put to the test."
+      }
+    },
+    "weather-played-rain": {
+      "title": {
+        "v1": "In the rain until the ninetieth minute",
+        "v2": "Rain on the game, chants all the same"
+      },
+      "body": {
+        "v1": "The game with {opponent} was played in the rain. On the way out, rolled-up flags and soaked shoes.",
+        "v2": "Patchy stands and open umbrellas against {opponent}. Behind the goal, those who always stay stayed."
+      }
+    },
+    "weather-played-heat": {
+      "title": {
+        "v1": "A game in the oven: the bars run out of water",
+        "v2": "Fierce heat on the terraces"
+      },
+      "body": {
+        "v1": "The heat was there from the first minute of the game with {opponent}. A few people felt faint, nobody was taken to hospital.",
+        "v2": "Against {opponent} they sang bare-chested and with bottles in hand. The stadium bars ran out of water at half-time."
+      }
+    },
+    "weather-away-cold": {
+      "title": {
+        "v1": "An away end in the cold",
+        "v2": "Away with gloves on"
+      },
+      "body": {
+        "v1": "A cold away day at {opponent}. Those who travelled with {club} stayed to the end, covered up to the eyes.",
+        "v2": "Gloves, scarves and an away end stamping its feet: that is how the {club} fans followed the game with {opponent}."
       }
     }
   },
@@ -13692,5 +13942,18 @@
       "title": "{member} was talking to the questura",
       "body": "The internal check ended with a name and a confirmation: {member} was passing information to the questura. The group decided on expulsion that same evening. Many had shared years of away trips with the person they were throwing out."
     }
+  },
+  "weatherUi": {
+    "line": "{sky}, {temp}°",
+    "windy": "strong wind",
+    "sky": {
+      "clear": "clear",
+      "cloudy": "cloudy",
+      "rain": "rain",
+      "heavyRain": "heavy rain"
+    },
+    "certain": "Weather in {city}: {weather}",
+    "uncertain": "Forecast for {city}: {weather}. It can still change.",
+    "unknown": "Weather: the forecast comes out a few days before the game."
   }
 }

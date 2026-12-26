@@ -15,6 +15,7 @@ import { curvaBalanceSchema } from './curvaBalance';
 import { clubBalanceSchema } from './clubBalance';
 import { mediaBalanceSchema } from './mediaBalance';
 import { tripsBalanceSchema } from './tripsBalance';
+import { weatherBalanceSchema } from './weatherBalance';
 import {
   careerBalanceSchema,
   eventsBalanceSchema,
@@ -150,6 +151,7 @@ export const balanceSchema = z.object({
   club: clubBalanceSchema,
   media: mediaBalanceSchema,
   trips: tripsBalanceSchema,
+  weather: weatherBalanceSchema,
 });
 
 export type TimeBalance = z.infer<typeof timeBalanceSchema>;

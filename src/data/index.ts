@@ -20,6 +20,7 @@ import curvaBalance from './balance/curva.json';
 import clubBalance from './balance/club.json';
 import mediaBalance from './balance/media.json';
 import tripsBalance from './balance/trips.json';
+import weatherBalance from './balance/weather.json';
 import rivalries from './world/rivalries.json';
 import chants from './content/chants.json';
 import choreographies from './content/choreographies.json';
@@ -64,6 +65,7 @@ export const rawGameData: RawGameData = {
     club: clubBalance,
     media: mediaBalance,
     trips: tripsBalance,
+    weather: weatherBalance,
   },
   world: {
     leagues,

@@ -16,6 +16,7 @@ import type { GameDate } from '@/core/date';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Position } from '@/data/schemas/footballBalance';
+import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import type { LiveEvent, LivePeriod, LiveMatchState, MatchReport, Side, TeamStats } from './liveTypes';
 import { round1 } from './math';
 import { competitionRef } from './queries';
@@ -66,6 +67,7 @@ export interface MatchCentreView {
   matchId: string;
   date: GameDate;
   kickoff: string;
+  weather: WeatherView | null;
   competition: CompetitionRef;
   /** In progress in world.liveMatch. */
   live: boolean;
@@ -147,6 +149,7 @@ function fromLive(world: World, data: GameData, s: LiveMatchState, sinceSeq: num
     matchId: s.matchId,
     date: s.date,
     kickoff: s.kickoff,
+    weather: matchWeatherView(world, data, { home: s.home.clubId, date: s.date, kickoff: s.kickoff }),
     competition: competitionRef(data, s),
     live: true,
     finished: s.period === 'FT',
@@ -180,6 +183,7 @@ function fromReport(world: World, data: GameData, r: MatchReport, sinceSeq: numb
     matchId: r.matchId,
     date: r.date,
     kickoff: r.kickoff,
+    weather: matchWeatherView(world, data, { home: r.homeId, date: r.date, kickoff: r.kickoff }),
     competition: competitionRef(data, r),
     live: false,
     finished: true,

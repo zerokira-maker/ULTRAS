@@ -57,7 +57,7 @@ function chronicleOf(seed: number, index: number) {
     followedClubId: s.home.clubId,
     club: 'Alfa',
     opponent: 'Beta',
-    month: 11,
+    weather: { opening: 'cloudy', rain: false, cold: false, heat: false, wind: false },
     footballers: names,
     text: catalogs.it,
     cfg: data.balance.chronicle,

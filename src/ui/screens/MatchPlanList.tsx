@@ -6,7 +6,7 @@ import { FocusButton } from '../components/FocusButton';
 import { formatCurrency, formatShortDate } from '../format';
 import { uiStore } from '../uiStore';
 import { startPlay, startSimulate } from './match/actions';
-import { useLanguage } from './shared';
+import { forecastText, useLanguage } from './shared';
 import styles from './screens.module.css';
 
 /** Upcoming followed-club matches with the attend / skip plan (planMatch). */
@@ -41,6 +41,12 @@ export function MatchPlanList({ limit }: { limit: number }) {
                 availability: m.availability,
                 slot: t(`homeExt.slot.${m.slot}`),
               })}
+              {m.weather && (
+                <>
+                  <br />
+                  {forecastText(t, m.weather)}
+                </>
+              )}
             </span>
           </span>
           <FocusButton

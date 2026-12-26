@@ -23,6 +23,7 @@ import { choreographyOdds, readyBy } from './choreography';
 import { actionBlock } from './panel';
 import { itemConfiscationChance, pyroLeft } from './carried';
 import { strictChecks } from '@/sim/law/heat';
+import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { daysBetween, clubRelation, followedSideOf, isFollowedClub, plannerGroup } from './planBase';
 import { canEditPart, isPlanLocked, type PlanPart } from './plan';
 import { ARRIVALS, type Arrival, type AssignmentRole, type BannerEntry, type PrematchOutcome } from './types';
@@ -35,6 +36,8 @@ export interface PlanMatchRef {
   kickoff: string;
   opponentName: string;
   home: boolean;
+  /** Null: too early for a forecast. */
+  weather: WeatherView | null;
 }
 
 export interface ChoreographyOption {
@@ -142,6 +145,7 @@ function matchRef(world: World, data: GameData, m: { id: string; date: string; k
     kickoff: m.kickoff,
     opponentName: clubDef(data, home ? m.away : m.home).name,
     home,
+    weather: matchWeatherView(world, data, m),
   };
 }
 

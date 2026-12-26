@@ -93,7 +93,9 @@ function evening(ctx: TestContext, there: boolean): void {
 
 /** The event with nothing left to ask but the day and his presence. */
 function bare(def: EventDef): EventDef {
-  return { ...def, conditions: def.conditions.filter((c) => saysThere(c) || c.type === 'matchday' || dayFlag(c)) };
+  const day = def.conditions.filter((c) => saysThere(c) || c.type === 'matchday' || dayFlag(c));
+  // The hour is not what is tried here.
+  return { ...def, conditions: day.map((c) => (c.type === 'matchday' ? { ...c, evening: undefined } : c)) };
 }
 const isAway = (def: EventDef): boolean => def.conditions.some((c) => c.type === 'matchday' && c.home === false);
 

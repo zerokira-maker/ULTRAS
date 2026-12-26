@@ -32,10 +32,15 @@ export const COLOUR_FAMILIES = [
   'tension',
   'cold',
   'rain',
+  'heat',
+  'wind',
   /** Voices from outside the closed sector. */
   'outside',
 ] as const;
 export type ColourFamily = (typeof COLOUR_FAMILIES)[number];
+
+/** What the opening line says of the weather, `chronicle.weather.<name>`. */
+export const OPENINGS = ['heavyRain', 'rain', 'heat', 'cold', 'wind', 'cloudy', 'clear'] as const;
 
 export type Perspective = 'own' | 'rival';
 
@@ -75,12 +80,20 @@ export interface ChronicleContext {
   opponent: string;
   /** Our sector is closed, and where the curva is (sim/club/sector.ts). */
   curvaOut?: ClosureChoice;
-  /** Month of the match (1-12), for the seasonal colour lines. */
-  month: number;
+  /** The weather of the match (sim/weather): opening line and colour lines. */
+  weather: ChronicleWeather;
   /** Key footballers by id (names). */
   footballers: Record<string, { name: string }>;
   text: Pick<TextCatalog, 'variants' | 'known'>;
   cfg: ChronicleBalance;
+}
+
+export interface ChronicleWeather {
+  opening: (typeof OPENINGS)[number];
+  rain: boolean;
+  cold: boolean;
+  heat: boolean;
+  wind: boolean;
 }
 
 /** Recent variant picks per family, within one match. */
@@ -342,11 +355,6 @@ interface ColourState {
   lastFamily: ColourFamily | null;
 }
 
-/** Stable pseudo-weather of the match until the weather system exists (M8). */
-export function isRainyMatch(ctx: Pick<ChronicleContext, 'matchId' | 'month' | 'cfg'>): boolean {
-  return ctx.cfg.colour.rainMonths.includes(ctx.month) && unit(`${ctx.matchId}:rain`) < ctx.cfg.colour.rainChance;
-}
-
 function colourWeights(ctx: ChronicleContext, st: ColourState): Record<ColourFamily, number> {
   const c = ctx.cfg.colour;
   const w = c.familyWeights;
@@ -359,8 +367,10 @@ function colourWeights(ctx: ChronicleContext, st: ColourState): Record<ColourFam
     silence: behind ? w.silence * c.losingBoost : 0,
     steward: w.steward,
     tension: w.tension,
-    cold: c.coldMonths.includes(ctx.month) ? w.cold : 0,
-    rain: isRainyMatch(ctx) ? w.rain : 0,
+    cold: ctx.weather.cold ? w.cold : 0,
+    rain: ctx.weather.rain ? w.rain : 0,
+    heat: ctx.weather.heat ? w.heat : 0,
+    wind: ctx.weather.wind ? w.wind : 0,
     outside: ctx.curvaOut === 'outside' ? w.outside : 0,
   };
   // Nobody of ours is in the stand.
@@ -428,6 +438,29 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
       lines.push(line);
     }
     const c = ctx.cfg.colour;
+    const colour = (family: string): void => {
+      sinceColour = 0;
+      colourCount += 1;
+      lines.push({
+        id: `${e.seq}.1`,
+        seq: e.seq,
+        sub: 1,
+        key: pickVariantKey(ctx, family, e.seq, memory),
+        params: baseParams(ctx, e, null),
+        weight: c.weight as EventWeight,
+        kind: 'colour',
+        eventKind: null,
+        period: e.period,
+        minute: e.minute,
+        added: e.added,
+        score: [e.score[0], e.score[1]],
+      });
+    };
+    // The match opens with the weather.
+    if (e.kind === 'periodStart' && e.phase === 'H1') {
+      colour(`${CHRONICLE_NS}.weather.${ctx.weather.opening}`);
+      continue;
+    }
     const playing = e.period === 'H1' || e.period === 'H2' || e.period === 'ET1' || e.period === 'ET2';
     if (
       playing &&
@@ -439,22 +472,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
       const family = pickColour(ctx, st, e.seq);
       if (family) {
         st.lastFamily = family;
-        sinceColour = 0;
-        colourCount += 1;
-        lines.push({
-          id: `${e.seq}.1`,
-          seq: e.seq,
-          sub: 1,
-          key: pickVariantKey(ctx, familyFor(ctx, `${CHRONICLE_NS}.curva.${family}`), e.seq, memory),
-          params: baseParams(ctx, e, null),
-          weight: c.weight as EventWeight,
-          kind: 'colour',
-          eventKind: null,
-          period: e.period,
-          minute: e.minute,
-          added: e.added,
-          score: [e.score[0], e.score[1]],
-        });
+        colour(familyFor(ctx, `${CHRONICLE_NS}.curva.${family}`));
       }
     }
   }
@@ -480,6 +498,7 @@ export function chronicleFamilies(): string[] {
   for (const k of ['scored', 'missed']) for (const s of sides) out.push(`${NS}.shootoutKick.${k}.${s}`);
   for (const k of ['win', 'draw', 'loss']) out.push(`${NS}.fullTime.${k}`);
   for (const k of ['up', 'down']) for (const s of sides) out.push(`${NS}.crowd.${k}.${s}`);
+  for (const w of OPENINGS) out.push(`${NS}.weather.${w}`);
   for (const f of COLOUR_FAMILIES) if (f !== OUTSIDE) out.push(`${NS}.curva.${f}`);
   out.push(ANONYMOUS_KEY);
   return out;

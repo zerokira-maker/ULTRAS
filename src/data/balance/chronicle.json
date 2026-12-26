@@ -21,15 +21,14 @@
       "tension": 1,
       "cold": 2,
       "rain": 2,
+      "heat": 2,
+      "wind": 2,
       "outside": 3
     },
     "barometerSwing": 0.06,
     "barometerNeutral": 50,
     "swingFloor": 0.2,
-    "losingBoost": 2,
-    "coldMonths": [11, 12, 1, 2],
-    "rainMonths": [10, 11, 12, 1, 2, 3, 4],
-    "rainChance": 0.2
+    "losingBoost": 2
   },
   "news": {
     "bigMargin": 3,
@@ -83,6 +82,8 @@
     "curva.whistles",
     "curva.tension",
     "curva.cold",
-    "curva.rain"
+    "curva.rain",
+    "curva.heat",
+    "curva.wind"
   ]
 }

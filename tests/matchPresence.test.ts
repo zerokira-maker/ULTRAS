@@ -32,7 +32,7 @@ function fixtures(ctx: Pick<TestContext, 'world'>): FollowedMatchRef[] {
     const m = a.kind === 'match' && a.date >= '2026-11-01' && a.refId ? findMatch(world, a.refId)?.match : undefined;
     if (!m || (m.home !== world.followedClubId && m.away !== world.followedClubId)) return [];
     const home = m.home === world.followedClubId;
-    return [{ matchId: m.id, date: m.date, clubId: home ? m.away : m.home, home, played: false }];
+    return [{ matchId: m.id, date: m.date, clubId: home ? m.away : m.home, home, played: false, kickoff: m.kickoff, hostId: m.home }];
   });
 }
 

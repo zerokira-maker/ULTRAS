@@ -9,7 +9,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatShortDate } from '../format';
-import { useLanguage } from './shared';
+import { forecastText, useLanguage, weatherText } from './shared';
 import {
   PLAY_SPEEDS,
   clockOf,
@@ -313,6 +313,7 @@ function MatchPlayer({
             )}
             {periodLabel}
             {pens ? ` · ${t('liveMatch.pens', { home: pens[0], away: pens[1] })}` : ''}
+            {!done && centre.weather ? ` · ${weatherText(t, centre.weather)}` : ''}
             {done && centre.result?.aet && !pens ? ` · ${t('liveMatch.aet')}` : ''}
           </span>
         </div>
@@ -473,7 +474,7 @@ export function MatchScreen() {
 
   const view = chronicle.data;
   if (view) {
-    const { competition, date, kickoff } = view.centre;
+    const { competition, date, kickoff, weather } = view.centre;
     return (
       <section className={mstyles.screen} aria-labelledby="match-title">
         <h1 id="match-title" className={mstyles.srOnly}>
@@ -482,7 +483,7 @@ export function MatchScreen() {
         <MatchPlayer
           key={view.centre.matchId}
           initial={view}
-          info={`${competition.name} · ${formatShortDate(date, language)} · ${kickoff}`}
+          info={`${competition.name} · ${formatShortDate(date, language)} · ${kickoff}${weather ? ` · ${weatherText(t, weather)}` : ''}`}
           onFinished={reload}
         />
       </section>
@@ -503,6 +504,7 @@ export function MatchScreen() {
                 : t('homeExt.vsAway', { opponent: plan.opponentName })}{' '}
               · {plan.kickoff}
             </p>
+            <p data-testid="match-weather">{forecastText(t, plan.weather)}</p>
             <div className={styles.actions}>
               <FocusButton
                 variant="primary"

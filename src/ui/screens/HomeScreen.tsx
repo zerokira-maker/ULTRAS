@@ -5,7 +5,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { MatchPlanList } from './MatchPlanList';
 import { formatCurrency, formatDate, formatSeason, formatShortDate } from '../format';
-import { stopReasonLabel, useLanguage } from './shared';
+import { stopReasonLabel, useLanguage, weatherText } from './shared';
 import styles from './screens.module.css';
 
 export function HomeScreen() {
@@ -88,6 +88,9 @@ export function HomeScreen() {
         </div>
         <div className={styles.panel}>
           <p className={styles.big}>{formatDate(snapshot.date, language)}</p>
+          <p data-testid="todays-weather">
+            {t('weatherUi.certain', { city: snapshot.weather.city, weather: weatherText(t, snapshot.weather) })}
+          </p>
           <p>{t('app.treasury', { amount: formatCurrency(snapshot.treasury, language) })}</p>
           <p>{t('app.unread', { count: snapshot.unreadCount })}</p>
           <p>

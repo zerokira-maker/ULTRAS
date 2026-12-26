@@ -1588,15 +1588,8 @@
         "banner-keeper"
       ],
       "conditions": [
-        {
-          "type": "recentResult",
-          "results": [
-            "win",
-            "draw",
-            "loss"
-          ],
-          "withinDays": 3
-        }
+        { "type": "recentResult", "results": ["win", "draw", "loss"], "withinDays": 3 },
+        { "type": "weather", "at": "last", "is": ["rain"] }
       ],
       "approaches": [
         {
