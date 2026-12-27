@@ -555,6 +555,7 @@
       "repeatable": true,
       "cooldownDays": 40,
       "conditions": [
+        { "type": "item", "itemType": "drum", "min": 1 },
         {
           "type": "matchday",
           "value": true

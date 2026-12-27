@@ -81,6 +81,9 @@ const worldCoreSchema = z
         hq: z.looseObject({ level: z.enum(HQ_LEVELS), owed: z.number() }).nullable(),
         hqChangedOn: gameDateSchema.nullable(),
         hqRefusedOn: gameDateSchema.nullable(),
+        // v14 (M8): the wear of its flags, drums and megaphones.
+        wear: z.looseObject({ megaphone: z.number(), drum: z.number(), flag: z.number() }),
+        equipmentToldOn: gameDateSchema.nullable(),
       }),
     ),
     news: z.array(z.looseObject({ id: z.string(), date: gameDateSchema })),

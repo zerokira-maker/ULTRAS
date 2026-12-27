@@ -70,6 +70,8 @@ export function createGroup(world: World, data: GameData, init: NewGroupInit): G
     lastAssemblyOn: null,
     dissolvedOn: null,
     inventory: [],
+    wear: { megaphone: 0, drum: 0, flag: 0 },
+    equipmentToldOn: null,
     historicBanner: { state: 'held', holder: null, since: null },
     capturedBanners: [],
   };

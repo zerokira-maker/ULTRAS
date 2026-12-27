@@ -8,6 +8,7 @@ import { chronicleBalanceSchema } from './chronicleBalance';
 import { matchdayBalanceSchema } from './matchdayBalance';
 import { itemsBalanceSchema } from './itemsBalance';
 import { hqBalanceSchema } from './hqBalance';
+import { equipmentBalanceSchema } from './equipmentBalance';
 import { clashesBalanceSchema } from './clashesBalance';
 import { justiceBalanceSchema } from './justiceBalance';
 import { lawBalanceSchema } from './lawBalance';
@@ -78,10 +79,11 @@ export const economyBalanceSchema = z.object({
    *   income  = duesPerMember * collection * size            (quote)
    *           + bar[hq] * size                                (bar della sede)
    *           + cardFee * size * cardShares[month]             (tesseramenti)
-   *   expense = rent[hq] + materialPerMember * size           (affitto, materiale)
+   *   expense = rent[hq] + materialPerMember * size           (affitto, materiale di consumo)
    * legalFundShare of the dues goes to the legal fund instead of the treasury. The
    * treasury never goes below zero: the rent not paid is owed (hqBalance.ts), the material is
-   * simply not bought. cardShares:
+   * simply not bought. That is paint, cloth, tape, leaflets; flags, drums and megaphones are bought one by one
+   * (equipmentBalance.ts). cardShares:
    * month (1-12) -> share of the yearly card fee collected at that month end.
    */
   group: z.object({
@@ -150,6 +152,7 @@ export const balanceSchema = z.object({
   matchday: matchdayBalanceSchema,
   items: itemsBalanceSchema,
   hq: hqBalanceSchema,
+  equipment: equipmentBalanceSchema,
   clashes: clashesBalanceSchema,
   justice: justiceBalanceSchema,
   law: lawBalanceSchema,
@@ -172,6 +175,7 @@ export type { ChronicleBalance } from './chronicleBalance';
 export type { MatchdayBalance } from './matchdayBalance';
 export type { ItemsBalance } from './itemsBalance';
 export type { HqBalance } from './hqBalance';
+export type { EquipmentBalance } from './equipmentBalance';
 export type { ClashesBalance } from './clashesBalance';
 export type { JusticeBalance } from './justiceBalance';
 export type { LawBalance } from './lawBalance';

@@ -5,6 +5,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { formatDate } from '../format';
 import { QueryView } from './football/common';
+import { EquipmentPanel } from './group/EquipmentPanel';
 import { HqPanel } from './group/HqPanel';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -32,6 +33,7 @@ export function InventoryScreen() {
           <>
             {!v.hasGroup && <p className={styles.notice}>{t('inventory.noGroup')}</p>}
             {v.hq && <HqPanel hq={v.hq} />}
+            {v.equipment && <EquipmentPanel equipment={v.equipment} />}
             <h2>{t('inventory.stock')}</h2>
             <p className={styles.dim}>{t('inventory.totals', { legal: v.legalUnits, illegal: v.illegalUnits })}</p>
             <p className={styles.dim}>

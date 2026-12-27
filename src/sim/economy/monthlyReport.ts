@@ -44,6 +44,7 @@ export const monthlyReportSystem: SimSystem = {
         bar: net.bar,
         rent: -net.rent,
         material: -net.material,
+        equipment: -net.equipment,
         trips: -net.trips,
         // What goes to the legal fund is for the same costs, paid ahead.
         legal: -(net.legal + net.legalFund),

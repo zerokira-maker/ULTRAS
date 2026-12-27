@@ -25,6 +25,7 @@ import { applyCurvaEffect } from '@/sim/curva/eventEffects';
 import { answerMerge } from '@/sim/curva/lifecycle';
 import { answerCommonVote } from '@/sim/curva/table';
 import { openClash } from '@/sim/clashes/open';
+import { buyMissing } from '@/sim/group/equipmentEvents';
 import { takeOffer } from '@/sim/group/hqEvents';
 import { addItems, removeItems } from '@/sim/group/inventory';
 import { announcedSplit } from '@/sim/group/split';
@@ -289,6 +290,11 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'hqMove': {
       const group = affiliatedGroup(world);
       if (group) takeOffer(ctx, group, scope.place);
+      return;
+    }
+    case 'buyEquipment': {
+      const group = affiliatedGroup(world);
+      if (group) buyMissing(ctx, group, e.collected);
       return;
     }
     case 'partner':

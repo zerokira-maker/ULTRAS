@@ -19,10 +19,12 @@ import { prepDays } from '@/sim/club/agreements';
 import { sectorClosed } from '@/sim/club/sector';
 import { computeSupportIndex, supportIndexForMatch, supportTermsFor, baseSupportTerms } from './index';
 import { bannerRiskHint } from './banners';
+import { intendedFor } from './brought';
 import { chantDef, knowledgeOf } from './chants';
 import { choreographyOdds, readyBy } from './choreography';
 import { actionBlock } from './panel';
 import { itemConfiscationChance, pyroLeft } from './carried';
+import { equipmentNeed, unitsOf, type Units } from '@/sim/group/equipment';
 import { strictChecks } from '@/sim/law/heat';
 import { weatherImpact, type WeatherImpact } from '@/sim/weather/effects';
 import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
@@ -117,9 +119,13 @@ export interface MatchdayPlanView {
     arrival: Arrival;
     /** M5: item id -> units brought (setCarried). */
     carried: Record<string, number>;
+    /** M8: he chose flags, drums and megaphones himself; else `carried` has what goes by itself. */
+    equipmentChosen: boolean;
   };
   /** M5: the planner group's stock (what can be carried), sorted by id. */
   stock: StockOption[];
+  /** M8: flags, drums and megaphones that serve with these assignments. */
+  equipmentNeed: Units;
   choreographies: ChoreographyOption[];
   chants: ChantOption[];
   candidates: CandidateRef[];
@@ -183,6 +189,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     protest: null,
     arrival: 'normal' as Arrival,
     carried: {} as Record<string, number>,
+    equipmentChosen: false,
   };
   const closed = target !== undefined && sectorClosed(world, target);
   const lockedReason: MatchdayPlanView['lockedReason'] = !target
@@ -272,7 +279,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     const sup = data.balance.support;
     const planned = supportTermsFor(world, data, target, side);
     it = {
-      base: computeSupportIndex(sup, { ...planned, choreography: 0, coordination: base?.coordination ?? 0, presence: base?.presence ?? 0 }),
+      base: computeSupportIndex(sup, { ...planned, choreography: 0, coordination: base?.coordination ?? 0, presence: base?.presence ?? 0, flags: base?.flags ?? 0 }),
       planned: computeSupportIndex(sup, planned),
     };
   }
@@ -290,9 +297,10 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
           assignments: plan.assignments,
           protest: plan.protest,
           arrival: plan.arrival,
-          carried: { ...(plan.carried ?? {}) },
+          carried: group ? intendedFor(data, group, plan) : {},
+          equipmentChosen: plan.equipmentChosen,
         }
-      : empty,
+      : { ...empty, carried: group ? intendedFor(data, group) : {} },
     stock: (group?.inventory ?? []).map((i) => {
       const p = itemConfiscationChance(data, i, group?.stats.heat ?? 0, group ? clubRelation(world, group.id) : 0, 1, false, strictChecks(data, group ?? null));
       const h = data.balance.matchday.banners;
@@ -305,6 +313,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
         risk: (p >= h.hintHigh ? 'high' : p >= h.hintMedium ? 'medium' : 'low') as Hint,
       };
     }),
+    equipmentNeed: group ? equipmentNeed(data, group, plan?.assignments) : unitsOf(() => 0),
     choreographies,
     chants,
     candidates,

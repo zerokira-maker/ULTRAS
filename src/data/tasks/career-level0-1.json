@@ -116,7 +116,8 @@
         {
           "type": "hasNextMatch",
           "withinDays": 5
-        }
+        },
+        { "type": "item", "itemType": "flag", "min": 2 }
       ],
       "approaches": [
         {
@@ -1111,6 +1112,7 @@
         "max": 6
       },
       "cooldownDays": 70,
+      "conditions": [{ "type": "item", "itemType": "drum", "min": 1 }],
       "roles": [
         "drummer"
       ],
@@ -1208,6 +1210,9 @@
       "roles": [
         "drummer"
       ],
+      "conditions": [
+        { "type": "item", "itemType": "drum", "min": 1 }
+      ],
       "approaches": [
         {
           "id": "patient",
@@ -1300,6 +1305,7 @@
         "max": 6
       },
       "cooldownDays": 60,
+      "conditions": [{ "type": "item", "itemType": "flag", "min": 1 }],
       "roles": [
         "flag-waver"
       ],
@@ -1393,7 +1399,8 @@
         {
           "type": "hasNextMatch",
           "withinDays": 7
-        }
+        },
+        { "type": "item", "itemType": "flag", "min": 2 }
       ],
       "approaches": [
         {

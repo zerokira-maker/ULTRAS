@@ -1,0 +1,10 @@
+{
+  "types": {
+    "megaphone": { "price": 50, "wear": 0.012 },
+    "drum": { "price": 120, "wear": 0.01 },
+    "flag": { "price": 20, "wear": 0.03 }
+  },
+  "weatherWear": { "rain": 1.5, "heavyRain": 2, "wind": 1.5 },
+  "homeRoom": 15,
+  "npc": { "day": 8, "missingShare": 0.25, "tellDays": 60 }
+}

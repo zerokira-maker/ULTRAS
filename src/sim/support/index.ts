@@ -4,18 +4,20 @@
  * Simula and Gioca see the same IT and queries can show it.
  *
  *   IT = w.presence * presence + w.vocal * vocal + w.coordination * coordination
- *      + w.choreography * choreography + w.morale * morale + weather + moment
+ *      + w.choreography * choreography + w.morale * morale + w.flags * flags + weather + moment
  *
  * Terms (0-1 unless noted), balance/support.json:
  *   presence      expected headcount / reference (tier; away sector = reference * awayReferenceShare)
  *   vocal         (mean(Voice, Stamina) of the present - 1) / 19
- *   coordination  chant leader (Leadership, Voice) and drummers (Rhythm, count)
+ *   coordination  chant leader (Leadership, Voice; less without a megaphone) and drummers (Rhythm, count, one per drum)
  *   choreography  match plan (planModifiers: choreography.ts), 0 without a plan
  *   morale        mean morale of the present / 100
+ *   flags         flag wavers (Flag waving, count, one per flag) and the weather
  *   weather       signed IT points (sim/weather/effects.ts), the same for both curve
  *   moment        signed IT points, live only (sim/support/barometer.ts)
  *
- * Followed club: computed from the Member records of the curva's detailed groups.
+ * Followed club: computed from the Member records of the curva's detailed groups, each with the flags, drums and
+ * megaphones it takes to the match (brought.ts): they limit what its people do, they add nothing by themselves.
  * Other clubs: estimated from the aggregate fanbase (numbers, respect).
  */
 import type { World } from '@/core/world';
@@ -30,10 +32,12 @@ import type { SupportInput } from '@/sim/football/matchEngine';
 import { tierOfClub } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
-import { weatherPresence, weatherSupport } from '@/sim/weather/effects';
+import { drummersOf, flagWaversOf, type Units } from '@/sim/group/equipment';
+import { weatherFlags, weatherPresence, weatherSupport } from '@/sim/weather/effects';
+import { equipmentAt, usualEquipment } from './brought';
 import { drummerBonus, setlistBonus } from './chants';
 import { choreographyTerm } from './choreography';
-import { followedSideOf, isFollowedClub } from './planBase';
+import { followedSideOf, isFollowedClub, plannerGroup } from './planBase';
 import type { Member } from '@/sim/members/types';
 import type { Group } from '@/sim/group/types';
 
@@ -45,6 +49,7 @@ export interface SupportTerms {
   coordination: number;
   choreography: number;
   morale: number;
+  flags: number;
   /** Signed IT points. */
   weather: number;
   /** Signed IT points. */
@@ -59,6 +64,7 @@ export const ZERO_TERMS: SupportTerms = {
   coordination: 0,
   choreography: 0,
   morale: 0,
+  flags: 0,
   weather: 0,
   moment: 0,
   present: 0,
@@ -73,6 +79,7 @@ export function computeSupportIndex(cfg: SupportBalance, t: SupportTerms): numbe
     w.coordination * t.coordination +
     w.choreography * t.choreography +
     w.morale * t.morale +
+    w.flags * t.flags +
     t.weather +
     t.moment;
   return round1(clamp(it, 0, 100));
@@ -125,11 +132,18 @@ function detailedGroups(world: World, clubId: string): Group[] {
   return out;
 }
 
+/** A group with what it takes to the match and who waves its flags. */
+interface Equipped {
+  group: Group;
+  brought: Units;
+  wavers: string[];
+}
+
 function detailedTerms(
   world: World,
   data: GameData,
-  groups: Group[],
-  date: string,
+  equipped: Equipped[],
+  match: Match,
   turnout: number,
   reference: number,
 ): SupportTerms {
@@ -139,11 +153,11 @@ function detailedTerms(
   let vocal = 0;
   let morale = 0;
   const presence = new Map<string, number>();
-  for (const g of groups) {
+  for (const { group: g } of equipped) {
     for (const id of g.memberIds) {
       const m = world.members[id];
       if (!m) continue;
-      const p = memberPresence(cfg, m, date) * turnout;
+      const p = memberPresence(cfg, m, match.date) * turnout;
       presence.set(id, p);
       pRecords += p;
       vocal += (p * (m.attributes.voice + m.attributes.stamina)) / 2;
@@ -156,31 +170,41 @@ function detailedTerms(
   const c = cfg.coordination;
   let leader = c.noLeader;
   search: for (const roleId of c.leaderRoles) {
-    for (const g of groups) {
+    for (const { group: g, brought } of equipped) {
       for (const id of g.roles[roleId] ?? []) {
         const p = presence.get(id) ?? 0;
         const m = world.members[id];
         if (!m || p <= 0) continue;
-        const value = norm20((m.attributes.leadership + m.attributes.voice) / 2);
+        const value = norm20((m.attributes.leadership + m.attributes.voice) / 2) * (brought.megaphone > 0 ? 1 : c.noMegaphone);
         leader = p * value + (1 - p) * c.noLeader;
         break search;
       }
     }
   }
-  let drummers = 0;
-  let rhythm = 0;
-  for (const roleId of c.drummerRoles) {
-    for (const g of groups) {
-      for (const id of g.roles[roleId] ?? []) {
+  /** People at work over the whole curva, each group with as many as its pieces: skill 0-1 x how many of the needed. */
+  const atWork = (needed: number, who: (e: Equipped) => { ids: string[]; pieces: number }, attribute: 'rhythm' | 'flagWaving'): number => {
+    let count = 0;
+    let points = 0;
+    for (const e of equipped) {
+      const { ids, pieces } = who(e);
+      let present = 0;
+      let skill = 0;
+      for (const id of ids) {
         const p = presence.get(id) ?? 0;
         const m = world.members[id];
         if (!m || p <= 0) continue;
-        drummers += p;
-        rhythm += p * m.attributes.rhythm;
+        present += p;
+        skill += p * m.attributes[attribute];
       }
+      if (present <= 0) continue;
+      const busy = Math.min(present, pieces);
+      count += busy;
+      points += (skill * busy) / present;
     }
-  }
-  const drums = drummers > 0 ? norm20(rhythm / drummers) * Math.min(1, drummers / c.drummersNeeded) : 0;
+    return count > 0 ? norm20(points / count) * Math.min(1, count / needed) : 0;
+  };
+  const drums = atWork(c.drummersNeeded, (e) => ({ ids: drummersOf(data, e.group), pieces: e.brought.drum }), 'rhythm');
+  const flags = atWork(cfg.flags.needed, (e) => ({ ids: e.wavers, pieces: e.brought.flag }), 'flagWaving');
 
   return {
     ...ZERO_TERMS,
@@ -188,6 +212,7 @@ function detailedTerms(
     vocal: pRecords > 0 ? norm20(vocal / pRecords) : norm20(cfg.vocal.aggregateBase),
     coordination: c.leaderShare * leader + (1 - c.leaderShare) * drums,
     morale: pRecords > 0 ? clamp(morale / pRecords / 100, 0, 1) : cfg.morale.aggregate / 100,
+    flags: flags * weatherFlags(world, data, match),
     present: Math.round(present),
   };
 }
@@ -222,7 +247,7 @@ function aggregateTerms(
 /**
  * Pre-match modifiers of the followed curva that come from other systems:
  *   choreography  match plan (sealed result at kick-off, else the expectation), 0-1 (choreography.ts)
- *   coordination  base + setlist bonus (chants.ts)
+ *   coordination  base + setlist bonus + assigned drummers, one per drum (chants.ts)
  *   presence      minus the gate delay penalty once sealed (matchday.ts)
  *   weather       IT points of the day (sim/weather/effects.ts)
  * Pure: reads the plan, never draws RNG. Other curve and matches without a plan: choreography 0.
@@ -247,32 +272,45 @@ export function planModifiers(
   const plan = world.matchdayPlans[match.id];
   if (!plan || !ours) return none;
   const mod = data.balance.matchday;
+  const group = plannerGroup(world);
+  const drums = group ? equipmentAt(world, data, group, match.id).drum : 0;
   const bonus = setlistBonus(world, data, plan.prematch ? plan.prematch.setlist : plan.chantSetlist);
   const delay =
     plan.prematch?.delayed === true ? mod.gate.delayPenalty / Math.max(1, data.balance.support.weights.presence) : 0;
   return {
     choreography: choreographyTerm(world, data, match, plan, base.present),
     weather,
-    coordination: clamp(base.coordination + together + bonus + drummerBonus(world, data, plan), 0, 1),
+    coordination: clamp(base.coordination + together + bonus + drummerBonus(world, data, plan, drums, group ? drummersOf(data, group) : []), 0, 1),
     presence: clamp(base.presence - delay, 0, 1),
   };
 }
 
-/** IT terms of one curva before the match plan (moment = 0). */
-export function baseSupportTerms(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
+/** What the group takes and who waves its flags: as usual, or as its plan says. */
+function equip(world: World, data: GameData, match: Match, group: Group, planned: boolean): Equipped {
+  if (!planned) return { group, brought: usualEquipment(data, group), wavers: flagWaversOf(data, group) };
+  const plan = plannerGroup(world)?.id === group.id ? world.matchdayPlans[match.id] : undefined;
+  return {
+    group,
+    brought: equipmentAt(world, data, group, match.id),
+    wavers: flagWaversOf(data, group, plan?.assignments.flagWavers),
+  };
+}
+
+/** IT terms of one curva before the match plan (moment = 0). `planned`: with the material and the flag wavers of the plan. */
+export function baseSupportTerms(world: World, data: GameData, match: Match, side: CurvaSide, planned = false): SupportTerms {
   const clubId = side === 'home' ? match.home : match.away;
   const travelling = match.neutral || side === 'away';
   const turnout = turnoutFor(world, data, match, side);
   const reference = referenceFor(world, data, clubId, travelling);
   const groups = detailedGroups(world, clubId);
   return groups.length > 0
-    ? detailedTerms(world, data, groups, match.date, turnout, reference)
+    ? detailedTerms(world, data, groups.map((g) => equip(world, data, match, g, planned)), match, turnout, reference)
     : aggregateTerms(world, data, clubId, turnout, reference);
 }
 
 /** IT terms of one curva for a match (moment = 0: pre-match). */
 export function supportTermsFor(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
-  const terms = baseSupportTerms(world, data, match, side);
+  const terms = baseSupportTerms(world, data, match, side, true);
   return { ...terms, ...planModifiers(world, data, match, side, terms) };
 }
 

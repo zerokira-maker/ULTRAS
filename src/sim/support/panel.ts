@@ -189,6 +189,7 @@ export function actionBlock(
   if (action === 'answer' && (p.rivalChantUntil === null || p.rivalChantUntil < s.minutesPlayed || p.answered))
     return 'panel.nothingToAnswer';
   if (action === 'pyro' && nextPyroItem(p) === null) return 'panel.noPyro';
+  if (action === 'flags' && p.setup.flags <= 0) return 'panel.noFlags';
   if (s[p.side].curva.energy < Math.max(0, energyCost ?? cfg.panel.actions[action].energy)) return 'panel.noEnergy';
   return null;
 }

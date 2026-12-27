@@ -48,6 +48,7 @@ export function emptyPlan(world: World, matchId: string): MatchdayPlan {
     protest: null,
     arrival: 'normal',
     carried: {},
+    equipmentChosen: false,
     travel: null,
     prematch: null,
     live: null,

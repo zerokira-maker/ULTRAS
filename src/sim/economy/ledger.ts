@@ -18,6 +18,7 @@ export const CASH_KINDS = [
   'merger',
   'rent',
   'material',
+  'equipment',
   'trips',
   'choreography',
   'legal',

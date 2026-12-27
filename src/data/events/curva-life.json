@@ -906,6 +906,7 @@
       "repeatable": true,
       "cooldownDays": 100,
       "conditions": [
+        { "type": "item", "itemType": "drum", "min": 1 },
         {
           "type": "level",
           "min": 0,

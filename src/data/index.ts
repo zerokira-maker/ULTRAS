@@ -13,6 +13,7 @@ import chronicleBalance from './balance/chronicle.json';
 import matchdayBalance from './balance/matchday.json';
 import itemsBalance from './balance/items.json';
 import hqBalance from './balance/hq.json';
+import equipmentBalance from './balance/equipment.json';
 import clashesBalance from './balance/clashes.json';
 import justiceBalance from './balance/justice.json';
 import lawBalance from './balance/law.json';
@@ -59,6 +60,7 @@ export const rawGameData: RawGameData = {
     matchday: matchdayBalance,
     items: itemsBalance,
     hq: hqBalance,
+    equipment: equipmentBalance,
     clashes: clashesBalance,
     justice: justiceBalance,
     law: lawBalance,

@@ -10,7 +10,7 @@
     "cardFee": 20,
     "cardShares": { "7": 0.3, "8": 0.4, "9": 0.15, "1": 0.15 },
     "legalFundShare": 0.1,
-    "materialPerMember": 0.9,
+    "materialPerMember": 0.6,
     "rent": {
       "none": 0,
       "garage": 60,

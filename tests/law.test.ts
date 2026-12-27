@@ -207,7 +207,8 @@ describe('inventory and carried material', () => {
     kickoff(engine, matchId);
     expect(engine.dispatch({ type: 'startLiveMatch', matchId })).toEqual({ ok: true });
     const plan = engine.world.matchdayPlans[matchId]!;
-    expect(plan.prematch!.carried).toEqual([{ itemId: flare.id, type: 'flare', quantity: 2, confiscated: true }]);
+    // Flags, drums and megaphones go in by themselves (tests/equipment.test.ts).
+    expect(plan.prematch!.carried.filter((c) => c.type === 'flare' || c.confiscated)).toEqual([{ itemId: flare.id, type: 'flare', quantity: 2, confiscated: true }]);
     expect(stockOf(plannerGroup(engine.world)!, 'flare')).toBe(1);
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 5 });
     expect(engine.dispatch({ type: 'curvaAction', action: 'pyro' })).toMatchObject({ errorKey: 'error.matchday.panel.noPyro' });

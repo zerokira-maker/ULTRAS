@@ -4,7 +4,10 @@ import { FocusButton } from '../../components/FocusButton';
 import styles from '../screens.module.css';
 import pstyles from './matchplan.module.css';
 
-/** "What to bring" (sez. 18.5): units of the group stock carried to the stadium, with the gate risk. */
+/**
+ * "What to bring" (sez. 16.1, 18.5): units of the group stock carried to the stadium, with the gate risk. Flags,
+ * drums and megaphones go by themselves until he changes them.
+ */
 export function CarriedPanel({
   view,
   editable,
@@ -14,26 +17,30 @@ export function CarriedPanel({
   view: MatchdayPlanView;
   editable: boolean;
   maxCarried: number;
-  /** Replaces the whole selection (setCarried). */
-  onSet: (carried: Record<string, number>) => void;
+  /** Replaces the whole selection (setCarried). `equipmentChosen`: flags, drums and megaphones are his call. */
+  onSet: (carried: Record<string, number>, equipmentChosen: boolean) => void;
 }) {
   const { t } = useTranslation();
-  const carried = view.plan.carried;
+  const { carried, equipmentChosen } = view.plan;
+  /** Units that serve; undefined for what never goes by itself. */
+  const serving = (type: string): number | undefined => (view.equipmentNeed as Record<string, number>)[type];
+  const hasEquipment = view.stock.some((s) => serving(s.type) !== undefined);
   const hintClass = (h: 'low' | 'medium' | 'high') => (h === 'low' ? pstyles.hintLow : h === 'high' ? pstyles.hintHigh : '');
-  const change = (itemId: string, delta: number, stock: number): void => {
+  const change = (itemId: string, type: string, delta: number, stock: number): void => {
     // Only what is still in stock: units may have gone since they were chosen.
     const next: Record<string, number> = {};
     for (const s of view.stock) if (carried[s.itemId]) next[s.itemId] = Math.min(carried[s.itemId]!, s.quantity);
     const value = Math.min(Math.min(stock, maxCarried), Math.max(0, (next[itemId] ?? 0) + delta));
     if (value <= 0) delete next[itemId];
     else next[itemId] = value;
-    onSet(next);
+    onSet(next, equipmentChosen || serving(type) !== undefined);
   };
   return (
     <div className={styles.panel} data-testid="carried-panel">
       <h2>{t('inventory.carried.title')}</h2>
       {!view.access.carried && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
       <p className={styles.dim}>{t('inventory.carried.hint', { max: maxCarried })}</p>
+      {hasEquipment && <p className={styles.dim}>{t(equipmentChosen ? 'inventory.carried.chosen' : 'inventory.carried.auto')}</p>}
       {view.stock.length === 0 ? (
         <p className={styles.dim}>{t('inventory.empty')}</p>
       ) : (
@@ -46,6 +53,7 @@ export function CarriedPanel({
                   <strong>{t(`item.type.${s.type}`)}</strong>{' '}
                   <span className={styles.dim}>
                     {t('inventory.carried.stock', { storage: t(`item.storage.${s.storage}`), quantity: s.quantity })}
+                    {serving(s.type) !== undefined && ` · ${t('inventory.carried.serve', { count: serving(s.type) })}`}
                   </span>
                   {s.illegal && (
                     <span className={hintClass(s.risk)}>
@@ -57,7 +65,7 @@ export function CarriedPanel({
                 <FocusButton
                   aria-label={t('inventory.carried.less', { item: t(`item.type.${s.type}`) })}
                   disabled={!editable || n <= 0}
-                  onPress={() => change(s.itemId, -1, s.quantity)}
+                  onPress={() => change(s.itemId, s.type, -1, s.quantity)}
                 >
                   −
                 </FocusButton>
@@ -65,7 +73,7 @@ export function CarriedPanel({
                 <FocusButton
                   aria-label={t('inventory.carried.more', { item: t(`item.type.${s.type}`) })}
                   disabled={!editable || n >= Math.min(s.quantity, maxCarried)}
-                  onPress={() => change(s.itemId, 1, s.quantity)}
+                  onPress={() => change(s.itemId, s.type, 1, s.quantity)}
                 >
                   +
                 </FocusButton>
@@ -73,6 +81,18 @@ export function CarriedPanel({
             );
           })}
         </ul>
+      )}
+      {/* Always there: the focus stays on it when the choice is taken back. */}
+      {hasEquipment && editable && (
+        <FocusButton
+          focusKey="carried-reset"
+          aria-disabled={!equipmentChosen}
+          onPress={() => {
+            if (equipmentChosen) onSet(carried, false);
+          }}
+        >
+          {t('inventory.carried.reset')}
+        </FocusButton>
       )}
       {view.prematch && view.prematch.carried.length > 0 && (
         <>

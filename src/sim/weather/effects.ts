@@ -9,6 +9,7 @@
  *   support     signed IT points
  *   energy      points of curva energy missing at kick-off
  *   flags       factor on the skill of the flag wavers
+ *   wear        factor on the wear of flags, drums and megaphones (equipment.json weatherWear)
  *   severity    0-1 wind and rain, against the sensitivity of a choreography
  */
 import { month, weekday } from '@/core/date';
@@ -55,6 +56,14 @@ export function weatherEnergy(world: Now, data: GameData, m: Played): number {
 
 export function weatherFlags(world: Now, data: GameData, m: Played): number {
   return Math.max(data.balance.weather.effects.minFlags, product(effectsAt(world, data, m), 'flags'));
+}
+
+export function weatherWear(world: Now, data: GameData, m: Played): number {
+  const cfg = data.balance.equipment.weatherWear;
+  const w = matchWeather(world, data, m);
+  if (!w) return 1;
+  const rain = hasTrait(data, w, 'heavyRain') ? cfg.heavyRain : hasTrait(data, w, 'rain') ? cfg.rain : 1;
+  return rain * (hasTrait(data, w, 'wind') ? cfg.wind : 1);
 }
 
 /** How bad wind and rain are for a choreography, 0-1. */

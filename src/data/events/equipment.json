@@ -1,0 +1,266 @@
+{
+  "events": [
+    {
+      "id": "equip-shopping-list",
+      "phase": "morning",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 45,
+      "leaderOnly": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "equipment",
+          "missing": true,
+          "payable": true
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "groupMember",
+          "roles": [
+            "materials-keeper"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "buy",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "equipment",
+              "missing": true,
+              "payable": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": 3
+            },
+            {
+              "type": "buyEquipment"
+            },
+            {
+              "type": "message",
+              "key": "event.equip-shopping-list.outcome.buy"
+            }
+          ]
+        },
+        {
+          "id": "collect",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "equipment",
+              "missing": true,
+              "payable": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": 3
+                },
+                {
+                  "type": "buyEquipment",
+                  "collected": 0.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.equip-shopping-list.outcome.collectOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.equip-shopping-list.outcome.collectBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.equip-shopping-list.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "equip-drum-split",
+      "phase": "evening",
+      "weight": 4,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "activityToday",
+          "activity": "match"
+        },
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "item",
+          "itemType": "drum",
+          "min": 1
+        },
+        {
+          "type": "equipment",
+          "brought": "drum"
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "roles": [
+            "drummer"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "mend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "craft",
+                "rhythm"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "practice",
+                  "key": "craft",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.equip-drum-split.outcome.mendOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "item",
+                  "itemType": "drum",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.equip-drum-split.outcome.mendBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.equip-drum-split.outcome.pay"
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "item",
+              "itemType": "drum",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.equip-drum-split.outcome.drop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drop"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import {
   type ChantsFile,
   type ChoreographiesFile,
 } from './schemas/matchday';
+import { EQUIPMENT } from './schemas/equipmentBalance';
 import { eventsFileSchema, type EventDef } from './schemas/events';
 import { rivalriesFileSchema, type RivalriesFile } from './schemas/rivalsBalance';
 import { outletsFileSchema, type OutletsFile } from './schemas/mediaBalance';
@@ -167,6 +168,9 @@ function crossValidate(data: GameData, issues: string[]): void {
   // Items: starting inventory uses known types.
   for (const s of data.balance.items.startingInventory)
     if (!(s.type in data.balance.items.types)) issues.push(`balance/items.json: unknown startingInventory type ${s.type}`);
+  // Equipment: stacks of the group stock.
+  for (const type of EQUIPMENT)
+    if (!(type in data.balance.items.types)) issues.push(`balance/items.json: missing type ${type} of balance/equipment.json`);
   // Choreographies the groups never pick by themselves: they exist.
   const choreographyIds = new Set(data.content.choreographies.choreographies.map((c) => c.id));
   for (const id of data.balance.economy.spending.choreography.exclude)
@@ -198,6 +202,7 @@ export function loadGameData(raw: RawGameData): GameData {
     matchday: check('balance/matchday.json', balanceShape.matchday, raw.balance.matchday, issues),
     items: check('balance/items.json', balanceShape.items, raw.balance.items, issues),
     hq: check('balance/hq.json', balanceShape.hq, raw.balance.hq, issues),
+    equipment: check('balance/equipment.json', balanceShape.equipment, raw.balance.equipment, issues),
     clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
     justice: check('balance/justice.json', balanceShape.justice, raw.balance.justice, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),

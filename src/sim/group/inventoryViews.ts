@@ -1,6 +1,6 @@
 /**
  * View model of the screen of the hq and the group stock (sez. 12, 18.5). Read-only.
- *   getInventoryView(world, data)   the hq (hqViews.ts) and the stacks by storage with their risk hints
+ *   getInventoryView(world, data)   the hq (hqViews.ts), flags, drums and megaphones (equipmentViews.ts) and the stacks by storage with their risk hints
  * Labels: item.type.<type>, item.storage.<storage>.
  */
 import type { World } from '@/core/world';
@@ -8,6 +8,7 @@ import type { GameData } from '@/data/loader';
 import type { ItemUse } from '@/data/schemas/itemsBalance';
 import { protagonistLevel } from '@/sim/support/plan';
 import { plannerGroup } from '@/sim/support/planBase';
+import { getEquipmentView, type EquipmentView } from './equipmentViews';
 import { getHqView, type HqView } from './hqViews';
 import { itemTypeDef, roomInHq } from './inventory';
 import type { ItemStorage } from './types';
@@ -30,6 +31,7 @@ export interface StackView {
 export interface InventoryView {
   hasGroup: boolean;
   hq: HqView | null;
+  equipment: EquipmentView | null;
   /** Units that still fit in the hq. */
   hqRoom: number;
   canManage: boolean;
@@ -63,6 +65,7 @@ export function getInventoryView(world: World, data: GameData): InventoryView {
   return {
     hasGroup: group !== null,
     hq: group && getHqView(world, data, group),
+    equipment: group && getEquipmentView(world, data, group),
     hqRoom: group ? roomInHq(data, group) : 0,
     canManage: protagonistLevel({ world, data }) >= items.manageLevel,
     stacks,

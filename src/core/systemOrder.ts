@@ -20,7 +20,8 @@
  *     before the other systems of the morning look at the next match.
  *     media between economy and career: clashes, sanctions and prescriptions of the day are known,
  *     career and events read the page of the group as it is now.
- * M8: group.hq right after the finances of the month: it acts on the rent that was not paid.
+ * M8: group.hq right after the finances of the month: it acts on the rent that was not paid; group.equipment
+ *     after it: what is bought must fit in the place of today.
  */
 import type { SimSystem } from './system';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
@@ -31,6 +32,7 @@ import { careerSystem } from '@/sim/career/system';
 import { eventsSystem } from '@/sim/events/system';
 import { membersSystem } from '@/sim/members/system';
 import { groupSystem } from '@/sim/group/system';
+import { equipmentSystem } from '@/sim/group/equipmentSystem';
 import { hqSystem } from '@/sim/group/hqSystem';
 import { curvaSystem } from '@/sim/curva/system';
 import { ideologySystem } from '@/sim/ideology/system';
@@ -54,6 +56,7 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   lawSystem,
   monthlyReportSystem,
   hqSystem,
+  equipmentSystem,
   mediaSystem,
   careerSystem,
   eventsSystem,

@@ -1,7 +1,7 @@
 /**
  * Material carried to a match (M5, decided with the owner): the group stock stays in the
  * hq / at home (sim/group/inventory.ts); for every match the plan says what goes to the
- * stadium (MatchdayPlan.carried). At kick-off the carried illegal stacks face the gate check:
+ * stadium (MatchdayPlan.carried; flags, drums and megaphones go by themselves, brought.ts). At kick-off the carried illegal stacks face the gate check:
  *   p = gateRisk * (1 + heat/100 * heatWeight) * (1 - relation/200 * relationWeight)
  *       * arrival factor * (heated gate ? heatedFactor) * (strict checks ? strictFactor), max balance items.gate.max
  * (balance items.json). Confiscated units are lost (removed at once) and add heat at the
@@ -9,7 +9,8 @@
  * are removed from the stock when the match is settled.
  *
  * Command:
- *   { type: 'setCarried', matchId, carried: { [itemId]: units } }   replaces the whole selection
+ *   { type: 'setCarried', matchId, carried: { [itemId]: units }, equipmentChosen? }   replaces the whole selection;
+ *       equipmentChosen: flags, drums and megaphones are those in `carried` (default: when there are some in it)
  * Errors: error.matchday.plan.{notFound|notFollowed|alreadyPlayed|locked|tooFar|noGroup|forbidden}
  *         error.matchday.carried.{unknownItem|tooMany}
  */
@@ -23,9 +24,11 @@ import { findMatch } from '@/sim/football/state';
 import { lotKey } from '@/core/lots';
 import { lot } from '@/sim/football/math';
 import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
+import { isEquipment } from '@/sim/group/equipment';
 import { findItem, hasUse, itemId, removeItems, stockOf, typeOfStack } from '@/sim/group/inventory';
 import type { Group, Item, ItemStorage } from '@/sim/group/types';
 import { strictChecks } from '@/sim/law/heat';
+import { intendedFor } from './brought';
 import { daysBetween, isFollowedClub, planOf, plannerGroup } from './planBase';
 import { canEditPart, isPlanLocked, SECTOR_CLOSED } from './plan';
 import type { CarriedOutcome, MatchdayPlan, PanelItem, PanelState } from './types';
@@ -70,10 +73,9 @@ export function checkCarried(
   const heat = group.stats.heat;
   const strict = strictChecks(data, group);
   const out: CarriedOutcome[] = [];
-  for (const id of Object.keys(plan.carried ?? {}).sort()) {
+  for (const [id, quantity] of Object.entries(intendedFor(data, group, plan)).sort(([a], [b]) => (a < b ? -1 : 1))) {
     const item = findItem(group, id);
-    const quantity = Math.min(plan.carried[id] ?? 0, item?.quantity ?? 0);
-    if (!item || quantity <= 0) continue;
+    if (!item) continue;
     const p = itemConfiscationChance(data, item, heat, gate.relation, gate.arrivalFactor, gate.heated, strict);
     const confiscated = lot(world.seed, plan.matchId, lotKey('support', 'carried'), id) < p;
     if (confiscated) removeItems(group, id, quantity);
@@ -140,9 +142,10 @@ export const setCarriedSchema = z.object({
   type: z.literal('setCarried'),
   matchId: z.string().min(1),
   carried: z.record(z.string().min(1), z.number().int().min(0).max(1000)),
+  equipmentChosen: z.boolean().optional(),
 });
 
-export function setCarried(ctx: SimContext, matchId: string, carried: Record<string, number>): CommandResult {
+export function setCarried(ctx: SimContext, matchId: string, carried: Record<string, number>, equipmentChosen?: boolean): CommandResult {
   const { world, data } = ctx;
   const loc = findMatch(world, matchId);
   if (!loc) return fail('plan.notFound');
@@ -164,13 +167,14 @@ export function setCarried(ctx: SimContext, matchId: string, carried: Record<str
     next[id] = qty;
   }
   const plan = planOf(world, matchId);
-  plan.carried = next;
+  plan.equipmentChosen = equipmentChosen ?? Object.keys(next).some((id) => isEquipment(typeOfStack(id)));
+  plan.carried = plan.equipmentChosen ? next : Object.fromEntries(Object.entries(next).filter(([id]) => !isEquipment(typeOfStack(id))));
   plan.updatedOn = world.date;
   return { ok: true };
 }
 
 export const CARRIED_COMMAND_HANDLERS = {
   setCarried(ctx: SimContext, cmd: z.infer<typeof setCarriedSchema>): CommandResult {
-    return setCarried(ctx, cmd.matchId, cmd.carried);
+    return setCarried(ctx, cmd.matchId, cmd.carried, cmd.equipmentChosen);
   },
 };

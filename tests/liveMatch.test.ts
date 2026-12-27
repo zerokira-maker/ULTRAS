@@ -165,12 +165,13 @@ describe('support index (sez. 16.4)', () => {
       coordination: 1,
       choreography: 1,
       morale: 1,
+      flags: 1,
       weather: 0,
       moment: 0,
       present: 0,
     };
     expect(computeSupportIndex(data.balance.support, ones)).toBeCloseTo(
-      Math.min(100, w.presence + w.vocal + w.coordination + w.choreography + w.morale),
+      Math.min(100, w.presence + w.vocal + w.coordination + w.choreography + w.morale + w.flags),
     );
     expect(computeSupportIndex(data.balance.support, { ...ones, moment: 500 })).toBe(100);
     expect(computeSupportIndex(data.balance.support, { ...ones, moment: -500 })).toBe(0);

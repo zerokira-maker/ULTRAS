@@ -28,6 +28,7 @@ import { findMatch } from '@/sim/football/state';
 import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import type { Member } from '@/sim/members/types';
+import { takenTo } from '@/sim/support/brought';
 import { applyClash, clubName, finalizeClash, helpParams, settleLoot } from './consequences';
 import { alliesFor } from './allies';
 import { fanbaseNumbers, groupSize, reinforcementsFor, sidePowers } from './power';
@@ -68,24 +69,13 @@ export interface OpenClashInput {
   pezzaPresent?: boolean;
   /** Default: protagonistCanBeThere(place) — not injured, no active DASPO at stadium places. */
   protagonistPresent?: boolean;
-  /** Material with the group (item id -> units). Default: MatchdayPlan.carried of matchId (minus confiscated). */
+  /** Material with the group (item id -> units). Default: what it takes to matchId (sim/support/brought.ts). */
   items?: Record<string, number>;
 }
 
 export type OpenClashResult =
   | { ok: true; clashId: string; pending: boolean; record: ClashRecord | null }
   | { ok: false; errorKey: string };
-
-function carriedOf(ctx: SimContext, matchId: string | null): Record<string, number> {
-  if (!matchId) return {};
-  const plan = ctx.world.matchdayPlans?.[matchId];
-  if (!plan) return {};
-  const out: Record<string, number> = {};
-  if (plan.prematch) {
-    for (const c of plan.prematch.carried ?? []) if (!c.confiscated && c.quantity > 0) out[c.itemId] = c.quantity;
-  } else for (const [id, q] of Object.entries(plan.carried ?? {})) if (q > 0) out[id] = q;
-  return out;
-}
 
 /** Places around the stadium: a DASPO keeps the protagonist away (sez. 19). */
 const STADIUM_PLACES: readonly ClashPlace[] = ['march', 'prematch', 'outflow'];
@@ -142,7 +132,7 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
     ...(input.opportunity ? { opportunity: true } : {}),
     pezzaPresent: input.pezzaPresent ?? false,
     protagonistPresent: input.protagonistPresent ?? protagonistCanBeThere(ctx, input.place),
-    items: { ...(input.items ?? carriedOf(ctx, matchId)) },
+    items: { ...(input.items ?? (matchId ? takenTo(world, data, group, matchId) : {})) },
   };
   context.allies = alliesFor(world, data, context);
   return context;

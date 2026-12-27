@@ -266,8 +266,8 @@
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
       "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
-      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale {material} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
-      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale {material} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
+      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
+      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
     "empty": "Nessun messaggio.",
@@ -658,7 +658,8 @@
         "alreadyLaunched": "La coreografia è già stata avviata.",
         "nothingToAnswer": "Nessun coro avversario a cui rispondere.",
         "noChant": "La scaletta è vuota: scegli un coro dalla libreria.",
-        "forbidden": "Con il tuo ruolo non guidi la curva."
+        "forbidden": "Con il tuo ruolo non guidi la curva.",
+        "noFlags": "Non avete portato bandiere allo stadio."
       }
     },
     "rivals": {
@@ -740,6 +741,13 @@
       "same": "È già il posto del gruppo.",
       "noMoney": "In cassa non ci sono abbastanza soldi.",
       "refused": "Il capo ha appena detto di no: riprova più avanti."
+    },
+    "equipment": {
+      "notMember": "Non fai parte del gruppo: del materiale si occupano altri.",
+      "role": "Il materiale lo compra chi guida il gruppo o chi tiene il magazzino.",
+      "noMoney": "In cassa non ci sono abbastanza soldi.",
+      "rentAside": "Il capo vuole che i soldi dell'affitto restino da parte: questa spesa li toccherebbe.",
+      "noRoom": "Non c'è posto dove tenerlo: libera spazio o cambia sede."
     }
   },
   "common": {
@@ -1074,7 +1082,11 @@
       "more": "Porta di più: {item}",
       "gateTitle": "Controlli all'ingresso",
       "confiscated": "{item} x{quantity}: sequestrato",
-      "passed": "{item} x{quantity}: entrato"
+      "passed": "{item} x{quantity}: entrato",
+      "auto": "Bandiere, tamburi e megafoni vanno da soli, quanti ne servono. Se li cambi, decidi tu.",
+      "chosen": "Bandiere, tamburi e megafoni li hai scelti tu.",
+      "reset": "Porta quello che serve",
+      "serve": "servono: {count}"
     }
   },
   "nav": {
@@ -9055,6 +9067,66 @@
           "body": "Vi salutate senza un appuntamento. {elder} resta sul marciapiede ancora un po', come se dovesse arrivare qualcuno."
         }
       }
+    },
+    "equip-shopping-list": {
+      "title": "La lista della spesa",
+      "body": {
+        "v1": "{keeper} ti allunga un foglietto: {missing}. Accanto, la cifra: {missingCost} €. «Lo so che c'è sempre qualcosa di più urgente. Ma in curva ci andiamo con questa roba, non con le idee.»",
+        "v2": "«Ho finito il nastro.» {keeper} lo dice come un medico che ha finito le cure. Da ricomprare ci sono {missing}: {missingCost} €, se si prende tutto adesso. La cassa li ha, manca il tuo sì."
+      },
+      "choice": {
+        "buy": "Compra tutto",
+        "collect": "Prima una colletta tra i ragazzi",
+        "wait": "Per ora ci si arrangia"
+      },
+      "outcome": {
+        "buy": {
+          "title": "Roba nuova",
+          "body": "{keeper} torna con lo scontrino in vista e la schiena a pezzi. Il materiale odora ancora di negozio: a toglierglielo ci penserà la curva."
+        },
+        "collectOk": {
+          "title": "La busta pesa",
+          "body": "Due giri tra i ragazzi e la busta si chiude a fatica. {keeper} compra quello che manca e la cassa ci rimette meno del previsto."
+        },
+        "collectBad": {
+          "title": "Tasche vuote",
+          "body": "Chi ha già dato, chi dà la prossima volta, chi non ha capito a cosa serve. La busta torna com'era partita e {keeper} si riprende il foglietto senza dire niente."
+        },
+        "wait": {
+          "title": "Nastro e buona volontà",
+          "body": "{keeper} piega il foglietto in quattro. «Va bene. Poi però non chiedetemi perché dagli altri settori non vi sentono.»"
+        }
+      }
+    },
+    "equip-drum-split": {
+      "title": "La pelle del tamburo",
+      "body": {
+        "v1": "Nel secondo tempo il tamburo ha cambiato voce, poi non ne ha avuta più. {mate} lo appoggia sul gradone e passa un dito sullo strappo: la pelle è andata da parte a parte.",
+        "v2": "Un colpo più secco degli altri e dal tamburo è uscito un rumore di cartone. {mate} ha picchiato sul bordo fino al novantesimo. Adesso se lo rigira tra le mani e cerca qualcuno che ci capisca."
+      },
+      "choice": {
+        "mend": "Provi a ripararlo tu",
+        "pay": "Metti 30 € per una pelle nuova",
+        "drop": "Ormai è da buttare"
+      },
+      "outcome": {
+        "mendOk": {
+          "title": "Suona ancora",
+          "body": "Una sera intera, una pelle di recupero e i tiranti tirati a mano. Il suono non è quello di prima, ma {mate} prova tre colpi e annuisce."
+        },
+        "mendBad": {
+          "title": "Cerchio storto",
+          "body": "Hai tirato troppo da una parte e il cerchio si è piegato. {mate} non te lo fa pesare, e forse è peggio. Il gruppo ha un tamburo in meno."
+        },
+        "pay": {
+          "title": "Una pelle nuova",
+          "body": "{mate} la monta appena arriva e ti fa battere il primo colpo. Chi l'ha pagata, nel gruppo, lo sanno tutti."
+        },
+        "drop": {
+          "title": "Uno in meno",
+          "body": "Resta in un angolo, buono per appoggiarci le giacche. {mate} non dice niente, ma alla prossima partita il gruppo avrà un tamburo in meno."
+        }
+      }
     }
   },
   "newGame": {
@@ -9357,7 +9429,8 @@
       "bar": "Bar della sede",
       "cards": "Tesseramenti",
       "rent": "Affitto",
-      "material": "Materiale",
+      "material": "Materiale di consumo",
+      "equipment": "Bandiere, tamburi e megafoni",
       "net": "Saldo",
       "trips": "Trasferte",
       "legal": "Spese legali",
@@ -14292,7 +14365,7 @@
     "openingBorn": "Alla nascita del gruppo c'erano {amount}.",
     "empty": "Ancora nessun movimento.",
     "seasonsNote": "Delle stagioni passate restano solo i totali.",
-    "forecastNote": "Conta i membri e la sede di oggi, le trasferte in calendario e le coreografie già nel piano. Del mese in corso c'è solo quello che manca. Spese legali, eventi, turni di coppa da sorteggiare e coreografie ancora da decidere non sono compresi.",
+    "forecastNote": "Conta i membri e la sede di oggi, le trasferte in calendario e le coreografie già nel piano. Del mese in corso c'è solo quello che manca. Spese legali, eventi, turni di coppa da sorteggiare, bandiere, tamburi e megafoni da ricomprare e coreografie ancora da decidere non sono compresi.",
     "forecastBeyond": "Il calendario della prossima stagione non è ancora uscito: da lì in poi le trasferte non sono contate.",
     "legalNote": "A fine mese ci va una parte delle quote: con i membri di oggi, {amount}.",
     "openJustice": "Versa dalla cassa del gruppo",
@@ -14399,6 +14472,70 @@
       "garage": "il garage",
       "small": "il locale",
       "full": "la sede"
+    }
+  },
+  "equipMsg": {
+    "bought": {
+      "title": "Materiale ricomprato",
+      "body": {
+        "v1": "{leader} ha tirato fuori {cost} € dalla cassa del gruppo per ricomprare quello che mancava: {what}. Alla prossima si va con roba intera.",
+        "v2": "Ci si stava arrangiando da un po'. {leader} ha chiuso la questione con {cost} € della cassa: {what}, già insieme al resto del materiale."
+      }
+    },
+    "broken": {
+      "title": "Qualcosa da ricomprare",
+      "body": {
+        "v1": "Finita la partita si conta quello che torna indietro, e non basta più per tutti. Da ricomprare ci sono {what}: {cost} €. Tocca a te decidere quando.",
+        "v2": "Gradoni, viaggi, mani pesanti: prima o poi la roba cede. Stavolta il conto dice {what}. Per tornare in pari servono {cost} €, e del materiale ti occupi tu."
+      }
+    },
+    "noMoney": {
+      "title": "Manca il materiale e mancano i soldi",
+      "body": {
+        "v1": "In curva mancano {what}. Servirebbero {cost} €, ma in cassa, tolto quello che non si tocca, non ci sono. {leader} dice di arrangiarsi con quello che c'è.",
+        "v2": "{leader} ha rifatto i conti due volte e il risultato non cambia: per ricomprare {what} servono {cost} € che il gruppo adesso non ha."
+      }
+    },
+    "noRoom": {
+      "title": "Non c'è posto per altro materiale",
+      "body": {
+        "v1": "{leader} vorrebbe ricomprare {what}, ma dove tenete la roba non entra più niente. O si fa spazio, o si va avanti con quello che c'è.",
+        "v2": "I soldi ci sarebbero, il posto no: per tenere {what} bisogna prima liberare qualche scaffale, o una casa in più. Finché non succede, {leader} non compra niente."
+      }
+    }
+  },
+  "equipment": {
+    "list": {
+      "flag": "bandiere",
+      "drum": "tamburi",
+      "megaphone": "megafoni",
+      "drum-megaphone": "tamburi e megafoni",
+      "flag-drum": "bandiere e tamburi",
+      "flag-megaphone": "bandiere e megafoni",
+      "flag-drum-megaphone": "bandiere, tamburi e megafoni"
+    }
+  },
+  "equipUi": {
+    "title": "Bandiere, tamburi e megafoni",
+    "hint": "In curva contano solo se il gruppo li porta. Si rovinano a ogni partita, di più con la pioggia e con il vento.",
+    "what": {
+      "megaphone": "Senza, il lanciacori si sente meno.",
+      "drum": "Uno per tamburino: chi non ce l'ha non suona.",
+      "flag": "Una per sbandieratore: chi non ce l'ha non sventola."
+    },
+    "have": "In magazzino: {count}",
+    "need": "Ne servono: {count}",
+    "wear": "Usura: {percent}%",
+    "price": "{amount} a pezzo",
+    "buyOne": "Compra 1",
+    "missing": "Tutto quello che manca",
+    "missingLine": "Mancano {what}: {amount} in tutto.",
+    "buyMissing": "Compra tutto",
+    "nothingMissing": "Non manca niente.",
+    "access": {
+      "leader": "Decidi tu: paga la cassa del gruppo.",
+      "keeper": "Compri tu con la cassa del gruppo, finché i soldi dell'affitto restano da parte.",
+      "none": "Se ne occupa chi guida il gruppo: una volta al mese ricompra quello che manca."
     }
   }
 }

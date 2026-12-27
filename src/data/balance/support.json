@@ -1,5 +1,5 @@
 {
-  "weights": { "presence": 30, "vocal": 20, "coordination": 20, "choreography": 15, "morale": 15 },
+  "weights": { "presence": 30, "vocal": 20, "coordination": 20, "choreography": 15, "morale": 15, "flags": 2 },
   "presence": {
     "referenceByTier": [400, 280, 180],
     "awayReferenceShare": 0.4,
@@ -19,10 +19,12 @@
     "leaderShare": 0.6,
     "drummersNeeded": 2,
     "noLeader": 0.2,
+    "noMegaphone": 0.7,
     "aggregateBase": 0.45,
     "aggregatePerRespect": 0.006
   },
   "morale": { "aggregate": 50 },
+  "flags": { "waverRoles": ["flag-waver"], "needed": 12 },
   "live": {
     "relaxPerMinute": 0.08,
     "goalFor": 12,

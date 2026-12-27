@@ -5,9 +5,11 @@ import { z } from 'zod';
  * barometer (sez. 16.4), used by src/sim/support.
  *
  *   IT = w.presence * presence + w.vocal * vocal + w.coordination * coordination
- *      + w.choreography * choreography + w.morale * morale      (terms 0-1, weights in IT points)
+ *      + w.choreography * choreography + w.morale * morale + w.flags * flags   (terms 0-1, weights in IT points)
  *      + weather + moment                                        (signed IT points)
  *   clamped to 0-100.
+ * Flags, drums and megaphones count only as far as a group brings them (equipmentBalance.ts): they put a limit
+ * on its flag wavers, its drummers and its chant leader, they add nothing by themselves.
  */
 
 const prob = z.number().min(0).max(1);
@@ -21,6 +23,8 @@ export const supportBalanceSchema = z.object({
     coordination: z.number().min(0),
     choreography: z.number().min(0),
     morale: z.number().min(0),
+    /** Followed curva only: the aggregate curvas have no flag wavers to count. */
+    flags: z.number().min(0),
   }),
   presence: z.object({
     /** Headcount that gives presence = 1 for a home curva, by tier of the club (index 0 = tier 1). */
@@ -62,6 +66,8 @@ export const supportBalanceSchema = z.object({
     drummersNeeded: z.number().int().min(1),
     /** Leader term without any chant leader present (0-1). */
     noLeader: prob,
+    /** Share of a chant leader's value whose group brought no megaphone. */
+    noMegaphone: prob,
     /** Aggregate estimate (0-1) = base + (respect - 50) * perRespect. */
     aggregateBase: prob,
     aggregatePerRespect: z.number().min(0),
@@ -70,6 +76,8 @@ export const supportBalanceSchema = z.object({
     /** Aggregate curvas (0-100). */
     aggregate: z.number().min(0).max(100),
   }),
+  /** flags = skill of the flag wavers (0-1) * min(1, flags waved / needed) * weather, over the whole curva. */
+  flags: z.object({ waverRoles: z.array(z.string().min(1)).min(1), needed: z.number().int().min(1) }),
   /** Live barometer (sim/support/barometer.ts), updated every simulated minute. */
   live: z.object({
     /** Fraction of the gap to the target closed each minute. */

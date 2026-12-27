@@ -334,12 +334,13 @@ describe('shipped texts render without raw placeholders', () => {
       context: gender,
     };
   }
-  /** Params about the place of the group (sim/group/hqEvents.ts): only events that ask for one can use them. */
+  /** Params about the place and the material of the group (sim/group/hqEvents.ts, equipmentEvents.ts): only events that ask for one can use them. */
   function placeParams(e: EventDef): TextParams {
     const asked = e.conditions.flatMap((c) => (c.type === 'hq' ? [c] : []));
     return {
       ...(asked.some((c) => c.value) && { rent: 150 }),
       ...(asked.some((c) => c.owed) && { owed: 90 }),
+      ...(e.conditions.some((c) => c.type === 'equipment' && c.missing) && { missing: '$t(equipment.list.flag-drum)', missingCost: 180 }),
       ...(asked.some((c) => c.offer) && { newPlace: '$t(hqPlace.a.small)', newRent: 150, newCost: 450 }),
     };
   }

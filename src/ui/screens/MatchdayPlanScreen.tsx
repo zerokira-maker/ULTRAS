@@ -352,8 +352,8 @@ export function MatchdayPlanScreen() {
               view={view}
               editable={can('carried')}
               maxCarried={limits.maxCarried}
-              onSet={(carried) => {
-                void actions.dispatch({ type: 'setCarried', matchId: view.match!.matchId, carried }).then(() => setVersion((v) => v + 1));
+              onSet={(carried, equipmentChosen) => {
+                void actions.dispatch({ type: 'setCarried', matchId: view.match!.matchId, carried, equipmentChosen }).then(() => setVersion((v) => v + 1));
               }}
             />
           </div>

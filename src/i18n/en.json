@@ -266,8 +266,8 @@
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
       "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}.",
-      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, material €{material}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
-      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, material €{material}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. The group has €{treasury} in cash."
+      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
+      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. The group has €{treasury} in cash."
     },
     "title": "Inbox",
     "empty": "No messages.",
@@ -658,7 +658,8 @@
         "alreadyLaunched": "The choreography has already been started.",
         "nothingToAnswer": "No rival chant to answer.",
         "noChant": "The setlist is empty: pick a chant from the library.",
-        "forbidden": "With your role you do not lead the curva."
+        "forbidden": "With your role you do not lead the curva.",
+        "noFlags": "You brought no flags to the stadium."
       }
     },
     "rivals": {
@@ -740,6 +741,13 @@
       "same": "The group is already there.",
       "noMoney": "There is not enough money in the fund.",
       "refused": "The leader has just said no: try again later."
+    },
+    "equipment": {
+      "notMember": "You are not in the group: others look after the equipment.",
+      "role": "The equipment is bought by whoever leads the group or keeps the stock.",
+      "noMoney": "There isn't enough money in the group's cash.",
+      "rentAside": "The leader wants the rent money set aside: this would eat into it.",
+      "noRoom": "There is nowhere to keep it: make room or change clubhouse."
     }
   },
   "common": {
@@ -1074,7 +1082,11 @@
       "more": "Bring more: {item}",
       "gateTitle": "Gate checks",
       "confiscated": "{item} x{quantity}: confiscated",
-      "passed": "{item} x{quantity}: got in"
+      "passed": "{item} x{quantity}: got in",
+      "auto": "Flags, drums and megaphones go by themselves, as many as are needed. Change them and it's your call.",
+      "chosen": "You picked the flags, drums and megaphones yourself.",
+      "reset": "Bring what is needed",
+      "serve": "{count} needed"
     }
   },
   "nav": {
@@ -9055,6 +9067,66 @@
           "body": "You say goodbye without fixing a date. {elder} stays on the pavement a little longer, as if someone still had to come."
         }
       }
+    },
+    "equip-shopping-list": {
+      "title": "The shopping list",
+      "body": {
+        "v1": "{keeper} hands you a slip of paper: {missing}. Next to it, the figure: €{missingCost}. “I know there's always something more urgent. But this is what we take to the curva, not ideas.”",
+        "v2": "“I'm out of tape.” {keeper} says it like a doctor who is out of treatments. To buy again: {missing}, €{missingCost} for the lot. The cash is there, your yes is not."
+      },
+      "choice": {
+        "buy": "Buy everything",
+        "collect": "Pass the envelope round first",
+        "wait": "Make do for now"
+      },
+      "outcome": {
+        "buy": {
+          "title": "Brand new",
+          "body": "{keeper} comes back with the receipt in plain sight and an aching back. It all still smells of the shop: the curva will see to that."
+        },
+        "collectOk": {
+          "title": "The envelope is heavy",
+          "body": "Two rounds among the lads and the envelope hardly closes. {keeper} buys what is missing and the group pays less than expected."
+        },
+        "collectBad": {
+          "title": "Empty pockets",
+          "body": "Those who already gave, those who will give next time, those who never understood what it is for. The envelope comes back as it left and {keeper} takes the slip of paper back without a word."
+        },
+        "wait": {
+          "title": "Tape and goodwill",
+          "body": "{keeper} folds the slip of paper in four. “Fine. But don't ask me why they can't hear you from the other stands.”"
+        }
+      }
+    },
+    "equip-drum-split": {
+      "title": "The drum skin",
+      "body": {
+        "v1": "In the second half the drum changed its voice, then lost it altogether. {mate} rests it on the terrace and runs a finger along the tear: the skin has gone from one side to the other.",
+        "v2": "One blow sharper than the others and the drum made a noise like cardboard. {mate} kept beating on the rim until the ninetieth minute. Now the drum goes round and round between two hands, looking for someone who knows about these things."
+      },
+      "choice": {
+        "mend": "Try to repair it yourself",
+        "pay": "Put in €30 for a new skin",
+        "drop": "It's only fit for the bin"
+      },
+      "outcome": {
+        "mendOk": {
+          "title": "It still sounds",
+          "body": "A whole evening, a salvaged skin and the rods tightened by hand. It is not the sound it used to have, but {mate} tries three beats and nods."
+        },
+        "mendBad": {
+          "title": "A bent hoop",
+          "body": "You pulled too hard on one side and the hoop bent. {mate} doesn't hold it against you, which may be worse. The group has one drum less."
+        },
+        "pay": {
+          "title": "A new skin",
+          "body": "{mate} fits it as soon as it arrives and lets you strike the first beat. Everybody in the group knows who paid for it."
+        },
+        "drop": {
+          "title": "One less",
+          "body": "It stays in a corner, good for leaving jackets on. {mate} says nothing, but at the next match the group will have one drum less."
+        }
+      }
     }
   },
   "newGame": {
@@ -9357,7 +9429,8 @@
       "bar": "Clubhouse bar",
       "cards": "Membership cards",
       "rent": "Rent",
-      "material": "Materials",
+      "material": "Consumables",
+      "equipment": "Flags, drums and megaphones",
       "net": "Net",
       "trips": "Away trips",
       "legal": "Legal costs",
@@ -14292,7 +14365,7 @@
     "openingBorn": "The group was born with {amount}.",
     "empty": "No movements yet.",
     "seasonsNote": "Only the totals of past seasons are kept.",
-    "forecastNote": "Based on the members and clubhouse of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn and choreographies yet to be decided are not included.",
+    "forecastNote": "Based on the members and clubhouse of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn, flags, drums and megaphones to replace and choreographies yet to be decided are not included.",
     "forecastBeyond": "The calendar of next season is not out yet: from then on, away trips are not counted.",
     "legalNote": "Part of the dues goes here at the end of the month: with the members of today, {amount}.",
     "openJustice": "Pay in from the group cash",
@@ -14399,6 +14472,70 @@
       "garage": "the garage",
       "small": "the small venue",
       "full": "the clubhouse"
+    }
+  },
+  "equipMsg": {
+    "bought": {
+      "title": "Equipment replaced",
+      "body": {
+        "v1": "{leader} took €{cost} out of the group's cash to buy again what was missing: {what}. Next time out, nothing will be held together with tape.",
+        "v2": "You had been making do for a while. {leader} settled it with €{cost} from the group's cash: {what}, already in with the rest of the equipment."
+      }
+    },
+    "broken": {
+      "title": "Something to buy again",
+      "body": {
+        "v1": "After the match you count what comes back, and there is no longer enough for everybody. To buy again: {what}, €{cost}. When is up to you.",
+        "v2": "Terraces, journeys, heavy hands: sooner or later things give way. This time the list says {what}. Getting back to where you were takes €{cost}, and the equipment is your job."
+      }
+    },
+    "noMoney": {
+      "title": "No equipment and no money",
+      "body": {
+        "v1": "The curva is short of {what}. It would take €{cost}, but once the money nobody touches is set aside, the cash isn't there. {leader} says to make do with what you have.",
+        "v2": "{leader} has gone over the figures twice and the result is the same: buying {what} takes €{cost} that the group doesn't have right now."
+      }
+    },
+    "noRoom": {
+      "title": "No room for more equipment",
+      "body": {
+        "v1": "{leader} would like to buy {what}, but nothing else fits where you keep your things. Either you make room, or you carry on with what there is.",
+        "v2": "The money would be there, the room isn't: to keep {what} you first have to clear a few shelves, or find one more house. Until then, {leader} is buying nothing."
+      }
+    }
+  },
+  "equipment": {
+    "list": {
+      "flag": "flags",
+      "drum": "drums",
+      "megaphone": "megaphones",
+      "drum-megaphone": "drums and megaphones",
+      "flag-drum": "flags and drums",
+      "flag-megaphone": "flags and megaphones",
+      "flag-drum-megaphone": "flags, drums and megaphones"
+    }
+  },
+  "equipUi": {
+    "title": "Flags, drums and megaphones",
+    "hint": "They only count in the curva if the group brings them. They wear out at every match, faster in rain and wind.",
+    "what": {
+      "megaphone": "Without one, the chant leader is harder to hear.",
+      "drum": "One per drummer: without it nobody plays.",
+      "flag": "One per flag waver: without it nobody waves."
+    },
+    "have": "In stock: {count}",
+    "need": "Needed: {count}",
+    "wear": "Wear: {percent}%",
+    "price": "{amount} each",
+    "buyOne": "Buy 1",
+    "missing": "Everything that is missing",
+    "missingLine": "Missing: {what}, {amount} in all.",
+    "buyMissing": "Buy it all",
+    "nothingMissing": "Nothing is missing.",
+    "access": {
+      "leader": "It's your call: the group's cash pays.",
+      "keeper": "You buy with the group's cash, as long as the rent money stays aside.",
+      "none": "Whoever leads the group sees to it: once a month they buy what is missing."
     }
   }
 }

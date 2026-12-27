@@ -41,6 +41,7 @@ import { weatherFlags } from '@/sim/weather/effects';
 import { baseSupportTerms } from './index';
 import { topicEffects, confiscationChance } from './banners';
 import { learnChant } from './chants';
+import { equipmentAt } from './brought';
 import { checkCarried, panelItems } from './carried';
 import { removeItems } from '@/sim/group/inventory';
 import { choreographyDef, choreographyOdds, resolveOutcome } from './choreography';
@@ -121,8 +122,11 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     return n === 0 ? 0 : sum / n;
   };
   const wavers = plan.assignments.flagWavers;
+  const group = plannerGroup(world);
+  const flags = group ? equipmentAt(world, data, group, match.id).flag : 0;
+  // A flag waver without a flag does not wave.
   const flagSkill =
-    Math.min(1, wavers.length / need.flagWavers) * (mean(wavers, (id) => world.members[id]?.attributes.flagWaving ?? 1) / 20);
+    Math.min(1, Math.min(wavers.length, flags) / need.flagWavers) * (mean(wavers, (id) => world.members[id]?.attributes.flagWaving ?? 1) / 20);
   const stewards = plan.assignments.stewards;
   const out = plan.prematch.choreography;
   return {
@@ -133,9 +137,10 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     protest: plan.protest,
     protestLevel: commonProtestLevel(world, data, match.id),
     flagSkill: clamp(flagSkill * weatherFlags(world, data, match), 0, 1),
+    flags,
     stewardCover: clamp(stewards.length / need.stewards, 0, 1),
     delayed: plan.prematch.delayed,
-    items: panelItems(data, plannerGroup(world), plan.prematch.carried ?? []),
+    items: panelItems(data, group, plan.prematch.carried ?? []),
   };
 }
 

@@ -46,9 +46,16 @@ export function setlistBonus(world: World, data: GameData, setlist: readonly str
   return n === 0 ? 0 : c.setlistBonus * (sum / n);
 }
 
-/** Coordination bonus (0-1) of the drummers assigned in the plan (Rhythm of the assigned members). */
-export function drummerBonus(world: World, data: GameData, plan: MatchdayPlan): number {
+/**
+ * Coordination bonus (0-1) of the drummers assigned in the plan (Rhythm of the assigned members), one per drum at
+ * most. `regulars`: the drummers of the group, who already play: anybody else plays the drums they leave.
+ */
+export function drummerBonus(world: World, data: GameData, plan: MatchdayPlan, drums: number, regulars: readonly string[]): number {
+  const needed = data.balance.support.coordination.drummersNeeded;
   const ids = plan.assignments.drummers;
+  const added = ids.filter((id) => !regulars.includes(id)).length;
+  const spare = Math.max(0, drums - Math.min(needed, regulars.length));
+  const playing = Math.min(ids.length - added, drums) + Math.min(added, spare);
   let rhythm = 0;
   let n = 0;
   for (const id of ids) {
@@ -58,8 +65,7 @@ export function drummerBonus(world: World, data: GameData, plan: MatchdayPlan): 
     n += 1;
   }
   if (n === 0) return 0;
-  const needed = data.balance.support.coordination.drummersNeeded;
-  return data.balance.matchday.chants.drummerBonus * Math.min(1, n / needed) * (rhythm / n / 20);
+  return data.balance.matchday.chants.drummerBonus * Math.min(1, Math.min(n, playing) / needed) * (rhythm / n / 20);
 }
 
 /** Skill 0-1 of the curva singing a chant now. `singers` = mean(Voice, Chant knowledge) 1-20. */

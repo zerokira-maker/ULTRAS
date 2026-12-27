@@ -10,7 +10,7 @@ import { idSchema } from './common';
  * looted and used. Uses:
  *   pyro      consumed by the curva panel 'pyro' action (sim/support/panel.ts)
  *   clash     raises the power of the side that carries it (sim/clashes/power.ts)
- *   support   legal stadium material (flags, drums...): no rule reads it yet (M8 hook)
+ *   support   legal stadium material; flags, drums and megaphones work, wear out and are bought: equipmentBalance.ts
  */
 
 const prob = z.number().min(0).max(1);

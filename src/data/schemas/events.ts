@@ -19,6 +19,7 @@ import {
 import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
 import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
+import { EQUIPMENT, type Equipment } from './equipmentBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
@@ -230,6 +231,13 @@ export type Condition =
    */
   | { type: 'hq'; value?: boolean; levels?: HqLevel[]; owed?: boolean; movedWithin?: number; offer?: HqOffer }
   /**
+   * M8: flags, drums and megaphones of the protagonist's group, against what it makes use of (sim/group/equipment.ts).
+   *   missing   something is missing (true) / nothing is. With true, texts can use {missing} and {missingCost}.
+   *   payable   all that is missing can be bought now: cash and room for it
+   *   brought   at least one of these was at the last match
+   */
+  | { type: 'equipment'; missing?: boolean; payable?: boolean; brought?: Equipment }
+  /**
    * M8: the weather (sim/weather). A text that says what the weather is like needs it.
    *   match  today's match, where and when it is played, before and after it
    *   next   next match (today's before kick-off) as forecast today; false while there is no forecast
@@ -346,6 +354,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       movedWithin: z.number().int().min(0).optional(),
       offer: z.enum(HQ_OFFERS).optional(),
     }),
+    z.object({ type: z.literal('equipment'), missing: z.boolean().optional(), payable: z.boolean().optional(), brought: z.enum(EQUIPMENT).optional() }),
     z.object({
       type: z.literal('weather'),
       at: z.enum(WEATHER_PLACES),
@@ -446,6 +455,8 @@ export type Effect =
   | { type: 'curvaMerge'; accept: boolean }
   /** M8: the protagonist's group moves to the place of the condition hq `offer`, if it still can (sim/group/hqMoves.ts). */
   | { type: 'hqMove' }
+  /** M8: buys the flags, drums and megaphones the protagonist's group is missing, as far as cash and room go. `collected`: the share of the cost its members put in. */
+  | { type: 'buyEquipment'; collected?: number }
   /** M7: relation of the followed club with the protagonist's group. */
   | { type: 'clubRelation'; delta: number }
   /** M7: pressure of the campaign of the protagonist's group. Nothing without one. */
@@ -603,6 +614,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({ type: z.literal('curvaVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
     z.object({ type: z.literal('curvaMerge'), accept: z.boolean() }),
     z.object({ type: z.literal('hqMove') }),
+    z.object({ type: z.literal('buyEquipment'), collected: z.number().min(0).max(1).optional() }),
     z.object({ type: z.literal('clubRelation'), delta: z.number() }),
     z.object({ type: z.literal('clubPressure'), delta: z.number() }),
     z.object({ type: z.literal('clubAgreement'), op: z.enum(['grant', 'withdraw']), kind: z.enum(REQUEST_KINDS).optional() }),

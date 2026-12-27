@@ -135,6 +135,8 @@ export interface MatchdayPlan {
   arrival: Arrival;
   /** M5: material brought to the match (item id of the group stock -> units). setCarried command. */
   carried: Record<ID, number>;
+  /** M8: `carried` says also which flags, drums and megaphones; else as many as serve (brought.ts). */
+  equipmentChosen: boolean;
   /** M5: away trip plan (sim/trips, Sonnet). null = no trip planned / home match. */
   travel: TripPlan | null;
   prematch: PrematchOutcome | null;
@@ -156,6 +158,8 @@ export interface PanelSetup {
   protestLevel?: number;
   /** 0-1 coverage x skill of the assigned flag wavers / stewards. */
   flagSkill: number;
+  /** M8: flags in the stand. */
+  flags: number;
   stewardCover: number;
   /** Gate delay: a start penalty. */
   delayed: boolean;

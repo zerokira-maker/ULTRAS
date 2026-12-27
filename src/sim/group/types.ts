@@ -8,10 +8,11 @@
  *
  * Create groups ONLY with createGroup() (sim/group/create.ts): it fills every field.
  * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
- * M8: headquarters (sim/group/hq.ts). Still to come (later phases): sections.
+ * M8: headquarters (sim/group/hq.ts), wear of the equipment (sim/group/equipmentMoves.ts). Still to come (later phases): sections.
  */
 import type { LedgerMonth, LedgerSeason } from '@/sim/economy/ledger';
 import type { GameDate } from '@/core/date';
+import type { Equipment } from '@/data/schemas/equipmentBalance';
 import type { HqLevel } from '@/data/schemas/hqBalance';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
@@ -147,6 +148,10 @@ export interface Group {
   dissolvedOn: GameDate | null;
   /** Material stock (M5). Sorted by id. */
   inventory: Item[];
+  /** Flags, drums and megaphones: how far the next one of each is from breaking, 0-1. */
+  wear: Record<Equipment, number>;
+  /** Last day the protagonist was told that his leader could not buy what is missing. */
+  equipmentToldOn: GameDate | null;
   historicBanner: HistoricBanner;
   capturedBanners: CapturedBanner[];
 }

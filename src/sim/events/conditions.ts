@@ -12,6 +12,7 @@ import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { isEveningKickoff } from '@/sim/football/fixtures';
+import { equipmentCondition } from '@/sim/group/equipmentEvents';
 import { hqCondition } from '@/sim/group/hqEvents';
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
@@ -151,6 +152,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return affiliatedGroup(world)?.historicBanner.state === c.state;
     case 'hq':
       return hqCondition(world, data, affiliatedGroup(world), c, scope.place);
+    case 'equipment':
+      return equipmentCondition(ctx, affiliatedGroup(world), c);
     case 'clubRelation':
     case 'clubAffairs':
     case 'sectorClosed':

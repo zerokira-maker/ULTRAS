@@ -370,7 +370,8 @@
         {
           "type": "role",
           "roles": ["sympathizer", "card-holder", "active-member", "flag-waver"]
-        }
+        },
+        { "type": "item", "itemType": "flag", "min": 1 }
       ],
       "actors": {
         "elder": {
