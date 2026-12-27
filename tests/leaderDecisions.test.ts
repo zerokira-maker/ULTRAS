@@ -25,6 +25,9 @@ const LEADER_ONLY = [
   'equip-shopping-list',
   'hq-bigger-offer',
   'hq-cheaper-offer',
+  'merch-club-brand',
+  'merch-first-line',
+  'merch-leftovers',
   'tie-leader-break',
   'tie-leader-twin',
 ];

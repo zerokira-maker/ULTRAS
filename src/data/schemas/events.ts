@@ -20,6 +20,7 @@ import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
 import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
 import { EQUIPMENT, type Equipment } from './equipmentBalance';
+import { MERCH, type Merch } from './merchBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
@@ -238,6 +239,22 @@ export type Condition =
    */
   | { type: 'equipment'; missing?: boolean; payable?: boolean; brought?: Equipment }
   /**
+   * M8: merchandise of the protagonist's group (sim/economy/merch.ts), every field given must hold; `item` narrows
+   * the first three to one type. Texts can use {scarfCost} {hoodieCost} {tshirtCost} (a batch), {pieces} (this
+   * season's in store) and {oldPieces} (left from the last one).
+   *   min / old / sold   at least that many pieces of this season / of the last one / sold this season
+   *   idle               nothing in store, old or new, nor on its way (true) / something
+   *   canOrder           a batch of that type can be ordered now: cash and room for it
+   */
+  | { type: 'merch'; item?: Merch; min?: number; old?: number; sold?: number; idle?: boolean; canOrder?: Merch }
+  /**
+   * M8: collections and parties of the protagonist's group, every field given must hold.
+   *   collectionWithin / partyWithin   held in the last N days (0 = today)
+   *   flop                             few came to the last party (true) / enough did
+   *   partyIn                          one is to come within N days: texts can use {partyDay}
+   */
+  | { type: 'fundraiser'; collectionWithin?: number; partyWithin?: number; flop?: boolean; partyIn?: number }
+  /**
    * M8: the weather (sim/weather). A text that says what the weather is like needs it.
    *   match  today's match, where and when it is played, before and after it
    *   next   next match (today's before kick-off) as forecast today; false while there is no forecast
@@ -354,6 +371,22 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       movedWithin: z.number().int().min(0).optional(),
       offer: z.enum(HQ_OFFERS).optional(),
     }),
+    z.object({
+      type: z.literal('merch'),
+      item: z.enum(MERCH).optional(),
+      min: z.number().int().min(1).optional(),
+      old: z.number().int().min(1).optional(),
+      sold: z.number().int().min(1).optional(),
+      idle: z.boolean().optional(),
+      canOrder: z.enum(MERCH).optional(),
+    }),
+    z.object({
+      type: z.literal('fundraiser'),
+      collectionWithin: z.number().int().min(0).optional(),
+      partyWithin: z.number().int().min(0).optional(),
+      flop: z.boolean().optional(),
+      partyIn: z.number().int().min(0).optional(),
+    }),
     z.object({ type: z.literal('equipment'), missing: z.boolean().optional(), payable: z.boolean().optional(), brought: z.enum(EQUIPMENT).optional() }),
     z.object({
       type: z.literal('weather'),
@@ -457,6 +490,16 @@ export type Effect =
   | { type: 'hqMove' }
   /** M8: buys the flags, drums and megaphones the protagonist's group is missing, as far as cash and room go. `collected`: the share of the cost its members put in. */
   | { type: 'buyEquipment'; collected?: number }
+  /** M8: the protagonist's group orders that merchandise, if it still can. */
+  | { type: 'orderMerch'; item: Merch; batches: number }
+  /** M8: sells at most that many pieces it has in store (`old`: of the last season, at their price); to `strangers`, the curva wants them as before. */
+  | { type: 'sellMerch'; item: Merch; pieces: number; old?: boolean; strangers?: boolean }
+  /** M8: pieces that bring nothing: spoilt, given away. A number, a share of what there is, or both; without item, of every type. */
+  | { type: 'loseMerch'; item?: Merch; pieces?: number; share?: number; old?: boolean }
+  /** M8: people want more or less of it: added to the appetite (0-1) of that type, or of all. */
+  | { type: 'merchAppetite'; item?: Merch; delta: number }
+  /** M8: share of the group that comes, or does not come, to the party being prepared. Nothing without one. */
+  | { type: 'partyTurnout'; delta: number }
   /** M7: relation of the followed club with the protagonist's group. */
   | { type: 'clubRelation'; delta: number }
   /** M7: pressure of the campaign of the protagonist's group. Nothing without one. */
@@ -615,6 +658,17 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({ type: z.literal('curvaMerge'), accept: z.boolean() }),
     z.object({ type: z.literal('hqMove') }),
     z.object({ type: z.literal('buyEquipment'), collected: z.number().min(0).max(1).optional() }),
+    z.object({ type: z.literal('orderMerch'), item: z.enum(MERCH), batches: z.number().int().min(1).max(20) }),
+    z.object({ type: z.literal('sellMerch'), item: z.enum(MERCH), pieces: z.number().int().min(1), old: z.boolean().optional(), strangers: z.boolean().optional() }),
+    z.object({
+      type: z.literal('loseMerch'),
+      item: z.enum(MERCH).optional(),
+      pieces: z.number().int().min(1).optional(),
+      share: z.number().min(0).max(1).optional(),
+      old: z.boolean().optional(),
+    }),
+    z.object({ type: z.literal('merchAppetite'), item: z.enum(MERCH).optional(), delta: z.number().min(-1).max(1) }),
+    z.object({ type: z.literal('partyTurnout'), delta: z.number().min(-1).max(1) }),
     z.object({ type: z.literal('clubRelation'), delta: z.number() }),
     z.object({ type: z.literal('clubPressure'), delta: z.number() }),
     z.object({ type: z.literal('clubAgreement'), op: z.enum(['grant', 'withdraw']), kind: z.enum(REQUEST_KINDS).optional() }),

@@ -20,7 +20,7 @@ test.beforeAll(async ({ browser }) => {
   await page.close();
 });
 
-/** The strongest group of the curva with the protagonist in this role, a small place and 60 flags, 50 of them inside. */
+/** The strongest group of the curva with the protagonist in this role, a small place, no merchandise and 60 flags, 50 of them inside. */
 function withPlace(role: 'group-leader' | 'hq-manager', owed: number): Buffer {
   /* eslint-disable @typescript-eslint/no-explicit-any */
   const save = JSON.parse(exported);
@@ -41,7 +41,13 @@ function withPlace(role: 'group-leader' | 'hq-manager', owed: number): Buffer {
     ...{ id: `flag@${storage}`, type: 'flag', illegal: false, impact: 0, searchRisk: 0, heatOnUse: 0 },
     ...{ quantity, storage },
   });
-  Object.assign(mine, { treasury: 9000, hq: { level: 'small', owed }, inventory: [flags('hq', 50), flags('home', 10)] });
+  const none = { scarf: 0, hoodie: 0, tshirt: 0, sticker: 0 };
+  Object.assign(mine, {
+    treasury: 9000,
+    hq: { level: 'small', owed },
+    inventory: [flags('hq', 50), flags('home', 10)],
+    merch: { ...mine.merch, stock: none, old: none, orders: [] },
+  });
   return Buffer.from(JSON.stringify(save));
   /* eslint-enable @typescript-eslint/no-explicit-any */
 }

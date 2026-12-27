@@ -14,6 +14,7 @@ import { CAMPAIGN_TARGETS, REQUEST_KINDS } from '@/data/schemas/clubBalance';
 import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
 import { ROLE } from '@/data/schemas/content';
 import { EQUIPMENT } from '@/data/schemas/equipmentBalance';
+import { MERCH } from '@/data/schemas/merchBalance';
 import { COMMON_KINDS } from '@/data/schemas/curvaBalance';
 import { RIVALRY_EVENT_KINDS } from '@/data/schemas/rivalsBalance';
 import { CLUB_EPISODES } from '@/sim/club/types';
@@ -21,6 +22,9 @@ import { CLUB_ERRORS } from '@/sim/club/who';
 import { CURVA_ERRORS } from '@/sim/curva/common';
 import { CURVA_EPISODES, FALL_CAUSES, PHASE_KINDS, RISE_CAUSES } from '@/sim/curva/types';
 import { CASH_KINDS } from '@/sim/economy/ledger';
+import { FUNDRAISING_ERRORS, fundraisingErrorKey } from '@/sim/economy/fundraising';
+import { MERCH_ERRORS, merchErrorKey } from '@/sim/economy/merch';
+import { MERCH_MESSAGES, MERCH_NEWS } from '@/sim/economy/merchMessages';
 import { EQUIPMENT_ERRORS, unitsOf } from '@/sim/group/equipment';
 import { EQUIPMENT_MESSAGES, equipmentNamesKey } from '@/sim/group/equipmentMessages';
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
@@ -118,6 +122,15 @@ function m5Keys(): string[] {
   for (const k of EQUIPMENT_MESSAGES) titleBody(`equipMsg.${k}`);
   for (const k of EQUIPMENT) keys.push(`equipUi.what.${k}`);
   for (let n = 1; n < 2 ** EQUIPMENT.length; n++) keys.push(equipmentNamesKey(unitsOf((type) => (n >> EQUIPMENT.indexOf(type)) & 1)));
+  // Merchandise, collections and parties (sim/economy/merch*.ts, fundraising*.ts).
+  for (const k of MERCH_ERRORS) keys.push(merchErrorKey(k));
+  for (const k of FUNDRAISING_ERRORS) keys.push(fundraisingErrorKey(k));
+  for (const k of MERCH_MESSAGES) titleBody(`merchMsg.${k}`);
+  for (const k of ['leftover.bodyPoor', 'leftover.bodyThrown', 'collection.bodyPoor', 'party.bodyPoor', 'party.bodyGood']) keys.push(`merchMsg.${k}`);
+  for (const k of MERCH_NEWS) titleBody(`news.merch.${k}`);
+  for (const k of MERCH) keys.push(`merch.name.${k}`, `merch.the.${k}`, `merch.many.${k}`);
+  for (const k of ['collection', 'party']) keys.push(`merchUi.${k}`, `merchUi.${k}Line`, `merchUi.${k}Do`, `merchUi.notMine.${k}`);
+  for (const k of ['leader', 'seller', 'none']) keys.push(`merchUi.access.${k}`);
   keys.push('error.matchday.panel.noFlags');
   return keys;
 }

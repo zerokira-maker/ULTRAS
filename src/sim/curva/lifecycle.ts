@@ -18,6 +18,8 @@ import { ROLE } from '@/data/schemas/content';
 import { assignRole } from '@/sim/career/roles';
 import { withCashNotice } from '@/sim/economy/cashNotice';
 import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
+import { handOverParty } from '@/sim/economy/fundraisingMoves';
+import { handOverMerch } from '@/sim/economy/merchMoves';
 import { fireChainedEvent } from '@/sim/events/engine';
 import { lot, clamp, round1 } from '@/sim/football/math';
 import { createGroup } from '@/sim/group/create';
@@ -62,6 +64,8 @@ function handOver(ctx: SimContext, group: Group, into: Group): void {
   moveCash(world, data, into, 'merger', -moveCash(world, data, group, 'merger', -group.treasury));
   moveLegalFund(world, data, into, 'merger', -moveLegalFund(world, data, group, 'merger', -group.legalFund));
   handOverItems(data, group, into);
+  handOverMerch(group, into);
+  handOverParty(group, into);
 }
 
 /** The records with more influence move up to the detailed cap, the others become base members. */

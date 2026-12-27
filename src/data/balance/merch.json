@@ -1,0 +1,64 @@
+{
+  "types": {
+    "scarf": {
+      "batch": 25, "cost": 6, "price": 12, "wanted": 0.6,
+      "months": { "8": 0.7, "9": 1, "10": 1.2, "11": 1.4, "12": 1.5, "1": 1.2, "2": 1.1, "3": 0.9, "4": 0.7, "5": 0.6 }
+    },
+    "hoodie": {
+      "batch": 10, "cost": 18, "price": 32, "wanted": 0.3,
+      "months": { "8": 0.6, "9": 1, "10": 1.3, "11": 1.3, "12": 1.2, "1": 1.1, "2": 1, "3": 0.9, "4": 0.7, "5": 0.5 }
+    },
+    "tshirt": {
+      "batch": 20, "cost": 7, "price": 14, "wanted": 0.45,
+      "months": { "8": 1.6, "9": 1.3, "10": 0.9, "11": 0.6, "12": 0.5, "1": 0.5, "2": 0.6, "3": 0.9, "4": 1.3, "5": 1.5 }
+    },
+    "sticker": { "batch": 50, "cost": 1, "price": 2, "wanted": 1.2 }
+  },
+  "deliveryDays": 10,
+  "perMatch": 0.05,
+  "spread": 0.5,
+  "renewal": 0.05,
+  "startAppetite": 0.5,
+  "respect": { "min": 0.7, "max": 1.3 },
+  "seller": { "none": 0.7, "min": 0.8, "max": 1.2 },
+  "old": { "price": 0.4, "demand": 0.5 },
+  "npc": { "day": 12, "share": 0.25, "matches": 10, "fill": 0.5 },
+  "newsFrom": 300,
+  "collection": {
+    "restDays": 180,
+    "perHead": 2,
+    "base": 0.3,
+    "cohesion": 0.5,
+    "skill": 0.15,
+    "spread": 0.15,
+    "least": 0.1,
+    "poor": 0.5,
+    "morale": -1.5,
+    "needMonths": 3,
+    "needCash": 250,
+    "newsFrom": 250
+  },
+  "party": {
+    "restDays": 150,
+    "prepDays": 14,
+    "weekdays": [5, 6],
+    "fixed": 60,
+    "perHead": 2,
+    "hall": 80,
+    "placeLevels": ["small", "full"],
+    "spend": 7,
+    "base": 0.25,
+    "cohesion": 0.4,
+    "skill": 0.15,
+    "spread": 0.2,
+    "least": 0.1,
+    "good": 0.5,
+    "flop": 0.35,
+    "goodCohesion": 2,
+    "goodMorale": 2,
+    "flopMorale": -1.5,
+    "npcChance": 0.12,
+    "cashTimes": 3,
+    "newsFrom": 60
+  }
+}

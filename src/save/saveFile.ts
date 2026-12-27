@@ -8,6 +8,7 @@ import { INTERRUPT_REASONS } from '@/core/interrupts';
 import { gameDateSchema } from '@/data/schemas/common';
 import { autosaveFrequencySchema } from '@/data/schemas/balance';
 import { HQ_LEVELS } from '@/data/schemas/hqBalance';
+import { MERCH } from '@/data/schemas/merchBalance';
 import { CURRENT_SAVE_VERSION, isOldSave, SAVE_FORMAT } from './version';
 
 export interface SaveFile {
@@ -34,6 +35,7 @@ const envelopeSchema = z.object({
 
 const uint32 = z.number().int().min(0).max(0xffffffff);
 const ledgerLines = z.record(z.string(), z.number());
+const merchPieces = z.record(z.enum(MERCH), z.number().min(0));
 
 /**
  * Structural check of the engine fields. Loose: unknown fields
@@ -84,6 +86,20 @@ const worldCoreSchema = z
         // v14 (M8): the wear of its flags, drums and megaphones.
         wear: z.looseObject({ megaphone: z.number(), drum: z.number(), flag: z.number() }),
         equipmentToldOn: gameDateSchema.nullable(),
+        // v15 (M8): merchandise, collections and parties.
+        merch: z.looseObject({
+          stock: merchPieces,
+          old: merchPieces,
+          sold: merchPieces,
+          appetite: merchPieces,
+          orders: z.array(z.looseObject({ type: z.enum(MERCH), pieces: z.number().int(), arrivesOn: gameDateSchema })),
+        }),
+        fundraising: z.looseObject({
+          collectionOn: gameDateSchema.nullable(),
+          partyOn: gameDateSchema.nullable(),
+          partyFlop: z.boolean(),
+          party: z.looseObject({ date: gameDateSchema, boost: z.number() }).nullable(),
+        }),
       }),
     ),
     news: z.array(z.looseObject({ id: z.string(), date: gameDateSchema })),

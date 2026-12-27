@@ -115,6 +115,7 @@ export const ROLE = {
   sympathizer: 'sympathizer',
   cardHolder: 'card-holder',
   materialsKeeper: 'materials-keeper',
+  merchandising: 'merchandising',
   hqManager: 'hq-manager',
   socialMediaManager: 'social-media-manager',
   externalRelationsHead: 'external-relations-head',

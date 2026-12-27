@@ -25,7 +25,7 @@ export const monthlyReportSystem: SimSystem = {
     const lines = entry && entry.month === world.date.slice(0, 7) ? entry.lines : {};
     const net = {} as Record<CashKind, number>;
     for (const kind of CASH_KINDS) net[kind] = Math.round(lines[kind] ?? 0);
-    const events = net.eventsIn + net.eventsOut;
+    const signed = (amount: number): string => (amount > 0 ? `+${amount}` : String(amount));
     const sum = (sign: 1 | -1): number =>
       CASH_KINDS.reduce((total, kind) => total + Math.max(0, sign * net[kind]), 0);
     pushMessage(ctx, {
@@ -49,7 +49,9 @@ export const monthlyReportSystem: SimSystem = {
         // What goes to the legal fund is for the same costs, paid ahead.
         legal: -(net.legal + net.legalFund),
         choreography: -net.choreography,
-        events: events > 0 ? `+${events}` : String(events),
+        merch: signed(net.merchIn + net.merchOut),
+        fundraising: signed(net.fundraising + net.party),
+        events: signed(net.eventsIn + net.eventsOut),
         merger: net.merger,
       },
       important: true,

@@ -266,8 +266,8 @@
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
       "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
-      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
-      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
+      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
+      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
     "empty": "Nessun messaggio.",
@@ -748,6 +748,22 @@
       "noMoney": "In cassa non ci sono abbastanza soldi.",
       "rentAside": "Il capo vuole che i soldi dell'affitto restino da parte: questa spesa li toccherebbe.",
       "noRoom": "Non c'è posto dove tenerlo: libera spazio o cambia sede."
+    },
+    "merch": {
+      "notMember": "Non fai parte del gruppo: del banchetto si occupano altri.",
+      "role": "La merce la ordina chi guida il gruppo o l'addetto merchandising.",
+      "noMoney": "In cassa non ci sono abbastanza soldi.",
+      "rentAside": "Il capo vuole che i soldi dell'affitto restino da parte: quest'ordine li toccherebbe.",
+      "noRoom": "Non c'è posto per altri scatoloni: prima viene il materiale."
+    },
+    "fundraising": {
+      "notMember": "Non fai parte del gruppo.",
+      "roleCollection": "Le raccolte le fa chi guida il gruppo o il tesoriere.",
+      "roleParty": "Le feste le organizza chi guida il gruppo o il responsabile sede.",
+      "tooSoon": "È passato troppo poco tempo dall'ultima volta.",
+      "planned": "Una festa è già in programma.",
+      "noMoney": "In cassa non ci sono abbastanza soldi.",
+      "rentAside": "Il capo vuole che i soldi dell'affitto restino da parte: questa spesa li toccherebbe."
     }
   },
   "common": {
@@ -9127,6 +9143,319 @@
           "body": "Resta in un angolo, buono per appoggiarci le giacche. {mate} non dice niente, ma alla prossima partita il gruppo avrà un tamburo in meno."
         }
       }
+    },
+    "merch-first-line": {
+      "title": "Il banchetto vuoto",
+      "body": {
+        "v1": "{seller} ha il listino dello stampatore piegato in tasca. Una scatola di sciarpe viene {scarfCost} €, una di magliette {tshirtCost} €. «Fuori dallo stadio ci chiedono la roba a ogni partita, e noi non abbiamo neanche un adesivo.»",
+        "v2": "«O si produce qualcosa o quel tavolino lo diamo via.» {seller} ha già chiesto i prezzi: {scarfCost} € per le sciarpe, {tshirtCost} € per le magliette. Si paga subito; se poi restano lì, restano lì."
+      },
+      "choice": {
+        "scarves": "Ordina le sciarpe",
+        "tshirts": "Ordina le magliette",
+        "wait": "Non è il momento"
+      },
+      "outcome": {
+        "scarves": {
+          "title": "Si comincia dalle sciarpe",
+          "body": "{seller} chiama lo stampatore davanti a te, prima che tu cambi idea. Due colori, il nome del gruppo, niente altro. Adesso bisogna venderle."
+        },
+        "tshirts": {
+          "title": "Si comincia dalle magliette",
+          "body": "Il disegno lo avete scelto in cinque minuti e discusso per un'ora. {seller} manda l'ordine e i soldi. Adesso bisogna venderle."
+        },
+        "wait": {
+          "title": "Il listino torna in tasca",
+          "body": "{seller} annuisce senza convinzione. Alla prossima partita in casa, davanti ai cancelli, qualcuno chiederà di nuovo una sciarpa."
+        }
+      }
+    },
+    "merch-fakes": {
+      "title": "Sciarpe non vostre",
+      "body": {
+        "v1": "Fuori dai cancelli c'è un uomo con un telo per terra e una pila di sciarpe con il nome del gruppo {group}. Non le avete fatte voi. Costano meno e i colori sono quasi giusti. {mate} te lo indica con il mento.",
+        "v2": "{mate} arriva con una sciarpa in mano, comprata cinque minuti prima. Il nome del gruppo è scritto bene, la stoffa è carta. Chi la vende sta a trenta metri dal vostro banchetto."
+      },
+      "choice": {
+        "talk": "Vai a parlarci",
+        "chase": "Lo fate sloggiare",
+        "ignore": "Lasci perdere"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Telo arrotolato",
+          "body": "Gli spieghi con calma dove finiscono i soldi delle sciarpe vere. Non si commuove, ma raccoglie la roba e se ne va. Al banchetto, nel frattempo, si è formata una fila."
+        },
+        "talkBad": {
+          "title": "«Fammi vedere il marchio»",
+          "body": "Ti chiede dove sta scritto che quel nome è vostro. Non sta scritto da nessuna parte, e lui lo sa. Quando ti giri sta già servendo il prossimo."
+        },
+        "chaseOk": {
+          "title": "Posto libero",
+          "body": "Non serve toccare niente: bastano sei persone ferme intorno al telo. {mate} gli tiene anche la borsa aperta mentre raccoglie. Un agente guarda, segna qualcosa e passa oltre."
+        },
+        "chaseBad": {
+          "title": "Spintoni sotto gli occhi di tutti",
+          "body": "Lui non è solo. Ne escono due spinte, un telo strappato e un agente che chiede i documenti a chi capita, cioè a te. Le sciarpe false intanto sono ancora lì."
+        },
+        "ignore": {
+          "title": "Prezzo di mercato",
+          "body": "Alla fine della giornata il suo telo è vuoto. {mate} non dice niente, ma riconosce quelle sciarpe sui gradoni, una dopo l'altra."
+        }
+      }
+    },
+    "merch-club-brand": {
+      "title": "Una mail dalla società",
+      "body": {
+        "v1": "{slo} scrive a nome della società: lo stemma sulle vostre magliette somiglia troppo a quello ufficiale. Il tono è cortese, l'allegato lo ha scritto un avvocato. Chiedono di toglierle dalla vendita.",
+        "v2": "«Lo so che sono quattro magliette. Ma qualcuno in sede le ha viste, e adesso devo chiedertelo.» {slo} vuole che spariscano dal banchetto: per la società quel disegno è roba loro."
+      },
+      "choice": {
+        "withdraw": "Le ritiri",
+        "talk": "Proponi di finire quelle che ci sono",
+        "ignore": "Non rispondi"
+      },
+      "outcome": {
+        "withdraw": {
+          "title": "Via dal banchetto",
+          "body": "Le magliette finiscono in uno scatolone, lo scatolone in fondo a una cantina. {slo} ringrazia due volte. I soldi della produzione non li ridà nessuno."
+        },
+        "talkOk": {
+          "title": "Fino a esaurimento",
+          "body": "{slo} chiude un occhio: quelle già fatte si vendono, le prossime avranno un altro disegno. Una stretta di mano, niente di scritto."
+        },
+        "talkBad": {
+          "title": "Metà strada",
+          "body": "In società non la prendono bene. Ti lasciano vendere le più vecchie, le altre vanno ritirate subito. {slo} al telefono sembra più in imbarazzo di te."
+        },
+        "ignore": {
+          "title": "Messaggio letto",
+          "body": "Nessuna risposta è una risposta, e in società l'hanno capita. In curva pure: da quando si è saputo della mail, quelle magliette le chiedono tutti."
+        }
+      }
+    },
+    "merch-misprint": {
+      "title": "La scritta storta",
+      "body": {
+        "v1": "{mate} ha aperto uno scatolone di magliette e ne ha stese quattro sul tavolo. Su tutte la scritta scende verso destra, ogni volta un po' di più. «Quasi una su tre è così.»",
+        "v2": "«Dimmi che è un effetto voluto.» {mate} tiene una maglietta per le spalle: il nome del gruppo parte dal petto e finisce sul fianco. Nello scatolone ce ne sono parecchie così."
+      },
+      "choice": {
+        "complain": "Vai dallo stampatore",
+        "sell": "Le vendete lo stesso",
+        "bin": "Non si vendono"
+      },
+      "outcome": {
+        "complainOk": {
+          "title": "Ristampate",
+          "body": "Lo stampatore le guarda, sospira e le rifà senza farsi pagare. {mate} controlla la prima con una squadra da disegno, per stare tranquillo."
+        },
+        "complainBad": {
+          "title": "«Dovevate dirlo subito»",
+          "body": "Per lui il lavoro è fatto, e il difetto si vede solo se uno ci fa caso. Ci fanno caso tutti. Una parte delle magliette finisce negli stracci."
+        },
+        "sell": {
+          "title": "Edizione limitata",
+          "body": "Qualcuno ci ride su e la compra apposta. Altri la guardano, guardano il banchetto e tirano dritto. Le foto girano, e il nome storto è il vostro."
+        },
+        "bin": {
+          "title": "Stracci",
+          "body": "Diventano stracci per i pennelli. Sono soldi buttati, però sui gradoni il nome del gruppo resta dritto. {mate} approva."
+        }
+      }
+    },
+    "merch-credit": {
+      "title": "«Te la pago alla prossima»",
+      "body": {
+        "v1": "{mate} ha già addosso una felpa del banchetto e si guarda nel vetro di una macchina. «Mi sta bene. Te la pago alla prossima.» Quale prossima, non lo dice.",
+        "v2": "A banchetto quasi chiuso arriva {mate}, con le tasche rovesciate in fuori e gli occhi su una felpa. «Lo sai che poi te li porto.»"
+      },
+      "choice": {
+        "trust": "Gliela lasci",
+        "keep": "Gliela metti da parte",
+        "no": "Prima i soldi"
+      },
+      "outcome": {
+        "trustOk": {
+          "title": "Parola mantenuta",
+          "body": "Alla partita dopo {mate} ti viene a cercare, con i soldi contati in mano. La felpa intanto l'hanno vista tutti: è la pubblicità che non avevate."
+        },
+        "trustBad": {
+          "title": "La prossima non arriva mai",
+          "body": "La prima volta una dimenticanza, la seconda la fila, la terza un'altra strada per non incrociarti. A {mate} la felpa sta ancora bene."
+        },
+        "keep": {
+          "title": "Con il nome sopra",
+          "body": "La pieghi, ci appunti un biglietto con il suo nome e la metti sotto il tavolo. {mate} protesta il giusto. Quando avrà i soldi, sa dov'è."
+        },
+        "no": {
+          "title": "Banchetto chiuso",
+          "body": "{mate} se la sfila e la lascia sul tavolo, senza piegarla. «Tra noi, una volta, non si faceva così.»"
+        }
+      }
+    },
+    "merch-shopkeepers": {
+      "title": "Un gruppo o un negozio",
+      "body": {
+        "v1": "{elder} aspetta che il banchetto sia smontato, poi parla. «All'ultima in casa ho sentito più gente chiedere una taglia che chiedere del coro nuovo. Siamo un gruppo o un negozio?» Intorno, parecchi trovano qualcosa da guardare per terra.",
+        "v2": "«Quando ho cominciato io, la sciarpa te la faceva tua madre.» {elder} non alza la voce, non ne ha bisogno. Il punto è il banchetto: troppa roba, troppi prezzi, troppa fila."
+      },
+      "choice": {
+        "defend": "Spieghi dove vanno quei soldi",
+        "agree": "Dai ragione a {elder}",
+        "silent": "Non dici niente"
+      },
+      "outcome": {
+        "defendOk": {
+          "title": "Conti alla mano",
+          "body": "Un pullman, due avvocati, la stoffa per la coreografia: li elenchi uno per uno. {elder} ci pensa, poi chiede se è rimasta una sciarpa della sua taglia. Le sciarpe non hanno taglia. Ridono tutti."
+        },
+        "defendBad": {
+          "title": "Parole da cassiere",
+          "body": "Più spieghi e più sembri dietro a un bancone. {elder} ti lascia finire. «Ecco, appunto.»"
+        },
+        "agree": {
+          "title": "Meno cartelli",
+          "body": "Si decide di tenere il tavolino più piccolo e di non chiamare nessuno a voce. Si venderà meno. {elder} ti mette una mano sulla spalla, e non lo fa spesso."
+        },
+        "silent": {
+          "title": "Silenzi",
+          "body": "Nessuno risponde e la questione resta lì, tra gli scatoloni. {elder} ha preso nota di chi c'era e non ha detto niente."
+        }
+      }
+    },
+    "merch-leftovers": {
+      "title": "La roba dell'anno scorso",
+      "body": {
+        "v1": "Pezzi rimasti dalla stagione scorsa: {oldPieces}. {mate} ha spostato gli scatoloni tre volte e non ha intenzione di farlo una quarta. «O si decide cosa farne, o li lascio in mezzo al passaggio.»",
+        "v2": "Pezzi avanzati dall'anno scorso: {oldPieces}, con la stagione sbagliata scritta sopra. {mate} propone un tavolo al mercato, o di darli ai ragazzini della curva. Tenerli lì è la terza possibilità."
+      },
+      "choice": {
+        "give": "Regalate tutto ai più giovani",
+        "market": "Provate al mercato",
+        "keep": "Restano al banchetto"
+      },
+      "outcome": {
+        "give": {
+          "title": "Taglie sbagliate, facce giuste",
+          "body": "In mezz'ora gli scatoloni sono vuoti e in balaustra c'è una fila di ragazzini vestiti due taglie sopra. Alla cassa non entra niente. Le foto, però, sono le più belle dell'anno."
+        },
+        "marketOk": {
+          "title": "Tra le calze e i formaggi",
+          "body": "Un tavolo tra un banco di calze e uno di formaggi, e la gente si ferma. Prezzi bassi, qualche storia raccontata bene, e {mate} che tratta come se non avesse mai fatto altro. Una buona parte se n'è andata."
+        },
+        "marketBad": {
+          "title": "Sempre la stessa domanda",
+          "body": "«Ma questa è dell'anno scorso?» Sì, signora. Una mattina intera per una manciata di pezzi, e gli scatoloni tornano a casa quasi com'erano partiti."
+        },
+        "keep": {
+          "title": "In fondo al tavolo",
+          "body": "Restano in vendita in un angolo, con il prezzo tagliato. {mate} li sposta per la quarta volta, e si sente benissimo cosa ne pensa."
+        }
+      }
+    },
+    "fund-stingy": {
+      "title": "Chi non ha messo niente",
+      "body": {
+        "v1": "Dopo la raccolta {keeper} ha una lista. Non dei soldi: dei nomi. «Questi hanno detto domani. Questi hanno detto che avevano già dato. Questi mi hanno visto e hanno cambiato marciapiede.»",
+        "v2": "La busta è chiusa, i discorsi no. Chi ha messo venti euro guarda chi non ha messo niente, e {keeper} chiede a te cosa ne pensi, visto che con loro ci parli."
+      },
+      "choice": {
+        "names": "I nomi si leggono davanti a tutti",
+        "quiet": "Ci parli tu, uno per uno",
+        "drop": "Una raccolta non è una tassa"
+      },
+      "outcome": {
+        "namesOk": {
+          "title": "Si alza qualcuno",
+          "body": "Leggi tre nomi, al quarto si alza il primo e mette i soldi sul tavolo. Gli altri lo seguono. Nessuno sorride, ma nessuno discute."
+        },
+        "namesBad": {
+          "title": "Silenzio in sala",
+          "body": "Il secondo della lista ha perso il lavoro a gennaio, e lo dice. Dopo, non c'è più niente da leggere. {keeper} si riprende il foglio."
+        },
+        "quietOk": {
+          "title": "Senza fare rumore",
+          "body": "Uno si era dimenticato, uno si vergognava di poter dare solo cinque euro. Li prendi tutti e due, e non lo racconti a nessuno. {keeper} aggiorna la busta."
+        },
+        "quietBad": {
+          "title": "«È per i soldi, vero?»",
+          "body": "Hai scelto il momento sbagliato con tutti. Torni con le mani vuote e con due persone che ti salutano un po' meno."
+        },
+        "drop": {
+          "title": "Lista strappata",
+          "body": "{keeper} strappa il foglio in quattro, ma si vede che i nomi se li ricorda. In diversi, quando lo vengono a sapere, respirano."
+        }
+      }
+    },
+    "party-plans": {
+      "title": "La festa è vicina",
+      "body": {
+        "v1": "La festa è fissata per {partyDay, il_day} e {mate} ha già il mal di testa. Il posto c'è, da bere c'è, resta da sapere chi viene. «Se siamo in venti è una riunione con la musica.»",
+        "v2": "{mate} tira fuori un foglio con scritto «festa» e nient'altro. Si fa {partyDay, il_day}, e i soldi sono già usciti. Per non ritrovarsi in quattro bisogna muoversi adesso."
+      },
+      "choice": {
+        "flyers": "Giro di volantini e telefonate",
+        "raffle": "Lotteria: il premio lo metti tu (15 €)",
+        "friends": "Ognuno porti chi vuole",
+        "leave": "Chi vuole venire verrà"
+      },
+      "outcome": {
+        "flyersOk": {
+          "title": "Tutti avvisati",
+          "body": "Bar, scuola, officine, due sere di telefonate. {mate} smette di contare le conferme e comincia a contare le sedie."
+        },
+        "flyersBad": {
+          "title": "Volantini per terra",
+          "body": "I volantini li hanno presi tutti; li hai ritrovati quasi tutti sul marciapiede. Qualche telefonata, almeno, è andata a segno."
+        },
+        "raffle": {
+          "title": "Primo premio",
+          "body": "Un prosciutto intero, esposto in vetrina da un amico. Non è una coreografia, ma in due giorni ne parlano tutti."
+        },
+        "friendsOk": {
+          "title": "Facce nuove",
+          "body": "Cugini, colleghi, fidanzate, uno che tifa per un'altra squadra e per una sera lo si perdona. La voce gira, e le sedie stavolta potrebbero non bastare."
+        },
+        "friendsBad": {
+          "title": "Troppo aperta",
+          "body": "La voce è girata anche dove non doveva. Due che nessuno conosceva hanno già attaccato briga con i vicini, e per rimettere a posto una vetrina sono serviti 40 € della cassa."
+        },
+        "leave": {
+          "title": "Un foglio con scritto «festa»",
+          "body": "{mate} ripiega il foglio e se lo rimette in tasca. Farà per conto suo quello che può, e quella sera te lo ricorderà."
+        }
+      }
+    },
+    "party-noise": {
+      "title": "I vigili alla festa",
+      "body": {
+        "v1": "All'una meno un quarto la musica si abbassa di colpo. Sulla porta ci sono due vigili: qualcuno nel palazzo di fronte ha chiamato. {mate} li ha fatti accomodare vicino al buffet e ti cerca con gli occhi.",
+        "v2": "Il terzo coro di fila ha svegliato mezza via. Due vigili chiedono chi è il responsabile, e tutti, stranamente, guardano te."
+      },
+      "choice": {
+        "lower": "Si abbassa e si chiude presto",
+        "talk": "Provi a ragionarci",
+        "louder": "Un ultimo coro, il più forte"
+      },
+      "outcome": {
+        "lower": {
+          "title": "Luci accese",
+          "body": "La musica si spegne, le luci si accendono e tutti sembrano di colpo più vecchi. I vigili salutano. Dal palazzo di fronte qualcuno chiude una finestra, piano."
+        },
+        "talkOk": {
+          "title": "Mezz'ora",
+          "body": "Vi danno mezz'ora, a volume basso. Uno dei due ha un cugino in curva. Quando se ne vanno, {mate} offre un giro che non può permettersi."
+        },
+        "talkBad": {
+          "title": "Verbale",
+          "body": "Più parli e più il verbale si allunga. Alla fine firmi, la musica si spegne lo stesso e nella via si è affacciato anche chi dormiva."
+        },
+        "louder": {
+          "title": "Fino all'ultima finestra",
+          "body": "Lo sentono fino in fondo al viale. Per tre minuti è la festa più bella dell'anno, poi arriva una seconda pattuglia e i nomi li prendono tutti."
+        }
+      }
     }
   },
   "newGame": {
@@ -9438,7 +9767,11 @@
       "legalFund": "Versati in cassa legale",
       "eventsIn": "Eventi e compiti, entrate",
       "eventsOut": "Eventi e compiti, uscite",
-      "merger": "Gruppi uniti a noi"
+      "merger": "Gruppi uniti a noi",
+      "merchIn": "Merchandising, vendite",
+      "merchOut": "Merchandising, produzione",
+      "fundraising": "Raccolte e feste",
+      "party": "Feste, spese"
     },
     "lineTitle": "Linea del gruppo",
     "ideology": "{axis} · intensità {intensity}",
@@ -12785,6 +13118,48 @@
           "v2": "Il proprietario aveva aspettato, poi ha smesso. Il gruppo {group} ha dovuto portare via tutto in poche ore, e chi passava ha visto le bandiere caricate in macchina."
         }
       }
+    },
+    "merch": {
+      "newLine": {
+        "title": {
+          "v1": "Il gruppo {group} ordina nuovo materiale da vendere",
+          "v2": "Banchetto rifornito per il gruppo {group}"
+        },
+        "body": {
+          "v1": "Un ordine più grosso del solito per il gruppo {group}, che nelle prossime settimane porterà in vendita {what}. Si paga dalla cassa, si spera di rientrare prima della fine della stagione.",
+          "v2": "Fuori dalla curva il banchetto del gruppo {group} avrà di che riempirsi: in produzione ci sono {what}. Il ricavato, dicono, va alle trasferte e al materiale."
+        }
+      },
+      "collection": {
+        "title": {
+          "v1": "Colletta nel gruppo {group}: raccolti {amount} €",
+          "v2": "Il gruppo {group} si autofinanzia"
+        },
+        "body": {
+          "v1": "Una busta passata di mano in mano, e alla fine {amount} €. Il gruppo {group} ha chiesto ai suoi di dare una mano alla cassa, e la risposta è arrivata.",
+          "v2": "Nessuno sponsor, nessun favore: il gruppo {group} ha raccolto {amount} € tra i propri membri. In curva la chiamano normale amministrazione."
+        }
+      },
+      "party": {
+        "title": {
+          "v1": "Pienone alla festa del gruppo {group}",
+          "v2": "Il gruppo {group} riempie la sala"
+        },
+        "body": {
+          "v1": "Tavolate, cori e qualche faccia che non si vedeva da anni: alla festa del gruppo {group} le presenze sono state {guests}. L'incasso va nella cassa del gruppo.",
+          "v2": "Si entrava a turno, alla festa del gruppo {group}: {guests} presenze in una sera. Tra un brindisi e l'altro si è parlato soprattutto della prossima trasferta."
+        }
+      },
+      "partyFlop": {
+        "title": {
+          "v1": "Festa sottotono per il gruppo {group}",
+          "v2": "Il gruppo {group} festeggia con pochi intimi"
+        },
+        "body": {
+          "v1": "I tavoli erano pronti, la gente si è vista poco: alla festa del gruppo {group} le presenze sono state {guests}. In curva qualcuno si chiede se sia solo colpa della serata sbagliata.",
+          "v2": "Musica alta e sala mezza vuota: alla festa del gruppo {group} le presenze si sono fermate a {guests}. Chi c'era assicura che ci si è divertiti lo stesso."
+        }
+      }
     }
   },
   "faction": {
@@ -14347,7 +14722,8 @@
       "months": "Mesi",
       "seasons": "Stagioni",
       "forecast": "Previsione",
-      "legal": "Cassa legale"
+      "legal": "Cassa legale",
+      "merch": "Merchandising"
     },
     "thisMonth": "Saldo del mese",
     "thisSeason": "Saldo della stagione",
@@ -14365,7 +14741,7 @@
     "openingBorn": "Alla nascita del gruppo c'erano {amount}.",
     "empty": "Ancora nessun movimento.",
     "seasonsNote": "Delle stagioni passate restano solo i totali.",
-    "forecastNote": "Conta i membri e la sede di oggi, le trasferte in calendario e le coreografie già nel piano. Del mese in corso c'è solo quello che manca. Spese legali, eventi, turni di coppa da sorteggiare, bandiere, tamburi e megafoni da ricomprare e coreografie ancora da decidere non sono compresi.",
+    "forecastNote": "Conta i membri e la sede di oggi, le trasferte in calendario e le coreografie già nel piano. Del mese in corso c'è solo quello che manca. Spese legali, eventi, turni di coppa da sorteggiare, merchandising, raccolte e feste, bandiere, tamburi e megafoni da ricomprare e coreografie ancora da decidere non sono compresi.",
     "forecastBeyond": "Il calendario della prossima stagione non è ancora uscito: da lì in poi le trasferte non sono contate.",
     "legalNote": "A fine mese ci va una parte delle quote: con i membri di oggi, {amount}.",
     "openJustice": "Versa dalla cassa del gruppo",
@@ -14458,7 +14834,9 @@
     "confirmNone": "Il gruppo resta senza un posto suo.",
     "confirmOwed": "Prima si paga l'affitto arretrato: {cost}.",
     "confirmHome": "Pezzi che non ci stanno e vanno a casa dei membri: {units}.",
-    "confirmProposal": "Lo proponi al capo: se dice di sì, si fa subito."
+    "confirmProposal": "Lo proponi al capo: se dice di sì, si fa subito.",
+    "boxes": "Scatoloni di merce nel magazzino: {count}. Se serve posto per il materiale, si spostano nelle case.",
+    "boxesHome": "Scatoloni di merce nelle case dei membri: {count}."
   },
   "hqPlace": {
     "a": {
@@ -14537,5 +14915,123 @@
       "keeper": "Compri tu con la cassa del gruppo, finché i soldi dell'affitto restano da parte.",
       "none": "Se ne occupa chi guida il gruppo: una volta al mese ricompra quello che manca."
     }
+  },
+  "merch": {
+    "name": {
+      "scarf": "Sciarpe",
+      "hoodie": "Felpe",
+      "tshirt": "Magliette",
+      "sticker": "Adesivi"
+    },
+    "the": {
+      "scarf": "le sciarpe",
+      "hoodie": "le felpe",
+      "tshirt": "le magliette",
+      "sticker": "gli adesivi"
+    },
+    "many": {
+      "scarf": "sciarpe",
+      "hoodie": "felpe",
+      "tshirt": "magliette",
+      "sticker": "adesivi"
+    },
+    "and": "e"
+  },
+  "merchMsg": {
+    "ordered": {
+      "title": "Ordine partito",
+      "body": {
+        "v1": "{leader} ha chiuso l'ordine e pagato subito, con i soldi della cassa. In arrivo tra {days} giorni: {what}.",
+        "v2": "Tre preventivi, due telefonate, poi {leader} ha fatto partire l'ordine: {what}. Lo stampatore dice {days} giorni, e finora ha sempre mantenuto."
+      }
+    },
+    "soldOut": {
+      "title": "Esaurito",
+      "body": {
+        "v1": "A fine partita gli ultimi cercano ancora, ma non ce n'è più. Esaurito: {what}. A riordinare adesso, la merce arriva tra {days} giorni.",
+        "v2": "Gli ultimi se ne sono andati a mani vuote e non l'hanno presa bene. Finito quello che c'era: {what}. Per rivederne sul banchetto servono {days} giorni dall'ordine."
+      }
+    },
+    "leftover": {
+      "title": "Scatoloni ancora pieni",
+      "body": {
+        "v1": "La stagione è finita e questa roba no: {what}. Alla cassa era costata {cost} €. Dalla prossima è merce vecchia: si vende a meno, e a meno gente.",
+        "v2": "Conta di fine stagione, scatolone per scatolone. Restano {what}: {cost} € di produzione fermi. Con la stagione nuova bisognerà abbassare il prezzo."
+      },
+      "bodyPoor": "Conta di fine stagione, scatolone per scatolone. Restano {what}: {cost} € di produzione fermi. Quello che avanzava già dall'anno prima, {thrown} in tutto tra capi e adesivi, è finito nel cassonetto.",
+      "bodyThrown": "Di quest'anno non è avanzato niente. Quello che restava dalla stagione prima, invece, nessuno l'ha voluto neanche a prezzo ridotto: {what}. È finito nel cassonetto."
+    },
+    "collection": {
+      "title": "Il giro della busta",
+      "body": {
+        "v1": "La busta ha fatto il giro del gruppo ed è tornata pesante: {amount} € in cassa. Per qualche mese, però, non si può chiedere altro.",
+        "v2": "Chi dieci, chi cinque, chi le monete del resto. Alla fine sono {amount} €, già in cassa. A chiedere troppo spesso si finisce per non trovare più nessuno."
+      },
+      "bodyPoor": {
+        "v1": "La busta ha fatto il giro ed è tornata leggera: {amount} €. In parecchi hanno guardato altrove. Per qualche mese è meglio non riprovarci.",
+        "v2": "{amount} €, e più di una scusa. Un gruppo poco unito si vede anche da una busta. Per qualche mese non si può chiedere altro."
+      }
+    },
+    "party": {
+      "title": "La festa del gruppo",
+      "body": {
+        "v1": "Presenze: {guests}. Né un trionfo né un disastro. In cassa entrano {amount} €, e a mezzanotte qualcuno stava ancora cantando.",
+        "v2": "Una serata tranquilla, forse troppo. Presenze: {guests}. Alla cassa vanno {amount} €; le sedie in fondo sono rimaste vuote."
+      },
+      "bodyGood": {
+        "v1": "Presenze: {guests}, e per un paio d'ore non si è riusciti a entrare. In cassa vanno {amount} €. Il giorno dopo hanno tutti meno voce, e nessuno se ne lamenta.",
+        "v2": "Pieno. {guests} in tutto, tavoli attaccati, cori fino a tardi. Tolta la gente resta il conto: {amount} € in cassa e un gruppo che si guarda un po' più in faccia."
+      },
+      "bodyPoor": {
+        "v1": "Presenze: {guests}. La musica c'era, la gente no. {amount} € in cassa, e troppi panini da portare a casa.",
+        "v2": "Alle undici si poteva già spegnere. {guests} in tutto, {amount} € incassati, e chi c'era ha passato la serata a contare chi mancava."
+      }
+    },
+    "partyPlanned": {
+      "title": "Si fa una festa",
+      "body": {
+        "v1": "{leader} ha fissato la festa del gruppo per {partyDay, il_day}. Posto, bere e musica sono già pagati: {cost} € dalla cassa. Adesso bisogna farci arrivare la gente.",
+        "v2": "«Una sera senza partite, senza riunioni, senza niente.» {leader} ha deciso: festa {partyDay, il_day}, {cost} € anticipati dalla cassa. Se vengono in tanti, rientrano."
+      }
+    }
+  },
+  "merchUi": {
+    "title": "Il banchetto",
+    "hint": "La merce si paga subito e arriva dopo {days} giorni. Si vende alle partite in casa: chi ha già la sciarpa non ne compra un'altra, e quello che avanza a fine stagione vale molto meno.",
+    "access": {
+      "leader": "Decidi tu: paga la cassa del gruppo.",
+      "seller": "Ordini tu con la cassa del gruppo, finché i soldi dell'affitto restano da parte.",
+      "none": "Se ne occupa chi guida il gruppo: una volta al mese guarda cosa manca."
+    },
+    "seller": "Al banchetto: {name}.",
+    "noSeller": "Nessuno ha il ruolo di addetto merchandising: si vende un po' meno.",
+    "room": "Posto per altri scatoloni: {count}.",
+    "roomNone": "Non c'è posto per altri scatoloni.",
+    "matches": "Partite in casa ancora da giocare: {count}.",
+    "matchesNone": "Per questa stagione non si vende più: niente partite in casa.",
+    "stock": "In magazzino: {count}",
+    "old": "Della stagione scorsa: {count}, a {price} l'uno",
+    "arriving": "In arrivo: {count}, {date, il_day}",
+    "sold": "Venduti: {count}",
+    "price": "{cost} per {batch} pezzi, venduti a {price} l'uno",
+    "expected": "Vendite previste: circa {match} a partita, {season} fino a fine stagione",
+    "order": "Ordina",
+    "fundTitle": "Raccolte e feste",
+    "fundHint": "Portano soldi una volta ogni tanto: a chiedere spesso, nessuno risponde più.",
+    "collection": "Raccolta tra i membri",
+    "collectionLine": "Può portare da {from} a {to}. I membri mettono mano al portafoglio, e il morale scende un po'.",
+    "collectionDo": "Raccogli",
+    "party": "Festa del gruppo",
+    "partyLine": "Costa {cost}, da pagare subito. Si aspettano tra {guestsFrom} e {guestsTo} persone: da {from} a {to} di incasso.",
+    "partyDo": "Organizza",
+    "planned": "In programma {date, il_day}. Si aspettano tra {guestsFrom} e {guestsTo} persone: da {from} a {to} di incasso.",
+    "rests": "Non prima {date, del_day}.",
+    "notMine": {
+      "collection": "Decide chi guida il gruppo, o il tesoriere.",
+      "party": "Decide chi guida il gruppo, o il responsabile sede."
+    },
+    "arrivingParts": "In arrivo: {count}, i primi {date, il_day}",
+    "confirmParty": "Organizzare la festa?",
+    "confirmPartyText": "{cost} escono subito dalla cassa e non tornano indietro. Se ne incassano da {from} a {to}, secondo quanta gente viene."
   }
 }

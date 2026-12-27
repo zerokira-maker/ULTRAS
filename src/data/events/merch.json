@@ -1,0 +1,1357 @@
+{
+  "events": [
+    {
+      "id": "merch-first-line",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "leaderOnly": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "month",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "merch",
+          "idle": true,
+          "canOrder": "scarf"
+        }
+      ],
+      "actors": {
+        "seller": {
+          "pick": "groupMember",
+          "roles": [
+            "merchandising",
+            "treasurer"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "scarves",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "merch",
+              "canOrder": "scarf"
+            }
+          ],
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "seller",
+              "delta": 3
+            },
+            {
+              "type": "orderMerch",
+              "item": "scarf",
+              "batches": 1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-first-line.outcome.scarves"
+            }
+          ]
+        },
+        {
+          "id": "tshirts",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "merch",
+              "canOrder": "tshirt"
+            }
+          ],
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "seller",
+              "delta": 3
+            },
+            {
+              "type": "orderMerch",
+              "item": "tshirt",
+              "batches": 1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-first-line.outcome.tshirts"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "seller",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.merch-first-line.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "merch-fakes",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        },
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "merch",
+          "item": "scarf",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "merchAppetite",
+                  "item": "scarf",
+                  "delta": 0.04
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-fakes.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "merchAppetite",
+                  "item": "scarf",
+                  "delta": -0.02
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-fakes.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "chase",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "physique",
+                "courage"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "merchAppetite",
+                  "item": "scarf",
+                  "delta": 0.05
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-fakes.outcome.chaseOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "merchAppetite",
+                  "item": "scarf",
+                  "delta": -0.02
+                },
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-fakes.outcome.chaseBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "merchAppetite",
+              "item": "scarf",
+              "delta": -0.05
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.merch-fakes.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "merch-club-brand",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 365,
+      "leaderOnly": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "merch",
+          "item": "tshirt",
+          "min": 5
+        }
+      ],
+      "choices": [
+        {
+          "id": "withdraw",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "loseMerch",
+              "item": "tshirt",
+              "share": 1
+            },
+            {
+              "type": "loseMerch",
+              "item": "tshirt",
+              "share": 1,
+              "old": true
+            },
+            {
+              "type": "clubRelation",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.merch-club-brand.outcome.withdraw"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "clubRelation",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-club-brand.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "loseMerch",
+                  "item": "tshirt",
+                  "share": 0.5
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-club-brand.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -5
+            },
+            {
+              "type": "merchAppetite",
+              "item": "tshirt",
+              "delta": 0.04
+            },
+            {
+              "type": "message",
+              "key": "event.merch-club-brand.outcome.ignore"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "merch-misprint",
+      "phase": "morning",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 250,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "any",
+          "conditions": [
+            {
+              "type": "level",
+              "min": 5
+            },
+            {
+              "type": "role",
+              "roles": [
+                "merchandising"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "merch",
+          "item": "tshirt",
+          "min": 8
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "complain",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-misprint.outcome.complainOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "loseMerch",
+                  "item": "tshirt",
+                  "share": 0.3
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-misprint.outcome.complainBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "merchAppetite",
+              "item": "tshirt",
+              "delta": -0.05
+            },
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-misprint.outcome.sell"
+            }
+          ]
+        },
+        {
+          "id": "bin",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "loseMerch",
+              "item": "tshirt",
+              "share": 0.3
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-misprint.outcome.bin"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "bin"
+    },
+    {
+      "id": "merch-credit",
+      "phase": "evening",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        },
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "merch",
+          "item": "hoodie",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "trust",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "sellMerch",
+                      "item": "hoodie",
+                      "pieces": 1
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.merch-credit.outcome.trustOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "loseMerch",
+                      "item": "hoodie",
+                      "pieces": 1
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.merch-credit.outcome.trustBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-credit.outcome.keep"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.merch-credit.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "merch-shopkeepers",
+      "phase": "morning",
+      "weight": 3,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "month",
+          "months": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "merch",
+          "sold": 15
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "defend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "merchAppetite",
+                  "delta": 0.03
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-shopkeepers.outcome.defendOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "merchAppetite",
+                  "delta": -0.02
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-shopkeepers.outcome.defendBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agree",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "merchAppetite",
+              "delta": -0.04
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.merch-shopkeepers.outcome.agree"
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-shopkeepers.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "merch-leftovers",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "leaderOnly": true,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "merch",
+          "old": 10
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "give",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "loseMerch",
+              "share": 1,
+              "old": true
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-leftovers.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "market",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "moneyManagement"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "sellMerch",
+                  "item": "scarf",
+                  "pieces": 12,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "sellMerch",
+                  "item": "hoodie",
+                  "pieces": 4,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "sellMerch",
+                  "item": "tshirt",
+                  "pieces": 8,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "sellMerch",
+                  "item": "sticker",
+                  "pieces": 15,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-leftovers.outcome.marketOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "sellMerch",
+                  "item": "scarf",
+                  "pieces": 3,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "sellMerch",
+                  "item": "hoodie",
+                  "pieces": 1,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "sellMerch",
+                  "item": "tshirt",
+                  "pieces": 2,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "sellMerch",
+                  "item": "sticker",
+                  "pieces": 4,
+                  "old": true,
+                  "strangers": true
+                },
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.merch-leftovers.outcome.marketBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.merch-leftovers.outcome.keep"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keep"
+    },
+    {
+      "id": "fund-stingy",
+      "phase": "morning",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "fundraiser",
+          "collectionWithin": 6
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "names",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 30
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.fund-stingy.outcome.namesOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.fund-stingy.outcome.namesBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "discretion"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 15
+                },
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.fund-stingy.outcome.quietOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "keeper",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.fund-stingy.outcome.quietBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.fund-stingy.outcome.drop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drop"
+    },
+    {
+      "id": "party-plans",
+      "phase": "morning",
+      "weight": 18,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "expiresInDays": 3,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "fundraiser",
+          "partyIn": 11
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "fundraiser",
+            "partyIn": 3
+          }
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "flyers",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "partyTurnout",
+                  "delta": 0.1
+                },
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.party-plans.outcome.flyersOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "partyTurnout",
+                  "delta": 0.02
+                },
+                {
+                  "type": "stat",
+                  "key": "condition",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.party-plans.outcome.flyersBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "raffle",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "partyTurnout",
+              "delta": 0.06
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.party-plans.outcome.raffle"
+            }
+          ]
+        },
+        {
+          "id": "friends",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "partyTurnout",
+              "delta": 0.12
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.party-plans.outcome.friendsOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -2
+                    },
+                    {
+                      "type": "treasury",
+                      "delta": -40
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.party-plans.outcome.friendsBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.party-plans.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "party-noise",
+      "phase": "evening",
+      "weight": 18,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "expiresInDays": 1,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "fundraiser",
+          "partyWithin": 0,
+          "flop": false
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "lower",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.party-noise.outcome.lower"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.party-noise.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "groupImage",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.party-noise.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "louder",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.party-noise.outcome.louder"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "lower"
+    }
+  ]
+}

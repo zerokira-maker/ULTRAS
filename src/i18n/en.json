@@ -266,8 +266,8 @@
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
       "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}.",
-      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
-      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Events and tasks: €{events}. The group has €{treasury} in cash."
+      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
+      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. The group has €{treasury} in cash."
     },
     "title": "Inbox",
     "empty": "No messages.",
@@ -748,6 +748,22 @@
       "noMoney": "There isn't enough money in the group's cash.",
       "rentAside": "The leader wants the rent money set aside: this would eat into it.",
       "noRoom": "There is nowhere to keep it: make room or change clubhouse."
+    },
+    "merch": {
+      "notMember": "You are not in the group: others see to the stall.",
+      "role": "Merchandise is ordered by whoever leads the group or runs the merchandise.",
+      "noMoney": "There isn't enough money in the group's cash.",
+      "rentAside": "The leader wants the rent money set aside: this order would eat into it.",
+      "noRoom": "There is no room for more boxes: the equipment comes first."
+    },
+    "fundraising": {
+      "notMember": "You are not in the group.",
+      "roleCollection": "Collections are held by whoever leads the group or the treasurer.",
+      "roleParty": "Parties are organised by whoever leads the group or runs the clubhouse.",
+      "tooSoon": "It is too soon after the last one.",
+      "planned": "A party is already planned.",
+      "noMoney": "There isn't enough money in the group's cash.",
+      "rentAside": "The leader wants the rent money set aside: this would eat into it."
     }
   },
   "common": {
@@ -9127,6 +9143,319 @@
           "body": "It stays in a corner, good for leaving jackets on. {mate} says nothing, but at the next match the group will have one drum less."
         }
       }
+    },
+    "merch-first-line": {
+      "title": "The empty stall",
+      "body": {
+        "v1": "{seller} has the printer's price list folded in a pocket. A box of scarves is €{scarfCost}, one of T-shirts €{tshirtCost}. \"People ask us for stuff outside the stadium at every match, and we don't even have a sticker.\"",
+        "v2": "\"Either we make something or we give that table away.\" {seller} has already asked for prices: €{scarfCost} for the scarves, €{tshirtCost} for the T-shirts. It's paid for at once; if it doesn't sell, it doesn't sell."
+      },
+      "choice": {
+        "scarves": "Order the scarves",
+        "tshirts": "Order the T-shirts",
+        "wait": "Not the right time"
+      },
+      "outcome": {
+        "scarves": {
+          "title": "Scarves first",
+          "body": "{seller} calls the printer in front of you, before you can change your mind. Two colours, the name of the group, nothing else. Now they have to be sold."
+        },
+        "tshirts": {
+          "title": "T-shirts first",
+          "body": "You chose the design in five minutes and argued about it for an hour. {seller} sends off the order and the money. Now they have to be sold."
+        },
+        "wait": {
+          "title": "The price list goes back in the pocket",
+          "body": "{seller} nods without conviction. At the next home match, outside the gates, someone will ask for a scarf again."
+        }
+      }
+    },
+    "merch-fakes": {
+      "title": "Not your scarves",
+      "body": {
+        "v1": "Outside the gates there is a man with a sheet on the ground and a pile of scarves with the name of {group} on them. You didn't make them. They cost less and the colours are nearly right. {mate} points him out with a nod.",
+        "v2": "{mate} turns up holding a scarf bought five minutes ago. The name of the group is spelt right, the cloth is like paper. The man selling them is thirty metres from your stall."
+      },
+      "choice": {
+        "talk": "Go and talk to him",
+        "chase": "Make him move on",
+        "ignore": "Let it go"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Sheet rolled up",
+          "body": "You calmly explain where the money from the real scarves goes. He isn't moved, but he picks up his things and leaves. Meanwhile a queue has formed at your stall."
+        },
+        "talkBad": {
+          "title": "\"Show me the trademark\"",
+          "body": "He asks you where it's written that the name is yours. It isn't written anywhere, and he knows it. By the time you turn round he is serving the next customer."
+        },
+        "chaseOk": {
+          "title": "A free spot",
+          "body": "Nothing needs touching: six people standing round the sheet are enough. {mate} even holds his bag open while he packs. An officer watches, writes something down and walks on."
+        },
+        "chaseBad": {
+          "title": "Shoving in front of everybody",
+          "body": "He isn't alone. It ends with a couple of shoves, a torn sheet and an officer asking whoever is nearest for their papers, which means you. The fake scarves are still there."
+        },
+        "ignore": {
+          "title": "Market price",
+          "body": "By the end of the day his sheet is empty. {mate} says nothing, but recognises those scarves on the terraces, one after the other."
+        }
+      }
+    },
+    "merch-club-brand": {
+      "title": "An email from the club",
+      "body": {
+        "v1": "{slo} writes on behalf of the club: the crest on your T-shirts looks too much like the official one. The tone is polite, the attachment was written by a lawyer. They want them off sale.",
+        "v2": "\"I know it's a handful of T-shirts. But someone at the office has seen them, and now I have to ask.\" {slo} wants them gone from the stall: as far as the club is concerned, that design belongs to them."
+      },
+      "choice": {
+        "withdraw": "Withdraw them",
+        "talk": "Offer to sell off what is left",
+        "ignore": "Don't reply"
+      },
+      "outcome": {
+        "withdraw": {
+          "title": "Off the stall",
+          "body": "The T-shirts go into a box, the box to the back of a cellar. {slo} says thank you twice. Nobody gives back what they cost to make."
+        },
+        "talkOk": {
+          "title": "While stocks last",
+          "body": "{slo} looks the other way: the ones already made can be sold, the next ones will have another design. A handshake, nothing in writing."
+        },
+        "talkBad": {
+          "title": "Halfway",
+          "body": "The club doesn't take it well. You can sell the oldest ones, the others have to be withdrawn at once. On the phone {slo} sounds more embarrassed than you are."
+        },
+        "ignore": {
+          "title": "Message read",
+          "body": "No answer is an answer, and the club has understood it. So has the curva: since word of the email got out, everybody wants one of those T-shirts."
+        }
+      }
+    },
+    "merch-misprint": {
+      "title": "The crooked lettering",
+      "body": {
+        "v1": "{mate} has opened a box of T-shirts and laid four of them on the table. On every one the lettering slides down to the right, a little further each time. \"Nearly one in three is like this.\"",
+        "v2": "\"Tell me it's meant to look like that.\" {mate} holds a T-shirt up by the shoulders: the name of the group starts on the chest and ends on the hip. There are quite a few like it in the box."
+      },
+      "choice": {
+        "complain": "Go to the printer",
+        "sell": "Sell them anyway",
+        "bin": "They don't go on sale"
+      },
+      "outcome": {
+        "complainOk": {
+          "title": "Printed again",
+          "body": "The printer looks at them, sighs and does them again for free. {mate} checks the first one with a set square, just to be sure."
+        },
+        "complainBad": {
+          "title": "\"You should have said so at once\"",
+          "body": "As far as the printer is concerned the job is done, and you only notice the fault if you look for it. Everybody looks for it. Some of the T-shirts end up as rags."
+        },
+        "sell": {
+          "title": "Limited edition",
+          "body": "Some people laugh and buy one on purpose. Others look at it, look at the stall and walk on. The photos go round, and the crooked name is yours."
+        },
+        "bin": {
+          "title": "Rags",
+          "body": "They become rags for the brushes. It's money thrown away, but on the terraces the name of the group stays straight. {mate} approves."
+        }
+      }
+    },
+    "merch-credit": {
+      "title": "\"I'll pay you next time\"",
+      "body": {
+        "v1": "{mate} has already pulled on a hoodie from the stall and is checking the fit in a car window. \"Suits me. I'll pay you next time.\" Which next time is left unsaid.",
+        "v2": "The stall is almost packed up when {mate} arrives, pockets turned out and eyes on a hoodie. \"You know I'll bring you the money.\""
+      },
+      "choice": {
+        "trust": "Hand it over",
+        "keep": "Put one aside",
+        "no": "Money first"
+      },
+      "outcome": {
+        "trustOk": {
+          "title": "Word kept",
+          "body": "At the next match {mate} comes looking for you, the money already counted out. Meanwhile everybody has seen the hoodie: it's the advertising you never had."
+        },
+        "trustBad": {
+          "title": "Next time never comes",
+          "body": "The first time it slipped the mind, the second there was a queue, the third {mate} took another street. The hoodie still fits."
+        },
+        "keep": {
+          "title": "With a name on it",
+          "body": "You fold it, pin a note with the name on it and put it under the table. {mate} protests just enough. The hoodie will be there when the money is."
+        },
+        "no": {
+          "title": "Stall closed",
+          "body": "{mate} pulls it off and leaves it on the table, unfolded. \"There was a time we didn't do this to each other.\""
+        }
+      }
+    },
+    "merch-shopkeepers": {
+      "title": "A group or a shop",
+      "body": {
+        "v1": "{elder} waits for the stall to be packed away before speaking. \"At the last home match I heard more people asking for a size than asking about the new chant. Are we a group or a shop?\" All around, quite a few find something to look at on the ground.",
+        "v2": "\"When I started, your mother knitted your scarf.\" {elder} doesn't raise the voice, there's no need. It's about the stall: too much stuff, too many prices, too long a queue."
+      },
+      "choice": {
+        "defend": "Explain where the money goes",
+        "agree": "Side with {elder}",
+        "silent": "Say nothing"
+      },
+      "outcome": {
+        "defendOk": {
+          "title": "Figures in hand",
+          "body": "A coach, two lawyers, the cloth for the choreography: you go through them one by one. {elder} thinks it over, then asks if there's a scarf left in the right size. Scarves don't come in sizes. Everybody laughs."
+        },
+        "defendBad": {
+          "title": "A cashier's words",
+          "body": "The more you explain, the more you sound like someone behind a counter. {elder} lets you finish. \"There you are, then.\""
+        },
+        "agree": {
+          "title": "Fewer signs",
+          "body": "You decide on a smaller table, and no more calling people over. It will sell less. {elder} puts a hand on your shoulder, which doesn't happen often."
+        },
+        "silent": {
+          "title": "Silences",
+          "body": "Nobody answers and the matter stays there, among the boxes. {elder} has noted who was there and said nothing."
+        }
+      }
+    },
+    "merch-leftovers": {
+      "title": "Last year's stuff",
+      "body": {
+        "v1": "Pieces left over from last season: {oldPieces}. {mate} has moved the boxes three times and has no intention of doing it a fourth. \"Either we decide what to do with them, or I leave them in the way.\"",
+        "v2": "Pieces left from last year: {oldPieces}, with the wrong season written on them. {mate} suggests a table at the market, or giving them to the kids of the curva. Keeping them there is the third option."
+      },
+      "choice": {
+        "give": "Give it all to the youngsters",
+        "market": "Try the market",
+        "keep": "They stay on the stall"
+      },
+      "outcome": {
+        "give": {
+          "title": "Wrong sizes, right faces",
+          "body": "In half an hour the boxes are empty and there's a row of kids along the railing dressed two sizes too big. Nothing goes into the cash. The photos, though, are the best of the year."
+        },
+        "marketOk": {
+          "title": "Between the socks and the cheese",
+          "body": "A table between a sock stall and a cheese stall, and people stop. Low prices, a few stories told well, and {mate} haggling like an old hand. A good part of it is gone."
+        },
+        "marketBad": {
+          "title": "Always the same question",
+          "body": "\"But isn't this last year's?\" Yes, madam. A whole morning for a handful of pieces, and the boxes go home almost as they came."
+        },
+        "keep": {
+          "title": "At the end of the table",
+          "body": "They stay on sale in a corner, at a cut price. {mate} moves them for the fourth time, and you can hear exactly what that feels like."
+        }
+      }
+    },
+    "fund-stingy": {
+      "title": "Those who gave nothing",
+      "body": {
+        "v1": "After the collection {keeper} has a list. Not of money: of names. \"These said tomorrow. These said they had already given. These saw me and crossed the street.\"",
+        "v2": "The envelope is closed, the talk isn't. Those who put in twenty euros look at those who put in nothing, and {keeper} asks what you think, since you're on speaking terms with them."
+      },
+      "choice": {
+        "names": "Read the names out to everybody",
+        "quiet": "Talk to them yourself, one by one",
+        "drop": "A collection isn't a tax"
+      },
+      "outcome": {
+        "namesOk": {
+          "title": "Someone stands up",
+          "body": "You read three names, and at the fourth the first one gets up and puts the money on the table. The others follow. Nobody smiles, but nobody argues."
+        },
+        "namesBad": {
+          "title": "Silence in the room",
+          "body": "The second on the list lost a job in January, and says so. After that there is nothing left to read. {keeper} takes the sheet back."
+        },
+        "quietOk": {
+          "title": "No fuss",
+          "body": "One had forgotten, one was ashamed of only being able to give five euros. You take both, and tell nobody. {keeper} updates the envelope."
+        },
+        "quietBad": {
+          "title": "\"Did you come for the money?\"",
+          "body": "You picked the wrong moment with all of them. You come back empty-handed, with two people who greet you a little less warmly."
+        },
+        "drop": {
+          "title": "A torn list",
+          "body": "{keeper} tears the sheet in four, but clearly remembers the names. Quite a few, when they hear about it, breathe again."
+        }
+      }
+    },
+    "party-plans": {
+      "title": "The party is close",
+      "body": {
+        "v1": "The party is set for {partyDay, day} and {mate} already has a headache. There's a place, there's something to drink; who's coming is another matter. \"If there are twenty of us it's a meeting with music.\"",
+        "v2": "{mate} takes out a sheet of paper with \"party\" written on it and nothing else. It's set for {partyDay, day}, and the money has already been spent. Unless you want to be four people in a room, you have to get moving now."
+      },
+      "choice": {
+        "flyers": "Flyers and phone calls",
+        "raffle": "A raffle: you pay for the prize (€15)",
+        "friends": "Everybody brings whoever they like",
+        "leave": "Those who want to come will come"
+      },
+      "outcome": {
+        "flyersOk": {
+          "title": "Everybody knows",
+          "body": "Bars, school, workshops, two evenings on the phone. {mate} stops counting confirmations and starts counting chairs."
+        },
+        "flyersBad": {
+          "title": "Flyers on the ground",
+          "body": "Everybody took a flyer; you found nearly all of them on the pavement. A few phone calls, at least, hit the mark."
+        },
+        "raffle": {
+          "title": "First prize",
+          "body": "A whole ham, on show in a friend's shop window. It's no choreography, but within two days everybody is talking about it."
+        },
+        "friendsOk": {
+          "title": "New faces",
+          "body": "Cousins, colleagues, girlfriends, one who supports another team and is forgiven for the evening. Word gets round, and this time there may not be enough chairs."
+        },
+        "friendsBad": {
+          "title": "Too open",
+          "body": "Word got round where it shouldn't have too. Two people nobody knew have already picked a fight with the neighbours, and putting a shop window right took €40 of the group's cash."
+        },
+        "leave": {
+          "title": "A sheet with \"party\" written on it",
+          "body": "{mate} folds the sheet and puts it back in a pocket. What can be done alone will be done alone, and you'll hear about it that evening."
+        }
+      }
+    },
+    "party-noise": {
+      "title": "The local police at the party",
+      "body": {
+        "v1": "At a quarter to one the music suddenly drops. There are two local police officers at the door: someone in the building opposite has called. {mate} has sat them down by the buffet and is looking round for you.",
+        "v2": "The third chant in a row has woken half the street. Two local police officers ask who is in charge, and everybody, oddly enough, looks at you."
+      },
+      "choice": {
+        "lower": "Turn it down and close early",
+        "talk": "Try to reason with them",
+        "louder": "One last chant, the loudest"
+      },
+      "outcome": {
+        "lower": {
+          "title": "Lights on",
+          "body": "The music stops, the lights come on and everybody suddenly looks older. The officers say goodnight. In the building opposite someone closes a window, quietly."
+        },
+        "talkOk": {
+          "title": "Half an hour",
+          "body": "They give you half an hour, volume down. One of the two has a cousin in the curva. Once they've gone, {mate} stands a round there's no money for."
+        },
+        "talkBad": {
+          "title": "A report",
+          "body": "The more you talk, the longer the report gets. In the end you sign, the music goes off all the same and even those who were asleep are at their windows."
+        },
+        "louder": {
+          "title": "Up to the last window",
+          "body": "They hear it right down the avenue. For three minutes it's the best party of the year, then a second patrol arrives and takes everybody's name."
+        }
+      }
     }
   },
   "newGame": {
@@ -9438,7 +9767,11 @@
       "legalFund": "Paid into the legal fund",
       "eventsIn": "Events and tasks, income",
       "eventsOut": "Events and tasks, expenses",
-      "merger": "Groups that joined us"
+      "merger": "Groups that joined us",
+      "merchIn": "Merchandise, sales",
+      "merchOut": "Merchandise, production",
+      "fundraising": "Collections and parties",
+      "party": "Parties, costs"
     },
     "lineTitle": "Group line",
     "ideology": "{axis} · intensity {intensity}",
@@ -12785,6 +13118,48 @@
           "v2": "The owner had waited, then he stopped waiting. {group} had to take everything away in a few hours, and passers-by saw the flags being loaded into cars."
         }
       }
+    },
+    "merch": {
+      "newLine": {
+        "title": {
+          "v1": "{group} orders new merchandise",
+          "v2": "A fuller stall for {group}"
+        },
+        "body": {
+          "v1": "A bigger order than usual for {group}, which over the coming weeks will put {what} on sale. The group's cash pays, and hopes to get it back before the season ends.",
+          "v2": "Outside the curva the {group} stall will have plenty on it: {what} are being made. The proceeds, they say, go to away trips and equipment."
+        }
+      },
+      "collection": {
+        "title": {
+          "v1": "{group} passes the hat round: €{amount} raised",
+          "v2": "{group} pays its own way"
+        },
+        "body": {
+          "v1": "An envelope passed from hand to hand, and in the end €{amount}. {group} asked its people to help the group's cash, and the answer came.",
+          "v2": "No sponsors, no favours: {group} has raised €{amount} among its own members. In the curva they call it business as usual."
+        }
+      },
+      "party": {
+        "title": {
+          "v1": "Full house at the {group} party",
+          "v2": "{group} fills the room"
+        },
+        "body": {
+          "v1": "Long tables, chants and a few faces not seen for years: attendance at the {group} party was {guests}. The takings go into the group's cash.",
+          "v2": "People had to take turns to get in at the {group} party: attendance reached {guests} in one evening. Between toasts, the talk was mostly about the next away trip."
+        }
+      },
+      "partyFlop": {
+        "title": {
+          "v1": "A subdued party for {group}",
+          "v2": "{group} celebrates among a few close friends"
+        },
+        "body": {
+          "v1": "The tables were ready, the people less so: attendance at the {group} party was {guests}. In the curva some wonder whether the wrong evening was really all there was to it.",
+          "v2": "Loud music and a half-empty room: attendance at the {group} party stopped at {guests}. Those who were there swear they had fun all the same."
+        }
+      }
     }
   },
   "faction": {
@@ -14347,7 +14722,8 @@
       "months": "Months",
       "seasons": "Seasons",
       "forecast": "Forecast",
-      "legal": "Legal fund"
+      "legal": "Legal fund",
+      "merch": "Merchandise"
     },
     "thisMonth": "Balance of the month",
     "thisSeason": "Balance of the season",
@@ -14365,7 +14741,7 @@
     "openingBorn": "The group was born with {amount}.",
     "empty": "No movements yet.",
     "seasonsNote": "Only the totals of past seasons are kept.",
-    "forecastNote": "Based on the members and clubhouse of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn, flags, drums and megaphones to replace and choreographies yet to be decided are not included.",
+    "forecastNote": "Based on the members and clubhouse of today, the away trips in the calendar and the choreographies already planned. For the current month, only what is still to come. Legal costs, events, cup rounds still to be drawn, merchandise, collections and parties, flags, drums and megaphones to replace and choreographies yet to be decided are not included.",
     "forecastBeyond": "The calendar of next season is not out yet: from then on, away trips are not counted.",
     "legalNote": "Part of the dues goes here at the end of the month: with the members of today, {amount}.",
     "openJustice": "Pay in from the group cash",
@@ -14458,7 +14834,9 @@
     "confirmNone": "The group is left without a place of its own.",
     "confirmOwed": "The rent in arrears is paid first: {cost}.",
     "confirmHome": "Items that do not fit and go to members' homes: {units}.",
-    "confirmProposal": "You propose it to the leader: if the answer is yes, it is done at once."
+    "confirmProposal": "You propose it to the leader: if the answer is yes, it is done at once.",
+    "boxes": "Boxes of merchandise in the store: {count}. If the equipment needs the room, they go to members' homes.",
+    "boxesHome": "Boxes of merchandise in members' homes: {count}."
   },
   "hqPlace": {
     "a": {
@@ -14537,5 +14915,123 @@
       "keeper": "You buy with the group's cash, as long as the rent money stays aside.",
       "none": "Whoever leads the group sees to it: once a month they buy what is missing."
     }
+  },
+  "merch": {
+    "name": {
+      "scarf": "Scarves",
+      "hoodie": "Hoodies",
+      "tshirt": "T-shirts",
+      "sticker": "Stickers"
+    },
+    "the": {
+      "scarf": "the scarves",
+      "hoodie": "the hoodies",
+      "tshirt": "the T-shirts",
+      "sticker": "the stickers"
+    },
+    "many": {
+      "scarf": "scarves",
+      "hoodie": "hoodies",
+      "tshirt": "T-shirts",
+      "sticker": "stickers"
+    },
+    "and": "and"
+  },
+  "merchMsg": {
+    "ordered": {
+      "title": "Order placed",
+      "body": {
+        "v1": "{leader} has placed the order and paid at once, with the group's cash. Due in {days} days: {what}.",
+        "v2": "Three quotes, two phone calls, then {leader} sent the order off: {what}. The printer says {days} days, and has never been late so far."
+      }
+    },
+    "soldOut": {
+      "title": "Sold out",
+      "body": {
+        "v1": "After the match the last ones are still asking, but there is nothing left to give them. Sold out: {what}. Order again now and the goods arrive in {days} days.",
+        "v2": "The last ones went away empty-handed and did not take it well. All gone: {what}. It takes {days} days from the order to see any on the stall again."
+      }
+    },
+    "leftover": {
+      "title": "Boxes still full",
+      "body": {
+        "v1": "The season is over and this is not: {what}. It had cost the group €{cost}. From next season it is old stock: it goes for less, and to fewer people.",
+        "v2": "End-of-season count, box by box. Left over: {what}, €{cost} of production sitting there. With the new season the price will have to come down."
+      },
+      "bodyPoor": "End-of-season count, box by box. Left over: {what}, €{cost} of production sitting there. What was already left from the year before, {thrown} pieces between clothes and stickers, has gone in the skip.",
+      "bodyThrown": "Nothing of this year is left over. What was still there from the season before, though, nobody wanted even at a cut price: {what}. It has gone in the skip."
+    },
+    "collection": {
+      "title": "The envelope goes round",
+      "body": {
+        "v1": "The envelope went round the group and came back heavy: €{amount} in the cash. For a few months, though, nobody can be asked again.",
+        "v2": "Some ten, some five, some the coins in their pocket. It comes to €{amount}, already in the cash. Ask too often and you end up finding nobody."
+      },
+      "bodyPoor": {
+        "v1": "The envelope went round and came back light: €{amount}. Quite a few looked the other way. Better not to try again for a few months.",
+        "v2": "€{amount}, and more than one excuse. A group that doesn't hold together shows even in an envelope. Nobody can be asked again for a few months."
+      }
+    },
+    "party": {
+      "title": "The group's party",
+      "body": {
+        "v1": "Attendance: {guests}. Neither a triumph nor a disaster. €{amount} goes into the cash, and at midnight someone was still singing.",
+        "v2": "A quiet evening, maybe too quiet. Attendance: {guests}. €{amount} goes into the cash; the chairs at the back stayed empty."
+      },
+      "bodyGood": {
+        "v1": "Attendance: {guests}, and for a couple of hours you couldn't get in. €{amount} goes into the cash. The next day nobody has much of a voice left, and nobody complains.",
+        "v2": "Packed. {guests} in all, tables pushed together, chants until late. Once the people are gone the takings remain: €{amount} in the cash, and a group that looks each other in the eye a little more."
+      },
+      "bodyPoor": {
+        "v1": "Attendance: {guests}. The music was there, the people weren't. €{amount} in the cash, and too many sandwiches to take home.",
+        "v2": "You could have switched the lights off at eleven. {guests} in all, €{amount} taken, and those who were there spent the evening counting who wasn't."
+      }
+    },
+    "partyPlanned": {
+      "title": "There will be a party",
+      "body": {
+        "v1": "{leader} has set the group's party for {partyDay, day}. Place, drinks and music are already paid for: €{cost} from the cash. Now people have to turn up.",
+        "v2": "\"One evening with no matches, no meetings, nothing.\" {leader} has decided: party on {partyDay, day}, €{cost} paid in advance from the cash. If enough people come, it comes back."
+      }
+    }
+  },
+  "merchUi": {
+    "title": "The stall",
+    "hint": "Merchandise is paid for at once and arrives after {days} days. It sells at home matches: whoever already has a scarf won't buy another, and what is left at the end of the season is worth far less.",
+    "access": {
+      "leader": "It's your call: the group's cash pays.",
+      "seller": "You order with the group's cash, as long as the rent money stays aside.",
+      "none": "Whoever leads the group sees to it: once a month they look at what is missing."
+    },
+    "seller": "At the stall: {name}.",
+    "noSeller": "Nobody runs the merchandise: it sells a little less.",
+    "room": "Room for more boxes: {count}.",
+    "roomNone": "No room for more boxes.",
+    "matches": "Home matches still to play: {count}.",
+    "matchesNone": "No more sales this season: there are no home matches left.",
+    "stock": "In stock: {count}",
+    "old": "From last season: {count}, at {price} each",
+    "arriving": "On the way: {count}, due {date, day}",
+    "sold": "Sold: {count}",
+    "price": "{cost} for {batch} pieces, sold at {price} each",
+    "expected": "Expected sales: about {match} a match, {season} by the end of the season",
+    "order": "Order",
+    "fundTitle": "Collections and parties",
+    "fundHint": "They bring in money once in a while: ask too often and nobody answers any more.",
+    "collection": "Collection among the members",
+    "collectionLine": "It can bring in {from} to {to}. Members put their hands in their pockets, and morale drops a little.",
+    "collectionDo": "Collect",
+    "party": "The group's party",
+    "partyLine": "It costs {cost}, paid at once. Between {guestsFrom} and {guestsTo} people are expected: {from} to {to} in takings.",
+    "partyDo": "Organise",
+    "planned": "Planned for {date, day}. Between {guestsFrom} and {guestsTo} people are expected: {from} to {to} in takings.",
+    "rests": "Not before {date, day}.",
+    "notMine": {
+      "collection": "Up to whoever leads the group, or the treasurer.",
+      "party": "Up to whoever leads the group, or runs the clubhouse."
+    },
+    "arrivingParts": "On the way: {count}, the first on {date, day}",
+    "confirmParty": "Plan the party?",
+    "confirmPartyText": "{cost} leaves the cash at once and does not come back. Takings go from {from} to {to}, depending on how many people come."
   }
 }

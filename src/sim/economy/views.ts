@@ -1,5 +1,6 @@
 /**
- * View model of the economy screen (sez. 21, 26): the books of the group whose cash is in the top bar.
+ * View model of the economy screen (sez. 21, 26): the books of the group whose cash is in the top bar, and its
+ * merchandise (merchViews.ts).
  * Tables are in whole euros that always add up: along a row, down a column, and from one balance to
  * the next, so that the last one is the cash of today.
  */
@@ -12,6 +13,7 @@ import type { Group } from '@/sim/group/types';
 import { fundedGroup } from '@/sim/law/who';
 import { cashForecast } from './forecast';
 import { financeBreakdown } from './groupFinance';
+import { getMerchView, type MerchView } from './merchViews';
 import { CASH_KINDS, LEGAL_KINDS, sumOf, type CashKind, type LegalKind, type Lines } from './ledger';
 
 export interface BookRow<K extends string> {
@@ -63,6 +65,8 @@ export interface GroupBooks {
 export interface EconomyView {
   /** Null: he has no group whose books he can look at. */
   books: GroupBooks | null;
+  /** Merchandise, collections and parties of the same group. */
+  merch: MerchView | null;
 }
 
 interface Period<K extends string> {
@@ -174,5 +178,5 @@ function booksOf(world: World, data: GameData, group: Group): GroupBooks {
 
 export function getEconomy(world: World, data: GameData): EconomyView {
   const group = world.groups[protagonistGroupId(world) ?? ''];
-  return { books: group ? booksOf(world, data, group) : null };
+  return { books: group ? booksOf(world, data, group) : null, merch: group ? getMerchView(world, data, group) : null };
 }

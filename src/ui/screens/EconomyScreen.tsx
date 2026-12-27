@@ -8,6 +8,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { BookTable } from './economy/BookTable';
+import { MerchPanel } from './economy/MerchPanel';
 import { QueryView } from './football/common';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -15,8 +16,9 @@ import cstyles from './career/career.module.css';
 import estyles from './economy/economy.module.css';
 import mstyles from './media/media.module.css';
 
-const TABS = ['months', 'seasons', 'forecast', 'legal'] as const;
+const TABS = ['months', 'seasons', 'forecast', 'merch', 'legal'] as const;
 type Tab = (typeof TABS)[number];
+type BookTab = Exclude<Tab, 'merch'>;
 
 const monthNumber = (period: string): number => Number(period.slice(5, 7));
 
@@ -55,7 +57,7 @@ function Summary({ books }: { books: GroupBooks }) {
   );
 }
 
-function Book({ books, tab }: { books: GroupBooks; tab: Tab }) {
+function Book({ books, tab }: { books: GroupBooks; tab: BookTab }) {
   const { t } = useTranslation();
   const language = useLanguage();
   const book = books[tab];
@@ -106,7 +108,7 @@ function Book({ books, tab }: { books: GroupBooks; tab: Tab }) {
   );
 }
 
-/** Economy (sez. 21): months, seasons and forecast of the group cash, legal fund. */
+/** Economy (sez. 21): months, seasons and forecast of the group cash, merchandise, collections and parties, legal fund. */
 export function EconomyScreen() {
   const { t } = useTranslation();
   const snapshot = useGameStore((s) => s.snapshot);
@@ -128,7 +130,7 @@ export function EconomyScreen() {
         {books ? (
           <>
             <Summary books={books} />
-            <Book books={books} tab={tab} />
+            {tab !== 'merch' ? <Book books={books} tab={tab} /> : q.data?.merch && <MerchPanel merch={q.data.merch} />}
           </>
         ) : (
           <p className={styles.notice}>{t('economyUi.noGroup')}</p>

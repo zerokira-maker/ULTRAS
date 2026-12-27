@@ -20,6 +20,7 @@ import {
   steadyBalance,
   type Place,
 } from './hq';
+import { boxesAt } from '@/sim/economy/merch';
 import { unitsInHq } from './inventory';
 import type { Group } from './types';
 
@@ -54,6 +55,9 @@ export interface HqView {
   /** Owed rent at which the place is lost. */
   limit: number;
   used: number;
+  /** Boxes of merchandise among them, and those kept at the members' homes: they give way to the material. */
+  boxes: number;
+  boxesHome: number;
   capacity: number;
   /** He decides (leader), asks (manager) or watches (null). */
   access: 'leader' | 'manager' | null;
@@ -90,12 +94,15 @@ export function getHqView(world: World, data: GameData, group: Group): HqView {
       blockedKey: blocked && hqErrorKey(blocked),
     };
   };
+  const boxes = boxesAt(data, group);
   return {
     place: placeKey(today),
     rent: rentOf(data, today),
     owed: Math.round(group.hq?.owed ?? 0),
     limit: owedLimit(data, today),
-    used: unitsInHq(group),
+    used: unitsInHq(group) + boxes.hq,
+    boxes: boxes.hq,
+    boxesHome: boxes.home,
     capacity: capacityOf(data, today),
     access,
     places: PLACES.map(placeView),

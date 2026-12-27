@@ -8,12 +8,14 @@
  *
  * Create groups ONLY with createGroup() (sim/group/create.ts): it fills every field.
  * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
- * M8: headquarters (sim/group/hq.ts), wear of the equipment (sim/group/equipmentMoves.ts). Still to come (later phases): sections.
+ * M8: headquarters (sim/group/hq.ts), wear of the equipment (sim/group/equipmentMoves.ts), merchandise, collections
+ * and parties (sim/economy/merch.ts, fundraising.ts). Still to come (later phases): sections.
  */
 import type { LedgerMonth, LedgerSeason } from '@/sim/economy/ledger';
 import type { GameDate } from '@/core/date';
 import type { Equipment } from '@/data/schemas/equipmentBalance';
 import type { HqLevel } from '@/data/schemas/hqBalance';
+import type { Merch } from '@/data/schemas/merchBalance';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
 
@@ -55,6 +57,37 @@ export interface Item {
   quantity: number;
   /** 'hq' needs group.hq; without one everything is kept at members' homes (riskier on searches). */
   storage: ItemStorage;
+}
+
+/** Pieces on their way to the group, already paid. */
+export interface MerchOrder {
+  type: Merch;
+  pieces: number;
+  arrivesOn: GameDate;
+}
+
+/** Scarves, hoodies, T-shirts and stickers. Change them only through sim/economy/merchMoves.ts. */
+export interface MerchState {
+  /** Pieces of this season, and those left from the last one. */
+  stock: Record<Merch, number>;
+  old: Record<Merch, number>;
+  /** Sold this season. */
+  sold: Record<Merch, number>;
+  /** Share of those who would like one and have none, 0-1. */
+  appetite: Record<Merch, number>;
+  /** Sorted by date. */
+  orders: MerchOrder[];
+}
+
+/** Collections and parties. Change them only through sim/economy/fundraisingMoves.ts. */
+export interface Fundraising {
+  /** Last day of each. */
+  collectionOn: GameDate | null;
+  partyOn: GameDate | null;
+  /** Did few come to the last one? */
+  partyFlop: boolean;
+  /** The one to come, already paid. boost: share of the group that events add or take. */
+  party: { date: GameDate; boost: number } | null;
 }
 
 /** Who holds a pezza taken from its group. groupId null = aggregate group without id match. */
@@ -152,6 +185,8 @@ export interface Group {
   wear: Record<Equipment, number>;
   /** Last day the protagonist was told that his leader could not buy what is missing. */
   equipmentToldOn: GameDate | null;
+  merch: MerchState;
+  fundraising: Fundraising;
   historicBanner: HistoricBanner;
   capturedBanners: CapturedBanner[];
 }

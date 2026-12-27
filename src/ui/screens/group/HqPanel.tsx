@@ -73,6 +73,12 @@ export function HqPanel({ hq }: { hq: HqView }) {
             <dd data-testid="hq-store">{t('hqUi.used', { used: hq.used, capacity: hq.capacity })}</dd>
           </div>
         </dl>
+        {hq.boxes > 0 && (
+          <p className={styles.dim} data-testid="hq-boxes">
+            {t('hqUi.boxes', { count: hq.boxes })}
+          </p>
+        )}
+        {hq.boxesHome > 0 && <p className={styles.dim}>{t('hqUi.boxesHome', { count: hq.boxesHome })}</p>}
         {hq.owed > 0 && (
           <p className={styles.notice} data-testid="hq-owed">
             {t('hqUi.owed', { owed: euro(hq.owed), limit: euro(hq.limit) })}

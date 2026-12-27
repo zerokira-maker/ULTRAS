@@ -14,6 +14,8 @@ import { newId } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Ideology } from '@/data/schemas/people';
 import { addGroupToFanbase } from '@/sim/curva/create';
+import { newFundraising } from '@/sim/economy/fundraising';
+import { newMerch } from '@/sim/economy/merch';
 import { axisPosition } from '@/sim/ideology/math';
 import { startingInventory } from './inventory';
 import type { Group, GroupStats, Headquarters } from './types';
@@ -72,6 +74,8 @@ export function createGroup(world: World, data: GameData, init: NewGroupInit): G
     inventory: [],
     wear: { megaphone: 0, drum: 0, flag: 0 },
     equipmentToldOn: null,
+    merch: newMerch(data),
+    fundraising: newFundraising(),
     historicBanner: { state: 'held', holder: null, since: null },
     capturedBanners: [],
   };

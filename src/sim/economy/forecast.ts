@@ -6,7 +6,8 @@
  *   trips            every away match in the calendar, on its plan or, without one, on the default one
  *   choreographies   the ones already in a match plan
  *
- * Legal costs, events, worn out material (sim/group/equipment.ts) and what nobody has chosen yet cannot be known: the screen says so.
+ * Legal costs, events, worn out material (sim/group/equipment.ts), merchandise, collections and parties, and what
+ * nobody has chosen yet cannot be known: the screen says so.
  */
 import { month as monthOf, year as yearOf } from '@/core/date';
 import type { World } from '@/core/world';

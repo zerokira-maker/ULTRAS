@@ -98,6 +98,7 @@ export const LOT_SALTS = {
   partner: { person: 'partner.person' },
   weather: { rain: 'weather.rain', temp: 'weather.temp', wind: 'weather.wind', forecast: 'weather.forecast' },
   hq: { review: 'hq.review', proposal: 'hq.proposal' },
+  stall: { sale: 'stall.sale', collection: 'stall.collection', plan: 'stall.plan', party: 'stall.party' },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
 } as const;
 
