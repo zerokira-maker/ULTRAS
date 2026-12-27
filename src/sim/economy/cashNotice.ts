@@ -7,22 +7,24 @@ import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import type { InboxMessage } from '@/core/world';
 import { round1 } from '@/sim/football/math';
-import { protagonistTreasury } from '@/sim/group/queries';
+import { protagonistGroupId } from '@/sim/group/queries';
 import { getProtagonist } from '@/sim/members/people';
 
 /**
  * Runs `run` and, if it moved money, records the change on the last info message
- * it pushed, else on `fallback`, else on a new message.
+ * it pushed, else on `fallback`, else on a new message. The cash is the one of the group he is in afterwards,
+ * against itself: who is expelled, or whose group merges, does not see the difference between two cash boxes.
  */
 export function withCashNotice(ctx: SimContext, fallback: InboxMessage | null, run: () => void): void {
   const { world } = ctx;
   const p = getProtagonist(world);
-  const group = protagonistTreasury(world);
+  const cash = new Map(Object.values(world.groups).map((g) => [g.id, g.treasury]));
   const personal = p.personalMoney;
   const lastId = world.inbox.at(-1)?.id;
   run();
+  const group = world.groups[protagonistGroupId(world) ?? ''];
   const change = {
-    group: round1(protagonistTreasury(world) - group),
+    group: group ? round1(group.treasury - (cash.get(group.id) ?? group.treasury)) : 0,
     personal: round1(p.personalMoney - personal),
   };
   if (change.group === 0 && change.personal === 0) return;

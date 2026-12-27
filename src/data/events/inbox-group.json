@@ -63,6 +63,7 @@
       "cooldownDays": 60,
       "conditions": [
         { "type": "hq", "value": true },
+        { "type": "accounts", "own": false },
         {
           "type": "level",
           "min": 2

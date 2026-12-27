@@ -731,7 +731,7 @@ Le piccole correzioni fuori fase si fanno nella sessione normale (Sonnet), rispe
 | M5 | completata |
 | M6 | completata |
 | M7 | completata |
-| M8 | da iniziare |
+| M8 | completata |
 | M9a | da iniziare |
 | M9b | da iniziare |
 | M9c | da iniziare |
@@ -774,3 +774,6 @@ Da confermare con il proprietario quando si arriva alla fase relativa:
 6. **Revisione dei nomi alterati** di club e gruppi prima di qualunque pubblicazione: più un nome è riconoscibile, più aumenta il rischio legale.
 7. **Partner del protagonista:** deciso e fatto in M7, blocco 8 (scelta a inizio partita, oppure evento in gioco; rottura e matrimonio possibili). Restano da decidere i **figli**, rimandati.
 8. **Quartieri** (`/src/data/world/neighbourhoods.json`): nomi veri per le città grandi, voci generiche per le altre. I nomi sono stati scritti senza verifica su fonti: da rivedere prima di pubblicare.
+9. **Rispetto dei membri nel tempo** (trovato alla fine di M8): quello degli NPC non cresce da solo, e in 10 stagioni metà degli incarichi resta vuota. Proposta misurata in `HANDOFF.md`, 0.13, blocco 11: da decidere.
+10. **Cassa e crescita del nostro gruppo:** con un capo NPC la cassa sale da circa 2.500 a 16.000–23.000 € in 10 stagioni e le persone raddoppiano. Da bilanciare in M9c.
+11. **Compatibilità dei salvataggi:** durante lo sviluppo una partita vecchia viene rifiutata. Prima dell'uscita per tutti le migrazioni vanno rimesse (`HANDOFF.md`, 0.13).

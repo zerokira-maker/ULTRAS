@@ -330,6 +330,10 @@
               "delta": -30
             },
             {
+              "type": "legalFund",
+              "delta": 30
+            },
+            {
               "type": "stat",
               "key": "respect",
               "delta": 1
@@ -358,7 +362,7 @@
               "difficulty": 11,
               "success": [
                 {
-                  "type": "treasury",
+                  "type": "legalFund",
                   "delta": 120
                 },
                 {

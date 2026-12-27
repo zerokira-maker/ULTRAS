@@ -24,6 +24,7 @@ import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { isBarred } from '@/sim/economy/accounts';
 import { movePurse } from '@/sim/economy/purse';
 import { canPay, getProtagonist } from '@/sim/members/people';
 import { average } from '@/sim/members/growth';
@@ -101,6 +102,7 @@ export const APPLICATION_BLOCKERS = [
   'noVacancy',
   'slotsFull',
   'expelled',
+  'barred',
 ] as const;
 export type ApplicationBlocker = (typeof APPLICATION_BLOCKERS)[number];
 
@@ -129,6 +131,7 @@ export function applicationBlockers(world: World, data: GameData, roleId: string
   if (group && !hasVacancyFor(world, data, group, roleId)) out.push('noVacancy');
   if (group && world.flags[EXPELLED_FLAG_PREFIX + group.id] !== undefined && p.groupId === null)
     out.push('expelled');
+  if (group && roleId === ROLE.treasurer && isBarred(group, p.id)) out.push('barred');
   // sez. 9: one primary + one secondary role. A third specialization needs a resignation first.
   if (!def.base && p.roles.filter((r) => !roleDef(data, r).base).length >= 2) out.push('slotsFull');
   return out;

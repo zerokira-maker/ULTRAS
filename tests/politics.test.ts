@@ -117,6 +117,27 @@ describe('birth and end', () => {
     expect(about.some((x) => x.titleKey.startsWith('news.politics.end'))).toBe(true);
   });
 
+  it('trouble between the sectors only where there were away fans', () => {
+    let stadium = 0;
+    for (let seed = 1; seed <= 6; seed++) {
+      const ctx = testContext(dataWith((d) => {
+        Object.assign(d.balance, { politics: structuredClone(boiling.balance.politics) });
+        d.balance.politics.chance.max = 0;
+      }), seed, { followedClubId: US });
+      const { world } = ctx;
+      ctx.setDate('2026-09-01');
+      measure(ctx, 'riskTrips');
+      weeks(ctx, 200, () => {
+        const last = world.politics.facts.at(-1);
+        if (last?.kind !== 'stadium') return;
+        const match = [...allMatches(world)].find((l) => l.match.date === last.date && l.match.home === last.home && l.match.away === last.away)!.match;
+        expect(guestsOut(world, ctx.data, match), `${last.home}-${last.away}`).toBe(false);
+        stadium += 1;
+      });
+    }
+    expect(stadium).toBeGreaterThan(0);
+  });
+
   it('never more than two together or in a season, one ban at most, a pause in between, only in the season of matches', () => {
     const kinds = new Set<MeasureKind>();
     for (let seed = 1; seed <= 12; seed++) {

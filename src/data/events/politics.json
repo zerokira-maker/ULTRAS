@@ -57,7 +57,8 @@
         { "type": "level", "min": 1 },
         { "type": "matchday", "value": true, "home": false },
         { "type": "guests", "value": false },
-        { "type": "daspo", "value": false }
+        { "type": "daspo", "value": false },
+        { "type": "injured", "value": false }
       ],
       "actors": { "mate": { "pick": "contact" } },
       "choices": [
@@ -132,8 +133,9 @@
       "conditions": [
         { "type": "level", "min": 1 },
         { "type": "matchday", "value": false },
+        { "type": "daspo", "value": false },
         { "type": "hasNextMatch", "withinDays": 5 },
-        { "type": "measure", "kinds": ["zeroPyro"], "match": "next" },
+        { "type": "measure", "kinds": ["zeroPyro"], "started": true, "match": "next" },
         {
           "type": "any",
           "conditions": [

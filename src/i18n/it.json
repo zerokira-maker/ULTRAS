@@ -607,6 +607,7 @@
       "cannotResign": "Non puoi lasciare questo ruolo.",
       "noProposal": "Proposta non più valida.",
       "expelled": "Quel gruppo ti ha espulso.",
+      "barred": "In questo gruppo la cassa non te la affidano più.",
       "alreadyMember": "Sei già tesserato: non puoi cambiare gruppo.",
       "unknownGroup": "Gruppo non presente in curva.",
       "sameGroup": "Frequenti già questo gruppo.",
@@ -939,8 +940,8 @@
         "body": "Rientrati {opponent, dal}: {participants} presenze. Reputazione +{reputation}."
       },
       "missedBanned": {
-        "body": "Trasferta contro {opponent, il} vietata dalla questura: non sei partito.",
-        "refunded": "Trasferta contro {opponent, il} vietata dalla questura: non sei partito. Ti tornano i {refunded} € che avevi già pagato."
+        "body": "La trasferta contro {opponent, il} era vietata dalla questura: il settore ospiti è rimasto chiuso.",
+        "refunded": "La trasferta contro {opponent, il} era vietata dalla questura: il settore ospiti è rimasto chiuso. Ti tornano i {refunded} € che avevi già pagato."
       },
       "capped": {
         "title": "La cassa non copre tutto",
@@ -4869,8 +4870,8 @@
     "msg-treasury-note": {
       "title": "Nota di cassa",
       "body": {
-        "v1": "{keeper} manda a chi ha un ruolo di responsabilità la situazione di cassa del mese: conti in ordine, con le spese già impegnate per le prossime trasferte. «Chi deve chiedere soldi, lo faccia prima che finiscano.»",
-        "v2": "Il resoconto mensile di {keeper} è breve: la cassa regge, ma va divisa fra trasferte, materiale e sede. Non c'è da festeggiare, e nemmeno da temere."
+        "v1": "{keeper} manda a chi ha un ruolo di responsabilità la situazione di cassa del mese: le entrate, le uscite, le spese già impegnate per le prossime trasferte. «Chi deve chiedere soldi, lo faccia prima che finiscano.»",
+        "v2": "Il resoconto mensile di {keeper} è breve: quello che c'è va diviso fra trasferte, materiale e sede. «Per il resto, prima si chiede e poi si spende.»"
       }
     },
     "msg-new-members-list": {
@@ -4967,7 +4968,7 @@
     },
     "scarf-seller": {
       "title": "Sciarpe fuori dallo stadio",
-      "body": "Fuori dallo stadio una bancarella vende sciarpe del {group}.",
+      "body": "Fuori dallo stadio una bancarella vende sciarpe {club, del}.",
       "choice": {
         "buy": "Comprane una (15 €)",
         "skip": "Tira dritto"
@@ -9033,7 +9034,7 @@
     "hq-break-in": {
       "title": "La serratura è saltata",
       "body": {
-        "v1": "La porta della sede è accostata e la serratura è per terra. Dentro hanno rovesciato gli scaffali: mancano tre bandiere. La cassetta del bar, vuota, l'hanno lasciata lì. {warden} raccoglie i pezzi e non dice quello che pensa.",
+        "v1": "La porta della sede è accostata e la serratura è per terra. Dentro hanno rovesciato gli scaffali: mancano tre bandiere. Tutto il resto l'hanno lasciato lì. {warden} raccoglie i pezzi e non dice quello che pensa.",
         "v2": "{warden} chiama alle sette del mattino: nella notte sono entrati in sede. Non hanno toccato né il frigo né la radio. Hanno preso tre bandiere, e chi prende solo quello sapeva che cosa cercava."
       },
       "choice": {
@@ -9266,7 +9267,7 @@
       "title": "Una mail dalla società",
       "body": {
         "v1": "{slo} scrive a nome della società: lo stemma sulle vostre magliette somiglia troppo a quello ufficiale. Il tono è cortese, l'allegato lo ha scritto un avvocato. Chiedono di toglierle dalla vendita.",
-        "v2": "«Lo so che sono quattro magliette. Ma qualcuno in sede le ha viste, e adesso devo chiedertelo.» {slo} vuole che spariscano dal banchetto: per la società quel disegno è roba loro."
+        "v2": "«Lo so che sono quattro magliette. Ma qualcuno in società le ha viste, e adesso devo chiedertelo.» {slo} vuole che spariscano dal banchetto: per la società quel disegno è roba loro."
       },
       "choice": {
         "withdraw": "Le ritiri",
@@ -9336,11 +9337,11 @@
       "outcome": {
         "trustOk": {
           "title": "Parola mantenuta",
-          "body": "Alla partita dopo {mate} ti viene a cercare, con i soldi contati in mano. La felpa intanto l'hanno vista tutti: è la pubblicità che non avevate."
+          "body": "Un'ora dopo {mate} ti viene a cercare, con i soldi contati in mano. La felpa intanto l'hanno vista tutti: è la pubblicità che non avevate."
         },
         "trustBad": {
-          "title": "La prossima non arriva mai",
-          "body": "La prima volta una dimenticanza, la seconda la fila, la terza un'altra strada per non incrociarti. A {mate} la felpa sta ancora bene."
+          "title": "Una felpa in meno",
+          "body": "A fine serata di {mate} e della felpa non c'è più traccia. Sul quaderno la segni tra quelle perse."
         },
         "keep": {
           "title": "Con il nome sopra",
@@ -9518,7 +9519,7 @@
     "acc-found": {
       "title": "Mancano {stolen} € dalla cassa",
       "body": {
-        "v1": "Il controllo è finito e i conti no. Mancano {stolen} €, usciti un po' alla volta, sempre senza una ricevuta, sempre dalle mani di chi teneva la cassa. {thief} guarda il quaderno aperto sul tavolo e non dice che è un errore.",
+        "v1": "Il controllo è finito e i conti no. Mancano {stolen} €, usciti senza una ricevuta, dalle mani di chi teneva la cassa. {thief} guarda il quaderno aperto sul tavolo e non dice che è un errore.",
         "v2": "«Li avrei rimessi.» {thief} lo dice prima ancora che tu chieda qualcosa. Il conto è di {stolen} €. Fuori da questa stanza non lo sa ancora nessuno: che cosa succede adesso lo decidi tu."
       },
       "choice": {
@@ -9681,7 +9682,7 @@
         },
         "wait": {
           "title": "Pentole sul fuoco",
-          "body": "Ti lavi scaldando le pentole, e da una settimana diventano due. Poi un conoscente la rimette in moto alla meglio."
+          "body": "Ti lavi scaldando le pentole. Un conoscente ha promesso di rimetterla in moto alla meglio, appena trova un pomeriggio."
         }
       }
     },
@@ -9865,7 +9866,7 @@
     "gov-named-tickets": {
       "title": "Il nome sul biglietto",
       "body": {
-        "v1": "{mate} non ha fatto in tempo a comprare il biglietto, e adesso con il nome sopra non si passa più di mano. Tra poco si entra, e ti chiede il tuo documento: «Una volta sola, chi vuoi che guardi».",
+        "v1": "{mate} non ha fatto in tempo a comprare il biglietto, e adesso con il nome sopra non si passa più di mano. Si entra tra qualche ora, e ti chiede il tuo documento: «Una volta sola, chi vuoi che guardi».",
         "v2": "Con i biglietti nominali stamattina la coda al botteghino arriva alla strada. {mate} lavora fino all'ultimo e ti chiede se puoi fare qualcosa: prestare il tuo nome o fare la fila."
       },
       "choice": {
@@ -9896,7 +9897,7 @@
       "title": "Cosa dice il gruppo",
       "body": {
         "v1": "Sulla misura «{measure}» i giornali hanno chiesto un parere a tutti, tranne che alle curve. Nel gruppo {group} qualcuno vuole scrivere due righe. Decidi tu se e come.",
-        "v2": "Tutti parlano della misura «{measure}», in vigore o in arrivo. Il gruppo {group} non ha ancora detto niente, e il silenzio comincia a sembrare una risposta."
+        "v2": "La misura «{measure}» è ancora sulla bocca di tutti. Dal gruppo {group} ci si aspetta una parola, e anche il silenzio sarebbe una risposta."
       },
       "choice": {
         "firm": "Un comunicato duro contro la misura",
@@ -12625,7 +12626,7 @@
         "body": {
           "v1": "Il {score} chiude il cammino in {competition}. Ora resta il campionato.",
           "v2": "{opponent} elimina {club} e il percorso in coppa finisce qui. Resta la delusione per un'occasione sfumata.",
-          "v3": "Eliminati da {competition}: il campionato torna al centro dell'attenzione."
+          "v3": "Eliminazione in {competition}: il campionato torna al centro dell'attenzione."
         }
       },
       "cupThrough": {
@@ -13648,7 +13649,7 @@
           "v2": "Gruppo {group}, il buco in cassa che nessuno aveva raccontato"
         },
         "body": {
-          "v1": "Mancavano {amount} € dalla cassa del gruppo {group}, e per mesi la cosa era rimasta tra pochi. Ora in curva si chiedono spiegazioni.",
+          "v1": "Mancavano {amount} € dalla cassa del gruppo {group}, e finora la cosa era rimasta tra pochi. Ora in curva si chiedono spiegazioni.",
           "v2": "Un ammanco di {amount} €, scoperto e poi taciuto. Il gruppo {group} non commenta, ma nei messaggi tra tifosi non si parla d'altro."
         }
       }
@@ -13668,7 +13669,7 @@
         "stadium": {
           "title": {
             "v1": "Caos sugli spalti in {home}-{away}",
-            "v2": "Cede una recinzione in {home}-{away}"
+            "v2": "{home}-{away}, la sicurezza non ha retto"
           },
           "body": {
             "v1": "Cancelli forzati e oggetti lanciati tra i settori durante {home}-{away}. L'arbitro ha aspettato che tornasse la calma. Il rapporto degli ispettori è già partito.",
@@ -13677,8 +13678,8 @@
         },
         "pyro": {
           "title": {
-            "v1": "Petardi in {home}-{away}, uno steward ferito",
-            "v2": "Fumo su {home}-{away}, gioco fermo due volte"
+            "v1": "Pirotecnica, un altro caso in {home}-{away}",
+            "v2": "{home}-{away}, la pirotecnica fa discutere"
           },
           "body": {
             "v1": "Un petardo esploso vicino alla pista ha ferito uno steward durante {home}-{away}. Le condizioni non sono gravi. Il questore ha chiesto i filmati di tutto il settore.",
@@ -15554,7 +15555,7 @@
         "v2": "Una serata tranquilla, forse troppo. Presenze: {guests}. Alla cassa vanno {amount} €; le sedie in fondo sono rimaste vuote."
       },
       "bodyGood": {
-        "v1": "Presenze: {guests}, e per un paio d'ore non si è riusciti a entrare. In cassa vanno {amount} €. Il giorno dopo hanno tutti meno voce, e nessuno se ne lamenta.",
+        "v1": "Presenze: {guests}, e per un paio d'ore non si è riusciti a entrare. In cassa vanno {amount} €. Domani avranno tutti meno voce, e nessuno se ne lamenterà.",
         "v2": "Pieno. {guests} in tutto, tavoli attaccati, cori fino a tardi. Tolta la gente resta il conto: {amount} € in cassa e un gruppo che si guarda un po' più in faccia."
       },
       "bodyPoor": {
@@ -15631,7 +15632,7 @@
     "settled": {
       "title": "I soldi della cassa",
       "body": {
-        "v1": "{member} ha preso {amount} € dalla cassa del gruppo, un po' alla volta. Da stasera non è più dei nostri. I soldi non torneranno.",
+        "v1": "{member} ha preso {amount} € dalla cassa del gruppo. Da stasera non è più dei nostri. I soldi non torneranno.",
         "v2": "Una tessera strappata in due e {amount} € che nessuno rivedrà. {member} esce dal gruppo senza salutare."
       },
       "bodyRepay": {
@@ -15661,7 +15662,7 @@
       "title": "Ormai lo sanno tutti",
       "body": {
         "v1": "{member} aveva preso {amount} € dalla cassa, e {by} lo sapeva. È uscito tutto in una sera. Adesso il gruppo vuole sapere che cos'altro non è stato detto.",
-        "v2": "Una frase di troppo, e il silenzio di mesi non è servito a niente: {amount} € presi da {member}, con {by} al corrente. Chi li ha presi la cassa non la tocca più; la rabbia resta."
+        "v2": "Una frase di troppo, e il silenzio non è servito a niente: {amount} € presi da {member}, con {by} al corrente. Chi li ha presi la cassa non la tocca più; la rabbia resta."
       },
       "bodyMine": {
         "v1": "I {amount} € di {member} non sono più un segreto, e nemmeno il fatto che tu sapessi. In riunione nessuno urla. È peggio.",

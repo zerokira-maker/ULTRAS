@@ -10,6 +10,7 @@ import { exportSaveFile, importSaveFile } from '@/save/exportImport';
 import { createSaveFile } from '@/save/saveFile';
 import { isEligible, revokeRole } from '@/sim/career/appointments';
 import { MISCONDUCT_FLAG } from '@/sim/career/discipline';
+import { applicationBlockers } from '@/sim/career/promotion';
 import { assignRole } from '@/sim/career/roles';
 import { mergeGroups } from '@/sim/curva/lifecycle';
 import { followedGroups } from '@/sim/curva/queries';
@@ -460,6 +461,36 @@ describe('the protagonist as treasurer', () => {
     ctx.setDate(group.accounts.check!.dueOn);
     finishCheck(ctx, group);
     expect(decision(ctx, CAUGHT_EVENT)).toBeDefined();
+  });
+
+  it('found out once, he does not get the cash box back in that group', () => {
+    const s = mine(surely(1));
+    const p = getProtagonist(s.ctx.world);
+    steal(s.ctx, s.group, p, 100);
+    checked(s.ctx, s.group, groupLeaderId(s.group)!);
+    p.personalMoney = 400;
+    resolveDecision(s.ctx, decision(s.ctx, CAUGHT_EVENT)!.messageId, 'payBack');
+    expect(s.group.roles[ROLE.treasurer] ?? []).toEqual([]);
+    assignRole(s.ctx.world, quiet, p.id, 'merchandising', s.group.id);
+    p.status.respect = 80;
+    expect(applicationBlockers(s.ctx.world, quiet, ROLE.treasurer)).toEqual(['barred']);
+    expect(send(s.ctx, 'applyForRole', { roleId: ROLE.treasurer })).toMatchObject({ ok: false, errorKey: 'error.career.barred' });
+    s.group.accounts.barred = [];
+    expect(applicationBlockers(s.ctx.world, quiet, ROLE.treasurer)).toEqual([]);
+  });
+
+  it('expelled, he is not told of a change in the cash of the group he follows next', () => {
+    const s = mine(surely(1));
+    const p = getProtagonist(s.ctx.world);
+    const leader = groupLeaderId(s.group)!;
+    for (const g of others(s.ctx.world, s.group)) g.treasury = 1200;
+    steal(s.ctx, s.group, p, cfg.npc.small + 40);
+    setRelation(s.ctx.world, leader, p.id, cfg.npc.repay - 20);
+    checked(s.ctx, s.group, leader);
+    resolveDecision(s.ctx, decision(s.ctx, CAUGHT_EVENT)!.messageId, 'submit');
+    expect(p.groupId).toBeNull();
+    expect(told(s.ctx).at(-1)).toBe('settled.bodyOwn');
+    expect(s.ctx.world.inbox.filter((m) => m.money)).toEqual([]);
   });
 
   it('is believed less, the more he took', () => {

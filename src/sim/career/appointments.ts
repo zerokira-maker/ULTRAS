@@ -17,6 +17,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
 import { followedCurvaGroupIds } from '@/sim/curva/queries';
+import { isBarred } from '@/sim/economy/accounts';
 import type { Group } from '@/sim/group/types';
 import { getProtagonist } from '@/sim/members/people';
 import { groupMembers, memberInfluence, protagonistGroupId } from '@/sim/group/queries';
@@ -37,7 +38,8 @@ function outranks(data: GameData, roles: string[], roleId: string): boolean {
 export function isEligible(world: World, data: GameData, memberId: string, roleId: string): boolean {
   const m = world.members[memberId];
   if (!m || m.groupId === null || m.historic) return false;
-  if (roleId === ROLE.treasurer && world.groups[m.groupId]?.accounts.barred.includes(memberId)) return false;
+  const group = world.groups[m.groupId];
+  if (roleId === ROLE.treasurer && group && isBarred(group, memberId)) return false;
   const def = roleDef(data, roleId);
   if (outranks(data, m.roles, roleId) || holdsOrImplies(data, m, roleId)) return false;
   if (def.requires.anyRole.length > 0 && !def.requires.anyRole.some((r) => holdsOrImplies(data, m, r)))

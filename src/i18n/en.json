@@ -607,6 +607,7 @@
       "cannotResign": "You cannot give up this role.",
       "noProposal": "The proposal is no longer valid.",
       "expelled": "That group expelled you.",
+      "barred": "This group will not trust you with the cash box again.",
       "alreadyMember": "You are a card holder: you cannot switch group.",
       "unknownGroup": "This group is not in the curva.",
       "sameGroup": "You already frequent this group.",
@@ -786,7 +787,7 @@
     },
     "accounts": {
       "notMember": "You are not in the group.",
-      "role": "Whoever leads the group, or the vice, has the accounts checked.",
+      "role": "Whoever leads the group, or the deputy leader, has the accounts checked.",
       "own": "You keep the cash: somebody else has to check it.",
       "noTreasurer": "Nobody keeps the cash and no receipt is missing: there is nothing to check.",
       "checkOpen": "Somebody is already looking at the accounts.",
@@ -939,8 +940,8 @@
         "body": "Back from {opponent}: {participants} presences. Reputation +{reputation}."
       },
       "missedBanned": {
-        "body": "The trip to {opponent} was banned by the questura: you did not travel.",
-        "refunded": "The trip to {opponent} was banned by the questura: you did not travel. You get back the €{refunded} you had already paid."
+        "body": "The trip to {opponent} was banned by the questura: the away sector stayed closed.",
+        "refunded": "The trip to {opponent} was banned by the questura: the away sector stayed closed. You get back the €{refunded} you had already paid."
       },
       "capped": {
         "title": "The group cash does not cover it all",
@@ -4869,8 +4870,8 @@
     "msg-treasury-note": {
       "title": "Treasury note",
       "body": {
-        "v1": "{keeper} sends those in positions of responsibility the month's cash position: accounts in order, with expenses already committed for the coming trips. \"Whoever needs to ask for money, do so before it runs out.\"",
-        "v2": "{keeper}'s monthly statement is short: the till holds, but it has to be split between trips, material and the hub. No cause for celebration, nor for fear."
+        "v1": "{keeper} sends those in positions of responsibility the month's cash position: what came in, what went out, what is already committed for the coming trips. \"Whoever needs to ask for money, do so before it runs out.\"",
+        "v2": "{keeper}'s monthly statement is short: what there is has to be split between trips, material and the clubhouse. \"For anything else, ask first and spend later.\""
       }
     },
     "msg-new-members-list": {
@@ -4967,7 +4968,7 @@
     },
     "scarf-seller": {
       "title": "Scarves outside the stadium",
-      "body": "Outside the stadium a stall sells {group} scarves.",
+      "body": "Outside the stadium a stall sells {club} scarves.",
       "choice": {
         "buy": "Buy one (15 €)",
         "skip": "Walk on"
@@ -9033,7 +9034,7 @@
     "hq-break-in": {
       "title": "The lock has been forced",
       "body": {
-        "v1": "The door of the clubhouse is ajar and the lock is on the floor. Inside they have pulled down the shelves: three flags are missing. The cash box of the bar, empty, was left where it was. {warden} picks up the pieces and keeps quiet about who comes to mind.",
+        "v1": "The door of the clubhouse is ajar and the lock is on the floor. Inside they have pulled down the shelves: three flags are missing. Everything else was left where it was. {warden} picks up the pieces and keeps quiet about who comes to mind.",
         "v2": "{warden} calls at seven in the morning: someone got into the clubhouse during the night. They touched neither the fridge nor the radio. They took three flags, and whoever takes only that knew what to look for."
       },
       "choice": {
@@ -9336,11 +9337,11 @@
       "outcome": {
         "trustOk": {
           "title": "Word kept",
-          "body": "At the next match {mate} comes looking for you, the money already counted out. Meanwhile everybody has seen the hoodie: it's the advertising you never had."
+          "body": "An hour later {mate} comes looking for you, the money already counted out. Meanwhile everybody has seen the hoodie: it's the advertising you never had."
         },
         "trustBad": {
-          "title": "Next time never comes",
-          "body": "The first time it slipped the mind, the second there was a queue, the third {mate} took another street. The hoodie still fits."
+          "title": "One hoodie fewer",
+          "body": "By the end of the evening there is no trace of {mate}, or of the hoodie. In the book it goes down as lost."
         },
         "keep": {
           "title": "With a name on it",
@@ -9518,7 +9519,7 @@
     "acc-found": {
       "title": "€{stolen} missing from the cash",
       "body": {
-        "v1": "The check is over and the accounts don't add up. €{stolen} is missing: it went out a little at a time, always without a receipt, always from the hands of whoever kept the cash. {thief} looks at the book open on the table and doesn't call it a mistake.",
+        "v1": "The check is over and the accounts don't add up. €{stolen} is missing: it went out without a receipt, from the hands of whoever kept the cash. {thief} looks at the book open on the table and doesn't call it a mistake.",
         "v2": "\"I would have put it back.\" {thief} says so before you have asked anything. It comes to €{stolen}. Nobody outside this room knows yet: what happens now is up to you."
       },
       "choice": {
@@ -9681,15 +9682,15 @@
         },
         "wait": {
           "title": "Pans on the stove",
-          "body": "You wash with pans of heated water, and one week turns into two. Then someone you know gets it going again as best they can."
+          "body": "You wash with pans of heated water. Someone you know has promised to get it going again as best they can, as soon as they have a free afternoon."
         }
       }
     },
     "purse-empty-pockets": {
       "title": "Empty pockets",
       "body": {
-        "v1": "The match is a few days away and there is almost nothing in your wallet. {mate} notices when you do not order a drink: “I can lend you fifty, you give it back in a month.”",
-        "v2": "You count the coins twice and the sum does not change. {mate} sees you and speaks lower: “If you need fifty euros, just say so. In a month we are even.”"
+        "v1": "The match is a few days away and there is almost nothing in your wallet. {mate} notices when you do not order a drink: \"I can lend you fifty, you give it back in a month.\"",
+        "v2": "You count the coins twice and the sum does not change. {mate} sees you and speaks lower: \"If you need fifty euros, just say so. In a month we are even.\""
       },
       "choice": {
         "borrow": "Accept the loan",
@@ -9715,7 +9716,7 @@
       "title": "{mate}'s fifty euros",
       "body": {
         "v1": "A month has gone by. {mate} says nothing, but says hello and stands there a moment too long.",
-        "v2": "“Those fifty euros…” {mate} leaves the sentence hanging. The month is up."
+        "v2": "\"Those fifty euros…\" {mate} leaves the sentence hanging. The month is up."
       },
       "choice": {
         "repay": "Give the fifty euros back",
@@ -9724,7 +9725,7 @@
       "outcome": {
         "repay": {
           "title": "Even",
-          "body": "{mate} puts the notes away without counting them. “I knew there was nothing to worry about.”"
+          "body": "{mate} puts the notes away without counting them. \"I knew there was nothing to worry about.\""
         },
         "delay": {
           "title": "A poor showing",
@@ -9865,7 +9866,7 @@
     "gov-named-tickets": {
       "title": "The name on the ticket",
       "body": {
-        "v1": "{mate} did not manage to buy a ticket in time, and with a name on it tickets no longer change hands. The gates open soon, and you are asked for your identity document: \"Just this once, who is going to look.\"",
+        "v1": "{mate} did not manage to buy a ticket in time, and with a name on it tickets no longer change hands. The gates open in a few hours, and you are asked for your identity document: \"Just this once, who is going to look.\"",
         "v2": "With named tickets the queue at the box office reaches the road this morning. {mate} is working until the last minute and asks if you can do something: lend your name or stand in line."
       },
       "choice": {
@@ -9896,7 +9897,7 @@
       "title": "What the group says",
       "body": {
         "v1": "On the measure \"{measure}\" the papers have asked everyone for an opinion except the curvas. In {group} some want to write a few lines. You decide whether, and how.",
-        "v2": "Everyone is talking about the measure \"{measure}\", in force or on its way. {group} has not said anything yet, and silence is starting to look like an answer."
+        "v2": "The measure \"{measure}\" is still on everyone's lips. People expect a word from {group}, and silence would be an answer too."
       },
       "choice": {
         "firm": "A hard statement against the measure",
@@ -13648,7 +13649,7 @@
           "v2": "{group}, the hole in the cash nobody had mentioned"
         },
         "body": {
-          "v1": "€{amount} was missing from the cash of {group}, and for months only a few people knew. Now the curva is asking for explanations.",
+          "v1": "€{amount} was missing from the cash of {group}, and until now only a few people knew. Now the curva is asking for explanations.",
           "v2": "A shortfall of €{amount}, discovered and then hushed up. {group} has no comment, but the fans' chats talk of nothing else."
         }
       }
@@ -13668,7 +13669,7 @@
         "stadium": {
           "title": {
             "v1": "Chaos in the stands at {home}-{away}",
-            "v2": "A fence gives way at {home}-{away}"
+            "v2": "{home}-{away}: security did not hold"
           },
           "body": {
             "v1": "Gates forced open and objects thrown between sectors during {home}-{away}. The referee waited for things to calm down. The inspectors have already sent their report.",
@@ -13677,8 +13678,8 @@
         },
         "pyro": {
           "title": {
-            "v1": "Bangers at {home}-{away}, a steward injured",
-            "v2": "Smoke over {home}-{away}, play stopped twice"
+            "v1": "Pyro, another case at {home}-{away}",
+            "v2": "{home}-{away}: pyro under scrutiny"
           },
           "body": {
             "v1": "A banger that went off near the track injured a steward during {home}-{away}. The injuries are not serious. The questore has asked for footage of the whole sector.",
@@ -15554,7 +15555,7 @@
         "v2": "A quiet evening, maybe too quiet. Attendance: {guests}. €{amount} goes into the cash; the chairs at the back stayed empty."
       },
       "bodyGood": {
-        "v1": "Attendance: {guests}, and for a couple of hours you couldn't get in. €{amount} goes into the cash. The next day nobody has much of a voice left, and nobody complains.",
+        "v1": "Attendance: {guests}, and for a couple of hours you couldn't get in. €{amount} goes into the cash. Tomorrow nobody will have much of a voice left, and nobody will complain.",
         "v2": "Packed. {guests} in all, tables pushed together, chants until late. Once the people are gone the takings remain: €{amount} in the cash, and a group that looks each other in the eye a little more."
       },
       "bodyPoor": {
@@ -15631,7 +15632,7 @@
     "settled": {
       "title": "The group's money",
       "body": {
-        "v1": "{member} took €{amount} from the group's cash, a little at a time. As of tonight, no longer one of us. The money won't come back.",
+        "v1": "{member} took €{amount} from the group's cash. As of tonight, no longer one of us. The money won't come back.",
         "v2": "A membership card torn in two and €{amount} nobody will see again. {member} leaves the group without a goodbye."
       },
       "bodyRepay": {
@@ -15661,7 +15662,7 @@
       "title": "Everybody knows by now",
       "body": {
         "v1": "{member} had taken €{amount} from the cash, and {by} knew. It all came out in one evening. Now the group wants to know what else hasn't been said.",
-        "v2": "One sentence too many, and months of silence were for nothing: €{amount} taken by {member}, with {by} in the know. Whoever took it won't touch the cash box again; the anger stays."
+        "v2": "One sentence too many, and the silence was for nothing: €{amount} taken by {member}, with {by} in the know. Whoever took it won't touch the cash box again; the anger stays."
       },
       "bodyMine": {
         "v1": "{member}'s €{amount} is no longer a secret, and neither is the fact that you knew. Nobody shouts at the meeting. It's worse.",
@@ -15693,7 +15694,7 @@
     "checkDo": "Check",
     "checkHint": "A check costs a little cohesion, and whoever keeps the cash will not like it. If something is missing it may come out, or it may not.",
     "checkOpen": "The accounts are being checked: the answer comes on {date, day}.",
-    "notMine": "Whoever leads the group, or the vice, has the accounts checked.",
+    "notMine": "Whoever leads the group, or the deputy leader, has the accounts checked.",
     "ownTitle": "The cash in your hands",
     "ownHint": "What you take ends up among the expenses without a receipt. Each time there is a little more talk, and a check can find you out: you risk the cash box, your respect and your membership.",
     "taken": "You have taken from the cash: {amount}.",

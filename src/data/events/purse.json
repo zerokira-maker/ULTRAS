@@ -204,6 +204,7 @@
       "conditions": [
         { "type": "level", "min": 1 },
         { "type": "hq", "value": true },
+        { "type": "accounts", "own": false },
         { "type": "stat", "key": "treasury", "max": 400 },
         { "type": "stat", "key": "personalMoney", "min": 20 }
       ],

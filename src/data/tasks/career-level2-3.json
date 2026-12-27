@@ -119,7 +119,9 @@
           "type": "hasNextMatch",
           "withinDays": 11,
           "home": true
-        }
+        },
+        { "type": "merch", "canOrder": "scarf" },
+        { "type": "not", "condition": { "type": "merch", "item": "scarf", "min": 10 } }
       ],
       "approaches": [
         {

@@ -541,7 +541,7 @@
         },
         {
           "id": "night",
-          "requires": [{ "type": "hq", "value": true }],
+          "requires": [{ "type": "hq", "value": true, "levels": ["small", "full"] }],
           "riskHint": "medium",
           "effects": [
             {
@@ -1281,7 +1281,7 @@
       "repeatable": true,
       "cooldownDays": 150,
       "conditions": [
-        { "type": "hq", "value": true },
+        { "type": "hq", "value": true, "levels": ["small", "full"] },
         {
           "type": "level",
           "min": 1

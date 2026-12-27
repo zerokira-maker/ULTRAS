@@ -19,6 +19,7 @@ import { allMatches } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { pushNews } from '@/sim/media/news';
 import { getRivalry } from '@/sim/rivals/relations';
+import { guestsOut } from './measures';
 import { whereParam } from './texts';
 import type { Cause, Fact, Measure } from './types';
 
@@ -55,8 +56,10 @@ function factElsewhere(ctx: SimContext, since: string): void {
   const played = [...allMatches(world)]
     .map((l) => l.match)
     .filter((m) => m.result && m.date >= since && m.date < world.date && m.home !== world.followedClubId && m.away !== world.followedClubId);
-  const match = weighted(played, (m) => cfg.facts.pairs[getRivalry(world, data, m.home, m.away).type], draw(world, 'factMatch'));
   const kind = weighted(FACT_KINDS, (k) => cfg.facts.kinds[k].weight, draw(world, 'factKind'));
+  // Trouble between the sectors needs somebody in the away one; people also meet far from the stadium.
+  const possible = kind === 'stadium' ? played.filter((m) => !guestsOut(world, data, m)) : played;
+  const match = weighted(possible, (m) => cfg.facts.pairs[getRivalry(world, data, m.home, m.away).type], draw(world, 'factMatch'));
   if (!match || !kind) return;
   remember(world, data, { kind, date: match.date, home: match.home, away: match.away }, cfg.facts.kinds[kind].tension);
   pushNews(ctx, {
