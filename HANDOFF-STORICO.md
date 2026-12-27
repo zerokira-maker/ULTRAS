@@ -569,6 +569,53 @@ Letto nel codice il 2026-12-26, a M7 chiusa. Serve a scrivere il piano, non lo s
 
 **Strumenti nuovi** (`prove.local/strumenti/`): `verifica-v12.measure.ts` (apre, gioca 200 giorni con i conti controllati ogni giorno, risalva; `PART=1/3`; controlla anche che i vecchi siano rifiutati; sostituisce `verifica8`), `converti-v12.measure.ts` (una volta sola, con `SRC=…/prove.local/dopo-m8b3/src`), `salvataggio-m8b4.measure.ts`, `comportamento.measure.ts` (stessa carriera prima e dopo), `schermate-economia.cjs`. Il codice «prima» è in `prove.local/dopo-m8b3`.
 
+#### Blocco 5 — sede (2026-12-26, committato in `28cb94e`)
+- **Schermata «Sede e inventario»** (voce di menu «Sede», prima «Inventario»; in inglese «Clubhouse»; anche da «Gruppo»): posto di oggi, affitto, magazzino, arretrati; sotto, i quattro posti (sede completa, locale piccolo, garage, nessuna) con quello che danno, quanto costano e il saldo medio che lascerebbero.
+- **Chi decide:** il capo prende, cambia o lascia; il responsabile sede propone e il capo risponde subito (la schermata dice se il sì è probabile, incerto o difficile). Dopo un no, 45 giorni senza insistere. Per gli altri gruppi, e per il nostro se il capo è un altro, il capo ci pensa una volta al mese con le stesse regole; se il responsabile sede è il protagonista, il capo non sale da solo (aspetta la proposta), ma può scendere.
+- **Affitto:** a fine mese si chiedono affitto e arretrati; quello che manca resta in `Group.hq.owed`. Quando il debito arriva a 2 affitti il posto è perso, il debito si cancella, il materiale va nelle case, e calano rispetto, coesione e morale. Chi prende un posto paga 3 mesi in anticipo, che non tornano indietro (voce «Affitto»).
+- **Cosa dà:** capienza (quello che non ci sta va a casa, prima il materiale lecito); laboratorio (meno giorni per le coreografie, anche per gli altri gruppi: la coreografia deve essere pronta dalla partita in casa precedente); sala riunioni (coesione).
+- **Dove:** `src/sim/group/hq.ts` (regole, sola lettura), `hqMoves.ts` (l’unico che cambia posto), `hqSystem.ts`, `hqCommands.ts` (`setHq`), `hqEvents.ts`, `hqMessages.ts`, `hqViews.ts`; `src/ui/screens/group/HqPanel.tsx`; numeri in `balance/hq.json`, spiegati in `schemas/hqBalance.ts`.
+- **Eventi:** 8 in `src/data/events/hq-life.json`. Nel motore ci sono la condizione `hq` (ha una sede, livello, arretrati, cambiata da poco, offerta), l’effetto `hqMove` e `storage` per condizioni ed effetti sul materiale. Un’offerta aperta si ritira se la sede cambia in un altro modo.
+- **Testi che parlano della sede:** ora che si può perdere, un evento o un compito ambientato lì vuole la condizione `{ "type": "hq", "value": true }` (o `requires` sulla scelta). Aggiunta a una sessantina di testi esistenti; circa 45 altri riscritti senza nominarla.
+- **Materiale scelto per la partita** (`plan.carried`): segue i pezzi quando passano da sede a casa o viceversa (`followStock` in `support/carried.ts`). Prima, anche spostandoli a mano, la scelta andava persa e non si poteva più cambiare.
+- **Formato 13**, senza migrazione: `Group.hq.owed`, `hqChangedOn`, `hqRefusedOn`, `cohesionTerms.meetingRoom`.
+
+**Numeri nuovi** (`balance/hq.json`; nessun numero vecchio cambiato):
+
+| Cosa | Valori |
+|---|---|
+| Capienza garage / locale piccolo / sede completa | 20 / 50 / 150 pezzi |
+| Giorni in meno per le coreografie | 10% / 20% / 35% |
+| Coesione dalla sala riunioni | 0 / +2 / +5 |
+| Anticipo; debito che fa perdere il posto | 3 mesi; 2 affitti |
+| Se si perde | rispetto −3, coesione −5, morale −4, rispetto del capo −4 |
+| Capo non giocante che sale | 10% al mese, se avanza almeno un affitto al mese, restano 6 affitti in cassa dopo l’anticipo e sono passati 120 giorni dall’ultimo cambio |
+| Capo non giocante che scende | saldo negativo e meno di 3 affitti in cassa, o arretrati |
+
+**Cassa prima e dopo** (12 club, semi 901–912, 4 stagioni; 10% / mediana / 90%):
+
+| | Prima | Dopo |
+|---|---|---|
+| Il nostro gruppo | 1.282 / 2.982 / 5.342 € | 1.204 / 2.707 / 5.322 € |
+| Gli altri | 470 / 1.225 / 1.933 € | 496 / 1.171 / 1.879 € |
+| Affitti non pagati per intero | 0 | 0 |
+
+Alla fine i gruppi senza sede passano da 12 a 1 su 41 circa, per lo più in garage; coesione da 68 a 72 (nostro), ferma a 69 (altri). In queste partite il protagonista non ha un ruolo: gli 8 eventi, che riguardano il suo gruppo, qui non pesano. Due tentativi scartati perché tutti salivano troppo in fretta (30% al mese, e 10% con mezzo affitto di avanzo).
+
+**Revisione (`ultras-reviewer`):** nessun bloccante, 6 importanti e 10 minori, tutti corretti tranne le parole inglesi (sotto).
+
+**Limiti noti:**
+- **Con questi soldi nessuno perde la sede da solo:** in 48 stagioni simulate zero sfratti. Lo sfratto e gli eventi sugli arretrati escono solo se il capo svuota la cassa; provati con i test, **mai visti nell’interfaccia**. Peseranno di più con il blocco 8 (tesoriere).
+- Un capo senza sede non riceve proposte: la prende dalla schermata.
+- In inglese la sede è «clubhouse» nei testi nuovi e nella schermata, ma un centinaio di testi vecchi dice «hub».
+- `news.*` generiche («In sede i gruppi guardano già…») restano: non parlano di un gruppo preciso.
+
+**Salvataggi di prova:** i 5 `m8-blocco1…4` convertiti al formato 13 con lo stesso nome; gli originali v12 in `prove.local/formato-vecchio/v12/`. Quelli in `archivio/` non si aprono più. Nuovo: `m8-blocco5-sede` (Genuense, Brigata Lanterna, protagonista capo; 11 agosto 2028: il responsabile sede ha appena proposto la sede completa, 4.508 € in cassa).
+
+**Verifiche del blocco 5:** typecheck e lint puliti; `test:fast` 967 test (85 file), 2 rossi per due testi con il giorno della settimana, corretti e rifatti solo i test dei testi; lenti `economy`, `economyBooks`, `m3Curva`, `standing`, `stadiumEvents`, `choiceDates`, `trips` 152/152; Playwright `smoke`, `economy`, `headquarters` 11/11; 6 salvataggi su 6 giocano 120 giorni con capienza e debito controllati ogni giorno e si risalvano identici, i 5 vecchi sono rifiutati. Visti nell’interfaccia in italiano e inglese: offerta, schermata, conferma, cambio, messaggio, notizia, «Gruppo», voce in Economia.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `sede.sh <TAG> [STAGIONI]` e `riassunto-sede.cjs` (cassa, posti, cambi), `converti-v13.measure.ts` (una volta sola), `verifica-v13.measure.ts` (`PART=1/3`, sostituisce `verifica-v12`), `salvataggio-m8b5.measure.ts`, `guarda-sede.measure.ts` (posto e cassa di ogni salvataggio), `schermate-sede.cjs`. Il codice prima del blocco 5 è in `prove.local/dopo-m8b4`, quello dopo in `prove.local/dopo-m8b5`.
+
 ---
 
 ## 1. Commit fino a M7
