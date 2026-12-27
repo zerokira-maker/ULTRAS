@@ -52,6 +52,14 @@ export const chronicleBalanceSchema = z.object({
     /** Extra weight of whistles/silence when the followed club is behind. */
     losingBoost: z.number().min(0),
   }),
+  /**
+   * How often a woodwork is a post, the crossbar or the angle where they meet (relative weights), in open
+   * play and from the spot. Chosen before the phrase, so text, pitch and sound tell the same thing.
+   */
+  woodwork: z.object({
+    open: z.object({ post: z.number().min(0), bar: z.number().min(0), angle: z.number().min(0) }),
+    penalty: z.object({ post: z.number().min(0), bar: z.number().min(0) }),
+  }),
   /** Rules of the match-result news choice. */
   news: z.object({
     bigMargin: z.number().int().min(2),

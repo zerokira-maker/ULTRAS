@@ -501,11 +501,36 @@
       "large": "Large",
       "xlarge": "Extra large"
     },
-    "matchSpeed": "Match speed",
+    "motion": "Animations",
+    "motionOption": {
+      "system": "Same as system",
+      "reduced": "Reduced",
+      "full": "Full"
+    },
+    "match": "Match day",
+    "matchView": "How to follow it",
+    "matchViewOption": {
+      "pitch": "Pitch and commentary",
+      "text": "Commentary only"
+    },
+    "matchSpeed": "Starting match speed",
     "matchSpeedOption": {
-      "slow": "Slow",
-      "normal": "Normal",
-      "fast": "Fast"
+      "1": "1×",
+      "2": "2×",
+      "4": "4×"
+    },
+    "quality": "Pitch quality",
+    "qualityOption": {
+      "auto": "Automatic",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "effects": "Effects and shakes",
+    "effectsOption": {
+      "full": "Full",
+      "reduced": "Reduced",
+      "none": "None"
     },
     "interrupts": "Continue stops for",
     "autosaveLabel": "Autosave",
@@ -10078,9 +10103,10 @@
       "1": "1×",
       "2": "2×",
       "4": "4×",
+      "chances": "Chances",
       "instant": "Instant"
     },
-    "simulateRest": "Simulate to the end",
+    "simulateRest": "Simulate the rest",
     "minute": "{minute}'",
     "aet": "after extra time",
     "pens": "penalties {home}-{away}",
@@ -10110,6 +10136,22 @@
       "stats": "Statistics"
     },
     "pitchLabel": "Pitch: {right} attack to the right, {left} to the left",
+    "sign": {
+      "goal": "Goal",
+      "post": "Off the post",
+      "bar": "Off the bar",
+      "angle": "Post and bar",
+      "save": "Saved",
+      "block": "Blocked",
+      "miss": "Off target",
+      "foul": "Foul",
+      "offside": "Offside",
+      "corner": "Corner",
+      "penalty": "Penalty",
+      "yellow": "Yellow card",
+      "secondYellow": "Second yellow: sent off",
+      "red": "Sent off"
+    },
     "goalsTitle": "Scorers",
     "noGoals": "No goals.",
     "cardsTitle": "Cards",
@@ -10952,7 +10994,7 @@
           "v4": "{footballer}'s effort is gathered by the keeper on the ground.",
           "v5": "The opposing keeper denies {footballer} with a reflex save.",
           "v6": "{footballer} curls the shot, the keeper gets there with his fingertips.",
-          "v7": "An angled shot from {footballer}, the keeper stretches and turns it behind."
+          "v7": "An angled shot from {footballer}, the keeper stretches and pushes it away."
         },
         "rival": {
           "v1": "{footballer} shoots from the edge of the box, the keeper parries at the second attempt.",
@@ -10965,17 +11007,53 @@
         }
       },
       "woodwork": {
-        "own": {
-          "v1": "{footballer} hits the post, the ball goes out by a whisker.",
-          "v2": "{footballer} hits the bar! The stadium holds its breath.",
-          "v3": "{footballer} hits the post squarely, desperately unlucky.",
-          "v4": "The woodwork saves the opposition from {footballer}'s shot."
+        "post": {
+          "own": {
+            "v1": "{footballer} hits the post, the ball goes out by a whisker.",
+            "v2": "{footballer} hits the post squarely, desperately unlucky.",
+            "v3": "A low shot from {footballer} beats the keeper but not the post. The defence clears.",
+            "v4": "{footballer} aims for the near post and hits it full on: the ball comes back into play.",
+            "v5": "The shot from {footballer} clips the foot of the post and slides behind.",
+            "v6": "{footballer} shoots across goal, off the inside of the post. The ball runs along the line and stays out."
+          },
+          "rival": {
+            "v1": "{footballer} hits the post: a scare for {club}.",
+            "v2": "{footballer} hits the post, and the curva breathes again.",
+            "v3": "{footballer} shoots across goal and hits the outside of the post. The ball goes behind.",
+            "v4": "Our keeper is rooted to the spot as {footballer} shoots: the post does the job for him.",
+            "v5": "A crisp shot from {footballer}, against the post. The ball comes back into the box and the defence clears.",
+            "v6": "{footballer} finds room to shoot, and the post says no. {club} get away with it."
+          }
         },
-        "rival": {
-          "v1": "{footballer} hits the post: a scare for {club}.",
-          "v2": "{footballer} hits the bar, the ball comes back into play.",
-          "v3": "{footballer} hits the post, and the curva breathes again.",
-          "v4": "The woodwork saves us from {footballer}'s shot."
+        "bar": {
+          "own": {
+            "v1": "{footballer} hits the bar! The stadium holds its breath.",
+            "v2": "{footballer} strikes it hard from close in: the bar, and the defence heads clear.",
+            "v3": "The shot from {footballer} brushes the top of the bar and goes behind.",
+            "v4": "The keeper is beaten, but the ball from {footballer} dips too late and hits the bar.",
+            "v5": "The bar shakes from the shot by {footballer}. The ball drops in the box and is cleared."
+          },
+          "rival": {
+            "v1": "{footballer} hits the bar, the ball comes back into play.",
+            "v2": "{footballer} hits it with power, straight onto the bar. In the curva, some had already turned away.",
+            "v3": "The shot from {footballer} rises, touches the bar and goes behind.",
+            "v4": "Our keeper is off his line and {footballer} lifts it over him: the bar saves him.",
+            "v5": "{footballer} hits the bar full on. The ball bounces out to the edge of the box and our lads clear."
+          }
+        },
+        "angle": {
+          "own": {
+            "v1": "{footballer} hits the angle of post and bar. The keeper was never going to reach it.",
+            "v2": "{footballer} goes for the top corner and finds the angle of post and bar: the ball flies behind.",
+            "v3": "The shot from {footballer} crashes where post meets bar. A shout from the stands, cut off halfway.",
+            "v4": "The angle of post and bar turns away the ball from {footballer}, and the defence hoofs it clear."
+          },
+          "rival": {
+            "v1": "{footballer} hits the angle of post and bar. Our keeper can only watch it.",
+            "v2": "{footballer} shoots for the top corner: the ball clips the angle of post and bar and runs behind.",
+            "v3": "The ball from {footballer} smacks where post meets bar. The curva goes silent, then the drum starts again.",
+            "v4": "A superb shot from {footballer}, kept out by the angle of post and bar. The {club} defence scrambles it clear."
+          }
         }
       },
       "penalty": {
@@ -11004,15 +11082,31 @@
           }
         },
         "woodwork": {
-          "own": {
-            "v1": "{footballer} hits the post with the penalty.",
-            "v2": "The bar denies {footballer} from the spot, and he cannot believe it.",
-            "v3": "The woodwork stops {footballer}'s penalty."
+          "post": {
+            "own": {
+              "v1": "{footballer} hits the post with the penalty.",
+              "v2": "Keeper one way, ball the other: the penalty from {footballer} comes to nothing against the post.",
+              "v3": "{footballer} places the penalty too wide: the outside of the post, and the ball goes behind.",
+              "v4": "{footballer} hits the post from the spot. The defence gets there first and clears."
+            },
+            "rival": {
+              "v1": "{footballer} hits the post from the spot.",
+              "v2": "The post turns away {footballer}'s penalty.",
+              "v3": "{footballer} takes the penalty and hits the post. The curva celebrates as if it had made the save.",
+              "v4": "Our keeper goes the wrong way, but {footballer} clips the outside of the post and the penalty goes behind."
+            }
           },
-          "rival": {
-            "v1": "{footballer} hits the post from the spot.",
-            "v2": "{footballer}'s penalty hits the bar: we got away with it.",
-            "v3": "The post turns away {footballer}'s penalty."
+          "bar": {
+            "own": {
+              "v1": "The bar denies {footballer} from the spot, and he cannot believe it.",
+              "v2": "{footballer} goes for power from the spot: the penalty crashes against the bar.",
+              "v3": "The penalty from {footballer} is too high: the ball touches the bar and goes behind."
+            },
+            "rival": {
+              "v1": "{footballer}'s penalty hits the bar: we got away with it.",
+              "v2": "{footballer} goes high down the middle and the penalty hits the bar. Our lads clear.",
+              "v3": "The penalty from {footballer} skims the bar and flies behind. In the curva, people are hugging."
+            }
           }
         }
       }
@@ -11153,7 +11247,7 @@
         "v8": "A tight one-two on the edge of the box, but the shot never comes.",
         "v9": "{club} gain ground with a long passing move in the final third.",
         "v10": "A break in midfield and a run up the pitch, the defence is exposed for a moment.",
-        "v11": "A shot from the edge of the box sails high over the bar."
+        "v11": "The play is switched to the opposite flank, the defence shifts across in time."
       },
       "rival": {
         "v1": "{opponent} accelerate down the flank while {club} get into shape.",
@@ -11166,27 +11260,27 @@
         "v8": "The keeper comes out well and beats the opposing striker to it.",
         "v9": "{opponent} build with patience and look for the cross from the byline.",
         "v10": "A ball over the top of the defensive line, our keeper rushes out and clears.",
-        "v11": "A shot from {opponent} on the edge of the box, turned behind by our defender."
+        "v11": "{opponent} carry the ball to the edge of the box, find the way closed and turn back."
       }
     },
     "keyPass": {
       "own": {
         "v1": "A through ball from {footballer} opens up the defence.",
-        "v2": "{footballer} plays a perfect ball, but nobody gets onto it.",
+        "v2": "{footballer} plays a perfect ball into the box: a team-mate is free.",
         "v3": "A vertical pass from {footballer} puts the opposition in trouble.",
         "v4": "{footballer} lights up the move with a deep touch.",
-        "v5": "A precise cross from {footballer}, the header just brushes the net.",
+        "v5": "A precise cross from {footballer}, and someone in the middle of the box gets to it.",
         "v6": "{footballer} opens the play with a precise ball out to the wing.",
         "v7": "A first-time touch from {footballer}, the team break at speed."
       },
       "rival": {
         "v1": "A through ball from {footballer}, a scare for {club}.",
-        "v2": "{footballer} finds the striker, and the defence survives at the last moment.",
+        "v2": "{footballer} finds the striker, the defence is late.",
         "v3": "A long ball from {footballer} cuts our line in two.",
         "v4": "{footballer} conjures a pass that puts a team-mate clear.",
-        "v5": "A flat cross from {footballer}, intercepted by the keeper.",
-        "v6": "{footballer} finds a team-mate between the lines, {club} recover position.",
-        "v7": "A ball in behind from {footballer}, our defence reads it well and steps in."
+        "v5": "A flat cross from {footballer}, the keeper stays on his line.",
+        "v6": "{footballer} finds a team-mate between the lines, none of ours steps out to close him down.",
+        "v7": "A ball in behind from {footballer}, our defence is caught out."
       }
     },
     "corner": {
@@ -11603,10 +11697,25 @@
           }
         },
         "woodwork": {
-          "rival": {
-            "v1": "{footballer} hits the post. The knock carries to the last row of the main stand.",
-            "v2": "{footballer} hits the bar, and our keeper yells at the defence to push out.",
-            "v3": "The woodwork stops {footballer}. In the away sector they already had their arms up."
+          "post": {
+            "rival": {
+              "v1": "{footballer} hits the post. The knock carries to the last row of the main stand.",
+              "v2": "The post stops {footballer}. In the away end they already had their arms up.",
+              "v3": "{footballer} hits the post, and the ball goes behind. You can hear our keeper asking who was marking him."
+            }
+          },
+          "bar": {
+            "rival": {
+              "v1": "{footballer} hits the bar, and our keeper yells at the defence to push out.",
+              "v2": "{footballer} hits the bar. The away end had already started to celebrate, and it is all you can hear.",
+              "v3": "The shot from {footballer} touches the bar and goes behind. A sigh from the main stand, then a little applause."
+            }
+          },
+          "angle": {
+            "rival": {
+              "v1": "{footballer} hits the angle of post and bar. It rings in the silence, and the bench shouts to clear it.",
+              "v2": "The ball from {footballer} clips the angle of post and bar and lands among the empty steps behind the goal."
+            }
           }
         },
         "penalty": {

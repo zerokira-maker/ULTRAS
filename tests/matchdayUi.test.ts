@@ -10,6 +10,8 @@ const line = (seq: number): ChronicleLine => ({
   seq,
   sub: 0,
   key: 'k',
+  family: 'k',
+  variant: 0,
   params: {},
   weight: 1,
   kind: 'event',

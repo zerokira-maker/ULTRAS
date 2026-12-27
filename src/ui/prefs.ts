@@ -1,15 +1,27 @@
 /**
- * UI-only preferences (not part of the save): language, text size, match speed.
- * Persisted in localStorage. `matchSpeed` is stored now and used by the match
- * view in M4a.
+ * UI-only preferences (not part of the save): language, text size, and how the match is shown
+ * (starting speed, quality, effects, animations, pitch or text). Persisted in localStorage.
  */
 import { createStore, useStore } from 'zustand';
 import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from '@/i18n';
 
 export const TEXT_SCALES = ['normal', 'large', 'xlarge'] as const;
 export type TextScale = (typeof TEXT_SCALES)[number];
-export const MATCH_SPEEDS = ['slow', 'normal', 'fast'] as const;
+/** Speed a match starts at. */
+export const MATCH_SPEEDS = ['1', '2', '4'] as const;
 export type MatchSpeed = (typeof MATCH_SPEEDS)[number];
+/** Quality of the 2D pitch: automatic = lowered by itself when frames are lost. */
+export const QUALITIES = ['auto', 'high', 'medium', 'low'] as const;
+export type QualityPref = (typeof QUALITIES)[number];
+/** Flash, shake and particles. */
+export const EFFECT_LEVELS = ['full', 'reduced', 'none'] as const;
+export type EffectLevel = (typeof EFFECT_LEVELS)[number];
+/** Animations: as the system says, or always one way. */
+export const MOTIONS = ['system', 'reduced', 'full'] as const;
+export type Motion = (typeof MOTIONS)[number];
+/** The match on the pitch with its chronicle, or the chronicle alone. */
+export const MATCH_VIEWS = ['pitch', 'text'] as const;
+export type MatchView = (typeof MATCH_VIEWS)[number];
 
 /** Root font size multiplier per scale (base 16px: 14px minimum text stays above the 720p floor). */
 export const TEXT_SCALE_FACTOR: Record<TextScale, number> = { normal: 1, large: 1.15, xlarge: 1.3 };
@@ -31,9 +43,24 @@ export interface Prefs {
   language: Language;
   textScale: TextScale;
   matchSpeed: MatchSpeed;
+  quality: QualityPref;
+  effects: EffectLevel;
+  motion: Motion;
+  matchView: MatchView;
 }
 
-export const DEFAULT_PREFS: Prefs = { language: DEFAULT_LANGUAGE, textScale: 'normal', matchSpeed: 'normal' };
+export const DEFAULT_PREFS: Prefs = {
+  language: DEFAULT_LANGUAGE,
+  textScale: 'normal',
+  matchSpeed: '1',
+  quality: 'auto',
+  effects: 'full',
+  motion: 'system',
+  matchView: 'pitch',
+};
+
+/** Whether the animations are to be reduced, given what the system asks for. */
+export const isMotionReduced = (motion: Motion, system: boolean): boolean => (motion === 'system' ? system : motion === 'reduced');
 
 export const PREFS_STORAGE_KEY = 'ultras.prefs';
 
@@ -55,6 +82,10 @@ export function parsePrefs(raw: string | null): Prefs {
     language: pick(data.language, LANGUAGES, DEFAULT_PREFS.language),
     textScale: pick(data.textScale, TEXT_SCALES, DEFAULT_PREFS.textScale),
     matchSpeed: pick(data.matchSpeed, MATCH_SPEEDS, DEFAULT_PREFS.matchSpeed),
+    quality: pick(data.quality, QUALITIES, DEFAULT_PREFS.quality),
+    effects: pick(data.effects, EFFECT_LEVELS, DEFAULT_PREFS.effects),
+    motion: pick(data.motion, MOTIONS, DEFAULT_PREFS.motion),
+    matchView: pick(data.matchView, MATCH_VIEWS, DEFAULT_PREFS.matchView),
   };
 }
 
@@ -79,9 +110,9 @@ export function createPrefsStore(storage: StorageLike | null = defaultStorage())
     ...loadPrefs(storage),
     setPrefs(patch) {
       set(patch);
-      const { language, textScale, matchSpeed } = get();
+      const { setPrefs: _set, ...prefs } = get();
       try {
-        storage?.setItem(PREFS_STORAGE_KEY, JSON.stringify({ language, textScale, matchSpeed }));
+        storage?.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
       } catch {
         // storage full or blocked: preferences last for this session only
       }

@@ -44,6 +44,10 @@ export const OPENINGS = ['heavyRain', 'rain', 'heat', 'cold', 'wind', 'cloudy', 
 
 export type Perspective = 'own' | 'rival';
 
+/** Which part of the goal frame a shot hits: chosen first, then the phrase of that part. */
+export const WOODWORK_PARTS = ['post', 'bar', 'angle'] as const;
+export type WoodworkPart = (typeof WOODWORK_PARTS)[number];
+
 /** Tabellino entry carried by goal and card lines (names already resolved, null = unnamed). */
 export type TabEntry =
   | { type: 'goal'; side: Side; name: string | null; penalty: boolean; ownGoal: boolean }
@@ -66,9 +70,16 @@ export interface ChronicleLine {
   /** Scoreboard [home, away] after the line. */
   score: [number, number];
   tab?: TabEntry;
+  /** Family of `key` without `chronicle.` and number of the variant (0 = plain key): how the pitch stages the phrase. */
+  family: string;
+  variant: number;
   /** What the 2D pitch needs to stage the event (event lines only). */
   side?: Side;
-  shot?: { outcome: ShotOutcome | 'goal'; penalty: boolean };
+  shot?: { outcome: ShotOutcome | 'goal'; penalty: boolean; part?: WoodworkPart };
+  /** Who the event is about (scorer, taker, who committed the foul...); null = an unnamed footballer. */
+  footballerId?: string | null;
+  /** Curva actions: the chant that starts. */
+  chantId?: string;
 }
 
 export interface ChronicleContext {
@@ -171,6 +182,24 @@ function familyFor(ctx: ChronicleContext, family: string): string {
 export const closedFamilyKeys = (cfg: Pick<ChronicleBalance, 'closedFamilies'>): string[] =>
   [...cfg.closedFamilies, OUTSIDE_FAMILY].map((name) => `${CLOSED_NS}.${name}`);
 
+/** `chronicle.shot.off.own.v3` -> family `shot.off.own`, variant 3. */
+function phraseOf(key: string): Pick<ChronicleLine, 'family' | 'variant'> {
+  const m = /^chronicle\.(.+?)(?:\.v(\d+))?$/.exec(key);
+  return { family: m?.[1] ?? '', variant: Number(m?.[2] ?? 0) };
+}
+
+/** The part of the frame hit by a woodwork: always the same for the same event of the same match. */
+export function woodworkPart(ctx: Pick<ChronicleContext, 'matchId' | 'cfg'>, seq: number, penalty: boolean): WoodworkPart {
+  const shares: Partial<Record<WoodworkPart, number>> = penalty ? ctx.cfg.woodwork.penalty : ctx.cfg.woodwork.open;
+  const total = WOODWORK_PARTS.reduce((n, p) => n + (shares[p] ?? 0), 0);
+  let u = unit(`${ctx.matchId}:${seq}:woodwork`) * total;
+  for (const p of WOODWORK_PARTS) {
+    if (u < (shares[p] ?? 0)) return p;
+    u -= shares[p] ?? 0;
+  }
+  return 'post';
+}
+
 /* ------------------------------------------------------------------- params */
 
 const who = (ctx: ChronicleContext, id: string | null | undefined): string =>
@@ -246,9 +275,9 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
       };
     case 'shot': {
       const p = perspective(ctx, e.side);
-      const family = e.penalty
-        ? `${NS}.shot.penalty.${SHOT_PENALTY_OUTCOME[e.outcome]}.${p}`
-        : `${NS}.shot.${e.outcome}.${p}`;
+      const what = e.penalty ? `penalty.${SHOT_PENALTY_OUTCOME[e.outcome]}` : e.outcome;
+      const part = e.outcome === 'woodwork' ? `.${woodworkPart(ctx, e.seq, e.penalty)}` : '';
+      const family = `${NS}.shot.${what}${part}.${p}`;
       return { family, params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId) } };
     }
     case 'goal': {
@@ -429,11 +458,13 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
     sinceColour += 1;
     const d = describeEvent(ctx, e);
     if (d) {
+      const key = pickVariantKey(ctx, familyFor(ctx, d.family), e.seq, memory);
       const line: ChronicleLine = {
         id: `${e.seq}.0`,
         seq: e.seq,
         sub: 0,
-        key: pickVariantKey(ctx, familyFor(ctx, d.family), e.seq, memory),
+        key,
+        ...phraseOf(key),
         params: d.params,
         weight: e.weight,
         kind: 'event',
@@ -445,7 +476,15 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
       };
       if (d.tab) line.tab = d.tab;
       if (e.side !== null) line.side = e.side;
-      if (e.kind === 'shot') line.shot = { outcome: e.outcome, penalty: e.penalty };
+      const who = e.kind === 'goal' ? e.scorerId : 'footballerId' in e ? e.footballerId : undefined;
+      if (who !== undefined) line.footballerId = who;
+      if (e.kind === 'curvaAction' && e.chantId) line.chantId = e.chantId;
+      if (e.kind === 'shot')
+        line.shot = {
+          outcome: e.outcome,
+          penalty: e.penalty,
+          ...(e.outcome === 'woodwork' && { part: woodworkPart(ctx, e.seq, e.penalty) }),
+        };
       if (e.kind === 'goal') line.shot = { outcome: 'goal', penalty: e.penalty };
       if (e.kind === 'shootoutKick') line.shot = { outcome: e.scored ? 'goal' : 'saved', penalty: true };
       lines.push(line);
@@ -454,11 +493,13 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
     const colour = (family: string): void => {
       sinceColour = 0;
       colourCount += 1;
+      const key = pickVariantKey(ctx, family, e.seq, memory);
       lines.push({
         id: `${e.seq}.1`,
         seq: e.seq,
         sub: 1,
-        key: pickVariantKey(ctx, family, e.seq, memory),
+        key,
+        ...phraseOf(key),
         params: baseParams(ctx, e, null),
         weight: c.weight as EventWeight,
         kind: 'colour',
@@ -499,9 +540,10 @@ export function chronicleFamilies(): string[] {
   const out: string[] = [];
   for (const k of ['normal', 'penalty', 'ownGoal', 'late', 'equalizer', 'lead'])
     for (const s of sides) out.push(`${NS}.goal.${k}.${s}`);
-  for (const k of ['off', 'blocked', 'saved', 'woodwork'])
+  for (const k of ['off', 'blocked', 'saved', ...WOODWORK_PARTS.map((p) => `woodwork.${p}`)])
     for (const s of sides) out.push(`${NS}.shot.${k}.${s}`);
-  for (const k of ['saved', 'off', 'woodwork']) for (const s of sides) out.push(`${NS}.shot.penalty.${k}.${s}`);
+  for (const k of ['saved', 'off', 'woodwork.post', 'woodwork.bar'])
+    for (const s of sides) out.push(`${NS}.shot.penalty.${k}.${s}`);
   for (const k of ['yellow', 'secondYellow', 'red']) for (const s of sides) out.push(`${NS}.card.${k}.${s}`);
   for (const k of ['H1', 'H2', 'ET1', 'ET2', 'PENS']) out.push(`${NS}.period.start.${k}`);
   for (const k of ['H1', 'H2', 'ET1', 'ET2']) out.push(`${NS}.period.end.${k}`);

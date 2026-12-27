@@ -1,0 +1,44 @@
+{
+  "formations": {
+    "4-3-3": [
+      { "position": "GK", "number": 1, "x": 5, "y": 34 },
+      { "position": "DF", "number": 2, "x": 21, "y": 57 },
+      { "position": "DF", "number": 5, "x": 18, "y": 42 },
+      { "position": "DF", "number": 6, "x": 18, "y": 26 },
+      { "position": "DF", "number": 3, "x": 21, "y": 11 },
+      { "position": "MF", "number": 8, "x": 35, "y": 47 },
+      { "position": "MF", "number": 4, "x": 31, "y": 34 },
+      { "position": "MF", "number": 10, "x": 35, "y": 21 },
+      { "position": "FW", "number": 7, "x": 48, "y": 57 },
+      { "position": "FW", "number": 9, "x": 51, "y": 34 },
+      { "position": "FW", "number": 11, "x": 48, "y": 11 }
+    ],
+    "4-4-2": [
+      { "position": "GK", "number": 1, "x": 5, "y": 34 },
+      { "position": "DF", "number": 2, "x": 21, "y": 57 },
+      { "position": "DF", "number": 5, "x": 18, "y": 42 },
+      { "position": "DF", "number": 6, "x": 18, "y": 26 },
+      { "position": "DF", "number": 3, "x": 21, "y": 11 },
+      { "position": "MF", "number": 7, "x": 38, "y": 57 },
+      { "position": "MF", "number": 4, "x": 34, "y": 41 },
+      { "position": "MF", "number": 8, "x": 34, "y": 27 },
+      { "position": "FW", "number": 11, "x": 39, "y": 11 },
+      { "position": "FW", "number": 9, "x": 50, "y": 41 },
+      { "position": "FW", "number": 10, "x": 49, "y": 27 }
+    ],
+    "4-2-3-1": [
+      { "position": "GK", "number": 1, "x": 5, "y": 34 },
+      { "position": "DF", "number": 2, "x": 21, "y": 57 },
+      { "position": "DF", "number": 5, "x": 18, "y": 42 },
+      { "position": "DF", "number": 6, "x": 18, "y": 26 },
+      { "position": "DF", "number": 3, "x": 21, "y": 11 },
+      { "position": "MF", "number": 4, "x": 31, "y": 42 },
+      { "position": "MF", "number": 8, "x": 31, "y": 26 },
+      { "position": "FW", "number": 7, "x": 43, "y": 57 },
+      { "position": "MF", "number": 10, "x": 42, "y": 34 },
+      { "position": "FW", "number": 11, "x": 43, "y": 11 },
+      { "position": "FW", "number": 9, "x": 51, "y": 34 }
+    ]
+  },
+  "benchNumbers": [12, 13, 14, 15, 16, 17, 18, 19, 20]
+}

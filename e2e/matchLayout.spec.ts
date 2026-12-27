@@ -127,9 +127,57 @@ test('the match waits while a menu is open, then goes on by itself', async ({ pa
   await expect.poll(() => lines.count(), { timeout: 15_000 }).toBeGreaterThan(held);
 
   // The end keeps the fixed screen, with the match sheet in place of the pitch.
-  await page.getByRole('button', { name: 'Simula fino alla fine' }).click();
+  await page.getByRole('button', { name: 'Simula il resto' }).click();
   await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
   await expect(page.getByTestId('reports')).toBeVisible();
   await page.screenshot({ path: test.info().outputPath('final.png') });
   expect(await hiddenPixels(page)).toBe(0);
+});
+
+test('settings of the match: text alone, still pictures, starting speed, very large text', async ({ page }) => {
+  test.setTimeout(180_000);
+  await playAsChantLeader(page);
+  const lines = page.getByTestId('chronicle').getByRole('listitem');
+  await expect(lines.nth(1)).toBeVisible({ timeout: 15_000 });
+  // From the keyboard: Enter pauses, the arrows reach the speeds.
+  await expect(page.getByRole('button', { name: 'Pausa' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Riprendi' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('radio', { name: '2×' })).toBeChecked();
+  const told = await lines.count();
+
+  const choose = (group: string, option: string) =>
+    page.getByRole('radiogroup', { name: group }).getByRole('radio', { name: option, exact: true }).click();
+  const settings = () => page.getByRole('navigation').getByRole('button', { name: /^Impostazioni/ }).click();
+  const back = () => page.getByRole('button', { name: 'Torna alla partita' }).click();
+
+  await settings();
+  await choose('Come si segue', 'Solo cronaca');
+  await choose('Velocità iniziale della partita', '4×');
+  await back();
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.getByRole('radio', { name: '4×' })).toBeChecked();
+  await expect.poll(() => lines.count(), { timeout: 15_000 }).toBeGreaterThan(told);
+  expect(await hiddenPixels(page)).toBe(0);
+
+  // Reduced motion: a new picture only with a new line. The screen still fits with the largest text.
+  await settings();
+  await choose('Come si segue', 'Campo e cronaca');
+  await choose('Animazioni', 'Ridotte');
+  await choose('Dimensione del testo', 'Molto grande');
+  await choose('Velocità iniziale della partita', '1×');
+  await back();
+  const before = await lines.count();
+  const pictures = new Set<string>();
+  for (let i = 0; i < 40; i++) {
+    pictures.add(await page.locator('canvas').evaluate((c: HTMLCanvasElement) => c.toDataURL()));
+    await page.waitForTimeout(100);
+  }
+  // One more for the picture found at the start, one for a line told while the last one was taken.
+  expect(pictures.size).toBeLessThanOrEqual((await lines.count()) - before + 2);
+  expect(await hiddenPixels(page)).toBe(0);
+  await expect(page.getByTestId('pitch')).toBeInViewport({ ratio: 1 });
 });

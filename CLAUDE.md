@@ -98,6 +98,7 @@ Obiettivo: atmosfera riconoscibile senza violare marchi o diritti.
 | Validazione dati | zod |
 | i18n | i18next |
 | Controller | Gamepad API + libreria di navigazione spaziale (es. `@noriginmedia/norigin-spatial-navigation`) |
+| Audio | Web Audio API, suoni generati in codice (nessun file audio nell'MVP) |
 | PWA | vite-plugin-pwa |
 | Test | Vitest (logica di simulazione), Playwright (smoke test UI) |
 | RNG | PRNG seedabile (es. sfc32 o mulberry32) con stato salvato nel salvataggio |
@@ -376,10 +377,8 @@ Nella realtà l'identità politica pesa su alleanze, rivalità e vita interna de
 - Il motore partita produce eventi; il sistema di cronaca li trasforma in righe di testo a template (sez. 26.1), con ritmo variabile: momenti morti più rapidi, azioni pericolose più dettagliate.
 - La cronaca racconta anche la curva: cori propri e avversari, coreografie, tensioni, interventi degli steward.
 
-**Vista 2D (dopo l'MVP, fase M9a)**
-- Campo con linee essenziali, calciatori come pallini colorati, palla, elementi minimi.
-- Movimento fluido e reattivo a 60 fps: gli eventi del motore (passaggi, tiri, falli, gol) generano posizioni chiave; il renderer interpola le posizioni dei calciatori con logiche semplici (posizione di formazione + attrazione verso la palla + spazi). Deve dare l'idea di cosa succede in campo, non una simulazione fisica.
-- Indicatori sovrapposti: punteggio, minuto, **barometro del tifo** di entrambe le curve.
+**Vista 2D (fase M9a)**
+- Specifica completa in sez. 16.5. La cronaca testuale resta sempre disponibile e si può affiancare o sostituire alla vista 2D dalle impostazioni.
 
 **Pannello della curva (azioni durante la partita)**
 - Lancia coro (dalla scaletta o dalla libreria), avvia coreografia, sbandierata, battimani, silenzio di protesta, contestazione, risposta ai cori avversari, pirotecnica (rischio sanzioni e attenzione), striscione estemporaneo.
@@ -393,6 +392,57 @@ Nella realtà l'identità politica pesa su alleanze, rivalità e vita interna de
 Effetto **reale ma contenuto** (realismo):
 - **Indice di tifo (IT, 0–100)** = presenza normalizzata × w1 + media(Voce, Resistenza) dei presenti × w2 + coordinamento (Leadership e Voce del lanciacori, Ritmo dei tamburi) × w3 + bonus coreografia × w4 + modificatore meteo + modificatore momento partita + morale × w5.
 - **Vantaggio campo** = base × (0,5 + IT_casa / 100) − riduzione × IT_ospiti / 100. Si traduce in un piccolo aumento dei gol attesi e del morale dei calciatori di casa. Tetto massimo configurabile (il tifo non decide da solo una partita).
+
+### 16.5 Vista 2D e audio (fase M9a)
+
+**Obiettivo:** la partita deve essere reattiva e avvincente da guardare, restando 2D, leggera e leggibile. Niente 3D e niente scene animate dei singoli tiri (rinviate, sez. 30). La grafica vive solo nel livello di presentazione: **non influenza mai la simulazione**, che resta deterministica.
+
+**Stile: "tattico moderno"**
+- Forme vettoriali pulite, colori dei due club, campo con strisce di taglio dell'erba, linee sottili, luci morbide e scie. Nessun asset immagine pesante: tutto disegnato in codice.
+- Tema coerente con l'interfaccia (sez. 26). Il colore d'accento è quello del club del giocatore.
+
+**Telecamera**
+- Vista dall'alto. La telecamera segue il pallone con inerzia (smorzamento), con zoom dinamico: largo nel possesso, più stretto vicino all'area, stretto nelle occasioni.
+- Piccole scosse e zoom rapido su gol, palo e traversa. Intensità regolabile, azzerata con "riduci animazioni".
+
+**Giocatori e palla (reattività)**
+- Ogni giocatore ha posizione di formazione, ruolo, velocità massima e accelerazione. Si muove con comportamenti di sterzata (seguire la palla, mantenere la linea, smarcarsi, pressare), con inerzia e rotazione del corpo. Mai teletrasporti: gli eventi del motore generano obiettivi, non posizioni forzate.
+- Il portatore di palla e i giocatori coinvolti sono evidenziati (anello, numero visibile, nome nelle azioni importanti).
+- Palla con fisica semplificata: velocità, attrito, rimbalzo sui pali e sulla traversa, altezza simulata con ombra e scala, rotazione.
+- Passaggi con linea di direzione che compare un attimo; scia della palla nei tiri e nei lanci lunghi.
+- Interpolazione e timestep fisso: il disegno resta fluido anche a velocità di simulazione alta o bassa.
+
+**Ritmo delle azioni**
+- Il motore partita fornisce gli eventi; il livello grafico li mette in scena con ritmo variabile: rapido nei momenti morti, rallentato leggermente (ralenti breve) sulle occasioni, tiro, parata, gol.
+- Le occasioni importanti sono segnalate da una barra di pericolo ai lati dell'area e dal barometro del tifo che sale.
+- Pausa, velocità regolabile e salto dei momenti morti sempre disponibili, anche col controller.
+
+**Effetti sugli esiti** (con un feedback visivo distinto per ciascuno)
+- **Gol:** lampo breve, rete che ondeggia, esplosione di particelle nei colori del club che segna, panoramica rapida sul punteggio.
+- **Palo, traversa, incrocio:** vibrazione del legno, scintilla, scossa della telecamera.
+- **Parata:** anello sul portiere, pallone deviato con scia.
+- **Tiro fuori:** pallone che esce con il segnale del settore che reagisce.
+- **Fallo, cartellino, fuorigioco, rigore:** icona e colore, pausa breve, giocatori coinvolti evidenziati.
+
+**La curva nella vista**
+- Un'area laterale o inferiore mostra i settori con tifosi stilizzati che reagiscono agli eventi: salto, bandiere, braccia alzate, silenzio dopo un gol subito. Il movimento è guidato dal barometro del tifo, dai cori attivi e dalle coreografie in corso.
+- Le coreografie scelte nel piano partita si vedono come sequenze semplici nel settore.
+
+**Prestazioni**
+- 60 fps su hardware modesto (sez. 5). Livelli statici disegnati una sola volta su canvas fuori schermo, nessuna allocazione per fotogramma, numero massimo di particelle.
+- **Qualità adattiva:** se il tempo di fotogramma supera la soglia per alcuni secondi, riduci in ordine particelle, luci e scie, poi la complessità dei tifosi. Impostazione manuale: alta, media, bassa.
+
+**Audio** (Web Audio API, **generato in codice**, nessun file audio per l'MVP, così niente licenze e peso minimo)
+- **Fischi dell'arbitro:** uno all'inizio e per i falli, **due alla fine del primo tempo, tre alla fine della partita**, con timbro riconoscibile.
+- **Pubblico di base:** rumore filtrato con intensità legata a presenze e barometro del tifo.
+- **Boato:** crescente sulle occasioni, pieno sul gol di casa; sul gol subito si abbassa e dal settore ospite arriva il boato. Un "oooh" sul palo e sulla traversa.
+- **Fischi e proteste del pubblico** su decisioni contestate o silenzio di protesta.
+- **Tamburi** con battito legato al ritmo dei cori e alle coreografie.
+- Volume generale, effetti e ambiente regolabili, muto, riduzione automatica del volume dell'ambiente durante i fischi.
+- L'audio parte solo dopo il primo gesto dell'utente (regole dei browser). **Ogni informazione importante data dal suono ha anche un segnale visivo.**
+- Le modalità di test (Playwright) funzionano senza audio.
+
+**Impostazioni** (sez. 26): qualità grafica, intensità effetti e scosse, riduci animazioni, volumi, visualizzazione cronaca testuale.
 
 ---
 
@@ -571,7 +621,20 @@ Esempi di riferimento (dal proprietario):
 
 **Stile grafico**
 - **MVP:** interfaccia essenziale. Componenti standard, font di sistema, tema scuro, un colore d'accento preso dai colori del club scelto. Niente illustrazioni, icone personalizzate o animazioni decorative. Restano obbligatori leggibilità e usabilità con controller, touch e tastiera.
-- **Dopo l'MVP (fase M9a):** rifinitura visiva e vista partita 2D.
+- **Dopo l'MVP (fase M9a):** rifinitura visiva (sez. 26.2), vista partita 2D e audio (sez. 16.5).
+
+### 26.2 Interfaccia: feedback e transizioni (fase M9a)
+
+Obiettivo: l'interfaccia deve dare la stessa sensazione di risposta immediata di FM, senza peso grafico.
+
+- **Transizioni** brevi (150–250 ms) tra schermate e schede: dissolvenza e piccolo spostamento. Nessuna animazione che blocchi l'input. Rispettare "riduci animazioni" e `prefers-reduced-motion`.
+- **Feedback sulle variazioni:** ogni numero che cambia mostra la differenza con freccia e colore (verde, rosso, neutro), evidenziazione breve della cella, conteggio animato per cassa, rispetto, attenzione, coesione.
+- **Tabelle in stile FM:** intestazioni fisse, ordinamento e filtri con risposta immediata, righe evidenziate al passaggio e al focus, colori per fasce di valore (attributi 1–20), indicatori di tendenza.
+- **Notifiche:** badge e contatori su inbox e sezioni, avvisi non bloccanti per eventi, avvisi evidenti per decisioni con scadenza.
+- **Pulsante Continua:** stato chiaro (pronto, in attesa di decisione, giorno di partita), anteprima di cosa lo interrompe.
+- **Stati vuoti, caricamento e errori** con messaggi chiari.
+- **Controller, touch e tastiera:** il focus ha sempre un'animazione leggibile; i target restano da almeno 44px.
+- **Peso:** nessuna libreria di animazione pesante; CSS e canvas, controllo del costo per fotogramma nelle schermate dense.
 
 ### 26.1 Testi (priorità dell'MVP)
 
@@ -696,7 +759,7 @@ L'obiettivo immediato è un **MVP giocabile** al costo più basso possibile.
 |---|---|---|---|---|
 | M7 | Curva, tifoserie, società, media completi | Egemonia, evoluzione dei rapporti, pressione sulla società | Media e social, comunicati, schermate | `/fase-m7` |
 | M8 | Economia completa, sede, meteo, politica | — | Merchandising, sede, finanze personali, meteo, misure governative | `/fase-m8` |
-| M9a | Grafica: vista partita 2D e rifinitura visiva | — | Canvas 2D a 60 fps, stile grafico | `/fase-m9a` |
+| M9a | Grafica e audio: vista partita 2D, feedback dell'interfaccia | Solo se serve: contratto tra eventi del motore e livello grafico | Vista 2D, curva animata, effetti, audio generato, transizioni e feedback (sez. 16.5 e 26.2) | `/fase-m9a` |
 | M9b | Piattaforme e prestazioni | — | Mobile orizzontale, browser console, PWA offline, ottimizzazioni | `/fase-m9b` |
 | M9c | Bilanciamento | Analisi dei dati e decisioni di tuning | Script di simulazione su 20 stagioni, report | `/fase-m9c` |
 
@@ -777,3 +840,5 @@ Da confermare con il proprietario quando si arriva alla fase relativa:
 9. **Rispetto dei membri nel tempo** (trovato alla fine di M8): quello degli NPC non cresce da solo, e in 10 stagioni metà degli incarichi resta vuota. Proposta misurata in `HANDOFF.md`, 0.13, blocco 11: da decidere.
 10. **Cassa e crescita del nostro gruppo:** con un capo NPC la cassa sale da circa 2.500 a 16.000–23.000 € in 10 stagioni e le persone raddoppiano. Da bilanciare in M9c.
 11. **Compatibilità dei salvataggi:** durante lo sviluppo una partita vecchia viene rifiutata. Prima dell'uscita per tutti le migrazioni vanno rimesse (`HANDOFF.md`, 0.13).
+12. **Scena animata dei tiri e grafica 3D:** valutate e **rinviate** (27/12/2026). La vista resta 2D. Da riconsiderare dopo M9a e dopo aver provato il gioco; se si farà, il livello grafico deve poter essere sostituito senza toccare il motore (sez. 16.5).
+13. **Audio:** per l'MVP suoni generati in codice. Eventuali campioni audio reali da valutare dopo, con licenze verificate.

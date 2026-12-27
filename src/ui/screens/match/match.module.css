@@ -15,6 +15,7 @@
 }
 
 .board {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -24,6 +25,7 @@
 
 .scoreboard {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1rem;
@@ -35,16 +37,34 @@
 
 .scoreLine {
   display: flex;
+  flex: 1 1 20rem;
   align-items: center;
   gap: 0.75rem;
   min-width: 0;
   min-height: var(--target);
 }
 
+/* Names go on two lines before the clock does. */
 .team {
-  min-width: 0;
+  flex-shrink: 100;
   font-weight: 600;
   line-height: 1.2;
+}
+
+.short {
+  display: none;
+  text-decoration: none;
+}
+
+/* Large text: short names and no weather, so that the pitch keeps its height. */
+@container (max-width: 58rem) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
 }
 
 .clock {
@@ -74,6 +94,10 @@
   flex-shrink: 0;
   gap: 0.5rem;
   align-items: center;
+}
+
+.controls button {
+  padding-inline: 0.75rem;
 }
 
 /* "Pausa" and "Riprendi" take the same room: the buttons beside do not move. */
@@ -125,10 +149,62 @@
   min-height: 0;
 }
 
-.pitch canvas {
+.stage {
+  position: relative;
   flex: 1;
-  width: 100%;
   min-height: 0;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* What has just happened, written over the pitch. */
+.sign {
+  position: absolute;
+  top: 0.375rem;
+  left: 50%;
+  margin: 0;
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgb(13 16 22 / 0.88);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.signGoal {
+  border-color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.signIn {
+  animation: signIn 180ms ease-out;
+}
+
+@keyframes signIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -0.5rem);
+  }
+}
+
+.scored {
+  animation: scored 900ms ease-out;
+}
+
+@keyframes scored {
+  from,
+  35% {
+    color: var(--accent);
+    text-shadow: 0 0 1rem var(--accent);
+  }
 }
 
 .pitchLegend {

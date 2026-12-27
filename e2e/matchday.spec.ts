@@ -62,7 +62,7 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
   await expect(page.getByTestId('chronicle')).toContainText(/./, { timeout: 15_000 });
 
   // Simulate the rest: the match ends (full time on the scoreboard, the curva panel goes away).
-  await page.getByRole('button', { name: 'Simula fino alla fine' }).click();
+  await page.getByRole('button', { name: 'Simula il resto' }).click();
   await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
   await expect(panel).toBeHidden();
 });

@@ -1,0 +1,112 @@
+{
+  "motion": {
+    "walk": 2.4,
+    "run": 7.6,
+    "sprint": 11.5,
+    "accel": 26,
+    "brake": 18,
+    "turn": 11,
+    "apart": 1.9,
+    "apartSpeed": 2.6
+  },
+  "ball": {
+    "passDrag": 0.5,
+    "looseDrag": 1.1,
+    "gravity": 12,
+    "bounce": 0.45,
+    "lead": 0.95,
+    "follow": 13,
+    "pass": 21,
+    "longPass": 30,
+    "shot": 38,
+    "reach": 1.9
+  },
+  "shape": {
+    "pivot": 45,
+    "along": 0.62,
+    "across": 0.2,
+    "acrossDefending": 0.34,
+    "up": 9,
+    "down": 3,
+    "narrow": 0.84,
+    "wide": 1.06,
+    "drift": 1.7,
+    "driftRate": 0.8,
+    "pressGap": 1.5,
+    "coverGap": 5.5,
+    "markWithin": 9,
+    "markPull": 0.45,
+    "limits": { "DF": [7, 62], "MF": [13, 84], "FW": [48, 92] }
+  },
+  "corner": {
+    "attack": [[97, 36], [95, 31], [93, 40], [98.5, 32], [91, 34], [88, 25], [86, 43], [66, 27], [64, 42], [76, 34]],
+    "defend": [[100, 31], [100.5, 36], [98, 39], [104.2, 37.2], [96, 33], [94, 37], [99, 28], [89, 30], [88, 39], [74, 34]]
+  },
+  "origins": {
+    "far": { "x": [77, 82], "off": 12 },
+    "edge": { "x": [85.5, 87.5], "off": 9 },
+    "box": { "x": [92, 95], "off": 9 },
+    "close": { "x": [98.5, 99.5], "off": 4 },
+    "side": { "x": [97, 99], "off": 14 }
+  },
+  "rate": { "idle": 1.35, "build": 1.25, "max": 3.6, "slow": 0.45, "walk": 2.2 },
+  "slowFromWeight": 2,
+  "idle": { "hold": [0.45, 1.1], "passMin": 6, "passMax": 34 },
+  "ticks": {
+    "whistle": 34,
+    "kickOff": 26,
+    "gain": 18,
+    "gainFar": 27,
+    "zone": 30,
+    "finish": 26,
+    "keyPassAt": 58,
+    "control": 14,
+    "build": 70,
+    "buildSlow": 84,
+    "flight": 26,
+    "flightSlow": 56,
+    "flightNear": 13,
+    "cornerWalk": 40,
+    "cross": 24,
+    "hold": 20,
+    "walkBack": 70,
+    "penaltyFoul": 58,
+    "runUp": 26,
+    "kickerWalk": 96,
+    "label": 110,
+    "icon": 84,
+    "fade": 22
+  },
+  "camera": {
+    "zoom": { "play": 1.08, "attack": 1.32, "pass": 1.5, "shot": 1.85, "goal": 1.55 },
+    "towardsGoal": { "play": 0, "attack": 0.3, "pass": 0.6, "shot": 0.85, "goal": 0.5 },
+    "follow": 4.8,
+    "zoomFollow": 3.2,
+    "ahead": 0.25,
+    "shake": {
+      "metres": 0.9,
+      "decay": 2.2,
+      "rate": 34,
+      "goal": 0.75,
+      "post": 0.85,
+      "bar": 0.95,
+      "angle": 1,
+      "save": 0.35
+    }
+  },
+  "effects": {
+    "flash": 0.3,
+    "net": 1.1,
+    "frame": 0.7,
+    "spark": 0.45,
+    "ring": 0.6,
+    "passLine": 0.45,
+    "trail": 0.28,
+    "particles": 110,
+    "maxParticles": 160,
+    "particleLife": 1.5,
+    "particleSpeed": 17,
+    "particle": { "spread": 3.4, "up": [5, 14], "size": [0.35, 0.8], "drag": 1.5, "gravity": 9, "bounce": 0.8 },
+    "reduced": 0.4
+  }
+}

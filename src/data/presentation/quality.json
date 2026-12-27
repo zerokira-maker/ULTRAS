@@ -1,0 +1,9 @@
+{
+  "lostRatio": 1.5,
+  "lostShare": 0.1,
+  "badSeconds": 3,
+  "gapSeconds": 4,
+  "cleanSeconds": 20,
+  "relapseSeconds": 10,
+  "manual": { "high": 0, "medium": 2, "low": 3 }
+}

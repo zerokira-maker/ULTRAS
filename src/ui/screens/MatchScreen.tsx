@@ -1,39 +1,40 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import type { ChronicleLine } from '@/sim/football/chronicle';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
+import type { ClubRef } from '@/sim/football/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
-import { getSimClient } from '../sim/simClient';
+import { isMotionReduced, usePrefs, type EffectLevel } from '../prefs';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatShortDate } from '../format';
 import { forecastText, useLanguage, weatherText } from './shared';
-import {
-  PLAY_SPEEDS,
-  clockOf,
-  initialPlayback,
-  isDone,
-  minuteText,
-  needsFetch,
-  nextDelay,
-  playbackReducer,
-  playsToday,
-  tabellinoOf,
-  type Speed,
-} from './match/logic';
+import { PRESENTATION } from '@/data/presentation';
+import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type Speed } from './match/logic';
 import { startPlay, startSimulate } from './match/actions';
 import { CurvaPanel } from './match/CurvaPanel';
 import { PitchView } from './match/PitchView';
+import { useMatchPlayback } from './match/useMatchPlayback';
 import styles from './screens.module.css';
 import mstyles from './match/match.module.css';
 
-const NO_LIVE_MATCH = 'error.football.live.noLiveMatch';
+/** Share of flash, shake and particles for each choice in the settings. */
+const EFFECTS: Record<EffectLevel, number> = { full: 1, reduced: PRESENTATION.stage.effects.reduced, none: 0 };
 
-function errorKeyOf(err: unknown): string {
-  const message = err instanceof Error ? err.message : '';
-  return /^error\.[\w.]+$/.test(message) ? message : 'error.generic';
+/** What the system asks for, followed also when it changes. */
+function useSystemReducedMotion(): boolean {
+  const query = '(prefers-reduced-motion: reduce)';
+  const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setReduced(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+  return reduced;
 }
 
 /** Today's followed match (plan), or null. */
@@ -76,6 +77,37 @@ function StatRow({ label, home, away }: { label: string; home: number | string; 
   );
 }
 
+/** One line of the chronicle: drawn once, however many come after it. */
+const Line = memo(function Line({ line }: { line: ChronicleLine }) {
+  const { t } = useTranslation();
+  return (
+    <li
+      className={[
+        mstyles.line,
+        line.kind === 'colour' ? mstyles.colour : '',
+        line.weight === 0 ? mstyles.w0 : line.weight === 2 ? mstyles.w2 : line.weight === 3 ? mstyles.w3 : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
+      <span className={mstyles.lineMinute}>{line.minute > 0 ? `${minuteText(line.minute, line.added)}'` : ''}</span>
+      <span>{t(line.key, line.params)}</span>
+    </li>
+  );
+});
+
+/** Full name, or the short one where the row is narrow. */
+function TeamName({ club }: { club: ClubRef }) {
+  return (
+    <span className={mstyles.team}>
+      <span className={mstyles.long}>{club.name}</span>
+      <abbr className={mstyles.short} title={club.name}>
+        {club.shortName}
+      </abbr>
+    </span>
+  );
+}
+
 type Tab = 'chronicle' | 'tabellino' | 'stats';
 const TABS: readonly Tab[] = ['chronicle', 'tabellino', 'stats'];
 
@@ -96,82 +128,29 @@ function MatchPlayer({
   const { t } = useTranslation();
   const actions = useGameActions();
   const matchId = initial.centre.matchId;
-  const [centre, setCentre] = useState(initial.centre);
-  const [pacing] = useState(initial.pacing);
-  const [errorKey, setErrorKey] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>('chronicle');
+  const prefs = usePrefs((s) => s);
+  const textOnly = prefs.matchView === 'text';
+  const [tab, setTab] = useState<Tab>(textOnly ? 'tabellino' : 'chronicle');
   /** A menu of the curva panel is open: the match waits, whatever the pause button says. */
   const [held, setHeld] = useState(false);
-  const [tick, bump] = useReducer((n: number) => n + 1, 0);
-  const latest = useRef(initial.centre);
-  const fetching = useRef(false);
-  const mounted = useRef(true);
-  useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
+  const stage = useSimQuery((c) => c.getMatchStage(matchId), [matchId]);
+  const systemReduced = useSystemReducedMotion();
+  const still = isMotionReduced(prefs.motion, systemReduced);
+  const playback = useMatchPlayback(initial, stage.data ?? (stage.loading ? null : false), held, {
+    view: prefs.matchView,
+    still,
+    effects: EFFECTS[prefs.effects],
+    speed: prefs.matchSpeed,
+  });
+  const { state, apply, centre, errorKey, fetchActionLines } = playback;
   // Keyboard and controller start from the pause button.
   useEffect(() => {
     if (initial.centre.live) void setFocus('match-pause');
   }, [initial.centre.live]);
   const finishedNotified = useRef(!initial.centre.live);
-  const [state, dispatch] = useReducer(playbackReducer, undefined, () => ({
-    ...initialPlayback(false),
-    shown: initial.lines,
-    lastSeq: initial.lastSeq,
-    finished: !initial.centre.live,
-  }));
   const home = centre.home.club;
   const away = centre.away.club;
   const ownSide = initial.followedSide;
-
-  // Drive: after the pause owed to the last line, show the next queued one or ask for more events. Asking
-  // only when they are due keeps the simulation on the minute on screen, where the curva actions land.
-  useEffect(() => {
-    if (state.paused || held || errorKey) return;
-    const delay = nextDelay(state, pacing);
-    if (state.queue.length > 0) {
-      const id = window.setTimeout(() => dispatch({ type: state.speed === 'instant' ? 'drain' : 'next' }), delay);
-      return () => window.clearTimeout(id);
-    }
-    if (!needsFetch(state) || fetching.current) return;
-    // The in-flight fetch outlives speed/pause changes (only unmount cancels it), so it always ends with a bump().
-    const fetchMore = async () => {
-      fetching.current = true;
-      try {
-        const client = getSimClient();
-        const res = await client.dispatch(
-          state.speed === 'instant' ? { type: 'finishLiveMatch' } : { type: 'advanceLiveMatch', untilWeight: 1 },
-        );
-        // The match may have been finished elsewhere (Continue): read what is there.
-        if (!res.result.ok && res.result.errorKey !== NO_LIVE_MATCH) throw new Error(res.result.errorKey);
-        const view = await client.getMatchChronicle(matchId, state.lastSeq);
-        if (!mounted.current || !view) return;
-        latest.current = view.centre;
-        dispatch({
-          type: 'enqueue',
-          lines: view.lines,
-          lastSeq: view.lastSeq,
-          finished: !view.centre.live,
-          due: true,
-        });
-      } catch (err) {
-        if (mounted.current) setErrorKey(errorKeyOf(err));
-      } finally {
-        fetching.current = false;
-        if (mounted.current) bump();
-      }
-    };
-    const id = window.setTimeout(() => void fetchMore(), delay);
-    return () => window.clearTimeout(id);
-  }, [state, held, errorKey, pacing, matchId, tick]);
-
-  // Barometers and statistics move with the lines on screen, not before them.
-  useEffect(() => {
-    if (state.queue.length === 0) setCentre(latest.current);
-  }, [state.queue.length, tick]);
 
   useEffect(() => {
     if (isDone(state) && !finishedNotified.current) {
@@ -181,25 +160,9 @@ function MatchPlayer({
     }
   }, [state, actions, onFinished]);
 
-  const stateRef = useRef(state);
-  stateRef.current = state;
-  // After a curva action: fetch the lines it produced (no minute is simulated), also while paused.
-  const fetchActionLines = useCallback(() => {
-    void getSimClient()
-      .getMatchChronicle(matchId, stateRef.current.lastSeq)
-      .then((view) => {
-        if (!mounted.current || !view) return;
-        latest.current = view.centre;
-        setCentre(view.centre);
-        dispatch({ type: 'enqueue', lines: view.lines, lastSeq: view.lastSeq, finished: !view.centre.live });
-      })
-      .catch(() => undefined)
-      .finally(() => {
-        if (mounted.current) bump();
-      });
-  }, [matchId]);
-
   const clock = clockOf(state.shown);
+  const score = clock.score.join('-');
+  const [opened] = useState(score);
   const { goals, cards } = tabellinoOf(state.shown);
   const done = isDone(state);
   const periodLabel = t(`liveMatch.period.${done ? 'FT' : clock.period}`);
@@ -208,14 +171,14 @@ function MatchPlayer({
   const pens = done ? centre.pens : null;
   const speedOptions = PLAY_SPEEDS.map((s) => ({ value: s, label: t(`liveMatch.speedOption.${s}`) }));
   const simulateRest = useCallback(() => {
-    dispatch({ type: 'setSpeed', speed: 'instant' });
-    dispatch({ type: 'setPaused', paused: false });
-  }, []);
+    apply({ type: 'setSpeed', speed: 'instant' });
+    apply({ type: 'setPaused', paused: false });
+  }, [apply]);
   const ownEnergy = ownSide === 'home' ? centre.home.energy : centre.away.energy;
   const live = centre.live && !done;
   const panel = useSimQuery(
     (c) => c.getCurvaPanel(),
-    [`${clock.minute}.${clock.added}.${state.shown.length}`, tick],
+    [`${clock.minute}.${clock.added}.${state.shown.length}`, state.lastSeq],
   ).data;
   const curva = live && panel?.available ? panel : null;
   const absent = live && panel?.closed ? 'closed' : live && panel?.banned ? 'banned' : null;
@@ -229,19 +192,7 @@ function MatchPlayer({
     ) : (
       <ol className={mstyles.chronicle} aria-live="polite" aria-relevant="additions" data-testid="chronicle">
         {lines.map((l) => (
-          <li
-            key={l.id}
-            className={[
-              mstyles.line,
-              l.kind === 'colour' ? mstyles.colour : '',
-              l.weight === 0 ? mstyles.w0 : l.weight === 2 ? mstyles.w2 : l.weight === 3 ? mstyles.w3 : '',
-            ]
-              .filter(Boolean)
-              .join(' ')}
-          >
-            <span className={mstyles.lineMinute}>{l.minute > 0 ? `${minuteText(l.minute, l.added)}'` : ''}</span>
-            <span>{t(l.key, l.params)}</span>
-          </li>
+          <Line key={l.id} line={l} />
         ))}
       </ol>
     );
@@ -300,21 +251,27 @@ function MatchPlayer({
     <div className={mstyles.board}>
       <div className={mstyles.scoreboard}>
         <div className={mstyles.scoreLine} data-testid="scoreboard">
-          <span className={mstyles.team}>{home.name}</span>
-          <span className={mstyles.score}>
+          <TeamName club={home} />
+          <span
+            // A new score is a new element: it lights up once, not when the match is opened again.
+            key={score}
+            className={`${mstyles.score} ${!still && !done && score !== opened ? mstyles.scored : ''}`}
+          >
             {clock.score[0]} - {clock.score[1]}
           </span>
-          <span className={mstyles.team}>{away.name}</span>
+          <TeamName club={away} />
           <span className={`${mstyles.clock} ${styles.dim}`}>
             {!done && clock.minute > 0 && (
               <strong className={mstyles.minute}>
                 {t('liveMatch.minute', { minute: minuteText(clock.minute, clock.added) })}
               </strong>
             )}
-            {periodLabel}
-            {pens ? ` · ${t('liveMatch.pens', { home: pens[0], away: pens[1] })}` : ''}
-            {!done && centre.weather ? ` · ${weatherText(t, centre.weather)}` : ''}
-            {done && centre.result?.aet && !pens ? ` · ${t('liveMatch.aet')}` : ''}
+            <span>
+              {periodLabel}
+              {pens ? ` · ${t('liveMatch.pens', { home: pens[0], away: pens[1] })}` : ''}
+              {!done && centre.weather && <span className={mstyles.long}> · {weatherText(t, centre.weather)}</span>}
+              {done && centre.result?.aet && !pens ? ` · ${t('liveMatch.aet')}` : ''}
+            </span>
           </span>
         </div>
         {done ? (
@@ -325,7 +282,7 @@ function MatchPlayer({
               focusKey="match-pause"
               variant="primary"
               className={mstyles.pause}
-              onPress={() => dispatch({ type: 'setPaused', paused: !state.paused })}
+              onPress={() => apply({ type: 'setPaused', paused: !state.paused })}
               aria-pressed={state.paused}
             >
               {state.paused ? t('liveMatch.resume') : t('liveMatch.pause')}
@@ -334,7 +291,7 @@ function MatchPlayer({
               label={t('liveMatch.speed')}
               options={speedOptions}
               value={state.speed}
-              onChange={(speed) => dispatch({ type: 'setSpeed', speed })}
+              onChange={(speed) => apply({ type: 'setSpeed', speed })}
             />
             <FocusButton onPress={simulateRest}>{t('liveMatch.simulateRest')}</FocusButton>
           </div>
@@ -356,15 +313,13 @@ function MatchPlayer({
                 <h2>{t('liveMatch.statsTitle')}</h2>
                 {stats}
               </>
+            ) : textOnly ? (
+              <>
+                <h2>{t('liveMatch.chronicleTitle')}</h2>
+                {chronicle}
+              </>
             ) : (
-              <PitchView
-                shown={state.shown}
-                home={home}
-                away={away}
-                followedSide={ownSide}
-                running={!state.paused && !held && !errorKey}
-                speed={state.speed === 'instant' ? 1 : Number(state.speed)}
-              />
+              <PitchView playback={playback} home={home} away={away} followedSide={ownSide} />
             )}
           </div>
           <div className={`${styles.panel} ${mstyles.box} ${mstyles.lower}`}>
@@ -373,7 +328,10 @@ function MatchPlayer({
             ) : (
               <OptionGroup<Tab>
                 label={t('liveMatch.tabs')}
-                options={TABS.map((x) => ({ value: x, label: t(`liveMatch.tab.${x}`) }))}
+                options={TABS.filter((x) => !textOnly || x !== 'chronicle').map((x) => ({
+                  value: x,
+                  label: t(`liveMatch.tab.${x}`),
+                }))}
                 value={tab}
                 onChange={setTab}
               />

@@ -3,7 +3,7 @@
   "lateGoalMinute": 80,
   "pacing": {
     "pauseMs": [1300, 1900, 3200, 5500],
-    "speedDivisor": { "1": 1, "2": 2, "4": 4 },
+    "speedDivisor": { "1": 1, "2": 2, "4": 4, "chances": 8 },
     "minPauseMs": 120
   },
   "colour": {
@@ -30,6 +30,10 @@
     "swingFloor": 0.2,
     "losingBoost": 2
   },
+  "woodwork": {
+    "open": { "post": 55, "bar": 35, "angle": 10 },
+    "penalty": { "post": 60, "bar": 40 }
+  },
   "news": {
     "bigMargin": 3,
     "lastMinute": 88,
@@ -50,7 +54,9 @@
     "goal.lead.own",
     "goal.lead.rival",
     "shot.off.own",
-    "shot.woodwork.rival",
+    "shot.woodwork.post.rival",
+    "shot.woodwork.bar.rival",
+    "shot.woodwork.angle.rival",
     "shot.penalty.saved.rival",
     "shot.penalty.off.own",
     "shot.penalty.off.rival",
@@ -104,14 +110,17 @@
       "period.end.H1.v3", "period.start.ET1.v3", "period.start.H1.v2", "period.start.H2.v2", "period.start.PENS.v1",
       "period.start.PENS.v2", "shootoutKick.missed.own.v1", "shootoutKick.missed.rival.v1",
       "shootoutKick.missed.rival.v3", "shootoutKick.scored.own.v3", "shootoutKick.scored.rival.v3",
-      "shot.penalty.off.rival.v2", "shot.penalty.saved.rival.v3", "shot.woodwork.rival.v3", "stoppage.v3"
+      "shot.penalty.off.rival.v2", "shot.penalty.saved.rival.v3", "shot.woodwork.post.rival.v2",
+      "shot.woodwork.bar.rival.v2", "shot.woodwork.angle.rival.v3", "shot.penalty.woodwork.post.rival.v3",
+      "shot.penalty.woodwork.bar.rival.v3", "stoppage.v3"
     ],
     "theirs": [
       "closed.curva.tension.v4", "closed.fullTime.draw.v2", "closed.goal.equalizer.rival.v1",
       "closed.goal.lead.rival.v1", "closed.goal.normal.rival.v1", "closed.goal.ownGoal.rival.v3",
       "closed.penaltyAwarded.rival.v2", "closed.period.end.H1.v3", "closed.shootoutKick.missed.own.v1",
       "closed.shootoutKick.missed.rival.v2", "closed.shootoutKick.scored.rival.v1", "closed.shot.penalty.off.own.v2",
-      "closed.shot.penalty.off.rival.v3", "closed.shot.penalty.saved.rival.v3", "closed.shot.woodwork.rival.v3"
+      "closed.shot.penalty.off.rival.v3", "closed.shot.penalty.saved.rival.v3", "closed.shot.woodwork.post.rival.v2",
+      "closed.shot.woodwork.bar.rival.v2"
     ]
   }
 }

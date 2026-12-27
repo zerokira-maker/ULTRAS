@@ -2,13 +2,41 @@ import { useTranslation } from 'react-i18next';
 import i18next, { LANGUAGES } from '@/i18n';
 import type { AutosaveFrequency } from '@/data/schemas/balance';
 import { useGameActions, useGameStore } from '../store/gameStore';
-import { MATCH_SPEEDS, TEXT_SCALES, prefsStore, usePrefs } from '../prefs';
+import {
+  EFFECT_LEVELS,
+  MATCH_SPEEDS,
+  MATCH_VIEWS,
+  MOTIONS,
+  QUALITIES,
+  TEXT_SCALES,
+  prefsStore,
+  usePrefs,
+  type Prefs,
+} from '../prefs';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import styles from './screens.module.css';
 
 const AUTOSAVE_OPTIONS: AutosaveFrequency[] = ['off', 'weekly', 'monthly'];
 const CONTROL_ROWS = ['move', 'confirm', 'back', 'tabs', 'continue', 'inbox'] as const;
+
+/** One preference of the interface: its name and the choices. */
+function PrefRow<K extends keyof Prefs>({ name, options }: { name: K; options: readonly Prefs[K][] }) {
+  const { t } = useTranslation();
+  const value = usePrefs((s) => s[name]);
+  const label = t(`settings.${name as string}`);
+  return (
+    <div className={styles.row}>
+      <span>{label}</span>
+      <OptionGroup<Prefs[K]>
+        label={label}
+        value={value}
+        onChange={(v) => prefsStore.getState().setPrefs({ [name]: v })}
+        options={options.map((o) => ({ value: o, label: t(`settings.${name as string}Option.${o as string}`) }))}
+      />
+    </div>
+  );
+}
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -45,15 +73,15 @@ export function SettingsScreen() {
             options={TEXT_SCALES.map((s) => ({ value: s, label: t(`settings.textSizeOption.${s}`) }))}
           />
         </div>
-        <div className={styles.row}>
-          <span>{t('settings.matchSpeed')}</span>
-          <OptionGroup
-            label={t('settings.matchSpeed')}
-            value={prefs.matchSpeed}
-            onChange={(matchSpeed) => prefsStore.getState().setPrefs({ matchSpeed })}
-            options={MATCH_SPEEDS.map((s) => ({ value: s, label: t(`settings.matchSpeedOption.${s}`) }))}
-          />
-        </div>
+        <PrefRow name="motion" options={MOTIONS} />
+      </div>
+
+      <div className={styles.panel}>
+        <h2>{t('settings.match')}</h2>
+        <PrefRow name="matchView" options={MATCH_VIEWS} />
+        <PrefRow name="matchSpeed" options={MATCH_SPEEDS} />
+        <PrefRow name="quality" options={QUALITIES} />
+        <PrefRow name="effects" options={EFFECT_LEVELS} />
       </div>
 
       {settings && (

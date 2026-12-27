@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { createPrefsStore, parsePrefs, PREFS_STORAGE_KEY, DEFAULT_PREFS } from '@/ui/prefs';
+import {
+  createPrefsStore,
+  DEFAULT_PREFS,
+  EFFECT_LEVELS,
+  isMotionReduced,
+  MATCH_SPEEDS,
+  MATCH_VIEWS,
+  MOTIONS,
+  parsePrefs,
+  PREFS_STORAGE_KEY,
+  QUALITIES,
+} from '@/ui/prefs';
+import { PLAY_SPEEDS, SIGNS } from '@/ui/screens/match/logic';
 import { formatCurrency, formatDate, formatMonth, formatSeason } from '@/ui/format';
 import { MAX_SEED, parseSeed } from '@/ui/seed';
 import { uiStore } from '@/ui/uiStore';
@@ -10,6 +22,8 @@ describe('prefs', () => {
     expect(parsePrefs(null)).toEqual(DEFAULT_PREFS);
     expect(parsePrefs('not json')).toEqual(DEFAULT_PREFS);
     expect(parsePrefs('{"language":"fr","textScale":"huge"}')).toEqual(DEFAULT_PREFS);
+    // The speeds of before the 2D match are not there any more.
+    expect(parsePrefs('{"matchSpeed":"fast","quality":"ultra","effects":1}')).toEqual(DEFAULT_PREFS);
   });
 
   it('persists changes', () => {
@@ -19,6 +33,13 @@ describe('prefs', () => {
     store.getState().setPrefs({ language: 'en', textScale: 'large' });
     expect(JSON.parse(data.get(PREFS_STORAGE_KEY) ?? '{}')).toMatchObject({ language: 'en', textScale: 'large' });
     expect(createPrefsStore(storage).getState().language).toBe('en');
+  });
+});
+
+describe('reduced motion', () => {
+  it('follows the system, unless it is chosen here', () => {
+    expect([isMotionReduced('system', true), isMotionReduced('system', false)]).toEqual([true, false]);
+    expect([isMotionReduced('reduced', false), isMotionReduced('full', true)]).toEqual([true, false]);
   });
 });
 
@@ -62,7 +83,14 @@ describe('ui i18n keys', () => {
       ...['home', 'inbox', 'settings', 'saves'].map((s) => `nav.${s}`),
       ...['it', 'en'].map((l) => `settings.languageName.${l}`),
       ...['normal', 'large', 'xlarge'].map((s) => `settings.textSizeOption.${s}`),
-      ...['slow', 'normal', 'fast'].map((s) => `settings.matchSpeedOption.${s}`),
+      ...MATCH_SPEEDS.map((s) => `settings.matchSpeedOption.${s}`),
+      ...QUALITIES.map((s) => `settings.qualityOption.${s}`),
+      ...EFFECT_LEVELS.map((s) => `settings.effectsOption.${s}`),
+      ...MOTIONS.map((s) => `settings.motionOption.${s}`),
+      ...MATCH_VIEWS.map((s) => `settings.matchViewOption.${s}`),
+      ...['matchSpeed', 'quality', 'effects', 'motion', 'matchView'].map((s) => `settings.${s}`),
+      ...PLAY_SPEEDS.map((s) => `liveMatch.speedOption.${s}`),
+      ...SIGNS.map((s) => `liveMatch.sign.${s}`),
       ...['info', 'news', 'decision'].map((k) => `inbox.kind.${k}`),
       ...['match', 'deadline'].map((k) => `agenda.${k}`),
       ...['move', 'confirm', 'back', 'tabs', 'continue', 'inbox'].flatMap((r) =>

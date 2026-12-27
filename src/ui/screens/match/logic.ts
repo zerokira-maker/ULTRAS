@@ -1,25 +1,122 @@
 /**
- * Pure logic of the match screen: playback pacing and queue (the UI drives the
- * timer, the simulation stays deterministic and never depends on it) and the
- * tabellino derived from the lines already shown (no spoilers).
+ * Pure logic of the match screen: queue of the lines, how much of the match runs in a frame (the
+ * simulation stays deterministic and never depends on it) and the tabellino derived from the lines
+ * already shown (no spoilers).
  */
 import type { ChronicleLine, TabEntry } from '@/sim/football/chronicle';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
-import type { LivePeriod } from '@/sim/football/liveTypes';
+import type { LivePeriod, Side } from '@/sim/football/liveTypes';
+import { lineTicks, TICK, type Cue } from '@/render/director';
+import type { Show } from '@/render/show';
 
-export const SPEEDS = ['1', '2', '4', 'instant'] as const;
+/** "chances" = fast, but at 1x from the pass before a shot; "instant" is the "simulate the rest" button. */
+export const SPEEDS = ['1', '2', '4', 'chances', 'instant'] as const;
 export type Speed = (typeof SPEEDS)[number];
-/** Speeds offered while playing; "instant" is the "simulate the rest" button. */
-export const PLAY_SPEEDS = ['1', '2', '4'] as const satisfies readonly Speed[];
+/** Speeds offered while playing. */
+export const PLAY_SPEEDS = ['1', '2', '4', 'chances'] as const satisfies readonly Speed[];
 
 type Pacing = MatchChronicleView['pacing'];
 
-/** Pause (ms) after showing a line of `weight`; 0 for the instant speed. */
-export function pauseFor(pacing: Pacing, weight: number, speed: Speed): number {
-  if (speed === 'instant') return 0;
-  const base = pacing.pauseMs[Math.min(3, Math.max(0, weight))] ?? 0;
-  const divisor = pacing.speedDivisor[speed] ?? 1;
-  return Math.max(pacing.minPauseMs, Math.round(base / divisor));
+const CHANCES: readonly (ChronicleLine['eventKind'] | null)[] = ['keyPass', 'shot', 'goal', 'penaltyAwarded', 'shootoutKick'];
+
+/** How many times faster than 1x a line runs. A line never gets shorter than `minPauseMs`. */
+export function rateOf(pacing: Pacing, line: Pick<ChronicleLine, 'eventKind' | 'weight'>, speed: Speed): number {
+  const chance = CHANCES.includes(line.eventKind) || line.weight === 3;
+  const wanted = speed === 'instant' || (speed === 'chances' && chance) ? 1 : (pacing.speedDivisor[speed] ?? 1);
+  return Math.min(wanted, (pacing.pauseMs[line.weight] ?? pacing.minPauseMs) / pacing.minPauseMs);
+}
+
+/** Milliseconds a line takes on the screen; 0 for the instant speed. */
+export const lineMs = (pacing: Pacing, line: Pick<ChronicleLine, 'eventKind' | 'weight'>, speed: Speed): number =>
+  speed === 'instant' ? 0 : (lineTicks(pacing, line.weight) * TICK * 1000) / rateOf(pacing, line, speed);
+
+/** What plays a line: the pitch (render/show.ts), or the text alone. */
+export interface LinePlayer {
+  readonly line: ChronicleLine | null;
+  readonly t: number;
+  readonly duration: number;
+  /** The line has run its length: the next one can start. */
+  readonly over: boolean;
+  onCue: ((cue: Cue) => void) | null;
+  begin(line: ChronicleLine, next: ChronicleLine | null): void;
+  tick(): void;
+}
+
+/** The chronicle without the pitch: each line appears at once and lasts as long as it would on the pitch. */
+export class TextPlayer implements LinePlayer {
+  line: ChronicleLine | null = null;
+  t = 0;
+  duration = 0;
+  onCue: LinePlayer['onCue'] = null;
+  constructor(private readonly pacing: Pacing) {}
+  get over(): boolean {
+    return this.line === null || this.t >= this.duration;
+  }
+  begin(line: ChronicleLine): void {
+    this.line = line;
+    this.t = 0;
+    this.duration = lineTicks(this.pacing, line.weight);
+  }
+  tick(): void {
+    if (this.line && this.t === 0) this.onCue?.({ kind: 'reveal', line: this.line });
+    this.t++;
+  }
+}
+
+/** Reduced motion: one still picture per line, of the moment its text tells; the text comes with it. */
+export class StillPlayer implements LinePlayer {
+  line: ChronicleLine | null = null;
+  t = 0;
+  duration = 0;
+  /** A new picture to draw. */
+  fresh = true;
+  constructor(readonly show: Show) {}
+  get onCue(): LinePlayer['onCue'] {
+    return this.show.onCue;
+  }
+  set onCue(listener: LinePlayer['onCue']) {
+    this.show.onCue = listener;
+  }
+  get over(): boolean {
+    return this.line === null || this.t >= this.duration;
+  }
+  begin(line: ChronicleLine, next: ChronicleLine | null): void {
+    this.line = line;
+    this.t = 0;
+    this.show.begin(line, next);
+    this.duration = this.show.duration;
+    this.show.toReveal();
+    this.fresh = true;
+  }
+  tick(): void {
+    this.t++;
+    // The rest of the scene goes on unseen: the next line starts from where it ends.
+    if (this.over) while (!this.show.over) this.show.tick();
+  }
+}
+
+/**
+ * Plays `seconds` of the match, one fixed step at a time, going on to the next line when one is over.
+ * Returns the seconds left: less than a step, or all that could not be played because there are no more lines.
+ */
+export function play(
+  player: LinePlayer,
+  seconds: number,
+  rate: (line: ChronicleLine) => number,
+  next: () => readonly [ChronicleLine, ChronicleLine | null] | null,
+): number {
+  let left = seconds;
+  for (;;) {
+    if (player.over) {
+      const lines = next();
+      if (!lines) return left;
+      player.begin(...lines);
+    }
+    const step = TICK / rate(player.line as ChronicleLine);
+    if (left < step) return left;
+    left -= step;
+    player.tick();
+  }
 }
 
 export interface PlaybackState {
@@ -33,27 +130,21 @@ export interface PlaybackState {
   finished: boolean;
   paused: boolean;
   speed: Speed;
-  /** The pause owed to the last line was already spent before fetching: the next line shows at once. */
-  due: boolean;
 }
 
 export type PlaybackAction =
-  | { type: 'load'; lines: ChronicleLine[]; lastSeq: number; finished: boolean }
-  | { type: 'enqueue'; lines: ChronicleLine[]; lastSeq: number; finished: boolean; due?: boolean }
+  | { type: 'enqueue'; lines: ChronicleLine[]; lastSeq: number; finished: boolean }
   | { type: 'next' }
   | { type: 'drain' }
   | { type: 'setSpeed'; speed: Speed }
   | { type: 'setPaused'; paused: boolean };
 
-export function initialPlayback(paused = false): PlaybackState {
-  return { shown: [], queue: [], lastSeq: 0, finished: false, paused, speed: '1', due: false };
+export function initialPlayback(paused = false, speed: Speed = '1'): PlaybackState {
+  return { shown: [], queue: [], lastSeq: 0, finished: false, paused, speed };
 }
 
 export function playbackReducer(state: PlaybackState, action: PlaybackAction): PlaybackState {
   switch (action.type) {
-    case 'load':
-      // History of a match already in progress / a report: shown at once.
-      return { ...state, shown: action.lines, queue: [], lastSeq: action.lastSeq, finished: action.finished };
     case 'enqueue': {
       // Lines of events already fetched (e.g. by a refresh after a curva action) are not queued twice.
       const fresh = action.lines.filter((l) => l.seq > state.lastSeq);
@@ -62,15 +153,14 @@ export function playbackReducer(state: PlaybackState, action: PlaybackAction): P
         queue: [...state.queue, ...fresh],
         lastSeq: Math.max(state.lastSeq, action.lastSeq),
         finished: action.finished,
-        due: state.due || action.due === true,
       };
     }
     case 'next': {
       const [line, ...rest] = state.queue;
-      return line ? { ...state, shown: [...state.shown, line], queue: rest, due: false } : state;
+      return line ? { ...state, shown: [...state.shown, line], queue: rest } : state;
     }
     case 'drain':
-      return { ...state, shown: [...state.shown, ...state.queue], queue: [], due: false };
+      return { ...state, shown: [...state.shown, ...state.queue], queue: [] };
     case 'setSpeed':
       return { ...state, speed: action.speed };
     case 'setPaused':
@@ -81,13 +171,6 @@ export function playbackReducer(state: PlaybackState, action: PlaybackAction): P
 /** Playback needs more events from the worker. */
 export const needsFetch = (s: PlaybackState): boolean => !s.finished && s.queue.length === 0;
 export const isDone = (s: PlaybackState): boolean => s.finished && s.queue.length === 0;
-
-/** Delay before the match moves on: the pause owed to the last line shown. */
-export function nextDelay(s: PlaybackState, pacing: Pacing): number {
-  if (s.due) return 0;
-  const last = s.shown[s.shown.length - 1];
-  return pauseFor(pacing, last?.weight ?? 0, s.speed);
-}
 
 export interface Clock {
   period: LivePeriod;
@@ -124,4 +207,31 @@ export const minuteText = (minute: number, added: number): string => (added > 0 
 /** Plays today: the planned match is dated today (Home and match screen buttons). */
 export function playsToday(plan: { date: string } | undefined, today: string): boolean {
   return plan !== undefined && plan.date === today;
+}
+
+/** Every word that can appear over the pitch (i18n: liveMatch.sign). */
+export const SIGNS = [
+  ...['goal', 'save', 'block', 'miss', 'foul', 'offside', 'penalty', 'corner'],
+  ...['post', 'bar', 'angle', 'yellow', 'secondYellow', 'red'],
+];
+
+/** The word for what has just happened on the pitch, and whose it is. */
+export function signOf(cue: Cue): { name: string; side: Side } | null {
+  switch (cue.kind) {
+    case 'goal':
+    case 'save':
+    case 'block':
+    case 'miss':
+    case 'foul':
+    case 'offside':
+    case 'penalty':
+    case 'corner':
+      return { name: cue.kind, side: cue.side };
+    case 'woodwork':
+      return { name: cue.part, side: cue.side };
+    case 'card':
+      return { name: cue.color, side: cue.side };
+    default:
+      return null;
+  }
 }

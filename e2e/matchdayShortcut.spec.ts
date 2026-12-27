@@ -66,7 +66,7 @@ test('a match left half way is offered again, and only that', async ({ page }) =
   await expect(bar).toContainText('La partita è in corso');
   await expect(bar.getByRole('button', { name: 'Simula' })).toHaveCount(0);
   await bar.getByRole('button', { name: 'Torna alla partita' }).click();
-  await page.getByRole('button', { name: 'Simula fino alla fine' }).click();
+  await page.getByRole('button', { name: 'Simula il resto' }).click();
   await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
   await goTo(page, 'Gruppo');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

@@ -1,97 +1,123 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ChronicleLine } from '@/sim/football/chronicle';
+import { PRESENTATION } from '@/data/presentation';
 import type { Side } from '@/sim/football/liveTypes';
 import type { ClubRef } from '@/sim/football/views';
-import { advance, attackingRight, currentScene, enterScene, onPitch, ringOf, settled, shirts, type PitchState } from '@/render/pitch';
-import { clockOf } from './logic';
-import { drawPitch } from '@/render/pitchCanvas';
+import { attackingRight, looksLike, ringOf, shirts } from '@/render/pitch';
+import { keeperShirts, PitchPainter, type Colours } from '@/render/pitchCanvas';
+import { governorOf } from '@/render/quality';
+import { usePrefs } from '../../prefs';
+import { clockOf, signOf } from './logic';
+import type { MatchPlayback } from './useMatchPlayback';
 import mstyles from './match.module.css';
 
-/** Longest step of one frame (s): after a hidden tab the animation resumes instead of jumping. */
-const MAX_FRAME = 0.05;
+/** The word over the pitch for what has just happened: what a sound says is always written too. */
+interface Sign {
+  id: number;
+  name: string;
+  side: Side;
+  until: number;
+}
 
-const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** The match on a small 2D pitch, staged from the chronicle lines shown so far. */
-export function PitchView({
-  shown,
-  home,
-  away,
-  followedSide,
-  running,
-  speed,
-}: {
-  shown: readonly ChronicleLine[];
+/** The match on the 2D pitch, with the two stands beside it. */
+export function PitchView({ playback, home, away, followedSide }: {
+  playback: MatchPlayback;
   home: ClubRef;
   away: ClubRef;
   followedSide: Side;
-  /** False while the match is paused: the picture freezes. */
-  running: boolean;
-  /** Playback speed (1, 2, 4). */
-  speed: number;
 }) {
   const { t } = useTranslation();
+  const { show, state, listener, still } = playback;
+  const quality = usePrefs((s) => s.quality);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const scene = useMemo(() => currentScene(shown), [shown]);
-  const count = useMemo(() => onPitch(shown), [shown]);
-  const colours = useMemo(() => shirts(home.colors, away.colors), [home.colors, away.colors]);
-  const right = attackingRight(clockOf(shown).period, followedSide);
+  const [sign, setSign] = useState<Sign | null>(null);
+  const shown = useRef<Sign | null>(null);
+  // By value: every answer of the worker brings new arrays, and new colours mean drawing everything again.
+  const [home1, home2] = home.colors;
+  const [away1, away2] = away.colors;
+  const colours = useMemo(() => {
+    const clubs: Colours['clubs'] = { home: [home1, home2], away: [away1, away2] };
+    const kit = shirts(clubs.home, clubs.away);
+    return { shirts: kit, keepers: keeperShirts(kit, looksLike), clubs };
+  }, [home1, home2, away1, away2]);
+  const { matchId } = playback.centre;
+  const governor = useMemo(() => governorOf(matchId, PRESENTATION.quality, quality), [matchId, quality]);
+
+  // The ends change when the picture does, a moment before the text says it.
+  const [cut, setCut] = useState(0);
+  const right = useMemo(
+    () => show?.right ?? attackingRight(clockOf(state.shown).period, followedSide),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [show, cut, followedSide],
+  );
   const [toRight, toLeft] = right === 'home' ? [home, away] : [away, home];
   const left: Side = right === 'home' ? 'away' : 'home';
-  const state = useRef<PitchState | null>(null);
-  const staged = useRef<string | null>(null);
 
   useEffect(() => {
     const el = canvas.current;
-    const ctx = el?.getContext('2d');
-    if (!el || !ctx) return;
-    const still = reducedMotion();
-    if (state.current === null || still) state.current = settled(scene, count);
-    else if (staged.current !== scene.id) state.current = enterScene(state.current, scene);
-    staged.current = scene.id;
-
-    const draw = () => {
-      const ratio = window.devicePixelRatio || 1;
-      const { clientWidth: w, clientHeight: h } = el;
-      if (el.width !== Math.round(w * ratio) || el.height !== Math.round(h * ratio)) {
-        el.width = Math.round(w * ratio);
-        el.height = Math.round(h * ratio);
-      }
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (state.current) drawPitch(ctx, w, h, state.current, colours, right);
+    if (!el || !show) return;
+    const painter = new PitchPainter(el, colours);
+    let blend = 1;
+    /** Still pictures: the word belongs to the picture about to be drawn. */
+    let fresh = false;
+    const say = (next: Sign | null) => {
+      if (next !== shown.current) setSign((shown.current = next));
     };
+    const draw = () => painter.draw(show, blend, show.right, governor.level);
+    painter.resize();
     draw();
-    const observer = new ResizeObserver(draw);
+    const observer = new ResizeObserver(() => {
+      if (painter.resize()) draw();
+    });
     observer.observe(el);
-
-    let frame = 0;
-    if (running && !still) {
-      let last = performance.now();
-      const loop = (now: number) => {
-        const dt = Math.min(MAX_FRAME, Math.max(0, (now - last) / 1000)) * speed;
-        last = now;
-        if (state.current) state.current = advance(state.current, scene, count, dt);
+    listener.current = {
+      frame(at, gap, idle) {
+        if (idle) return governor.calibrate(gap);
+        if (!still) governor.frame(gap);
+        blend = at;
         draw();
-        frame = requestAnimationFrame(loop);
-      };
-      frame = requestAnimationFrame(loop);
-    }
+        if (still ? !fresh : shown.current && show.stage.now > shown.current.until) say(null);
+        fresh = false;
+      },
+      cue(cue) {
+        if (cue.kind === 'cut') {
+          setCut((n) => n + 1);
+          say(null);
+        }
+        const what = signOf(cue);
+        if (!what) return;
+        fresh = true;
+        say({ ...what, id: show.stage.now, until: show.stage.now + show.stage.cfg.ticks.label });
+      },
+    };
     return () => {
-      cancelAnimationFrame(frame);
+      listener.current = null;
       observer.disconnect();
     };
-  }, [scene, count, colours, right, running, speed]);
+  }, [show, colours, governor, listener, still]);
 
   return (
     <div className={mstyles.pitch} data-testid="pitch">
-      <canvas ref={canvas} role="img" aria-label={t('liveMatch.pitchLabel', { right: toRight.name, left: toLeft.name })} />
+      <div className={mstyles.stage}>
+        <canvas ref={canvas} role="img" aria-label={t('liveMatch.pitchLabel', { right: toRight.name, left: toLeft.name })} />
+        {sign && (
+          // The chronicle says it to who does not see the pitch.
+          <p
+            key={sign.id}
+            className={`${mstyles.sign} ${sign.name === 'goal' ? mstyles.signGoal : ''} ${still ? '' : mstyles.signIn}`}
+            aria-hidden="true"
+            data-testid="sign"
+          >
+            {t(`liveMatch.sign.${sign.name}`)} · {(sign.side === 'home' ? home : away).shortName}
+          </p>
+        )}
+      </div>
       <div className={mstyles.pitchLegend} aria-hidden="true">
         <span>
-          <i style={{ background: colours[right], borderColor: ringOf(colours[right]) }} /> {toRight.shortName} →
+          <i style={{ background: colours.shirts[right], borderColor: ringOf(colours.shirts[right]) }} /> {toRight.shortName} →
         </span>
         <span>
-          ← {toLeft.shortName} <i style={{ background: colours[left], borderColor: ringOf(colours[left]) }} />
+          ← {toLeft.shortName} <i style={{ background: colours.shirts[left], borderColor: ringOf(colours.shirts[left]) }} />
         </span>
       </div>
     </div>

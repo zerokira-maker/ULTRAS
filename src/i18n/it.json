@@ -501,11 +501,36 @@
       "large": "Grande",
       "xlarge": "Molto grande"
     },
-    "matchSpeed": "Velocità della partita",
+    "motion": "Animazioni",
+    "motionOption": {
+      "system": "Come il sistema",
+      "reduced": "Ridotte",
+      "full": "Complete"
+    },
+    "match": "Giorno di partita",
+    "matchView": "Come si segue",
+    "matchViewOption": {
+      "pitch": "Campo e cronaca",
+      "text": "Solo cronaca"
+    },
+    "matchSpeed": "Velocità iniziale della partita",
     "matchSpeedOption": {
-      "slow": "Lenta",
-      "normal": "Normale",
-      "fast": "Veloce"
+      "1": "1×",
+      "2": "2×",
+      "4": "4×"
+    },
+    "quality": "Qualità del campo",
+    "qualityOption": {
+      "auto": "Automatica",
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa"
+    },
+    "effects": "Effetti e scosse",
+    "effectsOption": {
+      "full": "Pieni",
+      "reduced": "Ridotti",
+      "none": "Nessuno"
     },
     "interrupts": "Il Continua si ferma per",
     "autosaveLabel": "Salvataggio automatico",
@@ -10078,9 +10103,10 @@
       "1": "1×",
       "2": "2×",
       "4": "4×",
+      "chances": "Occasioni",
       "instant": "Istantanea"
     },
-    "simulateRest": "Simula fino alla fine",
+    "simulateRest": "Simula il resto",
     "minute": "{minute}'",
     "aet": "dopo i supplementari",
     "pens": "rigori {home}-{away}",
@@ -10110,6 +10136,22 @@
       "stats": "Statistiche"
     },
     "pitchLabel": "Campo: {right} attacca verso destra, {left} verso sinistra",
+    "sign": {
+      "goal": "Gol",
+      "post": "Palo",
+      "bar": "Traversa",
+      "angle": "Incrocio dei pali",
+      "save": "Parata",
+      "block": "Respinto",
+      "miss": "Fuori",
+      "foul": "Fallo",
+      "offside": "Fuorigioco",
+      "corner": "Calcio d’angolo",
+      "penalty": "Rigore",
+      "yellow": "Ammonizione",
+      "secondYellow": "Doppio giallo: espulso",
+      "red": "Espulsione"
+    },
     "goalsTitle": "Marcatori",
     "noGoals": "Nessun gol.",
     "cardsTitle": "Cartellini",
@@ -10952,7 +10994,7 @@
           "v4": "Conclusione di {footballer} bloccata a terra dal portiere.",
           "v5": "Il portiere avversario nega il gol a {footballer} con un riflesso.",
           "v6": "{footballer} incrocia il tiro, il portiere ci arriva con la punta delle dita.",
-          "v7": "Tiro angolato di {footballer}, il portiere si allunga e devia in corner."
+          "v7": "Tiro angolato di {footballer}, il portiere si allunga e respinge."
         },
         "rival": {
           "v1": "{footballer} calcia dal limite, il portiere respinge in due tempi.",
@@ -10965,17 +11007,53 @@
         }
       },
       "woodwork": {
-        "own": {
-          "v1": "{footballer} colpisce il palo, il pallone esce di un soffio.",
-          "v2": "Traversa di {footballer}! Lo stadio trattiene il fiato.",
-          "v3": "Palo pieno di {footballer}, sfortuna nera.",
-          "v4": "Il legno salva gli avversari sul tiro di {footballer}."
+        "post": {
+          "own": {
+            "v1": "{footballer} colpisce il palo, il pallone esce di un soffio.",
+            "v2": "Palo pieno di {footballer}, sfortuna nera.",
+            "v3": "Rasoterra di {footballer}, il portiere è battuto ma il palo no. La difesa spazza.",
+            "v4": "{footballer} calcia sul primo palo e lo prende in pieno: la palla torna in campo.",
+            "v5": "Il tiro di {footballer} tocca la base del palo e scivola sul fondo.",
+            "v6": "Diagonale di {footballer}, palo interno. Il pallone attraversa lo specchio e non entra."
+          },
+          "rival": {
+            "v1": "{footballer} colpisce il palo: brivido per {club, il}.",
+            "v2": "Palo di {footballer}, la curva respira.",
+            "v3": "{footballer} calcia a incrociare e prende il palo esterno. Pallone sul fondo.",
+            "v4": "Il nostro portiere resta fermo sul tiro di {footballer}: ci pensa il palo.",
+            "v5": "Tiro secco di {footballer}, palo. Il pallone torna in area e la difesa lo allontana.",
+            "v6": "{footballer} trova lo spazio per calciare, il palo gli dice di no. {club, il_cap} si salva."
+          }
         },
-        "rival": {
-          "v1": "{footballer} colpisce il palo: brivido per {club, il}.",
-          "v2": "Traversa di {footballer}, la palla torna in campo.",
-          "v3": "Palo di {footballer}, la curva respira.",
-          "v4": "Il legno ci salva sul tiro di {footballer}."
+        "bar": {
+          "own": {
+            "v1": "Traversa di {footballer}! Lo stadio trattiene il fiato.",
+            "v2": "{footballer} calcia forte sotto misura: traversa, e la difesa libera di testa.",
+            "v3": "Il tiro di {footballer} sfiora la parte alta della traversa e finisce sul fondo.",
+            "v4": "Portiere scavalcato, ma il pallone di {footballer} si abbassa tardi e sbatte sulla traversa.",
+            "v5": "La traversa trema sul tiro di {footballer}. Il pallone ricade in area e viene allontanato."
+          },
+          "rival": {
+            "v1": "Traversa di {footballer}, la palla torna in campo.",
+            "v2": "{footballer} calcia di potenza e centra la traversa. In curva qualcuno si era già voltato.",
+            "v3": "Il tiro di {footballer} si impenna, tocca la traversa e va sul fondo.",
+            "v4": "Il nostro portiere è fuori dai pali, {footballer} lo scavalca: lo salva la traversa.",
+            "v5": "Traversa piena di {footballer}. Il pallone rimbalza al limite, i nostri spazzano."
+          }
+        },
+        "angle": {
+          "own": {
+            "v1": "Incrocio dei pali di {footballer}. Più in là di così il portiere non poteva arrivare.",
+            "v2": "{footballer} cerca il sette e trova l'incrocio dei pali: il pallone schizza sul fondo.",
+            "v3": "Il tiro di {footballer} si stampa all'incrocio. Dalle tribune un urlo che resta a metà.",
+            "v4": "L'incrocio dei pali respinge il pallone di {footballer}, la difesa lo butta lontano."
+          },
+          "rival": {
+            "v1": "Incrocio dei pali di {footballer}. Il nostro portiere può solo seguirlo con gli occhi.",
+            "v2": "{footballer} calcia verso il sette: il pallone tocca l'incrocio e si perde sul fondo.",
+            "v3": "Il pallone di {footballer} sbatte all'incrocio dei pali. In curva cala il silenzio, poi riparte il tamburo.",
+            "v4": "Gran tiro di {footballer}, l'incrocio lo respinge. La difesa {club, del} allontana in affanno."
+          }
         }
       },
       "penalty": {
@@ -11004,15 +11082,31 @@
           }
         },
         "woodwork": {
-          "own": {
-            "v1": "{footballer} calcia il rigore sul palo.",
-            "v2": "Traversa sul rigore di {footballer}, che non ci crede.",
-            "v3": "Il legno ferma il rigore di {footballer}."
+          "post": {
+            "own": {
+              "v1": "{footballer} calcia il rigore sul palo.",
+              "v2": "Portiere da una parte, pallone dall'altra: il rigore di {footballer} si ferma sul palo.",
+              "v3": "{footballer} angola troppo il rigore: palo esterno e pallone sul fondo.",
+              "v4": "Palo dal dischetto per {footballer}. La difesa arriva prima di tutti e allontana."
+            },
+            "rival": {
+              "v1": "{footballer} colpisce il palo dal dischetto.",
+              "v2": "Il palo respinge il rigore di {footballer}.",
+              "v3": "Rigore di {footballer}, palo. La curva esulta come se avesse parato lei.",
+              "v4": "Nostro portiere spiazzato, ma {footballer} tocca il palo esterno e il rigore va sul fondo."
+            }
           },
-          "rival": {
-            "v1": "{footballer} colpisce il palo dal dischetto.",
-            "v2": "Rigore sulla traversa per {footballer}: ci è andata bene.",
-            "v3": "Il palo respinge il rigore di {footballer}."
+          "bar": {
+            "own": {
+              "v1": "Traversa sul rigore di {footballer}, che non ci crede.",
+              "v2": "{footballer} sceglie la potenza dal dischetto: il rigore si schianta sulla traversa.",
+              "v3": "Rigore troppo alto di {footballer}: il pallone tocca la traversa e finisce sul fondo."
+            },
+            "rival": {
+              "v1": "Rigore sulla traversa per {footballer}: ci è andata bene.",
+              "v2": "{footballer} calcia centrale e alto, il rigore sbatte sulla traversa. I nostri allontanano.",
+              "v3": "Il rigore di {footballer} scheggia la traversa e vola sul fondo. In curva ci si abbraccia."
+            }
           }
         }
       }
@@ -11153,7 +11247,7 @@
         "v8": "Triangolazione stretta al limite, ma il tiro non parte.",
         "v9": "{club, il_cap} guadagna metri con un lungo fraseggio sulla trequarti.",
         "v10": "Break a centrocampo e corsa in verticale, la difesa si ritrova scoperta per un attimo.",
-        "v11": "Tiro dal limite che si perde alto sopra la traversa."
+        "v11": "Cambio di gioco verso la fascia opposta, la difesa scala in tempo."
       },
       "rival": {
         "v1": "{opponent} accelera sulla fascia, {club, il} si schiera.",
@@ -11166,27 +11260,27 @@
         "v8": "Il portiere esce bene e anticipa l'attaccante avversario.",
         "v9": "{opponent} costruisce con pazienza e cerca il cross dal fondo.",
         "v10": "Lancio dietro la linea difensiva, il nostro portiere esce a valanga e libera.",
-        "v11": "Tiro {opponent, del} dal limite, deviato in angolo dal nostro difensore."
+        "v11": "{opponent, il_cap} porta palla fino al limite, trova la strada chiusa e torna indietro."
       }
     },
     "keyPass": {
       "own": {
         "v1": "Passaggio filtrante di {footballer}, la difesa si apre.",
-        "v2": "{footballer} serve un pallone perfetto, ma nessuno ci arriva.",
+        "v2": "{footballer} serve un pallone perfetto in area: c'è un compagno libero.",
         "v3": "Verticalizzazione di {footballer} che mette in crisi gli avversari.",
         "v4": "{footballer} illumina la manovra con un tocco in profondità.",
-        "v5": "Cross preciso di {footballer}, la torre sfiora la rete.",
+        "v5": "Cross preciso di {footballer}, in mezzo all'area c'è chi ci arriva.",
         "v6": "{footballer} apre il gioco con un lancio preciso sulla fascia.",
         "v7": "Tocco di prima di {footballer}, la squadra riparte in velocità."
       },
       "rival": {
         "v1": "Passaggio filtrante di {footballer}, brivido per {club, il}.",
-        "v2": "{footballer} serve l'attaccante, la difesa si salva in extremis.",
+        "v2": "{footballer} serve l'attaccante, la difesa è in ritardo.",
         "v3": "Lancio lungo di {footballer} che taglia in due la nostra linea.",
         "v4": "{footballer} inventa un passaggio che mette un compagno solo davanti.",
-        "v5": "Cross teso di {footballer}, il portiere lo intercetta.",
-        "v6": "{footballer} pesca un compagno tra le linee, {club, il} recupera la posizione.",
-        "v7": "Palla in profondità di {footballer}, la nostra difesa legge bene e anticipa."
+        "v5": "Cross teso di {footballer}, il portiere resta tra i pali.",
+        "v6": "{footballer} pesca un compagno tra le linee, nessuno dei nostri esce a chiudere.",
+        "v7": "Palla in profondità di {footballer}, la nostra difesa si fa prendere alle spalle."
       }
     },
     "corner": {
@@ -11603,10 +11697,25 @@
           }
         },
         "woodwork": {
-          "rival": {
-            "v1": "Palo di {footballer}. Il colpo sul legno arriva fino all'ultima fila della tribuna.",
-            "v2": "{footballer} colpisce la traversa, e il nostro portiere urla alla difesa di uscire.",
-            "v3": "Il legno ferma {footballer}. Nel settore ospite avevano già le braccia alzate."
+          "post": {
+            "rival": {
+              "v1": "Palo di {footballer}. Il colpo sul legno arriva fino all'ultima fila della tribuna.",
+              "v2": "Il palo ferma {footballer}. Nel settore ospite avevano già le braccia alzate.",
+              "v3": "{footballer} prende il palo, pallone sul fondo. Si sente il nostro portiere chiedere chi lo marcava."
+            }
+          },
+          "bar": {
+            "rival": {
+              "v1": "{footballer} colpisce la traversa, e il nostro portiere urla alla difesa di uscire.",
+              "v2": "Traversa di {footballer}. Il settore ospite aveva già cominciato a esultare, e si sente solo quello.",
+              "v3": "Il tiro di {footballer} tocca la traversa e va sul fondo. Dalla tribuna un sospiro, poi due applausi."
+            }
+          },
+          "angle": {
+            "rival": {
+              "v1": "Incrocio dei pali di {footballer}. Nel silenzio il legno vibra, e dalla panchina gridano di spazzare.",
+              "v2": "Il pallone di {footballer} scheggia l'incrocio e finisce tra i gradoni vuoti, dietro la porta."
+            }
           }
         },
         "penalty": {

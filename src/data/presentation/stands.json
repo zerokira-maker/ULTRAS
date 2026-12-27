@@ -1,0 +1,35 @@
+{
+  "bpm": { "support": 112, "against": 120, "protest": 100, "memory": 72, "historic": 96 },
+  "clapBpm": 104,
+  "share": 0.1,
+  "seat": { "width": 0.7, "height": 0.78 },
+  "filled": { "floor": 0.06, "exponent": 0.6 },
+  "jump": { "min": 0.05, "max": 0.42 },
+  "moving": { "min": 0.25, "max": 0.95 },
+  "reaction": {
+    "joy": 5,
+    "grief": 5,
+    "gasp": 1.6,
+    "relief": 2.4,
+    "whistle": 3,
+    "flags": 8,
+    "clap": 6,
+    "silence": 8,
+    "protest": 7,
+    "pyro": 8,
+    "banner": 7,
+    "choreography": 10,
+    "chant": 8
+  },
+  "flags": { "usual": 2, "display": 14 },
+  "choreographies": {
+    "mosaic": "cards",
+    "flags": "flags",
+    "tarp": "cloth",
+    "giantBanner": "cloth",
+    "scarves": "scarves",
+    "bigFlags": "bigFlags",
+    "colouredSmoke": "smoke",
+    "multiLevel": "levels"
+  }
+}

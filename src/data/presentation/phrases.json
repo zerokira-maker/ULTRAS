@@ -1,0 +1,445 @@
+{
+  "shots": {
+    "shot.off.own": [
+      { "from": "far", "end": "over" },
+      { "end": "wide" },
+      { "end": "wide" },
+      { "end": "stand" },
+      { "end": "wide" },
+      { "from": "edge", "end": "veryWide" },
+      { "end": "over" }
+    ],
+    "shot.off.rival": [
+      { "from": "far", "end": "over" },
+      { "end": "wide" },
+      { "end": "veryWide" },
+      { "end": "wide" },
+      { "from": "box", "end": "wide" },
+      { "from": "far", "end": "wide" },
+      { "from": "side", "end": "veryWide" }
+    ],
+    "shot.blocked.own": [
+      { "end": "near" },
+      { "from": "close", "end": "near" },
+      { "end": "line" },
+      { "end": "near" }
+    ],
+    "shot.blocked.rival": [
+      { "end": "near" },
+      { "from": "box", "end": "near" },
+      { "end": "near" },
+      { "from": "box", "end": "near" }
+    ],
+    "shot.saved.own": [
+      { "end": "parry" },
+      { "end": "parry" },
+      { "end": "hold" },
+      { "end": "hold", "low": true },
+      { "from": "box", "end": "parry" },
+      { "end": "fingertips" },
+      { "end": "parry" }
+    ],
+    "shot.saved.rival": [
+      { "from": "edge", "end": "parry" },
+      { "end": "parry" },
+      { "end": "hold" },
+      { "end": "hold" },
+      { "end": "punch" },
+      { "end": "fingertips" },
+      { "from": "box", "end": "parry", "keeper": "still" }
+    ],
+    "shot.woodwork.post.own": [
+      { "end": "out" },
+      { "end": "in" },
+      { "end": "in", "low": true },
+      { "end": "in", "post": "near" },
+      { "end": "out", "low": true },
+      { "end": "in", "post": "far" }
+    ],
+    "shot.woodwork.bar.own": [
+      { "end": "in" },
+      { "from": "close", "end": "in" },
+      { "end": "out" },
+      { "end": "in", "keeper": "out" },
+      { "end": "in" }
+    ],
+    "shot.woodwork.angle.own": [
+      { "end": "in" },
+      { "end": "out" },
+      { "end": "in" },
+      { "end": "in" }
+    ],
+    "shot.woodwork.post.rival": [
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "out", "post": "far" },
+      { "end": "in", "keeper": "still" },
+      { "end": "in" },
+      { "end": "in" }
+    ],
+    "shot.woodwork.bar.rival": [
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "out" },
+      { "end": "in", "keeper": "out" },
+      { "end": "in" }
+    ],
+    "shot.woodwork.angle.rival": [
+      { "end": "in", "keeper": "still" },
+      { "end": "out" },
+      { "end": "in" },
+      { "end": "in" }
+    ],
+    "shot.penalty.saved.own": [
+      { "end": "parry" },
+      { "end": "parry" },
+      { "end": "hold" }
+    ],
+    "shot.penalty.saved.rival": [
+      { "end": "parry" },
+      { "end": "parry" },
+      { "end": "hold" }
+    ],
+    "shot.penalty.off.own": [
+      { "end": "over" },
+      { "end": "stand" },
+      { "end": "wide" }
+    ],
+    "shot.penalty.off.rival": [
+      { "end": "wide" },
+      { "end": "stand" },
+      { "end": "wide" }
+    ],
+    "shot.penalty.woodwork.post.own": [
+      { "end": "in" },
+      { "end": "in", "keeper": "wrong" },
+      { "end": "out" },
+      { "end": "in" }
+    ],
+    "shot.penalty.woodwork.bar.own": [
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "out" }
+    ],
+    "shot.penalty.woodwork.post.rival": [
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "out", "keeper": "wrong" }
+    ],
+    "shot.penalty.woodwork.bar.rival": [
+      { "end": "in" },
+      { "end": "in", "post": "centre" },
+      { "end": "out" }
+    ],
+    "goal.normal.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "from": "close", "end": "any" },
+      { "end": "any" },
+      { "end": "corner" }
+    ],
+    "goal.normal.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "from": "box", "end": "any" },
+      { "end": "any" },
+      { "from": "far", "end": "corner" },
+      { "end": "any" }
+    ],
+    "goal.penalty.own": [
+      { "end": "any", "keeper": "wrong" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "centre", "keeper": "wrong" }
+    ],
+    "goal.penalty.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any", "keeper": "wrong" },
+      { "end": "low" }
+    ],
+    "goal.ownGoal.own": [
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "cross" },
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "touch" }
+    ],
+    "goal.ownGoal.rival": [
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "shot" }
+    ],
+    "goal.late.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.late.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.equalizer.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.equalizer.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.lead.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.lead.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "shootoutKick.scored.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any", "keeper": "wrong" }
+    ],
+    "shootoutKick.scored.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "shootoutKick.missed.own": [
+      { "end": "parry" },
+      { "end": "hold" },
+      { "end": "wide" }
+    ],
+    "shootoutKick.missed.rival": [
+      { "end": "parry" },
+      { "end": "parry" },
+      { "end": "over" }
+    ],
+    "closed.shot.off.own": [
+      { "end": "stand" },
+      { "end": "wide" },
+      { "from": "far", "end": "wide" },
+      { "end": "veryWide" },
+      { "end": "wide" },
+      { "end": "over" }
+    ],
+    "closed.shot.woodwork.post.rival": [
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "out" }
+    ],
+    "closed.shot.woodwork.bar.rival": [
+      { "end": "in" },
+      { "end": "in" },
+      { "end": "out" }
+    ],
+    "closed.shot.woodwork.angle.rival": [
+      { "end": "in" },
+      { "end": "out" }
+    ],
+    "closed.shot.penalty.saved.rival": [
+      { "end": "parry" },
+      { "end": "parry" },
+      { "end": "hold" }
+    ],
+    "closed.shot.penalty.off.own": [
+      { "end": "stand" },
+      { "end": "wide" },
+      { "end": "wide" }
+    ],
+    "closed.shot.penalty.off.rival": [
+      { "end": "wide" },
+      { "end": "stand" },
+      { "end": "wide" }
+    ],
+    "closed.goal.normal.own": [
+      { "end": "any", "cheer": "bench" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.normal.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.penalty.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.ownGoal.rival": [
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "touch" },
+      { "end": "any", "own": "touch" }
+    ],
+    "closed.goal.late.own": [
+      { "end": "any", "cheer": "bench" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.late.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.equalizer.own": [
+      { "end": "any", "cheer": "ball" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.equalizer.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.lead.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.goal.lead.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "closed.shootoutKick.scored.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any", "keeper": "wrong" }
+    ],
+    "closed.shootoutKick.scored.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any", "keeper": "wrong" }
+    ],
+    "closed.shootoutKick.missed.own": [
+      { "end": "parry" },
+      { "end": "wide" },
+      { "end": "parry" }
+    ],
+    "closed.shootoutKick.missed.rival": [
+      { "end": "parry" },
+      { "end": "wide" },
+      { "end": "over" }
+    ]
+  },
+  "play": {
+    "attack.own": [
+      { "lane": "wing", "end": "keep" },
+      { "lane": "left", "how": "cross", "end": "cleared" },
+      { "lane": "box", "end": "cleared" },
+      { "lane": "centre", "end": "cut" },
+      { "end": "keep" },
+      { "how": "long", "end": "cut" },
+      { "how": "press", "end": "keep" },
+      { "lane": "centre", "end": "cut" },
+      { "end": "keep" },
+      { "lane": "centre", "end": "keep" },
+      { "lane": "switch", "end": "keep" }
+    ],
+    "attack.rival": [
+      { "lane": "wing", "end": "keep" },
+      { "lane": "wing", "how": "cross", "end": "cleared" },
+      { "lane": "centre", "end": "cut" },
+      { "lane": "box", "end": "cleared" },
+      { "lane": "centre", "how": "long", "end": "keeper" },
+      { "end": "keep" },
+      { "end": "out" },
+      { "lane": "centre", "end": "keeper" },
+      { "lane": "wing", "end": "keep" },
+      { "how": "long", "end": "keeper" },
+      { "lane": "centre", "end": "back" }
+    ],
+    "closed.attack.rival": [
+      { "lane": "wing", "end": "cut" },
+      { "lane": "wing", "how": "cross", "end": "keeper" },
+      { "lane": "centre", "end": "cut" },
+      { "end": "keep" },
+      { "lane": "box", "end": "cleared" },
+      { "end": "out" },
+      { "lane": "wing", "how": "cross", "end": "cleared" },
+      { "how": "long", "end": "out" }
+    ],
+    "keyPass.own": [
+      {},
+      {},
+      {},
+      {},
+      { "how": "cross" },
+      { "how": "long", "lane": "wing" },
+      { "how": "touch" }
+    ],
+    "keyPass.rival": [
+      {},
+      {},
+      { "how": "long" },
+      {},
+      { "how": "cross" },
+      {},
+      { "how": "long" }
+    ],
+    "corner.own": [
+      {},
+      {},
+      { "end": "cleared" },
+      { "how": "short", "end": "out" },
+      { "end": "cleared" },
+      { "end": "cleared" },
+      { "end": "cleared" }
+    ],
+    "corner.rival": [
+      {},
+      {},
+      { "end": "cleared" },
+      { "end": "out" },
+      { "end": "keeper" },
+      { "end": "again" },
+      { "end": "cleared" }
+    ],
+    "offside.own": [
+      {},
+      {},
+      { "end": "net" },
+      {}
+    ],
+    "offside.rival": [
+      {},
+      {},
+      {},
+      {}
+    ],
+    "foul.own": [
+      {},
+      {},
+      {},
+      {},
+      { "lane": "centre" },
+      {},
+      {},
+      { "lane": "centre" }
+    ],
+    "foul.rival": [
+      { "lane": "centre" },
+      {},
+      {},
+      {},
+      { "lane": "centre" },
+      {},
+      {},
+      { "lane": "centre" }
+    ]
+  }
+}

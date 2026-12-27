@@ -30,11 +30,11 @@ import { allMatches } from '@/sim/football/state';
 import {
   initialPlayback,
   isDone,
+  lineMs,
   needsFetch,
-  nextDelay,
-  pauseFor,
   playbackReducer,
   tabellinoOf,
+  type Speed,
 } from '@/ui/screens/match/logic';
 import { realData } from './helpers';
 
@@ -292,15 +292,18 @@ describe('playback logic (UI)', () => {
       score: [0, 0],
     }) as ChronicleLine;
 
-  it('pauses grow with the weight and shrink with the speed; instant is zero', () => {
-    for (const speed of ['1', '2', '4'] as const) {
-      const p = [0, 1, 2, 3].map((w) => pauseFor(pacing, w, speed));
+  it('a line lasts longer the more it weighs, less the faster the match runs; instant is zero', () => {
+    const ms = (weight: 0 | 1 | 2 | 3, speed: Speed) => lineMs(pacing, line(1, weight), speed);
+    for (const speed of ['1', '2', '4', 'chances'] as const) {
+      const p = ([0, 1, 2, 3] as const).map((w) => ms(w, speed));
       expect([...p].sort((a, b) => a - b)).toEqual(p);
     }
-    expect(pauseFor(pacing, 3, '2')).toBeLessThan(pauseFor(pacing, 3, '1'));
-    expect(pauseFor(pacing, 3, '4')).toBeLessThan(pauseFor(pacing, 3, '2'));
-    expect(pauseFor(pacing, 3, 'instant')).toBe(0);
-    expect(pauseFor(pacing, 0, '4')).toBeGreaterThanOrEqual(pacing.minPauseMs);
+    expect(ms(3, '2')).toBeLessThan(ms(3, '1'));
+    expect(ms(3, '4')).toBeLessThan(ms(3, '2'));
+    expect(ms(3, 'chances')).toBe(ms(3, '1'));
+    expect(ms(1, 'chances')).toBeLessThan(ms(1, '4'));
+    expect(ms(3, 'instant')).toBe(0);
+    for (const speed of ['4', 'chances'] as const) expect(ms(0, speed)).toBeGreaterThanOrEqual(pacing.minPauseMs - 1e-6);
   });
 
   it('queue: enqueue, show one by one, drain; fetch only when the queue is empty and the match is live', () => {
@@ -310,9 +313,8 @@ describe('playback logic (UI)', () => {
     expect(needsFetch(s)).toBe(false);
     s = playbackReducer(s, { type: 'next' });
     expect(s.shown.map((l) => l.seq)).toEqual([1]);
-    expect(nextDelay(s, pacing)).toBe(pauseFor(pacing, 2, '1'));
     s = playbackReducer(s, { type: 'setSpeed', speed: '4' });
-    expect(nextDelay(s, pacing)).toBe(pauseFor(pacing, 2, '4'));
+    expect(s.speed).toBe('4');
     s = playbackReducer(s, { type: 'drain' });
     expect(s.shown).toHaveLength(3);
     expect(s.queue).toHaveLength(0);

@@ -18,7 +18,9 @@ import { exportSaveFile, importSaveFile } from '@/save/exportImport';
 import { createSaveFile } from '@/save/saveFile';
 import type { SaveStore } from '@/save/saveStore';
 import type { NewGameSetup, World } from '@/core/world';
+import { PRESENTATION } from '@/data/presentation';
 import { hasClub } from '@/sim/football/defs';
+import { getMatchStage, type MatchStageView } from '@/sim/football/stageView';
 import { validateProtagonistSetup } from '@/sim/career/setup';
 import * as career from '@/sim/career/views';
 import type {
@@ -195,6 +197,8 @@ export interface SimWorkerApi {
    * Default match as getMatchCentre. Lines are deterministic, rebuilt from the full event list.
    */
   getMatchChronicle(matchId?: string, sinceSeq?: number): Promise<MatchChronicleView | null>;
+  /** Line-ups, crowd, chants and choreography of a match, for the 2D pitch (sim/football/stageView.ts). Read-only. */
+  getMatchStage(matchId?: string): Promise<MatchStageView | null>;
   /** Stored followed-club reports, newest first. */
   listMatchReports(): Promise<ReturnType<typeof liveViews.listMatchReports>>;
 
@@ -407,6 +411,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getMatchChronicle(matchId, sinceSeq) {
       return query((w, d) => chronicleViews.getMatchChronicle(w, d, matchId, sinceSeq));
+    },
+    async getMatchStage(matchId) {
+      return query((w, d) => getMatchStage(w, d, PRESENTATION.formations, matchId));
     },
     async listMatchReports() {
       return query((w) => liveViews.listMatchReports(w));
