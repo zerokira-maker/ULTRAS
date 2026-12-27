@@ -10,11 +10,11 @@
 ## 0. Stato attuale
 
 ### 0.0 Dove siamo (ripartire da qui)
-- **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 blocchi 1–6. I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **Ultimo giro completo dei controlli:** M8, blocco 6 (0.13). **Prossimo: fine del blocco 8 o 9** (0.1).
+- **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 blocchi 1–7. I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
+- **Ultimo giro completo dei controlli:** M8, blocco 6 (0.13). **Prossimo: fine del blocco 9** (0.1).
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** M8, **blocco 7** (merchandising, raccolte, feste): piano già approvato in 0.13, David lo avvia in una chat nuova; da dove parte è in fondo a 0.13. Blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`) e 6 (`ee25753`) committati, da provare. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 8** (il tesoriere che ruba): piano già approvato in 0.13; da dove parte è in fondo a 0.13. Lavoro notturno del 2026-12-27: blocchi 7, 8 e 9 uno dopo l’altro, poi fermarsi. Blocchi 1–7 committati (hash in 0.13), da provare. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
 
@@ -42,6 +42,7 @@
 | M8, blocco 4 | schermata «Economia»: mesi, stagioni, previsione, cassa legale (`m8-blocco4-conti`); una partita vecchia rifiutata con il messaggio (un file qualsiasi di `prove.local/formato-vecchio/`) |
 | M8, blocco 5 | schermata «Sede»: rispondere alla proposta del responsabile, oppure cambiare posto da lì; poi messaggio, notizia, trasloco (`m8-blocco5-sede`) |
 | M8, blocco 6 | rispondere alla lista dell’addetto materiale nell’inbox; «Sede» → «Bandiere, tamburi e megafoni»; «Piano partita» → «Cosa portare»; voce nuova in «Economia» (`m8-blocco6-materiale`) |
+| M8, blocco 7 | rispondere nell’inbox al «banchetto vuoto»; «Economia» → «Merchandising»: ordini, raccolta, festa; poi il registro e gli scatoloni in «Sede» (`m8-blocco7-merce`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -76,16 +77,16 @@
 
 **Fine blocco** (deciso con David il 2026-12-26, riassunto in CLAUDE.md 28.1; vale al posto delle regole scritte nei blocchi vecchi)
 1. **Prima la revisione, poi i controlli.** Codice e testi finiti → `ultras-reviewer` → correzioni → controlli finali **una volta sola**. Dopo una correzione si rifà solo il controllo che la riguarda.
-2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (86 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
+2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (87 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
 3. **Giro completo ogni 2–3 blocchi e a fine fase:** `npx vitest run`, `npx playwright test`, salvataggi. Uno alla volta: la macchina ha 4 core e due insieme danno falsi «tempo scaduto».
 4. **Test lenti** (12 file, elenco `SLOW_TESTS` in `vite.config.ts`): `economy`, `economyBooks` (cassa); `m3Curva`, `standing` (curva, gruppo, valori); `trips`; `clashBalance`; `rivals`; `footballSeasons`, `longRun` (calcio, 20 stagioni); `stadiumEvents`, `choiceDates`, `blocking` (eventi e scelte). Un test nuovo sopra i 20 secondi va in quell’elenco; prima di scriverlo, vedere se una simulazione lunga che c’è già può fare il controllo.
 5. **Misure prima e dopo** solo se il blocco cambia l’equilibrio (soldi, rispetto, risultati). Contratto breve solo se il lavoro si divide tra più subagent o cambia il modello dati.
 6. **Salvataggi di prova:** circa 5 in `prove.local/`, degli ultimi blocchi; gli altri si spostano in `prove.local/archivio/`, senza cancellarli. A un cambio di formato si convertono solo i 5.
-7. **David prova ogni due blocchi.** Prossima: i blocchi 1–6 di M8.
+7. **David prova ogni due blocchi.** Prossima: i blocchi 1–9 di M8.
 8. **HANDOFF:** quando un blocco nuovo è chiuso, la sezione del precedente passa in `HANDOFF-STORICO.md`; qui restano solo le regole e i limiti ancora utili.
 
 ### 0.2 Dallo storico, cose ancora utili
-- **Dove cercare:** `HANDOFF-STORICO.md` ha gli stessi numeri di sezione di prima (0.2–0.8 prove di dicembre, 0.10 M7, 0.11 eventi allo stadio, 0.12 partenza di M8, 0.13 blocchi 1–5 di M8). Non serve leggerlo a ogni sessione: solo se un blocco tocca quella parte.
+- **Dove cercare:** `HANDOFF-STORICO.md` ha gli stessi numeri di sezione di prima (0.2–0.8 prove di dicembre, 0.10 M7, 0.11 eventi allo stadio, 0.12 partenza di M8, 0.13 blocchi 1–6 di M8). Non serve leggerlo a ogni sessione: solo se un blocco tocca quella parte.
 - **Sistema dei soldi** (valori approvati da David): quota 4 €, tessera 20 € spalmata (lug/ago/set/gen), affitti 150/380, quota del gruppo sul mezzo 25%, tetto 25% della cassa per trasferta e spesa legale. Niente sotto zero; tutto passa da `moveCash` e `moveLegalFund` (0.13). Effetti su soldi: `InboxMessage.money`. Test: `tests/economy.test.ts`.
 - **Meteo** (`src/sim/weather/`, `balance/weather.json`): non si salva, si ricava da seme, città e data; prima della partita vale la previsione, al fischio d’inizio il tempo vero. Un testo che dice il tempo vuole la condizione sul meteo.
 - **Gli altri gruppi spendono** (`sim/economy/spending.ts`, `sim/curva/spending.ts`): trasferte e coreografie, solo sopra una riserva (`spending.reserve` in `balance/economy.json`).
@@ -108,7 +109,7 @@ P13 (allenamento) resta rimandata: non proporla.
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco i controlli di 0.1; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`) e 6 (`ee25753`) **fatti e committati**, da provare; blocchi 7–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`), 6 (`ee25753`) e 7 (`5c62937`) **fatti e committati**, da provare; blocchi 8–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
@@ -118,7 +119,7 @@ P13 (allenamento) resta rimandata: non proporla.
 | 4 | Bilancio (**fatto**) | Schermata «Economia»: mesi, stagioni, previsione, cassa legale | `economy`, nuova schermata | circa 25 etichette |
 | 5 | Sede (**fatto**) | Prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni | `group`, `inventory`, `law/search` | 8 eventi, 6 messaggi, 4 notizie |
 | 6 | Materiale (**fatto**) | Bandiere, tamburi e megafoni servono, si consumano e si comprano | `inventory`, `support` | 2 eventi, 4 messaggi |
-| 7 | Merchandising, raccolte, feste | Produci, tieni in magazzino, vendi; rischio di invenduto | `economy`, `media` | 10 eventi, 4 messaggi, 4 notizie |
+| 7 | Merchandising, raccolte, feste (**fatto**) | Produci, tieni in magazzino, vendi; rischio di invenduto | `economy`, `media` | 10 eventi, 6 messaggi, 4 notizie |
 | 8 | Il tesoriere che ruba | Ammanchi, sospetti, controllo dei conti, scoperta | `economy`, `members`, eventi | 5 eventi, 4 messaggi, 2 notizie |
 | 9 | Soldi personali | Registro nel Profilo, versamenti alla cassa, lavoretti | `career`, Profilo | 5 eventi |
 | 10 | Misure governative | Divieti e limiti nazionali o regionali, con durata ed effetti visibili | nuovo `sim/politics`, `trips`, `law`, `club` | 8 misure, 6 eventi, 12 notizie |
@@ -151,67 +152,80 @@ P13 (allenamento) resta rimandata: non proporla.
 
 **Trovato per il blocco 2:** la notizia `news-stadium-floodlights` parla di «gara serale» senza controllare l’orario (può uscire per una partita delle 12:30). Altri testi che dicono il tempo, oltre a quelli in 0.12: `heat-faint`, `msg-weather-alert`, `msg-cold-weather-tip`, `away-ticket-queue`, `news-weather-winter-evening`, `news-weather-winter-material`, la cronaca `cold` e `chronicle.closed.curva.cold/rain`, i compiti `dry-the-banners`, `cold-night-on-the-road`, `hub-boiler`, `summer-retreat-convoy`.
 
-I blocchi 1–5 e le decisioni prese quella notte sono nello storico, 0.13.
+I blocchi 1–6 e le decisioni prese la notte del 26 dicembre sono nello storico, 0.13.
 
-**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa** (le vecchie migrazioni sono in `1b67bd8`; serviranno anche quelle da 11 a 12, da 12 a 13 e da 13 a 14).
+**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa** (le vecchie migrazioni sono in `1b67bd8`; serviranno anche quelle da 11 a 12, da 12 a 13, da 13 a 14 e da 14 a 15).
 
 **Dal blocco 5 (sede), ancora utile** (il resto nello storico, 0.13): decide il capo, il responsabile sede propone; `sim/group/hq.ts` ha le regole, `hqMoves.ts` è l’unico che cambia posto. Un testo ambientato in sede vuole la condizione `{ "type": "hq", "value": true }`. Capienza 20 / 50 / 150 pezzi; quello che non ci sta va a casa. In 48 stagioni simulate nessuno sfratto: eventi e messaggi sugli arretrati **mai visti nell’interfaccia**, peseranno con il blocco 8. In inglese la sede è «clubhouse» nei testi nuovi, «hub» in un centinaio di testi vecchi.
 
-#### Blocco 6 — materiale (2026-12-27, committato in `ee25753`)
-- **Cosa danno:** senza megafono il lanciacori rende il 70%; un tamburo per tamburino, chi non ce l’ha non suona; una bandiera per sbandieratore, chi non ce l’ha non sventola. Le bandiere sono un termine nuovo dell’indice di tifo (`flags`, vale 2 punti al massimo). Tamburi e megafoni **limitano** le persone e non aggiungono niente da soli: il bonus dei tamburini non conta due volte. Un tamburo non serve mai due persone: chi suona solo per il piano usa quelli che avanzano ai tamburini del gruppo.
-- **Cosa va alla partita:** da solo, quanto serve (al massimo 10 per tipo). In «Piano partita» → «Cosa portare» si può cambiare a mano o tornare a «Porta quello che serve». Se la trasferta è vietata non parte niente; se è annullata non parte il nostro.
-- **Usura:** a ogni partita, per ogni pezzo portato; pioggia e vento la aumentano. A 100% un pezzo si rompe. Si può perdere anche negli scontri, se era con il gruppo.
-- **Acquisti:** «Sede e inventario», riquadro «Bandiere, tamburi e megafoni». Il capo usa tutta la cassa; l’addetto materiale compra finché l’affitto resta da parte; gli altri guardano. Serve posto in sede (o al massimo 15 pezzi nelle case). I capi NPC, il nostro compreso, ricomprano una volta al mese con le stesse regole.
-- **Cassa:** «Materiale di consumo» scende da 0,9 a **0,6 € a persona al mese** (deciso da David); gli acquisti hanno la loro voce, «Bandiere, tamburi e megafoni». La previsione dice che non li conta.
-- **Dove:** `src/sim/group/equipment.ts` (regole, sola lettura), `equipmentMoves.ts` (l’unico che compra e consuma), `equipmentSystem.ts`, `equipmentCommands.ts` (`buyEquipment`), `equipmentEvents.ts`, `equipmentMessages.ts`, `equipmentViews.ts`; `src/sim/support/brought.ts` (cosa va alla partita); `src/ui/screens/group/EquipmentPanel.tsx`; numeri in `balance/equipment.json`, spiegati in `schemas/equipmentBalance.ts`.
-- **Testi:** eventi `equip-shopping-list` (al capo, quando manca qualcosa che può pagare) e `equip-drum-split` (sera della partita, solo se un tamburo c’era); messaggi `equipMsg.bought`, `broken`, `noMoney`, `noRoom`. Condizione `equipment` ed effetto `buyEquipment` per gli eventi.
-- **Un testo che nomina un tamburo o le bandiere del gruppo** vuole la condizione `item` sul pezzo. Aggiunta a 9 testi esistenti.
-- **Formato 14**, senza migrazione: `Group.wear`, `Group.equipmentToldOn`, `MatchdayPlan.equipmentChosen`, `PanelSetup.flags`.
+**Dal blocco 6 (materiale), ancora utile** (il resto nello storico, 0.13): `sim/group/equipment.ts` ha le regole, `equipmentMoves.ts` è l’unico che compra e consuma. Un testo che nomina un tamburo o le bandiere del gruppo vuole la condizione `item` sul pezzo. Due storie dello stesso club differiscono fino a ±8 punti di tifo: servono 24 club per misurare un effetto di 1 punto. La cronaca può nominare tamburi che non ci sono; i club avversari non hanno materiale; `section-banner` non dà ancora niente.
 
-**Numeri nuovi:**
+#### Blocco 7 — merchandising, raccolte, feste (2026-12-27, committato in `5c62937`)
+- **Merce:** sciarpe, felpe, magliette e adesivi si ordinano a scatole, si pagano subito, arrivano dopo 10 giorni e si vendono a ogni partita in casa con la curva aperta. La domanda è limitata: chi ha già la sciarpa non ne compra un’altra (`appetite`, torna del 5% al mese). Contano quanta gente ha il gruppo, il suo rispetto, il mese e chi sta al banchetto.
+- **Invenduto:** a fine stagione quello che resta diventa vecchio (40% del prezzo, metà domanda); un anno dopo si butta.
+- **Posto:** una scatola iniziata occupa un posto. Prima viene il materiale, anche quello che manca: gli scatoloni non bloccano mai un acquisto di bandiere o tamburi, al massimo finiscono a casa dei membri.
+- **Chi decide:** il capo ordina con tutta la cassa; l’addetto merchandising finché l’affitto resta da parte. Raccolte: capo o tesoriere. Feste: capo o responsabile sede. Gli altri guardano.
+- **Raccolta:** al massimo una ogni 180 giorni; costa un po’ di morale. **Festa:** una ogni 150 giorni, si paga subito (la schermata chiede conferma), si fa il primo venerdì o sabato libero dopo 14 giorni; può andare in perdita.
+- **Altri gruppi:** stesse regole, una volta al mese (giorno 12). Una festa la fanno solo se di solito si ripaga.
+- **Dove:** `src/sim/economy/merch.ts` e `fundraising.ts` (regole), `merchMoves.ts` e `fundraisingMoves.ts` (gli unici che scrivono), `merchSystem.ts`, `merchCommands.ts` (`orderMerch`, `holdCollection`, `planParty`), `merchEvents.ts`, `merchMessages.ts`, `merchViews.ts`; `src/ui/screens/economy/MerchPanel.tsx` (scheda «Merchandising» di «Economia»); numeri in `balance/merch.json`, spiegati in `schemas/merchBalance.ts`.
+- **Testi:** 10 eventi in `data/events/merch.json`; 6 messaggi (`merchMsg.*`: ordine, esaurito, avanzi, raccolta, festa decisa, festa), 4 notizie (`news.merch.*`). Due messaggi più del piano: uno per dire che cosa ha deciso il capo NPC, l’altro per la festa che paga con i nostri soldi. Condizioni `merch` e `fundraiser`; effetti `orderMerch`, `sellMerch`, `loseMerch`, `merchAppetite`, `partyTurnout`.
+- **Formato 15**, senza migrazione: `Group.merch`, `Group.fundraising`.
+
+**Numeri nuovi** (`balance/merch.json`):
 
 | Cosa | Valori |
 |---|---|
-| Prezzo megafono / tamburo / bandiera | 50 / 120 / 20 € |
-| Usura a partita, per pezzo | 1,2% / 1% / 3% |
-| Usura con pioggia / pioggia forte / vento | ×1,5 / ×2 / ×1,5 |
-| Pezzi che stanno nelle case senza una sede | 15 |
-| Capi NPC: giorno; quota mancante che fa comprare; giorni tra due avvisi | 8 del mese; 25%; 60 |
-| Tifo: peso delle bandiere; sbandieratori per il massimo; lanciacori senza megafono | 2; 12; 0,7 |
+| Sciarpe / felpe / magliette / adesivi: pezzi per scatola | 25 / 10 / 20 / 50 |
+| Costo di un pezzo → prezzo | 6→12 / 18→32 / 7→14 / 1→2 € |
+| Pezzi che la curva vorrebbe, per membro | 0,6 / 0,3 / 0,45 / 1,2 |
+| Vendita a partita; caso; ritorno della voglia al mese | 5% di chi la vuole; ±50%; 5% |
+| Chi vende: nessuno / peggiore / migliore | ×0,7 / ×0,8 / ×1,2 |
+| Capi NPC: giorno; quota della cassa oltre l’affitto; partite guardate | 12; 25%; 10 |
+| Raccolta: a testa; morale; pausa | 2 € per chi dà (dal 10% al 100%); −1,5; 180 giorni |
+| Festa: costo; incasso; pausa | 60 € + 2 € a persona + 80 € di sala; 7 € per chi viene; 150 giorni |
 
-**Prima e dopo** (24 club, semi 901–912 e 951–962, 4 stagioni; cassa 10% / mediana / 90%):
+**Prima e dopo** (24 club, semi 901–912 e 951–962, 4 stagioni; prima il gruppo di semi 901, poi il 951):
 
 | | Prima | Dopo |
 |---|---|---|
-| Tifo in casa | 51,8 e 51,6 | 52,9 e 52,0 (**+0,8** in media) |
-| Tifo in trasferta | 36,0 e 36,9 | 36,2 e 36,2 (−0,3) |
-| Punti in casa a partita | 1,73 e 1,74 | 1,85 e 1,78 (+0,08, in buona parte caso) |
-| Cassa del nostro gruppo | 1.204 / 2.707 / 5.322 € | 1.399 / 3.022 / 5.876 € |
-| Cassa degli altri | 496 / 1.171 / 1.879 € | 469 / 1.154 / 1.915 € |
-| Cassa dei gruppi sotto le 40 persone | 286 / 910 / 1.433 € | 268 / 753 / 1.347 € |
-| Spesa all’anno, consumo + acquisti: nostro / altri / piccoli | 1.810 / 571 / 340 € | 1.616 / 552 / 361 € |
+| Cassa degli altri, 10% / mediana / 90% (protagonista passivo) | 456 / 1.153 / 1.959 e 438 / 1.185 / 2.110 € | 504 / 1.226 / 2.254 e 450 / 1.242 / 2.241 € |
+| Altri tra 1.000 e 3.000 € | 58% e 58% | 60% e 59% |
+| Cassa dei gruppi sotto le 40 persone, mediana | 749 e 676 € | 812 e 628 € |
+| Cassa nostra, mediana (passivo) | 3.207 e 3.002 € | 3.723 e 4.232 € |
+| Cassa nostra, mediana (da capo) | 3.370 e 4.567 € | 4.407 e 4.855 € |
+| Guadagno della merce, a persona all’anno | — | 2,2 e 2,5 € (da capo 1,1) |
+| Tifo in casa | 52,7 e 51,9 | 54,0 e 53,0 |
+| Affitti non pagati, sfratti | 0 | 0 |
 
-Le casse sono del primo gruppo di semi; nel secondo i piccoli passano da 654 a 716 €. Nessun affitto non pagato. Mesi senza megafono: 5% (nostro), 3% (altri). La differenza tra due storie dello stesso club arriva a ±8 punti di tifo: 12 club soli non bastano per misurare un effetto di 1 punto.
+Un capo che ordina di tutto a ogni occasione (12 club, `GREEDY`) ci perde: −8,6 € a persona all’anno, 348 pezzi in magazzino a maggio, cassa mediana 701 € contro 3.370 €. Le misure «dopo» sono del codice prima delle correzioni della revisione, che non toccano prezzi né domanda.
 
-**Revisione (`ultras-reviewer`):** nessun bloccante, 4 importanti e 5 minori, tutti corretti (usura nelle trasferte vietate, colletta che dava soldi in più, testi su oggetti che il gruppo può non avere, tamburo rotto senza averlo portato, un tamburo per due persone).
+**Revisione (`ultras-reviewer`):** nessun bloccante, 7 importanti e 15 minori, tutti corretti (festa del capo NPC senza avviso, testi che contraddicevano il magazzino, mercato che toglieva domanda in curva, rumore dopo una festa vuota, festa persa in una fusione, numeri nel codice…).
 
-**Limiti noti:**
-- La cronaca può nominare i tamburi anche quando non ce ne sono (circa 10 righe).
-- I club avversari non hanno materiale: il loro tifo si stima come prima.
-- Gli striscioni di sezione (`section-banner`) non danno ancora niente.
-- L’indice di tifo di una trasferta vietata conta ancora le presenze (era già così); ora senza materiale.
+**Limiti noti:** il prezzo non si può scegliere; nessuno sconto per ordini grandi; se un gruppo perde la sede dopo aver pagato una festa, la festa si fa lo stesso; i club avversari non vendono niente.
 
-**Salvataggi di prova:** i 6 `m8-blocco1…5` convertiti al formato 14 con lo stesso nome; gli originali v13 in `prove.local/formato-vecchio/v13/`. Nuovo: `m8-blocco6-materiale` (Genuense, Brigata Lanterna, protagonista capo; 18 dicembre 2028: l’addetto materiale ha appena portato la lista, bandiere e tamburi per 180 €, 6.453 € in cassa). Restano tutti e 7 in `prove.local/` finché David non li ha provati.
+**Salvataggi di prova:** i 7 `m8-*` convertiti al formato 15 (originali v14 in `prove.local/formato-vecchio/v14/`). Nuovo: `m8-blocco7-merce` (Genuense, Brigata Lanterna, protagonista capo ultras; 5 luglio 2028: banchetto vuoto, il primo ordine da decidere nell’inbox, 3.230 € in cassa).
 
-**Verifiche del blocco 6 (giro completo, copre anche il blocco 5):** typecheck e lint puliti; Vitest 1196/1196 (98 file; nuovo `tests/equipment.test.ts`, 29 test); Playwright 63/63 (nuovo `e2e/equipment.spec.ts`: acquisto con le sole frecce, piano, voce in Economia, soldi insufficienti, membro semplice, inglese); 7 salvataggi su 7 giocano 120 giorni con capienza, debito, cassa e usura controllati ogni giorno e si risalvano identici, i 6 vecchi sono rifiutati. Nessun problema uscito dal blocco 5. Dopo il giro, una riga in `equipmentViews.ts` (usura 0 quando non resta nessun pezzo): rifatti typecheck, lint, `equipment.test.ts` e `equipment.spec.ts`. Visti nell’interfaccia in italiano e inglese: lista, schermata, risposta, piano, Economia, previsione. **Mai visti nell’interfaccia:** `equip-drum-split` e i messaggi `broken`, `noMoney`, `noRoom`, `bought` (provati con i test e nelle simulazioni).
+**Verifiche del blocco 7:** typecheck e lint puliti; `test:fast` 1026/1026 (87 file); lenti `economy`, `economyBooks`, `m3Curva`, `standing`, `stadiumEvents`, `blocking`, `choiceDates` 137/137; Playwright `smoke`, `merch` (nuovo), `economy`, `headquarters`, `equipment`, `inboxRead`, `shellHeight`, `screenScale` 20/20; 8 salvataggi su 8 giocano 120 giorni con cassa, magazzino e capienza controllati ogni giorno e si risalvano identici, i 7 v14 sono rifiutati. Nel primo giro erano rossi 4 test di testi e schermate (parole come «domenica» o «temporale» dette senza condizione, un campo nuovo) e 3 di Playwright (salvataggi finti senza i campi nuovi): corretti e rifatti. Visti nell’interfaccia in italiano e inglese: domanda sul banchetto vuoto, ordine, scheda «Merchandising», raccolta, conferma della festa, registro in «Economia», scatoloni in «Sede». **Mai visti nell’interfaccia** (provati con test e simulazioni): gli altri 9 eventi, i messaggi `soldOut`, `leftover`, `partyPlanned`, `partyHeld`, le 4 notizie.
 
-**Strumenti nuovi** (`prove.local/strumenti/`): `materiale.sh <TAG> [STAGIONI]` (`S0=951` per altri semi, `SRC=` con percorso assoluto per il codice di prima) e `riassunto-materiale.cjs`; `converti-v14.measure.ts` (una volta sola), `verifica-v14.measure.ts` (`PART=1/3`, sostituisce `verifica-v13`), `salvataggio-m8b6.measure.ts`, `schermate-materiale.cjs`. Il codice prima del blocco 6 è in `prove.local/dopo-m8b5`, quello dopo in `prove.local/dopo-m8b6`.
+**Strumenti nuovi** (`prove.local/strumenti/`): `soldi.sh <TAG> [STAGIONI]`, `soldi-base.sh <NOME> [SRC]` (quattro misure: passivo e capo, due gruppi di semi, circa 12 minuti), `riassunto-soldi.cjs TAG [TAG…]` (una colonna per misura), `verifica-v15.measure.ts`, `salvataggio-m8b7.measure.ts`, `schermate-merce.cjs`, `testi.py` (unisce testi nuovi a `it.json` e `en.json`). Il codice dopo il blocco 7 è in `prove.local/dopo-m8b7`.
 
-#### Da dove parte il blocco 7 (merchandising, raccolte, feste)
-- **Cosa fare:** produrre sciarpe, felpe, magliette e adesivi, tenerli in magazzino, venderli, con il rischio di invenduto; raccolte e feste. 10 eventi, 4 messaggi, 4 notizie. Lo gestisce l’addetto, il capo può sempre intervenire (decisione 5).
-- **Cosa c’è già:** il ruolo `merchandising` (livello 2), il compito `merch-restock`; `moveCash` con le voci in `CASH_KINDS` (`economy/ledger.ts`): una voce nuova va lì e in `groupUi.finance.<voce>`; il magazzino della sede con la capienza; gli schemi «chi decide / chi compra» (`groupRunBy`) e «capo NPC una volta al mese» del blocco 6. Già danno soldi alla cassa: `gr-trip-fund`, `cl-legal-fund`, `banner-collection`, `summer-party-stall`, `summer-choreo-fund`.
-- **Attenzione:** soldi facili, serve un limite alla domanda; la merce occupa posto insieme a bandiere e tamburi (la sede piena blocca gli acquisti di materiale); le casse oggi sono sane: misurarle prima e dopo.
-- **Controlli:** quelli di ogni blocco (0.1); il giro completo tocca di nuovo al blocco 8 o 9.
+#### Decisioni prese di notte (2026-12-27, David non c’era)
+
+| Blocco | Scelta | Perché | Scartata | Come tornare indietro |
+|---|---|---|---|---|
+| 7 | La merce è uno stato a parte (`Group.merch`), contata in scatoloni | I pezzi sono centinaia: come oggetti riempirebbero la sede | Un oggetto d’inventario per pezzo | Struttura: richiede un cambio di formato |
+| 7 | Gli scatoloni cedono sempre il posto al materiale e finiscono nelle case | La merce non deve bloccare gli acquisti di bandiere e tamburi | Rifiutare l’acquisto con la sede piena | `boxesAt` in `economy/merch.ts` |
+| 7 | Prezzi fissi, nessuno sconto per quantità, consegna in 10 giorni | Semplice da leggere, niente soldi facili | Prezzo scelto dal giocatore | `balance/merch.json` |
+| 7 | L’invenduto a fine stagione vale il 40%, dopo un anno si butta | Il rischio chiesto dal piano | Invenduto senza perdita di valore | `balance/merch.json` |
+| 7 | Raccolte: capo o tesoriere. Feste: capo o responsabile sede | Sono i ruoli che hanno quei soldi e quel posto | Solo il capo | `fundraising.ts` |
+| 7 | I capi NPC fanno una festa solo se di solito si ripaga | Con i gruppi piccoli era una perdita quasi certa | Festa a tutti ogni 150 giorni | `fundraisingMoves.ts` |
+| 7 | La festa chiede conferma prima di pagare | Sono centinaia di euro con un tasto solo | Nessuna conferma | `MerchPanel.tsx` |
+| 7 | 6 messaggi invece di 4 | Un capo NPC spende i nostri soldi: va detto | Decisioni senza avviso | `merchMessages.ts` |
+
+#### Da dove parte il blocco 8 (il tesoriere che ruba)
+- **Cosa fare:** ammanchi, sospetti, controllo dei conti, scoperta. 5 eventi, 4 messaggi, 2 notizie. Conta l’Onestà nascosta: un onesto non ruba mai. Alla scoperta il capo sceglie tra espulsione, restituzione e silenzio; il protagonista tesoriere può rubare con lo stesso rischio (decisione 6).
+- **Cosa c’è già:** ruolo `treasurer`; `moveCash` e le voci in `CASH_KINDS`; `expelMember`, `expulsionVote`, `revokeRole` in `sim/career`; l’evento `gr-missing-cash` («Cento euro in meno», un ammanco senza colpevole); `withCashNotice` per i messaggi che muovono soldi.
+- **Attenzione:** accuse che sembrano arbitrarie (servono indizi leggibili prima), gruppi piccoli svuotati, sfratti (finora zero).
 
 ---
 
@@ -262,7 +276,7 @@ npx playwright test  # 63 test, ~4 min
 - `src/data/balance/*.json` **tutti** i numeri di bilanciamento; `src/data/schemas/*` schemi zod; `src/data/events|tasks|content|world|names`.
 - `src/i18n/it.json`, `en.json` (stesse chiavi, ~4900) + `glossary.md` (lessico IT→EN: *telo* = cloth/sheet, *striscione* = banner, *pezza* = historic banner; i nomi delle testate inventate restano in italiano anche in EN).
 - `src/ui/screens/*` schermate; `src/ui/store/gameStore.ts` (Zustand, parla col worker); `src/worker/simService.ts` (engine + `SaveStore`).
-- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v14, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
+- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v15, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
 - `tests/*` Vitest, `e2e/*` Playwright.
 
 **Regole non negoziabili (CLAUDE.md sez. 0):**
