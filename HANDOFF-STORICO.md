@@ -766,6 +766,51 @@ Un protagonista tesoriere che prende 50 € appena può (12 club, codice prima d
 
 **Strumenti nuovi** (`prove.local/strumenti/`): `soldi-base.sh <NOME> [SRC]` (le quattro misure solite), `riassunto-conti.cjs`, variabili `TAKE` e `THIEF` in `soldi.measure.ts`, `converti-v16.measure.ts` (una volta sola), `verifica-v16.measure.ts` (`PART=1/3`), `schermate-conti.cjs`. Codice di questo blocco in `prove.local/dopo-m8b8/src`.
 
+#### Blocco 9 — soldi personali (2026-12-27, committato in `73565ec`)
+- **Registro:** Profilo → «Soldi». Mesi e stagioni come in «Economia», 15 voci (stipendio, spese fisse, biglietti, trasferte, quote, versamenti, lavoretti…). La somma torna sempre con quello che ha in tasca.
+- **Un solo punto** scrive `personalMoney`: `movePurse` in `src/sim/economy/purse.ts`, come `moveCash`. Va sotto zero solo dove ci andava già (spese fisse e quote).
+- **Versamenti:** 10, 25 o 50 € alla cassa o alla cassa legale del suo gruppo, al massimo 100 € al mese. Poco rispetto (+0,5 ogni 100 €) e un po’ di relazione col capo (+2): dare soldi si nota, ma non fa carriera. In «Economia» la voce è «Versati da te».
+- **Lavoretti:** solo con meno di 500 € in tasca; due offerte a settimana su quattro lavori, da 20 a 85 €. Costano morale, tempo in coppia o rendimento sul lavoro. Un tetto al mese secondo l’occupazione, 5 giorni di riposo, mai il giorno di una partita della squadra.
+- **`away-trip-offer`** (decisione 7): il testo dice il prezzo vero e si paga subito, tutto. Il giorno della partita non chiede altro, anche se la trasferta costa di più; se viene vietata i soldi tornano indietro.
+- **Testi:** 5 eventi in `data/events/purse.json` (`purse-cellar`, `purse-boiler`, `purse-empty-pockets`, `purse-debt-day`, `purse-group-short`). Effetto `give`, condizione `fare`, parametro `{fare}`, prezzo `'fare'` in `attendMatch`.
+- **Dove:** `purse.ts`, `giving.ts`, `oddJobs.ts`, `purseCommands.ts` (`giveToGroup`, `takeOddJob`), `purseViews.ts`, tutti in `src/sim/economy/`; `src/ui/screens/profile/MoneyTab.tsx`; numeri in `balance/purse.json`, spiegati in `schemas/purseBalance.ts`.
+- **Formato 17**, senza migrazione: `Protagonist.purse`.
+
+**Numeri nuovi** (`balance/purse.json`):
+
+| Cosa | Valori |
+|---|---|
+| Versamenti: passi; tetto; valore di 100 € | 10 / 25 / 50 €; 100 € al mese; +0,5 rispetto, +2 relazione col capo |
+| Lavoretti: soglia; offerte; riposo | meno di 500 € in tasca; 2 a settimana; 5 giorni |
+| Lavoretti al mese | studente 3, dipendente e turnista 1, autonomo 2, disoccupato 4 |
+| Paga | volantini 20–30 €, cameriere 35–50, traslochi 45–70 (Fisicità almeno 9), magazzino 60–85 |
+
+**Prima e dopo** (soldi del protagonista; 24 club, semi 901–912 e 951–962, 4 stagioni; «prima» è `dopo-m8b8`):
+
+| Soldi in tasca, 10% / mediana / 90% | Prima | Dopo |
+|---|---|---|
+| Studente passivo | 1.672 / 3.764 / 6.979 e 1.288 / 2.948 / 5.722 € | 1.772 / 3.850 / 6.658 e 1.482 / 3.057 / 5.886 € |
+| Capo, studente | 1.610 / 3.673 / 6.765 e 1.428 / 3.043 / 5.758 € | 1.640 / 3.596 / 6.690 e 1.320 / 2.890 / 5.795 € |
+| Tesserato con un lavoro | 4.370 / 9.860 / 19.826 e 3.102 / 7.303 / 16.789 € | 4.010 / 9.705 / 18.942 e 2.693 / 6.794 / 16.046 € |
+| Studente che versa tutto il possibile e fa ogni lavoretto (solo semi 901) | — | 655 / 1.142 / 2.621 € |
+
+- La cassa degli altri gruppi (mediana 1.017–1.258 € prima, 1.137–1.256 € dopo), il tifo in casa (50,8–53,8 e 50,7–53,9) e gli sfratti (0) non cambiano.
+- Chi versa sempre dà 1.200 € l’anno, ma la cassa del suo gruppo resta quasi uguale (mediana 4.397 € contro 4.366 € di un gruppo che non riceve niente): il capo NPC spende di più quando ne ha di più.
+- I lavoretti rendono poco (141 € l’anno a chi li fa tutti): sopra i 500 € non ce ne sono.
+- **I soldi personali si accumulano già da prima:** uno studente mette via circa 1.500 € l’anno, un lavoratore tra 3.600 e 4.700. È la proposta sui numeri vecchi qui sotto.
+
+**Proposta, non fatta (numeri vecchi):** alzare le spese fisse dello studente da 40 a circa 120 € al mese e quelle dei lavoratori di circa il 20% (`occupations` in `balance/career.json`), così i soldi personali contano per tutta la partita.
+
+**Revisione (`ultras-reviewer`):** nessun bloccante, 4 importanti e 14 minori, corretti (tanti versamenti piccoli valevano più di uno grande; le rate della caldaia potevano restare non pagate senza dirlo; un testo prometteva una cosa che il gioco non fa; la sede nominata a un gruppo senza sede). Lasciato: il primo limite qui sotto.
+
+**Limiti noti:** il debito dell’evento «Venti euro» si perde se chi deve i soldi lascia il gruppo; i versamenti fatti rispondendo a un evento contano nel tetto del mese ma non vengono mai rifiutati. Mai visti nell’interfaccia: i cinque eventi nuovi e il rimborso di una trasferta vietata.
+
+**Salvataggi di prova:** i 9 `m8-*` convertiti al formato 17 (originali v16 in `prove.local/formato-vecchio/v16/`). Nuovi: `m8-blocco9-soldi` (Bolognia, Brigata Due Torri, studente; 27 gennaio 2027, 371 €: Profilo → «Soldi», versare, fare un lavoretto) e `m8-blocco9-trasferta` (Bolognia; 22 agosto 2027, 330 €: nell’inbox «Un posto in macchina», 39 €).
+
+**Verifiche del blocco 9:** typecheck e lint puliti (`src`, `tests`, `e2e`); `test:fast` 1087 test su 1088 (89 file; nuovo `tests/purse.test.ts`): il rosso era il test di velocità di `liveMatch` (104 ms, limite 100) con la macchina carica, verde le tre volte che è stato rilanciato da solo e nel giro precedente. Lenti `economy`, `economyBooks`, `trips`, `stadiumEvents`, `blocking`, `choiceDates`, `m3Curva` verdi. Playwright 28 test su 28 (`smoke`, `purse`, `accounts`, `economy`, `partner`, `neighbourhood`, `taskAssignerLink`, `inboxRead`, `inboxOldest`, `shellHeight`, `screenScale`, `formerMembers`, `merch`). Salvataggi: gli 11 `m8-*` giocati 120 giorni, registro uguale ai soldi e conti uguali alle casse ogni giorno; i 9 vecchi rifiutati. Interfaccia vista in italiano e inglese: registro, versamenti, lavoretti, «Un posto in macchina» prima e dopo la partita. Le misure sono di poco prima dell’ultima correzione (l’evento della caldaia non tocca più la vita di coppia).
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `soldi-b9.sh`; variabili `OCC` (mestiere), `GIVE` e `JOBS` in `soldi.measure.ts`; `converti-v17.measure.ts` (una volta sola), `verifica-v17.measure.ts` (`PART=1/2`), `salvataggio-m8b9.measure.ts`, `schermate-soldi.cjs`. Codice di questo blocco in `prove.local/dopo-m8b9/src`. **Errore trovato:** la variabile `JOB=worker` di `soldi.measure.ts` non ha mai avuto effetto; le misure «capo lavoratore» dei blocchi 7 e 8 sono di un capo **studente**. I confronti prima/dopo restano validi, l’etichetta no.
+
 ---
 
 ## 1. Commit fino a M7
