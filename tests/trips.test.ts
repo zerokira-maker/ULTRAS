@@ -242,6 +242,9 @@ describe('trip flow on the calendar', () => {
     expect(world.matchdayPlans[id]!.travel!.status).toBe('banned');
     expect(world.inbox.some((m) => m.titleKey === 'trips.msg.banned.title')).toBe(true);
     expect(world.trips.history.at(-1)).toMatchObject({ matchId: id, status: 'banned' });
+    // The plan had people and a vehicle, but nobody left: the history says so, as for a cancelled trip.
+    expect(world.matchdayPlans[id]!.travel!.participants).toBeGreaterThan(0);
+    expect(getTripsView(world, engine.data).history[0]).toMatchObject({ matchId: id, status: 'banned', participants: 0, transport: null });
     engine.advanceOneDay();
     expect(p.attendance.away).toBe(away0);
     expect(world.inbox.some((m) => m.bodyKey === 'trips.msg.missedBanned.body')).toBe(true);

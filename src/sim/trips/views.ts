@@ -182,8 +182,9 @@ export function getTripsView(world: World, data: GameData): TripsView {
     matchId: r.matchId,
     date: r.date,
     opponentName: clubDef(data, r.destinationClubId).name,
-    transport: r.transport,
-    participants: r.participants,
+    // Of a banned trip the record keeps the plan, but nobody left.
+    transport: r.status === 'banned' ? null : r.transport,
+    participants: r.status === 'banned' ? 0 : r.participants,
     status: r.status,
     bannedBy: r.bannedBy,
     paidByGroup: r.paidByGroup,

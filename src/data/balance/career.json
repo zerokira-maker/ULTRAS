@@ -37,7 +37,7 @@
     "student": {
       "salary": { "min": 120, "max": 250 },
       "absenceSlots": ["midweekEvening", "midweekDay"],
-      "monthlyExpenses": 40,
+      "monthlyExpenses": 120,
       "availability": { "weekend": 95, "midweekEvening": 80, "midweekDay": 45 },
       "startingStanding": 70,
       "absencePenalty": 4,
@@ -49,7 +49,7 @@
     "worker": {
       "salary": { "min": 1100, "max": 1600 },
       "absenceSlots": ["midweekEvening", "midweekDay"],
-      "monthlyExpenses": 950,
+      "monthlyExpenses": 1140,
       "availability": { "weekend": 85, "midweekEvening": 70, "midweekDay": 10 },
       "startingStanding": 65,
       "absencePenalty": 12,
@@ -61,7 +61,7 @@
     "shift-worker": {
       "salary": { "min": 1200, "max": 1700 },
       "absenceSlots": ["weekend", "midweekEvening", "midweekDay"],
-      "monthlyExpenses": 950,
+      "monthlyExpenses": 1140,
       "availability": { "weekend": 55, "midweekEvening": 55, "midweekDay": 45 },
       "startingStanding": 65,
       "absencePenalty": 14,
@@ -73,7 +73,7 @@
     "self-employed": {
       "salary": { "min": 800, "max": 2200 },
       "absenceSlots": ["midweekEvening", "midweekDay"],
-      "monthlyExpenses": 1050,
+      "monthlyExpenses": 1260,
       "availability": { "weekend": 80, "midweekEvening": 65, "midweekDay": 35 },
       "startingStanding": 60,
       "absencePenalty": 8,
