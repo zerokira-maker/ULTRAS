@@ -30,6 +30,7 @@ import { meetTwo } from '@/sim/career/partner';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
 import { sectorClosedToday } from '@/sim/club/sector';
+import { tripBannedToday } from '@/sim/politics/events';
 import { withCashNotice } from '@/sim/economy/cashNotice';
 import { pickCurvaGroups } from '@/sim/curva/picks';
 import { hqOffer } from '@/sim/group/hqEvents';
@@ -62,8 +63,11 @@ interface EventMeta {
   hqOffer: HqOffer | null;
   /** It happens in the stand of a match day: not when our sector is closed. */
   stand: boolean;
+  aware: boolean;
   /** Matches it offers him to go to (effect attendMatch): not when he could not get in. */
   offers: Extract<Effect, { type: 'attendMatch' }>[];
+  /** It is about a trip that has been forbidden. */
+  tripBan: boolean;
 }
 
 interface EventIndex {
@@ -74,8 +78,8 @@ interface EventIndex {
 
 const cache = new WeakMap<GameData, EventIndex>();
 
-/** Asks for a match day (or a match just played) and does not say what a closed sector changes. */
-function happensInStand(conditions: readonly Condition[]): boolean {
+/** Asks for a match day (or a match just played); `aware`: and says what a closed sector changes. */
+function happensInStand(conditions: readonly Condition[]): { stand: boolean; aware: boolean } {
   let stand = false;
   let aware = false;
   const walk = (list: readonly Condition[]): void => {
@@ -86,7 +90,7 @@ function happensInStand(conditions: readonly Condition[]): boolean {
     }
   };
   walk(conditions);
-  return stand && !aware;
+  return { stand, aware };
 }
 
 function index(data: GameData): EventIndex {
@@ -120,7 +124,8 @@ function index(data: GameData): EventIndex {
         clubs: [...clubs],
         curvaPicks,
         hqOffer,
-        stand: happensInStand(e.conditions),
+        ...happensInStand(e.conditions),
+        tripBan: e.conditions.some((c) => c.type === 'guests' && !c.value),
         offers,
       });
     }
@@ -164,7 +169,7 @@ export function isExhausted(ctx: SimContext, def: EventDef): boolean {
  */
 export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectScope): EffectScope | null {
   const meta = index(ctx.data).meta.get(def.id);
-  if (meta?.stand && sectorClosedToday(ctx.world)) return null;
+  if (meta?.stand && ((!meta.aware && sectorClosedToday(ctx.world)) || (!meta.tripBan && tripBannedToday(ctx.world, ctx.data)))) return null;
   if (meta?.offers.some((offer) => cannotEnter(ctx, offer))) return null;
   const trial = def.conditions.find((c) => c.type === 'trial' && c.who === 'member');
   const actors = bindActors(ctx, def.actors, inherited?.actors, trial?.type === 'trial' ? trial : {});
@@ -231,7 +236,7 @@ function effectiveWeight(ctx: SimContext, def: EventDef, scope: EffectScope): nu
 function cannotEnter(ctx: SimContext, offer: EventMeta['offers'][number]): boolean {
   const ref = matchOfEffect(ctx.world, ctx.data, offer);
   const loc = ref && findMatch(ctx.world, ref.matchId);
-  return !!loc && shutOutOf(ctx.world, getProtagonist(ctx.world), loc.match) !== null;
+  return !!loc && shutOutOf(ctx.world, ctx.data, getProtagonist(ctx.world), loc.match) !== null;
 }
 
 /** What that match still costs him, 0 when there is none or he has paid it already (the event has nothing to offer then). */

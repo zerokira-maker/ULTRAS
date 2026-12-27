@@ -23,6 +23,7 @@ import type { Match } from '@/sim/football/types';
 import { practice } from '@/sim/members/growth';
 import { canPay, getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
+import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { Protagonist } from '@/sim/members/types';
 import { matchSlot, rollAbsence } from './job';
 import { refreshLadder } from './level0';
@@ -107,16 +108,16 @@ export function plansToAttend(world: World, p: Protagonist, m: Match): boolean {
 /** closed: his sector is, the curva decides where he is (closedStand). none: he was not going anyway. */
 export type AbsenceReason = 'closed' | 'none' | 'daspo' | 'injured' | 'banned' | 'money';
 
-const bannedTrip = (world: World, m: Match): boolean =>
-  !isHomeMatch(world, m) && world.matchdayPlans?.[m.id]?.travel?.status === 'banned';
+/** Also for who goes on his own: a measure of the government is for every away fan. */
+const bannedTrip = (world: World, data: GameData, m: Match): boolean => !isHomeMatch(world, m) && guestsOut(world, data, m);
 
 /** What shuts him out of a match whatever he decides, as far as is known today: he can still work behind the scenes. */
-export function shutOutOf(world: World, p: Protagonist, m: Match): 'daspo' | 'injured' | 'banned' | null {
+export function shutOutOf(world: World, data: GameData, p: Protagonist, m: Match): 'daspo' | 'injured' | 'banned' | null {
   // DASPO (sez. 19): no stadium.
   if (hasActiveDaspo(p, m.date)) return 'daspo';
   if (isInjured(p, m.date)) return 'injured';
-  // Away ban (questura, sez. 17): no trip for anyone.
-  if (bannedTrip(world, m)) return 'banned';
+  // Away ban (questura or government, sez. 17 and 22.2): no trip for anyone.
+  if (bannedTrip(world, data, m)) return 'banned';
   return null;
 }
 
@@ -127,7 +128,7 @@ export function shutOutOf(world: World, p: Protagonist, m: Match): 'daspo' | 'in
 export function absenceReason(world: World, data: GameData, p: Protagonist, m: Match): AbsenceReason | null {
   if (standClosed(world, data, p, m)) return 'closed';
   if (!plansToAttend(world, p, m)) return 'none';
-  return shutOutOf(world, p, m) ?? (canPay(p, matchCost(world, data, p, m)) ? null : 'money');
+  return shutOutOf(world, data, p, m) ?? (canPay(p, matchCost(world, data, p, m)) ? null : 'money');
 }
 
 /** Is today a day at the match for him: before kick-off he is going, afterwards he was there. */
@@ -169,7 +170,7 @@ export function processFollowedMatch(ctx: SimContext): void {
   const cfg = data.balance.career;
   const home = isHomeMatch(world, m);
   // A banned trip gives back what he had paid for it, also if he had given up meanwhile: that is what he is told.
-  const refunded = bannedTrip(world, m) ? movePurse(world, data, 'trips', p.career.paidAhead[m.id] ?? 0) : 0;
+  const refunded = bannedTrip(world, data, m) ? movePurse(world, data, 'trips', p.career.paidAhead[m.id] ?? 0) : 0;
   const reason = refunded > 0 ? 'banned' : absenceReason(world, data, p, m);
   const attended = reason === null;
   const outside = reason === 'closed' && closedStand(ctx, p, m);
@@ -200,13 +201,18 @@ function tellMissed(
   refunded: number,
 ): void {
   const { world, data } = ctx;
+  const travel = world.matchdayPlans[m.id]?.travel;
+  const byMeasure = travel?.status === 'banned' ? travel.prescriptions.bannedBy !== 'questura' : rulesFor(world, data, m).ban !== null;
   const texts: Record<typeof reason, [bodyKey: string, params: TextParams]> = {
     daspo: [
       'inbox.career.missedMatch.body.daspo',
       { until: p.status.daspo?.until ?? '', reporting: p.status.daspo?.reporting ? 1 : 0 },
     ],
     injured: ['inbox.career.missedMatch.body.unavailable', {}],
-    banned: [`trips.msg.missedBanned.${refunded > 0 ? 'refunded' : 'body'}`, { opponent: clubDef(data, m.home).name, refunded }],
+    banned: [
+      `trips.msg.${byMeasure ? 'missedMeasure' : 'missedBanned'}.${refunded > 0 ? 'refunded' : 'body'}`,
+      { opponent: clubDef(data, m.home).name, refunded },
+    ],
     money: ['inbox.career.missedMatch.body.money', { cost: matchCost(world, data, p, m) }],
   };
   const [bodyKey, params] = texts[reason];

@@ -15,7 +15,9 @@ import type { GameData } from '@/data/loader';
 import { sectorClosed } from '@/sim/club/sector';
 import { round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
+import type { Match } from '@/sim/football/types';
 import type { Group } from '@/sim/group/types';
+import { rulesFor } from '@/sim/politics/measures';
 import { choreographyCost, choreographyDef } from '@/sim/support/choreography';
 import { defaultParticipants, defaultTransport, groupContribution, quote, upcomingAway } from '@/sim/trips/plan';
 import { financeBreakdown } from './groupFinance';
@@ -29,10 +31,12 @@ export interface ForecastMonth {
 }
 
 /** Transport of an away match that has not left yet, 0 = nobody goes. */
-function tripCost(world: World, data: GameData, group: Group, matchId: string, hostId: string): number {
-  const travel = world.matchdayPlans[matchId]?.travel;
+function tripCost(world: World, data: GameData, group: Group, match: Match, hostId: string): number {
+  const travel = world.matchdayPlans[match.id]?.travel;
   if (travel && travel.status !== 'planned') return 0;
-  const people = travel ? travel.participants : defaultParticipants(world, data, group, hostId);
+  const rules = rulesFor(world, data, match);
+  if (!travel && rules.ban) return 0;
+  const people = travel ? travel.participants : defaultParticipants(world, data, group, hostId, rules.tripShare);
   const transport = travel ? travel.transport : defaultTransport(world, data, hostId, people);
   return transport ? quote(world, data, transport, hostId, people).cost : 0;
 }
@@ -40,7 +44,7 @@ function tripCost(world: World, data: GameData, group: Group, matchId: string, h
 /** Expenses already in the calendar, by date. `cost` is what it takes with `cash` in hand. */
 function planned(world: World, data: GameData, group: Group) {
   const trips = upcomingAway(world, Infinity).map(({ match, opponentId }) => {
-    const cost = tripCost(world, data, group, match.id, opponentId);
+    const cost = tripCost(world, data, group, match, opponentId);
     return {
       date: match.date,
       kind: 'trips' as const,

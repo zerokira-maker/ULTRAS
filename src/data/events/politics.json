@@ -1,0 +1,325 @@
+{
+  "events": [
+    {
+      "id": "gov-card",
+      "weight": 30,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "expiresInDays": 5,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        { "type": "role", "roles": ["group-leader"] },
+        { "type": "matchday", "value": false },
+        { "type": "measure", "kinds": ["fanCard"], "started": true }
+      ],
+      "actors": { "mate": { "pick": "groupMember" } },
+      "choices": [
+        {
+          "id": "sign",
+          "riskHint": "medium",
+          "effects": [
+            { "type": "clubRelation", "delta": 5 },
+            { "type": "groupRespect", "group": "own", "delta": -3 },
+            { "type": "stat", "key": "morale", "delta": -1 },
+            { "type": "message", "key": "event.gov-card.outcome.sign" }
+          ]
+        },
+        {
+          "id": "free",
+          "riskHint": "low",
+          "effects": [
+            { "type": "groupRespect", "group": "own", "delta": -1 },
+            { "type": "relation", "actor": "mate", "delta": -3 },
+            { "type": "message", "key": "event.gov-card.outcome.free" }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            { "type": "groupRespect", "group": "own", "delta": 3 },
+            { "type": "clubRelation", "delta": -5 },
+            { "type": "stat", "key": "heat", "delta": 2 },
+            { "type": "message", "key": "event.gov-card.outcome.refuse" }
+          ]
+        }
+      ],
+      "defaultChoice": "free"
+    },
+    {
+      "id": "gov-away-ban",
+      "weight": 40,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "expiresInDays": 1,
+      "conditions": [
+        { "type": "level", "min": 1 },
+        { "type": "matchday", "value": true, "home": false },
+        { "type": "guests", "value": false },
+        { "type": "daspo", "value": false }
+      ],
+      "actors": { "mate": { "pick": "contact" } },
+      "choices": [
+        {
+          "id": "together",
+          "riskHint": "low",
+          "requires": [{ "type": "stat", "key": "personalMoney", "min": 10 }],
+          "effects": [
+            { "type": "money", "delta": -10 },
+            {
+              "type": "delay",
+              "days": 1,
+              "effects": [
+                { "type": "stat", "key": "morale", "delta": 2 },
+                { "type": "relation", "actor": "mate", "delta": 4 },
+                { "type": "message", "key": "event.gov-away-ban.outcome.together" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "go",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "delay",
+              "days": 1,
+              "effects": [
+                {
+                  "type": "check",
+                  "attributes": ["discretion", "composure"],
+                  "difficulty": 13,
+                  "success": [
+                    { "type": "stat", "key": "respect", "delta": 2 },
+                    { "type": "relation", "actor": "mate", "delta": 3 },
+                    { "type": "message", "key": "event.gov-away-ban.outcome.goOk" }
+                  ],
+                  "failure": [
+                    { "type": "stat", "key": "heat", "delta": 8 },
+                    { "type": "stat", "key": "morale", "delta": -2 },
+                    { "type": "message", "key": "event.gov-away-ban.outcome.goBad" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alone",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "delay",
+              "days": 1,
+              "effects": [
+                { "type": "stat", "key": "morale", "delta": -1 },
+                { "type": "relation", "actor": "mate", "delta": -1 },
+                { "type": "message", "key": "event.gov-away-ban.outcome.alone" }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "alone"
+    },
+    {
+      "id": "gov-pyro",
+      "weight": 18,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "expiresInDays": 3,
+      "conditions": [
+        { "type": "level", "min": 1 },
+        { "type": "matchday", "value": false },
+        { "type": "hasNextMatch", "withinDays": 5 },
+        { "type": "measure", "kinds": ["zeroPyro"], "match": "next" },
+        {
+          "type": "any",
+          "conditions": [
+            { "type": "hasNextMatch", "withinDays": 5, "home": true },
+            { "type": "guests", "value": true, "match": "next" }
+          ]
+        }
+      ],
+      "actors": { "mate": { "pick": "groupMember" } },
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": ["charisma", "communication"],
+              "difficulty": 11,
+              "success": [
+                { "type": "relation", "actor": "mate", "delta": 3 },
+                { "type": "stat", "key": "respect", "delta": 1 },
+                { "type": "message", "key": "event.gov-pyro.outcome.talkOk" }
+              ],
+              "failure": [
+                { "type": "relation", "actor": "mate", "delta": -3 },
+                { "type": "stat", "key": "heat", "delta": 2 },
+                { "type": "message", "key": "event.gov-pyro.outcome.talkBad" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cover",
+          "riskHint": "high",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": 6 },
+            { "type": "stat", "key": "heat", "delta": 5 },
+            { "type": "message", "key": "event.gov-pyro.outcome.cover" }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "medium",
+          "effects": [{ "type": "stat", "key": "heat", "delta": 1 }]
+        }
+      ],
+      "defaultChoice": "ignore"
+    },
+    {
+      "id": "gov-daspo",
+      "phase": "evening",
+      "weight": 18,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "expiresInDays": 3,
+      "conditions": [
+        { "type": "level", "min": 1 },
+        { "type": "matchday", "value": false },
+        { "type": "daspo", "value": false },
+        { "type": "measure", "kinds": ["harshDaspo"], "started": true }
+      ],
+      "actors": { "mate": { "pick": "groupMember" } },
+      "choices": [
+        {
+          "id": "slowDown",
+          "riskHint": "low",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": 3 },
+            { "type": "stat", "key": "heat", "delta": -2 },
+            { "type": "stat", "key": "respect", "delta": -1 },
+            { "type": "message", "key": "event.gov-daspo.outcome.slowDown" }
+          ]
+        },
+        {
+          "id": "sameAsEver",
+          "riskHint": "medium",
+          "effects": [
+            { "type": "stat", "key": "respect", "delta": 1 },
+            { "type": "stat", "key": "heat", "delta": 3 },
+            { "type": "message", "key": "event.gov-daspo.outcome.sameAsEver" }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": 1 },
+            { "type": "practice", "key": "composure", "amount": 2 }
+          ]
+        }
+      ],
+      "defaultChoice": "listen"
+    },
+    {
+      "id": "gov-named-tickets",
+      "weight": 40,
+      "repeatable": true,
+      "cooldownDays": 200,
+      "expiresInDays": 1,
+      "conditions": [
+        { "type": "matchday", "value": true, "home": true },
+        { "type": "goesToMatch", "value": true },
+        { "type": "measure", "kinds": ["namedTickets"], "match": "today" }
+      ],
+      "actors": { "mate": { "pick": "contact" } },
+      "choices": [
+        {
+          "id": "lend",
+          "riskHint": "high",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": 6 },
+            {
+              "type": "random",
+              "outcomes": [
+                { "weight": 3, "effects": [{ "type": "message", "key": "event.gov-named-tickets.outcome.lendOk" }] },
+                {
+                  "weight": 2,
+                  "effects": [
+                    { "type": "stat", "key": "heat", "delta": 6 },
+                    { "type": "message", "key": "event.gov-named-tickets.outcome.lendBad" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "queue",
+          "riskHint": "low",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": 3 },
+            { "type": "stat", "key": "morale", "delta": -1 },
+            { "type": "message", "key": "event.gov-named-tickets.outcome.queue" }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": -3 },
+            { "type": "message", "key": "event.gov-named-tickets.outcome.refuse" }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "gov-statement",
+      "weight": 24,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "expiresInDays": 5,
+      "leaderOnly": true,
+      "conditions": [
+        { "type": "role", "roles": ["group-leader"] },
+        { "type": "matchday", "value": false },
+        { "type": "measure" }
+      ],
+      "choices": [
+        {
+          "id": "firm",
+          "riskHint": "medium",
+          "effects": [
+            { "type": "groupRespect", "group": "own", "delta": 2 },
+            { "type": "groupImage", "delta": -2 },
+            { "type": "stat", "key": "heat", "delta": 1 },
+            { "type": "message", "key": "event.gov-statement.outcome.firm" }
+          ]
+        },
+        {
+          "id": "open",
+          "riskHint": "low",
+          "effects": [
+            { "type": "groupImage", "delta": 3 },
+            { "type": "clubRelation", "delta": 2 },
+            { "type": "groupRespect", "group": "own", "delta": -1 },
+            { "type": "message", "key": "event.gov-statement.outcome.open" }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [{ "type": "message", "key": "event.gov-statement.outcome.silent" }]
+        }
+      ],
+      "defaultChoice": "silent"
+    }
+  ]
+}

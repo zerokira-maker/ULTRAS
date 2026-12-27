@@ -334,7 +334,7 @@ describe('shipped texts render without raw placeholders', () => {
       context: gender,
     };
   }
-  /** Params about the place and the material of the group (sim/group/hqEvents.ts, equipmentEvents.ts, sim/economy/merchEvents.ts, accountsEvents.ts): only events that ask for one can use them. */
+  /** Params about the place and the material of the group (sim/group/hqEvents.ts, equipmentEvents.ts, sim/economy/merchEvents.ts, accountsEvents.ts) and the measures of the government: only events that ask for one can use them. */
   function placeParams(e: EventDef): TextParams {
     const asked = e.conditions.flatMap((c) => (c.type === 'hq' ? [c] : []));
     return {
@@ -347,6 +347,7 @@ describe('shipped texts render without raw placeholders', () => {
       ...(e.conditions.some((c) => c.type === 'accounts' && c.caught && c.caught !== 'nobody') && { stolen: 120 }),
       ...(e.conditions.some((c) => c.type === 'merch' && c.old) && { oldPieces: 40 }),
       ...(e.conditions.some((c) => c.type === 'fundraiser' && c.partyIn) && { partyDay: '2026-10-08' }),
+      ...(e.conditions.some((c) => c.type === 'measure') && { measure: '$t(politics.kind.fanCard.name)' }),
       // What the match offered costs him (prepareEvent).
       ...(JSON.stringify(e.choices).includes('"price":"fare"') && { fare: 51 }),
       ...(asked.some((c) => c.offer) && { newPlace: '$t(hqPlace.a.small)', newRent: 150, newCost: 450 }),

@@ -297,7 +297,7 @@ describe('the seat in the car', () => {
     join(ctx);
     p.career.matchPlan[match.id] = going;
     const cost = 1000 - p.personalMoney;
-    ctx.world.matchdayPlans[match.id] = { travel: { status: 'banned' } as TripPlan } as World['matchdayPlans'][string];
+    ctx.world.matchdayPlans[match.id] = { travel: { status: 'banned', prescriptions: { bannedBy: 'questura' } } as TripPlan } as World['matchdayPlans'][string];
     ctx.setDate(match.date);
     match.result = { home: 0, away: 0, aet: false, pens: null, winnerId: null };
     processFollowedMatch(ctx);

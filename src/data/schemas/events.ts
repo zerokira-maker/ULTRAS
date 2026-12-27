@@ -22,6 +22,7 @@ import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
 import { EQUIPMENT, type Equipment } from './equipmentBalance';
 import { ACCOUNTS_OPS, type AccountsOp } from './accountsBalance';
 import { MERCH, type Merch } from './merchBalance';
+import { MEASURE_KINDS, type MeasureKind } from './politicsBalance';
 import { GIVE_TO, type GiveTo } from './purseBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
@@ -200,6 +201,19 @@ export type Condition =
    */
   | { type: 'sectorClosed'; value: boolean }
   /**
+   * M8: a measure of the government is announced or in force (sim/politics), one of `kinds` if given.
+   * started: already in force. match: and it changes something for our curva in the match of today, or in the next one (region,
+   * dates). {measure}: the last one announced.
+   */
+  | { type: 'measure'; kinds?: MeasureKind[]; started?: true; match?: 'today' | 'next' }
+  /**
+   * M8: the away fans can (true) or cannot (false) be at the match of today (default) or at the next one,
+   * of those at home (`home` true) or away: theirs when we play at home, ours when we play away. False when there is
+   * no such match. An event with matchday true never fires on the day of a forbidden trip of ours, unless
+   * it has this condition with value false.
+   */
+  | { type: 'guests'; value: boolean; match?: 'today' | 'next'; home?: boolean }
+  /**
    * M7: page and voice of the protagonist's group, every field given must hold. False without a group.
    *   crisis     its page is (true) / is not (false) in a crisis
    *   speaks     he issues statements for it; manages: he can post on its page
@@ -372,6 +386,8 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       coachPlayed: z.boolean().optional(),
     }),
     z.object({ type: z.literal('sectorClosed'), value: z.boolean() }),
+    z.object({ type: z.literal('measure'), kinds: z.array(z.enum(MEASURE_KINDS)).min(1).optional(), started: z.literal(true).optional(), match: z.enum(['today', 'next']).optional() }),
+    z.object({ type: z.literal('guests'), value: z.boolean(), match: z.enum(['today', 'next']).optional(), home: z.boolean().optional() }),
     z.object({
       type: z.literal('media'),
       crisis: z.boolean().optional(),

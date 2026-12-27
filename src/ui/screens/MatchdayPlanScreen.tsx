@@ -96,6 +96,16 @@ export function MatchdayPlanScreen() {
               </FocusButton>
             </div>
           )}
+          {view.match.measures.map((m) => (
+            <p key={m.kind} className={styles.notice} data-testid="plan-measure">
+              {t('politics.ui.onMatch', { measure: t(`politics.kind.${m.kind}.name`), what: t(`politics.kind.${m.kind}.what`), until: m.until })}
+            </p>
+          ))}
+          {view.match.home && view.match.guestsOut && (
+            <p className={styles.notice} role="status" data-testid="plan-no-guests">
+              {t('matchday.noGuests', { opponent: view.match.opponentName })}
+            </p>
+          )}
           <CommonLine matchId={view.match.matchId} />
           <div className={styles.panel}>
             <h2>{t('matchday.previewTitle')}</h2>

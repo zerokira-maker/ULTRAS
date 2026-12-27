@@ -11,6 +11,7 @@ const FORMS: Record<string, { plain: string; elided: string }> = {
   il_day: { plain: 'il ', elided: "l'" },
   del_day: { plain: 'del ', elided: "dell'" },
   al_day: { plain: 'al ', elided: "all'" },
+  dal_day: { plain: 'dal ', elided: "dall'" },
 };
 
 export const DATE_FORMATS = Object.keys(FORMS);

@@ -454,7 +454,23 @@
       "group": "Cassa del gruppo: {amount}",
       "personal": "Soldi tuoi: {amount}"
     },
-    "decisionRequired": "Prima di andare avanti devi rispondere a questo messaggio."
+    "decisionRequired": "Prima di andare avanti devi rispondere a questo messaggio.",
+    "politics": {
+      "announced": {
+        "title": "Nuova misura: {measure}",
+        "body": {
+          "clash": "Gli scontri di {home}-{away} hanno avuto un seguito. {what} La misura vale {where}: comincia {from, il_day} e finisce {until, il_day}.",
+          "stadium": "Quello che è successo allo stadio durante {home}-{away} ha avuto un seguito. {what} La misura vale {where}: comincia {from, il_day} e finisce {until, il_day}.",
+          "pyro": "I fumogeni e i petardi di {home}-{away} hanno avuto un seguito. {what} La misura vale {where}: comincia {from, il_day} e finisce {until, il_day}.",
+          "ours": "Nelle motivazioni c'è anche la nostra curva, per i fatti di {home}-{away}. {what} La misura vale {where}: comincia {from, il_day} e finisce {until, il_day}.",
+          "climate": "Non c'è un episodio preciso: da mesi si chiedeva una stretta sugli stadi, ed è arrivata. {what} La misura vale {where}: comincia {from, il_day} e finisce {until, il_day}."
+        }
+      },
+      "ended": {
+        "title": "Fine della misura: {measure}",
+        "body": "La misura «{measure}» è scaduta e non è stata rinnovata. Si torna alle regole di prima."
+      }
+    }
   },
   "interrupt": {
     "importantMessage": "Messaggio importante",
@@ -507,7 +523,7 @@
       "tooFar": "È troppo presto per organizzare la trasferta.",
       "noGroup": "Non frequenti nessun gruppo.",
       "forbidden": "Il tuo ruolo non basta per organizzare le trasferte.",
-      "banned": "La questura ha vietato la trasferta.",
+      "banned": "La trasferta è vietata.",
       "departed": "Il gruppo è già partito.",
       "transportUnavailable": "Questo mezzo non va bene per questo viaggio.",
       "tooMany": "Troppe persone per questo mezzo, per il settore ospiti o per le prescrizioni.",
@@ -691,7 +707,8 @@
       "notTense": "Tra questi due gruppi non c'è niente da ricucire.",
       "mediationPause": "L'ultima mediazione è troppo recente: serve tempo prima di tentarne un'altra.",
       "mediationRest": "Con questi due gruppi ci hai già provato da poco.",
-      "closed": "Per quella partita il settore è chiuso: non c'è niente da decidere."
+      "closed": "Per quella partita il settore è chiuso: non c'è niente da decidere.",
+      "banned": "Per quella partita la trasferta è vietata: non c'è niente da decidere."
     },
     "club": {
       "notMember": "Non fai parte di nessun gruppo.",
@@ -819,13 +836,15 @@
       "done": "Conclusa",
       "banned": "Vietata dalla questura",
       "cancelled": "Annullata",
-      "unplanned": "Non ancora organizzata"
+      "unplanned": "Non ancora organizzata",
+      "bannedMeasure": "Vietata da una misura del governo"
     },
     "locked": {
       "banned": "La questura ha vietato la trasferta: il piano non si può cambiare.",
       "departed": "Il gruppo è già partito.",
       "tooFar": "Il gruppo organizza la trasferta nei giorni precedenti: per ora non c'è un piano.",
-      "locked": "La partita è iniziata: il piano è chiuso."
+      "locked": "La partita è iniziata: il piano è chiuso.",
+      "bannedMeasure": "Una misura del governo vieta la trasferta: il piano non si può cambiare."
     },
     "prescriptions": {
       "title": "Prescrizioni della questura",
@@ -878,7 +897,8 @@
     "msg": {
       "banned": {
         "title": "Trasferta vietata",
-        "body": "La questura ha vietato la trasferta contro {opponent, il}. Nessuno parte."
+        "body": "La questura ha vietato la trasferta contro {opponent, il}. Nessuno parte.",
+        "byMeasure": "La trasferta contro {opponent, il} è vietata: fino {until, al_day} vale la misura «{measure}». Nessuno parte."
       },
       "prescriptions": {
         "title": "Prescrizioni per la trasferta",
@@ -925,6 +945,14 @@
       "capped": {
         "title": "La cassa non copre tutto",
         "body": "Per {opponent} la cassa mette {cost} €. Il resto lo paga chi parte: {perHead} € a testa."
+      },
+      "missedMeasure": {
+        "body": "La trasferta contro {opponent, il} era vietata da una misura del governo: il settore ospiti è rimasto chiuso.",
+        "refunded": "La trasferta contro {opponent, il} era vietata da una misura del governo: il settore ospiti è rimasto chiuso. Ti tornano i {refunded} € che avevi già pagato."
+      },
+      "cut": {
+        "title": "Meno posti per la trasferta",
+        "body": "Con la misura «{measure}», contro {opponent, il} possono partire {participants} persone e non più {before}. Il piano è stato ridotto."
       }
     }
   },
@@ -9729,6 +9757,166 @@
           "body": "Guardi il pavimento finché non si cambia argomento. {chair} raccoglie le banconote e chiude la scatola."
         }
       }
+    },
+    "gov-card": {
+      "title": "La tessera",
+      "body": {
+        "v1": "Per il settore ospiti adesso serve la tessera, con nome, foto e indirizzo. Nel gruppo {group} c'è chi l'ha già chiesta e chi non darà mai i suoi dati a nessuno. Alla fine ognuno farà come crede, ma aspettano di sapere cosa ne pensi tu.",
+        "v2": "{mate} posa il modulo sul tavolo: «Per un posto in trasferta vogliono sapere tutto di noi». Nel gruppo {group} non tutti la firmeranno, qualunque cosa si decida. La linea però tocca a te."
+      },
+      "choice": {
+        "sign": "Dici che conviene farla",
+        "free": "Nessuna linea: ognuno per sé",
+        "refuse": "Dici che il gruppo è contrario"
+      },
+      "outcome": {
+        "sign": {
+          "title": "Moduli sul tavolo",
+          "body": "In due sere molti moduli sono pronti. La società apprezza. Dagli altri gruppi della curva arriva qualche battuta, e non tutte fanno ridere."
+        },
+        "free": {
+          "title": "A ciascuno il suo",
+          "body": "Qualcuno la fa, qualcuno no, e in trasferta si parte divisi. {mate} dice che un gruppo dovrebbe avere una parola sola."
+        },
+        "refuse": {
+          "title": "Nessun nome",
+          "body": "La risposta fa il giro della curva in un giorno, e piace. Piace meno alla società, e in questura prendono nota."
+        }
+      }
+    },
+    "gov-away-ban": {
+      "title": "Vietato partire",
+      "body": {
+        "v1": "Oggi la squadra gioca contro {opponent, il} e il settore ospiti resta chiuso. {mate} ti chiede dove la vedi. «In un bar tutti insieme, almeno». Qualcuno invece vuole andarci lo stesso.",
+        "v2": "Il settore è chiuso, i pullman non partono. {mate} ha trovato un locale con lo schermo grande, ma due del gruppo stanno per salire in macchina e mescolarsi al pubblico di casa."
+      },
+      "choice": {
+        "together": "La vedi nel locale con gli altri (10 €)",
+        "go": "Vai con chi parte lo stesso",
+        "alone": "Resti a casa"
+      },
+      "outcome": {
+        "together": {
+          "title": "Una curva in un bar",
+          "body": "Il posto era piccolo e i cori rimbombavano. Il padrone all'inizio protestava, poi ha abbassato la musica."
+        },
+        "goOk": {
+          "title": "Tra il pubblico di casa",
+          "body": "Sciarpe in tasca e bocca chiusa per novanta minuti. Nessuno si è accorto di voi. Al ritorno, in macchina, avete cantato fino al casello."
+        },
+        "goBad": {
+          "title": "Riconosciuti ai varchi",
+          "body": "Un funzionario ha guardato il documento, poi la targa della macchina. Vi hanno rimandati indietro uno per uno, dopo aver preso i nomi."
+        },
+        "alone": {
+          "title": "Dal divano",
+          "body": "L'hai guardata per conto tuo, con il volume basso. Sul telefono continuavano ad arrivare le foto degli altri."
+        }
+      }
+    },
+    "gov-pyro": {
+      "title": "Uno zaino pesante",
+      "body": {
+        "v1": "{mate} ti fa vedere cosa ha nello zaino per la prossima partita: tre torce. Con la tolleranza zero in vigore, le telecamere sulla curva sono raddoppiate.",
+        "v2": "«Vuoi che la prossima passi come una messa?» {mate} vuole accendere lo stesso, misure o non misure. {mate_g, gender(m: Gli serve qualcuno che lo copra; f: Le serve qualcuno che la copra)}, e ha pensato a te."
+      },
+      "choice": {
+        "talk": "{mate_g, gender(m: Provi a fargli; f: Provi a farle)} cambiare idea",
+        "cover": "{mate_g, gender(m: Accetti di coprirlo; f: Accetti di coprirla)}",
+        "ignore": "Non ne vuoi sapere niente"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Lo zaino resta a casa",
+          "body": "{mate} ci pensa su, poi richiude lo zaino. «Per questa volta»."
+        },
+        "talkBad": {
+          "title": "Discorso chiuso",
+          "body": "{mate} ti ascolta fino a metà, poi se ne va. Avete parlato troppo forte e troppo a lungo, e qualcuno vi ha visti."
+        },
+        "cover": {
+          "title": "Spalla a spalla",
+          "body": "Vi mettete d'accordo sul posto e sul momento. {mate} non se lo dimentica. Ma due che parlottano così li nota anche chi non dovrebbe."
+        }
+      }
+    },
+    "gov-daspo": {
+      "title": "Un anno e mezzo",
+      "body": {
+        "v1": "{mate} ha contato i DASPO dati dopo la stretta: «Prima era un anno, adesso è un anno e mezzo, per la stessa cosa». Ti chiede se è il caso di stare in prima fila come sempre.",
+        "v2": "Si parla dei DASPO nuovi, più lunghi di prima. {mate} ascolta, poi lo dice a voce bassa: «Io una stagione fuori non la reggo». Aspetta la tua risposta."
+      },
+      "choice": {
+        "slowDown": "Per qualche settimana si sta tranquilli",
+        "sameAsEver": "Non cambia niente, si sta dove si è sempre stati",
+        "listen": "Ascolti senza rispondere"
+      },
+      "outcome": {
+        "slowDown": {
+          "title": "Una fila più su",
+          "body": "Vi mettete una fila più su, dove le telecamere arrivano meno. Qualcuno se ne accorge e fa un commento. {mate} respira."
+        },
+        "sameAsEver": {
+          "title": "Al solito posto",
+          "body": "Restate dove siete sempre stati. Chi sta intorno apprezza. Anche chi guarda i filmati, il giorno dopo, vi trova al solito posto."
+        }
+      }
+    },
+    "gov-named-tickets": {
+      "title": "Il nome sul biglietto",
+      "body": {
+        "v1": "{mate} non ha fatto in tempo a comprare il biglietto, e adesso con il nome sopra non si passa più di mano. Tra poco si entra, e ti chiede il tuo documento: «Una volta sola, chi vuoi che guardi».",
+        "v2": "Con i biglietti nominali stamattina la coda al botteghino arriva alla strada. {mate} lavora fino all'ultimo e ti chiede se puoi fare qualcosa: prestare il tuo nome o fare la fila."
+      },
+      "choice": {
+        "lend": "Presti il tuo nome",
+        "queue": "Fai la fila al posto suo",
+        "refuse": "Dici di no"
+      },
+      "outcome": {
+        "lendOk": {
+          "title": "Nessuno ha guardato",
+          "body": "Lo steward ha guardato il biglietto e non la foto. {mate} ti offre da bere e giura che è l'ultima volta."
+        },
+        "lendBad": {
+          "title": "Due persone, un nome",
+          "body": "Al varco il lettore dà errore: il tuo nome risulta già entrato. Ti fanno aspettare in un angolo, scrivono tutto e ti lasciano andare. Il nome però resta sul verbale."
+        },
+        "queue": {
+          "title": "Due ore in piedi",
+          "body": "Due ore per un biglietto. {mate} ti scrive tre volte per ringraziarti. La prossima volta tocca a un altro."
+        },
+        "refuse": {
+          "title": "Il nome è tuo",
+          "body": "{mate} non insiste. Dice solo che una volta in curva ci si aiutava."
+        }
+      }
+    },
+    "gov-statement": {
+      "title": "Cosa dice il gruppo",
+      "body": {
+        "v1": "Sulla misura «{measure}» i giornali hanno chiesto un parere a tutti, tranne che alle curve. Nel gruppo {group} qualcuno vuole scrivere due righe. Decidi tu se e come.",
+        "v2": "Tutti parlano della misura «{measure}», in vigore o in arrivo. Il gruppo {group} non ha ancora detto niente, e il silenzio comincia a sembrare una risposta."
+      },
+      "choice": {
+        "firm": "Un comunicato duro contro la misura",
+        "open": "Una lettera aperta che propone un tavolo",
+        "silent": "Nessun comunicato"
+      },
+      "outcome": {
+        "firm": {
+          "title": "Parole chiare",
+          "body": "Il testo gira da una curva all'altra e viene ripreso così com'è. In città qualcuno lo legge e scuote la testa."
+        },
+        "open": {
+          "title": "Una sedia al tavolo",
+          "body": "La lettera esce sul giornale con un titolo gentile. La società ringrazia. In curva c'è chi dice che con certa gente non ci si siede."
+        },
+        "silent": {
+          "title": "Niente da dichiarare",
+          "body": "Non scrivete niente. Dopo due giorni i giornali parlano d'altro."
+        }
+      }
     }
   },
   "newGame": {
@@ -9949,7 +10137,8 @@
     "reportsEmpty": "Nessuna partita registrata.",
     "reportPlayed": "seguita in diretta",
     "reportSimulated": "simulata",
-    "openReport": "Apri"
+    "openReport": "Apri",
+    "noGuests": "Settore ospiti vuoto: la trasferta era vietata."
   },
   "homeExt": {
     "noMatches": "Nessuna partita in programma.",
@@ -13463,6 +13652,84 @@
           "v2": "Un ammanco di {amount} €, scoperto e poi taciuto. Il gruppo {group} non commenta, ma nei messaggi tra tifosi non si parla d'altro."
         }
       }
+    },
+    "politics": {
+      "fact": {
+        "clash": {
+          "title": {
+            "v1": "Scontri prima di {home}-{away}",
+            "v2": "{home}-{away}, finisce in ospedale"
+          },
+          "body": {
+            "v1": "Due gruppi si sono affrontati lontano dallo stadio prima di {home}-{away}. Feriti da una parte e dall'altra, traffico bloccato per un'ora. Al ministero si torna a parlare di trasferte.",
+            "v2": "Tafferugli attorno a {home}-{away}, con diversi feriti e molti fermi. Le immagini hanno fatto il giro dei telegiornali, e c'è chi chiede regole più dure per tutti."
+          }
+        },
+        "stadium": {
+          "title": {
+            "v1": "Caos sugli spalti in {home}-{away}",
+            "v2": "Cede una recinzione in {home}-{away}"
+          },
+          "body": {
+            "v1": "Cancelli forzati e oggetti lanciati tra i settori durante {home}-{away}. L'arbitro ha aspettato che tornasse la calma. Il rapporto degli ispettori è già partito.",
+            "v2": "{home}-{away} si è fermata per dieci minuti dopo il cedimento di una recinzione. Nessun ferito grave, ma la domanda è la solita: chi controlla i settori?"
+          }
+        },
+        "pyro": {
+          "title": {
+            "v1": "Petardi in {home}-{away}, uno steward ferito",
+            "v2": "Fumo su {home}-{away}, gioco fermo due volte"
+          },
+          "body": {
+            "v1": "Un petardo esploso vicino alla pista ha ferito uno steward durante {home}-{away}. Le condizioni non sono gravi. Il questore ha chiesto i filmati di tutto il settore.",
+            "v2": "Fumogeni dal primo minuto e campo invisibile: {home}-{away} si è fermata due volte. La pirotecnica negli stadi torna sul tavolo di chi fa le regole."
+          }
+        }
+      },
+      "start": {
+        "riskTrips": {
+          "title": "Tifoserie rivali, trasferte vietate",
+          "body": "Niente ospiti nelle partite tra tifoserie rivali, {where}, {from, dal_day} {until, al_day}. «Una misura a tempo», dicono al ministero. I gruppi parlano di punizione per tutti."
+        },
+        "regionTrips": {
+          "title": "Settori ospiti chiusi {where}",
+          "body": "Per alcune settimane {where} si gioca solo davanti al pubblico di casa: settori ospiti chiusi {from, dal_day} {until, al_day}. Le società hanno chiesto indicazioni sui biglietti già venduti."
+        },
+        "fewerSeats": {
+          "title": "Settori ospiti, tagliati i posti",
+          "body": "Meno biglietti per chi viaggia, {where}, {from, dal_day} {until, al_day}. L'idea è di controllare meglio gruppi più piccoli. Chi organizza i pullman sta già rifacendo i conti."
+        },
+        "fanCard": {
+          "title": "In trasferta solo con la tessera",
+          "body": "Chi vuole un biglietto per il settore ospiti, {from, dal_day} {until, al_day}, deve avere una tessera con i propri dati. Molte curve hanno già annunciato che non la faranno."
+        },
+        "namedTickets": {
+          "title": "Biglietti con nome e cognome",
+          "body": "Il biglietto diventa personale, {where}, {from, dal_day} {until, al_day}: ai varchi si confronta con il documento. Le società temono code e posti vuoti."
+        },
+        "harshDaspo": {
+          "title": "DASPO, arriva la stretta",
+          "body": "I provvedimenti firmati {from, dal_day} {until, al_day} dureranno più del solito. Gli avvocati dei tifosi annunciano ricorsi, le questure si preparano a lavorare di più."
+        },
+        "zeroPyro": {
+          "title": "Tolleranza zero su torce e fumogeni",
+          "body": "Più telecamere sulle curve e sanzioni più facili per chi accende qualcosa, {where}, {from, dal_day} {until, al_day}. A pagare, come sempre, saranno anche le società."
+        },
+        "tightGates": {
+          "title": "Varchi, controlli rafforzati",
+          "body": "Perquisizioni e doppi filtri agli ingressi, {where}, {from, dal_day} {until, al_day}. Il consiglio delle società è di arrivare presto: le code saranno lunghe."
+        }
+      },
+      "end": {
+        "title": {
+          "v1": "Stadi, finisce la stretta",
+          "v2": "Scade la misura: {measure}"
+        },
+        "body": {
+          "v1": "La misura «{measure}» è scaduta e nessuno ha chiesto di rinnovarla. Il bilancio del ministero è positivo, quello delle curve molto meno.",
+          "v2": "Dopo settimane di polemiche si torna alle regole di prima. «Vedremo come si comportano», è il commento che arriva dal ministero."
+        }
+      }
     }
   },
   "faction": {
@@ -13555,7 +13822,8 @@
       "locked": "La partita è cominciata: il piano non si può più cambiare.",
       "noGroup": "Senza un gruppo non c’è niente da pianificare: frequenta una sede o tesserati.",
       "tooFar": "Troppo presto: il piano si prepara nelle ultime settimane prima della partita.",
-      "sectorClosed": "Settore chiuso: in curva non entra nessuno e il piano non avrà effetto."
+      "sectorClosed": "Settore chiuso: in curva non entra nessuno e il piano non avrà effetto.",
+      "tripBanned": "Trasferta vietata: allo stadio non ci sarà nessuno dei nostri e il piano non avrà effetto."
     },
     "previewTitle": "Previsione",
     "preview": "Indice di tifo atteso: {base} senza piano, {planned} con il piano attuale.",
@@ -13658,8 +13926,10 @@
       "bannerText": "Testo dello striscione",
       "bannerSend": "Esponi",
       "risk": "rischio {risk}",
-      "closed": "Settore chiuso: oggi la curva non è allo stadio."
-    }
+      "closed": "Settore chiuso: oggi la curva non è allo stadio.",
+      "banned": "Trasferta vietata: oggi la curva non è allo stadio."
+    },
+    "noGuests": "Il settore ospiti sarà vuoto: ai tifosi {opponent, del} la trasferta è vietata."
   },
   "chant": {
     "never-alone": {
@@ -15503,6 +15773,88 @@
       "cashback": "Rimessi in cassa",
       "legal": "Spese legali",
       "eventsOut": "Altre spese"
+    }
+  },
+  "region": {
+    "lombardia": "in Lombardia",
+    "toscana": "in Toscana",
+    "emilia-romagna": "in Emilia-Romagna",
+    "veneto": "in Veneto",
+    "campania": "in Campania",
+    "puglia": "in Puglia",
+    "liguria": "in Liguria",
+    "piemonte": "in Piemonte",
+    "lazio": "nel Lazio",
+    "sicilia": "in Sicilia",
+    "marche": "nelle Marche",
+    "calabria": "in Calabria",
+    "umbria": "in Umbria",
+    "sardegna": "in Sardegna",
+    "friuli-venezia-giulia": "in Friuli-Venezia Giulia",
+    "abruzzo": "in Abruzzo",
+    "trentino-alto-adige": "in Trentino-Alto Adige",
+    "basilicata": "in Basilicata"
+  },
+  "politics": {
+    "everywhere": "in tutta Italia",
+    "kind": {
+      "riskTrips": {
+        "name": "Trasferte a rischio vietate",
+        "what": "Nelle partite tra tifoserie rivali i tifosi ospiti restano fuori."
+      },
+      "regionTrips": {
+        "name": "Settori ospiti chiusi",
+        "what": "I settori ospiti restano chiusi: nessuno può andare in trasferta."
+      },
+      "fewerSeats": {
+        "name": "Meno posti per gli ospiti",
+        "what": "Nei settori ospiti si vendono meno biglietti: in trasferta può andare molta meno gente."
+      },
+      "fanCard": {
+        "name": "Tessera obbligatoria",
+        "what": "Per andare in trasferta serve una tessera con i dati di chi parte. C'è chi non la vuole fare: rinuncia alle trasferte, e qualche volta anche alla curva."
+      },
+      "namedTickets": {
+        "name": "Biglietti nominali",
+        "what": "Ogni biglietto porta il nome di chi entra e non si può passare a un altro: la curva perde gente."
+      },
+      "harshDaspo": {
+        "name": "DASPO più lunghi",
+        "what": "I DASPO decisi dalla questura in questo periodo durano la metà in più."
+      },
+      "zeroPyro": {
+        "name": "Tolleranza zero sulla pirotecnica",
+        "what": "Chi accende qualcosa in curva attira più attenzione, e per la società le sanzioni sono più probabili."
+      },
+      "tightGates": {
+        "name": "Controlli rafforzati ai varchi",
+        "what": "Ai varchi si guarda tutto: più materiale fermato e più ritardi all'ingresso."
+      }
+    },
+    "why": {
+      "clash": "Per gli scontri di {home}-{away} ({date, day}).",
+      "stadium": "Per quello che è successo allo stadio durante {home}-{away} ({date, day}).",
+      "pyro": "Per i fumogeni e i petardi di {home}-{away} ({date, day}).",
+      "ours": "Anche per i fatti che riguardano la nostra curva: {home}-{away} ({date, day}).",
+      "climate": "Nessun episodio preciso: da mesi si chiedeva una stretta sugli stadi."
+    },
+    "ui": {
+      "title": "Misure del governo",
+      "none": "Nessuna misura in vigore.",
+      "inForce": "In vigore {where} fino {until, al_day}. Giorni rimasti: {days}.",
+      "announced": "Annunciata: vale {where} {from, dal_day} {until, al_day}.",
+      "noTrips": "Per noi, trasferte vietate: {matches}",
+      "noGuests": "In casa senza ospiti: {matches}",
+      "outlook": {
+        "low": "Rischio di nuove misure: basso",
+        "medium": "Rischio di nuove misure: medio",
+        "high": "Rischio di nuove misure: alto"
+      },
+      "past": "Finite: {list}",
+      "pastItem": "{measure} ({from} - {until})",
+      "onMatch": "Misura del governo «{measure}», fino {until, al_day}. {what}",
+      "ourMatches": "Le nostre partite: {matches}",
+      "more": "e altre {count}"
     }
   }
 }

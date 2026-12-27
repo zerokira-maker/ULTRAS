@@ -82,6 +82,8 @@ export interface MatchCentreView {
   result: MatchResult | null;
   home: MatchCentreSide;
   away: MatchCentreSide;
+  /** M8: the away fans were forbidden to travel. */
+  guestsOut: boolean;
   goals: GoalLine[];
   cards: CardLine[];
   /** Events with seq > sinceSeq. */
@@ -162,6 +164,7 @@ function fromLive(world: World, data: GameData, s: LiveMatchState, sinceSeq: num
     result: s.result,
     home: side('home'),
     away: side('away'),
+    guestsOut: s.guestsOut === true,
     ...tabellino(s.events),
     events: s.events.filter((e) => e.seq > sinceSeq),
     lastSeq: s.seq,
@@ -196,6 +199,7 @@ function fromReport(world: World, data: GameData, r: MatchReport, sinceSeq: numb
     result: r.result,
     home: side('home'),
     away: side('away'),
+    guestsOut: r.guestsOut === true,
     ...tabellino(r.events),
     events: r.events.filter((e) => e.seq > sinceSeq),
     lastSeq: last?.seq ?? 0,

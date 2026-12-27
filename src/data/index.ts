@@ -15,6 +15,7 @@ import itemsBalance from './balance/items.json';
 import hqBalance from './balance/hq.json';
 import equipmentBalance from './balance/equipment.json';
 import accountsBalance from './balance/accounts.json';
+import politicsBalance from './balance/politics.json';
 import purseBalance from './balance/purse.json';
 import merchBalance from './balance/merch.json';
 import clashesBalance from './balance/clashes.json';
@@ -75,6 +76,7 @@ export const rawGameData: RawGameData = {
     club: clubBalance,
     media: mediaBalance,
     trips: tripsBalance,
+    politics: politicsBalance,
     weather: weatherBalance,
   },
   world: {

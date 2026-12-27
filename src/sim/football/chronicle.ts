@@ -80,6 +80,8 @@ export interface ChronicleContext {
   opponent: string;
   /** Our sector is closed, and where the curva is (sim/club/sector.ts). */
   curvaOut?: ClosureChoice;
+  /** The away fans were kept out: theirs at home, ours when we play away (sim/politics/measures.ts). */
+  guestsOut?: boolean;
   /** The weather of the match (sim/weather): opening line and colour lines. */
   weather: ChronicleWeather;
   /** Key footballers by id (names). */
@@ -123,12 +125,18 @@ export function unit(text: string): number {
 
 /* ------------------------------------------------------------- key picking */
 
+/** Variants that tell of people who are not in the stadium: ours or theirs (balance chronicle.absent). */
+function absentVariants(ctx: Pick<ChronicleContext, 'cfg'> & Partial<Pick<ChronicleContext, 'followedSide' | 'guestsOut'>>): readonly string[] | null {
+  if (!ctx.guestsOut) return null;
+  return ctx.followedSide === 'away' ? ctx.cfg.absent.ours : ctx.cfg.absent.theirs;
+}
+
 /**
  * Picks the variant of `family`, avoiding the family's recent picks. Plain (non variant)
  * keys are returned as is; unknown keys give FALLBACK_KEY.
  */
 export function pickVariantKey(
-  ctx: Pick<ChronicleContext, 'matchId' | 'text' | 'cfg'>,
+  ctx: Pick<ChronicleContext, 'matchId' | 'text' | 'cfg'> & Partial<Pick<ChronicleContext, 'followedSide' | 'guestsOut'>>,
   family: string,
   seq: number,
   memory: ChronicleMemory,
@@ -136,11 +144,13 @@ export function pickVariantKey(
   const count = ctx.text.variants[family] ?? 0;
   if (count === 0) return ctx.text.known[family] === 1 ? family : FALLBACK_KEY;
   if (count === 1) return `${family}.v1`;
-  const size = Math.min(ctx.cfg.variantMemory, count - 1);
+  const absent = absentVariants(ctx);
+  const usable: number[] = [];
+  for (let i = 1; i <= count; i++) if (!absent?.includes(`${family.slice(CHRONICLE_NS.length + 1)}.v${i}`)) usable.push(i);
+  const size = Math.min(ctx.cfg.variantMemory, usable.length - 1);
   const recent = memory[family] ?? [];
   const blocked = new Set(recent.slice(-size));
-  const options: number[] = [];
-  for (let i = 1; i <= count; i++) if (!blocked.has(i)) options.push(i);
+  const options = size > 0 ? usable.filter((i) => !blocked.has(i)) : usable;
   const picked = options[Math.floor(unit(`${ctx.matchId}:${seq}:${family}`) * options.length)] as number;
   if (size > 0) memory[family] = [...recent, picked].slice(-size);
   return `${family}.v${picked}`;
@@ -375,6 +385,9 @@ function colourWeights(ctx: ChronicleContext, st: ColourState): Record<ColourFam
   };
   // Nobody of ours is in the stand.
   if (ctx.curvaOut) out.ownChant = out.silence = out.steward = 0;
+  // Nobody has travelled: theirs do not sing, or ours do not do anything.
+  if (ctx.guestsOut && ctx.followedSide === 'home') out.rivalChant = 0;
+  if (ctx.guestsOut && ctx.followedSide === 'away') out.ownChant = out.silence = out.steward = out.whistles = out.tension = 0;
   // Not twice in a row.
   if (st.lastFamily) out[st.lastFamily] = 0;
   return out;

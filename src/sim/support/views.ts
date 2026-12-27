@@ -9,12 +9,14 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { BannerTopic, PanelAction, ProtestType } from '@/data/schemas/matchdayBalance';
 import { BANNER_TOPICS, PANEL_ACTIONS, PROTEST_TYPES } from '@/data/schemas/matchdayBalance';
+import type { MeasureKind } from '@/data/schemas/politicsBalance';
 import type { ChantType, ChoreographyKind, Authorization } from '@/data/schemas/matchday';
 import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { memberLevel } from '@/sim/career/roles';
 import { fullName } from '@/sim/members/people';
+import { guestsOut, measuresFor } from '@/sim/politics/measures';
 import { prepDays } from '@/sim/club/agreements';
 import { sectorClosed } from '@/sim/club/sector';
 import { computeSupportIndex, supportIndexForMatch, supportTermsFor, baseSupportTerms } from './index';
@@ -40,6 +42,10 @@ export interface PlanMatchRef {
   kickoff: string;
   opponentName: string;
   home: boolean;
+  /** M8: the away fans are forbidden to travel (ours, when we play away). */
+  guestsOut: boolean;
+  /** M8: measures of the government our curva feels that day. */
+  measures: { kind: MeasureKind; until: string }[];
   /** Null: too early for a forecast. */
   weather: WeatherView | null;
   /** What the weather as known today, the hour and the day take away. */
@@ -107,7 +113,7 @@ export interface MatchdayPlanView {
   matches: PlanMatchRef[];
   match: PlanMatchRef | null;
   /** Why the plan cannot be edited, null = editable. */
-  lockedReason: 'locked' | 'sectorClosed' | 'noGroup' | 'tooFar' | null;
+  lockedReason: 'locked' | 'sectorClosed' | 'tripBanned' | 'noGroup' | 'tooFar' | null;
   /** Which parts the protagonist may edit (balance matchday.access). */
   access: Record<PlanPart, boolean>;
   plan: {
@@ -157,6 +163,8 @@ function matchRef(world: World, data: GameData, m: Match): PlanMatchRef {
     kickoff: m.kickoff,
     opponentName: clubDef(data, home ? m.away : m.home).name,
     home,
+    guestsOut: guestsOut(world, data, m),
+    measures: measuresFor(world, data, m).map(({ kind, until }) => ({ kind, until })),
     weather: matchWeatherView(world, data, m),
     impact: weatherImpact(world, data, m, home && !m.neutral ? 'home' : 'away'),
   };
@@ -192,11 +200,14 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     equipmentChosen: false,
   };
   const closed = target !== undefined && sectorClosed(world, target);
+  const banned = target !== undefined && followedSideOf(world, target) === 'away' && guestsOut(world, data, target);
   const lockedReason: MatchdayPlanView['lockedReason'] = !target
     ? 'tooFar'
     : closed
       ? 'sectorClosed'
-      : isPlanLocked(ctx, target.id)
+      : banned
+        ? 'tripBanned'
+        : isPlanLocked(ctx, target.id)
         ? 'locked'
         : !group
           ? 'noGroup'
@@ -271,8 +282,8 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
   let it = { base: 0, planned: 0 };
-  if (target && closed) {
-    // Nothing in the plan reaches the stand: the choice of the curva alone counts.
+  if (target && (closed || banned)) {
+    // Nothing in the plan reaches the stand: when it is closed the choice of the curva alone counts.
     const value = supportIndexForMatch(world, data, target)[side];
     it = { base: value, planned: value };
   } else if (target) {
@@ -355,6 +366,8 @@ export interface CurvaPanelView {
   forbidden: boolean;
   /** M7: the sector is closed, the curva is not there to do anything. */
   closed: boolean;
+  /** M8: our trip was forbidden, nobody of ours is there. */
+  banned: boolean;
   side: 'home' | 'away';
   energy: number;
   level: number;
@@ -384,6 +397,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
       available: false,
       forbidden,
       closed: s?.curvaOut !== undefined,
+      banned: s?.guestsOut === true && s.away.clubId === world.followedClubId,
       side: 'home',
       energy: 0,
       level: 0,
@@ -432,6 +446,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     available: true,
     forbidden,
     closed: false,
+    banned: false,
     side: p.side,
     energy: Math.round(own.energy),
     level: Math.round(own.level),

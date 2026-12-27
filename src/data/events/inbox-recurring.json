@@ -417,6 +417,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "guests", "value": true },
         { "type": "hq", "value": true },
         {
           "type": "matchday",
@@ -705,6 +706,13 @@
         {
           "type": "hasNextMatch",
           "withinDays": 3
+        },
+        {
+          "type": "any",
+          "conditions": [
+            { "type": "hasNextMatch", "withinDays": 3, "home": true },
+            { "type": "guests", "value": true, "match": "next" }
+          ]
         }
       ]
     },
@@ -809,6 +817,13 @@
           "at": "next",
           "is": [
             "heat"
+          ]
+        },
+        {
+          "type": "any",
+          "conditions": [
+            { "type": "hasNextMatch", "withinDays": 5, "home": true },
+            { "type": "guests", "value": true, "match": "next" }
           ]
         }
       ]

@@ -17,9 +17,11 @@ import { moveCash } from '@/sim/economy/ledger';
 import { cashOverRent, pickChoreography, wantsChoreography, type ChoreographyPick } from '@/sim/economy/spending';
 import { clubDef } from '@/sim/football/defs';
 import { round1 } from '@/sim/football/math';
+import type { Match } from '@/sim/football/types';
 import { workshopDays } from '@/sim/group/hq';
 import type { Group } from '@/sim/group/types';
 import { pushNews } from '@/sim/media/news';
+import { rulesFor } from '@/sim/politics/measures';
 import { defaultParticipants, defaultTransport, groupContribution, quote } from '@/sim/trips/plan';
 import { commonFor, partnersOf } from './common';
 import { followedGroups, isNpcGroup, sizeOf } from './queries';
@@ -28,10 +30,12 @@ const NEWS = ['news', 'curvaChoreography'].join('.');
 
 const npcGroups = (world: World): Group[] => followedGroups(world).filter((g) => isNpcGroup(world, g));
 
-/** `hostId`: the club we visit today. */
-export function payTrips({ world, data }: SimContext, hostId: string): void {
+/** `match`: the away match of today. */
+export function payTrips({ world, data }: SimContext, match: Match): void {
+  const hostId = match.home;
+  const { tripShare } = rulesFor(world, data, match);
   for (const group of npcGroups(world)) {
-    const people = defaultParticipants(world, data, group, hostId);
+    const people = defaultParticipants(world, data, group, hostId, tripShare);
     const transport = defaultTransport(world, data, hostId, people);
     if (!transport) continue;
     const { cost } = quote(world, data, transport, hostId, people);

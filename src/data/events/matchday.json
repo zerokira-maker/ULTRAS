@@ -6,6 +6,7 @@
       "repeatable": true,
       "cooldownDays": 21,
       "conditions": [
+        { "type": "guests", "value": true },
         { "type": "matchday", "value": true },
         { "type": "goesToMatch", "value": true }
       ],
@@ -99,6 +100,7 @@
       "cooldownDays": 14,
       "weightMods": [{ "when": [{ "type": "flag", "key": "mday.tension", "min": 1 }], "factor": 4 }],
       "conditions": [
+        { "type": "guests", "value": true },
         { "type": "flag", "key": "mday.played", "set": true },
         { "type": "activityToday", "activity": "match" }
       ],
@@ -664,6 +666,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "guests", "value": true },
         {
           "type": "matchday",
           "value": true,

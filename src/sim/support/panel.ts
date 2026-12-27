@@ -122,11 +122,11 @@ export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: Panel
   const losing = goalDiff < 0 ? c.losingFactor : 1;
   const lowEnergy = 1 + ((100 - own.energy) / 100) * c.lowEnergyFactor;
   const rates: Record<PanelIncident, number> = {
-    tension: c.incidents.tension.rate * losing * tensionMult,
+    tension: p.setup.alone ? 0 : c.incidents.tension.rate * losing * tensionMult,
     objects: c.incidents.objects.rate * tensionMult * (p.setup.stewardCover >= 1 ? 0.7 : 1),
     steward: c.incidents.steward.rate * tensionMult * (1.4 - 0.4 * p.setup.stewardCover),
     malaise: c.incidents.malaise.rate * lowEnergy,
-    rivalChant: p.rivalChantUntil === null ? c.incidents.rivalChant.rate : 0,
+    rivalChant: p.rivalChantUntil === null && !p.setup.alone ? c.incidents.rivalChant.rate : 0,
   };
   PANEL_INCIDENTS.forEach((kind, i) => {
     if ((u[i] as number) >= rates[kind]) return;
@@ -267,7 +267,7 @@ export function performPanelAction(
         : nextPyroItem(p);
       if (!item) return fail('panel.noPyro');
       delta = a.delta * item.impact;
-      heat = item.heatOnUse;
+      heat = item.heatOnUse * p.setup.pyroFactor;
       if (rng.float() < cfg.panel.pyroStewardChance) {
         outcome = 'failed';
         delta = 0;
@@ -310,7 +310,7 @@ export function performPanelAction(
   p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
   p.summary.heat += heat;
   p.summary.protestPoints += protestPoints;
-  for (const r of risks) addRisk(p, r);
+  for (const r of risks) addRisk(p, input.action === 'pyro' ? r * p.setup.pyroFactor : r);
   p.summary.actions[input.action] = (p.summary.actions[input.action] ?? 0) + 1;
   emit({ kind: 'curvaAction', side: p.side, action: input.action, chantId, outcome, weight: 2 });
   return { ok: true };

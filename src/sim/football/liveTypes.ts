@@ -162,6 +162,8 @@ export interface LiveMatchState {
   panel?: PanelState;
   /** M7: our sector is closed, and where the curva is. Absent: open. */
   curvaOut?: ClosureChoice;
+  /** M8: the away fans are kept out (sim/politics/measures.ts). Absent: they are there. */
+  guestsOut?: true;
   /** Detailed only: [minute, home barometer, away barometer] every traceEvery minutes. */
   trace: [number, number, number][];
   /** Set at FT. */
@@ -185,6 +187,8 @@ export interface MatchReport {
   minutesPlayed: number;
   /** M7: played with our sector closed. Absent: open. */
   curvaOut?: ClosureChoice;
+  /** M8: played without the away fans. Absent: with them. */
+  guestsOut?: true;
   /** Pre-match IT and final barometer of each curva. */
   support: { home: number; away: number };
   barometer: { home: number; away: number };

@@ -24,6 +24,8 @@ const LEADER_ONLY = [
   'curva-common-vote-trip',
   'curva-merge-ask',
   'equip-shopping-list',
+  'gov-card',
+  'gov-statement',
   'hq-bigger-offer',
   'hq-cheaper-offer',
   'merch-club-brand',

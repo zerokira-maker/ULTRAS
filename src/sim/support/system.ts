@@ -8,6 +8,7 @@ import type { SimContext } from '@/core/system';
 import { findMatch } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { curvaOutOf } from '@/sim/club/sector';
+import { guestsOut } from '@/sim/politics/measures';
 import { wearOut } from '@/sim/group/equipmentMoves';
 import { activeGroups } from '@/sim/group/queries';
 import { weatherWear } from '@/sim/weather/effects';
@@ -18,7 +19,7 @@ import { matchdayUpkeep, settleMatchday } from './matchday';
 /** Every group of the curva was there with its material, unless the whole curva stayed at home. */
 function wearEquipment(ctx: SimContext, match: Match): void {
   const { world, data } = ctx;
-  if (curvaOutOf(world, match) === 'home') return;
+  if (curvaOutOf(world, match) === 'home' || (match.away === world.followedClubId && guestsOut(world, data, match))) return;
   const weather = weatherWear(world, data, match);
   for (const group of activeGroups(world)) wearOut(ctx, group, takenTo(world, data, group, match.id), weather);
 }

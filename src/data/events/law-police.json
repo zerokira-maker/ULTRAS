@@ -476,6 +476,7 @@
         }
       },
       "conditions": [
+        { "type": "guests", "value": true, "match": "next" },
         { "type": "hq", "value": true },
         {
           "type": "hasNextMatch",

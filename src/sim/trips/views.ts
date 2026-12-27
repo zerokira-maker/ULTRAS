@@ -28,7 +28,7 @@ import {
   type TransportBlock,
 } from './plan';
 import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
-import { TRANSPORTS, type Transport, type TripPrescriptions, type TripStatus } from './types';
+import { TRANSPORTS, type Transport, type TripBan, type TripPrescriptions, type TripStatus } from './types';
 
 export interface TripOptionView {
   transport: Transport;
@@ -85,6 +85,7 @@ export interface TripHistoryView {
   transport: Transport | null;
   participants: number;
   status: 'done' | 'banned' | 'cancelled';
+  bannedBy: TripBan | null;
   paidByGroup: number;
   reputation: number;
   hospitality: string[];
@@ -114,7 +115,7 @@ export function getTripsView(world: World, data: GameData): TripsView {
     const sea = crossesSea(data, world.followedClubId, opponentId);
     const prescriptions =
       travel?.prescriptions ?? computePrescriptions(world, data, group, match.id, opponentId, false);
-    const suggested = group ? defaultParticipants(world, data, group, opponentId) : 0;
+    const suggested = group ? defaultParticipants(world, data, group, opponentId, prescriptions.share) : 0;
     const people = travel && travel.participants > 0 ? travel.participants : suggested;
     const options: TripOptionView[] = TRANSPORTS.map((kind) => {
       const t = cfg.transports[kind];
@@ -184,6 +185,7 @@ export function getTripsView(world: World, data: GameData): TripsView {
     transport: r.transport,
     participants: r.participants,
     status: r.status,
+    bannedBy: r.bannedBy,
     paidByGroup: r.paidByGroup,
     reputation: r.reputation,
     hospitality: r.hospitality.map((id) => clubDef(data, id).name),

@@ -214,6 +214,7 @@ export function loadGameData(raw: RawGameData): GameData {
     club: check('balance/club.json', balanceShape.club, raw.balance.club, issues),
     media: check('balance/media.json', balanceShape.media, raw.balance.media, issues),
     trips: check('balance/trips.json', balanceShape.trips, raw.balance.trips, issues),
+    politics: check('balance/politics.json', balanceShape.politics, raw.balance.politics, issues),
     weather: check('balance/weather.json', balanceShape.weather, raw.balance.weather, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);

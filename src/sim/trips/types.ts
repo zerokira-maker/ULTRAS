@@ -12,6 +12,7 @@
  * chosen, or the treasury could not pay) end it at once.
  */
 import type { GameDate } from '@/core/date';
+import type { MeasureKind } from '@/data/schemas/politicsBalance';
 import { TRANSPORT_KINDS } from '@/data/schemas/tripsBalance';
 
 type ID = string;
@@ -20,10 +21,26 @@ type ID = string;
 export const TRANSPORTS = TRANSPORT_KINDS;
 export type Transport = (typeof TRANSPORTS)[number];
 
-/** Questura prescriptions for a trip (sez. 17). */
+/** Who forbids a trip: the questura for that match, or a measure of the government for all of its kind. */
+export type TripBan = 'questura' | MeasureKind;
+
+/** A measure that weighs on a trip (sim/politics/measures.ts). */
+export interface TripMeasure {
+  kind: MeasureKind;
+  /** Last day it is in force. */
+  until: GameDate;
+}
+
+/** Questura prescriptions for a trip (sez. 17), and what the government has decided for everybody. */
 export interface TripPrescriptions {
   /** Trip forbidden (total ban). */
   banned: boolean;
+  /** Null when it is not. */
+  bannedBy: TripBan | null;
+  /** Measures that forbid it or let fewer people travel. */
+  measures: TripMeasure[];
+  /** Factor of the measures on the people who can travel. */
+  share: number;
   /** Residents ban: only a share of the participants is allowed (balance prescriptions.residentsFactor). */
   residentsBan: boolean;
   escort: boolean;
@@ -70,6 +87,7 @@ export interface TripRecord {
   transport: Transport | null;
   participants: number;
   status: Exclude<TripStatus, 'planned' | 'departed'>;
+  bannedBy: TripBan | null;
   /** Euro paid by the group treasury. */
   paidByGroup: number;
   /** Clash ids opened on the way. */

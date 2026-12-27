@@ -23,6 +23,7 @@ import { moveCash } from '@/sim/economy/ledger';
 import { commonFor, partnersOf } from '@/sim/curva/common';
 import { payTrips } from '@/sim/curva/spending';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
+import { guestsOut } from '@/sim/politics/measures';
 import { plannerGroup } from '@/sim/support/planBase';
 import { homeward, outbound, travellers, type TripCtx } from './journey';
 import { awayFixture, decidePrescriptions, ensureTripPlan, quote, upcomingAway } from './plan';
@@ -50,6 +51,7 @@ function record(ctx: SimContext, t: TripCtx, status: TripRecord['status'], reput
     transport: t.travel.transport,
     participants: t.travel.participants,
     status,
+    bannedBy: status === 'banned' ? t.travel.prescriptions.bannedBy : null,
     paidByGroup: t.travel.paid,
     clashIds: [...t.travel.clashIds],
     hospitality: [...t.travel.hospitality],
@@ -158,7 +160,7 @@ export const tripsSystem: SimSystem = {
       if (f.match.date !== ctx.world.date) continue;
       depart(ctx, f.match.id);
       // A ban is for the whole curva; a trip we called off is our business.
-      if (ctx.world.matchdayPlans[f.match.id]?.travel?.status !== 'banned') payTrips(ctx, f.opponentId);
+      if (!guestsOut(ctx.world, ctx.data, f.match)) payTrips(ctx, f.match);
     }
     visitorsAmbush(ctx, 'arrival');
   },

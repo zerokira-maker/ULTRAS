@@ -11,6 +11,7 @@ import type { GameData } from '@/data/loader';
 import { LAWYERS, type Lawyer, type TrialCharge, type TrialOutcome } from '@/data/schemas/justiceBalance';
 import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist, isProtagonist } from '@/sim/members/people';
+import { getPoliticsView, type PoliticsView } from '@/sim/politics/views';
 import { plannerGroup } from '@/sim/support/planBase';
 import { checkBlock } from './check';
 import { strictChecks } from './heat';
@@ -117,6 +118,8 @@ export interface JusticeView {
     strictChecks: boolean;
     lastSearch: GameDate | null;
   } | null;
+  /** M8: measures of the government. */
+  politics: PoliticsView;
   questore: { severity: number; since: GameDate; min: number; max: number };
   thresholds: { strictChecks: number; convocation: number; search: number };
   lastConvocation: GameDate | null;
@@ -227,6 +230,7 @@ export function getJusticeView(world: World, data: GameData): JusticeView {
             blockKey: blockKeyOf(fundBlock(funded, amount)),
           })),
     security: securityView(world, data),
+    politics: getPoliticsView(world, data),
     home: group && homeView(world, group),
     protagonist: {
       heat: Math.round(p.status.heat),

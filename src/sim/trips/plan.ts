@@ -4,9 +4,10 @@
  *   awayFixture(world, matchId)       the followed club's away match (not neutral) or null
  *   upcomingAway(world, limit)        next away fixtures, soonest first
  *   transportOptions / quote          what each transport costs and allows for a headcount
- *   maxParticipants                   capacity of the transport, the guest sector, the group, residents ban
+ *   maxParticipants                   capacity of the transport, the guest sector, the group, residents ban, measures
  *   ensureTripPlan(ctx, matchId)      the group's default plan, created trips.plan.horizonDays before
- *   decidePrescriptions(ctx, matchId) the questura decides trips.prescriptions.decideDays before
+ *   decidePrescriptions(ctx, matchId) the questura decides trips.prescriptions.decideDays before; a measure of
+ *                                     the government that forbids the trip counts as soon as it is announced
  *
  * Command:
  *   { type: 'setTripPlan', matchId, transport: kind | null, participants }   replaces the plan
@@ -85,19 +86,20 @@ export function ticketPrice(world: World, data: GameData, hostId: string): numbe
   return awayTicket(world, data, prices[tierOfClub(world, data, hostId) - 1] ?? prices[prices.length - 1] ?? 0);
 }
 
-/** Most people a plan can take: transport, guest sector, group size, residents ban. */
+/** Most people a plan can take: transport, guest sector, group size, residents ban, measures of the government. */
 export function maxParticipants(
   world: World,
   data: GameData,
   group: Group,
   kind: Transport,
   hostId: string,
-  prescriptions: Pick<TripPrescriptions, 'residentsBan'>,
+  prescriptions: Pick<TripPrescriptions, 'residentsBan'> & Partial<Pick<TripPrescriptions, 'share'>>,
 ): number {
   const t = data.balance.trips.transports[kind];
   const cfg = data.balance.trips.prescriptions;
   let cap = Math.min(t.capacity * t.maxUnits, guestSeats(world, data, hostId), groupSize(group));
   if (prescriptions.residentsBan) cap = Math.floor(cap * cfg.residentsFactor);
+  cap = Math.floor(cap * (prescriptions.share ?? 1));
   return Math.max(0, cap);
 }
 
@@ -155,12 +157,12 @@ export function defaultTransport(world: World, data: GameData, hostId: string, p
   return best;
 }
 
-/** Default headcount: the group's turnout, falling with the distance, within the guest sector. */
-export function defaultParticipants(world: World, data: GameData, group: Group, hostId: string): number {
+/** Default headcount: the group's turnout, falling with the distance, within the guest sector. `share`: of the measures (TripPrescriptions). */
+export function defaultParticipants(world: World, data: GameData, group: Group, hostId: string, share = 1): number {
   const cfg = data.balance.trips.plan;
   const km = clubDistanceKm(data, world.followedClubId, hostId);
   const factor = Math.max(cfg.minDistanceFactor, 1 - km / cfg.turnoutFalloffKm);
-  const wanted = Math.round(groupSize(group) * cfg.baseTurnout * factor);
+  const wanted = Math.round(groupSize(group) * cfg.baseTurnout * factor * share);
   return clamp(wanted, 1, Math.max(1, Math.min(guestSeats(world, data, hostId), groupSize(group))));
 }
 
@@ -209,40 +211,68 @@ export function ensureTripPlan(ctx: Pick<SimContext, 'world' | 'data'>, matchId:
   const group = plannerGroup(world);
   if (!group) return null;
   const prescriptions = computePrescriptions(world, data, group, matchId, f.opponentId, false);
-  const wanted = defaultParticipants(world, data, group, f.opponentId);
+  const wanted = defaultParticipants(world, data, group, f.opponentId, prescriptions.share);
   const transport = defaultTransport(world, data, f.opponentId, wanted);
   const people = transport
     ? Math.min(wanted, maxParticipants(world, data, group, transport, f.opponentId, prescriptions))
     : 0;
-  const travel = buildPlan(world, data, f.opponentId, transport, people, { ...prescriptions, banned: false }, true);
+  const travel = buildPlan(world, data, f.opponentId, transport, people, { ...prescriptions, banned: false, bannedBy: null }, true);
   const target = planOf(world, matchId);
   target.travel = travel;
   return travel;
 }
 
+const sameMeasures = (a: TripPrescriptions, b: TripPrescriptions): boolean => a.measures.map((m) => m.kind).join() === b.measures.map((m) => m.kind).join();
+
 /**
  * The questura decides: the prescriptions become final, the headcount shrinks under a residents
  * ban, a total ban cancels the trip. Message to the inbox when anything is prescribed.
+ * Before that day only the measures of the government count: who has a plan already sees it change.
+ * After it one thing can still happen: two fanbases become rivals while a measure keeps rivals at home.
  */
 export function decidePrescriptions(ctx: SimContext, matchId: string): void {
   const { world, data } = ctx;
   const f = awayFixture(world, matchId);
   const travel = world.matchdayPlans[matchId]?.travel;
   const group = plannerGroup(world);
-  if (!f || !travel || !group || travel.prescriptions.decided || f.match.result !== null) return;
-  if (daysBetween(world.date, f.match.date) > data.balance.trips.prescriptions.decideDays) return;
-  const pres = computePrescriptions(world, data, group, matchId, f.opponentId, true);
+  if (!f || !travel || !group || f.match.result !== null) return;
+  const computed = computePrescriptions(world, data, group, matchId, f.opponentId, true);
+  const forbidden = computed.banned && computed.bannedBy !== 'questura';
+  if (travel.prescriptions.decided && !(forbidden && travel.status === 'planned')) return;
+  const final = forbidden || daysBetween(world.date, f.match.date) <= data.balance.trips.prescriptions.decideDays;
+  if (!final && sameMeasures(computed, travel.prescriptions)) return;
+  const pres: TripPrescriptions = final ? computed : { ...computed, banned: false, bannedBy: null, decided: false };
   let next: TripPlan;
   if (pres.banned) {
     next = { ...travel, prescriptions: pres, status: 'banned' };
   } else {
     let people = travel.participants;
     if (travel.transport) people = Math.min(people, maxParticipants(world, data, group, travel.transport, f.opponentId, pres));
+    if (travel.auto) people = Math.min(people, defaultParticipants(world, data, group, f.opponentId, pres.share));
     next = buildPlan(world, data, f.opponentId, travel.transport, people, pres, travel.auto, travel);
   }
   world.matchdayPlans[matchId]!.travel = next;
   const opponent = clubDef(data, f.opponentId).name;
-  if (pres.banned) {
+  if (!pres.banned && !travel.auto && next.participants < travel.participants && !sameMeasures(pres, travel.prescriptions)) {
+    pushMessage(ctx, {
+      kind: 'info',
+      titleKey: `${MSG}.cut.title`,
+      bodyKey: `${MSG}.cut.body`,
+      params: { opponent, participants: next.participants, before: travel.participants, measure: `$t(politics.kind.${pres.measures.at(-1)!.kind}.name)` },
+      important: true,
+    });
+  }
+  if (!final) return;
+  if (forbidden) {
+    const [measure] = pres.measures;
+    pushMessage(ctx, {
+      kind: 'info',
+      titleKey: `${MSG}.banned.title`,
+      bodyKey: `${MSG}.banned.byMeasure`,
+      params: { opponent, measure: `$t(politics.kind.${measure!.kind}.name)`, until: measure!.until },
+      important: true,
+    });
+  } else if (pres.banned) {
     pushMessage(ctx, { kind: 'info', titleKey: `${MSG}.banned.title`, bodyKey: `${MSG}.banned.body`, params: { opponent }, important: true });
   } else if (pres.residentsBan || pres.escort || pres.mandatoryRoute || pres.fixedSchedule) {
     const measures = [

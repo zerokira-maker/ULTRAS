@@ -1417,6 +1417,13 @@
             "heavyRain",
             "wind"
           ]
+        },
+        {
+          "type": "any",
+          "conditions": [
+            { "type": "hasNextMatch", "withinDays": 3, "home": true },
+            { "type": "guests", "value": true, "match": "next" }
+          ]
         }
       ],
       "actors": {

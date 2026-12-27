@@ -25,6 +25,7 @@ import type { GameData } from '@/data/loader';
 import type { SupportBalance } from '@/data/schemas/supportBalance';
 import { clubDistanceKm } from '@/sim/career/attendance';
 import { curvaOutOf } from '@/sim/club/sector';
+import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { ClosureChoice } from '@/sim/club/types';
 import { commonCoordination } from '@/sim/curva/common';
 import { clamp, round1 } from '@/sim/football/math';
@@ -93,9 +94,10 @@ export function turnoutFor(world: World, data: GameData, match: Match, side: Cur
   // On neutral ground both curve travel.
   if (match.neutral) return cfg.neutralTurnout * weatherPresence(world, data, match, 'away');
   const weather = weatherPresence(world, data, match, side);
-  if (side === 'home') return weather;
+  const { homeShare, tripShare } = rulesFor(world, data, match);
+  if (side === 'home') return weather * homeShare;
   const km = clubDistanceKm(data, match.home, match.away);
-  return clamp(cfg.awayBase * Math.exp(-km / cfg.awayDecayKm), cfg.awayMin, 1) * weather;
+  return clamp(cfg.awayBase * Math.exp(-km / cfg.awayDecayKm), cfg.awayMin, 1) * weather * tripShare;
 }
 
 function referenceFor(world: World, data: GameData, clubId: string, travelling: boolean): number {
@@ -328,6 +330,6 @@ export function supportIndexForMatch(world: World, data: GameData, match: Match)
   const out = curvaOutOf(world, match);
   return {
     home: out ? closedIndex(world, data, match, out) : computeSupportIndex(cfg, supportTermsFor(world, data, match, 'home')),
-    away: computeSupportIndex(cfg, supportTermsFor(world, data, match, 'away')),
+    away: guestsOut(world, data, match) ? 0 : computeSupportIndex(cfg, supportTermsFor(world, data, match, 'away')),
   };
 }

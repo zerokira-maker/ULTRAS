@@ -13,6 +13,7 @@ import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { curvaOutOf } from '@/sim/club/sector';
+import { guestsOut } from '@/sim/politics/measures';
 import { supportIndexForMatch } from '@/sim/support';
 import { weatherEnergy } from '@/sim/weather/effects';
 import { panelSetupFor, sealPrematch, storeLiveSummary } from '@/sim/support/matchday';
@@ -89,6 +90,7 @@ export function liveSetupFor(
     detailed,
     panel: detailed ? panelSetupFor(world, data, match) : null,
     ...(out && { curvaOut: out }),
+    ...(guestsOut(world, data, match) && { guestsOut: true }),
     seed: matchSeed(world.seed, match.id),
     home: side(match.home, support.home),
     away: side(match.away, support.away),

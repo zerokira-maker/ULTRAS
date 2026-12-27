@@ -171,6 +171,8 @@ const worldCoreSchema = z
       trials: z.array(z.looseObject({ id: z.string(), memberId: z.string(), nextOn: gameDateSchema })),
       security: z.looseObject({ suspicion: z.number(), expelled: z.array(z.unknown()) }),
     }),
+    // v18 (M8): measures of the government.
+    politics: z.looseObject({ measures: z.array(z.looseObject({ id: z.string(), from: gameDateSchema, until: gameDateSchema })), past: z.array(z.unknown()), facts: z.array(z.unknown()), tension: z.number() }),
   })
   .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' })
   .refine((w) => w.members[w.protagonistId]?.purse, { message: 'the protagonist has no purse' });

@@ -16,6 +16,7 @@ import type { GameData } from '@/data/loader';
 import type { CommonKind } from '@/data/schemas/curvaBalance';
 import { fireChainedEvent } from '@/sim/events/engine';
 import { sectorClosed } from '@/sim/club/sector';
+import { tripForbidden } from '@/sim/politics/measures';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, lot, round1 } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
@@ -145,7 +146,7 @@ export function settleCommon(ctx: SimContext): void {
   const match = findMatch(world, c.matchId)?.match;
   if (match && match.date >= world.date) return;
   c.settled = true;
-  if (!match?.result || !stillOn(world, c)) return;
+  if (!match?.result || !stillOn(world, ctx.data, c)) return;
   const joined = followedGroups(world).filter((g) => c.joined.includes(g.id));
   if (c.kind === 'support')
     for (const { id, stats } of joined)
@@ -175,7 +176,7 @@ function alreadyProposed(world: World, data: GameData, group: Group, matchDate: 
 function npcProposal(world: World, data: GameData): (CommonProposal & { matchId: string; opponentId: string; lastDay: string }) | null {
   const cfg = data.balance.curva.common.npc;
   const match = commonMatch(world, data, cfg.leadDays);
-  if (!match || sectorClosed(world, { id: match.matchId }) || !npcMonths(world, data).includes(month(match.date))) return null;
+  if (!match || sectorClosed(world, { id: match.matchId }) || tripForbidden(world, data, match.matchId) || !npcMonths(world, data).includes(month(match.date))) return null;
   const lastDay = addDays(match.date, -cfg.closeDays);
   const group = followedGroups(world).find((g) => g.id === world.fanbases[world.followedClubId]?.hegemonGroupId);
   const leader = group ? groupLeaderId(group) : null;

@@ -28,6 +28,7 @@ import type { GameData } from '@/data/loader';
 import { clamp, lot, round1 } from '@/sim/football/math';
 import { isProtagonist } from '@/sim/members/people';
 import type { Daspo, LegalCase, Member, Protagonist } from '@/sim/members/types';
+import { daspoFactor } from '@/sim/politics/measures';
 import { addMemberHeat, severityFactor } from './heat';
 import { openTrial } from './trials';
 
@@ -47,13 +48,14 @@ function protagonistOf(world: World, m: Member): Protagonist | null {
   return isProtagonist(world, m.id) ? (m as Protagonist) : null;
 }
 
-/** DASPO length in months for an incident of `gravity` 0-1. */
+/** DASPO length in months for an incident of `gravity` 0-1, under the measures of today (sim/politics). */
 export function daspoMonths(world: World, data: GameData, gravity: number, repeat: boolean): number {
   const cfg = data.balance.law.daspo;
   const s = (world.law?.questore.severity ?? data.balance.law.questore.initial) / 100;
   const mix = cfg.severityShare * s + (1 - cfg.severityShare) * clamp(gravity, 0, 1);
   let months = cfg.minMonths + (cfg.maxMonths - cfg.minMonths) * mix;
   if (repeat) months *= cfg.repeatFactor;
+  months *= daspoFactor(world, data);
   return Math.round(clamp(months, cfg.minMonths, cfg.capMonths));
 }
 

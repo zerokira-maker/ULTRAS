@@ -61,7 +61,7 @@ const FLAG_LITERALS = new Set([
   'club.outside',
 ]);
 const placeholders = (s: string) =>
-  [...s.matchAll(/\{(\w+)(?:, (?:(?:il|del|al)_day|day|(?:il|del|al|dal|nel|sul)(?:_cap)?))?\}/g)].map((m) => m[1]).sort();
+  [...s.matchAll(/\{(\w+)(?:, (?:(?:il|del|al|dal)_day|day|(?:il|del|al|dal|nel|sul)(?:_cap)?))?\}/g)].map((m) => m[1]).sort();
 
 describe('i18n', () => {
   it('the English texts never use the formatters that add an Italian article', () => {

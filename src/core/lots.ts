@@ -108,6 +108,16 @@ export const LOT_SALTS = {
     leak: 'cashbox.leak',
   },
   purse: { offer: 'purse.offer', pay: 'purse.pay' },
+  politics: {
+    climate: 'government.climate',
+    fact: 'government.fact',
+    factMatch: 'government.fact-match',
+    factKind: 'government.fact-kind',
+    decide: 'government.decide',
+    kind: 'government.kind',
+    region: 'government.region',
+    weeks: 'government.weeks',
+  },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
 } as const;
 

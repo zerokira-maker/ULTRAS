@@ -218,7 +218,7 @@ function MatchPlayer({
     [`${clock.minute}.${clock.added}.${state.shown.length}`, tick],
   ).data;
   const curva = live && panel?.available ? panel : null;
-  const curvaOut = live && panel?.closed === true;
+  const absent = live && panel?.closed ? 'closed' : live && panel?.banned ? 'banned' : null;
 
   const side = (which: 'home' | 'away', name: string) =>
     `${name}${ownSide === which ? ` (${t('liveMatch.yours')})` : ''}`;
@@ -389,7 +389,7 @@ function MatchPlayer({
             <h2>{t('liveMatch.barometerTitle')}</h2>
             <Meter label={side('home', home.name)} value={centre.home.barometer} />
             <Meter label={side('away', away.name)} value={centre.away.barometer} />
-            {live && !curvaOut && ownEnergy !== null && <Meter label={t('liveMatch.energyLabel')} value={ownEnergy} />}
+            {live && !absent && ownEnergy !== null && <Meter label={t('liveMatch.energyLabel')} value={ownEnergy} />}
             {curva && <Meter label={t('liveMatch.tensionLabel')} value={curva.tension} />}
             {/* The line is always there: an away chant must not push the commands down. */}
             <p className={curva?.rivalChantActive ? mstyles.alert : styles.dim} role="status">
@@ -400,16 +400,21 @@ function MatchPlayer({
                     away: Math.round(centre.away.support),
                   })}
             </p>
+            {centre.guestsOut && !absent && (
+              <p className={styles.dim} data-testid="no-guests">
+                {t('liveMatch.noGuests')}
+              </p>
+            )}
           </div>
           {done ? (
             <ReportsList currentId={matchId} />
           ) : (
             curva && <CurvaPanel view={curva} onActed={fetchActionLines} onMenu={setHeld} />
           )}
-          {curvaOut && (
+          {absent && (
             <div className={`${styles.panel} ${mstyles.box}`} data-testid="curva-closed">
               <h2>{t('matchday.panel.title')}</h2>
-              <p>{t('matchday.panel.closed')}</p>
+              <p>{t(`matchday.panel.${absent}`)}</p>
             </div>
           )}
         </div>

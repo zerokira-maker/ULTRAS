@@ -1,0 +1,72 @@
+{
+  "week": { "day": 2, "decay": 6, "causeDays": 21, "noticeDays": 8, "months": [9, 10, 11, 12, 1, 2, 3] },
+  "limits": { "perSeason": 2, "together": 2, "bansPerSeason": 1, "gapDays": 35 },
+  "climate": {
+    "calm": { "weight": 3, "base": 0, "facts": 0.7 },
+    "normal": { "weight": 4, "base": 0.008, "facts": 1 },
+    "hard": { "weight": 2, "base": 0.03, "facts": 1.3 }
+  },
+  "chance": { "tensionFrom": 15, "perPoint": 0.007, "max": 0.5, "after": 0.3 },
+  "facts": {
+    "chance": 0.13,
+    "pairs": { "twinned": 0, "friendly": 0, "neutral": 1, "rival": 10, "hatred": 25 },
+    "kinds": {
+      "clash": { "weight": 4, "tension": 34 },
+      "stadium": { "weight": 3, "tension": 28 },
+      "pyro": { "weight": 3, "tension": 22 }
+    }
+  },
+  "ours": { "clash": 12, "closure": 12 },
+  "kinds": {
+    "riskTrips": {
+      "weight": { "clash": 9, "stadium": 2, "pyro": 0, "ours": 5, "climate": 2 },
+      "regional": 0,
+      "weeks": { "min": 5, "max": 10 },
+      "effects": { "bans": ["rival", "hatred"] }
+    },
+    "regionTrips": {
+      "weight": { "clash": 8, "stadium": 6, "pyro": 0, "ours": 3, "climate": 0 },
+      "regional": "always",
+      "weeks": { "min": 4, "max": 6 },
+      "effects": { "bans": ["twinned", "friendly", "neutral", "rival", "hatred"] }
+    },
+    "fewerSeats": {
+      "weight": { "clash": 2, "stadium": 2, "pyro": 1, "ours": 2, "climate": 2 },
+      "regional": 0.3,
+      "weeks": { "min": 6, "max": 12 },
+      "effects": { "tripShare": 0.5 }
+    },
+    "fanCard": {
+      "weight": { "clash": 2, "stadium": 2, "pyro": 0, "ours": 2, "climate": 4 },
+      "regional": 0,
+      "weeks": { "min": 8, "max": 12 },
+      "effects": { "tripShare": 0.75, "homeShare": 0.96 }
+    },
+    "namedTickets": {
+      "weight": { "clash": 0, "stadium": 3, "pyro": 1, "ours": 1, "climate": 3 },
+      "regional": 0.3,
+      "weeks": { "min": 6, "max": 12 },
+      "effects": { "homeShare": 0.9 }
+    },
+    "harshDaspo": {
+      "weight": { "clash": 4, "stadium": 3, "pyro": 1, "ours": 3, "climate": 3 },
+      "regional": 0,
+      "weeks": { "min": 8, "max": 12 },
+      "effects": { "daspo": 1.5 }
+    },
+    "zeroPyro": {
+      "weight": { "clash": 0, "stadium": 2, "pyro": 8, "ours": 1, "climate": 2 },
+      "regional": 0.2,
+      "weeks": { "min": 6, "max": 12 },
+      "effects": { "pyro": 1.5 }
+    },
+    "tightGates": {
+      "weight": { "clash": 1, "stadium": 4, "pyro": 4, "ours": 2, "climate": 2 },
+      "regional": 0.3,
+      "weeks": { "min": 5, "max": 10 },
+      "effects": { "gate": 1.6 }
+    }
+  },
+  "outlook": { "medium": 0.03, "high": 0.1 },
+  "keep": { "past": 8, "facts": 12 }
+}

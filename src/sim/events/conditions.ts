@@ -23,6 +23,7 @@ import { closestFriend, getRivalry } from '@/sim/rivals/relations';
 import { clubCondition } from '@/sim/club/eventEffects';
 import { lawCondition } from '@/sim/law/eventEffects';
 import { mediaCondition } from '@/sim/media/eventEffects';
+import { politicsCondition } from '@/sim/politics/events';
 import { pickCurvaGroups } from '@/sim/curva/picks';
 import { followedGroups } from '@/sim/curva/queries';
 import { weatherCondition } from '@/sim/weather/condition';
@@ -166,6 +167,9 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'clubAffairs':
     case 'sectorClosed':
       return clubCondition(world, data, c);
+    case 'measure':
+    case 'guests':
+      return politicsCondition(ctx, c);
     case 'media':
       return mediaCondition(world, data, c);
     case 'trial':

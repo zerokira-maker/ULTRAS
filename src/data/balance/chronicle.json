@@ -85,5 +85,33 @@
     "curva.rain",
     "curva.heat",
     "curva.wind"
-  ]
+  ],
+  "absent": {
+    "ours": [
+      "attack.rival.v6", "card.red.own.v3", "card.red.rival.v3", "card.red.rival.v4", "card.secondYellow.rival.v3",
+      "card.yellow.rival.v3", "crowd.down.rival.v2", "crowd.up.rival.v1", "curva.cold.v3", "curva.cold.v4",
+      "curva.cold.v5", "curva.cold.v6", "curva.cold.v8", "curva.cold.v9", "curva.heat.v1", "curva.heat.v2",
+      "curva.heat.v4", "curva.heat.v5", "curva.heat.v7", "curva.rain.v1", "curva.rain.v10", "curva.rain.v2",
+      "curva.rain.v3", "curva.rain.v4", "curva.rain.v7", "curva.rain.v8", "curva.rivalChant.v1",
+      "curva.rivalChant.v11", "curva.rivalChant.v12", "curva.rivalChant.v16", "curva.rivalChant.v3",
+      "curva.rivalChant.v4", "curva.rivalChant.v5", "curva.rivalChant.v6", "curva.rivalChant.v8",
+      "curva.rivalChant.v9", "curva.wind.v2", "curva.wind.v3", "curva.wind.v5", "curva.wind.v7", "curva.wind.v8",
+      "fullTime.draw.v4", "fullTime.loss.v1", "fullTime.loss.v4", "fullTime.win.v1", "fullTime.win.v3",
+      "fullTime.win.v4", "goal.equalizer.own.v3", "goal.equalizer.rival.v3", "goal.late.own.v1", "goal.late.own.v3",
+      "goal.late.rival.v1", "goal.lead.own.v2", "goal.lead.rival.v2", "goal.normal.own.v1", "goal.normal.own.v3",
+      "goal.normal.own.v6", "goal.normal.rival.v1", "goal.normal.rival.v4", "goal.ownGoal.rival.v3",
+      "goal.penalty.rival.v2", "penaltyAwarded.own.v3", "penaltyAwarded.rival.v1", "penaltyAwarded.rival.v4",
+      "period.end.H1.v3", "period.start.ET1.v3", "period.start.H1.v2", "period.start.H2.v2", "period.start.PENS.v1",
+      "period.start.PENS.v2", "shootoutKick.missed.own.v1", "shootoutKick.missed.rival.v1",
+      "shootoutKick.missed.rival.v3", "shootoutKick.scored.own.v3", "shootoutKick.scored.rival.v3",
+      "shot.penalty.off.rival.v2", "shot.penalty.saved.rival.v3", "shot.woodwork.rival.v3", "stoppage.v3"
+    ],
+    "theirs": [
+      "closed.curva.tension.v4", "closed.fullTime.draw.v2", "closed.goal.equalizer.rival.v1",
+      "closed.goal.lead.rival.v1", "closed.goal.normal.rival.v1", "closed.goal.ownGoal.rival.v3",
+      "closed.penaltyAwarded.rival.v2", "closed.period.end.H1.v3", "closed.shootoutKick.missed.own.v1",
+      "closed.shootoutKick.missed.rival.v2", "closed.shootoutKick.scored.rival.v1", "closed.shot.penalty.off.own.v2",
+      "closed.shot.penalty.off.rival.v3", "closed.shot.penalty.saved.rival.v3", "closed.shot.woodwork.rival.v3"
+    ]
+  }
 }

@@ -15,6 +15,7 @@ import { clamp, lot } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import type { Group } from '@/sim/group/types';
 import { getProtagonist } from '@/sim/members/people';
+import { guestsOut } from '@/sim/politics/measures';
 import { changeRivalry, getRivalry } from '@/sim/rivals/relations';
 import { isEnemy } from '@/sim/rivals/ties';
 import { addClubRelation } from '@/sim/support/planBase';
@@ -78,7 +79,7 @@ export function talkOf(world: World, data: GameData, topic: PostTopic): { oppone
       return ahead((m) => m.home && !neutral(m) && !sectorClosed(world, { id: m.matchId }));
     case 'nextAway':
       return ahead(
-        (m) => !m.home && !neutral(m) && world.matchdayPlans[m.matchId]?.travel?.status !== 'banned',
+        (m) => !m.home && !neutral(m) && !guestsOut(world, data, findMatch(world, m.matchId)!.match),
       );
     case 'rivals':
       return ahead((m) => isEnemy(getRivalry(world, data, world.followedClubId, m.clubId).type));

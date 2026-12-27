@@ -31,6 +31,7 @@ import { paramsOfKeys } from '@/data/textCatalog';
 import { affiliatedGroup, buildParams, missingParams, nextMatch, peopleNamed } from '@/sim/events/context';
 import { rollCheck } from '@/sim/events/checks';
 import { conditionsHold } from '@/sim/events/conditions';
+import { tripForbidden } from '@/sim/politics/measures';
 import { applyEffects } from '@/sim/events/effects';
 import type { EffectScope } from '@/sim/events/types';
 import { bestContact, groupLeaderId, supervisorFor } from '@/sim/group/queries';
@@ -171,6 +172,14 @@ export function assignTask(
   return task;
 }
 
+/** It is about a match of ours where nobody can go. */
+export function aboutForbiddenTrip({ world, data }: SimContext, def: TaskDef): boolean {
+  return def.conditions.some((c) => {
+    const match = c.type === 'hasNextMatch' && nextMatch(world, data, 0, c.home);
+    return match && tripForbidden(world, data, match.matchId);
+  });
+}
+
 /** Daily random assignment (career onDayStart). */
 export function maybeAssignTask(ctx: SimContext): void {
   const { world, data } = ctx;
@@ -184,6 +193,7 @@ export function maybeAssignTask(ctx: SimContext): void {
     // Never assign a task whose texts would show a raw {param} (e.g. no assigner, no match).
     return (
       conditionsHold(ctx, def.conditions, scope) &&
+      !aboutForbiddenTrip(ctx, def) &&
       missingParams(taskNeeds(data, def), scope.params).length === 0
     );
   });

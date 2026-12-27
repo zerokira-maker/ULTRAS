@@ -67,7 +67,8 @@ export function checkCarried(
   data: GameData,
   plan: MatchdayPlan,
   group: Group | null,
-  gate: { relation: number; arrivalFactor: number; heated: boolean },
+  /** `measures`: factor of the measures of the government (sim/politics). */
+  gate: { relation: number; arrivalFactor: number; heated: boolean; measures: number },
 ): CarriedOutcome[] {
   if (!group) return [];
   const heat = group.stats.heat;
@@ -76,7 +77,7 @@ export function checkCarried(
   for (const [id, quantity] of Object.entries(intendedFor(data, group, plan)).sort(([a], [b]) => (a < b ? -1 : 1))) {
     const item = findItem(group, id);
     if (!item) continue;
-    const p = itemConfiscationChance(data, item, heat, gate.relation, gate.arrivalFactor, gate.heated, strict);
+    const p = itemConfiscationChance(data, item, heat, gate.relation, gate.arrivalFactor * gate.measures, gate.heated, strict);
     const confiscated = lot(world.seed, plan.matchId, lotKey('support', 'carried'), id) < p;
     if (confiscated) removeItems(group, id, quantity);
     out.push({ itemId: id, type: item.type, quantity, confiscated });

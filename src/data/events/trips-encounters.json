@@ -168,6 +168,7 @@
       "repeatable": true,
       "cooldownDays": 40,
       "conditions": [
+        { "type": "guests", "value": true },
         {
           "type": "matchday",
           "value": true,
@@ -290,6 +291,7 @@
         }
       },
       "conditions": [
+        { "type": "guests", "value": true },
         {
           "type": "matchday",
           "value": true,
@@ -405,6 +407,7 @@
         }
       },
       "conditions": [
+        { "type": "guests", "value": true, "match": "next" },
         {
           "type": "hasNextMatch",
           "withinDays": 3
@@ -472,6 +475,7 @@
       "repeatable": true,
       "cooldownDays": 35,
       "conditions": [
+        { "type": "guests", "value": true },
         {
           "type": "matchday",
           "value": true,

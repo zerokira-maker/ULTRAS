@@ -7,6 +7,7 @@ import { NameText } from '../../components/NameLink';
 import { formatCurrency, formatDate } from '../../format';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
+import { Measures } from './Measures';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
 import jstyles from './justice.module.css';
@@ -155,6 +156,7 @@ export function SituationTab({ view }: { view: JusticeView }) {
         {view.home && <Home home={view.home} />}
         <Questore questore={view.questore} />
       </ul>
+      <Measures politics={view.politics} />
       <Watched members={view.members} />
     </FocusRegion>
   );

@@ -30,6 +30,7 @@ import { breachAgreements, gateFactor, materialCost, relationLoss } from '@/sim/
 import { protestFatigue, recordProtest } from '@/sim/club/campaign';
 import { openClosure, settleClosedMatch } from '@/sim/club/closure';
 import { curvaOutOf } from '@/sim/club/sector';
+import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import { clubGroup } from '@/sim/club/who';
 import { commonFor, commonProtestLevel, partnersOf } from '@/sim/curva/common';
 import { payShared } from '@/sim/curva/spending';
@@ -72,6 +73,12 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
     plan.prematch = { choreography: null, banners, delayed: false, setlist: [], carried: [], closed: out };
     return plan.prematch;
   }
+  if (match.away === world.followedClubId && guestsOut(world, data, match)) {
+    // Nobody of ours has left: nothing is shown, paid or stopped.
+    const banners = plan.banners.map((b) => ({ entryId: b.id, shown: false }));
+    plan.prematch = { choreography: null, banners, delayed: false, setlist: [], carried: [], banned: true };
+    return plan.prematch;
+  }
   const cfg = data.balance.matchday;
   const group = plannerGroup(world);
   const heat = group?.stats.heat ?? 0;
@@ -79,7 +86,7 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
   const arrival = flag(world, 'mday.gathering.late') ? 'late' : plan.arrival;
   const arrivalFactor = cfg.gate.arrival[arrival];
   const heated = flag(world, 'mday.gate.heated');
-  const gate = gateFactor(world, data);
+  const gate = gateFactor(world, data) * rulesFor(world, data, match).gate;
   const key = [world.seed, match.id, 'prematch'] as const;
 
   const banners = plan.banners.map((b) => {
@@ -101,7 +108,7 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
     }
   }
   const delayed = lot(...key, 'delay') < cfg.gate.delayChance * arrivalFactor * gate;
-  const carried = checkCarried(world, data, plan, group, { relation, arrivalFactor, heated });
+  const carried = checkCarried(world, data, plan, group, { relation, arrivalFactor, heated, measures: rulesFor(world, data, match).gate });
   plan.prematch = { choreography, banners, delayed, setlist: [...plan.chantSetlist], carried };
   return plan.prematch;
 }
@@ -109,7 +116,7 @@ export function sealPrematch(world: World, data: GameData, match: Match): Premat
 /** Initial state of the live curva panel of the followed side (null: no plan group, nothing to command). */
 export function panelSetupFor(world: World, data: GameData, match: Match): PanelSetup | null {
   const plan = world.matchdayPlans?.[match.id];
-  if (!plan?.prematch || plan.prematch.closed || !isFollowedClub(world, match)) return null;
+  if (!plan?.prematch || plan.prematch.closed || plan.prematch.banned || !isFollowedClub(world, match)) return null;
   const need = data.balance.matchday.plan.assignmentNeeded;
   const mean = (ids: string[], pick: (id: string) => number): number => {
     let sum = 0;
@@ -141,6 +148,8 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     stewardCover: clamp(stewards.length / need.stewards, 0, 1),
     delayed: plan.prematch.delayed,
     items: panelItems(data, group, plan.prematch.carried ?? []),
+    pyroFactor: rulesFor(world, data, match).pyro,
+    ...(guestsOut(world, data, match) && { alone: true }),
   };
 }
 
@@ -175,6 +184,14 @@ export function settleMatchday(ctx: SimContext, matchId: string): void {
     settleClosedMatch(ctx, loc.match, plan.prematch.closed, cfg.post.morale[outcome]);
     return;
   }
+  if (plan.prematch?.banned) {
+    if (group) group.stats.heat = clamp(group.stats.heat - cfg.post.heatDecayOnClean, 0, 100);
+    for (const id of group?.memberIds ?? []) {
+      const m = world.members[id];
+      if (m) m.status.morale = clamp(m.status.morale + cfg.post.morale[outcome], 0, 100);
+    }
+    return;
+  }
   if (!group) {
     // The protagonist is in no group: the one that leads the curva may be contesting the club.
     const leading = clubGroup(world);
@@ -203,8 +220,9 @@ export function settleMatchday(ctx: SimContext, matchId: string): void {
     dReputation += choreoDef.reputationImpact * factor;
     moraleDelta += choreo.result === 'failed' ? cfg.choreography.moraleFailed : cfg.choreography.moraleSuccess * factor;
     if (choreoDef.illegal && choreo.cause !== 'confiscated' && choreo.cause !== 'denied') {
-      risks.push(cfg.choreography.illegalSanctionRisk);
-      heat += cfg.choreography.illegalHeat;
+      const { pyro } = rulesFor(world, data, loc.match);
+      risks.push(cfg.choreography.illegalSanctionRisk * pyro);
+      heat += cfg.choreography.illegalHeat * pyro;
     }
     const msg = `inbox.matchday.choreography.${choreo.result}`;
     pushMessage(ctx, {

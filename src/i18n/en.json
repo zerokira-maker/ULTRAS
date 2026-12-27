@@ -454,7 +454,23 @@
       "group": "Group cash: {amount}",
       "personal": "Your money: {amount}"
     },
-    "decisionRequired": "You have to answer this message before time moves on."
+    "decisionRequired": "You have to answer this message before time moves on.",
+    "politics": {
+      "announced": {
+        "title": "New measure: {measure}",
+        "body": {
+          "clash": "The clashes at {home}-{away} have had consequences. {what} The measure applies {where}: it starts on {from, day} and ends on {until, day}.",
+          "stadium": "What happened in the stadium during {home}-{away} has had consequences. {what} The measure applies {where}: it starts on {from, day} and ends on {until, day}.",
+          "pyro": "The flares and bangers at {home}-{away} have had consequences. {what} The measure applies {where}: it starts on {from, day} and ends on {until, day}.",
+          "ours": "Our own curva is among the reasons given, for what happened around {home}-{away}. {what} The measure applies {where}: it starts on {from, day} and ends on {until, day}.",
+          "climate": "There is no single incident: calls for a crackdown on stadiums had been going on for months, and now it is here. {what} The measure applies {where}: it starts on {from, day} and ends on {until, day}."
+        }
+      },
+      "ended": {
+        "title": "Measure over: {measure}",
+        "body": "The measure \"{measure}\" has expired and has not been renewed. The old rules apply again."
+      }
+    }
   },
   "interrupt": {
     "importantMessage": "Important message",
@@ -507,7 +523,7 @@
       "tooFar": "It is too early to organise the trip.",
       "noGroup": "You do not follow any group.",
       "forbidden": "Your role is not enough to organise trips.",
-      "banned": "The questura banned the trip.",
+      "banned": "The trip is banned.",
       "departed": "The group has already left.",
       "transportUnavailable": "This transport does not suit this trip.",
       "tooMany": "Too many people for this transport, the guest sector or the prescriptions.",
@@ -691,7 +707,8 @@
       "notTense": "There is nothing to mend between these two groups.",
       "mediationPause": "The last mediation is too recent: it takes time before trying another.",
       "mediationRest": "You tried with these two groups only recently.",
-      "closed": "The sector is closed for that match: there is nothing to decide."
+      "closed": "The sector is closed for that match: there is nothing to decide.",
+      "banned": "The trip for that match is banned: there is nothing to decide."
     },
     "club": {
       "notMember": "You are not part of any group.",
@@ -819,13 +836,15 @@
       "done": "Completed",
       "banned": "Banned by the questura",
       "cancelled": "Cancelled",
-      "unplanned": "Not organised yet"
+      "unplanned": "Not organised yet",
+      "bannedMeasure": "Banned by a government measure"
     },
     "locked": {
       "banned": "The questura banned the trip: the plan cannot be changed.",
       "departed": "The group has already left.",
       "tooFar": "The group organises the trip in the days before: there is no plan yet.",
-      "locked": "The match has started: the plan is closed."
+      "locked": "The match has started: the plan is closed.",
+      "bannedMeasure": "A government measure bans the trip: the plan cannot be changed."
     },
     "prescriptions": {
       "title": "Questura prescriptions",
@@ -878,7 +897,8 @@
     "msg": {
       "banned": {
         "title": "Away ban",
-        "body": "The questura banned the trip to {opponent}. Nobody travels."
+        "body": "The questura banned the trip to {opponent}. Nobody travels.",
+        "byMeasure": "The trip to {opponent} is banned: the measure \"{measure}\" applies until {until, day}. Nobody travels."
       },
       "prescriptions": {
         "title": "Trip prescriptions",
@@ -925,6 +945,14 @@
       "capped": {
         "title": "The group cash does not cover it all",
         "body": "For {opponent} the group puts in €{cost}. Those who travel pay the rest: €{perHead} each."
+      },
+      "missedMeasure": {
+        "body": "The trip to {opponent} was banned by a government measure: the away sector stayed closed.",
+        "refunded": "The trip to {opponent} was banned by a government measure: the away sector stayed closed. You get back the €{refunded} you had already paid."
+      },
+      "cut": {
+        "title": "Fewer seats for the trip",
+        "body": "Under the measure \"{measure}\", {participants} people can travel to {opponent} instead of {before}. The plan has been reduced."
       }
     }
   },
@@ -9729,6 +9757,166 @@
           "body": "You look at the floor until the subject changes. {chair} gathers the notes and closes the box."
         }
       }
+    },
+    "gov-card": {
+      "title": "The card",
+      "body": {
+        "v1": "You now need a card to get into the away sector, with your name, photo and address on it. In {group} some have already applied and others will never give their details to anybody. In the end everyone will do as they please, but they are waiting to hear what you think.",
+        "v2": "{mate} puts the form down on the table: \"For a seat away from home they want to know everything about us.\" In {group} not everyone will sign, whatever is decided. But the line to take is yours."
+      },
+      "choice": {
+        "sign": "Say it is better to get it",
+        "free": "No line: everyone for themselves",
+        "refuse": "Say the group is against it"
+      },
+      "outcome": {
+        "sign": {
+          "title": "Forms on the table",
+          "body": "In two evenings many of the forms are ready. The club appreciates it. The other groups in the curva make a few remarks, and not all of them are funny."
+        },
+        "free": {
+          "title": "To each their own",
+          "body": "Some get it, some don't, and the group travels divided. {mate} says a group ought to speak with one voice."
+        },
+        "refuse": {
+          "title": "No names",
+          "body": "The answer is all round the curva within a day, and people like it. The club likes it less, and the questura takes note."
+        }
+      }
+    },
+    "gov-away-ban": {
+      "title": "No travelling",
+      "body": {
+        "v1": "Today the team plays {opponent} and the away sector stays closed. {mate} asks where you are watching it. \"In a bar, all together, at least.\" Some want to go anyway.",
+        "v2": "The sector is closed and the coaches are not leaving. {mate} has found a place with a big screen, but two of the group are about to drive there and mix with the home crowd."
+      },
+      "choice": {
+        "together": "Watch it in the bar with the others (€10)",
+        "go": "Go with those who travel anyway",
+        "alone": "Stay at home"
+      },
+      "outcome": {
+        "together": {
+          "title": "A curva in a bar",
+          "body": "The place was small and the chants echoed. The owner complained at first, then turned the music down."
+        },
+        "goOk": {
+          "title": "Among the home crowd",
+          "body": "Scarves in your pockets and not a word for ninety minutes. Nobody noticed you. On the way back you sang in the car all the way to the toll booth."
+        },
+        "goBad": {
+          "title": "Recognised at the gates",
+          "body": "An officer looked at your documents, then at the number plate. They sent you back one by one, after taking your names."
+        },
+        "alone": {
+          "title": "From the sofa",
+          "body": "You watched it by yourself, with the volume down. Photos from the others kept coming in on your phone."
+        }
+      }
+    },
+    "gov-pyro": {
+      "title": "A heavy backpack",
+      "body": {
+        "v1": "{mate} shows you what is in the backpack for the next match: three flares. With zero tolerance in force, there are twice as many cameras on the curva.",
+        "v2": "\"Do you want the next one to go by like a church service?\" {mate} wants to light up anyway, measures or no measures, and came to you to find someone to give cover."
+      },
+      "choice": {
+        "talk": "Try to change that plan",
+        "cover": "Agree to give cover",
+        "ignore": "You do not want to know"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "The backpack stays at home",
+          "body": "{mate} thinks it over, then closes the backpack. \"Just this once.\""
+        },
+        "talkBad": {
+          "title": "End of discussion",
+          "body": "{mate} listens to half of it and walks away. You talked too loudly and for too long, and somebody saw you."
+        },
+        "cover": {
+          "title": "Shoulder to shoulder",
+          "body": "You agree on the place and the moment. {mate} will not forget it. But two people whispering like that are also noticed by those who should not notice."
+        }
+      }
+    },
+    "gov-daspo": {
+      "title": "A year and a half",
+      "body": {
+        "v1": "{mate} has counted the DASPOs handed out since the crackdown: \"It used to be a year, now it is a year and a half, for the same thing.\" You are asked whether standing in the front row as usual is a good idea.",
+        "v2": "The talk is about the new DASPOs, longer than before. {mate} listens, then says quietly: \"I couldn't take a season outside.\" An answer is expected from you."
+      },
+      "choice": {
+        "slowDown": "Keep quiet for a few weeks",
+        "sameAsEver": "Nothing changes, we stand where we always have",
+        "listen": "Listen without answering"
+      },
+      "outcome": {
+        "slowDown": {
+          "title": "One row higher",
+          "body": "You move one row up, where the cameras see less. Someone notices and makes a comment. {mate} breathes again."
+        },
+        "sameAsEver": {
+          "title": "In the usual place",
+          "body": "You stay where you have always been. The people around you appreciate it. Whoever goes through the footage the next day also finds you in the usual place."
+        }
+      }
+    },
+    "gov-named-tickets": {
+      "title": "The name on the ticket",
+      "body": {
+        "v1": "{mate} did not manage to buy a ticket in time, and with a name on it tickets no longer change hands. The gates open soon, and you are asked for your identity document: \"Just this once, who is going to look.\"",
+        "v2": "With named tickets the queue at the box office reaches the road this morning. {mate} is working until the last minute and asks if you can do something: lend your name or stand in line."
+      },
+      "choice": {
+        "lend": "Lend your name",
+        "queue": "Stand in the queue instead",
+        "refuse": "Say no"
+      },
+      "outcome": {
+        "lendOk": {
+          "title": "Nobody looked",
+          "body": "The steward looked at the ticket and not at the photo. {mate} buys you a drink and swears it is the last time."
+        },
+        "lendBad": {
+          "title": "Two people, one name",
+          "body": "At the gate the reader shows an error: your name has already gone in. They make you wait in a corner, write everything down and let you go. But your name stays in the report."
+        },
+        "queue": {
+          "title": "Two hours on your feet",
+          "body": "Two hours for one ticket. {mate} texts you three times to say thank you. Next time it is someone else's turn."
+        },
+        "refuse": {
+          "title": "The name is yours",
+          "body": "{mate} does not insist, and only says that people in the curva used to help each other."
+        }
+      }
+    },
+    "gov-statement": {
+      "title": "What the group says",
+      "body": {
+        "v1": "On the measure \"{measure}\" the papers have asked everyone for an opinion except the curvas. In {group} some want to write a few lines. You decide whether, and how.",
+        "v2": "Everyone is talking about the measure \"{measure}\", in force or on its way. {group} has not said anything yet, and silence is starting to look like an answer."
+      },
+      "choice": {
+        "firm": "A hard statement against the measure",
+        "open": "An open letter proposing talks",
+        "silent": "No statement"
+      },
+      "outcome": {
+        "firm": {
+          "title": "Plain words",
+          "body": "The text goes round from curva to curva and gets quoted as it is. In town some read it and shake their heads."
+        },
+        "open": {
+          "title": "A chair at the table",
+          "body": "The letter is in the paper under a kind headline. The club says thank you. In the curva some say there are people you do not sit down with."
+        },
+        "silent": {
+          "title": "No comment",
+          "body": "You write nothing. Two days later the papers are talking about something else."
+        }
+      }
     }
   },
   "newGame": {
@@ -9949,7 +10137,8 @@
     "reportsEmpty": "No matches recorded.",
     "reportPlayed": "followed live",
     "reportSimulated": "simulated",
-    "openReport": "Open"
+    "openReport": "Open",
+    "noGuests": "Away sector empty: the trip was banned."
   },
   "homeExt": {
     "noMatches": "No matches scheduled.",
@@ -13463,6 +13652,84 @@
           "v2": "A shortfall of €{amount}, discovered and then hushed up. {group} has no comment, but the fans' chats talk of nothing else."
         }
       }
+    },
+    "politics": {
+      "fact": {
+        "clash": {
+          "title": {
+            "v1": "Clashes before {home}-{away}",
+            "v2": "{home}-{away} ends in hospital"
+          },
+          "body": {
+            "v1": "Two groups met far from the stadium before {home}-{away}. People were hurt on both sides and traffic was blocked for an hour. At the ministry, away trips are on the table again.",
+            "v2": "Fighting around {home}-{away}, with several people injured and many stopped. The footage was on every news bulletin, and some are asking for tougher rules for everybody."
+          }
+        },
+        "stadium": {
+          "title": {
+            "v1": "Chaos in the stands at {home}-{away}",
+            "v2": "A fence gives way at {home}-{away}"
+          },
+          "body": {
+            "v1": "Gates forced open and objects thrown between sectors during {home}-{away}. The referee waited for things to calm down. The inspectors have already sent their report.",
+            "v2": "{home}-{away} was stopped for ten minutes after a fence gave way. No serious injuries, but the question is the usual one: who checks the sectors?"
+          }
+        },
+        "pyro": {
+          "title": {
+            "v1": "Bangers at {home}-{away}, a steward injured",
+            "v2": "Smoke over {home}-{away}, play stopped twice"
+          },
+          "body": {
+            "v1": "A banger that went off near the track injured a steward during {home}-{away}. The injuries are not serious. The questore has asked for footage of the whole sector.",
+            "v2": "Flares from the first minute and a pitch nobody could see: {home}-{away} was stopped twice. Pyro in stadiums is back on the table of those who make the rules."
+          }
+        }
+      },
+      "start": {
+        "riskTrips": {
+          "title": "Rival fans banned from travelling",
+          "body": "No away fans in matches between rival fanbases, {where}, from {from, day} to {until, day}. \"A temporary measure\", says the ministry. The groups call it a punishment for everybody."
+        },
+        "regionTrips": {
+          "title": "Away sectors closed {where}",
+          "body": "For a few weeks matches {where} will be played in front of home fans only: away sectors closed from {from, day} to {until, day}. The clubs have asked what to do about tickets already sold."
+        },
+        "fewerSeats": {
+          "title": "Away sectors, seats cut",
+          "body": "Fewer tickets for travelling fans, {where}, from {from, day} to {until, day}. The idea is that smaller groups are easier to control. Those who organise the coaches are already redoing their sums."
+        },
+        "fanCard": {
+          "title": "No trip without the card",
+          "body": "From {from, day} to {until, day} anyone who wants a ticket for the away sector needs a card with their personal details. Many curvas have already said they will not get one."
+        },
+        "namedTickets": {
+          "title": "Tickets with your name on them",
+          "body": "Tickets become personal, {where}, from {from, day} to {until, day}: at the gates they are checked against an identity document. The clubs fear queues and empty seats."
+        },
+        "harshDaspo": {
+          "title": "DASPO crackdown",
+          "body": "Banning orders signed from {from, day} to {until, day} will last longer than usual. The fans' lawyers have announced appeals, and the questure are getting ready for more work."
+        },
+        "zeroPyro": {
+          "title": "Zero tolerance on flares and smoke",
+          "body": "More cameras on the curvas and quicker sanctions for anyone who lights anything, {where}, from {from, day} to {until, day}. As always, the clubs will be paying too."
+        },
+        "tightGates": {
+          "title": "Tighter checks at the gates",
+          "body": "Searches and double checkpoints at the entrances, {where}, from {from, day} to {until, day}. The clubs' advice is to arrive early: the queues will be long."
+        }
+      },
+      "end": {
+        "title": {
+          "v1": "Stadiums, the crackdown is over",
+          "v2": "Measure expired: {measure}"
+        },
+        "body": {
+          "v1": "The measure \"{measure}\" has expired and nobody has asked for it to be renewed. The ministry is satisfied with the results, the curvas much less so.",
+          "v2": "After weeks of arguments the old rules apply again. \"We shall see how they behave\" is the comment from the ministry."
+        }
+      }
     }
   },
   "faction": {
@@ -13555,7 +13822,8 @@
       "locked": "The match has started: the plan can no longer be changed.",
       "noGroup": "Without a group there is nothing to plan: visit a hub or get a membership card.",
       "tooFar": "Too early: the plan is prepared in the last weeks before the match.",
-      "sectorClosed": "Sector closed: nobody enters the curva and the plan will have no effect."
+      "sectorClosed": "Sector closed: nobody enters the curva and the plan will have no effect.",
+      "tripBanned": "Trip banned: none of ours will be in the stadium and the plan will have no effect."
     },
     "previewTitle": "Forecast",
     "preview": "Expected support index: {base} without a plan, {planned} with the current plan.",
@@ -13658,8 +13926,10 @@
       "bannerText": "Banner text",
       "bannerSend": "Display",
       "risk": "{risk} risk",
-      "closed": "Sector closed: today the curva is not in the stadium."
-    }
+      "closed": "Sector closed: today the curva is not in the stadium.",
+      "banned": "Trip banned: today the curva is not in the stadium."
+    },
+    "noGuests": "The away sector will be empty: the {opponent} fans are banned from travelling."
   },
   "chant": {
     "never-alone": {
@@ -15503,6 +15773,88 @@
       "cashback": "Put back in the group cash",
       "legal": "Legal costs",
       "eventsOut": "Other expenses"
+    }
+  },
+  "region": {
+    "lombardia": "in Lombardy",
+    "toscana": "in Tuscany",
+    "emilia-romagna": "in Emilia-Romagna",
+    "veneto": "in Veneto",
+    "campania": "in Campania",
+    "puglia": "in Apulia",
+    "liguria": "in Liguria",
+    "piemonte": "in Piedmont",
+    "lazio": "in Lazio",
+    "sicilia": "in Sicily",
+    "marche": "in the Marche",
+    "calabria": "in Calabria",
+    "umbria": "in Umbria",
+    "sardegna": "in Sardinia",
+    "friuli-venezia-giulia": "in Friuli-Venezia Giulia",
+    "abruzzo": "in Abruzzo",
+    "trentino-alto-adige": "in Trentino-Alto Adige",
+    "basilicata": "in Basilicata"
+  },
+  "politics": {
+    "everywhere": "all over Italy",
+    "kind": {
+      "riskTrips": {
+        "name": "High-risk trips banned",
+        "what": "In matches between rival fanbases the away fans are kept out."
+      },
+      "regionTrips": {
+        "name": "Away sectors closed",
+        "what": "The away sectors stay closed: nobody can travel."
+      },
+      "fewerSeats": {
+        "name": "Fewer seats for away fans",
+        "what": "Fewer tickets are sold for the away sectors: far fewer people can travel."
+      },
+      "fanCard": {
+        "name": "Compulsory fan card",
+        "what": "To travel you need a card with your personal details. Some refuse to get one: they give up the away trips, and now and then the curva too."
+      },
+      "namedTickets": {
+        "name": "Named tickets",
+        "what": "Every ticket carries the name of the person going in and cannot be passed on: the curva loses people."
+      },
+      "harshDaspo": {
+        "name": "Longer DASPOs",
+        "what": "A DASPO issued by the questura in this period lasts half as long again."
+      },
+      "zeroPyro": {
+        "name": "Zero tolerance on pyro",
+        "what": "Lighting anything in the curva draws more attention, and sanctions for the club become more likely."
+      },
+      "tightGates": {
+        "name": "Tighter checks at the gates",
+        "what": "Everything is checked at the gates: more material stopped and more delays getting in."
+      }
+    },
+    "why": {
+      "clash": "Because of the clashes at {home}-{away} ({date, day}).",
+      "stadium": "Because of what happened in the stadium during {home}-{away} ({date, day}).",
+      "pyro": "Because of the flares and bangers at {home}-{away} ({date, day}).",
+      "ours": "Partly because of what our own curva did: {home}-{away} ({date, day}).",
+      "climate": "No single incident: calls for a crackdown on stadiums had been going on for months."
+    },
+    "ui": {
+      "title": "Government measures",
+      "none": "No measure in force.",
+      "inForce": "In force {where} until {until, day}. Days left: {days}.",
+      "announced": "Announced: it applies {where} from {from, day} to {until, day}.",
+      "noTrips": "For us, trips banned: {matches}",
+      "noGuests": "At home without away fans: {matches}",
+      "outlook": {
+        "low": "Risk of new measures: low",
+        "medium": "Risk of new measures: medium",
+        "high": "Risk of new measures: high"
+      },
+      "past": "Over: {list}",
+      "pastItem": "{measure} ({from} - {until})",
+      "onMatch": "Government measure \"{measure}\", until {until, day}. {what}",
+      "ourMatches": "Our matches: {matches}",
+      "more": "and {count} more"
     }
   }
 }

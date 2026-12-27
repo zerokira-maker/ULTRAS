@@ -15,6 +15,7 @@ import { getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import { clubRelation } from '@/sim/support/planBase';
 import { sectorClosed } from '@/sim/club/sector';
+import { tripForbidden } from '@/sim/politics/measures';
 import { followedGroups, sizeOf } from './queries';
 import { getCurvaRelation } from './relations';
 import type { CommonDecision, CurvaMood, CurvaVoice } from './types';
@@ -24,6 +25,7 @@ export const CURVA_ERRORS = [
   'role',
   'noMatch',
   'closed',
+  'banned',
   'alone',
   'decided',
   'pause',
@@ -143,6 +145,7 @@ export function commonBlock(world: World, data: GameData, kind: CommonKind): Cur
   const match = commonMatch(world, data, data.balance.curva.common.horizonDays);
   if (!match) return 'noMatch';
   if (sectorClosed(world, { id: match.matchId })) return 'closed';
+  if (tripForbidden(world, data, match.matchId)) return 'banned';
   const state = world.curva;
   if (state?.common?.matchId === match.matchId) return 'decided';
   // Also while the decision of today's match is not over yet.
@@ -207,8 +210,8 @@ export function commonProtestLevel(world: World, data: GameData, matchId: string
 }
 
 /** What was decided is still in the plan: a trip that was banned, a dropped choreography or a closed sector binds nobody. */
-export function stillOn(world: World, c: CommonDecision): boolean {
-  if (sectorClosed(world, { id: c.matchId })) return false;
+export function stillOn(world: World, data: GameData, c: CommonDecision): boolean {
+  if (sectorClosed(world, { id: c.matchId }) || tripForbidden(world, data, c.matchId)) return false;
   const plan = world.matchdayPlans[c.matchId];
   switch (c.kind) {
     case 'support':

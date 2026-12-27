@@ -76,6 +76,8 @@ export interface LiveMatchSetup {
   panel?: PanelSetup | null;
   /** Our sector is closed: where the curva is (sim/club/sector.ts). */
   curvaOut?: ClosureChoice;
+  /** The away fans are kept out (sim/politics/measures.ts). */
+  guestsOut?: true;
   /** matchSeed(world.seed, matchId). */
   seed: number;
   home: LiveSideSetup;
@@ -163,6 +165,7 @@ export function createLiveMatch(cfg: EngineConfig, setup: LiveMatchSetup): LiveM
     result: null,
   };
   if (setup.curvaOut) state.curvaOut = setup.curvaOut;
+  if (setup.guestsOut) state.guestsOut = setup.guestsOut;
   if (setup.detailed && setup.panel) state.panel = initPanel(cfg.matchday, setup.seed, setup.panel);
   return state;
 }
@@ -414,8 +417,9 @@ function playMinute(cfg: EngineConfig, s: LiveMatchState, rng: Rng, phase: Playi
   const live = cfg.support.live;
   const d = s.score[0] - s.score[1];
   curvaMinute(live, s.home.curva, d, s.minute);
-  curvaMinute(live, s.away.curva, -d, s.minute);
-  for (const side of ['home', 'away'] as const) {
+  // An empty sector neither warms up nor goes quiet.
+  if (!s.guestsOut) curvaMinute(live, s.away.curva, -d, s.minute);
+  for (const side of s.guestsOut ? (['home'] as const) : (['home', 'away'] as const)) {
     const delta = crowdShift(live, s[side].curva);
     if (delta !== 0)
       emit(s, {
@@ -486,8 +490,8 @@ function goal(
   if (!ownGoal) team.stats.onTarget += 1;
   team.scorers.push(scorer);
   s.score[idx(side)] += 1;
-  curvaGoal(cfg.support.live, team.curva, true);
-  curvaGoal(cfg.support.live, s[other(side)].curva, false);
+  if (!(s.guestsOut && side === 'away')) curvaGoal(cfg.support.live, team.curva, true);
+  if (!(s.guestsOut && side === 'home')) curvaGoal(cfg.support.live, s[other(side)].curva, false);
   emit(s, { kind: 'goal', side, scorerId: scorer, assistId: assist, penalty, ownGoal, weight: 3 });
 }
 

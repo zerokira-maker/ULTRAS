@@ -22,7 +22,15 @@ const enFlat = flatten(en as Tree);
 const data = realData();
 
 /** Keys whose long text legitimately stays identical in both languages (proper nouns, placeholder-only strings). */
-const IDENTICAL_ALLOWED = new Set<string>(['role.social-media-manager.name', 'groupUi.voteLine']);
+const IDENTICAL_ALLOWED = new Set<string>([
+  'role.social-media-manager.name',
+  'groupUi.voteLine',
+  // "in" + a region that has no English name.
+  'region.emilia-romagna',
+  'region.friuli-venezia-giulia',
+  'region.trentino-alto-adige',
+  'region.basilicata',
+]);
 const MIN_LONG = 12;
 /** A text made only of placeholders, references to other texts and punctuation has nothing to translate. */
 const placeholderOnly = (s: string) =>

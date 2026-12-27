@@ -66,6 +66,11 @@ export const chronicleBalanceSchema = z.object({
    * `chronicle.closed.<family>` replaces them.
    */
   closedFamilies: z.array(z.string().min(1)),
+  /**
+   * Lines (without `chronicle.`) that cannot be told when the away fans are kept out (sim/politics,
+   * questura): `ours` tell of our curva, for our away matches; `theirs` of the guests, for our home ones.
+   */
+  absent: z.object({ ours: z.array(z.string().min(1)), theirs: z.array(z.string().min(1)) }),
 });
 
 export type ChronicleBalance = z.infer<typeof chronicleBalanceSchema>;

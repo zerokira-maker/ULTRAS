@@ -173,7 +173,8 @@
           "type": "role",
           "roles": ["curva-fan", "sympathizer"]
         },
-        { "type": "hasNextMatch", "home": false, "withinDays": 2 }
+        { "type": "hasNextMatch", "home": false, "withinDays": 2 },
+        { "type": "guests", "value": true, "match": "next" }
       ],
       "actors": {
         "friend": {

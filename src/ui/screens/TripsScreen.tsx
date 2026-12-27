@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TRANSPORTS, type Transport } from '@/sim/trips/types';
+import { TRANSPORTS, type Transport, type TripBan } from '@/sim/trips/types';
 import type { TripMatchView } from '@/sim/trips/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
@@ -13,6 +13,10 @@ import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
 
 const STEPS = [-10, -1, 1, 10] as const;
+
+/** A ban says who decided it. */
+const tripKey = (group: 'status' | 'locked', value: string, by: TripBan | null): string =>
+  `trips.${group}.${value === 'banned' && by && by !== 'questura' ? 'bannedMeasure' : value}`;
 
 /** Away trips (sez. 17): plan of the next away matches, questura prescriptions, history. */
 export function TripsScreen() {
@@ -92,10 +96,10 @@ export function TripsScreen() {
                   })}
                 </p>
                 <p data-testid="trip-weather">{forecastText(t, match.weather)}</p>
-                <p data-testid="trip-status">{t(`trips.status.${match.status}`)}</p>
+                <p data-testid="trip-status">{t(tripKey('status', match.status, match.prescriptions.bannedBy))}</p>
                 {match.lockedReason && match.lockedReason !== 'level' && (
                   <p className={styles.notice} role="status">
-                    {t(`trips.locked.${match.lockedReason}`)}
+                    {t(tripKey('locked', match.lockedReason, match.prescriptions.bannedBy))}
                   </p>
                 )}
                 <h3>{t('trips.prescriptions.title')}</h3>
@@ -103,12 +107,27 @@ export function TripsScreen() {
                   {match.prescriptions.decided ? t('trips.prescriptions.decided') : t('trips.prescriptions.provisional')}
                 </p>
                 <ul className={styles.list} data-testid="trip-prescriptions">
-                  {match.prescriptions.banned && <li>{t('trips.prescriptions.banned')}</li>}
-                  {match.prescriptions.residentsBan && <li>{t('trips.prescriptions.residentsBan')}</li>}
-                  {match.prescriptions.escort && <li>{t('trips.prescriptions.escort')}</li>}
-                  {match.prescriptions.mandatoryRoute && <li>{t('trips.prescriptions.mandatoryRoute')}</li>}
-                  {match.prescriptions.fixedSchedule && <li>{t('trips.prescriptions.fixedSchedule')}</li>}
+                  {match.prescriptions.measures.map((m) => (
+                    <li key={m.kind}>
+                      {t('politics.ui.onMatch', {
+                        measure: t(`politics.kind.${m.kind}.name`),
+                        what: t(`politics.kind.${m.kind}.what`),
+                        until: m.until,
+                      })}
+                    </li>
+                  ))}
+                  {match.prescriptions.bannedBy === 'questura' && <li>{t('trips.prescriptions.banned')}</li>}
+                  {/* How to travel is of no use when nobody can. */}
+                  {!match.prescriptions.banned && (
+                    <>
+                      {match.prescriptions.residentsBan && <li>{t('trips.prescriptions.residentsBan')}</li>}
+                      {match.prescriptions.escort && <li>{t('trips.prescriptions.escort')}</li>}
+                      {match.prescriptions.mandatoryRoute && <li>{t('trips.prescriptions.mandatoryRoute')}</li>}
+                      {match.prescriptions.fixedSchedule && <li>{t('trips.prescriptions.fixedSchedule')}</li>}
+                    </>
+                  )}
                   {!match.prescriptions.banned &&
+                    match.prescriptions.measures.length === 0 &&
                     !match.prescriptions.residentsBan &&
                     !match.prescriptions.escort &&
                     !match.prescriptions.mandatoryRoute &&
@@ -246,7 +265,7 @@ export function TripsScreen() {
                         <td className={gstyles.left}>{formatShortDate(h.date, language)}</td>
                         <td className={gstyles.left}>
                           {h.opponentName}
-                          {h.status !== 'done' && <span className={gstyles.badge}>{t(`trips.status.${h.status}`)}</span>}
+                          {h.status !== 'done' && <span className={gstyles.badge}>{t(tripKey('status', h.status, h.bannedBy))}</span>}
                         </td>
                         <td className={gstyles.left}>{h.transport ? t(`trip.transport.${h.transport}`) : '—'}</td>
                         <td>{h.participants}</td>

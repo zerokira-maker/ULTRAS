@@ -14,6 +14,7 @@ import { todaysMatch } from '@/sim/events/context';
 import { lot } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
 import { getProtagonist } from '@/sim/members/people';
+import { guestsOut } from '@/sim/politics/measures';
 import { getRivalry } from '@/sim/rivals/relations';
 import { plannerGroup } from '@/sim/support/planBase';
 import { prescriptionChance } from './prescriptions';
@@ -24,7 +25,7 @@ export function visitorsAmbush(ctx: SimContext, when: 'arrival' | 'outflow'): vo
   const group = plannerGroup(world);
   if (!today || !today.home || !group) return;
   const match = findMatch(world, today.matchId)!.match;
-  if (match.neutral || (when === 'outflow' && !today.played)) return;
+  if (match.neutral || (when === 'outflow' && !today.played) || guestsOut(world, data, match)) return;
   const u = (what: string): number => lot(world.seed, today.matchId, lotKey('clashes', 'ambush'), what);
   const type = getRivalry(world, data, world.followedClubId, today.clubId).type;
   if (u('chance') >= data.balance.clashes.homeAmbush.chance[type]) return;

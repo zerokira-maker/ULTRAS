@@ -50,6 +50,7 @@ const ELSEWHERE: Record<string, string> = {
   'cl-legal-fund': 'at the hub',
   'cl-revenge-talk': 'near the hub',
   'cl-truce-message': 'on the phone',
+  'gov-away-ban': 'nobody can travel: where to watch it',
 };
 
 /** The day of a match of the followed club that he goes to, before kick-off. */

@@ -21,6 +21,7 @@ import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import { accusedAmong } from '@/sim/law/eventEffects';
+import { measureParams } from '@/sim/politics/texts';
 import { closestFriend } from '@/sim/rivals/relations';
 import type { Protagonist } from '@/sim/members/types';
 import type { EffectScope, ScopeClubs, ScopeGroups, ScopeStrangers } from './types';
@@ -253,7 +254,7 @@ export interface ParamOptions {
  * {city} {group} {leader} {opponent} {friend} (closest friendly fanbase), {otherGroup} {otherLeader}
  * {thirdGroup} (condition curvaGroup), {rent} {owed} {newPlace} {newRent} {newCost} (condition hq),
  * {missing} {missingCost} (condition equipment), {scarfCost} {hoodieCost} {tshirtCost} {pieces} {oldPieces} (condition merch),
- * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {president} {coach} {slo} of the followed club, {partner} (first name) while he
+ * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {measure} (condition measure), {president} {coach} {slo} of the followed club, {partner} (first name) while he
  * has one, {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
@@ -305,6 +306,7 @@ export function buildParams(
   if (third) params.thirdGroup = third.name;
   const { person } = p.personalLife;
   if (person) Object.assign(params, personParams('partner', person.firstName, person.gender));
+  Object.assign(params, measureParams(world));
   if (strangers) Object.assign(params, { woman: strangers.woman.firstName, man: strangers.man.firstName });
   for (const [name, id] of Object.entries(actors)) {
     const m = world.members[id];

@@ -32,7 +32,7 @@ export function chronicleWeather(data: GameData, w: Weather): ChronicleWeather {
   return { opening, rain, heat, cold, wind };
 }
 
-function recordOf(world: World, matchId: string): Pick<MatchReport, 'events' | 'curvaOut'> | null {
+function recordOf(world: World, matchId: string): Pick<MatchReport, 'events' | 'curvaOut' | 'guestsOut'> | null {
   return world.liveMatch?.matchId === matchId ? world.liveMatch : findReport(world, matchId);
 }
 
@@ -59,6 +59,7 @@ export function getMatchChronicle(
     text: data.text,
     cfg: data.balance.chronicle,
     ...(record?.curvaOut && { curvaOut: record.curvaOut }),
+    ...(record?.guestsOut && { guestsOut: true }),
   };
   const lines = buildChronicle(record?.events ?? [], ctx).filter((l) => l.seq > sinceSeq);
   return {

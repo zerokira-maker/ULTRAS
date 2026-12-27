@@ -75,7 +75,7 @@ export interface MatchFacts {
   ownRed: boolean;
   supportOwn: number;
   supportRival: number;
-  /** Our sector was closed: the result says nothing about the support. */
+  /** Our sector was closed, or we could not travel: the result says nothing about the support. */
   curvaOut?: boolean;
 }
 
@@ -176,7 +176,7 @@ export function matchNewsFor(
     ownRed,
     supportOwn: report.support[own],
     supportRival: report.support[own === 'home' ? 'away' : 'home'],
-    curvaOut: report.curvaOut !== undefined,
+    curvaOut: report.curvaOut !== undefined || (followedSide === 'away' && report.guestsOut === true),
   };
   const id = chooseMatchNews(facts, cfg);
   const scorerName = decisive?.scorerId

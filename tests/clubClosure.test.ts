@@ -224,7 +224,7 @@ describe('the match without the curva', () => {
     // The next day the plan still knows the curva was out: nothing decided for it binds anybody.
     expect(sectorClosed(w, match)).toBe(true);
     const decided = { matchId: match.id, kind: 'protest', groupId: group.id, joined: [group.id] };
-    expect(stillOn(w, decided as unknown as Parameters<typeof stillOn>[1])).toBe(false);
+    expect(stillOn(w, engine.data, decided as unknown as Parameters<typeof stillOn>[2])).toBe(false);
   });
 
   it('who stays home is told, who stands in another sector goes in as usual', () => {

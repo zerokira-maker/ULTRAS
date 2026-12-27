@@ -979,6 +979,7 @@
       "repeatable": true,
       "cooldownDays": 45,
       "conditions": [
+        { "type": "guests", "value": true },
         {
           "type": "matchday",
           "value": true,

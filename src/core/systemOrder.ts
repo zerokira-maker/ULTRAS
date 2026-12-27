@@ -23,6 +23,7 @@
  * M8: group.hq right after the finances of the month: it acts on the rent that was not paid; group.equipment
  *     after it: what is bought must fit in the place of today; economy.merch then, with the cash and the room left, and
  *     economy.accounts last: a treasurer who steals takes from what remains.
+ *     politics first of all: trips, gates and events of the morning already know the measures of the government.
  */
 import type { SimSystem } from './system';
 import { accountsSystem } from '@/sim/economy/accountsSystem';
@@ -44,8 +45,10 @@ import { tripsSystem } from '@/sim/trips/system';
 import { clashesSystem } from '@/sim/clashes/system';
 import { lawSystem } from '@/sim/law/system';
 import { mediaSystem } from '@/sim/media/system';
+import { politicsSystem } from '@/sim/politics/system';
 
 export const SYSTEM_ORDER: readonly SimSystem[] = [
+  politicsSystem,
   footballSystem,
   supportSystem,
   clubSystem,

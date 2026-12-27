@@ -39,6 +39,7 @@ import type { CurvaState } from '@/sim/curva/types';
 import { seedRivalries } from '@/sim/rivals/relations';
 import { emptyClashesState, type ClashesState } from '@/sim/clashes/types';
 import { emptyLawState, type LawState } from '@/sim/law/types';
+import { emptyPoliticsState, type PoliticsState } from '@/sim/politics/types';
 import { emptyTripsState, type TripsState } from '@/sim/trips/types';
 
 export type ID = string;
@@ -173,6 +174,8 @@ export interface World {
   law: LawState;
   /** Away trips (sim/trips, Sonnet). */
   trips: TripsState;
+  /** Measures of the government (sim/politics): not `ideology`, which is what people think. */
+  politics: PoliticsState;
 }
 
 /** Choices made on the new game screen. Every field has a default (tests). */
@@ -241,6 +244,7 @@ export function createWorld(seed: number, data: GameData, setup: NewGameSetup = 
     clashes: emptyClashesState(),
     law: emptyLawState(time.startDate, data.balance.law.questore.initial),
     trips: emptyTripsState(),
+    politics: emptyPoliticsState(),
   };
   generateFootballWorld(world, data, setup.followedClubId);
   generatePeopleWorld(world, data, setup.protagonist);

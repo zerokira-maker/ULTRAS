@@ -90,6 +90,8 @@ export interface PrematchOutcome {
   carried: CarriedOutcome[];
   /** M7: the sector was closed, and where the curva was (sim/club/sector.ts). Absent: open. */
   closed?: ClosureChoice;
+  /** M8: the trip was forbidden, nobody of ours was there. Absent: it was not. */
+  banned?: true;
 }
 
 /** What the panel did during the match, kept after it ends. */
@@ -165,6 +167,10 @@ export interface PanelSetup {
   delayed: boolean;
   /** M5: carried items that passed the gate and can be used by the 'pyro' action, in order of use. */
   items: PanelItem[];
+  /** M8: factor of the measures of the government on the risk and the attention of pyro. */
+  pyroFactor: number;
+  /** M8: the away fans are kept out: nobody to answer or to provoke. */
+  alone?: true;
 }
 
 /** A pyro-usable stack available to the live panel (copied stats: the stock may change later). */
