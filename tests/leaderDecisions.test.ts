@@ -18,6 +18,7 @@ import { GameEngine } from '@/core/engine';
 
 const data = realData();
 const LEADER_ONLY = [
+  'acc-found',
   'club-closure-leader',
   'curva-common-vote-support',
   'curva-common-vote-trip',

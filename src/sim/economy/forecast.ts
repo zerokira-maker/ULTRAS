@@ -19,6 +19,7 @@ import type { Group } from '@/sim/group/types';
 import { choreographyCost, choreographyDef } from '@/sim/support/choreography';
 import { defaultParticipants, defaultTransport, groupContribution, quote, upcomingAway } from '@/sim/trips/plan';
 import { financeBreakdown } from './groupFinance';
+import { receiptless } from './accounts';
 import type { CashKind, Lines } from './ledger';
 
 export interface ForecastMonth {
@@ -82,7 +83,9 @@ export function cashForecast(world: World, data: GameData, group: Group): Foreca
     move('cards', fixed.cards);
     const due = fixed.rent + owed;
     owed = round1(due + move('rent', -due));
-    move('material', -fixed.material);
+    const lost = receiptless(world, data, group, fixed.material);
+    move('material', -(fixed.material - lost));
+    move('noReceipt', -lost);
     out.push({ month, lines });
   }
   return out;

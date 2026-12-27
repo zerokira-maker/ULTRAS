@@ -204,6 +204,7 @@ export function loadGameData(raw: RawGameData): GameData {
     hq: check('balance/hq.json', balanceShape.hq, raw.balance.hq, issues),
     equipment: check('balance/equipment.json', balanceShape.equipment, raw.balance.equipment, issues),
     merch: check('balance/merch.json', balanceShape.merch, raw.balance.merch, issues),
+    accounts: check('balance/accounts.json', balanceShape.accounts, raw.balance.accounts, issues),
     clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
     justice: check('balance/justice.json', balanceShape.justice, raw.balance.justice, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),

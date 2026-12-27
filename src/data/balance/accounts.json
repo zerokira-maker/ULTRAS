@@ -1,0 +1,46 @@
+{
+  "sloppy": { "below": 12, "max": 0.6, "nobody": 0.4 },
+  "theft": {
+    "day": 20,
+    "honestFrom": 11,
+    "perPoint": 0.1,
+    "maxChance": 0.7,
+    "floor": 400,
+    "rentMonths": 2,
+    "share": { "min": 0.04, "max": 0.12 },
+    "round": 5,
+    "least": 20,
+    "most": 150,
+    "warnedDays": 90,
+    "scaredDays": 240
+  },
+  "voices": { "perTheft": 10, "perShare": 100, "decay": 1.5, "mess": { "perMonth": 5, "upTo": 25 }, "levels": { "some": 15, "many": 40 } },
+  "own": { "steps": [20, 50, 100], "restDays": 20, "honesty": 1, "misconduct": { "base": 2.5, "per100": 1, "most": 4.5 } },
+  "check": {
+    "days": 7,
+    "pauseDays": 60,
+    "cohesion": -1,
+    "base": 0.35,
+    "perVoice": 0.5,
+    "skill": 0.15,
+    "min": 0.1,
+    "max": 0.95,
+    "dropped": 15,
+    "relation": -8,
+    "npcDay": 5,
+    "npcAt": 40,
+    "months": 3
+  },
+  "repay": { "now": 0.4, "months": 3, "quit": 0.12 },
+  "silence": { "leak": 0.06, "months": 18 },
+  "npc": { "friend": 40, "repay": 0, "small": 80 },
+  "settle": {
+    "expel": { "cohesion": -3, "morale": -2 },
+    "repay": { "cohesion": -1.5 },
+    "silence": {},
+    "leak": { "cohesion": -6, "morale": -4, "respect": -3, "publicImage": -2 },
+    "relation": { "repay": -10, "silence": 15 },
+    "coverer": { "respect": -6, "misconduct": 1 },
+    "shame": -8
+  }
+}

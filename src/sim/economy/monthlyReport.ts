@@ -31,8 +31,9 @@ export const monthlyReportSystem: SimSystem = {
     pushMessage(ctx, {
       kind: 'info',
       titleKey: 'inbox.monthlyReport.title',
-      // A group that joined ours this month brought its cash: a line of its own (sim/curva/lifecycle.ts).
-      bodyKey: net.merger ? 'inbox.monthlyReport.detailMerger' : 'inbox.monthlyReport.detail',
+      // A group that joined ours this month brought its cash (sim/curva/lifecycle.ts), somebody gave back what he had
+      // taken (accountsMoves.ts): a line of its own for each.
+      bodyKey: `inbox.monthlyReport.detail${net.merger ? 'Merger' : ''}${net.repaid ? 'Repaid' : ''}`,
       params: {
         month: month(world.date),
         year: year(world.date),
@@ -44,6 +45,7 @@ export const monthlyReportSystem: SimSystem = {
         bar: net.bar,
         rent: -net.rent,
         material: -net.material,
+        noReceipt: -net.noReceipt,
         equipment: -net.equipment,
         trips: -net.trips,
         // What goes to the legal fund is for the same costs, paid ahead.
@@ -53,6 +55,7 @@ export const monthlyReportSystem: SimSystem = {
         fundraising: signed(net.fundraising + net.party),
         events: signed(net.eventsIn + net.eventsOut),
         merger: net.merger,
+        repaid: net.repaid,
       },
       important: true,
     });

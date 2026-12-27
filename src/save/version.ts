@@ -5,7 +5,7 @@
  * migrations v1 -> v11 is in the history of the repository (src/save/migrations, commit 1b67bd8).
  * (Unrelated to the Dexie/IndexedDB schema version in db.ts.)
  */
-export const CURRENT_SAVE_VERSION = 15;
+export const CURRENT_SAVE_VERSION = 16;
 
 /** Written by an older version of the game: it cannot be opened any more. */
 export const isOldSave = ({ version }: { version: number }): boolean => version < CURRENT_SAVE_VERSION;

@@ -334,7 +334,7 @@ describe('shipped texts render without raw placeholders', () => {
       context: gender,
     };
   }
-  /** Params about the place and the material of the group (sim/group/hqEvents.ts, equipmentEvents.ts, sim/economy/merchEvents.ts): only events that ask for one can use them. */
+  /** Params about the place and the material of the group (sim/group/hqEvents.ts, equipmentEvents.ts, sim/economy/merchEvents.ts, accountsEvents.ts): only events that ask for one can use them. */
   function placeParams(e: EventDef): TextParams {
     const asked = e.conditions.flatMap((c) => (c.type === 'hq' ? [c] : []));
     return {
@@ -343,6 +343,8 @@ describe('shipped texts render without raw placeholders', () => {
       ...(e.conditions.some((c) => c.type === 'equipment' && c.missing) && { missing: '$t(equipment.list.flag-drum)', missingCost: 180 }),
       ...(e.conditions.some((c) => c.type === 'merch' && c.canOrder) && { scarfCost: 150, hoodieCost: 180, tshirtCost: 140 }),
       ...(e.conditions.some((c) => c.type === 'merch' && c.min) && { pieces: 30 }),
+      ...(e.conditions.some((c) => c.type === 'accounts' && c.noReceipt) && { noReceipt: 60 }),
+      ...(e.conditions.some((c) => c.type === 'accounts' && c.caught && c.caught !== 'nobody') && { stolen: 120 }),
       ...(e.conditions.some((c) => c.type === 'merch' && c.old) && { oldPieces: 40 }),
       ...(e.conditions.some((c) => c.type === 'fundraiser' && c.partyIn) && { partyDay: '2026-10-08' }),
       ...(asked.some((c) => c.offer) && { newPlace: '$t(hqPlace.a.small)', newRent: 150, newCost: 450 }),

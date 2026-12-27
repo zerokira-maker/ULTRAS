@@ -266,8 +266,10 @@
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
       "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}.",
-      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
-      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. The group has €{treasury} in cash."
+      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
+      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. The group has €{treasury} in cash.",
+      "detailRepaid": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Paid back to the group: €{repaid}. The group has €{treasury} in cash.",
+      "detailMergerRepaid": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. Paid back to the group: €{repaid}. The group has €{treasury} in cash."
     },
     "title": "Inbox",
     "empty": "No messages.",
@@ -764,6 +766,20 @@
       "planned": "A party is already planned.",
       "noMoney": "There isn't enough money in the group's cash.",
       "rentAside": "The leader wants the rent money set aside: this would eat into it."
+    },
+    "accounts": {
+      "notMember": "You are not in the group.",
+      "role": "Whoever leads the group, or the vice, has the accounts checked.",
+      "own": "You keep the cash: somebody else has to check it.",
+      "noTreasurer": "Nobody keeps the cash and no receipt is missing: there is nothing to check.",
+      "checkOpen": "Somebody is already looking at the accounts.",
+      "waiting": "First it has to be decided what to do with whoever was found out.",
+      "tooSoon": "It is too soon after the last check.",
+      "notTreasurer": "You don't keep the group's cash.",
+      "outOfReach": "Take this much and the rent and the bills will give you away at once.",
+      "takenLately": "It is too soon after the last time.",
+      "nothingTaken": "You have nothing to put back.",
+      "noMoney": "You don't have enough money of your own."
     }
   },
   "common": {
@@ -9456,6 +9472,116 @@
           "body": "They hear it right down the avenue. For three minutes it's the best party of the year, then a second patrol arrives and takes everybody's name."
         }
       }
+    },
+    "acc-found": {
+      "title": "€{stolen} missing from the cash",
+      "body": {
+        "v1": "The check is over and the accounts don't add up. €{stolen} is missing: it went out a little at a time, always without a receipt, always from the hands of whoever kept the cash. {thief} looks at the book open on the table and doesn't call it a mistake.",
+        "v2": "\"I would have put it back.\" {thief} says so before you have asked anything. It comes to €{stolen}. Nobody outside this room knows yet: what happens now is up to you."
+      },
+      "choice": {
+        "expel": "{thief} is out of the group",
+        "repay": "All of it back, and no more cash box",
+        "silence": "It stays between the two of you"
+      }
+    },
+    "acc-caught": {
+      "title": "They really did the accounts",
+      "body": {
+        "v1": "The book is on the table, open at the right page. €{stolen} is missing, and you had the cash box. Nobody raises their voice: they are waiting to hear what you say.",
+        "v2": "\"€{stolen}. We went over it three times.\" Everybody is looking at you. Whether you still have a membership card tomorrow depends on how you answer."
+      },
+      "choice": {
+        "payBack": "Put it all back on the table, now",
+        "submit": "Admit it and let the others decide",
+        "deny": "Deny everything"
+      }
+    },
+    "acc-receipts": {
+      "title": "Something doesn't add up",
+      "body": {
+        "v1": "{mate} takes you aside. \"I bought that cloth myself, and the book says something else.\" In the last few months €{noReceipt} has gone out without a receipt. {treasurer} keeps the cash.",
+        "v2": "Two sentences are doing the rounds in the group, always the same: \"ask {treasurer}\" and \"the receipt can't be found\". {mate} has put them together: €{noReceipt} with nothing on paper, in the last few months. It may be a mess. It may."
+      },
+      "choice": {
+        "check": "Have the accounts checked",
+        "talk": "Have a word with {treasurer}, nobody else there",
+        "leave": "Let it go for now"
+      },
+      "outcome": {
+        "check": {
+          "title": "The book, please",
+          "body": "You ask for the book, the envelopes and anything that looks like a receipt. {treasurer} hands it all over without a word. In a few days you'll know something; meanwhile people are already talking."
+        },
+        "talkOk": {
+          "title": "A word, no witnesses",
+          "body": "{treasurer} listens, nods, promises to be tidier. Carelessness or something else, it is now clear that somebody is watching."
+        },
+        "talkBad": {
+          "title": "\"Then you take it\"",
+          "body": "\"Then you take it, the cash box.\" {treasurer} is not pleased, and does nothing to hide it. For a while, at least, the receipts will get more attention."
+        },
+        "leave": {
+          "title": "Some other time",
+          "body": "You tell {mate} you'll think about it. From the look on that face, it's clear that you won't. Without an answer, one rumour becomes two."
+        }
+      }
+    },
+    "acc-rumour": {
+      "title": "Talk about the cash",
+      "body": {
+        "v1": "{mate} lowers the volume. \"I'm not saying anything about anybody. I'm only saying there used to be receipts.\" No names, but one person alone keeps the cash: {treasurer}.",
+        "v2": "They are talking about money, and when you arrive they talk about something else. Then {mate} tells you all the same: {treasurer}'s book has expenses in it that nobody remembers making."
+      },
+      "choice": {
+        "report": "Tell {boss}",
+        "ask": "Ask {treasurer}",
+        "quiet": "It's none of your business"
+      },
+      "outcome": {
+        "report": {
+          "title": "Now {boss} knows too",
+          "body": "{boss} listens without interrupting and at the end only asks who else knows. It isn't an answer. But if the talk goes on, somebody will want to see that cash book."
+        },
+        "askOk": {
+          "title": "A question like any other",
+          "body": "You drop it in while talking about something else. {treasurer} takes a second too long to answer, then laughs. Maybe there was nothing in it. Maybe there will be more care from now on."
+        },
+        "askBad": {
+          "title": "\"Who told you that?\"",
+          "body": "\"Who told you that?\" Not the answer you were after. {treasurer} walks off, and from tonight knows that you ask questions."
+        },
+        "quiet": {
+          "title": "Deaf ears",
+          "body": "You finish your drink and change the subject. {mate} looks at you the way people look at a spectator."
+        }
+      }
+    },
+    "acc-temptation": {
+      "title": "The box in the wardrobe",
+      "body": {
+        "v1": "The group's cash is in a shoebox, in your wardrobe. You've counted it twice tonight, and both times you thought of your own bills. Nobody would notice fifty euros. Maybe.",
+        "v2": "The expenses line in the book is still blank: you are the one who fills it in, and it is read by whoever feels like it, which means hardly anybody. There isn't much in your wallet, and a lot more in the box."
+      },
+      "choice": {
+        "take": "Take €50",
+        "share": "Ask {mate} to sign the book with you",
+        "close": "Close the box"
+      },
+      "outcome": {
+        "take": {
+          "title": "Fifty euros",
+          "body": "In the book you write \"sundries\". It's a short word and the ink dries in no time. The box goes back where it was, lighter than it should be."
+        },
+        "share": {
+          "title": "Two signatures",
+          "body": "{mate} reads every line before signing, and asks you about two of them. You had the receipts for both. From tonight the box weighs a little less, and not because anything is missing."
+        },
+        "close": {
+          "title": "The lid",
+          "body": "You put the lid on, and the box at the back of the wardrobe. You do the accounts all the same, down to the last coin, and they add up."
+        }
+      }
     }
   },
   "newGame": {
@@ -9771,7 +9897,9 @@
       "merchIn": "Merchandise, sales",
       "merchOut": "Merchandise, production",
       "fundraising": "Collections and parties",
-      "party": "Parties, costs"
+      "party": "Parties, costs",
+      "noReceipt": "Expenses without a receipt",
+      "repaid": "Money paid back"
     },
     "lineTitle": "Group line",
     "ideology": "{axis} · intensity {intensity}",
@@ -13160,6 +13288,28 @@
           "v2": "Loud music and a half-empty room: attendance at the {group} party stopped at {guests}. Those who were there swear they had fun all the same."
         }
       }
+    },
+    "accounts": {
+      "expelled": {
+        "title": {
+          "v1": "Money missing from {group}'s cash, one person sent away",
+          "v2": "Money gone in the curva, {group} cleans house"
+        },
+        "body": {
+          "v1": "About €{amount} was missing from the cash of {group}. Whoever kept it is no longer a member. No complaint to the police: in the curva some things are settled without paperwork.",
+          "v2": "The rumour had been going round for weeks, now it's confirmed: €{amount} left the cash of {group} without an explanation. Whoever took it is out of the group."
+        }
+      },
+      "covered": {
+        "title": {
+          "v1": "Money missing at {group}: the leadership knew",
+          "v2": "{group}, the hole in the cash nobody had mentioned"
+        },
+        "body": {
+          "v1": "€{amount} was missing from the cash of {group}, and for months only a few people knew. Now the curva is asking for explanations.",
+          "v2": "A shortfall of €{amount}, discovered and then hushed up. {group} has no comment, but the fans' chats talk of nothing else."
+        }
+      }
     }
   },
   "faction": {
@@ -14723,7 +14873,8 @@
       "seasons": "Seasons",
       "forecast": "Forecast",
       "legal": "Legal fund",
-      "merch": "Merchandise"
+      "merch": "Merchandise",
+      "accounts": "Accounts"
     },
     "thisMonth": "Balance of the month",
     "thisSeason": "Balance of the season",
@@ -15033,5 +15184,101 @@
     "arrivingParts": "On the way: {count}, the first on {date, day}",
     "confirmParty": "Plan the party?",
     "confirmPartyText": "{cost} leaves the cash at once and does not come back. Takings go from {from} to {to}, depending on how many people come."
+  },
+  "accMsg": {
+    "checkStarted": {
+      "title": "The accounts are being checked",
+      "body": {
+        "v1": "{member} has asked for the cash book and every receipt. There will be an answer on {due, day}.",
+        "v2": "Too much talk about the group's money: {member} wants to see the accounts, line by line. Something will be known on {due, day}."
+      }
+    },
+    "checkResult": {
+      "title": "The accounts have been done",
+      "body": {
+        "v1": "Every expense has its slip, every slip its expense. The accounts add up, and those who had talked too much are now looking elsewhere.",
+        "v2": "A tidy book, an envelope full of receipts, no surprises. The money that should be there is there."
+      },
+      "bodyUnclear": {
+        "v1": "There are no receipts for €{noReceipt} that went out in the last few months. A mess or something else, the papers don't say, and nobody saw anything. For now it ends here.",
+        "v2": "The book is a disaster: €{noReceipt} with nothing on paper. An absent mind may be enough to explain it, and may not. These sheets won't give up any more than that."
+      }
+    },
+    "settled": {
+      "title": "The group's money",
+      "body": {
+        "v1": "{member} took €{amount} from the group's cash, a little at a time. As of tonight, no longer one of us. The money won't come back.",
+        "v2": "A membership card torn in two and €{amount} nobody will see again. {member} leaves the group without a goodbye."
+      },
+      "bodyRepay": {
+        "v1": "{member} owes the cash €{amount}. €{now} is already on the table, the other €{left} will come in instalments. Still in the group, but no longer anywhere near other people's money.",
+        "v2": "No slammed doors. {member} is done with the cash box and pays back €{amount}: €{now} at once, €{left} a little every month. Still in the group, and for a while at the back of the room."
+      },
+      "bodyKept": {
+        "v1": "Two of you know. {member} stays put, and the €{amount} stays a hole in the book. If this story ever comes out, your name comes out with it.",
+        "v2": "You close the book and put it back where it was. Nobody mentions the €{amount} {member} took again. In a group, though, silences get noticed almost as much as words."
+      },
+      "bodyOwn": "You took €{amount} from the cash, and they want your membership card back. Nobody walks you to the door. Tomorrow the curva will already know.",
+      "bodyOwnRepay": "You stay in the group, but not in charge of the cash. Of the €{amount} you took, you gave back €{now} at once; the other €{left} in instalments, on the first of every month.",
+      "bodyOwnKept": "{leader} closes the book. \"The accounts add up\", the others are told. You, later, are reminded that a favour like this isn't forgotten. About the €{amount}, for now, nobody knows a thing.",
+      "bodyPaid": "€{amount} on the table, counted in front of everybody. The account is settled, the trust isn't: you don't keep the cash any more.",
+      "bodyDoubt": "You denied it, and it wasn't enough to throw you out: no expulsion. The €{amount} is still missing, and you are done with the cash box."
+    },
+    "repaid": {
+      "title": "A debt with the cash box",
+      "body": {
+        "v1": "{member} has brought the last instalment. The account with the cash box is closed; the one with the others, who knows.",
+        "v2": "Last envelope, last banknotes. {member} no longer owes the group anything."
+      },
+      "bodyGone": "No trace of {member}: phone off, no instalment. The cash is still €{left} short, and by now nobody will bring it.",
+      "bodyOwn": "Last instalment paid. You no longer owe the group anything, and some of them have started saying hello again."
+    },
+    "leaked": {
+      "title": "Everybody knows by now",
+      "body": {
+        "v1": "{member} had taken €{amount} from the cash, and {by} knew. It all came out in one evening. Now the group wants to know what else hasn't been said.",
+        "v2": "One sentence too many, and months of silence were for nothing: €{amount} taken by {member}, with {by} in the know. Whoever took it won't touch the cash box again; the anger stays."
+      },
+      "bodyMine": {
+        "v1": "{member}'s €{amount} is no longer a secret, and neither is the fact that you knew. Nobody shouts at the meeting. It's worse.",
+        "v2": "\"You knew.\" Three of them tell you, one after the other. {member} had taken €{amount} and you had closed the book. Now the others are opening it again."
+      },
+      "bodyOwn": "Word is out about the €{amount}. {by} had covered your back, and now has another one to watch. You are done with the cash box."
+    }
+  },
+  "accountsUi": {
+    "title": "The accounts",
+    "hint": "An expense without a receipt can be a mess or something else. The books say how much, not why.",
+    "treasurer": "{name} keeps the cash.",
+    "noTreasurer": "Nobody keeps the cash: whoever is around looks after it.",
+    "ownTreasurer": "You keep the cash.",
+    "receipts": "Without a receipt in the last {months} months: {amount} out of {spent} spent.",
+    "voices": {
+      "none": "Talk among the members: none.",
+      "some": "Talk among the members: some.",
+      "many": "Talk among the members: a lot."
+    },
+    "last": {
+      "none": "No check so far.",
+      "nothing": "Last check: {date, day}. Without a receipt: {amount}. No evidence of anything else.",
+      "found": "Last check: {date, day}. Money was missing, and it came out who had taken it.",
+      "kept": "Last check: {date, day}. Money was missing, and only two of you know who had taken it."
+    },
+    "repaying": "{name} still owes the cash {amount}.",
+    "check": "Check of the accounts",
+    "checkDo": "Check",
+    "checkHint": "A check costs a little cohesion, and whoever keeps the cash will not like it. If something is missing it may come out, or it may not.",
+    "checkOpen": "The accounts are being checked: the answer comes on {date, day}.",
+    "notMine": "Whoever leads the group, or the vice, has the accounts checked.",
+    "ownTitle": "The cash in your hands",
+    "ownHint": "What you take ends up among the expenses without a receipt. Each time there is a little more talk, and a check can find you out: you risk the cash box, your respect and your membership.",
+    "taken": "You have taken from the cash: {amount}.",
+    "takenNone": "You haven't taken anything.",
+    "take": "Take {amount} from the cash",
+    "takeDo": "Take",
+    "rests": "Not before {date, day}.",
+    "return": "Put {amount} back in the cash",
+    "returnDo": "Put back",
+    "returnHint": "You pay it out of your own pocket, all at once, and only while nobody is checking. The talk remains."
   }
 }

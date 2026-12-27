@@ -14,6 +14,7 @@ import { CAMPAIGN_TARGETS, REQUEST_KINDS } from '@/data/schemas/clubBalance';
 import { ITEM_STORAGES } from '@/data/schemas/itemsBalance';
 import { ROLE } from '@/data/schemas/content';
 import { EQUIPMENT } from '@/data/schemas/equipmentBalance';
+import { VOICE_LEVELS } from '@/data/schemas/accountsBalance';
 import { MERCH } from '@/data/schemas/merchBalance';
 import { COMMON_KINDS } from '@/data/schemas/curvaBalance';
 import { RIVALRY_EVENT_KINDS } from '@/data/schemas/rivalsBalance';
@@ -23,6 +24,8 @@ import { CURVA_ERRORS } from '@/sim/curva/common';
 import { CURVA_EPISODES, FALL_CAUSES, PHASE_KINDS, RISE_CAUSES } from '@/sim/curva/types';
 import { CASH_KINDS } from '@/sim/economy/ledger';
 import { FUNDRAISING_ERRORS, fundraisingErrorKey } from '@/sim/economy/fundraising';
+import { ACCOUNTS_ERRORS, accountsErrorKey } from '@/sim/economy/accounts';
+import { ACCOUNTS_MESSAGES, ACCOUNTS_NEWS } from '@/sim/economy/accountsMessages';
 import { MERCH_ERRORS, merchErrorKey } from '@/sim/economy/merch';
 import { MERCH_MESSAGES, MERCH_NEWS } from '@/sim/economy/merchMessages';
 import { EQUIPMENT_ERRORS, unitsOf } from '@/sim/group/equipment';
@@ -122,6 +125,12 @@ function m5Keys(): string[] {
   for (const k of EQUIPMENT_MESSAGES) titleBody(`equipMsg.${k}`);
   for (const k of EQUIPMENT) keys.push(`equipUi.what.${k}`);
   for (let n = 1; n < 2 ** EQUIPMENT.length; n++) keys.push(equipmentNamesKey(unitsOf((type) => (n >> EQUIPMENT.indexOf(type)) & 1)));
+  // The accounts and who keeps them (sim/economy/accounts*.ts).
+  for (const k of ACCOUNTS_ERRORS) keys.push(accountsErrorKey(k));
+  for (const [k, bodies] of Object.entries(ACCOUNTS_MESSAGES)) keys.push(`accMsg.${k}.title`, ...bodies.map((b) => `accMsg.${k}.${b}`));
+  for (const k of ACCOUNTS_NEWS) titleBody(`news.accounts.${k}`);
+  for (const k of VOICE_LEVELS) keys.push(`accountsUi.voices.${k}`);
+  for (const k of ['Repaid', 'MergerRepaid']) keys.push(`inbox.monthlyReport.detail${k}`);
   // Merchandise, collections and parties (sim/economy/merch*.ts, fundraising*.ts).
   for (const k of MERCH_ERRORS) keys.push(merchErrorKey(k));
   for (const k of FUNDRAISING_ERRORS) keys.push(fundraisingErrorKey(k));

@@ -25,6 +25,7 @@ import { applyCurvaEffect } from '@/sim/curva/eventEffects';
 import { answerMerge } from '@/sim/curva/lifecycle';
 import { answerCommonVote } from '@/sim/curva/table';
 import { openClash } from '@/sim/clashes/open';
+import { applyAccountsEffect } from '@/sim/economy/accountsEvents';
 import { applyMerchEffect } from '@/sim/economy/merchEvents';
 import { buyMissing } from '@/sim/group/equipmentEvents';
 import { takeOffer } from '@/sim/group/hqEvents';
@@ -296,6 +297,11 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'buyEquipment': {
       const group = affiliatedGroup(world);
       if (group) buyMissing(ctx, group, e.collected);
+      return;
+    }
+    case 'accounts': {
+      const group = affiliatedGroup(world);
+      if (group) applyAccountsEffect(ctx, group, e);
       return;
     }
     case 'orderMerch':

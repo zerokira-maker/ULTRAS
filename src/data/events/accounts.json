@@ -1,0 +1,437 @@
+{
+  "events": [
+    {
+      "id": "acc-found",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "accounts",
+          "caught": "other"
+        }
+      ],
+      "actors": {
+        "thief": {
+          "pick": "groupMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "expel",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "expel"
+            }
+          ]
+        },
+        {
+          "id": "repay",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "repay"
+            }
+          ]
+        },
+        {
+          "id": "silence",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "silence"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silence",
+      "expiresInDays": 7
+    },
+    {
+      "id": "acc-caught",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "conditions": [
+        {
+          "type": "accounts",
+          "caught": "protagonist"
+        }
+      ],
+      "choices": [
+        {
+          "id": "payBack",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "accounts",
+              "payable": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "payBack"
+            }
+          ]
+        },
+        {
+          "id": "submit",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "submit"
+            }
+          ]
+        },
+        {
+          "id": "deny",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "deny"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "submit",
+      "expiresInDays": 5
+    },
+    {
+      "id": "acc-receipts",
+      "phase": "morning",
+      "weight": 16,
+      "repeatable": true,
+      "cooldownDays": 75,
+      "expiresInDays": 5,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "accounts",
+          "voices": 20,
+          "noReceipt": 20,
+          "checkable": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        },
+        "treasurer": {
+          "pick": "groupMember",
+          "roles": [
+            "treasurer"
+          ]
+        }
+      },
+      "choices": [
+        {
+          "id": "check",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "accounts",
+              "checkable": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "check"
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.acc-receipts.outcome.check"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "warn"
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "treasurer",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.acc-receipts.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "treasurer",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.acc-receipts.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "voices",
+              "amount": 5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.acc-receipts.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "acc-rumour",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 150,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "type": "accounts",
+          "voices": 20,
+          "checkable": false,
+          "own": false,
+          "checking": false
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "treasurer": {
+          "pick": "groupMember",
+          "roles": [
+            "treasurer"
+          ]
+        },
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "report",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "voices",
+              "amount": 15
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "treasurer",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.acc-rumour.outcome.report"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "discretion"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "accounts",
+                  "op": "warn"
+                },
+                {
+                  "type": "relation",
+                  "actor": "treasurer",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.acc-rumour.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "treasurer",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.acc-rumour.outcome.askBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.acc-rumour.outcome.quiet"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "acc-temptation",
+      "phase": "evening",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "conditions": [
+        {
+          "type": "accounts",
+          "takeable": 50,
+          "taken": false
+        },
+        {
+          "type": "stat",
+          "key": "personalMoney",
+          "max": 250
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 3
+        }
+      },
+      "choices": [
+        {
+          "id": "take",
+          "riskHint": "high",
+          "requires": [
+            {
+              "type": "accounts",
+              "takeable": 50
+            }
+          ],
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "take",
+              "amount": 50
+            },
+            {
+              "type": "message",
+              "key": "event.acc-temptation.outcome.take"
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "accounts",
+              "op": "voices",
+              "amount": -8
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 1
+            },
+            {
+              "type": "message",
+              "key": "event.acc-temptation.outcome.share"
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "moneyManagement",
+              "amount": 1
+            },
+            {
+              "type": "message",
+              "key": "event.acc-temptation.outcome.close"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "close"
+    }
+  ]
+}

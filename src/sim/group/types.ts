@@ -9,7 +9,7 @@
  * Create groups ONLY with createGroup() (sim/group/create.ts): it fills every field.
  * M5: inventory (sim/group/inventory.ts), historic banner (pezza) and captured banners.
  * M8: headquarters (sim/group/hq.ts), wear of the equipment (sim/group/equipmentMoves.ts), merchandise, collections
- * and parties (sim/economy/merch.ts, fundraising.ts). Still to come (later phases): sections.
+ * and parties (sim/economy/merch.ts, fundraising.ts), the accounts (sim/economy/accounts.ts). Still to come (later phases): sections.
  */
 import type { LedgerMonth, LedgerSeason } from '@/sim/economy/ledger';
 import type { GameDate } from '@/core/date';
@@ -77,6 +77,38 @@ export interface MerchState {
   appetite: Record<Merch, number>;
   /** Sorted by date. */
   orders: MerchOrder[];
+}
+
+/** Money of the cash box in somebody's pocket. */
+export interface Shortfall {
+  memberId: ID;
+  name: string;
+  amount: number;
+  /** Day of the last time. */
+  lastOn: GameDate;
+}
+
+/** kept: found out, and only who decided knows. A leader who covers somebody without telling the protagonist leaves 'nothing'. */
+export type CheckOutcome = 'nothing' | 'found' | 'kept';
+
+/** The cash box and who keeps it. Change them only through sim/economy/accountsMoves.ts. */
+export interface Accounts {
+  /** What the members have noticed, 0-100. */
+  voices: number;
+  /** Not found out yet: nobody in the game knows, the screens never show it. */
+  taken: Shortfall[];
+  /** Knows he is watched. */
+  scared: { memberId: ID; until: GameDate } | null;
+  /** The check going on. */
+  check: { byId: ID; dueOn: GameDate } | null;
+  lastCheck: { on: GameDate; byId: ID; noReceipt: number; outcome: CheckOutcome } | null;
+  /** Found out, the answer is still to come. */
+  caught: Shortfall | null;
+  repaying: { memberId: ID; name: string; left: number; rate: number; since: GameDate }[];
+  /** Found out and kept quiet by `byId`: one for each thief. */
+  covered: (Shortfall & { byId: ID; since: GameDate })[];
+  /** Cannot be the treasurer any more, not even if they leave and come back. */
+  barred: ID[];
 }
 
 /** Collections and parties. Change them only through sim/economy/fundraisingMoves.ts. */
@@ -187,6 +219,7 @@ export interface Group {
   equipmentToldOn: GameDate | null;
   merch: MerchState;
   fundraising: Fundraising;
+  accounts: Accounts;
   historicBanner: HistoricBanner;
   capturedBanners: CapturedBanner[];
 }

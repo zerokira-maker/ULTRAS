@@ -12,6 +12,7 @@ import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { isMatchday } from '@/core/agenda';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { isEveningKickoff } from '@/sim/football/fixtures';
+import { accountsCondition } from '@/sim/economy/accountsEvents';
 import { fundraiserCondition, merchCondition } from '@/sim/economy/merchEvents';
 import { equipmentCondition } from '@/sim/group/equipmentEvents';
 import { hqCondition } from '@/sim/group/hqEvents';
@@ -157,6 +158,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return equipmentCondition(ctx, affiliatedGroup(world), c);
     case 'merch':
       return merchCondition(ctx, affiliatedGroup(world), c);
+    case 'accounts':
+      return accountsCondition(ctx, affiliatedGroup(world), c);
     case 'fundraiser':
       return fundraiserCondition(world, affiliatedGroup(world), c);
     case 'clubRelation':

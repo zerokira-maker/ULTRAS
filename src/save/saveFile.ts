@@ -35,6 +35,7 @@ const envelopeSchema = z.object({
 
 const uint32 = z.number().int().min(0).max(0xffffffff);
 const ledgerLines = z.record(z.string(), z.number());
+const shortfall = z.looseObject({ memberId: z.string(), name: z.string(), amount: z.number().min(0), lastOn: gameDateSchema });
 const merchPieces = z.record(z.enum(MERCH), z.number().min(0));
 
 /**
@@ -99,6 +100,18 @@ const worldCoreSchema = z
           partyOn: gameDateSchema.nullable(),
           partyFlop: z.boolean(),
           party: z.looseObject({ date: gameDateSchema, boost: z.number() }).nullable(),
+        }),
+        // v16 (M8): the accounts and what is missing.
+        accounts: z.looseObject({
+          voices: z.number().min(0).max(100),
+          taken: z.array(shortfall),
+          scared: z.looseObject({ memberId: z.string(), until: gameDateSchema }).nullable(),
+          check: z.looseObject({ byId: z.string(), dueOn: gameDateSchema }).nullable(),
+          lastCheck: z.looseObject({ on: gameDateSchema, byId: z.string(), noReceipt: z.number(), outcome: z.enum(['nothing', 'found', 'kept']) }).nullable(),
+          caught: shortfall.nullable(),
+          repaying: z.array(z.looseObject({ memberId: z.string(), name: z.string(), left: z.number(), rate: z.number(), since: gameDateSchema })),
+          covered: z.array(shortfall.extend({ byId: z.string(), since: gameDateSchema })),
+          barred: z.array(z.string()),
         }),
       }),
     ),

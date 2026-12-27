@@ -20,6 +20,7 @@ import { CLASH_PLACES, type ClashPlace } from './clashesBalance';
 import { CAMPAIGN_TARGETS, REQUEST_KINDS, type CampaignTarget, type RequestKind } from './clubBalance';
 import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
 import { EQUIPMENT, type Equipment } from './equipmentBalance';
+import { ACCOUNTS_OPS, type AccountsOp } from './accountsBalance';
 import { MERCH, type Merch } from './merchBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
@@ -255,6 +256,30 @@ export type Condition =
    */
   | { type: 'fundraiser'; collectionWithin?: number; partyWithin?: number; flop?: boolean; partyIn?: number }
   /**
+   * M8: the accounts of the protagonist's group (sim/economy/accounts.ts), every field given must hold.
+   *   voices      0-100, at least that much talk among the members
+   *   noReceipt   euro without a receipt in the last months, at least: texts can use {noReceipt}
+   *   checkable   the protagonist can have them checked now
+   *   checking    somebody is looking at them now
+   *   own         he keeps the cash box himself
+   *   taken       he has taken something, and nobody knows
+   *   takeable    and he could take that many euro now
+   *   caught      who has just been found out: texts can use {stolen}, unless 'nobody'
+   *   payable     the protagonist has what is missing in his pocket
+   */
+  | {
+      type: 'accounts';
+      voices?: number;
+      noReceipt?: number;
+      checkable?: boolean;
+      checking?: boolean;
+      own?: boolean;
+      taken?: boolean;
+      takeable?: number;
+      caught?: 'nobody' | 'protagonist' | 'other';
+      payable?: boolean;
+    }
+  /**
    * M8: the weather (sim/weather). A text that says what the weather is like needs it.
    *   match  today's match, where and when it is played, before and after it
    *   next   next match (today's before kick-off) as forecast today; false while there is no forecast
@@ -387,6 +412,18 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       flop: z.boolean().optional(),
       partyIn: z.number().int().min(0).optional(),
     }),
+    z.object({
+      type: z.literal('accounts'),
+      voices: z.number().min(0).max(100).optional(),
+      noReceipt: z.number().min(1).optional(),
+      checkable: z.boolean().optional(),
+      checking: z.boolean().optional(),
+      own: z.boolean().optional(),
+      taken: z.boolean().optional(),
+      takeable: z.number().positive().optional(),
+      caught: z.enum(['nobody', 'protagonist', 'other']).optional(),
+      payable: z.boolean().optional(),
+    }),
     z.object({ type: z.literal('equipment'), missing: z.boolean().optional(), payable: z.boolean().optional(), brought: z.enum(EQUIPMENT).optional() }),
     z.object({
       type: z.literal('weather'),
@@ -500,6 +537,14 @@ export type Effect =
   | { type: 'merchAppetite'; item?: Merch; delta: number }
   /** M8: share of the group that comes, or does not come, to the party being prepared. Nothing without one. */
   | { type: 'partyTurnout'; delta: number }
+  /**
+   * M8: the accounts of the protagonist's group (sim/economy/accountsEvents.ts), if it can still be done.
+   *   check / warn / voices        has them checked / the treasurer knows he is watched / `amount` of talk
+   *   take                         the protagonist takes `amount` euro from the cash box
+   *   expel / repay / silence      the leader, about who was found out
+   *   payBack / submit / deny      the protagonist who was found out
+   */
+  | { type: 'accounts'; op: AccountsOp; amount?: number }
   /** M7: relation of the followed club with the protagonist's group. */
   | { type: 'clubRelation'; delta: number }
   /** M7: pressure of the campaign of the protagonist's group. Nothing without one. */
@@ -669,6 +714,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     }),
     z.object({ type: z.literal('merchAppetite'), item: z.enum(MERCH).optional(), delta: z.number().min(-1).max(1) }),
     z.object({ type: z.literal('partyTurnout'), delta: z.number().min(-1).max(1) }),
+    z.object({ type: z.literal('accounts'), op: z.enum(ACCOUNTS_OPS), amount: z.number().optional() }),
     z.object({ type: z.literal('clubRelation'), delta: z.number() }),
     z.object({ type: z.literal('clubPressure'), delta: z.number() }),
     z.object({ type: z.literal('clubAgreement'), op: z.enum(['grant', 'withdraw']), kind: z.enum(REQUEST_KINDS).optional() }),

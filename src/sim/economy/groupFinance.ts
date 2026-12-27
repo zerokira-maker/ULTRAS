@@ -13,6 +13,7 @@ import type { GameData } from '@/data/loader';
 import { round1 } from '@/sim/football/math';
 import { activeGroups } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
+import { receiptless } from './accounts';
 import { moveCash, moveLegalFund } from './ledger';
 
 export interface FinanceBreakdown {
@@ -72,7 +73,9 @@ export function applyGroupFinance(world: World, data: GameData, month: number): 
     moveCash(world, data, group, 'bar', b.bar);
     moveCash(world, data, group, 'cards', b.cards);
     payRent(world, data, group, b.rent);
-    moveCash(world, data, group, 'material', -b.material);
+    const lost = receiptless(world, data, group, b.material);
+    moveCash(world, data, group, 'material', -(b.material - lost));
+    moveCash(world, data, group, 'noReceipt', -lost);
     moveLegalFund(world, data, group, 'dues', b.legalFund);
     out[group.id] = b;
   }

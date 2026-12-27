@@ -99,6 +99,14 @@ export const LOT_SALTS = {
   weather: { rain: 'weather.rain', temp: 'weather.temp', wind: 'weather.wind', forecast: 'weather.forecast' },
   hq: { review: 'hq.review', proposal: 'hq.proposal' },
   stall: { sale: 'stall.sale', collection: 'stall.collection', plan: 'stall.plan', party: 'stall.party' },
+  accounts: {
+    theft: 'cashbox.theft',
+    amount: 'cashbox.amount',
+    check: 'cashbox.check',
+    board: 'cashbox.board',
+    quit: 'cashbox.quit',
+    leak: 'cashbox.leak',
+  },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
 } as const;
 

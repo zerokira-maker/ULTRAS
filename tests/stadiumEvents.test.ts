@@ -270,6 +270,8 @@ describe('the morning and the evening agree on who is at the match', () => {
       while (answerPending(engine)) void 0;
       const p = getProtagonist(world);
       p.personalMoney = Math.max(p.personalMoney, 300);
+      // A clash can cost him years: what a DASPO does is in the test above.
+      if (goes) p.status.daspo = null;
       p.career.seasonTicketSeason = goes ? world.season : null;
       for (const a of world.agenda) if (a.kind === 'match' && a.refId && (goes ? a.date > today : true)) p.career.matchPlan[a.refId] = goes;
       const [match, expected] = [todaysMatch(world, data), goesToday(world, data)];

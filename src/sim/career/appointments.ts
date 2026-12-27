@@ -33,10 +33,11 @@ function outranks(data: GameData, roles: string[], roleId: string): boolean {
   });
 }
 
-/** Role requirements (anyRole, minRespect, minDaysInGroup), not held or outranked. Active members only. */
+/** Role requirements (anyRole, minRespect, minDaysInGroup), not held or outranked, no cash box for who stole from it. Active members only. */
 export function isEligible(world: World, data: GameData, memberId: string, roleId: string): boolean {
   const m = world.members[memberId];
   if (!m || m.groupId === null || m.historic) return false;
+  if (roleId === ROLE.treasurer && world.groups[m.groupId]?.accounts.barred.includes(memberId)) return false;
   const def = roleDef(data, roleId);
   if (outranks(data, m.roles, roleId) || holdsOrImplies(data, m, roleId)) return false;
   if (def.requires.anyRole.length > 0 && !def.requires.anyRole.some((r) => holdsOrImplies(data, m, r)))

@@ -266,8 +266,10 @@
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
       "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
-      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
-      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €."
+      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
+      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €.",
+      "detailRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €.",
+      "detailMergerRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
     "empty": "Nessun messaggio.",
@@ -764,6 +766,20 @@
       "planned": "Una festa è già in programma.",
       "noMoney": "In cassa non ci sono abbastanza soldi.",
       "rentAside": "Il capo vuole che i soldi dell'affitto restino da parte: questa spesa li toccherebbe."
+    },
+    "accounts": {
+      "notMember": "Non fai parte del gruppo.",
+      "role": "I conti li fa controllare chi guida il gruppo o il suo vice.",
+      "own": "La cassa la tieni tu: a controllarla dev'essere qualcun altro.",
+      "noTreasurer": "Nessuno tiene la cassa e non manca nessuna ricevuta: non c'è niente da controllare.",
+      "checkOpen": "I conti li sta già guardando qualcuno.",
+      "waiting": "Prima va deciso che cosa fare con chi è stato scoperto.",
+      "tooSoon": "L'ultimo controllo è troppo recente.",
+      "notTreasurer": "La cassa del gruppo non la tieni tu.",
+      "outOfReach": "Se ne prendi così tanti, l'affitto e le spese ti scoprono subito.",
+      "takenLately": "È passato troppo poco tempo dall'ultima volta.",
+      "nothingTaken": "Non hai niente da rimettere a posto.",
+      "noMoney": "Non hai abbastanza soldi tuoi."
     }
   },
   "common": {
@@ -9456,6 +9472,116 @@
           "body": "Lo sentono fino in fondo al viale. Per tre minuti è la festa più bella dell'anno, poi arriva una seconda pattuglia e i nomi li prendono tutti."
         }
       }
+    },
+    "acc-found": {
+      "title": "Mancano {stolen} € dalla cassa",
+      "body": {
+        "v1": "Il controllo è finito e i conti no. Mancano {stolen} €, usciti un po' alla volta, sempre senza una ricevuta, sempre dalle mani di chi teneva la cassa. {thief} guarda il quaderno aperto sul tavolo e non dice che è un errore.",
+        "v2": "«Li avrei rimessi.» {thief} lo dice prima ancora che tu chieda qualcosa. Il conto è di {stolen} €. Fuori da questa stanza non lo sa ancora nessuno: che cosa succede adesso lo decidi tu."
+      },
+      "choice": {
+        "expel": "{thief} esce dal gruppo",
+        "repay": "Restituisce tutto, e con la cassa ha chiuso",
+        "silence": "Resta tra voi due"
+      }
+    },
+    "acc-caught": {
+      "title": "I conti li hanno fatti davvero",
+      "body": {
+        "v1": "Il quaderno è sul tavolo, aperto alla pagina giusta. Mancano {stolen} €, e la cassa ce l'avevi tu. Nessuno alza la voce: aspettano di sentire che cosa dici.",
+        "v2": "«{stolen} €. Il conto l'abbiamo rifatto tre volte.» Ti guardano tutti. Da come rispondi dipende se domani hai ancora una tessera in tasca."
+      },
+      "choice": {
+        "payBack": "Rimetti tutto sul tavolo, adesso",
+        "submit": "Ammetti e lascia decidere agli altri",
+        "deny": "Neghi tutto"
+      }
+    },
+    "acc-receipts": {
+      "title": "Qualcosa non torna",
+      "body": {
+        "v1": "{mate} ti prende da parte. «La stoffa l'ho comprata io, e sul quaderno c'è un'altra cifra.» Negli ultimi mesi sono usciti {noReceipt} € senza ricevuta. La cassa la tiene {treasurer}.",
+        "v2": "Nel gruppo girano due frasi, sempre le stesse: «chiedi a {treasurer}» e «la ricevuta non si trova». {mate} le ha messe in fila: {noReceipt} € senza una carta, negli ultimi mesi. Può essere disordine. Può."
+      },
+      "choice": {
+        "check": "Fai controllare i conti",
+        "talk": "Parlane con {treasurer}, senza altri",
+        "leave": "Per ora lasci stare"
+      },
+      "outcome": {
+        "check": {
+          "title": "Il quaderno, per favore",
+          "body": "Chiedi il quaderno, le buste e tutto quello che somiglia a una ricevuta. {treasurer} consegna ogni cosa senza commentare. Tra qualche giorno saprai qualcosa; intanto se ne parla già."
+        },
+        "talkOk": {
+          "title": "Una parola, senza testimoni",
+          "body": "{treasurer} ascolta, annuisce, promette più ordine. Che fosse distrazione o altro, adesso sa che qualcuno guarda."
+        },
+        "talkBad": {
+          "title": "«Allora prenditela tu»",
+          "body": "«Allora prenditela tu, la cassa.» {treasurer} non ha gradito, e non fa niente per nasconderlo. Per un po', almeno, alle ricevute si starà più attenti."
+        },
+        "leave": {
+          "title": "Un'altra volta",
+          "body": "Dici a {mate} che ci penserai. Dalla faccia che fa, sa già che non ci penserai. Le voci, senza una risposta, diventano due."
+        }
+      }
+    },
+    "acc-rumour": {
+      "title": "Voci sulla cassa",
+      "body": {
+        "v1": "{mate} abbassa la voce. «Non dico niente di nessuno. Dico solo che una volta le ricevute c'erano.» Non fa nomi, ma la cassa la tiene una persona sola: {treasurer}.",
+        "v2": "Si parla di soldi, e quando arrivi tu si parla d'altro. Poi {mate} te lo dice lo stesso: sul quaderno di {treasurer} ci sono spese che nessuno ricorda di aver fatto."
+      },
+      "choice": {
+        "report": "Riferiscilo a {boss}",
+        "ask": "Chiedi a {treasurer}",
+        "quiet": "Non è affar tuo"
+      },
+      "outcome": {
+        "report": {
+          "title": "Adesso lo sa anche {boss}",
+          "body": "{boss} ascolta senza interrompere e alla fine chiede solo chi altro lo sa. Non è una risposta. Ma se se ne parla ancora, quel quaderno qualcuno vorrà vederlo."
+        },
+        "askOk": {
+          "title": "Una domanda come un'altra",
+          "body": "La butti lì, parlando d'altro. {treasurer} ci mette un secondo di troppo a rispondere, poi ride. Forse non c'era niente. Forse adesso ci sarà più attenzione."
+        },
+        "askBad": {
+          "title": "«Chi te l'ha detto?»",
+          "body": "«Chi te l'ha detto?» Non era questa la risposta che cercavi. {treasurer} se ne va, e da stasera sa che fai domande."
+        },
+        "quiet": {
+          "title": "Orecchie chiuse",
+          "body": "Finisci di bere e cambi discorso. {mate} ti guarda come si guarda uno spettatore."
+        }
+      }
+    },
+    "acc-temptation": {
+      "title": "La scatola nell'armadio",
+      "body": {
+        "v1": "La cassa del gruppo sta in una scatola di scarpe, nel tuo armadio. Stasera l'hai contata due volte, e tutte e due le volte hai pensato alle tue bollette. Cinquanta euro non li noterebbe nessuno. Forse.",
+        "v2": "Sul quaderno la riga delle spese è ancora vuota: la scrivi tu, e la rilegge chi ne ha voglia, cioè quasi nessuno. Nel portafoglio hai poco, nella scatola molto di più."
+      },
+      "choice": {
+        "take": "Prendi 50 €",
+        "share": "Chiedi a {mate} di firmare il quaderno con te",
+        "close": "Chiudi la scatola"
+      },
+      "outcome": {
+        "take": {
+          "title": "Cinquanta euro",
+          "body": "Sul quaderno scrivi «varie». È una parola corta e ci mette un attimo ad asciugarsi. La scatola torna al suo posto, più leggera di quanto dovrebbe."
+        },
+        "share": {
+          "title": "Due firme",
+          "body": "{mate} legge ogni riga prima di firmare, e ti chiede di due. Avevi le ricevute di tutte e due. Da stasera la scatola pesa un po' meno, e non perché manchi qualcosa."
+        },
+        "close": {
+          "title": "Coperchio",
+          "body": "Rimetti il coperchio e la scatola in fondo all'armadio. I conti li fai lo stesso, fino all'ultima moneta, e tornano."
+        }
+      }
     }
   },
   "newGame": {
@@ -9771,7 +9897,9 @@
       "merchIn": "Merchandising, vendite",
       "merchOut": "Merchandising, produzione",
       "fundraising": "Raccolte e feste",
-      "party": "Feste, spese"
+      "party": "Feste, spese",
+      "noReceipt": "Spese senza ricevuta",
+      "repaid": "Soldi restituiti"
     },
     "lineTitle": "Linea del gruppo",
     "ideology": "{axis} · intensità {intensity}",
@@ -13160,6 +13288,28 @@
           "v2": "Musica alta e sala mezza vuota: alla festa del gruppo {group} le presenze si sono fermate a {guests}. Chi c'era assicura che ci si è divertiti lo stesso."
         }
       }
+    },
+    "accounts": {
+      "expelled": {
+        "title": {
+          "v1": "Ammanco nella cassa del gruppo {group}, una persona allontanata",
+          "v2": "Soldi spariti in curva, il gruppo {group} fa pulizia"
+        },
+        "body": {
+          "v1": "Circa {amount} € mancavano dalla cassa del gruppo {group}. Chi la teneva non ne fa più parte. Nessuna denuncia: in curva certe cose si regolano senza carte.",
+          "v2": "La voce girava da settimane, ora è confermata: dalla cassa del gruppo {group} sono usciti {amount} € senza spiegazioni. Chi li ha presi non è più nel gruppo."
+        }
+      },
+      "covered": {
+        "title": {
+          "v1": "Ammanco nel gruppo {group}: chi guidava sapeva",
+          "v2": "Gruppo {group}, il buco in cassa che nessuno aveva raccontato"
+        },
+        "body": {
+          "v1": "Mancavano {amount} € dalla cassa del gruppo {group}, e per mesi la cosa era rimasta tra pochi. Ora in curva si chiedono spiegazioni.",
+          "v2": "Un ammanco di {amount} €, scoperto e poi taciuto. Il gruppo {group} non commenta, ma nei messaggi tra tifosi non si parla d'altro."
+        }
+      }
     }
   },
   "faction": {
@@ -14723,7 +14873,8 @@
       "seasons": "Stagioni",
       "forecast": "Previsione",
       "legal": "Cassa legale",
-      "merch": "Merchandising"
+      "merch": "Merchandising",
+      "accounts": "Conti"
     },
     "thisMonth": "Saldo del mese",
     "thisSeason": "Saldo della stagione",
@@ -15033,5 +15184,101 @@
     "arrivingParts": "In arrivo: {count}, i primi {date, il_day}",
     "confirmParty": "Organizzare la festa?",
     "confirmPartyText": "{cost} escono subito dalla cassa e non tornano indietro. Se ne incassano da {from} a {to}, secondo quanta gente viene."
+  },
+  "accMsg": {
+    "checkStarted": {
+      "title": "Si controllano i conti",
+      "body": {
+        "v1": "{member} ha chiesto il quaderno della cassa e tutte le ricevute. Una risposta arriverà {due, il_day}.",
+        "v2": "Troppe voci sui soldi del gruppo: {member} vuole vedere i conti, riga per riga. Si saprà qualcosa {due, il_day}."
+      }
+    },
+    "checkResult": {
+      "title": "I conti sono stati fatti",
+      "body": {
+        "v1": "Ogni uscita ha la sua carta, ogni carta la sua uscita. I conti tornano, e chi aveva parlato troppo adesso guarda altrove.",
+        "v2": "Un quaderno in ordine, una busta di ricevute, nessuna sorpresa. I soldi che devono esserci, ci sono."
+      },
+      "bodyUnclear": {
+        "v1": "Mancano le ricevute di {noReceipt} €, usciti negli ultimi mesi. Disordine o altro, dalle carte non si capisce, e nessuno ha visto niente. Per ora finisce qui.",
+        "v2": "Il quaderno è un disastro: {noReceipt} € senza una carta. Può bastare una testa distratta, e può non bastare. Di più, da questi fogli, non si tira fuori."
+      }
+    },
+    "settled": {
+      "title": "I soldi della cassa",
+      "body": {
+        "v1": "{member} ha preso {amount} € dalla cassa del gruppo, un po' alla volta. Da stasera non è più dei nostri. I soldi non torneranno.",
+        "v2": "Una tessera strappata in due e {amount} € che nessuno rivedrà. {member} esce dal gruppo senza salutare."
+      },
+      "bodyRepay": {
+        "v1": "{member} deve alla cassa {amount} €. {now} € sono già sul tavolo, gli altri {left} € arriveranno a rate. Resta nel gruppo, ma i soldi degli altri non li tocca più.",
+        "v2": "Niente porte sbattute. {member} con la cassa ha chiuso e restituisce {amount} €: {now} € subito, {left} € un po' al mese. Resta nel gruppo, e per un po' resterà in fondo alla stanza."
+      },
+      "bodyKept": {
+        "v1": "Lo sapete in due. {member} resta dov'è, e i {amount} € restano un buco nel quaderno. Se un giorno questa storia esce, con lei esce anche il tuo nome.",
+        "v2": "Chiudi il quaderno e lo rimetti al suo posto. Dei {amount} € presi da {member} non parla più nessuno. Nel gruppo, però, i silenzi si notano quasi quanto le parole."
+      },
+      "bodyOwn": "Hai preso {amount} € dalla cassa, e la tessera te la chiedono indietro. Nessuno ti accompagna alla porta. Domani in curva lo sapranno già.",
+      "bodyOwnRepay": "Resti nel gruppo, ma non alla cassa. Dei {amount} € che hai preso, {now} € li hai ridati subito; gli altri {left} € a rate, il primo di ogni mese.",
+      "bodyOwnKept": "{leader} chiude il quaderno. «I conti tornano», dice agli altri. A te, dopo, ricorda che un favore così non si dimentica. Dei {amount} €, per adesso, non sa niente nessuno.",
+      "bodyPaid": "{amount} € sul tavolo, contati davanti a tutti. Il conto è chiuso, la fiducia no: la cassa non la tieni più tu.",
+      "bodyDoubt": "Hai negato, e per cacciarti non è bastato: nessuna espulsione. I {amount} € mancano lo stesso, e tu con la cassa hai chiuso."
+    },
+    "repaid": {
+      "title": "Un debito con la cassa",
+      "body": {
+        "v1": "{member} ha portato l'ultima rata. Il conto con la cassa è chiuso; quello con gli altri, chissà.",
+        "v2": "Ultima busta, ultime banconote. {member} non deve più niente alla cassa del gruppo."
+      },
+      "bodyGone": "Di {member} nessuna traccia: telefono spento, niente rata. Alla cassa mancano ancora {left} €, e ormai non li porterà nessuno.",
+      "bodyOwn": "Ultima rata pagata. Alla cassa non devi più niente, e qualcuno ha ricominciato a salutarti."
+    },
+    "leaked": {
+      "title": "Ormai lo sanno tutti",
+      "body": {
+        "v1": "{member} aveva preso {amount} € dalla cassa, e {by} lo sapeva. È uscito tutto in una sera. Adesso il gruppo vuole sapere che cos'altro non è stato detto.",
+        "v2": "Una frase di troppo, e il silenzio di mesi non è servito a niente: {amount} € presi da {member}, con {by} al corrente. Chi li ha presi la cassa non la tocca più; la rabbia resta."
+      },
+      "bodyMine": {
+        "v1": "I {amount} € di {member} non sono più un segreto, e nemmeno il fatto che tu sapessi. In riunione nessuno urla. È peggio.",
+        "v2": "«Lo sapevi.» Te lo dicono in tre, uno dopo l'altro. {member} aveva preso {amount} € e tu avevi chiuso il quaderno. Adesso lo riaprono gli altri."
+      },
+      "bodyOwn": "Dei {amount} € si è saputo. {by} ti aveva coperto le spalle, e adesso deve guardarsi le proprie. Con la cassa, tu, hai chiuso."
+    }
+  },
+  "accountsUi": {
+    "title": "I conti della cassa",
+    "hint": "Una spesa senza ricevuta può essere disordine o altro. Dai conti si vede quanto, non perché.",
+    "treasurer": "La cassa la tiene {name}.",
+    "noTreasurer": "Nessuno tiene la cassa: la guarda chi capita.",
+    "ownTreasurer": "La cassa la tieni tu.",
+    "receipts": "Senza ricevuta negli ultimi {months} mesi: {amount} su {spent} di uscite.",
+    "voices": {
+      "none": "Voci tra i membri: nessuna.",
+      "some": "Voci tra i membri: qualcuna.",
+      "many": "Voci tra i membri: parecchie."
+    },
+    "last": {
+      "none": "Nessun controllo finora.",
+      "nothing": "Ultimo controllo: {date, day}. Senza ricevuta: {amount}. Nessuna prova di altro.",
+      "found": "Ultimo controllo: {date, day}. Mancavano dei soldi, e si è saputo chi li aveva presi.",
+      "kept": "Ultimo controllo: {date, day}. Mancavano dei soldi, e chi li aveva presi lo sapete in due."
+    },
+    "repaying": "{name} deve ancora alla cassa {amount}.",
+    "check": "Controllo dei conti",
+    "checkDo": "Controlla",
+    "checkHint": "Un controllo costa un po' di coesione, e a chi tiene la cassa non fa piacere. Se manca qualcosa può venire fuori, non è detto.",
+    "checkOpen": "I conti sono sotto controllo: la risposta arriva {date, il_day}.",
+    "notMine": "I conti li fa controllare chi guida il gruppo o il suo vice.",
+    "ownTitle": "La cassa in mano tua",
+    "ownHint": "Quello che prendi finisce tra le spese senza ricevuta. Ogni volta si parla un po' di più, e un controllo può scoprirti: rischi la cassa, il rispetto e la tessera.",
+    "taken": "Hai preso dalla cassa: {amount}.",
+    "takenNone": "Non hai preso niente.",
+    "take": "Prendere {amount} dalla cassa",
+    "takeDo": "Prendi",
+    "rests": "Non prima {date, del_day}.",
+    "return": "Rimettere {amount} nella cassa",
+    "returnDo": "Rimetti",
+    "returnHint": "Li metti di tasca tua, tutti insieme, e solo finché nessuno sta controllando. Le voci restano."
   }
 }
