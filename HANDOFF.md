@@ -3,17 +3,17 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-27. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 è in corso**, un blocco alla volta (0.13). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 è completata** (0.13), da provare in gioco. Prossima fase: M9a, solo quando David digita `/fase-m9a`. La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
 ## 0. Stato attuale
 
 ### 0.0 Dove siamo (ripartire da qui)
-- **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 blocchi 1–10. I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **Ultimo giro completo dei controlli:** M8, blocco 10 (`ec037a6`, 2026-12-27): Vitest 1323 su 1323 (102 file, veloci e lenti), Playwright 71 su 71, i 14 salvataggi `m8-*` giocati 120 giorni e gli 11 vecchi rifiutati. Nessun problema trovato. **Prossimo: fine del blocco 11** (0.1).
+- **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
+- **Ultimo giro completo dei controlli:** fine di M8 (blocco 11, 2026-12-27): typecheck e lint puliti, Vitest 1334 su 1334 (103 file, veloci e lenti), Playwright 71 su 71, i 18 salvataggi `m8-*` giocati 120 giorni e gli 11 vecchi rifiutati.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** M8, **blocco 11** (chiusura): da dove parte è in fondo a 0.13. Non è iniziato: aspetta David. Blocchi 1–10 committati (hash in 0.13), da provare; i blocchi 8, 9 e 10 sono del lavoro notturno del 2026-12-27, con le scelte nella tabella «Decisioni prese di notte». Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. Poi M9a: da dove parte è in 0.9. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
@@ -46,6 +46,7 @@
 | M8, blocco 8 | rispondere nell’inbox a «Qualcosa non torna» con «Fai controllare i conti», poi Continua fino all’11 gennaio e scegliere; prima e dopo guardare «Economia» → «Conti» e la voce «Spese senza ricevuta» (`m8-blocco8-ammanco`) |
 | M8, blocco 9 | Profilo → «Soldi»: registro, versare alla cassa e alla cassa legale, un lavoretto; la voce «Versati da te» in «Economia» (`m8-blocco9-soldi`); nell’inbox «Un posto in macchina» con il prezzo vero (`m8-blocco9-trasferta`) |
 | M8, blocco 10 | «Questura» → «Misure del governo», «Trasferte» e «Piano partita»; rispondere nell’inbox a «La tessera» (`m8-blocco10-tessera`); il derby vietato da una misura (`m8-blocco10-divieto`); il giorno di una trasferta vietata, «Vietato partire» (`m8-blocco10-giorno`) |
+| M8, blocco 11 | il protagonista tesoriere scoperto con 600 € in meno (`m8-blocco11-scoperto`); cosa dice il gruppo su una misura (`m8-blocco11-comunicato`); il nome sul biglietto (`m8-blocco11-biglietto`, misura messa a mano: da sola è rara); una partita in casa senza ospiti (`m8-blocco11-senza-ospiti`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -80,12 +81,12 @@
 
 **Fine blocco** (deciso con David il 2026-12-26, riassunto in CLAUDE.md 28.1; vale al posto delle regole scritte nei blocchi vecchi)
 1. **Prima la revisione, poi i controlli.** Codice e testi finiti → `ultras-reviewer` → correzioni → controlli finali **una volta sola**. Dopo una correzione si rifà solo il controllo che la riguarda.
-2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (90 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
+2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (91 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
 3. **Giro completo ogni 2–3 blocchi e a fine fase:** `npx vitest run`, `npx playwright test`, salvataggi. Uno alla volta: la macchina ha 4 core e due insieme danno falsi «tempo scaduto».
 4. **Test lenti** (12 file, elenco `SLOW_TESTS` in `vite.config.ts`): `economy`, `economyBooks` (cassa); `m3Curva`, `standing` (curva, gruppo, valori); `trips`; `clashBalance`; `rivals`; `footballSeasons`, `longRun` (calcio, 20 stagioni); `stadiumEvents`, `choiceDates`, `blocking` (eventi e scelte). Un test nuovo sopra i 20 secondi va in quell’elenco; prima di scriverlo, vedere se una simulazione lunga che c’è già può fare il controllo.
 5. **Misure prima e dopo** solo se il blocco cambia l’equilibrio (soldi, rispetto, risultati). Contratto breve solo se il lavoro si divide tra più subagent o cambia il modello dati.
 6. **Salvataggi di prova:** circa 5 in `prove.local/`, degli ultimi blocchi; gli altri si spostano in `prove.local/archivio/`, senza cancellarli. A un cambio di formato si convertono solo i 5.
-7. **David prova ogni due blocchi.** Prossima: i blocchi 1–10 di M8.
+7. **David prova ogni due blocchi.** Prossima: tutta M8.
 8. **HANDOFF:** quando un blocco nuovo è chiuso, la sezione del precedente passa in `HANDOFF-STORICO.md`; qui restano solo le regole e i limiti ancora utili.
 
 ### 0.2 Dallo storico, cose ancora utili
@@ -102,9 +103,9 @@ Ordine: M7 → M8 → M9a → M9b → M9c, una chat per fase. Le voci qui sotto 
 
 | Fase | Già fatto o lasciato in sospeso |
 |---|---|
-| M9a | La vista 2D esiste già (P14, `src/render/`): restano movimento più ricco e rifinitura visiva |
+| M9a | La vista 2D esiste già (P14): `src/render/pitch.ts` (modello puro: mette in scena le righe di cronaca) e `pitchCanvas.ts` (disegno). Restano movimento più ricco, rifinitura visiva (oggi tema scuro essenziale: `src/ui/global.css`, `accent.ts`, CSS Modules per schermata) e la misura dei 60 fps su una macchina modesta, mai fatta |
 | M9b | Telefoni: sotto 1100×640 la partita scorre ancora. Mancano icona del sito e icone PWA (`icons: []` in `vite.config.ts`). Mai provati un controller vero, il touch, altri browser oltre a Edge e il caricamento di un salvataggio creato con la versione pubblicata prima (`a6ef918`) |
-| M9c | Simmetria dell’orientamento politico, aiuti dei gemellati senza costo (P10), frequenza degli scontri dopo P5 |
+| M9c | Simmetria dell’orientamento politico, aiuti dei gemellati senza costo (P10), frequenza degli scontri dopo P5; dalla prova di 10 stagioni (0.13, blocco 11): cassa che sale con un capo NPC, nostro gruppo che raddoppia, cassa legale degli altri che nessuno spende |
 
 P13 (allenamento) resta rimandata: non proporla.
 
@@ -112,7 +113,7 @@ P13 (allenamento) resta rimandata: non proporla.
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco i controlli di 0.1; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`), 6 (`ee25753`), 7 (`5c62937`), 8 (`9ab9400`), 9 (`73565ec`) e 10 (`ec037a6`) **fatti e committati**, da provare; blocco 11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`), 6 (`ee25753`), 7 (`5c62937`), 8 (`9ab9400`), 9 (`73565ec`), 10 (`ec037a6`) e 11 (`500377e`) **fatti e committati**. Tutto da provare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
@@ -126,7 +127,7 @@ P13 (allenamento) resta rimandata: non proporla.
 | 8 | Il tesoriere che ruba (**fatto**) | Ammanchi, sospetti, controllo dei conti, scoperta | `economy`, `members`, eventi | 5 eventi, 4 messaggi, 2 notizie |
 | 9 | Soldi personali (**fatto**) | Registro nel Profilo, versamenti alla cassa, lavoretti | `career`, Profilo | 5 eventi |
 | 10 | Misure governative (**fatto**) | Divieti e limiti nazionali o regionali, con durata ed effetti visibili | nuovo `sim/politics`, `trips`, `law`, `club` | 8 misure, 6 eventi, 12 notizie |
-| 11 | Chiusura | Prova da 10 stagioni, revisione (`ultras-reviewer`), documenti | tutto | correzioni |
+| 11 | Chiusura (**fatto**) | Prova da 10 stagioni, revisione (`ultras-reviewer`), documenti | tutto | correzioni |
 
 | # | Test principali | Rischio |
 |---|---|---|
@@ -155,7 +156,7 @@ P13 (allenamento) resta rimandata: non proporla.
 
 **Trovato per il blocco 2:** la notizia `news-stadium-floodlights` parla di «gara serale» senza controllare l’orario (può uscire per una partita delle 12:30). Altri testi che dicono il tempo, oltre a quelli in 0.12: `heat-faint`, `msg-weather-alert`, `msg-cold-weather-tip`, `away-ticket-queue`, `news-weather-winter-evening`, `news-weather-winter-material`, la cronaca `cold` e `chronicle.closed.curva.cold/rain`, i compiti `dry-the-banners`, `cold-night-on-the-road`, `hub-boiler`, `summer-retreat-convoy`.
 
-I blocchi 1–9 e le decisioni prese la notte del 26 dicembre sono nello storico, 0.13.
+I blocchi 1–10 e le decisioni prese la notte del 26 dicembre sono nello storico, 0.13.
 
 **Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa** (le vecchie migrazioni sono in `1b67bd8`; serviranno anche quelle da 11 a 12, da 12 a 13, da 13 a 14, da 14 a 15, da 15 a 16, da 16 a 17 e da 17 a 18).
 
@@ -165,87 +166,11 @@ I blocchi 1–9 e le decisioni prese la notte del 26 dicembre sono nello storico
 
 **Dal blocco 7 (merce, raccolte, feste), ancora utile** (il resto nello storico, 0.13): `sim/economy/merch.ts` e `fundraising.ts` hanno le regole, `merchMoves.ts` e `fundraisingMoves.ts` sono gli unici che scrivono. La domanda è limitata (`appetite`), l’invenduto a fine stagione vale il 40%. Condizioni degli eventi `merch` e `fundraiser`. Il prezzo non si sceglie; i club avversari non vendono niente.
 
-**Dal blocco 8 (tesoriere che ruba), ancora utile** (il resto nello storico, 0.13): `sim/economy/accounts.ts` ha le regole, `accountsMoves.ts` è l’unico che scrive. Un onesto non ruba mai; le voci nascono anche dal disordine e da sole non provano niente. Condizione ed effetto `accounts`. Un debito con la cassa si perde se chi deve i soldi esce dal gruppo. Mai visti nell’interfaccia: `acc-caught`, `acc-temptation`, il silenzio che viene fuori.
+**Dal blocco 8 (tesoriere che ruba), ancora utile** (il resto nello storico, 0.13): `sim/economy/accounts.ts` ha le regole, `accountsMoves.ts` è l’unico che scrive. Un onesto non ruba mai; le voci nascono anche dal disordine e da sole non provano niente. Condizione ed effetto `accounts`. Un debito con la cassa si perde se chi deve i soldi esce dal gruppo.
 
-**Dal blocco 9 (soldi personali), ancora utile** (il resto nello storico, 0.13): `movePurse` in `sim/economy/purse.ts` è l’unico che scrive `personalMoney`; `giving.ts` e `oddJobs.ts` hanno le regole. `matchCost` è il prezzo vero della partita, `payInFull` il pagamento anticipato, `bannedTrip` il rimborso. Le spese fisse sono state alzate dopo il blocco 10 (qui sotto). Mai visti nell’interfaccia: i cinque eventi `purse-*` e il rimborso di una trasferta vietata.
+**Dal blocco 9 (soldi personali), ancora utile** (il resto nello storico, 0.13): `movePurse` in `sim/economy/purse.ts` è l’unico che scrive `personalMoney`; `giving.ts` e `oddJobs.ts` hanno le regole. `matchCost` è il prezzo vero della partita, `payInFull` il pagamento anticipato, `bannedTrip` il rimborso. Le spese fisse sono state alzate dopo il blocco 10 (qui sotto).
 
-#### Blocco 10 — misure governative (2026-12-27, committato in `ec037a6`)
-- **Per chi gioca:** «Questura» → «Misure del governo»: cosa vieta, dove, fino a quando, perché, quali nostre partite tocca, e il rischio di nuove misure in una parola (basso, medio, alto). Le stesse righe stanno in «Trasferte» e «Piano partita». Messaggio quando nasce e quando finisce, più le notizie.
-- **8 misure:** trasferte fra rivali vietate; settori ospiti chiusi in una regione; meno posti nel settore ospiti; tessera obbligatoria; biglietti nominali; DASPO più lunghi; tolleranza zero sulla pirotecnica; varchi più severi.
-- **Come nascono:** ogni settimana si pesano i fatti gravi degli ultimi 21 giorni (scontri, spalti, pirotecnica, anche quelli della nostra curva) e il clima politico della stagione, estratto a inizio stagione e uguale per tutti gli orientamenti.
-- **Per tutti:** stesse regole per il nostro gruppo, gli altri gruppi della curva e le tifoserie ospiti. Se gli ospiti non possono venire, cronaca, partita, eventi e notizie lo sanno.
-- **Trasferta vietata** (anche dalla questura): la nostra curva quel giorno non c’è. Niente tifo, niente eventi dal settore, niente compiti né decisioni comuni; morale e attenzione si aggiornano come in un giorno tranquillo.
-- **Testi:** 6 eventi (`gov-card`, `gov-away-ban`, `gov-pyro`, `gov-daspo`, `gov-named-tickets`, `gov-statement`), 3 fatti e 8 inizi di misura più la fine fra le notizie, 5 messaggi.
-- **Dove:** `src/sim/politics/`: `decide.ts` (quando e quale), `measures.ts` (cosa cambia: `rulesFor`, `tripForbidden`, `guestsOut`, `daspoFactor`), `system.ts`, `events.ts` (condizioni `measure` e `guests`), `texts.ts`, `views.ts`. Interfaccia: `src/ui/screens/justice/Measures.tsx`. Numeri in `balance/politics.json`, spiegati in `schemas/politicsBalance.ts`.
-- **Per chi scrive eventi:** un testo che parla di tifosi ospiti vuole `{ "type": "guests", "value": true }` (`match: "next"` per la prossima partita); uno che parla di una misura vuole `measure`, con `match: "today"` o `"next"` se deve toccare quella partita. Date «dal 3 marzo»: `{from, dal_day}`.
-- **Formato 18**, senza migrazione: `World.politics`, `TripPrescriptions.bannedBy/measures/share`, `TripRecord.bannedBy`.
-
-**Numeri nuovi** (`balance/politics.json`, spiegati in `schemas/politicsBalance.ts`):
-
-| Cosa | Valore |
-|---|---|
-| Quando si decide | una volta a settimana, da settembre a marzo; annunciata 8 giorni prima |
-| Limiti | 2 a stagione, 2 insieme, 1 sola che vieta trasferte, 35 giorni fra una decisione e l’altra |
-| Durata | 4–6 settimane la chiusura dei settori ospiti di una regione, 5–12 le altre |
-| Cosa la fa nascere | tensione (scontri +34, fatti allo stadio +28, pirotecnica +22, i nostri +12; −6 a settimana) e clima della stagione (calmo, normale, duro) |
-| Effetti | meno posti: in trasferta metà della gente; tessera: −25% in trasferta e −4% in casa; biglietti nominali: −10% in casa; DASPO ×1,5; pirotecnica ×1,5 su attenzione e sanzioni; varchi ×1,6 sui sequestri |
-
-**Prima e dopo** (24 club, semi 901–912 e 951–962, 4 stagioni; «prima» è `dopo-m8b9`; ogni casella è prima → dopo):
-
-| | Tesserato, 901 | Tesserato, 951 | Capo, 901 | Capo, 951 |
-|---|---|---|---|---|
-| Trasferte giocate a stagione | 17,4 → 16,9 | 17,4 → 17,5 | 17,1 → 16,7 | 17,6 → 17,4 |
-| Vietate a stagione | 1,63 → 1,98 | 1,58 → 1,60 | 1,90 → 1,98 | 1,60 → 1,73 |
-| di cui da una misura | 0,10 | 0,04 | 0,04 | 0,13 |
-| Stagioni con 4 o più vietate | 12,5 → 8,3% | 8,3 → 10,4% | 20,8 → 8,3% | 6,3 → 14,6% |
-| Misure a stagione | 1,17 | 1,02 | 1,13 | 1,02 |
-| Cassa nostra, mediana | 3.721 → 3.810 | 3.818 → 4.101 | 3.835 → 4.905 | 4.781 → 4.572 |
-| Cassa degli altri gruppi, mediana | 1.153 → 1.218 | 1.289 → 1.196 | 1.137 → 1.193 | 1.183 → 1.218 |
-| Rispetto nostro | 77,3 → 74,9 | 76,6 → 80,4 | 70,1 → 73,3 | 69,2 → 74,2 |
-| Indice di tifo in casa | 53,2 → 52,8 | 52,8 → 52,6 | 52,3 → 52,5 | 50,7 → 52,0 |
-| Indice di tifo in trasferta | 36,5 → 33,0 | 37,3 → 32,6 | 36,2 → 32,2 | 35,0 → 33,3 |
-
-- Una stagione su quattro non ha misure, le altre una o due, di 8 settimane in media.
-- Il rischio del piano (troppe trasferte vietate insieme) non si vede: una misura vieta una nostra trasferta circa ogni 13 stagioni, al massimo 2 nella stessa. Il massimo di vietate in una stagione resta fra 4 e 6.
-- Cassa e rispetto si muovono nei due versi: sembra rumore fra carriere diverse, non un effetto delle misure. Sfratti e affitti non pagati: zero.
-- L’indice in trasferta scende di 2–5 punti perché una trasferta vietata, anche dalla questura, ora vale 0: prima contava una curva che non c’era. I gol non cambiano in modo leggibile.
-- Le misure sono state prese dopo le correzioni della revisione, ma prima di aggiungere la condizione «gli ospiti possono venire» a 10 eventi già esistenti (cambia solo quando un testo può uscire).
-
-**Revisione (`ultras-reviewer`):** nessun bloccante, 6 importanti e 8 minori, corretti (una trasferta già decisa non veniva più controllata se le due tifoserie diventavano rivali; compiti e decisioni comuni per una trasferta vietata; un piano scelto da te ridotto senza dirlo; testi che parlavano di ospiti che non c’erano).
-
-**Limiti noti:** un compito già assegnato resta anche se poi la trasferta viene vietata; la linea scelta sulla tessera cambia rapporti e coesione, non quanti la fanno; i DASPO più lunghi valgono per quelli decisi dalla questura, non per quelli di una sentenza.
-
-**Salvataggi di prova:** gli 11 `m8-*` convertiti al formato 18 (originali v17 in `prove.local/formato-vecchio/v17/`). Nuovi:
-- `m8-blocco10-divieto` (Romula, The Bozyz, capo; 8 marzo 2027): una misura vieta il derby con la Lazium del 14 marzo. Guardare «Questura», «Trasferte», «Piano partita», poi andare avanti fino al giorno della partita.
-- `m8-blocco10-tessera` (Bolognia, Brigata Due Torri, capo; 22 dicembre 2026): tessera obbligatoria in vigore, nell’inbox «La tessera».
-- `m8-blocco10-giorno` (Spetia, tesserato; 22 novembre 2026): giorno di una trasferta vietata dalla questura, nell’inbox «Vietato partire»; poi «Gioca» per vedere la partita senza la nostra curva.
-
-**Trovato, corretto dopo il blocco:** lo storico di «Trasferte» mostrava per una trasferta vietata la gente e il mezzo del piano (qui sotto).
-
-**Verifiche del blocco 10:** typecheck e lint puliti (`src`, `tests`, `e2e`); `test:fast` 1121 test su 1121 (90 file; nuovo `tests/politics.test.ts`, 31 test); lenti `trips`, `stadiumEvents`, `blocking`, `choiceDates`, `economy`, `economyBooks`, `m3Curva`, `standing`, `rivals`, `footballSeasons`, `clashBalance` 198 su 198 (prima di due ritocchi all’interfaccia e a un testo). Playwright 44 su 44 (`smoke`, `politics`, `justice`, `matchday`, `matchLayout`, `matchdayShortcut`, `curva`, `society`, `purse`, `partner`, `media`, `economy`, `fanbases`, `inboxRead`, `resume`). Salvataggi: i 14 `m8-*` giocati 120 giorni, mai più di due misure insieme, nessuno partito per una trasferta vietata; gli 11 vecchi rifiutati. Interfaccia vista in italiano e inglese: «Misure del governo», «Trasferte», «Piano partita», messaggio della misura, «La tessera», «Vietato partire», partita con la trasferta vietata. **Mai visti nell’interfaccia:** gli eventi `gov-pyro`, `gov-daspo`, `gov-named-tickets` e `gov-statement`, il messaggio del piano ridotto, una partita in casa senza ospiti, le notizie delle misure.
-
-**Strumenti nuovi** (`prove.local/strumenti/`): `politica.sh` e `riassunto-politica.cjs` (carriere intere); `misure-nate.measure.ts` (quante misure nascono, 20 secondi); `converti-v18.measure.ts` (una volta sola), `verifica-v18.measure.ts` (`PART=1/2`), `salvataggio-m8b10.measure.ts`, `schermate-politica.cjs`. Codice di questo blocco in `prove.local/dopo-m8b10/src`.
-
-#### Dopo il blocco 10 — spese fisse e storico (2026-12-27, chiesti da David, committati in `bb768ce`)
-- **Spese fisse al mese** (`occupations` in `balance/career.json`): studente da 40 a 120 €; dipendente e turnista da 950 a 1.140; autonomo da 1.050 a 1.260. Il disoccupato resta a 60. Valgono subito anche nei salvataggi già aperti, il formato non cambia.
-- **Storico di «Trasferte»:** una trasferta vietata mostra 0 persone e nessun mezzo, come una annullata. Vale anche per quelle vecchie (`trips/views.ts`); il salvataggio conserva il piano.
-
-**Prima e dopo** (soldi del protagonista; 12 club per gruppo, 4 stagioni; «prima» è il codice del blocco 10):
-
-| | 10% / mediana / 90%, prima | Dopo | Messi via in un anno |
-|---|---|---|---|
-| Studente, fuori dai gruppi (semi 901 e 951) | 1.660 / 3.804 / 6.798 e 1.420 / 3.050 / 6.099 € | 550 / 1.554 / 3.552 e 174 / 1.163 / 2.915 € | 1.549 → 617 e 1.313 → 395 € |
-| Studente, capo (901 e 951) | 1.580 / 3.678 / 6.680 e 1.340 / 2.860 / 5.765 € | 440 / 1.350 / 3.520 e 70 / 906 / 2.960 € | 1.495 → 591 e 1.231 → 357 € |
-| Dipendente, tesserato (901 e 951) | 4.195 / 9.641 / 18.609 e 2.991 / 6.753 / 15.975 € | 1.160 / 4.501 / 11.735 e 140 / 3.050 / 9.252 € | 4.316 → 2.127 e 3.359 → 1.469 € |
-| Autonomo, tesserato (solo 901) | 2.904 / 11.590 / 34.628 € | 851 / 6.730 / 26.836 € | 6.297 → 3.915 € |
-
-- Gli studenti e i 24 dipendenti misurati non vanno mai sotto zero a fine mese. Cassa dei gruppi e tifo in casa si muovono poco e nei due versi; sfratti zero.
-- **Autonomo: stipendio minimo da 800 a 1.300 €** (chiesto da David, in `89b5824`). Lo stipendio si estrae una volta sola, all’inizio: con le spese nuove circa un autonomo su tre perdeva soldi ogni mese, per sempre (uno su 12 arrivava a −13.690 € in 4 stagioni). Ora il più basso avanza 40 € al mese. Misura (12 club, semi 901, 4 stagioni): 10% / mediana / 90% da 851 / 6.730 / 26.836 a 3.545 / 12.600 / 28.008 €, nessuno sotto zero. L’altra faccia: la media degli stipendi sale, e l’autonomo mette via 5.957 € l’anno (3.915 prima del minimo nuovo, 6.297 prima di tutto): per lui l’aumento delle spese è quasi annullato. Vale per le partite nuove: in un salvataggio lo stipendio resta quello estratto. Test in `tests/career.test.ts`. Controlli: typecheck e lint puliti, `test:fast` 1122 su 1122, Playwright `smoke` e `purse` verdi; nessun test lento usa un autonomo.
-- **Dipendente con lo stipendio più basso, non toccato:** da 1.100 a 1.130 € (circa il 7% dei dipendenti) prende da 10 a 40 € meno delle spese, quindi scende piano sotto zero. Non è capitato nei 24 misurati. **Proposta, non fatta:** `salary.min` del dipendente da 1.100 a 1.150 €.
-
-**Verifiche:** typecheck e lint puliti; `test:fast` 1121 su 1121; lenti `trips`, `stadiumEvents`, `blocking`, `choiceDates`, `economy`, `economyBooks` 141 su 141; Playwright 12 su 12 (`smoke`, `purse`, `politics`, `neighbourhood`); i 14 salvataggi `m8-*` giocati 120 giorni. Visti in italiano e inglese lo storico di «Trasferte» e «Profilo» → «Soldi».
-
-**Strumenti nuovi** (`prove.local/strumenti/`): `studente.sh`, `lavoratori.sh`, `riassunto-spese.cjs`, `schermate-storico.cjs`.
+**Dal blocco 10 (misure governative), ancora utile** (il resto nello storico, 0.13): `sim/politics/decide.ts` dice quando e quale misura, `measures.ts` cosa cambia (`rulesFor`, `tripForbidden`, `guestsOut`, `daspoFactor`). Un testo che parla di tifosi ospiti vuole `{ "type": "guests", "value": true }` (`match: "next"` per la prossima partita); uno che parla di una misura vuole `measure`, con `match: "today"` o `"next"` se deve toccare quella partita. Date «dal 3 marzo»: `{from, dal_day}`. Trasferta vietata, anche dalla questura: la nostra curva quel giorno non c’è. Un compito già assegnato resta anche se poi la trasferta viene vietata; i DASPO più lunghi valgono per quelli della questura, non per le sentenze.
 
 #### Decisioni prese di notte (2026-12-27, David non c’era)
 
@@ -286,18 +211,55 @@ I blocchi 1–9 e le decisioni prese la notte del 26 dicembre sono nello storico
 | 10 | Il rischio di nuove misure è una parola, non un numero | Come le scelte degli eventi | Percentuale | `outlook` in `balance/politics.json` |
 | 10 | La tessera: il capo dà solo una linea, poi ognuno fa come crede | Non può obbligare nessuno a dare i suoi dati | Il gruppo intero dentro o fuori | `gov-card` in `data/events/politics.json` |
 
-#### Da dove parte il blocco 11 (chiusura di M8)
-- **Cosa fare:** prova da 10 stagioni, revisione di tutta la fase (`ultras-reviewer`), correzioni, documenti; poi M8 «completata» in CLAUDE.md 28.4 e proposta di pubblicare (il push lo fa David).
-- **Prova lunga:** guardare cassa nostra e degli altri gruppi, sfratti, trasferte giocate e vietate, misure a stagione, soldi personali, dimensione del salvataggio. Finora le misure sono di 4 stagioni.
-- **Da decidere con David:** le voci della tabella «Decisioni prese di notte» e la proposta sul dipendente con lo stipendio più basso («Dopo il blocco 10»).
-- **Da guardare in gioco:** quello che finora non si è visto nell’interfaccia è scritto nei blocchi 8, 9 e 10.
+#### Blocco 11 — chiusura di M8 (2026-12-27, commit `500377e`)
+
+**Prova di 10 stagioni** (48 carriere: 24 club, semi 901–912 e 951–962, da tesserato e da capo; più 12 con un capo che spende). Valori a giugno, primo anno → decimo, mediane:
+
+| Cosa | Misura | Si ferma? |
+|---|---|---|
+| Nostra cassa, capo che prepara una coreografia a ogni partita in casa | 1.809 → 3.173 € | sì |
+| Nostra cassa, capo che non spende mai | 2.438 → 41.826 € (altri semi: 1.997 → 49.062) | **no**, ma è una sua scelta |
+| Nostra cassa, capo NPC (protagonista tesserato) | 2.965 → 16.330 € (altri semi: 2.189 → 23.176) | **no** |
+| Cassa degli altri gruppi | da 880–976 a 659–1.021 € | sì |
+| Cassa legale degli altri gruppi | circa 190 → 1.330–1.800 € | **no**, piano: nessuno la usa |
+| Persone nel nostro gruppo | 152–177 → 298–328 | **no**, rallenta |
+| Tipi di incarico vuoti nel nostro gruppo (livelli 2–3, su 17) | 2,1 → 9,5 | **no**: vedi le proposte |
+| Affitti non pagati, sfratti | 0 in 480 stagioni | — |
+| Trasferte a stagione | 16–19 giocate, 1–2,5 vietate (di cui 0–0,4 da una misura) | sì |
+| Misure a stagione | da 0,7 a 1,6 | sì |
+| Furti | quasi solo nelle prime 3 stagioni: poi manca il tesoriere | **no**: stessa causa |
+| Merce invenduta | 0–22 pezzi a giugno | sì |
+| Soldi personali (studenti) | 764–1.155 → 1.640–3.748 €; mai sotto zero | sale piano |
+| Tifo in casa / in trasferta | 52–54 → 54–56 / 33–34 → 34–36; gol fermi | sì |
+| Salvataggio compresso | 160 → 190 KB; +10 KB grezzi a stagione dal calcio, +4 dagli ex membri | sale piano |
+| Tempo per giorno | 24–42 ms di media con 4 partite insieme (massimo 662); 10–21 da sola | sì |
+
+**Errori corretti** (per ogni regola un test che prima falliva, in `tests/m8Closing.test.ts`, `accounts.test.ts`, `politics.test.ts`):
+- Il protagonista scoperto a rubare poteva candidarsi di nuovo a tesoriere: ora no, con il motivo («In questo gruppo la cassa non te la affidano più»).
+- Uscendo dal gruppo o con una fusione il messaggio mostrava come guadagno o perdita la differenza fra due casse.
+- La notizia di disordini «fra i settori» poteva parlare di una partita senza tifosi ospiti.
+- `cl-legal-fund`: i soldi per la cassa legale finivano nel nulla o nella cassa normale.
+- `purse-group-short` e `msg-treasury-note` arrivavano anche a chi tiene la cassa; `gov-pyro` anche con un DASPO e prima dell’inizio della misura; `gov-away-ban` anche a un infortunato; `gr-missing-cash` e la serata di `gr-trip-fund` in un garage senza bar; `merch-restock` con gli scatoloni pieni.
+- Una ventina di frasi IT ed EN che dicevano cose non vere in quel momento (tempi, luoghi, titoli delle notizie più gravi del testo).
+
+**Visto nell’interfaccia, in italiano e in inglese:** `acc-caught`, `acc-temptation`, il silenzio che viene fuori, i cinque `purse-*`, il rimborso, `gov-pyro`, `gov-daspo`, `gov-named-tickets` (7 volte in 480 stagioni: qui la misura è messa a mano), `gov-statement`, il piano ridotto, una partita in casa senza ospiti, le notizie delle misure. Un solo errore nella console: manca l’icona del sito (M9b).
+
+**Proposte, da decidere con David (niente di questo è nel gioco):**
+1. **Rispetto dei membri che cresce con gli anni.** Oggi il rispetto degli NPC non sale mai da solo: i nuovi entrano a circa 15 e gli incarichi chiedono 25 o 40. In 10 stagioni metà degli incarichi resta vuota, tesoriere compreso. Prova su una copia (`prove.local/prova-rispetto/src`, funzione `seniority` in `sim/members/system.ts`): ogni mese il rispetto sale verso quello del suo livello, più 3,5 punti per anno nel gruppo, al massimo 4 anni. Incarichi vuoti 0,3 → 0,4 invece di 2,1 → 9,5; mesi senza tesoriere nel decimo anno: 33% invece di 42% da noi, 4% invece di 55% negli altri; cassa, tifo e gol senza differenze visibili. Da guardare: per il protagonista ci sono più candidati contro cui vincere, non misurato.
+2. **Cassa che sale con un capo NPC:** da lasciare a M9c insieme alla crescita del gruppo. Una leva: più di una coreografia al mese quando la cassa è piena (`spending.choreography`).
+3. **Dipendente con lo stipendio più basso:** `salary.min` da 1.100 a 1.150 € (`balance/career.json`; storico, «Dopo il blocco 10»).
+4. **Della tabella «Decisioni prese di notte» vale la pena rivedere quattro voci**, le altre hanno retto alla prova: il limite di una misura a stagione che vieta trasferte (blocco 10: una misura ferma una nostra trasferta circa una volta ogni dieci stagioni, quasi non si nota); chi è stato scoperto non torna **mai** tesoriere in quel gruppo, protagonista compreso (blocco 8); i prezzi della merce fissi (blocco 7); il tetto di 100 € al mese ai versamenti (blocco 9: i soldi personali salgono e c'è poco da farci).
+
+**Limiti noti, non toccati:** la nostra quota della trasferta si calcola su tutta la cassa, quella degli altri gruppi solo su quello che resta tolto l’affitto (nessuno sfratto visto); con una fusione, chi stava restituendo soldi entra nel gruppo nuovo senza il debito e può diventare tesoriere; i gruppi sciolti restano nel salvataggio (circa 2 in 10 stagioni); `merch-restock` riuscito porta soldi, non sciarpe.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `lunga.sh` + `riassunto-lunga.cjs` (10 stagioni), `lunga-spende.sh` (`SPEND=1`: capo che spende), `cariche.sh` + `riassunto-cariche.cjs` (incarichi vuoti), `salvataggi-m8b11.measure.ts` + `schermate-b11.cjs` (scene rare, in `out/b11/`). Copia del codice di fine M8: `prove.local/dopo-m8b11/src`.
 
 ---
 
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
-David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7 è completata, M8 è in corso (0.13), M9a–M9c da iniziare. Ognuna parte **solo** col suo comando (`/fase-m7` …).
+David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7 e M8 sono completate, M9a–M9c da iniziare. Ognuna parte **solo** col suo comando (`/fase-m7` …).
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
@@ -314,11 +276,11 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint . --ignore-pattern prove.local   # gli strumenti locali non seguono le regole
-npm run test:fast    # ~3,5 min, 86 file: a ogni blocco
+npm run test:fast    # ~3,5 min, 91 file: a ogni blocco
 npm run test:slow    # i 12 file che simulano stagioni intere
 npx vitest run       # ~9 min, tutta la suite: giro completo, da sola
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 63 test, ~4 min
+npx playwright test  # 71 test, ~4,5 min
 ```
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**
@@ -381,7 +343,7 @@ Preferenze dell'utente emerse finora:
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (ultimo commit di codice: `9ab9400` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `500377e` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; a fine blocco i controlli di 0.1.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
