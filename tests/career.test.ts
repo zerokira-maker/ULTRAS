@@ -350,6 +350,14 @@ describe('growth and job', () => {
     expect(p.attributes.pace).toBe(11);
   });
 
+  it('who works for himself, or studies, never earns less than he spends every month', () => {
+    // The salary is drawn once, when the career starts: below the living costs the debt would only grow.
+    for (const kind of ['self-employed', 'shift-worker', 'student'] as const) {
+      const { salary, monthlyExpenses } = realData().balance.career.occupations[kind]!;
+      expect(salary.min, kind).toBeGreaterThanOrEqual(monthlyExpenses);
+    }
+  });
+
   it('salary at month end; absences lead to dismissal', () => {
     const data = dataWith((d) => {
       d.balance.career.occupations.worker!.availability = { weekend: 0, midweekEvening: 0, midweekDay: 0 };

@@ -71,7 +71,7 @@
       "ageRange": { "min": 18, "max": 50 }
     },
     "self-employed": {
-      "salary": { "min": 800, "max": 2200 },
+      "salary": { "min": 1300, "max": 2200 },
       "absenceSlots": ["midweekEvening", "midweekDay"],
       "monthlyExpenses": 1260,
       "availability": { "weekend": 80, "midweekEvening": 65, "midweekDay": 35 },
