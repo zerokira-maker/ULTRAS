@@ -666,6 +666,55 @@ Le casse sono del primo gruppo di semi; nel secondo i piccoli passano da 654 a 7
 
 **Strumenti nuovi** (`prove.local/strumenti/`): `materiale.sh <TAG> [STAGIONI]` (`S0=951` per altri semi, `SRC=` con percorso assoluto per il codice di prima) e `riassunto-materiale.cjs`; `converti-v14.measure.ts` (una volta sola), `verifica-v14.measure.ts` (`PART=1/3`, sostituisce `verifica-v13`), `salvataggio-m8b6.measure.ts`, `schermate-materiale.cjs`. Il codice prima del blocco 6 è in `prove.local/dopo-m8b5`, quello dopo in `prove.local/dopo-m8b6`.
 
+#### Blocco 7 — merchandising, raccolte, feste (2026-12-27, committato in `5c62937`)
+- **Merce:** sciarpe, felpe, magliette e adesivi si ordinano a scatole, si pagano subito, arrivano dopo 10 giorni e si vendono a ogni partita in casa con la curva aperta. La domanda è limitata: chi ha già la sciarpa non ne compra un’altra (`appetite`, torna del 5% al mese). Contano quanta gente ha il gruppo, il suo rispetto, il mese e chi sta al banchetto.
+- **Invenduto:** a fine stagione quello che resta diventa vecchio (40% del prezzo, metà domanda); un anno dopo si butta.
+- **Posto:** una scatola iniziata occupa un posto. Prima viene il materiale, anche quello che manca: gli scatoloni non bloccano mai un acquisto di bandiere o tamburi, al massimo finiscono a casa dei membri.
+- **Chi decide:** il capo ordina con tutta la cassa; l’addetto merchandising finché l’affitto resta da parte. Raccolte: capo o tesoriere. Feste: capo o responsabile sede. Gli altri guardano.
+- **Raccolta:** al massimo una ogni 180 giorni; costa un po’ di morale. **Festa:** una ogni 150 giorni, si paga subito (la schermata chiede conferma), si fa il primo venerdì o sabato libero dopo 14 giorni; può andare in perdita.
+- **Altri gruppi:** stesse regole, una volta al mese (giorno 12). Una festa la fanno solo se di solito si ripaga.
+- **Dove:** `src/sim/economy/merch.ts` e `fundraising.ts` (regole), `merchMoves.ts` e `fundraisingMoves.ts` (gli unici che scrivono), `merchSystem.ts`, `merchCommands.ts` (`orderMerch`, `holdCollection`, `planParty`), `merchEvents.ts`, `merchMessages.ts`, `merchViews.ts`; `src/ui/screens/economy/MerchPanel.tsx` (scheda «Merchandising» di «Economia»); numeri in `balance/merch.json`, spiegati in `schemas/merchBalance.ts`.
+- **Testi:** 10 eventi in `data/events/merch.json`; 6 messaggi (`merchMsg.*`: ordine, esaurito, avanzi, raccolta, festa decisa, festa), 4 notizie (`news.merch.*`). Due messaggi più del piano: uno per dire che cosa ha deciso il capo NPC, l’altro per la festa che paga con i nostri soldi. Condizioni `merch` e `fundraiser`; effetti `orderMerch`, `sellMerch`, `loseMerch`, `merchAppetite`, `partyTurnout`.
+- **Formato 15**, senza migrazione: `Group.merch`, `Group.fundraising`.
+
+**Numeri nuovi** (`balance/merch.json`):
+
+| Cosa | Valori |
+|---|---|
+| Sciarpe / felpe / magliette / adesivi: pezzi per scatola | 25 / 10 / 20 / 50 |
+| Costo di un pezzo → prezzo | 6→12 / 18→32 / 7→14 / 1→2 € |
+| Pezzi che la curva vorrebbe, per membro | 0,6 / 0,3 / 0,45 / 1,2 |
+| Vendita a partita; caso; ritorno della voglia al mese | 5% di chi la vuole; ±50%; 5% |
+| Chi vende: nessuno / peggiore / migliore | ×0,7 / ×0,8 / ×1,2 |
+| Capi NPC: giorno; quota della cassa oltre l’affitto; partite guardate | 12; 25%; 10 |
+| Raccolta: a testa; morale; pausa | 2 € per chi dà (dal 10% al 100%); −1,5; 180 giorni |
+| Festa: costo; incasso; pausa | 60 € + 2 € a persona + 80 € di sala; 7 € per chi viene; 150 giorni |
+
+**Prima e dopo** (24 club, semi 901–912 e 951–962, 4 stagioni; prima il gruppo di semi 901, poi il 951):
+
+| | Prima | Dopo |
+|---|---|---|
+| Cassa degli altri, 10% / mediana / 90% (protagonista passivo) | 456 / 1.153 / 1.959 e 438 / 1.185 / 2.110 € | 504 / 1.226 / 2.254 e 450 / 1.242 / 2.241 € |
+| Altri tra 1.000 e 3.000 € | 58% e 58% | 60% e 59% |
+| Cassa dei gruppi sotto le 40 persone, mediana | 749 e 676 € | 812 e 628 € |
+| Cassa nostra, mediana (passivo) | 3.207 e 3.002 € | 3.723 e 4.232 € |
+| Cassa nostra, mediana (da capo) | 3.370 e 4.567 € | 4.407 e 4.855 € |
+| Guadagno della merce, a persona all’anno | — | 2,2 e 2,5 € (da capo 1,1) |
+| Tifo in casa | 52,7 e 51,9 | 54,0 e 53,0 |
+| Affitti non pagati, sfratti | 0 | 0 |
+
+Un capo che ordina di tutto a ogni occasione (12 club, `GREEDY`) ci perde: −8,6 € a persona all’anno, 348 pezzi in magazzino a maggio, cassa mediana 701 € contro 3.370 €. Le misure «dopo» sono del codice prima delle correzioni della revisione, che non toccano prezzi né domanda.
+
+**Revisione (`ultras-reviewer`):** nessun bloccante, 7 importanti e 15 minori, tutti corretti (festa del capo NPC senza avviso, testi che contraddicevano il magazzino, mercato che toglieva domanda in curva, rumore dopo una festa vuota, festa persa in una fusione, numeri nel codice…).
+
+**Limiti noti:** il prezzo non si può scegliere; nessuno sconto per ordini grandi; se un gruppo perde la sede dopo aver pagato una festa, la festa si fa lo stesso; i club avversari non vendono niente.
+
+**Salvataggi di prova:** i 7 `m8-*` convertiti al formato 15 (originali v14 in `prove.local/formato-vecchio/v14/`). Nuovo: `m8-blocco7-merce` (Genuense, Brigata Lanterna, protagonista capo ultras; 5 luglio 2028: banchetto vuoto, il primo ordine da decidere nell’inbox, 3.230 € in cassa).
+
+**Verifiche del blocco 7:** typecheck e lint puliti; `test:fast` 1026/1026 (87 file); lenti `economy`, `economyBooks`, `m3Curva`, `standing`, `stadiumEvents`, `blocking`, `choiceDates` 137/137; Playwright `smoke`, `merch` (nuovo), `economy`, `headquarters`, `equipment`, `inboxRead`, `shellHeight`, `screenScale` 20/20; 8 salvataggi su 8 giocano 120 giorni con cassa, magazzino e capienza controllati ogni giorno e si risalvano identici, i 7 v14 sono rifiutati. Nel primo giro erano rossi 4 test di testi e schermate (parole come «domenica» o «temporale» dette senza condizione, un campo nuovo) e 3 di Playwright (salvataggi finti senza i campi nuovi): corretti e rifatti. Visti nell’interfaccia in italiano e inglese: domanda sul banchetto vuoto, ordine, scheda «Merchandising», raccolta, conferma della festa, registro in «Economia», scatoloni in «Sede». **Mai visti nell’interfaccia** (provati con test e simulazioni): gli altri 9 eventi, i messaggi `soldOut`, `leftover`, `partyPlanned`, `partyHeld`, le 4 notizie.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `soldi.sh <TAG> [STAGIONI]`, `soldi-base.sh <NOME> [SRC]` (quattro misure: passivo e capo, due gruppi di semi, circa 12 minuti), `riassunto-soldi.cjs TAG [TAG…]` (una colonna per misura), `verifica-v15.measure.ts`, `salvataggio-m8b7.measure.ts`, `schermate-merce.cjs`, `testi.py` (unisce testi nuovi a `it.json` e `en.json`). Il codice dopo il blocco 7 è in `prove.local/dopo-m8b7`.
+
 ---
 
 ## 1. Commit fino a M7

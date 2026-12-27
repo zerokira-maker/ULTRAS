@@ -10,11 +10,11 @@
 ## 0. Stato attuale
 
 ### 0.0 Dove siamo (ripartire da qui)
-- **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 blocchi 1–7. I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
+- **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 blocchi 1–8. I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
 - **Ultimo giro completo dei controlli:** M8, blocco 6 (0.13). **Prossimo: fine del blocco 9** (0.1).
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** M8, **blocco 8** (il tesoriere che ruba): piano già approvato in 0.13; da dove parte è in fondo a 0.13. Lavoro notturno del 2026-12-27: blocchi 7, 8 e 9 uno dopo l’altro, poi fermarsi. Blocchi 1–7 committati (hash in 0.13), da provare. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** M8, **blocco 9** (soldi personali): piano già approvato in 0.13; da dove parte è in fondo a 0.13. Lavoro notturno del 2026-12-27: blocchi 8, 9 e 10 uno dopo l’altro, poi il giro completo dei controlli e fermarsi. Blocchi 1–8 committati (hash in 0.13), da provare. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
 
@@ -43,6 +43,7 @@
 | M8, blocco 5 | schermata «Sede»: rispondere alla proposta del responsabile, oppure cambiare posto da lì; poi messaggio, notizia, trasloco (`m8-blocco5-sede`) |
 | M8, blocco 6 | rispondere alla lista dell’addetto materiale nell’inbox; «Sede» → «Bandiere, tamburi e megafoni»; «Piano partita» → «Cosa portare»; voce nuova in «Economia» (`m8-blocco6-materiale`) |
 | M8, blocco 7 | rispondere nell’inbox al «banchetto vuoto»; «Economia» → «Merchandising»: ordini, raccolta, festa; poi il registro e gli scatoloni in «Sede» (`m8-blocco7-merce`) |
+| M8, blocco 8 | rispondere nell’inbox a «Qualcosa non torna» con «Fai controllare i conti», poi Continua fino all’11 gennaio e scegliere; prima e dopo guardare «Economia» → «Conti» e la voce «Spese senza ricevuta» (`m8-blocco8-ammanco`) |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -77,7 +78,7 @@
 
 **Fine blocco** (deciso con David il 2026-12-26, riassunto in CLAUDE.md 28.1; vale al posto delle regole scritte nei blocchi vecchi)
 1. **Prima la revisione, poi i controlli.** Codice e testi finiti → `ultras-reviewer` → correzioni → controlli finali **una volta sola**. Dopo una correzione si rifà solo il controllo che la riguarda.
-2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (87 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
+2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (88 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
 3. **Giro completo ogni 2–3 blocchi e a fine fase:** `npx vitest run`, `npx playwright test`, salvataggi. Uno alla volta: la macchina ha 4 core e due insieme danno falsi «tempo scaduto».
 4. **Test lenti** (12 file, elenco `SLOW_TESTS` in `vite.config.ts`): `economy`, `economyBooks` (cassa); `m3Curva`, `standing` (curva, gruppo, valori); `trips`; `clashBalance`; `rivals`; `footballSeasons`, `longRun` (calcio, 20 stagioni); `stadiumEvents`, `choiceDates`, `blocking` (eventi e scelte). Un test nuovo sopra i 20 secondi va in quell’elenco; prima di scriverlo, vedere se una simulazione lunga che c’è già può fare il controllo.
 5. **Misure prima e dopo** solo se il blocco cambia l’equilibrio (soldi, rispetto, risultati). Contratto breve solo se il lavoro si divide tra più subagent o cambia il modello dati.
@@ -109,7 +110,7 @@ P13 (allenamento) resta rimandata: non proporla.
 
 **Regole della fase:** solo Opus 5.6, anche nei subagent; un blocco alla volta, poi fermarsi; a fine blocco i controlli di 0.1; numeri di bilanciamento già esistenti solo dopo averlo chiesto; misure prima e dopo; **niente commit né push finché David non lo chiede**.
 
-**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`), 6 (`ee25753`) e 7 (`5c62937`) **fatti e committati**, da provare; blocchi 8–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
+**Stato:** blocchi 1 (`a09de9e`), 2 (`393b826`), 3 (`1b67bd8`), 4 (`7ea5b93`), 5 (`28cb94e`), 6 (`ee25753`), 7 (`5c62937`) e 8 (`9ab9400`) **fatti e committati**, da provare; blocchi 9–11 da iniziare. Ordine: prima le spese, poi le entrate, così ogni entrata nuova si misura su casse sane; il meteo presto perché sede e materiale lo usano; la politica in fondo perché tocca quasi tutto.
 
 | # | Blocco | Cosa cambia per chi gioca | File e sistemi | Testi (IT+EN) |
 |---|---|---|---|---|
@@ -120,7 +121,7 @@ P13 (allenamento) resta rimandata: non proporla.
 | 5 | Sede (**fatto**) | Prenderla, cambiarla, perderla; capienza, laboratorio, sala riunioni | `group`, `inventory`, `law/search` | 8 eventi, 6 messaggi, 4 notizie |
 | 6 | Materiale (**fatto**) | Bandiere, tamburi e megafoni servono, si consumano e si comprano | `inventory`, `support` | 2 eventi, 4 messaggi |
 | 7 | Merchandising, raccolte, feste (**fatto**) | Produci, tieni in magazzino, vendi; rischio di invenduto | `economy`, `media` | 10 eventi, 6 messaggi, 4 notizie |
-| 8 | Il tesoriere che ruba | Ammanchi, sospetti, controllo dei conti, scoperta | `economy`, `members`, eventi | 5 eventi, 4 messaggi, 2 notizie |
+| 8 | Il tesoriere che ruba (**fatto**) | Ammanchi, sospetti, controllo dei conti, scoperta | `economy`, `members`, eventi | 5 eventi, 4 messaggi, 2 notizie |
 | 9 | Soldi personali | Registro nel Profilo, versamenti alla cassa, lavoretti | `career`, Profilo | 5 eventi |
 | 10 | Misure governative | Divieti e limiti nazionali o regionali, con durata ed effetti visibili | nuovo `sim/politics`, `trips`, `law`, `club` | 8 misure, 6 eventi, 12 notizie |
 | 11 | Chiusura | Prova da 10 stagioni, revisione (`ultras-reviewer`), documenti | tutto | correzioni |
@@ -152,62 +153,66 @@ P13 (allenamento) resta rimandata: non proporla.
 
 **Trovato per il blocco 2:** la notizia `news-stadium-floodlights` parla di «gara serale» senza controllare l’orario (può uscire per una partita delle 12:30). Altri testi che dicono il tempo, oltre a quelli in 0.12: `heat-faint`, `msg-weather-alert`, `msg-cold-weather-tip`, `away-ticket-queue`, `news-weather-winter-evening`, `news-weather-winter-material`, la cronaca `cold` e `chronicle.closed.curva.cold/rain`, i compiti `dry-the-banners`, `cold-night-on-the-road`, `hub-boiler`, `summer-retreat-convoy`.
 
-I blocchi 1–6 e le decisioni prese la notte del 26 dicembre sono nello storico, 0.13.
+I blocchi 1–7 e le decisioni prese la notte del 26 dicembre sono nello storico, 0.13.
 
-**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa** (le vecchie migrazioni sono in `1b67bd8`; serviranno anche quelle da 11 a 12, da 12 a 13, da 13 a 14 e da 14 a 15).
+**Vecchie partite (deciso da David, 2026-12-26):** non devono più funzionare. Dal prossimo cambio di formato **niente migrazioni**: una partita vecchia non si apre e un messaggio chiaro dice di iniziarne una nuova. Salvare e ricaricare nella versione attuale deve sempre funzionare. Le migrazioni esistenti sono state tolte nel **blocco 4** (formato v12). Vale solo durante lo sviluppo: **prima dell’uscita per tutti la compatibilità va rimessa** (le vecchie migrazioni sono in `1b67bd8`; serviranno anche quelle da 11 a 12, da 12 a 13, da 13 a 14, da 14 a 15 e da 15 a 16).
 
 **Dal blocco 5 (sede), ancora utile** (il resto nello storico, 0.13): decide il capo, il responsabile sede propone; `sim/group/hq.ts` ha le regole, `hqMoves.ts` è l’unico che cambia posto. Un testo ambientato in sede vuole la condizione `{ "type": "hq", "value": true }`. Capienza 20 / 50 / 150 pezzi; quello che non ci sta va a casa. In 48 stagioni simulate nessuno sfratto: eventi e messaggi sugli arretrati **mai visti nell’interfaccia**, peseranno con il blocco 8. In inglese la sede è «clubhouse» nei testi nuovi, «hub» in un centinaio di testi vecchi.
 
 **Dal blocco 6 (materiale), ancora utile** (il resto nello storico, 0.13): `sim/group/equipment.ts` ha le regole, `equipmentMoves.ts` è l’unico che compra e consuma. Un testo che nomina un tamburo o le bandiere del gruppo vuole la condizione `item` sul pezzo. Due storie dello stesso club differiscono fino a ±8 punti di tifo: servono 24 club per misurare un effetto di 1 punto. La cronaca può nominare tamburi che non ci sono; i club avversari non hanno materiale; `section-banner` non dà ancora niente.
 
-#### Blocco 7 — merchandising, raccolte, feste (2026-12-27, committato in `5c62937`)
-- **Merce:** sciarpe, felpe, magliette e adesivi si ordinano a scatole, si pagano subito, arrivano dopo 10 giorni e si vendono a ogni partita in casa con la curva aperta. La domanda è limitata: chi ha già la sciarpa non ne compra un’altra (`appetite`, torna del 5% al mese). Contano quanta gente ha il gruppo, il suo rispetto, il mese e chi sta al banchetto.
-- **Invenduto:** a fine stagione quello che resta diventa vecchio (40% del prezzo, metà domanda); un anno dopo si butta.
-- **Posto:** una scatola iniziata occupa un posto. Prima viene il materiale, anche quello che manca: gli scatoloni non bloccano mai un acquisto di bandiere o tamburi, al massimo finiscono a casa dei membri.
-- **Chi decide:** il capo ordina con tutta la cassa; l’addetto merchandising finché l’affitto resta da parte. Raccolte: capo o tesoriere. Feste: capo o responsabile sede. Gli altri guardano.
-- **Raccolta:** al massimo una ogni 180 giorni; costa un po’ di morale. **Festa:** una ogni 150 giorni, si paga subito (la schermata chiede conferma), si fa il primo venerdì o sabato libero dopo 14 giorni; può andare in perdita.
-- **Altri gruppi:** stesse regole, una volta al mese (giorno 12). Una festa la fanno solo se di solito si ripaga.
-- **Dove:** `src/sim/economy/merch.ts` e `fundraising.ts` (regole), `merchMoves.ts` e `fundraisingMoves.ts` (gli unici che scrivono), `merchSystem.ts`, `merchCommands.ts` (`orderMerch`, `holdCollection`, `planParty`), `merchEvents.ts`, `merchMessages.ts`, `merchViews.ts`; `src/ui/screens/economy/MerchPanel.tsx` (scheda «Merchandising» di «Economia»); numeri in `balance/merch.json`, spiegati in `schemas/merchBalance.ts`.
-- **Testi:** 10 eventi in `data/events/merch.json`; 6 messaggi (`merchMsg.*`: ordine, esaurito, avanzi, raccolta, festa decisa, festa), 4 notizie (`news.merch.*`). Due messaggi più del piano: uno per dire che cosa ha deciso il capo NPC, l’altro per la festa che paga con i nostri soldi. Condizioni `merch` e `fundraiser`; effetti `orderMerch`, `sellMerch`, `loseMerch`, `merchAppetite`, `partyTurnout`.
-- **Formato 15**, senza migrazione: `Group.merch`, `Group.fundraising`.
+**Dal blocco 7 (merce, raccolte, feste), ancora utile** (il resto nello storico, 0.13): `sim/economy/merch.ts` e `fundraising.ts` hanno le regole, `merchMoves.ts` e `fundraisingMoves.ts` sono gli unici che scrivono. La domanda è limitata (`appetite`), l’invenduto a fine stagione vale il 40%. Condizioni degli eventi `merch` e `fundraiser`. Il prezzo non si sceglie; i club avversari non vendono niente.
 
-**Numeri nuovi** (`balance/merch.json`):
+#### Blocco 8 — il tesoriere che ruba (2026-12-27, committato in `9ab9400`)
+- **Chi ruba:** un tesoriere con l’Onestà nascosta sotto 11, il giorno 20 del mese, a caso ma più spesso se è meno onesto. **Un onesto non ruba mai.** Prende dal 4 al 12% di quello che c’è oltre 400 € e due mesi di affitto, al massimo 150 €; mai con l’affitto in arretrato.
+- **Nei conti:** i soldi escono come «Spese senza ricevuta», senza avvisi. La stessa voce c’è anche con un tesoriere onesto ma disordinato (Organizzazione sotto 12): una parte del materiale di consumo passa lì, il totale non cambia. Il registro torna sempre.
+- **Indizi prima di accusare** (scheda «Conti» di «Economia»): spese senza ricevuta degli ultimi 3 mesi, voci tra i membri (nessuna / qualcuna / parecchie), ultimo controllo. Le voci nascono anche dal disordine: da sole non provano niente.
+- **Controllo dei conti:** lo ordinano capo e vice (mai su sé stessi); 7 giorni, uno ogni 60, −1 di coesione. «Niente di strano» è la stessa risposta per un disordinato e per un ladro fortunato. Se non tocca al protagonista, parte da solo quando le voci sono tante.
+- **Scoperto:** il capo sceglie. **Espulsione** (i soldi se ne vanno con lui), **restituzione** (40% subito, il resto in 3 rate, non tocca più la cassa di quel gruppo), **silenzio** (resta tesoriere; ogni mese, per 18 mesi, può venire fuori e paga anche chi ha taciuto).
+- **Protagonista tesoriere:** prende 20, 50 o 100 € ogni 20 giorni, perde Onestà, fa nascere voci come chiunque e può rimettere tutto finché nessuno guarda. Scoperto: restituisce, si rimette al capo, o nega e decide il voto del direttivo (più ha preso, meno gli credono).
+- **Altri gruppi:** stesse regole.
+- **Dove:** `src/sim/economy/accounts.ts` (regole), `accountsMoves.ts` (l’unico che scrive), `accountsSystem.ts`, `accountsCommands.ts` (`checkAccounts`, `takeCash`, `returnCash`), `accountsEvents.ts`, `accountsMessages.ts`, `accountsViews.ts`; `src/ui/screens/economy/AccountsPanel.tsx`; numeri in `balance/accounts.json`, spiegati in `schemas/accountsBalance.ts`.
+- **Testi:** 5 eventi in `data/events/accounts.json` (`acc-rumour`, `acc-receipts`, `acc-found`, `acc-caught`, `acc-temptation`); 5 messaggi (`accMsg.*`), 2 notizie (`news.accounts.*`). Condizione ed effetto `accounts`. Voci di cassa nuove `noReceipt` e `repaid`.
+- **Formato 16**, senza migrazione: `Group.accounts`.
+
+**Numeri nuovi** (`balance/accounts.json`):
 
 | Cosa | Valori |
 |---|---|
-| Sciarpe / felpe / magliette / adesivi: pezzi per scatola | 25 / 10 / 20 / 50 |
-| Costo di un pezzo → prezzo | 6→12 / 18→32 / 7→14 / 1→2 € |
-| Pezzi che la curva vorrebbe, per membro | 0,6 / 0,3 / 0,45 / 1,2 |
-| Vendita a partita; caso; ritorno della voglia al mese | 5% di chi la vuole; ±50%; 5% |
-| Chi vende: nessuno / peggiore / migliore | ×0,7 / ×0,8 / ×1,2 |
-| Capi NPC: giorno; quota della cassa oltre l’affitto; partite guardate | 12; 25%; 10 |
-| Raccolta: a testa; morale; pausa | 2 € per chi dà (dal 10% al 100%); −1,5; 180 giorni |
-| Festa: costo; incasso; pausa | 60 € + 2 € a persona + 80 € di sala; 7 € per chi viene; 150 giorni |
+| Spese senza ricevuta: tesoriere disordinato / nessun tesoriere | fino al 60% / 40% del materiale di consumo |
+| Furto: giorno; probabilità; quota; minimo e massimo | 20; 10% per ogni punto di Onestà sotto 11 (al massimo 70%); 4–12% di quello che c’è oltre 400 € e 2 affitti; 20–150 € |
+| Voci (0–100): per furto; calo; disordine; livelli | +10 e +1 ogni 1% preso; −1,5 al mese; fino a 25; «qualcuna» da 15, «parecchie» da 40 |
+| Controllo: durata; pausa; coesione; probabilità di trovare; parte da solo | 7 giorni; 60; −1; 35% di base, da 10% a 95%; da 40 di voci |
+| Restituzione: subito; rate; chi se ne va prima | 40%; 3; 12% a rata |
+| Silenzio: viene fuori; per quanto | 6% al mese; 18 mesi |
+| Protagonista: passi; pausa; Onestà | 20 / 50 / 100 €; 20 giorni; −1 |
 
-**Prima e dopo** (24 club, semi 901–912 e 951–962, 4 stagioni; prima il gruppo di semi 901, poi il 951):
+**Prima e dopo** (24 club, semi 901–912 e 951–962, 4 stagioni; prima il protagonista passivo con i semi 901, poi da capo con i 951):
 
 | | Prima | Dopo |
 |---|---|---|
-| Cassa degli altri, 10% / mediana / 90% (protagonista passivo) | 456 / 1.153 / 1.959 e 438 / 1.185 / 2.110 € | 504 / 1.226 / 2.254 e 450 / 1.242 / 2.241 € |
-| Altri tra 1.000 e 3.000 € | 58% e 58% | 60% e 59% |
-| Cassa dei gruppi sotto le 40 persone, mediana | 749 e 676 € | 812 e 628 € |
-| Cassa nostra, mediana (passivo) | 3.207 e 3.002 € | 3.723 e 4.232 € |
-| Cassa nostra, mediana (da capo) | 3.370 e 4.567 € | 4.407 e 4.855 € |
-| Guadagno della merce, a persona all’anno | — | 2,2 e 2,5 € (da capo 1,1) |
-| Tifo in casa | 52,7 e 51,9 | 54,0 e 53,0 |
-| Affitti non pagati, sfratti | 0 | 0 |
+| Cassa degli altri, 10% / mediana / 90% | 484 / 1.178 / 2.151 e 416 / 1.190 / 2.242 € | 529 / 1.258 / 2.028 e 370 / 1.017 / 2.279 € |
+| Altri tra 1.000 e 3.000 € | 60% e 57% | 66% e 47% |
+| Cassa dei gruppi sotto le 40 persone, mediana | 747 e 694 € | 907 e 604 € |
+| Cassa nostra, mediana | 3.353 e 4.891 € | 3.518 e 4.712 € |
+| Affitti non pagati, sfratti | 0 | **0** |
+| Mesi con un tesoriere disonesto / senza tesoriere | — | 2,1% e 3,9% / 8,6% e 21,9% |
+| Mesi con un furto, ogni 100 anni di gruppo; € rubati in un anno di gruppo | — | 14,5 e 19,9; 14 e 18 € |
+| Voci in media, onesto / disonesto | — | 3 e 6 / 25 e 20 |
+| Tifo in casa | 54,0 e 50,3 | 53,8 e 50,8 |
 
-Un capo che ordina di tutto a ogni occasione (12 club, `GREEDY`) ci perde: −8,6 € a persona all’anno, 348 pezzi in magazzino a maggio, cassa mediana 701 € contro 3.370 €. Le misure «dopo» sono del codice prima delle correzioni della revisione, che non toccano prezzi né domanda.
+Un protagonista tesoriere che prende 50 € appena può (12 club, codice prima delle correzioni): scoperto 12 volte in 48 stagioni, in media dopo 3,4 mesi. Con la vecchia soglia (Onestà sotto 9) i furti erano circa la metà.
 
-**Revisione (`ultras-reviewer`):** nessun bloccante, 7 importanti e 15 minori, tutti corretti (festa del capo NPC senza avviso, testi che contraddicevano il magazzino, mercato che toglieva domanda in curva, rumore dopo una festa vuota, festa persa in una fusione, numeri nel codice…).
 
-**Limiti noti:** il prezzo non si può scegliere; nessuno sconto per ordini grandi; se un gruppo perde la sede dopo aver pagato una festa, la festa si fa lo stesso; i club avversari non vendono niente.
+**Revisione (`ultras-reviewer`):** nessun bloccante, 8 importanti e 10 minori, corretti (il silenzio di un capo NPC si distingueva da «niente di strano», un ex tesoriere restava senza ruoli, i mesi degli indizi erano 4 e non 3, si poteva restituire a controllo aperto…).
 
-**Salvataggi di prova:** i 7 `m8-*` convertiti al formato 15 (originali v14 in `prove.local/formato-vecchio/v14/`). Nuovo: `m8-blocco7-merce` (Genuense, Brigata Lanterna, protagonista capo ultras; 5 luglio 2028: banchetto vuoto, il primo ordine da decidere nell’inbox, 3.230 € in cassa).
+**Limiti noti:** un debito con la cassa si perde se chi deve i soldi esce dal gruppo (vale anche per il protagonista); se il capo non controlla mai, un tesoriere molto disonesto può portare via fino a 150 € al mese (visti 2.400 € in due anni); il posto di tesoriere vacante di solito si riempie solo all’assemblea di giugno. Mai visti nell’interfaccia: `acc-caught`, `acc-temptation`, il silenzio che viene fuori.
 
-**Verifiche del blocco 7:** typecheck e lint puliti; `test:fast` 1026/1026 (87 file); lenti `economy`, `economyBooks`, `m3Curva`, `standing`, `stadiumEvents`, `blocking`, `choiceDates` 137/137; Playwright `smoke`, `merch` (nuovo), `economy`, `headquarters`, `equipment`, `inboxRead`, `shellHeight`, `screenScale` 20/20; 8 salvataggi su 8 giocano 120 giorni con cassa, magazzino e capienza controllati ogni giorno e si risalvano identici, i 7 v14 sono rifiutati. Nel primo giro erano rossi 4 test di testi e schermate (parole come «domenica» o «temporale» dette senza condizione, un campo nuovo) e 3 di Playwright (salvataggi finti senza i campi nuovi): corretti e rifatti. Visti nell’interfaccia in italiano e inglese: domanda sul banchetto vuoto, ordine, scheda «Merchandising», raccolta, conferma della festa, registro in «Economia», scatoloni in «Sede». **Mai visti nell’interfaccia** (provati con test e simulazioni): gli altri 9 eventi, i messaggi `soldOut`, `leftover`, `partyPlanned`, `partyHeld`, le 4 notizie.
+**Salvataggi di prova:** gli 8 `m8-*` convertiti al formato 16 (originali v15 in `prove.local/formato-vecchio/v15/`). Nuovo: `m8-blocco8-ammanco` (Genuense, Brigata Lanterna, protagonista capo ultras; 4 gennaio 2029, 7.088 € in cassa: nell’inbox «Qualcosa non torna»; facendo controllare i conti, l’11 gennaio mancano 600 €).
 
-**Strumenti nuovi** (`prove.local/strumenti/`): `soldi.sh <TAG> [STAGIONI]`, `soldi-base.sh <NOME> [SRC]` (quattro misure: passivo e capo, due gruppi di semi, circa 12 minuti), `riassunto-soldi.cjs TAG [TAG…]` (una colonna per misura), `verifica-v15.measure.ts`, `salvataggio-m8b7.measure.ts`, `schermate-merce.cjs`, `testi.py` (unisce testi nuovi a `it.json` e `en.json`). Il codice dopo il blocco 7 è in `prove.local/dopo-m8b7`.
+**Verifiche del blocco 8:** typecheck e lint puliti; `test:fast` 1062 test su 1062 (88 file; nuovo `tests/accounts.test.ts`, 35 test); lenti `economy`, `economyBooks`, `m3Curva`, `standing`, `stadiumEvents`, `blocking`, `choiceDates` verdi. Tre test aggiustati, nessuno indebolito: la vista senza gruppo ha un campo in più (`accounts: null`); la stagione di `stadiumEvents` con il seme 5 finiva con un DASPO fino al 2030 per una rissa nuova, e ora il DASPO si toglie ogni giorno; `accounts.spec.ts` aspettava il fuoco sul pulsante sbagliato. Playwright 22 test su 22 (`smoke`, `accounts`, `economy`, `merch`, `inboxRead`, `shellHeight`, `screenScale`, `headquarters`, `equipment`). Salvataggi: i 9 `m8-*` giocati 120 giorni con i conti che tornano ogni giorno, gli 8 vecchi rifiutati. Interfaccia vista in italiano e inglese: indizi, controllo, scoperta, restituzione e silenzio.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `soldi-base.sh <NOME> [SRC]` (le quattro misure solite), `riassunto-conti.cjs`, variabili `TAKE` e `THIEF` in `soldi.measure.ts`, `converti-v16.measure.ts` (una volta sola), `verifica-v16.measure.ts` (`PART=1/3`), `schermate-conti.cjs`. Codice di questo blocco in `prove.local/dopo-m8b8/src`.
 
 #### Decisioni prese di notte (2026-12-27, David non c’era)
 
@@ -221,11 +226,21 @@ Un capo che ordina di tutto a ogni occasione (12 club, `GREEDY`) ci perde: −8,
 | 7 | I capi NPC fanno una festa solo se di solito si ripaga | Con i gruppi piccoli era una perdita quasi certa | Festa a tutti ogni 150 giorni | `fundraisingMoves.ts` |
 | 7 | La festa chiede conferma prima di pagare | Sono centinaia di euro con un tasto solo | Nessuna conferma | `MerchPanel.tsx` |
 | 7 | 6 messaggi invece di 4 | Un capo NPC spende i nostri soldi: va detto | Decisioni senza avviso | `merchMessages.ts` |
+| 8 | I furti finiscono in «Spese senza ricevuta», nessun avviso | Il capo deve poterli leggere nei conti, non riceverli già scoperti | Una voce «Ammanco» nel registro | `accountsMoves.ts` |
+| 8 | Anche un onesto disordinato ha spese senza ricevuta e fa nascere qualche voce | Le voci da sole non devono provare niente | Voci solo se qualcuno ruba | `sloppy` e `voices.mess` in `balance/accounts.json` |
+| 8 | Chi ruba non tocca i soldi dell’affitto né scende sotto 400 € | Nessuno sfratto e nessun gruppo piccolo svuotato | Furto senza limiti | `theft.floor`, `theft.rentMonths` |
+| 8 | Può rubare chi ha Onestà sotto 11 (prima prova: 9) | Con 9 i disonesti erano troppo rari per vederli | 9 | `theft.honestFrom`, `theft.perPoint` |
+| 8 | Chi è stato scoperto non torna tesoriere in quel gruppo, neanche se esce e rientra | La lista resta al gruppo | Nessun divieto | `barred` in `accountsMoves.ts` |
+| 8 | Il protagonista che ruba perde Onestà; non può rimettere i soldi a controllo aperto | Lo stesso rischio degli altri (decisione 6) | Restituire all’ultimo momento | `own` in `balance/accounts.json`, `returnBlock` |
+| 8 | Negare è più rischioso se ha preso di più | 20 € e 600 € non possono valere uguale | Peso fisso nel voto | `own.misconduct` |
+| 8 | Il vice può ordinare il controllo, ma decide il capo | È il compito del vice | Solo il capo | `checkRunner` in `accounts.ts` |
+| 8 | Un capo NPC che copre un amico lascia le stesse tracce di «niente di strano» | Altrimenti il messaggio diceva la verità da solo | Messaggio diverso | `nothingFound` in `accountsMoves.ts` |
+| 8 | 5 messaggi invece di 4 | Uno in più per il silenzio che viene fuori | — | `accountsMessages.ts` |
 
-#### Da dove parte il blocco 8 (il tesoriere che ruba)
-- **Cosa fare:** ammanchi, sospetti, controllo dei conti, scoperta. 5 eventi, 4 messaggi, 2 notizie. Conta l’Onestà nascosta: un onesto non ruba mai. Alla scoperta il capo sceglie tra espulsione, restituzione e silenzio; il protagonista tesoriere può rubare con lo stesso rischio (decisione 6).
-- **Cosa c’è già:** ruolo `treasurer`; `moveCash` e le voci in `CASH_KINDS`; `expelMember`, `expulsionVote`, `revokeRole` in `sim/career`; l’evento `gr-missing-cash` («Cento euro in meno», un ammanco senza colpevole); `withCashNotice` per i messaggi che muovono soldi.
-- **Attenzione:** accuse che sembrano arbitrarie (servono indizi leggibili prima), gruppi piccoli svuotati, sfratti (finora zero).
+#### Da dove parte il blocco 9 (soldi personali)
+- **Cosa fare:** registro nel Profilo, versamenti alle due casse del gruppo, lavoretti; prezzo vero in `away-trip-offer` (decisione 7); 5 eventi. Formato 17 se serve uno stato nuovo.
+- **Un solo punto** scrive `personalMoney`, come `moveCash`. Oggi lo scrivono `career/` (attendance, job, level0, promotion, proposals, setup, tasks), `events/effects.ts`, `law/justice.ts`, `law/lawyers.ts`, `economy/accountsMoves.ts`.
+- **Attenzione:** soldi personali che diventano irrilevanti: misurare quanto ha il protagonista prima e dopo. La partita pagata in anticipo (`payAhead`, `paidAhead`) non va pagata due volte.
 
 ---
 
@@ -276,7 +291,7 @@ npx playwright test  # 63 test, ~4 min
 - `src/data/balance/*.json` **tutti** i numeri di bilanciamento; `src/data/schemas/*` schemi zod; `src/data/events|tasks|content|world|names`.
 - `src/i18n/it.json`, `en.json` (stesse chiavi, ~4900) + `glossary.md` (lessico IT→EN: *telo* = cloth/sheet, *striscione* = banner, *pezza* = historic banner; i nomi delle testate inventate restano in italiano anche in EN).
 - `src/ui/screens/*` schermate; `src/ui/store/gameStore.ts` (Zustand, parla col worker); `src/worker/simService.ts` (engine + `SaveStore`).
-- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v15, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
+- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v16, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
 - `tests/*` Vitest, `e2e/*` Playwright.
 
 **Regole non negoziabili (CLAUDE.md sez. 0):**
@@ -316,7 +331,7 @@ Preferenze dell'utente emerse finora:
 
 ## 9. Checklist all'inizio di ogni sessione
 
-1. `git status` e `git log --oneline -5` (ultimo commit di codice: `ee25753` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
+1. `git status` e `git log --oneline -5` (ultimo commit di codice: `9ab9400` o successivo; `HANDOFF.md` può avere modifiche da includere nel prossimo commit).
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; a fine blocco i controlli di 0.1.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
