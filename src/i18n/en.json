@@ -266,10 +266,10 @@
     "monthlyReport": {
       "title": "Treasury report {month}/{year}",
       "body": "Month closed: income €{income}, expenses €{expenses}. The treasury holds €{treasury}.",
-      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
-      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. The group has €{treasury} in cash.",
-      "detailRepaid": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Paid back to the group: €{repaid}. The group has €{treasury} in cash.",
-      "detailMergerRepaid": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections and parties: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. Paid back to the group: €{repaid}. The group has €{treasury} in cash."
+      "detailMerger": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections, parties and donations: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. The group has €{treasury} in cash.",
+      "detail": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections, parties and donations: €{fundraising}. Events and tasks: €{events}. The group has €{treasury} in cash.",
+      "detailRepaid": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections, parties and donations: €{fundraising}. Events and tasks: €{events}. Paid back to the group: €{repaid}. The group has €{treasury} in cash.",
+      "detailMergerRepaid": "Month closed: income €{income}, expenses €{expenses}. Dues €{dues}, membership cards €{cards}, bar €{bar}. Rent €{rent}, consumables €{material}, expenses without a receipt €{noReceipt}, flags, drums and megaphones €{equipment}, away trips €{trips}, legal costs €{legal}, choreographies €{choreography}. Merchandise: €{merch}. Collections, parties and donations: €{fundraising}. Events and tasks: €{events}. Brought by those who joined us: €{merger}. Paid back to the group: €{repaid}. The group has €{treasury} in cash."
     },
     "title": "Inbox",
     "empty": "No messages.",
@@ -780,6 +780,19 @@
       "takenLately": "It is too soon after the last time.",
       "nothingTaken": "You have nothing to put back.",
       "noMoney": "You don't have enough money of your own."
+    },
+    "purse": {
+      "notMember": "You are not a member of the group.",
+      "noMoney": "You do not have enough money.",
+      "monthMax": "More than you can give this month.",
+      "notOffered": "That job is not going this week.",
+      "wellOff": "You do not need it: you have enough in your pocket.",
+      "injured": "Not with an injury.",
+      "matchToday": "Your team plays today.",
+      "monthFull": "You have no more time this month.",
+      "resting": "You have just worked: you need a few days.",
+      "tooWeak": "It is too heavy a job for you.",
+      "badAmount": "It is not one of the sums available."
     }
   },
   "common": {
@@ -906,7 +919,8 @@
         "body": "Back from {opponent}: {participants} presences. Reputation +{reputation}."
       },
       "missedBanned": {
-        "body": "The trip to {opponent} was banned by the questura: you did not travel."
+        "body": "The trip to {opponent} was banned by the questura: you did not travel.",
+        "refunded": "The trip to {opponent} was banned by the questura: you did not travel. You get back the €{refunded} you had already paid."
       },
       "capped": {
         "title": "The group cash does not cover it all",
@@ -4952,9 +4966,9 @@
     },
     "away-trip-offer": {
       "title": "A seat in the car",
-      "body": "{friend} has a free seat in the car for the next away match.",
+      "body": "{friend} has a free seat in the car for the next away match. Ticket and travel come to €{fare}, to be paid now.",
       "choice": {
-        "join": "Count me in (40 €)",
+        "join": "Count me in (€{fare})",
         "decline": "Not this time"
       }
     },
@@ -9582,6 +9596,139 @@
           "body": "You put the lid on, and the box at the back of the wardrobe. You do the accounts all the same, down to the last coin, and they add up."
         }
       }
+    },
+    "purse-cellar": {
+      "title": "A cellar to clear",
+      "body": {
+        "v1": "{mate} has to clear an aunt's cellar by tomorrow: furniture, old newspapers, a washing machine. There is a van, and sixty euros for whoever helps.",
+        "v2": "{mate} calls halfway through the morning: there is a cellar to clear and it is too much for one person. Half a day, sixty euros in hand."
+      },
+      "choice": {
+        "paid": "Go, and take the sixty euros",
+        "free": "Go, but refuse the money",
+        "refuse": "You have other things to do"
+      },
+      "outcome": {
+        "paid": {
+          "title": "A broken back",
+          "body": "The washing machine was heavier than expected. In the end {mate} counts the notes on the bonnet and buys the drinks too."
+        },
+        "free": {
+          "title": "Not between friends",
+          "body": "{mate} insists twice, then puts the money away. Things like this are remembered."
+        },
+        "refuse": {
+          "title": "Someone else",
+          "body": "{mate} says it is all right and changes the subject."
+        }
+      }
+    },
+    "purse-boiler": {
+      "title": "The boiler",
+      "body": {
+        "v1": "The engineer closes the boiler door, shaking his head: the part has to be replaced. A new one costs two hundred and twenty euros, a used one a hundred and twenty, with no guarantee.",
+        "v2": "No more hot water from the tap. The quote is on the table: two hundred and twenty euros for the new part, a hundred and twenty for a used one."
+      },
+      "choice": {
+        "whole": "Have the new part fitted (€220)",
+        "used": "Take the used one (€120)",
+        "wait": "Make do for now"
+      },
+      "outcome": {
+        "whole": {
+          "title": "Repaired",
+          "body": "One afternoon and everything works. What is left is the hole in your wallet."
+        },
+        "usedOk": {
+          "title": "As good as new",
+          "body": "The used part does its job: hot water all over the house and a hundred euros saved."
+        },
+        "used": {
+          "title": "It works for now",
+          "body": "The boiler starts again with a noise it did not make before. The engineer says to keep an eye on it."
+        },
+        "usedBad": {
+          "title": "Stopped again",
+          "body": "The used part has given out. You wash with pans of heated water until someone you know gets it going again as best they can."
+        },
+        "wait": {
+          "title": "Pans on the stove",
+          "body": "You wash with pans of heated water, and one week turns into two. Then someone you know gets it going again as best they can."
+        }
+      }
+    },
+    "purse-empty-pockets": {
+      "title": "Empty pockets",
+      "body": {
+        "v1": "The match is a few days away and there is almost nothing in your wallet. {mate} notices when you do not order a drink: “I can lend you fifty, you give it back in a month.”",
+        "v2": "You count the coins twice and the sum does not change. {mate} sees you and speaks lower: “If you need fifty euros, just say so. In a month we are even.”"
+      },
+      "choice": {
+        "borrow": "Accept the loan",
+        "sell": "Sell a few old shirts",
+        "nothing": "Get by with what you have"
+      },
+      "outcome": {
+        "borrow": {
+          "title": "Fifty euros on loan",
+          "body": "{mate} hands you the notes folded in four, out of sight of the others. A month goes by quickly."
+        },
+        "sell": {
+          "title": "Three shirts fewer",
+          "body": "A lad at the market gives you twenty-five euros for three shirts. One was from your first year at the stadium."
+        },
+        "nothing": {
+          "title": "Tightening the belt",
+          "body": "You say thanks and change the subject. You will do without for a few days."
+        }
+      }
+    },
+    "purse-debt-day": {
+      "title": "{mate}'s fifty euros",
+      "body": {
+        "v1": "A month has gone by. {mate} says nothing, but says hello and stands there a moment too long.",
+        "v2": "“Those fifty euros…” {mate} leaves the sentence hanging. The month is up."
+      },
+      "choice": {
+        "repay": "Give the fifty euros back",
+        "delay": "Ask for more time"
+      },
+      "outcome": {
+        "repay": {
+          "title": "Even",
+          "body": "{mate} puts the notes away without counting them. “I knew there was nothing to worry about.”"
+        },
+        "delay": {
+          "title": "A poor showing",
+          "body": "{mate} shrugs, but by the evening three people know. You will not be asked for that money again, and it has not been forgotten."
+        }
+      }
+    },
+    "purse-group-short": {
+      "title": "Cash box almost empty",
+      "body": {
+        "v1": "{chair} empties the cash box on the table: a few notes, and the month is not over. No requests, just a look at whoever is there.",
+        "v2": "Voices are low at the clubhouse. {chair} has done the sums three times: like this it is hard to pay even for the material for the next match."
+      },
+      "choice": {
+        "fifty": "Put in fifty euros",
+        "twenty": "Put in twenty euros",
+        "none": "Say nothing"
+      },
+      "outcome": {
+        "fifty": {
+          "title": "On the table",
+          "body": "{chair} writes the sum in the register, with your name next to it. It is not a loan, and everybody knows it."
+        },
+        "twenty": {
+          "title": "What you can",
+          "body": "{chair} says thanks, puts it with the rest and writes the sum in the register."
+        },
+        "none": {
+          "title": "Silence",
+          "body": "You look at the floor until the subject changes. {chair} gathers the notes and closes the box."
+        }
+      }
     }
   },
   "newGame": {
@@ -9684,7 +9831,12 @@
     },
     "hiddenHint": "Revealed over time, through relationships and observation.",
     "absences": "Absences this season",
-    "absencesLast": "{count} (latest: {date})"
+    "absencesLast": "{count} (latest: {date})",
+    "tabs": "Profile sections",
+    "tab": {
+      "card": "Card",
+      "money": "Money"
+    }
   },
   "careerScreen": {
     "title": "Career",
@@ -9899,7 +10051,8 @@
       "fundraising": "Collections and parties",
       "party": "Parties, costs",
       "noReceipt": "Expenses without a receipt",
-      "repaid": "Money paid back"
+      "repaid": "Money paid back",
+      "given": "Given by you"
     },
     "lineTitle": "Group line",
     "ideology": "{axis} · intensity {intensity}",
@@ -14904,7 +15057,8 @@
       "events": "Events and tasks",
       "lawyers": "Lawyers",
       "costs": "Stops, arrests and fines",
-      "search": "Searches"
+      "search": "Searches",
+      "given": "Given by you"
     }
   },
   "hqMsg": {
@@ -15280,5 +15434,75 @@
     "return": "Put {amount} back in the cash",
     "returnDo": "Put back",
     "returnHint": "You pay it out of your own pocket, all at once, and only while nobody is checking. The talk remains."
+  },
+  "purseUi": {
+    "pocket": "In your pocket",
+    "salary": "Monthly salary",
+    "living": "Fixed monthly costs",
+    "opening": "At the start of the season you had {amount}.",
+    "closing": "In your pocket at the end",
+    "giveTitle": "For the group, out of your own pocket",
+    "giveNoGroup": "You are not a member of a group.",
+    "giveHint": "At most {amount} a month. People notice who reaches for their wallet, but respect is earned elsewhere.",
+    "giveLeft": "You can still give {amount} this month.",
+    "to": {
+      "treasury": "Group cash",
+      "legalFund": "Legal fund"
+    },
+    "toHint": {
+      "treasury": "Rent, material, away trips.",
+      "legalFund": "Lawyers, police stops and fines of the members."
+    },
+    "give": {
+      "treasury": "Give {amount} to the group cash",
+      "legalFund": "Give {amount} to the legal fund"
+    },
+    "jobsTitle": "Odd jobs",
+    "jobsHint": "What is going around this week, for those short of money. Paid on the spot.",
+    "jobsLeft": "Odd jobs still possible this month: {count}.",
+    "jobsRest": "Not another one before {date, day}.",
+    "jobDo": "Take it",
+    "jobPay": "Pays €{min} to €{max}.",
+    "jobCosts": "It takes a toll on: {list}.",
+    "cost": {
+      "morale": "morale",
+      "partner": "time as a couple",
+      "standing": "performance"
+    },
+    "job": {
+      "flyers": {
+        "name": "Flyers",
+        "text": "A morning around the blocks of the neighbourhood, one letterbox at a time."
+      },
+      "waiter": {
+        "name": "Waiting tables",
+        "text": "A restaurant is short of someone for the dinner shift. It ends late."
+      },
+      "mover": {
+        "name": "House moves",
+        "text": "A fourth floor with no lift. It takes a good back."
+      },
+      "warehouse": {
+        "name": "Night warehouse",
+        "text": "Pallets to unload until morning. You feel it the day after."
+      }
+    },
+    "kind": {
+      "salary": "Salary",
+      "oddJobs": "Odd jobs",
+      "eventsIn": "Other income",
+      "cashbox": "Taken from the group",
+      "living": "Fixed costs",
+      "seasonTicket": "Season ticket",
+      "tickets": "Home tickets",
+      "trips": "Away trips",
+      "hub": "Evenings at the clubhouse",
+      "fees": "Cards and dues",
+      "tasks": "Tasks",
+      "given": "Given to the group",
+      "cashback": "Put back in the group cash",
+      "legal": "Legal costs",
+      "eventsOut": "Other expenses"
+    }
   }
 }

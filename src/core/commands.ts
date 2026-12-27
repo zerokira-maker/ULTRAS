@@ -29,6 +29,7 @@ import { CURVA_COMMAND_HANDLERS, CURVA_COMMAND_SCHEMAS } from '@/sim/curva/comma
 import { CLUB_COMMAND_HANDLERS, CLUB_COMMAND_SCHEMAS } from '@/sim/club/commands';
 import { LAW_COMMAND_HANDLERS, LAW_COMMAND_SCHEMAS } from '@/sim/law/commands';
 import { ACCOUNTS_COMMAND_HANDLERS, ACCOUNTS_COMMAND_SCHEMAS } from '@/sim/economy/accountsCommands';
+import { PURSE_COMMAND_HANDLERS, PURSE_COMMAND_SCHEMAS } from '@/sim/economy/purseCommands';
 import { MERCH_COMMAND_HANDLERS, MERCH_COMMAND_SCHEMAS } from '@/sim/economy/merchCommands';
 import { MEDIA_COMMAND_HANDLERS, MEDIA_COMMAND_SCHEMAS } from '@/sim/media/commands';
 import { TRIPS_COMMAND_HANDLERS, TRIPS_COMMAND_SCHEMAS } from '@/sim/trips/plan';
@@ -58,6 +59,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...EQUIPMENT_COMMAND_SCHEMAS,
   ...MERCH_COMMAND_SCHEMAS,
   ...ACCOUNTS_COMMAND_SCHEMAS,
+  ...PURSE_COMMAND_SCHEMAS,
   ...HQ_COMMAND_SCHEMAS,
   ...TRIPS_COMMAND_SCHEMAS,
   ...RIVALS_COMMAND_SCHEMAS,
@@ -104,6 +106,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...EQUIPMENT_COMMAND_HANDLERS,
   ...MERCH_COMMAND_HANDLERS,
   ...ACCOUNTS_COMMAND_HANDLERS,
+  ...PURSE_COMMAND_HANDLERS,
   ...HQ_COMMAND_HANDLERS,
   ...TRIPS_COMMAND_HANDLERS,
   ...RIVALS_COMMAND_HANDLERS,

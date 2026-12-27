@@ -131,13 +131,13 @@ function playThrough(c: (typeof CASES)[number], choice: string): { kind: Kind; a
 /* ------------------------------------------------------------ every event */
 
 type Target = 'today' | 'home' | 'away';
-/** event / choice [/ outcome]: does he go, to which match, and what he pays at once for it. */
-const PRESENCE: Record<string, { goes: boolean; match: Target; price?: number }> = {
+/** event / choice [/ outcome]: does he go, to which match, and what he pays at once for it (fare: all that it costs him). */
+const PRESENCE: Record<string, { goes: boolean; match: Target; price?: number | 'fare' }> = {
   'away-ticket-queue/queue/queueOk': { goes: true, match: 'away', price: 25 },
   'away-ticket-queue/queue/queueFail': { goes: false, match: 'away' },
   'away-ticket-queue/friend': { goes: true, match: 'away', price: 25 },
   'away-ticket-queue/skip': { goes: false, match: 'away' },
-  'away-trip-offer/join': { goes: true, match: 'away', price: 40 },
+  'away-trip-offer/join': { goes: true, match: 'away', price: 'fare' },
   'exam-week/study': { goes: false, match: 'today' },
   'exam-week/both': { goes: true, match: 'today' },
   'exam-week/match': { goes: true, match: 'today' },
@@ -180,7 +180,7 @@ function ending(effects: readonly Effect[], outcome: string | undefined): Effect
 }
 
 describe('every event that says whether he goes', () => {
-  it.each(Object.entries(PRESENCE))('%s', (key, { goes, match, price = 0 }) => {
+  it.each(Object.entries(PRESENCE))('%s', (key, { goes, match, price: asked = 0 }) => {
     const [event, choice, outcome] = key.split('/') as [string, string, string | undefined];
     // Wages (saturday-shift) are not about the match.
     const effects = ending(eventDef(data, event)!.choices.find((c) => c.id === choice)!.effects, outcome).filter(
@@ -199,8 +199,9 @@ describe('every event that says whether he goes', () => {
     const friend = affiliatedGroup(ctx.world)!.memberIds.find((id) => id !== p.id)!;
     const target = findMatch(ctx.world, list[at]!.matchId)!.match;
     const [money, cost] = [p.personalMoney, matchCost(ctx.world, data, p, target)];
+    const price = asked === 'fare' ? cost : asked;
 
-    applyEffects(ctx, effects, { actors: { friend, mate: friend }, params: {}, eventId: event });
+    applyEffects(ctx, effects, { actors: { friend, mate: friend }, params: asked === 'fare' ? { fare: cost } : {}, eventId: event });
     expect(fixtures(ctx).filter((f) => p.career.matchPlan[f.matchId] === goes).map((f) => f.matchId)).toEqual([target.id]);
     // What he pays now is taken off the cost of the day, unless the money is simply lost.
     expect(p.personalMoney).toBe(money - price);

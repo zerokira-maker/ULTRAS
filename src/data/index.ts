@@ -15,6 +15,7 @@ import itemsBalance from './balance/items.json';
 import hqBalance from './balance/hq.json';
 import equipmentBalance from './balance/equipment.json';
 import accountsBalance from './balance/accounts.json';
+import purseBalance from './balance/purse.json';
 import merchBalance from './balance/merch.json';
 import clashesBalance from './balance/clashes.json';
 import justiceBalance from './balance/justice.json';
@@ -65,6 +66,7 @@ export const rawGameData: RawGameData = {
     equipment: equipmentBalance,
     merch: merchBalance,
     accounts: accountsBalance,
+    purse: purseBalance,
     clashes: clashesBalance,
     justice: justiceBalance,
     law: lawBalance,

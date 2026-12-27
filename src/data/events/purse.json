@@ -1,0 +1,238 @@
+{
+  "events": [
+    {
+      "id": "purse-cellar",
+      "phase": "morning",
+      "weight": 7,
+      "repeatable": true,
+      "cooldownDays": 120,
+      "expiresInDays": 3,
+      "conditions": [
+        { "type": "stat", "key": "personalMoney", "max": 900 },
+        { "type": "matchday", "value": false },
+        { "type": "injured", "value": false }
+      ],
+      "actors": { "mate": { "pick": "contact" } },
+      "choices": [
+        {
+          "id": "paid",
+          "riskHint": "low",
+          "effects": [
+            { "type": "money", "delta": 60 },
+            { "type": "stat", "key": "morale", "delta": -2 },
+            { "type": "relation", "actor": "mate", "delta": 2 },
+            { "type": "practice", "key": "physique", "amount": 2 },
+            { "type": "message", "key": "event.purse-cellar.outcome.paid" }
+          ]
+        },
+        {
+          "id": "free",
+          "riskHint": "low",
+          "effects": [
+            { "type": "stat", "key": "morale", "delta": -1 },
+            { "type": "relation", "actor": "mate", "delta": 7 },
+            { "type": "practice", "key": "physique", "amount": 2 },
+            { "type": "message", "key": "event.purse-cellar.outcome.free" }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": -2 },
+            { "type": "message", "key": "event.purse-cellar.outcome.refuse" }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "purse-boiler",
+      "phase": "evening",
+      "weight": 5,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "expiresInDays": 3,
+      "conditions": [
+        { "type": "month", "months": [10, 11, 12, 1, 2, 3] },
+        { "type": "occupation", "kinds": ["worker", "shift-worker", "self-employed"] }
+      ],
+      "choices": [
+        {
+          "id": "whole",
+          "riskHint": "low",
+          "requires": [{ "type": "stat", "key": "personalMoney", "min": 220 }],
+          "effects": [
+            { "type": "money", "delta": -220 },
+            { "type": "stat", "key": "morale", "delta": 1 },
+            { "type": "message", "key": "event.purse-boiler.outcome.whole" }
+          ]
+        },
+        {
+          "id": "used",
+          "riskHint": "medium",
+          "requires": [{ "type": "stat", "key": "personalMoney", "min": 120 }],
+          "effects": [
+            { "type": "money", "delta": -120 },
+            {
+              "type": "random",
+              "outcomes": [
+                { "weight": 3, "effects": [{ "type": "message", "key": "event.purse-boiler.outcome.usedOk" }] },
+                {
+                  "weight": 2,
+                  "effects": [
+                    { "type": "message", "key": "event.purse-boiler.outcome.used" },
+                    {
+                      "type": "delay",
+                      "days": 25,
+                      "effects": [
+                        { "type": "stat", "key": "morale", "delta": -4 },
+                        { "type": "message", "key": "event.purse-boiler.outcome.usedBad" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "high",
+          "effects": [
+            { "type": "stat", "key": "morale", "delta": -5 },
+            { "type": "stat", "key": "familyPressure", "delta": 4 },
+            { "type": "message", "key": "event.purse-boiler.outcome.wait" }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "purse-empty-pockets",
+      "phase": "evening",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 60,
+      "expiresInDays": 2,
+      "conditions": [
+        { "type": "stat", "key": "personalMoney", "max": 40 },
+        { "type": "hasNextMatch", "withinDays": 4 }
+      ],
+      "actors": { "mate": { "pick": "contact", "minRelation": 5 } },
+      "choices": [
+        {
+          "id": "borrow",
+          "riskHint": "medium",
+          "effects": [
+            { "type": "money", "delta": 50 },
+            { "type": "message", "key": "event.purse-empty-pockets.outcome.borrow" },
+            {
+              "type": "delay",
+              "days": 30,
+              "effects": [
+                { "type": "chain", "eventId": "purse-debt-day" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sell",
+          "riskHint": "low",
+          "effects": [
+            { "type": "money", "delta": 25 },
+            { "type": "stat", "key": "morale", "delta": -3 },
+            { "type": "message", "key": "event.purse-empty-pockets.outcome.sell" }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "low",
+          "effects": [
+            { "type": "stat", "key": "morale", "delta": -1 },
+            { "type": "message", "key": "event.purse-empty-pockets.outcome.nothing" }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "purse-debt-day",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "expiresInDays": 5,
+      "conditions": [],
+      "actors": { "mate": { "pick": "contact" } },
+      "choices": [
+        {
+          "id": "repay",
+          "riskHint": "low",
+          "requires": [{ "type": "stat", "key": "personalMoney", "min": 50 }],
+          "effects": [
+            { "type": "money", "delta": -50 },
+            { "type": "relation", "actor": "mate", "delta": 3 },
+            { "type": "message", "key": "event.purse-debt-day.outcome.repay" }
+          ]
+        },
+        {
+          "id": "delay",
+          "riskHint": "high",
+          "effects": [
+            { "type": "relation", "actor": "mate", "delta": -10 },
+            { "type": "stat", "key": "respect", "delta": -1 },
+            { "type": "message", "key": "event.purse-debt-day.outcome.delay" }
+          ]
+        }
+      ],
+      "defaultChoice": "delay"
+    },
+    {
+      "id": "purse-group-short",
+      "phase": "evening",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 90,
+      "expiresInDays": 4,
+      "conditions": [
+        { "type": "level", "min": 1 },
+        { "type": "hq", "value": true },
+        { "type": "stat", "key": "treasury", "max": 400 },
+        { "type": "stat", "key": "personalMoney", "min": 20 }
+      ],
+      "actors": { "chair": { "pick": "boardMember" } },
+      "choices": [
+        {
+          "id": "fifty",
+          "riskHint": "low",
+          "requires": [{ "type": "stat", "key": "personalMoney", "min": 50 }],
+          "effects": [
+            { "type": "give", "to": "treasury", "amount": 50 },
+            { "type": "relation", "actor": "chair", "delta": 5 },
+            { "type": "stat", "key": "respect", "delta": 1 },
+            { "type": "message", "key": "event.purse-group-short.outcome.fifty" }
+          ]
+        },
+        {
+          "id": "twenty",
+          "riskHint": "low",
+          "requires": [{ "type": "stat", "key": "personalMoney", "min": 20 }],
+          "effects": [
+            { "type": "give", "to": "treasury", "amount": 20 },
+            { "type": "relation", "actor": "chair", "delta": 2 },
+            { "type": "message", "key": "event.purse-group-short.outcome.twenty" }
+          ]
+        },
+        {
+          "id": "none",
+          "riskHint": "medium",
+          "effects": [
+            { "type": "relation", "actor": "chair", "delta": -2 },
+            { "type": "message", "key": "event.purse-group-short.outcome.none" }
+          ]
+        }
+      ],
+      "defaultChoice": "none"
+    }
+  ]
+}

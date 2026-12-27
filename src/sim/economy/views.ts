@@ -4,7 +4,7 @@
  * Tables are in whole euros that always add up: along a row, down a column, and from one balance to
  * the next, so that the last one is the cash of today.
  */
-import { month as monthOf } from '@/core/date';
+import { month as monthOf, type GameDate } from '@/core/date';
 import { seasonOf, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { round1 } from '@/sim/football/math';
@@ -124,11 +124,11 @@ export function buildBook<K extends string>(kinds: readonly K[], periods: readon
   };
 }
 
-/** Every month of the season up to this one, also when nothing has moved; of a group born meanwhile, since then. */
-function monthsSoFar(world: World, data: GameData, group: Group): string[] {
+/** Every month of the season up to this one, also when nothing has moved; of what started meanwhile, since then. */
+function monthsSoFar(world: World, data: GameData, since: GameDate | null): string[] {
   const { month: start } = data.balance.time.seasonStart;
   const now = world.date.slice(0, 7);
-  const born = group.foundedOn?.slice(0, 7) ?? '';
+  const born = since?.slice(0, 7) ?? '';
   const out: string[] = [];
   for (let i = 0; i < 12; i++) {
     const index = start - 1 + i;
@@ -143,12 +143,25 @@ function bookUpToNow<K extends string>(kinds: readonly K[], periods: readonly Pe
   return buildBook(kinds, periods, round1(now - add(periods.map((p) => sumOf(p.lines)))));
 }
 
-function booksOf(world: World, data: GameData, group: Group): GroupBooks {
-  const monthly = monthsSoFar(world, data, group).map((id) => ({ id, entry: group.ledger.find((e) => e.month === id) }));
-  const months = bookUpToNow(CASH_KINDS, monthly.map(({ id, entry }) => ({ id, lines: entry?.lines ?? {} })), group.treasury);
-  const past = group.ledgerSeasons.filter((s) => s.season < world.season);
+/** Months of this season and every season kept, up to what there is now: the cash of a group, the protagonist's money (purseViews.ts). */
+export function periodBooks<K extends string>(
+  world: World,
+  data: GameData,
+  kinds: readonly K[],
+  register: { months: readonly { month: string; lines: Lines<K> }[]; seasons: readonly { season: number; lines: Lines<K> }[] },
+  now: number,
+  since: GameDate | null,
+): { months: BookView<K>; seasons: BookView<K> } {
+  const linesOf = (id: string): Lines<K> => register.months.find((e) => e.month === id)?.lines ?? {};
+  const months = bookUpToNow(kinds, monthsSoFar(world, data, since).map((id) => ({ id, lines: linesOf(id) })), now);
+  const past = register.seasons.filter((s) => s.season < world.season).map((s) => ({ id: String(s.season), lines: s.lines }));
   // The season in progress is the total of its months, to the euro.
-  const now: Lines<CashKind> = Object.fromEntries(months.rows.map((r) => [r.kind, r.total]));
+  const current = Object.fromEntries(months.rows.map((r) => [r.kind, r.total])) as Lines<K>;
+  return { months, seasons: bookUpToNow(kinds, [...past, { id: String(world.season), lines: current }], Math.round(now)) };
+}
+
+function booksOf(world: World, data: GameData, group: Group): GroupBooks {
+  const register = { months: group.ledger, seasons: group.ledgerSeasons };
   const funded = fundedGroup(world, data);
   const { seasonStart } = data.balance.time;
   const forecast = buildBook(
@@ -162,17 +175,16 @@ function booksOf(world: World, data: GameData, group: Group): GroupBooks {
     cash: Math.round(group.treasury),
     legalFund: Math.round(group.legalFund),
     season: world.season,
-    months,
-    seasons: bookUpToNow(
-      CASH_KINDS,
-      [...past.map((s) => ({ id: String(s.season), lines: s.lines })), { id: String(world.season), lines: now }],
-      Math.round(group.treasury),
-    ),
+    ...periodBooks(world, data, CASH_KINDS, register, group.treasury, group.foundedOn),
     newborn: group.foundedOn !== null && seasonOf(group.foundedOn, seasonStart) === world.season,
     forecast,
     expected: { month: forecast.periods[inSeason - 1]!, cash: forecast.closing[inSeason - 1]! },
     pastCalendar: inSeason < forecast.periods.length,
-    legal: bookUpToNow(LEGAL_KINDS, monthly.map(({ id, entry }) => ({ id, lines: entry?.legal ?? {} })), group.legalFund),
+    legal: bookUpToNow(
+      LEGAL_KINDS,
+      monthsSoFar(world, data, group.foundedOn).map((id) => ({ id, lines: group.ledger.find((e) => e.month === id)?.legal ?? {} })),
+      group.legalFund,
+    ),
     legalShare: financeBreakdown(data, group, monthOf(world.date)).legalFund,
     canFund: typeof funded !== 'string' && funded.id === group.id,
   };

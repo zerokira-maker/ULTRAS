@@ -22,6 +22,7 @@ import { ITEM_STORAGES, type ItemStorage } from './itemsBalance';
 import { EQUIPMENT, type Equipment } from './equipmentBalance';
 import { ACCOUNTS_OPS, type AccountsOp } from './accountsBalance';
 import { MERCH, type Merch } from './merchBalance';
+import { GIVE_TO, type GiveTo } from './purseBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
@@ -288,6 +289,8 @@ export type Condition =
    * is: at least one of these holds. not: none of these does. False when there is no such match.
    */
   | { type: 'weather'; at: (typeof WEATHER_PLACES)[number]; is?: WeatherTrait[]; not?: WeatherTrait[] }
+  /** M8: he has the {fare}: what the match offered by the event (effect attendMatch) costs him. For `requires`. */
+  | { type: 'fare' }
   /** Extra random gate (consumes the engine RNG). Use sparingly: prefer weight. */
   | { type: 'chance'; p: number }
   | { type: 'any'; conditions: Condition[] }
@@ -431,6 +434,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       is: z.array(z.enum(WEATHER_TRAITS)).min(1).optional(),
       not: z.array(z.enum(WEATHER_TRAITS)).min(1).optional(),
     }),
+    z.object({ type: z.literal('fare') }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
     z.object({ type: z.literal('not'), condition: conditionSchema }),
@@ -455,6 +459,8 @@ export type Effect =
   | { type: 'money'; delta: number }
   /** Group treasury (euro). */
   | { type: 'treasury'; delta: number }
+  /** M8: the protagonist gives his group money out of his pocket (sim/economy/giving.ts): at most what he has. Nothing if he is in none. */
+  | { type: 'give'; to: GiveTo; amount: number }
   | { type: 'relation'; actor: string; delta: number }
   | { type: 'flag'; key: string; op: 'set' | 'add' | 'clear'; value?: number }
   /** News item (key.title / key.body). toInbox also sends it to the inbox as 'news'. */
@@ -586,9 +592,9 @@ export type Effect =
   | { type: 'skipMatch'; which: 'today' | 'next'; home?: boolean }
   /**
    * M7: the opposite: he goes to that match. price: what he pays now for it (ticket, seat in a car), taken off what
-   * the match costs him on the day. Nothing is paid when there is no such match.
+   * the match costs him on the day; 'fare': all of it, the {fare} of the texts. Nothing is paid when there is no such match.
    */
-  | { type: 'attendMatch'; which: 'today' | 'next'; home?: boolean; price?: number };
+  | { type: 'attendMatch'; which: 'today' | 'next'; home?: boolean; price?: number | 'fare' };
 
 const checkFields = {
   attributes: z.array(anyAttributeKeySchema).min(1),
@@ -614,6 +620,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     }),
     z.object({ type: z.literal('money'), delta: z.number() }),
     z.object({ type: z.literal('treasury'), delta: z.number() }),
+    z.object({ type: z.literal('give'), to: z.enum(GIVE_TO), amount: z.number().positive() }),
     z.object({ type: z.literal('relation'), actor: actorNameSchema, delta: z.number() }),
     z.object({
       type: z.literal('flag'),
@@ -743,7 +750,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       type: z.literal('attendMatch'),
       which: z.enum(['today', 'next']),
       home: z.boolean().optional(),
-      price: z.number().positive().optional(),
+      price: z.union([z.number().positive(), z.literal('fare')]).optional(),
     }),
   ]),
 );

@@ -4,13 +4,15 @@
  * RNG draws happen in effect order (random, check, chained events...).
  */
 import { moveCash } from '@/sim/economy/ledger';
+import { give } from '@/sim/economy/giving';
+import { movePurse } from '@/sim/economy/purse';
 import { addDays, diffDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
 import { newId } from '@/core/world';
 import type { Effect } from '@/data/schemas/events';
-import { payAhead } from '@/sim/career/attendance';
+import { payAhead, payInFull } from '@/sim/career/attendance';
 import { applyPartnerEffect, changeSatisfaction } from '@/sim/career/partner';
 import { grantProtagonistRole } from '@/sim/career/promotion';
 import { assignTask } from '@/sim/career/tasks';
@@ -113,8 +115,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     }
     case 'money': {
       // A cost takes at most what is in the pocket: events never create debts.
-      const floor = Math.min(p.personalMoney, 0);
-      p.personalMoney = round1(Math.max(floor, p.personalMoney + e.delta));
+      movePurse(world, data, e.delta < 0 ? 'eventsOut' : 'eventsIn', e.delta);
       return;
     }
     case 'treasury': {
@@ -123,6 +124,9 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       if (group) moveCash(world, data, group, e.delta < 0 ? 'eventsOut' : 'eventsIn', e.delta);
       return;
     }
+    case 'give':
+      give(world, data, e.to, e.amount);
+      return;
     case 'relation': {
       const id = scope.actors[e.actor];
       if (id) changeRelation(world, p.id, id, e.delta);
@@ -321,7 +325,9 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       const next = matchOfEffect(world, data, e);
       if (!next) return;
       p.career.matchPlan[next.matchId] = e.type === 'attendMatch';
-      if (e.type === 'attendMatch' && e.price) payAhead(p, next.matchId, e.price);
+      if (e.type !== 'attendMatch' || !e.price) return;
+      if (e.price === 'fare') payInFull(world, data, next.matchId, Number(scope.params.fare ?? 0));
+      else payAhead(world, data, next.matchId, e.price);
       return;
     }
   }

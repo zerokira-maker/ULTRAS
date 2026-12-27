@@ -24,6 +24,7 @@ import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { movePurse } from '@/sim/economy/purse';
 import { canPay, getProtagonist } from '@/sim/members/people';
 import { average } from '@/sim/members/growth';
 import { getRelation } from '@/sim/members/relations';
@@ -253,7 +254,7 @@ export function evaluateApplications(ctx: SimContext): void {
         continue;
       }
     }
-    p.personalMoney -= def.fee;
+    movePurse(world, data, 'fees', -def.fee);
     grantProtagonistRole(ctx, roleId, 'candidacy');
     pushMessage(ctx, {
       kind: 'info',

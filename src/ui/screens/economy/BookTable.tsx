@@ -14,6 +14,7 @@ export function BookTable({
   kindLabel,
   total = false,
   inAndOut = true,
+  closingLabel,
   testId,
 }: {
   book: BookView;
@@ -26,6 +27,8 @@ export function BookTable({
   total?: boolean;
   /** Rows with everything that came in and went out. */
   inAndOut?: boolean;
+  /** Of the last row; default: what is in the cash. */
+  closingLabel?: string;
   testId: string;
 }) {
   const { t } = useTranslation();
@@ -69,7 +72,7 @@ export function BookTable({
           {inAndOut && row(t('economyUi.income'), book.income, sum(book.income), estyles.first)}
           {inAndOut && row(t('economyUi.expenses'), book.expenses, sum(book.expenses))}
           {row(t('groupUi.finance.net'), book.net, sum(book.net), inAndOut ? estyles.strong : `${estyles.strong} ${estyles.first}`)}
-          {row(t('economyUi.closing'), book.closing, book.closing.at(-1) ?? book.opening, estyles.strong, (n) =>
+          {row(closingLabel ?? t('economyUi.closing'), book.closing, book.closing.at(-1) ?? book.opening, estyles.strong, (n) =>
             formatNumber(n, language),
           )}
         </tbody>

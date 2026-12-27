@@ -14,6 +14,7 @@ import type { SimContext } from '@/core/system';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
+import { movePurse } from '@/sim/economy/purse';
 import { affiliatedGroup } from '@/sim/events/context';
 import { findMatch, tierOfClub } from '@/sim/football/state';
 import { bestContact } from '@/sim/group/queries';
@@ -81,7 +82,7 @@ export function buySeasonTicket(ctx: SimContext): CommandResult {
     return { ok: false, errorKey: 'error.career.seasonTicketOwned' };
   const price = seasonTicketPrice(world, data);
   if (p.personalMoney < price) return { ok: false, errorKey: 'error.career.money' };
-  p.personalMoney -= price;
+  movePurse(world, data, 'seasonTicket', -price);
   p.career.seasonTicketSeason = target;
   refreshLadder(ctx);
   return { ok: true };
@@ -114,7 +115,7 @@ export function visitHub(ctx: SimContext): CommandResult {
   if (!group || !group.hq) return { ok: false, errorKey: 'error.career.noHub' };
   if (p.career.hubVisits.lastOn === world.date) return { ok: false, errorKey: 'error.career.hubVisited' };
   if (!canPay(p, cfg.cost)) return { ok: false, errorKey: 'error.career.money' };
-  p.personalMoney -= cfg.cost;
+  movePurse(world, data, 'hub', -cfg.cost);
   p.career.hubVisits.season += 1;
   p.career.hubVisits.career += 1;
   p.career.hubVisits.lastOn = world.date;

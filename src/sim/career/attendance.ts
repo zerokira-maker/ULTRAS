@@ -12,6 +12,7 @@ import type { ID, TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { AttributeKey } from '@/data/schemas/people';
 import { homeTicket } from '@/sim/club/agreements';
+import { movePurse } from '@/sim/economy/purse';
 import { tell as tellClub } from '@/sim/club/news';
 import { curvaOutOf, sectorClosed } from '@/sim/club/sector';
 import { affiliatedGroup, todaysMatch } from '@/sim/events/context';
@@ -56,14 +57,22 @@ function standClosed(world: World, data: GameData, p: Protagonist, m: Match): bo
 }
 
 /** He pays now for a match to come (a ticket, a seat in a car): at most what is in his pocket. */
-export function payAhead(p: Protagonist, matchId: ID, price: number): void {
-  const paid = clamp(price, 0, Math.max(0, p.personalMoney));
-  p.personalMoney = round1(p.personalMoney - paid);
-  p.career.paidAhead[matchId] = round1((p.career.paidAhead[matchId] ?? 0) + paid);
+export function payAhead(world: World, data: GameData, matchId: ID, price: number): void {
+  const { paidAhead } = getProtagonist(world).career;
+  const match = findMatch(world, matchId)?.match;
+  const paid = -movePurse(world, data, match && isHomeMatch(world, match) ? 'tickets' : 'trips', -price);
+  paidAhead[matchId] = round1((paidAhead[matchId] ?? 0) + paid);
+}
+
+/** He pays now all that a match to come costs him (`fare`, as he was told): on the day nobody asks him for more. */
+export function payInFull(world: World, data: GameData, matchId: ID, fare: number): void {
+  payAhead(world, data, matchId, fare);
+  getProtagonist(world).purse.settled.push(matchId);
 }
 
 /** What is left of a price once what he has already paid for that match is taken off. */
 export function stillToPay(p: Protagonist, matchId: ID, price: number): number {
+  if (p.purse.settled.includes(matchId)) return 0;
   return Math.max(0, price - (p.career.paidAhead[matchId] ?? 0));
 }
 
@@ -98,13 +107,16 @@ export function plansToAttend(world: World, p: Protagonist, m: Match): boolean {
 /** closed: his sector is, the curva decides where he is (closedStand). none: he was not going anyway. */
 export type AbsenceReason = 'closed' | 'none' | 'daspo' | 'injured' | 'banned' | 'money';
 
+const bannedTrip = (world: World, m: Match): boolean =>
+  !isHomeMatch(world, m) && world.matchdayPlans?.[m.id]?.travel?.status === 'banned';
+
 /** What shuts him out of a match whatever he decides, as far as is known today: he can still work behind the scenes. */
 export function shutOutOf(world: World, p: Protagonist, m: Match): 'daspo' | 'injured' | 'banned' | null {
   // DASPO (sez. 19): no stadium.
   if (hasActiveDaspo(p, m.date)) return 'daspo';
   if (isInjured(p, m.date)) return 'injured';
   // Away ban (questura, sez. 17): no trip for anyone.
-  if (!isHomeMatch(world, m) && world.matchdayPlans?.[m.id]?.travel?.status === 'banned') return 'banned';
+  if (bannedTrip(world, m)) return 'banned';
   return null;
 }
 
@@ -156,16 +168,18 @@ export function processFollowedMatch(ctx: SimContext): void {
   const p = getProtagonist(world);
   const cfg = data.balance.career;
   const home = isHomeMatch(world, m);
-  const reason = absenceReason(world, data, p, m);
+  // A banned trip gives back what he had paid for it, also if he had given up meanwhile: that is what he is told.
+  const refunded = bannedTrip(world, m) ? movePurse(world, data, 'trips', p.career.paidAhead[m.id] ?? 0) : 0;
+  const reason = refunded > 0 ? 'banned' : absenceReason(world, data, p, m);
   const attended = reason === null;
   const outside = reason === 'closed' && closedStand(ctx, p, m);
   if (attended) {
-    p.personalMoney -= matchCost(world, data, p, m);
+    movePurse(world, data, home ? 'tickets' : 'trips', -matchCost(world, data, p, m));
     const opponent = clubDef(data, home ? m.away : m.home).name;
     rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
     countAttendance(p, home);
     stand(ctx, p, home);
-  } else if (reason !== 'closed' && reason !== 'none') tellMissed(ctx, p, m, reason);
+  } else if (reason !== 'closed' && reason !== 'none') tellMissed(ctx, p, m, reason, refunded);
   const moraleTable = attended || outside ? cfg.attendance.morale : cfg.attendance.absentMorale;
   p.status.morale = clamp(p.status.morale + moraleTable[outcome], 0, 100);
   const opponentId = m.home === world.followedClubId ? m.away : m.home;
@@ -173,11 +187,18 @@ export function processFollowedMatch(ctx: SimContext): void {
   matchDayForTwo(world, data, p, attended || outside ? (home ? 'home' : 'away') : 'free');
   delete p.career.matchPlan[m.id];
   delete p.career.paidAhead[m.id];
+  p.purse.settled = p.purse.settled.filter((id) => id !== m.id);
   refreshLadder(ctx);
 }
 
 /** He meant to go and could not: the message says why. */
-function tellMissed(ctx: SimContext, p: Protagonist, m: Match, reason: Exclude<AbsenceReason, 'closed' | 'none'>): void {
+function tellMissed(
+  ctx: SimContext,
+  p: Protagonist,
+  m: Match,
+  reason: Exclude<AbsenceReason, 'closed' | 'none'>,
+  refunded: number,
+): void {
   const { world, data } = ctx;
   const texts: Record<typeof reason, [bodyKey: string, params: TextParams]> = {
     daspo: [
@@ -185,7 +206,7 @@ function tellMissed(ctx: SimContext, p: Protagonist, m: Match, reason: Exclude<A
       { until: p.status.daspo?.until ?? '', reporting: p.status.daspo?.reporting ? 1 : 0 },
     ],
     injured: ['inbox.career.missedMatch.body.unavailable', {}],
-    banned: ['trips.msg.missedBanned.body', { opponent: clubDef(data, m.home).name }],
+    banned: [`trips.msg.missedBanned.${refunded > 0 ? 'refunded' : 'body'}`, { opponent: clubDef(data, m.home).name, refunded }],
     money: ['inbox.career.missedMatch.body.money', { cost: matchCost(world, data, p, m) }],
   };
   const [bodyKey, params] = texts[reason];

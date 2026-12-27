@@ -52,7 +52,8 @@ export const monthlyReportSystem: SimSystem = {
         legal: -(net.legal + net.legalFund),
         choreography: -net.choreography,
         merch: signed(net.merchIn + net.merchOut),
-        fundraising: signed(net.fundraising + net.party),
+        // With what the protagonist put in out of his pocket.
+        fundraising: signed(net.fundraising + net.party + net.given),
         events: signed(net.eventsIn + net.eventsOut),
         merger: net.merger,
         repaid: net.repaid,

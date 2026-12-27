@@ -18,6 +18,7 @@
  *   params: {months} {until} {reporting} (0/1) {cost}.
  */
 import { moveCash, moveLegalFund } from '@/sim/economy/ledger';
+import { movePurse } from '@/sim/economy/purse';
 import { addDays, daysInMonth, parseDate, formatDate, type GameDate } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import { lotKey } from '@/core/lots';
@@ -147,11 +148,8 @@ export function payLegalCost(world: World, data: GameData, m: Member, cost: numb
   if (g) {
     left += moveLegalFund(world, data, g, 'costs', -left);
   }
-  const p = protagonistOf(world, m);
-  if (left > 0 && p) {
-    const own = Math.min(Math.max(0, p.personalMoney), left);
-    p.personalMoney = round1(p.personalMoney - own);
-    left -= own;
+  if (left > 0 && isProtagonist(world, m.id)) {
+    left += movePurse(world, data, 'legal', -left);
   } else if (left > 0 && g) {
     const cap = Math.max(0, g.treasury) * data.balance.law.maxTreasuryShare;
     left += moveCash(world, data, g, 'legal', -Math.min(cap, left));

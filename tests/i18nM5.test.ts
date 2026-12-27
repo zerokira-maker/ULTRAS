@@ -26,6 +26,12 @@ import { CASH_KINDS } from '@/sim/economy/ledger';
 import { FUNDRAISING_ERRORS, fundraisingErrorKey } from '@/sim/economy/fundraising';
 import { ACCOUNTS_ERRORS, accountsErrorKey } from '@/sim/economy/accounts';
 import { ACCOUNTS_MESSAGES, ACCOUNTS_NEWS } from '@/sim/economy/accountsMessages';
+import { GIVE_TO } from '@/data/schemas/purseBalance';
+import { GIVE_ERRORS, giveErrorKey } from '@/sim/economy/giving';
+import { ODD_JOB_ERRORS, oddJobErrorKey } from '@/sim/economy/oddJobs';
+import { PURSE_KINDS } from '@/sim/economy/purse';
+import { JOB_COSTS } from '@/sim/economy/purseViews';
+import { realData } from './helpers';
 import { MERCH_ERRORS, merchErrorKey } from '@/sim/economy/merch';
 import { MERCH_MESSAGES, MERCH_NEWS } from '@/sim/economy/merchMessages';
 import { EQUIPMENT_ERRORS, unitsOf } from '@/sim/group/equipment';
@@ -131,6 +137,14 @@ function m5Keys(): string[] {
   for (const k of ACCOUNTS_NEWS) titleBody(`news.accounts.${k}`);
   for (const k of VOICE_LEVELS) keys.push(`accountsUi.voices.${k}`);
   for (const k of ['Repaid', 'MergerRepaid']) keys.push(`inbox.monthlyReport.detail${k}`);
+  // The protagonist's own money (sim/economy/purse*.ts, giving.ts, oddJobs.ts).
+  for (const k of GIVE_ERRORS) keys.push(giveErrorKey(k));
+  for (const k of ODD_JOB_ERRORS) keys.push(oddJobErrorKey(k));
+  for (const k of PURSE_KINDS) keys.push(`purseUi.kind.${k}`);
+  for (const k of GIVE_TO) keys.push(`purseUi.to.${k}`, `purseUi.toHint.${k}`, `purseUi.give.${k}`);
+  for (const k of JOB_COSTS) keys.push(`purseUi.cost.${k}`);
+  for (const { id } of realData().balance.purse.oddJobs.jobs) keys.push(`purseUi.job.${id}.name`, `purseUi.job.${id}.text`);
+  for (const k of ['card', 'money']) keys.push(`profile.tab.${k}`);
   // Merchandise, collections and parties (sim/economy/merch*.ts, fundraising*.ts).
   for (const k of MERCH_ERRORS) keys.push(merchErrorKey(k));
   for (const k of FUNDRAISING_ERRORS) keys.push(fundraisingErrorKey(k));

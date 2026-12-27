@@ -347,6 +347,8 @@ describe('shipped texts render without raw placeholders', () => {
       ...(e.conditions.some((c) => c.type === 'accounts' && c.caught && c.caught !== 'nobody') && { stolen: 120 }),
       ...(e.conditions.some((c) => c.type === 'merch' && c.old) && { oldPieces: 40 }),
       ...(e.conditions.some((c) => c.type === 'fundraiser' && c.partyIn) && { partyDay: '2026-10-08' }),
+      // What the match offered costs him (prepareEvent).
+      ...(JSON.stringify(e.choices).includes('"price":"fare"') && { fare: 51 }),
       ...(asked.some((c) => c.offer) && { newPlace: '$t(hqPlace.a.small)', newRent: 150, newCost: 450 }),
     };
   }

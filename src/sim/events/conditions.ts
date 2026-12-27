@@ -179,6 +179,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return p.career.lastMatch?.date === world.date && p.career.lastMatch.attended;
     case 'weather':
       return weatherCondition(world, data, c);
+    case 'fare':
+      return p.personalMoney >= Number(scope.params.fare ?? 0);
     case 'chance':
       return ctx.rng.chance(c.p);
     case 'any':

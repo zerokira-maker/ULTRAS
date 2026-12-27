@@ -185,15 +185,9 @@
         {
           "id": "join",
           "riskHint": "medium",
-          "requires": [
-            {
-              "type": "stat",
-              "key": "personalMoney",
-              "min": 40
-            }
-          ],
+          "requires": [{ "type": "fare" }],
           "effects": [
-            { "type": "attendMatch", "which": "next", "home": false, "price": 40 },
+            { "type": "attendMatch", "which": "next", "home": false, "price": "fare" },
             {
               "type": "relation",
               "actor": "friend",

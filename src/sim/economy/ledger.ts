@@ -16,6 +16,7 @@ export const CASH_KINDS = [
   'bar',
   'merchIn',
   'fundraising',
+  'given',
   'eventsIn',
   'repaid',
   'merger',
@@ -34,7 +35,7 @@ export const CASH_KINDS = [
 export type CashKind = (typeof CASH_KINDS)[number];
 
 /** Labels: economyUi.fund.<kind>. */
-export const LEGAL_KINDS = ['dues', 'transfer', 'merger', 'events', 'lawyers', 'costs', 'search'] as const;
+export const LEGAL_KINDS = ['dues', 'transfer', 'given', 'merger', 'events', 'lawyers', 'costs', 'search'] as const;
 export type LegalKind = (typeof LEGAL_KINDS)[number];
 
 /** Net euro moved, per kind (positive = in). */
@@ -58,7 +59,7 @@ export interface LedgerSeason extends LedgerEntry {
 }
 
 /** The last entry when it is the right one, else a new one; the oldest beyond `max` go. */
-function entryFor<T extends LedgerEntry>(entries: T[], isIt: (entry: T) => boolean, make: () => T, max: number): T {
+function entryFor<T>(entries: T[], isIt: (entry: T) => boolean, make: () => T, max: number): T {
   const last = entries.at(-1);
   if (last && isIt(last)) return last;
   const entry = make();
@@ -67,21 +68,30 @@ function entryFor<T extends LedgerEntry>(entries: T[], isIt: (entry: T) => boole
   return entry;
 }
 
-function write(world: World, data: GameData, group: Group, add: (entry: LedgerEntry) => void): void {
+/** Writes down in the month and in the season of today, of a group or of the protagonist (purse.ts). */
+export function bookIn<E extends object>(
+  world: World,
+  data: GameData,
+  { months, seasons }: { months: (E & { month: string })[]; seasons: (E & { season: number })[] },
+  empty: () => E,
+  add: (entry: E) => void,
+): void {
   const { ledgerMonths, ledgerSeasons } = data.balance.economy;
   const month = world.date.slice(0, 7);
   const season = seasonOf(world.date, data.balance.time.seasonStart);
-  const empty = (): LedgerEntry => ({ lines: {}, legal: {} });
-  add(entryFor(group.ledger, (e) => e.month === month, () => ({ month, ...empty() }), ledgerMonths));
-  add(entryFor(group.ledgerSeasons, (e) => e.season === season, () => ({ season, ...empty() }), ledgerSeasons));
+  add(entryFor(months, (e) => e.month === month, () => ({ month, ...empty() }), ledgerMonths));
+  add(entryFor(seasons, (e) => e.season === season, () => ({ season, ...empty() }), ledgerSeasons));
 }
 
-const addTo = <K extends string>(lines: Lines<K>, kind: K, amount: number): void => {
+const write = (world: World, data: GameData, group: Group, add: (entry: LedgerEntry) => void): void =>
+  bookIn<LedgerEntry>(world, data, { months: group.ledger, seasons: group.ledgerSeasons }, () => ({ lines: {}, legal: {} }), add);
+
+export const addTo = <K extends string>(lines: Lines<K>, kind: K, amount: number): void => {
   lines[kind] = round1((lines[kind] ?? 0) + amount);
 };
 
 /** What really moves: an expense takes at most what is there (who asks for the rest keeps the account: Group.hq.owed). */
-const movable = (there: number, delta: number): number =>
+export const movable = (there: number, delta: number): number =>
   round1(delta < 0 ? Math.max(delta, -Math.max(0, there)) : delta);
 
 /** Adds `delta` to the group's treasury. Returns the amount actually moved. */

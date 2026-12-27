@@ -1,0 +1,15 @@
+{
+  "give": { "steps": [10, 25, 50], "monthMax": 100, "per100": { "respect": 0.5, "leader": 2 } },
+  "oddJobs": {
+    "below": 500,
+    "offers": 2,
+    "restDays": 5,
+    "perMonth": { "student": 3, "worker": 1, "shift-worker": 1, "self-employed": 2, "unemployed": 4 },
+    "jobs": [
+      { "id": "flyers", "pay": { "min": 20, "max": 30 }, "morale": -1, "partner": 0, "standing": 0, "practice": { "sociability": 2 } },
+      { "id": "waiter", "pay": { "min": 35, "max": 50 }, "morale": -1, "partner": -2, "standing": 0, "practice": { "communication": 2 } },
+      { "id": "mover", "pay": { "min": 45, "max": 70 }, "morale": -2, "partner": -1, "standing": -1, "needs": { "key": "physique", "min": 9 }, "practice": { "physique": 2 } },
+      { "id": "warehouse", "pay": { "min": 60, "max": 85 }, "morale": -3, "partner": -3, "standing": -4, "practice": { "discipline": 2 } }
+    ]
+  }
+}

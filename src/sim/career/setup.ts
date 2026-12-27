@@ -21,6 +21,7 @@ import { ROLE } from '@/data/schemas/content';
 import { genderSchema, ideologySchema, type Gender } from '@/data/schemas/people';
 import { clubDef } from '@/sim/football/defs';
 import { defaultFollowedClubId } from '@/sim/football/worldgen';
+import { newPurse } from '@/sim/economy/purse';
 import { clamp, normal } from '@/sim/football/math';
 import { generateAggregateFanbases, generateFollowedCurva } from '@/sim/curva/generate';
 import { computeHegemon, refreshFanbaseAggregate } from '@/sim/curva/hegemony';
@@ -163,6 +164,7 @@ function generateProtagonist(
     leftOn: null,
     job: { kind: occupationId, monthlySalary: salary, standing: occupation.startingStanding, absences: 0 },
     personalMoney: pcfg.startingMoney,
+    purse: newPurse(),
     personalLife: {
       partner: 'none',
       person: null,

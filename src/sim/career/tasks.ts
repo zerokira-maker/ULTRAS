@@ -14,6 +14,7 @@
 import type { InboxMessage } from '@/core/world';
 import { sectorClosed } from '@/sim/club/sector';
 import { withCashNotice } from '@/sim/economy/cashNotice';
+import { movePurse } from '@/sim/economy/purse';
 import { addDays, diffDays } from '@/core/date';
 import { addAgendaEntry } from '@/core/agenda';
 import type { CommandResult } from '@/core/commands';
@@ -201,7 +202,7 @@ export function chooseTaskApproach(ctx: SimContext, taskId: string, approachId: 
   if (!conditionsHold(ctx, approach.requires, scopeFor(ctx, def.id, task.assignedBy)))
     return { ok: false, errorKey: 'error.career.approachUnavailable' };
   if (!canPay(p, approach.cost)) return { ok: false, errorKey: 'error.career.money' };
-  p.personalMoney -= approach.cost;
+  movePurse(ctx.world, ctx.data, 'tasks', -approach.cost);
   task.approachId = approachId;
   return { ok: true };
 }
@@ -233,7 +234,7 @@ export function cancelStandTasks(ctx: SimContext, date: string): void {
   for (const task of p.career.tasks) {
     const def = taskDef(data, task.taskId);
     if (task.dueOn !== date || def?.dueBeforeMatch !== 0) continue;
-    p.personalMoney += def.approaches.find((a) => a.id === task.approachId)?.cost ?? 0;
+    movePurse(world, data, 'tasks', def.approaches.find((a) => a.id === task.approachId)?.cost ?? 0);
     p.career.tasks = p.career.tasks.filter((t) => t.id !== task.id);
     world.agenda = world.agenda.filter((e) => e.id !== task.agendaId);
   }

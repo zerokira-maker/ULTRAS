@@ -107,6 +107,7 @@ export const LOT_SALTS = {
     quit: 'cashbox.quit',
     leak: 'cashbox.leak',
   },
+  purse: { offer: 'purse.offer', pay: 'purse.pay' },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
 } as const;
 

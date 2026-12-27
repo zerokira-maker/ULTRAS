@@ -8,6 +8,7 @@ import type { SimContext } from '@/core/system';
 import type { GameData } from '@/data/loader';
 import type { Occupation } from '@/data/schemas/balance';
 import type { MatchSlot } from '@/data/schemas/people';
+import { movePurse } from '@/sim/economy/purse';
 import { clamp } from '@/sim/football/math';
 import type { Protagonist } from '@/sim/members/types';
 import { strainCouple } from './partner';
@@ -109,7 +110,8 @@ export function loseJob(ctx: SimContext, p: Protagonist): void {
 /** Month end: salary minus living costs, standing recovery, availability refresh. */
 export function processMonthlyJob(ctx: SimContext, p: Protagonist): void {
   const occupation = occupationOf(ctx.data, p);
-  p.personalMoney += p.job.monthlySalary - occupation.monthlyExpenses;
+  movePurse(ctx.world, ctx.data, 'salary', p.job.monthlySalary);
+  movePurse(ctx.world, ctx.data, 'living', -occupation.monthlyExpenses);
   p.job.standing = clamp(p.job.standing + occupation.standingRecoveryPerMonth, 0, 100);
   p.status.availability = generalAvailability(ctx.data, p);
 }

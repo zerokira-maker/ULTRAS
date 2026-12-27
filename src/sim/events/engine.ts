@@ -25,7 +25,7 @@ import { resolveText } from '@/core/text';
 import { newId, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Condition, CurvaGroupPick, Effect, EventChoice, EventDef, EventPhase, HqOffer } from '@/data/schemas/events';
-import { shutOutOf } from '@/sim/career/attendance';
+import { matchCost, shutOutOf } from '@/sim/career/attendance';
 import { meetTwo } from '@/sim/career/partner';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
@@ -208,6 +208,10 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
     needs: needs.filter((n) => !kept.some((name) => name === n)),
   });
   for (const name of kept) scope.params[name] = inherited!.params[name]!;
+  if (needs.includes('fare')) {
+    const fare = fareOf(ctx, meta?.offers[0]);
+    if (fare > 0) scope.params.fare = fare;
+  }
   if (inherited?.groups)
     for (const name of GROUP_PARAMS) {
       const value = inherited.params[name];
@@ -228,6 +232,13 @@ function cannotEnter(ctx: SimContext, offer: EventMeta['offers'][number]): boole
   const ref = matchOfEffect(ctx.world, ctx.data, offer);
   const loc = ref && findMatch(ctx.world, ref.matchId);
   return !!loc && shutOutOf(ctx.world, getProtagonist(ctx.world), loc.match) !== null;
+}
+
+/** What that match still costs him, 0 when there is none or he has paid it already (the event has nothing to offer then). */
+function fareOf(ctx: SimContext, offer: EventMeta['offers'][number] | undefined): number {
+  const ref = offer && matchOfEffect(ctx.world, ctx.data, offer);
+  const loc = ref && findMatch(ctx.world, ref.matchId);
+  return loc ? Math.ceil(matchCost(ctx.world, ctx.data, getProtagonist(ctx.world), loc.match)) : 0;
 }
 
 /** Fires a prepared event: history, immediate effects, then decision or notice. */

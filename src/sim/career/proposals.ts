@@ -16,6 +16,7 @@ import type { CommandResult } from '@/core/commands';
 import { pushMessage } from '@/core/inbox';
 import type { SimContext } from '@/core/system';
 import { newId } from '@/core/world';
+import { movePurse } from '@/sim/economy/purse';
 import { affiliatedGroup } from '@/sim/events/context';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
@@ -88,7 +89,7 @@ export function answerRoleProposal(ctx: SimContext, proposalId: string, accept: 
   const blockers = applicationBlockers(world, data, pr.roleId).filter((b) => b !== 'window');
   if (blockers.length > 0) return { ok: false, errorKey: `error.career.${blockers[0]}` };
   if (voteBodyFor(data, pr.roleId) === 'supervisor') {
-    p.personalMoney -= roleDef(data, pr.roleId).fee;
+    movePurse(world, data, 'fees', -roleDef(data, pr.roleId).fee);
     grantProtagonistRole(ctx, pr.roleId, 'candidacy');
   } else {
     p.career.applications.push({ roleId: pr.roleId, appliedOn: world.date });

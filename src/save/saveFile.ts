@@ -70,7 +70,22 @@ const worldCoreSchema = z
       history: z.array(z.unknown()),
     }),
     // v3 (M2): people, news, flags, events, text memory.
-    members: z.record(z.string(), z.looseObject({ id: z.string(), roles: z.array(z.string()) })),
+    members: z.record(
+      z.string(),
+      z.looseObject({
+        id: z.string(),
+        roles: z.array(z.string()),
+        // v17 (M8): the register of the protagonist's money.
+        purse: z
+          .looseObject({
+            months: z.array(z.looseObject({ month: z.string(), lines: ledgerLines })),
+            seasons: z.array(z.looseObject({ season: z.number().int(), lines: ledgerLines })),
+            jobs: z.array(gameDateSchema),
+            settled: z.array(z.string()),
+          })
+          .optional(),
+      }),
+    ),
     protagonistId: z.string().min(1),
     groups: z.record(
       z.string(),
@@ -157,7 +172,8 @@ const worldCoreSchema = z
       security: z.looseObject({ suspicion: z.number(), expelled: z.array(z.unknown()) }),
     }),
   })
-  .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' });
+  .refine((w) => w.protagonistId in w.members, { message: 'protagonistId not in members' })
+  .refine((w) => w.members[w.protagonistId]?.purse, { message: 'the protagonist has no purse' });
 
 export function createSaveFile(world: World): SaveFile {
   return { format: SAVE_FORMAT, version: CURRENT_SAVE_VERSION, world };

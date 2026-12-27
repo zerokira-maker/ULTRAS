@@ -35,6 +35,7 @@ import type { Member } from '@/sim/members/types';
 import { biggest, foundChance, ownShortfall, spentLately, treasurerOf } from './accounts';
 import { accountsNews, tellAccounts } from './accountsMessages';
 import { moveCash } from './ledger';
+import { movePurse } from './purse';
 
 export const FOUND_EVENT = 'acc-found';
 export const CAUGHT_EVENT = 'acc-caught';
@@ -69,18 +70,16 @@ export function steal(ctx: SimContext, group: Group, thief: Member, amount: numb
 
 export function takeOwn(ctx: SimContext, group: Group, amount: number): void {
   const p = getProtagonist(ctx.world);
-  p.personalMoney = round1(p.personalMoney + steal(ctx, group, p, amount));
+  movePurse(ctx.world, ctx.data, 'cashbox', steal(ctx, group, p, amount));
   p.hidden.honesty = Math.max(1, p.hidden.honesty - ctx.data.balance.accounts.own.honesty);
 }
 
 /** Everything he had taken is there again, and nobody knows. */
 export function putBack(ctx: SimContext, group: Group): void {
   const { world, data } = ctx;
-  const p = getProtagonist(world);
   const own = ownShortfall(world, group);
   if (!own) return;
-  p.personalMoney = round1(p.personalMoney - own.amount);
-  moveCash(world, data, group, 'repaid', own.amount);
+  moveCash(world, data, group, 'repaid', -movePurse(world, data, 'cashback', -own.amount));
   group.accounts.taken = group.accounts.taken.filter((s) => s !== own);
 }
 
@@ -191,12 +190,7 @@ function owe(world: World, data: GameData, group: Group, thief: Shortfall, left:
 /** Takes the rate from who owes it; the protagonist pays what he can. Returns the euro that came back. */
 function payRate(ctx: SimContext, group: Group, memberId: string, rate: number): number {
   const { world, data } = ctx;
-  let paid = rate;
-  if (memberId === world.protagonistId) {
-    const p = getProtagonist(world);
-    paid = round1(Math.min(rate, Math.max(0, p.personalMoney)));
-    p.personalMoney = round1(p.personalMoney - paid);
-  }
+  const paid = memberId === world.protagonistId ? -movePurse(world, data, 'cashback', -rate) : rate;
   return moveCash(world, data, group, 'repaid', paid);
 }
 

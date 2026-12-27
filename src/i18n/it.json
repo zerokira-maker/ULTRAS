@@ -266,10 +266,10 @@
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
       "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
-      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
-      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €.",
-      "detailRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €.",
-      "detailMergerRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte e feste: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €."
+      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
+      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €.",
+      "detailRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €.",
+      "detailMergerRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
     "empty": "Nessun messaggio.",
@@ -780,6 +780,19 @@
       "takenLately": "È passato troppo poco tempo dall'ultima volta.",
       "nothingTaken": "Non hai niente da rimettere a posto.",
       "noMoney": "Non hai abbastanza soldi tuoi."
+    },
+    "purse": {
+      "notMember": "Non fai parte del gruppo.",
+      "noMoney": "Non hai abbastanza soldi.",
+      "monthMax": "Oltre quello che puoi dare questo mese.",
+      "notOffered": "Questa settimana quel lavoro non c'è.",
+      "wellOff": "Non ne hai bisogno: in tasca hai abbastanza.",
+      "injured": "Con un infortunio non puoi.",
+      "matchToday": "Oggi gioca la squadra.",
+      "monthFull": "Questo mese non hai altro tempo.",
+      "resting": "Hai appena lavorato: ti serve qualche giorno.",
+      "tooWeak": "È un lavoro troppo pesante per te.",
+      "badAmount": "Non è una delle cifre previste."
     }
   },
   "common": {
@@ -906,7 +919,8 @@
         "body": "Rientrati {opponent, dal}: {participants} presenze. Reputazione +{reputation}."
       },
       "missedBanned": {
-        "body": "Trasferta contro {opponent, il} vietata dalla questura: non sei partito."
+        "body": "Trasferta contro {opponent, il} vietata dalla questura: non sei partito.",
+        "refunded": "Trasferta contro {opponent, il} vietata dalla questura: non sei partito. Ti tornano i {refunded} € che avevi già pagato."
       },
       "capped": {
         "title": "La cassa non copre tutto",
@@ -4952,9 +4966,9 @@
     },
     "away-trip-offer": {
       "title": "Un posto in macchina",
-      "body": "{friend} ha un posto libero in macchina per la prossima trasferta.",
+      "body": "{friend} ha un posto libero in macchina per la prossima trasferta. Tra biglietto e viaggio fanno {fare} €, da dare subito.",
       "choice": {
-        "join": "Ci sto (40 €)",
+        "join": "Ci sto ({fare} €)",
         "decline": "Stavolta no"
       }
     },
@@ -9582,6 +9596,139 @@
           "body": "Rimetti il coperchio e la scatola in fondo all'armadio. I conti li fai lo stesso, fino all'ultima moneta, e tornano."
         }
       }
+    },
+    "purse-cellar": {
+      "title": "Una cantina da svuotare",
+      "body": {
+        "v1": "{mate} deve liberare la cantina di una zia entro domani: mobili, vecchi giornali, una lavatrice. Ha un furgone e sessanta euro per chi lo aiuta.",
+        "v2": "{mate} ti chiama a metà mattina: c'è da svuotare una cantina e da {mate_g, gender(m: solo; f: sola)} non ce la fa. Mezza giornata, sessanta euro in mano."
+      },
+      "choice": {
+        "paid": "Vai e prendi i sessanta euro",
+        "free": "Vai, ma i soldi non li vuoi",
+        "refuse": "Hai altro da fare"
+      },
+      "outcome": {
+        "paid": {
+          "title": "Schiena a pezzi",
+          "body": "La lavatrice pesava più del previsto. Alla fine {mate} conta le banconote sul cofano e offre anche da bere."
+        },
+        "free": {
+          "title": "Tra amici non si paga",
+          "body": "{mate} insiste due volte, poi rimette via i soldi. Cose così se le ricorda."
+        },
+        "refuse": {
+          "title": "Qualcun altro",
+          "body": "{mate} dice che non fa niente e cambia discorso."
+        }
+      }
+    },
+    "purse-boiler": {
+      "title": "La caldaia",
+      "body": {
+        "v1": "Il tecnico chiude lo sportello della caldaia e scuote la testa: il pezzo è da cambiare. Nuovo costa duecentoventi euro, usato centoventi, senza garanzia.",
+        "v2": "Dal rubinetto l'acqua calda non arriva più. Il preventivo è sul tavolo: duecentoventi euro per il pezzo nuovo, centoventi per uno usato."
+      },
+      "choice": {
+        "whole": "Fai montare il pezzo nuovo (220 €)",
+        "used": "Prendi quello usato (120 €)",
+        "wait": "Per ora ti arrangi"
+      },
+      "outcome": {
+        "whole": {
+          "title": "Riparata",
+          "body": "In un pomeriggio è tutto a posto. Resta il buco nel portafoglio."
+        },
+        "usedOk": {
+          "title": "Sembra nuovo",
+          "body": "Il pezzo usato fa il suo lavoro: acqua calda in tutta la casa e cento euro risparmiati."
+        },
+        "used": {
+          "title": "Per ora va",
+          "body": "La caldaia riparte con un rumore che prima non faceva. Il tecnico dice di tenerla d'occhio."
+        },
+        "usedBad": {
+          "title": "Di nuovo ferma",
+          "body": "Il pezzo usato ha ceduto. Ti lavi scaldando le pentole finché un conoscente non la rimette in moto alla meglio."
+        },
+        "wait": {
+          "title": "Pentole sul fuoco",
+          "body": "Ti lavi scaldando le pentole, e da una settimana diventano due. Poi un conoscente la rimette in moto alla meglio."
+        }
+      }
+    },
+    "purse-empty-pockets": {
+      "title": "Tasche vuote",
+      "body": {
+        "v1": "La partita è tra pochi giorni e nel portafoglio non c'è quasi niente. {mate} se ne accorge quando non ordini da bere: «Cinquanta te li presto io, tra un mese me li ridai.»",
+        "v2": "Conti le monete due volte, ma il conto non cambia. {mate} ti vede e abbassa la voce: «Se ti servono cinquanta euro, basta dirlo. Tra un mese siamo pari.»"
+      },
+      "choice": {
+        "borrow": "Accetta il prestito",
+        "sell": "Vendi qualche maglia vecchia",
+        "nothing": "Ti arrangi con quello che hai"
+      },
+      "outcome": {
+        "borrow": {
+          "title": "Cinquanta euro in prestito",
+          "body": "{mate} te li passa piegati in quattro, senza farlo vedere agli altri. Un mese passa in fretta."
+        },
+        "sell": {
+          "title": "Tre maglie in meno",
+          "body": "Un ragazzo al mercato ti dà venticinque euro per tre maglie. Una era del tuo primo anno allo stadio."
+        },
+        "nothing": {
+          "title": "Si stringe la cinghia",
+          "body": "Ringrazi e cambi discorso. Per qualche giorno farai a meno."
+        }
+      }
+    },
+    "purse-debt-day": {
+      "title": "I cinquanta euro di {mate}",
+      "body": {
+        "v1": "È passato un mese. {mate} non dice niente, ma ti saluta e resta lì un momento di troppo.",
+        "v2": "«Quei cinquanta euro…» {mate} lascia la frase a metà. Il mese è passato."
+      },
+      "choice": {
+        "repay": "Restituisci i cinquanta euro",
+        "delay": "Chiedi altro tempo"
+      },
+      "outcome": {
+        "repay": {
+          "title": "Pari",
+          "body": "{mate} mette via le banconote senza contarle. «Sapevo che non c'era da preoccuparsi.»"
+        },
+        "delay": {
+          "title": "Una brutta figura",
+          "body": "{mate} fa spallucce, ma la sera stessa lo sanno in tre. Quei soldi non te li chiederà più, e non li ha dimenticati."
+        }
+      }
+    },
+    "purse-group-short": {
+      "title": "Cassa quasi vuota",
+      "body": {
+        "v1": "{chair} rovescia la scatola della cassa sul tavolo: poche banconote e il mese non è finito. Non chiede niente a nessuno, ma guarda chi c'è.",
+        "v2": "In sede si parla piano. {chair} ha rifatto i conti tre volte: così si fa fatica a pagare anche il materiale per la prossima partita."
+      },
+      "choice": {
+        "fifty": "Metti cinquanta euro",
+        "twenty": "Metti venti euro",
+        "none": "Non dici niente"
+      },
+      "outcome": {
+        "fifty": {
+          "title": "Sul tavolo",
+          "body": "{chair} segna la cifra sul registro, col tuo nome accanto. Non è un prestito e lo sanno tutti."
+        },
+        "twenty": {
+          "title": "Quello che puoi",
+          "body": "{chair} ringrazia, li mette con gli altri e segna la cifra sul registro."
+        },
+        "none": {
+          "title": "Silenzio",
+          "body": "Guardi il pavimento finché non si cambia argomento. {chair} raccoglie le banconote e chiude la scatola."
+        }
+      }
     }
   },
   "newGame": {
@@ -9684,7 +9831,12 @@
     },
     "hiddenHint": "Si scoprono con il tempo, attraverso relazioni e osservazione.",
     "absences": "Assenze in stagione",
-    "absencesLast": "{count} (ultima: {date})"
+    "absencesLast": "{count} (ultima: {date})",
+    "tabs": "Sezioni del profilo",
+    "tab": {
+      "card": "Scheda",
+      "money": "Soldi"
+    }
   },
   "careerScreen": {
     "title": "Carriera",
@@ -9899,7 +10051,8 @@
       "fundraising": "Raccolte e feste",
       "party": "Feste, spese",
       "noReceipt": "Spese senza ricevuta",
-      "repaid": "Soldi restituiti"
+      "repaid": "Soldi restituiti",
+      "given": "Versati da te"
     },
     "lineTitle": "Linea del gruppo",
     "ideology": "{axis} · intensità {intensity}",
@@ -14904,7 +15057,8 @@
       "events": "Eventi e compiti",
       "lawyers": "Avvocati",
       "costs": "Fermi, arresti e multe",
-      "search": "Perquisizioni"
+      "search": "Perquisizioni",
+      "given": "Versati da te"
     }
   },
   "hqMsg": {
@@ -15280,5 +15434,75 @@
     "return": "Rimettere {amount} nella cassa",
     "returnDo": "Rimetti",
     "returnHint": "Li metti di tasca tua, tutti insieme, e solo finché nessuno sta controllando. Le voci restano."
+  },
+  "purseUi": {
+    "pocket": "In tasca",
+    "salary": "Stipendio mensile",
+    "living": "Spese fisse al mese",
+    "opening": "A inizio stagione avevi {amount}.",
+    "closing": "In tasca alla fine",
+    "giveTitle": "Per il gruppo, di tasca tua",
+    "giveNoGroup": "Non fai parte di un gruppo.",
+    "giveHint": "Al massimo {amount} al mese. Chi mette mano al portafoglio si nota, ma il rispetto si guadagna altrove.",
+    "giveLeft": "Questo mese puoi dare ancora {amount}.",
+    "to": {
+      "treasury": "Cassa del gruppo",
+      "legalFund": "Cassa legale"
+    },
+    "toHint": {
+      "treasury": "Affitto, materiale, trasferte.",
+      "legalFund": "Avvocati, fermi e multe dei membri."
+    },
+    "give": {
+      "treasury": "Versa {amount} nella cassa del gruppo",
+      "legalFund": "Versa {amount} nella cassa legale"
+    },
+    "jobsTitle": "Lavoretti",
+    "jobsHint": "Quello che si trova in giro questa settimana, per chi è a corto di soldi. Pagano subito.",
+    "jobsLeft": "Lavoretti ancora possibili questo mese: {count}.",
+    "jobsRest": "Il prossimo non prima {date, del_day}.",
+    "jobDo": "Accetta",
+    "jobPay": "Paga: da {min} a {max} €.",
+    "jobCosts": "A farne le spese: {list}.",
+    "cost": {
+      "morale": "morale",
+      "partner": "tempo in coppia",
+      "standing": "rendimento"
+    },
+    "job": {
+      "flyers": {
+        "name": "Volantini",
+        "text": "Una mattina per i palazzi del quartiere, una cassetta alla volta."
+      },
+      "waiter": {
+        "name": "Cameriere a chiamata",
+        "text": "Un locale ha un turno scoperto a cena. Si finisce tardi."
+      },
+      "mover": {
+        "name": "Traslochi",
+        "text": "Un quarto piano senza ascensore. Serve la schiena buona."
+      },
+      "warehouse": {
+        "name": "Magazzino di notte",
+        "text": "Bancali da scaricare fino al mattino. Il giorno dopo si sente."
+      }
+    },
+    "kind": {
+      "salary": "Stipendio",
+      "oddJobs": "Lavoretti",
+      "eventsIn": "Altre entrate",
+      "cashbox": "Presi dalla cassa",
+      "living": "Spese fisse",
+      "seasonTicket": "Abbonamento",
+      "tickets": "Biglietti in casa",
+      "trips": "Trasferte",
+      "hub": "Serate in sede",
+      "fees": "Tessere e quote",
+      "tasks": "Compiti",
+      "given": "Versati al gruppo",
+      "cashback": "Rimessi in cassa",
+      "legal": "Spese legali",
+      "eventsOut": "Altre spese"
+    }
   }
 }

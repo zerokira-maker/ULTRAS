@@ -32,6 +32,7 @@ import type {
 import * as groupViews from '@/sim/group/views';
 import { getCurvaLife, type CurvaLifeView } from '@/sim/curva/views';
 import { getClubAffairs, type ClubAffairsView } from '@/sim/club/views';
+import { getPurse, type PurseView } from '@/sim/economy/purseViews';
 import { getEconomy, type EconomyView } from '@/sim/economy/views';
 import { getFanbases, type FanbasesView } from '@/sim/rivals/views';
 import type {
@@ -175,6 +176,8 @@ export interface SimWorkerApi {
   getClubAffairs(): Promise<ClubAffairsView>;
   /** Books of our group: months, seasons, forecast, legal fund («Economia»: sim/economy/views.ts). */
   getEconomy(): Promise<EconomyView>;
+  /** The protagonist's own money: register, what he can give to his group, odd jobs. */
+  getPurse(): Promise<PurseView>;
   /** Page, statements and press of our group («Media»: sim/media/views.ts). */
   getMedia(): Promise<MediaView>;
   /** Relations between every fanbase, their history and the latest changes («Tifoserie»). */
@@ -386,6 +389,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getClubAffairs() {
       return query((w, d) => getClubAffairs(w, d));
+    },
+    async getPurse() {
+      return query((w, d) => getPurse(w, d));
     },
     async getEconomy() {
       return query((w, d) => getEconomy(w, d));

@@ -16,6 +16,7 @@ import type { TextParams } from '@/core/world';
 import type { TrialOutcome } from '@/data/schemas/justiceBalance';
 import type { AnyAttributeKey, AttributeKey, Gender, HiddenKey, Ideology } from '@/data/schemas/people';
 import type { CareerState } from '@/sim/career/types';
+import type { Purse } from '@/sim/economy/purse';
 import type { LeaveReason } from '@/sim/group/membership';
 import type { HiddenAttributeView } from './knowledge';
 
@@ -190,6 +191,8 @@ export interface Goal {
 export interface Protagonist extends Member {
   job: Job;
   personalMoney: number;
+  /** Where that money has come from and gone, and the last odd jobs (sim/economy/purse.ts). */
+  purse: Purse;
   personalLife: PersonalLife;
   legalRecord: LegalCase[];
   goals: Goal[];
