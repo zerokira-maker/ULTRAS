@@ -12,7 +12,6 @@
  * the protagonist's knowledge of hidden attributes (sim/members/knowledge.ts).
  */
 import type { GameDate } from '@/core/date';
-import type { TextParams } from '@/core/world';
 import type { TrialOutcome } from '@/data/schemas/justiceBalance';
 import type { AnyAttributeKey, AttributeKey, Gender, HiddenKey, Ideology } from '@/data/schemas/people';
 import type { CareerState } from '@/sim/career/types';
@@ -179,15 +178,6 @@ export interface LegalCase {
   fine?: number;
 }
 
-/** Placeholder: personal goals (sez. 8.4), generated from M3. */
-export interface Goal {
-  id: ID;
-  key: string;
-  params: TextParams;
-  deadline: GameDate | null;
-  done: boolean;
-}
-
 export interface Protagonist extends Member {
   job: Job;
   personalMoney: number;
@@ -195,7 +185,6 @@ export interface Protagonist extends Member {
   purse: Purse;
   personalLife: PersonalLife;
   legalRecord: LegalCase[];
-  goals: Goal[];
   /** memberId -> 0-100 knowledge of that member's hidden attributes (sim/members/knowledge.ts). */
   knowledge: Record<ID, number>;
   career: CareerState;

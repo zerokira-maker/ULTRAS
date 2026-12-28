@@ -65,6 +65,7 @@ describe('2D pitch: phrases', () => {
     const count = (family: string) => data.text.variants[`chronicle.${family}`] ?? 0;
     for (const [family, list] of [...Object.entries(shots), ...Object.entries(plays)]) expect(`${family} ${list.length}`).toBe(`${family} ${count(family)}`);
     const told = Object.keys(data.text.variants)
+      .filter((k) => k.startsWith('chronicle.'))
       .map((k) => k.replace(/^chronicle\./, ''))
       .filter((k) => /^(closed\.)?(shot|goal|attack|keyPass|corner|offside|shootoutKick)\./.test(k));
     expect(told.length).toBeGreaterThan(20);

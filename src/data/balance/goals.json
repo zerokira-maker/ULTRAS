@@ -1,0 +1,25 @@
+{
+  "offers": 3,
+  "maxActive": 2,
+  "renewMonths": [1, 7],
+  "roles": { "vacancy": 3, "noise": 2 },
+  "possible": { "awayShare": 0.5, "friendsShare": 0.4 },
+  "waitDays": 30,
+  "history": 60,
+  "costs": {
+    "failed": { "morale": -4, "relation": -3 },
+    "dropped": { "morale": -2, "relation": 0 }
+  },
+  "reached": { "morale": 5 },
+  "group": {
+    "perSeason": 2,
+    "options": 4,
+    "decideAfterDays": 10,
+    "lateDays": 120,
+    "voteLevel": 4,
+    "leaderWeight": 1.5,
+    "approval": { "reached": 5, "failed": -3 },
+    "reached": { "cohesion": 3, "reputation": 1.5, "morale": 3 },
+    "failed": { "cohesion": -2, "reputation": 0, "morale": -2 }
+  }
+}

@@ -24,6 +24,8 @@
  *     after it: what is bought must fit in the place of today; economy.merch then, with the cash and the room left, and
  *     economy.accounts last: a treasurer who steals takes from what remains.
  *     politics first of all: trips, gates and events of the morning already know the measures of the government.
+ * M10: goals between career and events: attendance, tasks and roles of the day are known, and what is reached on
+ *     30 June counts at the assembly of that evening (group, onSeasonEnd).
  */
 import type { SimSystem } from './system';
 import { accountsSystem } from '@/sim/economy/accountsSystem';
@@ -33,6 +35,7 @@ import { footballSystem } from '@/sim/football/system';
 import { supportSystem } from '@/sim/support/system';
 import { clubSystem } from '@/sim/club/system';
 import { careerSystem } from '@/sim/career/system';
+import { goalsSystem } from '@/sim/goals/system';
 import { eventsSystem } from '@/sim/events/system';
 import { membersSystem } from '@/sim/members/system';
 import { groupSystem } from '@/sim/group/system';
@@ -67,5 +70,6 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   accountsSystem,
   mediaSystem,
   careerSystem,
+  goalsSystem,
   eventsSystem,
 ];

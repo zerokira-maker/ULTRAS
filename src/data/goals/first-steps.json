@@ -1,0 +1,24 @@
+{
+  "goals": [
+    {
+      "id": "first-curva", "scope": "first", "order": 1,
+      "conditions": [{ "type": "role", "roles": ["curva-fan", "sympathizer"], "has": false }],
+      "measure": { "type": "curvaMatches" }, "target": { "value": 3 }, "due": { "seasonEnd": 0 }
+    },
+    {
+      "id": "first-hub", "scope": "first", "order": 2,
+      "conditions": [{ "type": "role", "roles": ["sympathizer"], "has": false }],
+      "measure": { "type": "hubVisits" }, "target": { "value": 4 }, "due": { "days": 180 }
+    },
+    {
+      "id": "first-contact", "scope": "first", "order": 3,
+      "conditions": [{ "type": "role", "roles": ["sympathizer"], "has": false }],
+      "measure": { "type": "contact" }, "target": { "value": 15 }, "due": { "days": 180 }
+    },
+    {
+      "id": "first-card", "scope": "first", "order": 4,
+      "conditions": [{ "type": "role", "roles": ["sympathizer"] }],
+      "measure": { "type": "level" }, "target": { "value": 1 }, "due": { "monthEnd": 10, "notice": 14 }
+    }
+  ]
+}

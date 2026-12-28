@@ -48,6 +48,7 @@ import type {
 import { getDecision } from '@/sim/events/views';
 import type { DecisionView } from '@/sim/events/views';
 import { getMedia, getNewsFeed, type MediaView, type NewsView } from '@/sim/media/views';
+import { getGoals, type GoalsView } from '@/sim/goals/views';
 import * as football from '@/sim/football/queries';
 import * as liveViews from '@/sim/football/liveViews';
 import type { MatchCentreView } from '@/sim/football/liveViews';
@@ -152,6 +153,8 @@ export interface SimWorkerApi {
   /** Next followed-club matches with attend plan, cost and work/study availability. */
   getMatchPlans(limit?: number): Promise<MatchPlanView[]>;
   getTasks(): Promise<TasksView>;
+  /** First step, goals followed and proposed, goals of the group. Commands: acceptGoal, dropGoal, chooseGroupGoals, voteGroupGoals. */
+  getGoals(): Promise<GoalsView>;
   /** Choices of a decision message (inbox kind 'decision'); null if not a decision. */
   getDecision(messageId: string): Promise<DecisionView | null>;
   /** Default: the protagonist's (affiliated) group. */
@@ -357,6 +360,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getTasks() {
       return query((w, d) => career.getTasksView(w, d));
+    },
+    async getGoals() {
+      return query((w, d) => getGoals(w, d));
     },
     async getDecision(messageId) {
       return query((w, d) => getDecision(w, d, messageId));

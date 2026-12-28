@@ -1,0 +1,167 @@
+{
+  "goals": [
+    {
+      "id": "away-ten", "scope": "personal", "weight": 12, "months": [7, 8],
+      "conditions": [{ "type": "daspo", "value": false }],
+      "measure": { "type": "matches", "where": "away" }, "target": { "value": 8 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 3 }, { "type": "practice", "key": "stamina", "amount": 20 }]
+    },
+    {
+      "id": "home-every-time", "scope": "personal", "weight": 10, "months": [7, 8],
+      "conditions": [{ "type": "daspo", "value": false }, { "type": "seasonTicket", "value": true }],
+      "measure": { "type": "missed", "where": "home" }, "target": { "value": 1 }, "direction": "atMost", "mode": "strict", "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 2 }, { "type": "practice", "key": "passion", "amount": 20 }]
+    },
+    {
+      "id": "in-a-row", "scope": "personal", "weight": 9, "months": [7, 8, 9, 10, 11, 12],
+      "conditions": [{ "type": "daspo", "value": false }],
+      "measure": { "type": "streak", "where": "any" }, "target": { "value": 6 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 2 }, { "type": "practice", "key": "determination", "amount": 20 }]
+    },
+    {
+      "id": "winter-away", "scope": "personal", "weight": 9, "months": [1],
+      "conditions": [{ "type": "daspo", "value": false }],
+      "measure": { "type": "matches", "where": "away" }, "target": { "value": 4 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 2 }, { "type": "practice", "key": "stamina", "amount": 10 }]
+    },
+    {
+      "id": "make-peace", "scope": "personal", "weight": 14,
+      "actors": { "person": { "pick": "groupMember", "maxRelation": -15 } },
+      "measure": { "type": "relation", "actor": "person" }, "target": { "value": 5 }, "due": { "days": 270 },
+      "reward": [{ "type": "relation", "actor": "person", "delta": 8 }, { "type": "practice", "key": "sociability", "amount": 15 }]
+    },
+    {
+      "id": "boss-trust", "scope": "personal", "weight": 10,
+      "conditions": [{ "type": "level", "min": 1, "max": 3 }],
+      "actors": { "boss": { "pick": "supervisor", "minRelation": -10, "maxRelation": 45 } },
+      "measure": { "type": "relation", "actor": "boss" }, "target": { "plus": 20, "step": 5, "min": 20, "max": 60 }, "due": { "days": 270 },
+      "reward": [{ "type": "relation", "actor": "boss", "delta": 5 }, { "type": "stat", "key": "respect", "delta": 2 }]
+    },
+    {
+      "id": "board-friend", "scope": "personal", "weight": 8,
+      "conditions": [{ "type": "level", "min": 1, "max": 4 }],
+      "actors": { "elder": { "pick": "boardMember", "minRelation": -10, "maxRelation": 25 } },
+      "measure": { "type": "relation", "actor": "elder" }, "target": { "value": 40 }, "due": { "days": 300 },
+      "reward": [{ "type": "relation", "actor": "elder", "delta": 5 }, { "type": "practice", "key": "contacts", "amount": 15 }]
+    },
+    {
+      "id": "more-friends", "scope": "personal", "weight": 9,
+      "measure": { "type": "friends", "min": 20 }, "target": { "plus": 2 }, "due": { "days": 300 },
+      "reward": [{ "type": "practice", "key": "sociability", "amount": 25 }, { "type": "practice", "key": "charisma", "amount": 10 }]
+    },
+    {
+      "id": "next-role", "scope": "personal", "weight": 22, "restSeasons": 0,
+      "conditions": [{ "type": "level", "min": 1, "max": 2 }],
+      "measure": { "type": "role" }, "target": { "value": 1 }, "due": { "seasonEnd": 1 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 2 }, { "type": "practice", "key": "ambition", "amount": 20 }]
+    },
+    {
+      "id": "into-the-board", "scope": "personal", "weight": 24, "restSeasons": 0, "roles": ["board-member"],
+      "conditions": [{ "type": "level", "min": 3, "max": 3 }],
+      "measure": { "type": "role" }, "target": { "value": 1 }, "due": { "seasonEnd": 1 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 3 }, { "type": "practice", "key": "leadership", "amount": 25 }]
+    },
+    {
+      "id": "lead-the-group", "scope": "personal", "weight": 24, "restSeasons": 0, "roles": ["group-leader"],
+      "conditions": [{ "type": "level", "min": 4, "max": 4 }],
+      "measure": { "type": "role" }, "target": { "value": 1 }, "due": { "seasonEnd": 1 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 3 }, { "type": "practice", "key": "leadership", "amount": 30 }]
+    },
+    {
+      "id": "tasks-done", "scope": "personal", "weight": 12, "months": [7, 8, 9],
+      "conditions": [{ "type": "level", "min": 1, "max": 3 }],
+      "actors": { "boss": { "pick": "supervisor" } },
+      "measure": { "type": "tasks" }, "target": { "value": 6 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "relation", "actor": "boss", "delta": 6 }, { "type": "stat", "key": "respect", "delta": 2 }]
+    },
+    {
+      "id": "clean-season", "scope": "personal", "weight": 11, "months": [7, 8, 9],
+      "conditions": [{ "type": "daspo", "value": false }],
+      "measure": { "type": "trouble" }, "target": { "value": 0 }, "direction": "atMost", "mode": "strict", "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "stat", "key": "heat", "delta": -8 }, { "type": "practice", "key": "discretion", "amount": 20 }]
+    },
+    {
+      "id": "low-profile", "scope": "personal", "weight": 14,
+      "conditions": [{ "type": "stat", "key": "heat", "min": 40 }],
+      "measure": { "type": "stat", "key": "heat" }, "target": { "value": 28 }, "direction": "atMost", "due": { "days": 240 },
+      "reward": [{ "type": "practice", "key": "discretion", "amount": 25 }, { "type": "practice", "key": "composure", "amount": 15 }]
+    },
+    {
+      "id": "savings", "scope": "personal", "weight": 9, "months": [7, 8, 9, 10, 11, 12, 1],
+      "conditions": [{ "type": "stat", "key": "personalMoney", "max": 3000 }],
+      "measure": { "type": "stat", "key": "personalMoney" }, "target": { "plus": 250, "step": 50, "min": 300 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "practice", "key": "moneyManagement", "amount": 25 }, { "type": "stat", "key": "familyPressure", "delta": -5 }]
+    },
+    {
+      "id": "give-back", "scope": "personal", "weight": 7, "months": [7, 8, 9, 10, 11, 12, 1],
+      "conditions": [{ "type": "stat", "key": "personalMoney", "min": 400 }],
+      "actors": { "leader": { "pick": "leader" } },
+      "measure": { "type": "given" }, "target": { "value": 150 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "relation", "actor": "leader", "delta": 5 }, { "type": "practice", "key": "loyalty", "amount": 20 }]
+    },
+    {
+      "id": "time-for-two", "scope": "personal", "weight": 14,
+      "conditions": [{ "type": "partner", "value": true }, { "type": "stat", "key": "partnerSatisfaction", "max": 50 }],
+      "measure": { "type": "stat", "key": "partnerSatisfaction" }, "target": { "value": 65 }, "due": { "days": 240 },
+      "reward": [{ "type": "stat", "key": "partnerSatisfaction", "delta": 5 }, { "type": "stat", "key": "familyPressure", "delta": -4 }],
+      "failure": [{ "type": "stat", "key": "partnerSatisfaction", "delta": -4 }]
+    },
+    {
+      "id": "good-worker", "scope": "personal", "weight": 9,
+      "conditions": [{ "type": "stat", "key": "jobStanding", "max": 55 }, { "type": "not", "condition": { "type": "occupation", "kinds": ["unemployed"] } }],
+      "measure": { "type": "stat", "key": "jobStanding" }, "target": { "plus": 15, "step": 5, "max": 80 }, "due": { "days": 270 },
+      "reward": [{ "type": "stat", "key": "jobStanding", "delta": 4 }, { "type": "practice", "key": "discipline", "amount": 20 }]
+    },
+    {
+      "id": "louder", "scope": "personal", "weight": 8,
+      "conditions": [{ "type": "attribute", "key": "voice", "max": 15 }],
+      "measure": { "type": "attribute", "key": "voice" }, "target": { "plus": 1 }, "due": { "days": 365 },
+      "reward": [{ "type": "practice", "key": "chantKnowledge", "amount": 25 }, { "type": "practice", "key": "stamina", "amount": 15 }]
+    },
+    {
+      "id": "a-name", "scope": "personal", "weight": 12,
+      "conditions": [{ "type": "level", "min": 1, "max": 3 }, { "type": "stat", "key": "respect", "max": 55 }],
+      "measure": { "type": "stat", "key": "respect" }, "target": { "plus": 10, "step": 5, "max": 65 }, "due": { "days": 270 },
+      "reward": [{ "type": "practice", "key": "charisma", "amount": 25 }, { "type": "practice", "key": "leadership", "amount": 10 }]
+    },
+    {
+      "id": "three-shows", "scope": "personal", "weight": 20, "months": [7, 8, 9],
+      "conditions": [{ "type": "role", "roles": ["choreo-head"] }],
+      "actors": { "boss": { "pick": "supervisor" } },
+      "measure": { "type": "choreographies" }, "target": { "value": 3 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "relation", "actor": "boss", "delta": 6 }, { "type": "practice", "key": "creativity", "amount": 30 }]
+    },
+    {
+      "id": "page-grows", "scope": "personal", "weight": 20, "months": [7, 8, 9, 10, 11],
+      "conditions": [{ "type": "role", "roles": ["social-media-manager", "communications-head"] }],
+      "measure": { "type": "followers" }, "target": { "share": 1.2, "step": 50, "min": 300 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "groupImage", "delta": 2 }, { "type": "practice", "key": "communication", "amount": 30 }]
+    },
+    {
+      "id": "stall-sells", "scope": "personal", "weight": 20, "months": [7, 8, 9],
+      "conditions": [{ "type": "role", "roles": ["merchandising"] }],
+      "actors": { "boss": { "pick": "supervisor" } },
+      "measure": { "type": "merchSold" }, "target": { "value": 120 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "relation", "actor": "boss", "delta": 6 }, { "type": "practice", "key": "moneyManagement", "amount": 30 }]
+    },
+    {
+      "id": "full-coaches", "scope": "personal", "weight": 20, "months": [7, 8, 9],
+      "conditions": [{ "type": "role", "roles": ["trip-organizer"] }],
+      "actors": { "boss": { "pick": "supervisor" } },
+      "measure": { "type": "trips", "min": 60 }, "target": { "value": 6 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "relation", "actor": "boss", "delta": 6 }, { "type": "practice", "key": "organization", "amount": 30 }]
+    },
+    {
+      "id": "defence-money", "scope": "personal", "weight": 16, "months": [7, 8, 9, 10, 11, 12, 1],
+      "conditions": [{ "type": "role", "roles": ["legal-head", "treasurer", "group-leader"] }],
+      "measure": { "type": "legalFund" }, "target": { "plus": 400, "step": 50, "min": 400 }, "due": { "seasonEnd": 0 },
+      "reward": [{ "type": "stat", "key": "respect", "delta": 2 }, { "type": "practice", "key": "organization", "amount": 25 }]
+    },
+    {
+      "id": "club-door", "scope": "personal", "weight": 16,
+      "conditions": [{ "type": "clubRelation", "min": -8 }, { "type": "role", "roles": ["institutional-relations-head", "external-relations-head", "board-member", "vice-leader", "group-leader"] }],
+      "measure": { "type": "clubRelation" }, "target": { "plus": 8, "min": 0, "max": 60 }, "due": { "days": 300 },
+      "reward": [{ "type": "groupImage", "delta": 2 }, { "type": "practice", "key": "negotiation", "amount": 30 }]
+    }
+  ]
+}

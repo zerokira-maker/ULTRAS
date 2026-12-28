@@ -11,6 +11,7 @@ import { hqBalanceSchema } from './hqBalance';
 import { equipmentBalanceSchema } from './equipmentBalance';
 import { accountsBalanceSchema } from './accountsBalance';
 import { politicsBalanceSchema } from './politicsBalance';
+import { goalsBalanceSchema } from './goalsBalance';
 import { purseBalanceSchema } from './purseBalance';
 import { merchBalanceSchema } from './merchBalance';
 import { clashesBalanceSchema } from './clashesBalance';
@@ -169,6 +170,7 @@ export const balanceSchema = z.object({
   media: mediaBalanceSchema,
   trips: tripsBalanceSchema,
   politics: politicsBalanceSchema,
+  goals: goalsBalanceSchema,
   weather: weatherBalanceSchema,
 });
 

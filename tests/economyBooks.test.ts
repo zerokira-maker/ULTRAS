@@ -218,19 +218,31 @@ describe('forecast', () => {
   it('the last day of the month it tells what the month end writes', () => {
     const engine = GameEngine.newGame(5, data);
     const world = engine.world as World;
-    while (world.date < '2026-10-31') {
+    const until = (date: string): void => {
+      while (world.date < date) {
+        while (answerPending(engine)) void 0;
+        engine.advanceOneDay();
+      }
       while (answerPending(engine)) void 0;
-      engine.advanceOneDay();
-    }
-    while (answerPending(engine)) void 0;
+    };
     const g = ours(world);
-    const [now] = cashForecast(world, data, g);
-    expect(now!.month).toBe('2026-10');
-    const before = { ...(g.ledger.at(-1)?.lines ?? {}) };
-    engine.advanceOneDay();
-    const after = g.ledger.find((e) => e.month === '2026-10')!.lines;
-    for (const k of ['dues', 'bar', 'cards', 'rent', 'material'] as const)
-      expect(after[k] ?? 0, k).toBe((before[k] ?? 0) + (now!.lines[k] ?? 0));
+    let checked = 0;
+    for (const last of ['2026-10-31', '2026-11-30', '2026-12-31']) {
+      until(last);
+      const size = g.memberIds.length;
+      const [now] = cashForecast(world, data, g);
+      const month = last.slice(0, 7);
+      expect(now!.month).toBe(month);
+      const before = { ...(g.ledger.at(-1)?.lines ?? {}) };
+      engine.advanceOneDay();
+      // Somebody who comes or goes that very day pays, or does not: it could not be known.
+      if (g.memberIds.length !== size) continue;
+      const after = g.ledger.find((e) => e.month === month)!.lines;
+      for (const k of ['dues', 'bar', 'cards', 'rent', 'material'] as const)
+        expect(after[k] ?? 0, `${month} ${k}`).toBe((before[k] ?? 0) + (now!.lines[k] ?? 0));
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThan(0);
   }, 60_000);
 
   it('counts the trips in the calendar and the choreographies of the plans, not what is called off or done', () => {

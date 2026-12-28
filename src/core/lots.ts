@@ -119,6 +119,7 @@ export const LOT_SALTS = {
     weeks: 'government.weeks',
   },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
+  goals: { dice: 'goals.dice', draw: 'goals.draw' },
 } as const;
 
 export type LotModule = keyof typeof LOT_SALTS;

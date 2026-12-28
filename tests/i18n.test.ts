@@ -59,6 +59,10 @@ const FLAG_LITERALS = new Set([
   'law.confess',
   // On the day of a match outside the closed sector (sim/club/closure.ts).
   'club.outside',
+  // Groups of variants, picked by resolveText and pushNews (sim/goals).
+  'goalsMsg.proposed.title',
+  'goalsMsg.proposed.body',
+  'news.goals.reached',
 ]);
 const placeholders = (s: string) =>
   [...s.matchAll(/\{(\w+)(?:, (?:(?:il|del|al|dal)_day|day|(?:il|del|al|dal|nel|sul)(?:_cap)?))?\}/g)].map((m) => m[1]).sort();

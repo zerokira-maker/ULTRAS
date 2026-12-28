@@ -2,6 +2,7 @@
  * June assembly (sez. 8.2): leader confirmation and renewal of offices. Balance group.assembly.
  *
  *   approval = sum(influence * (50 + rel(member, leader) / 2)) / sum(influence)   (members != leader)
+ *              + what the goals of the season are worth (sim/goals/approval.ts, the protagonist's group only)
  *   approval < reviewBelow -> the best eligible challenger for group-leader (NPC, or the
  *   protagonist when he meets the role requirements and outscores them) runs against
  *   the leader in an assembly vote (sim/career/votes.ts). The loser keeps his other roles.
@@ -16,6 +17,7 @@ import { fillVacancies, isEligible, npcCandidates, revokeRole } from '@/sim/care
 import { candidacyScore, grantProtagonistRole } from '@/sim/career/promotion';
 import { assignRole } from '@/sim/career/roles';
 import { runVote } from '@/sim/career/votes';
+import { goalsApproval } from '@/sim/goals/approval';
 import { fullName } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import { groupLeaderId, groupMembers, memberInfluence } from './queries';
@@ -55,7 +57,8 @@ function challenger(ctx: SimContext, group: Group, leaderId: string): string | n
 export function holdAssembly(ctx: SimContext, group: Group): void {
   const { world, data } = ctx;
   const leader = groupLeaderId(group);
-  const approval = leaderApproval(ctx, group);
+  const voices = leaderApproval(ctx, group);
+  const approval = voices === null ? null : voices + goalsApproval(world, data, group.id);
   if (leader && approval !== null && approval < data.balance.group.assembly.reviewBelow) {
     const rival = challenger(ctx, group, leader);
     if (rival) {

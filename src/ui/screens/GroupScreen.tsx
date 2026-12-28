@@ -12,6 +12,7 @@ import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
+import { GroupGoalsPanel } from './goals/GroupGoalsPanel';
 import { RoleProposalCard, SplitOfferCard } from './group/Offers';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -316,6 +317,8 @@ function Body({ g }: { g: GroupDetailView }) {
           {g.splitOffer && <SplitOfferCard offer={g.splitOffer} />}
         </div>
       )}
+
+      {g.ours && <GroupGoalsPanel />}
 
       <div className={styles.grid}>
         <Stats g={g} />

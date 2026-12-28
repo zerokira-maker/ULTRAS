@@ -114,6 +114,7 @@ function referencedIds(world: World): Set<string> {
   }
   for (const d of world.events.pending) for (const id of Object.values(d.scope.actors)) out.add(id);
   for (const s of world.events.scheduled) for (const id of Object.values(s.scope.actors)) out.add(id);
+  for (const g of [...world.goals.active, ...world.goals.offered]) for (const id of Object.values(g.actors)) out.add(id);
   const { trials, security } = world.law;
   for (const t of trials) if (t.stage !== 'closed') out.add(t.memberId);
   for (const x of [security.informer, security.suspect, security.fed, ...security.expelled]) if (x) out.add(x.memberId);

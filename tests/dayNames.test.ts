@@ -33,6 +33,8 @@ const ALLOWED: Record<string, string[]> = {
     'event.partner-meets-curva.body',
     'event.partner-sunday.body.v1',
     'event.vo-rules-motion.outcome.yes.body',
+    'goal.good-worker.reached.v2',
+    'goal.time-for-two',
     'news.daspo-wave.body',
     'news.stadium-works.title',
     'news.transport-strike',

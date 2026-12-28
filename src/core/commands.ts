@@ -17,6 +17,7 @@ import { INTERRUPT_REASONS } from './interrupts';
 import type { SimContext } from './system';
 import { autosaveFrequencySchema } from '@/data/schemas/balance';
 import { CAREER_COMMAND_HANDLERS, CAREER_COMMAND_SCHEMAS } from '@/sim/career/commands';
+import { GOALS_COMMAND_HANDLERS, GOALS_COMMAND_SCHEMAS } from '@/sim/goals/commands';
 import { GROUP_COMMAND_HANDLERS, GROUP_COMMAND_SCHEMAS } from '@/sim/group/commands';
 import { EVENT_COMMAND_HANDLERS, EVENT_COMMAND_SCHEMAS } from '@/sim/events/commands';
 import { FOOTBALL_COMMAND_HANDLERS, FOOTBALL_COMMAND_SCHEMAS } from '@/sim/football/live';
@@ -51,6 +52,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   markMessageReadSchema,
   updateSettingsSchema,
   ...CAREER_COMMAND_SCHEMAS,
+  ...GOALS_COMMAND_SCHEMAS,
   ...GROUP_COMMAND_SCHEMAS,
   ...EVENT_COMMAND_SCHEMAS,
   ...FOOTBALL_COMMAND_SCHEMAS,
@@ -98,6 +100,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
     return { ok: true };
   },
   ...CAREER_COMMAND_HANDLERS,
+  ...GOALS_COMMAND_HANDLERS,
   ...GROUP_COMMAND_HANDLERS,
   ...EVENT_COMMAND_HANDLERS,
   ...FOOTBALL_COMMAND_HANDLERS,

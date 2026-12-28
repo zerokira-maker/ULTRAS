@@ -1,9 +1,10 @@
 /**
- * Cross-file checks for content (roles, events, tasks) and the list of i18n
+ * Cross-file checks for content (roles, events, tasks, goals) and the list of i18n
  * keys content needs. Used by the loader (refs) and by tests (text keys).
  */
 import type { GameData } from './loader';
 import type { Condition, Effect, EventDef } from './schemas/events';
+import type { GoalDef } from './schemas/goals';
 import type { TaskDef } from './schemas/tasks';
 import { REQUIRED_ROLE_IDS } from './schemas/content';
 
@@ -120,6 +121,15 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
     checkRefs(`task ${t.id}`, taskConditions(t), taskEffects(t), new Set(TASK_IMPLICIT_ACTORS));
   }
 
+  const goalIds = new Set<string>();
+  for (const g of data.goals) {
+    if (goalIds.has(g.id)) issues.push(`goals: duplicate id ${g.id}`);
+    goalIds.add(g.id);
+    for (const r of [...(g.roles ?? []), ...Object.values(g.actors).flatMap((sel) => sel.roles ?? [])])
+      if (!roleIds.has(r)) issues.push(`goal ${g.id}: unknown role ${r}`);
+    checkRefs(`goal ${g.id}`, g.conditions, [...g.reward, ...g.failure], new Set(Object.keys(g.actors)));
+  }
+
   // Balance references.
   const { career, members } = data.balance;
   if (!occupations.has(career.protagonist.defaultOccupation))
@@ -159,11 +169,19 @@ export function taskTextKeys(t: TaskDef): string[] {
   return keys;
 }
 
+/** Every i18n key a goal can render. */
+export function goalTextKeys(g: GoalDef): string[] {
+  const keys = ['name', 'body', 'reached', 'failed'].map((text) => `goal.${g.id}.${text}`);
+  effectTextKeys([...g.reward, ...g.failure], keys);
+  return keys;
+}
+
 /** Every i18n key that content data needs (event/task/role texts). Variant groups count as keys. */
 export function contentTextKeys(data: GameData): string[] {
   const keys: string[] = [];
   for (const e of data.events) keys.push(...eventTextKeys(e));
   for (const t of data.tasks) keys.push(...taskTextKeys(t));
+  for (const g of data.goals) keys.push(...goalTextKeys(g));
   for (const r of data.content.roles.roles) keys.push(`role.${r.id}.name`);
   keys.push(...matchdayTextKeys(data));
   return keys;

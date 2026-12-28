@@ -174,7 +174,6 @@ function generateProtagonist(
       children: 0,
     },
     legalRecord: [],
-    goals: [],
     knowledge: {},
     career: {
       startedOn: world.date,
@@ -196,6 +195,8 @@ function generateProtagonist(
       proposals: [],
       splitOffer: null,
       votes: [],
+      motion: null,
+      motions: [],
     },
   };
   p.status.availability = generalAvailability(data, p);

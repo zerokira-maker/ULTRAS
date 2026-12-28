@@ -9,6 +9,7 @@ import { formatCurrency } from '../format';
 import { QueryView } from './football/common';
 import { canApply, groupRolesByLevel, visibleRoles } from './career/logic';
 import { MatchPlanList } from './MatchPlanList';
+import { CareerGoals } from './goals/CareerGoals';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './career/career.module.css';
@@ -131,6 +132,7 @@ export function CareerScreen() {
                 </div>
               </div>
             </div>
+            <CareerGoals />
             <div className={styles.panel}>
               <h2>{t('careerScreen.matches')}</h2>
               <MatchPlanList limit={6} />

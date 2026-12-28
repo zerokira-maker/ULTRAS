@@ -12,6 +12,7 @@ import {
 } from './schemas/matchday';
 import { EQUIPMENT } from './schemas/equipmentBalance';
 import { eventsFileSchema, type EventDef } from './schemas/events';
+import { goalsFileSchema, type GoalDef } from './schemas/goals';
 import { rivalriesFileSchema, type RivalriesFile } from './schemas/rivalsBalance';
 import { outletsFileSchema, type OutletsFile } from './schemas/mediaBalance';
 import { tasksFileSchema, type TaskDef } from './schemas/tasks';
@@ -56,6 +57,8 @@ export interface GameData {
   events: EventDef[];
   /** All tasks of src/data/tasks/*.json. */
   tasks: TaskDef[];
+  /** All goals of src/data/goals/*.json. */
+  goals: GoalDef[];
   /** Variant counts and known keys of the source language (src/data/textCatalog.ts). */
   text: TextCatalog;
 }
@@ -69,6 +72,7 @@ export interface RawGameData {
   /** File path -> parsed JSON (one entry per file, any number of files). */
   events: Record<string, unknown>;
   tasks: Record<string, unknown>;
+  goals: Record<string, unknown>;
   /** Source-language i18n tree (it.json). */
   text: { it: unknown };
 }
@@ -215,6 +219,7 @@ export function loadGameData(raw: RawGameData): GameData {
     media: check('balance/media.json', balanceShape.media, raw.balance.media, issues),
     trips: check('balance/trips.json', balanceShape.trips, raw.balance.trips, issues),
     politics: check('balance/politics.json', balanceShape.politics, raw.balance.politics, issues),
+    goals: check('balance/goals.json', balanceShape.goals, raw.balance.goals, issues),
     weather: check('balance/weather.json', balanceShape.weather, raw.balance.weather, issues),
   } satisfies Balance;
   const groups = check('world/groups.json', groupsFileSchema, raw.world.groups, issues);
@@ -235,6 +240,9 @@ export function loadGameData(raw: RawGameData): GameData {
   const tasks = sortedFiles(raw.tasks).flatMap(
     (file) => check(file, tasksFileSchema, raw.tasks[file], issues)?.tasks ?? [],
   );
+  const goals = sortedFiles(raw.goals).flatMap(
+    (file) => check(file, goalsFileSchema, raw.goals[file], issues)?.goals ?? [],
+  );
   const leagues = check('world/leagues.json', leaguesFileSchema, raw.world.leagues, issues);
   const clubs = check('world/clubs.json', clubsFileSchema, raw.world.clubs, issues);
   const outlets = check('world/outlets.json', outletsFileSchema, raw.world.outlets, issues);
@@ -249,6 +257,7 @@ export function loadGameData(raw: RawGameData): GameData {
     content: { roles, chants, choreographies, bannerFilter },
     events,
     tasks,
+    goals,
     text: buildTextCatalog(raw.text.it),
   };
   crossValidate(data, issues);

@@ -6,6 +6,7 @@ import { FocusButton } from '../components/FocusButton';
 import { GroupCash, OwnMoney } from '../components/Money';
 import { Failure, Loading } from '../components/States';
 import { MatchPlanList } from './MatchPlanList';
+import { HomeGoals } from './goals/HomeGoals';
 import { formatDate, formatSeason, formatShortDate } from '../format';
 import { stopReasonLabel, useLanguage, weatherText } from './shared';
 import styles from './screens.module.css';
@@ -48,6 +49,7 @@ export function HomeScreen() {
           <h2>{t('homeExt.upcomingMatches')}</h2>
           <MatchPlanList limit={3} />
         </div>
+        <HomeGoals />
         <div className={styles.panel}>
           <h2>{t('homeExt.openTasks')}</h2>
           {!tasks.data ? (

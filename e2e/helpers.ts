@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Browser, type Locator, type Page } from '@playwright/test';
 
 /** The Continue button, under either of its labels (it changes while a choice is waiting). */
 export const CONTINUE = /^(Continua|Continue|Devi decidere|Decide first)$/;
@@ -115,4 +115,64 @@ export async function playAsChantLeader(page: Page): Promise<void> {
   }
   await play.first().click();
   await expect(page.getByTestId('curva-panel')).toContainText('Lancia coro');
+}
+
+/** A new game played for a few stops, as the text of its save: every test starts from its own edit of it. */
+export async function exportGame(browser: Browser): Promise<string> {
+  const page = await browser.newPage();
+  await playAFewStops(page);
+  await page.getByRole('navigation').getByRole('button', { name: /^Salvataggi/ }).click();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Esporta file' }).click();
+  const text = gunzipSync(readFileSync(await (await download).path())).toString('utf8');
+  await page.close();
+  return text;
+}
+
+/** The protagonist in the strongest group with this role, no goals yet: they are proposed at the next Continue. */
+export function asRole(exported: string, roleId: string, change: (world: any, me: any, group: any) => void = () => undefined): Buffer {
+  const save = JSON.parse(exported);
+  const world = save.world;
+  const me = world.members[world.protagonistId];
+  const groups: any[] = world.fanbases[world.followedClubId].groupIds.map((id: string) => world.groups[id]);
+  const mine = groups.reduce((a, b) => (b.stats.respect > a.stats.respect ? b : a));
+  me.groupId = mine.id;
+  me.career.affiliatedGroupId = mine.id;
+  me.joinedOn = '2020-01-01';
+  me.status.respect = 60;
+  me.roles = [roleId];
+  mine.memberIds.push(me.id);
+  if (roleId === 'group-leader') for (const id of mine.roles[roleId]) world.members[id].roles = ['board-member'];
+  mine.roles[roleId] = roleId === 'board-member' ? [...(mine.roles[roleId] ?? []), me.id] : [me.id];
+  world.goals = { offered: [], active: [], first: null, history: [], group: null, groupHistory: [] };
+  change(world, me, mine);
+  return Buffer.from(JSON.stringify(save));
+}
+
+/** Loads a save from the start screen and goes on to the next stop. */
+export async function openSave(page: Page, buffer: Buffer): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Carica partita' }).click();
+  await page.getByTestId('import-file').setInputFiles({ name: 'save.json', mimeType: 'application/json', buffer });
+  await expect(page.getByTestId('game-date')).toBeVisible();
+  await answerPending(page);
+  await pressContinue(page);
+  await answerPending(page);
+}
+
+/** Moves the focus there with the arrows alone, as with a controller. */
+export async function moveTo(page: Page, target: Locator): Promise<void> {
+  for (let i = 0; i < 40 && !(await target.evaluate((el) => el === document.activeElement)); i++) {
+    const key = await target.evaluate((el) => {
+      // Out of the menu first.
+      if (!document.activeElement!.closest('main')) return 'ArrowRight';
+      const to = el.getBoundingClientRect();
+      const from = document.activeElement!.getBoundingClientRect();
+      if (to.top >= from.bottom) return 'ArrowDown';
+      if (to.bottom <= from.top) return 'ArrowUp';
+      return to.left > from.left ? 'ArrowRight' : 'ArrowLeft';
+    });
+    await page.keyboard.press(key);
+  }
+  await expect(target).toBeFocused();
 }

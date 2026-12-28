@@ -15,6 +15,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
 import { movePurse } from '@/sim/economy/purse';
+import { goalPeople } from '@/sim/goals/people';
 import { affiliatedGroup } from '@/sim/events/context';
 import { findMatch, tierOfClub } from '@/sim/football/state';
 import { bestContact } from '@/sim/group/queries';
@@ -120,7 +121,10 @@ export function visitHub(ctx: SimContext): CommandResult {
   p.career.hubVisits.career += 1;
   p.career.hubVisits.lastOn = world.date;
   const others = group.memberIds.filter((id) => id !== p.id);
-  const met = ctx.rng.shuffle(others).slice(0, ctx.rng.int(cfg.membersMet.min, cfg.membersMet.max));
+  const drawn = ctx.rng.shuffle(others).slice(0, ctx.rng.int(cfg.membersMet.min, cfg.membersMet.max));
+  // Who one of his goals is about, he goes and looks for: in the place of the last ones he would have met.
+  const sought = goalPeople(world).filter((id) => others.includes(id));
+  const met = [...sought, ...drawn.filter((id) => !sought.includes(id))].slice(0, Math.max(drawn.length, sought.length));
   for (const id of met)
     changeRelation(world, p.id, id, ctx.rng.range(cfg.relationGain.min, cfg.relationGain.max));
   for (const [key, xp] of Object.entries(cfg.practice)) practice(data, p, key as AttributeKey, xp ?? 0);

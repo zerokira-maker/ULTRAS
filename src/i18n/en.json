@@ -858,6 +858,12 @@
       "resting": "You have just worked: you need a few days.",
       "tooWeak": "It is too heavy a job for you.",
       "badAmount": "It is not one of the sums available."
+    },
+    "goals": {
+      "notFound": "This goal is no longer there.",
+      "tooMany": "You already follow as many as you can.",
+      "notYours": "This is not your decision.",
+      "howMany": "That is not the number of goals you have to choose."
     }
   },
   "common": {
@@ -13873,6 +13879,19 @@
           "v2": "After weeks of arguments the old rules apply again. \"We shall see how they behave\" is the comment from the ministry."
         }
       }
+    },
+    "goals": {
+      "reached": {
+        "title": {
+          "v1": "{club} curva: {group} meet a target",
+          "v2": "{group} keep a promise"
+        },
+        "body": {
+          "v1": "{group}, one of the groups in the {club} curva, have met a target they had set themselves for the season: \"$t(goal.{goalId}.name)\". There was no official comment from the group.",
+          "v2": "\"$t(goal.{goalId}.name)\" is how fans summed up one of the season's targets for {group}. In the {club} curva they now consider it met.",
+          "v3": "Groups in the curva make plans too. The one drawn up by {group}, who follow {club}, included the item \"$t(goal.{goalId}.name)\", and regulars in the stand confirm it has been honoured."
+        }
+      }
     }
   },
   "faction": {
@@ -16023,5 +16042,703 @@
   },
   "states": {
     "failure": "The data did not arrive, but your game has not changed. Try again, or go to another screen."
+  },
+  "goalsUi": {
+    "title": "Goals",
+    "firstSteps": "First steps",
+    "step": "Step {step} of {steps}",
+    "active": "The ones you follow",
+    "offered": "Proposals",
+    "closed": "Closed",
+    "none": "No proposals for now.",
+    "noneActive": "You are not following any. You can follow {count} at most.",
+    "noneClosed": "None yet.",
+    "full": "You already follow {count}: close one to take on another.",
+    "accept": "Follow",
+    "acceptThis": "Follow the goal: {goal}",
+    "drop": "Give up",
+    "dropThis": "Give up the goal: {goal}",
+    "dropAsk": "Give up on “{goal}”? Your morale will drop a little.",
+    "dropFree": "Give up on “{goal}”? It is on hold now: it costs you nothing.",
+    "all": "All goals",
+    "now": "{value} of {target}",
+    "toReach": "To reach: {target}",
+    "atMost": "{target} at most",
+    "atMostNow": "{value}, {target} at most",
+    "due": "By {date}",
+    "reward": "If you make it: {list}",
+    "paused": {
+      "daspo": "On hold while the DASPO lasts. If it takes up too much time, it closes with no consequences.",
+      "injured": "On hold until you recover. If it takes up too much time, it closes with no consequences."
+    },
+    "rewardTag": {
+      "relation": "relationships",
+      "morale": "morale",
+      "respect": "respect",
+      "growth": "attributes",
+      "image": "the group's image",
+      "attention": "less attention",
+      "home": "private life",
+      "job": "work",
+      "cohesion": "cohesion",
+      "reputation": "reputation",
+      "approval": "the leader's approval"
+    },
+    "outcome": {
+      "reached": "Reached",
+      "failed": "Missed",
+      "dropped": "Given up",
+      "void": "Called off"
+    },
+    "group": {
+      "title": "Goals of the season",
+      "leader": "Choose {count} by {date}, or the board will decide.",
+      "voter": "The board votes on {date}. You can back {count} proposals.",
+      "told": "The group chooses {count} on {date}.",
+      "outside": "The group chooses {count} on {date}.",
+      "pick": "Choose",
+      "picked": "Chosen",
+      "pickThis": "Choose: {goal}",
+      "confirm": "Confirm the choice",
+      "vote": "Cast your vote",
+      "voted": "Vote recorded: you can change it until the day of the meeting.",
+      "toChoose": "Choose the group's goals",
+      "toVote": "Vote on the group's goals",
+      "none": "No goals for this season.",
+      "approval": "In June they weigh on the leader's approval.",
+      "approvalOwn": "In June they weigh on the approval you have in the group."
+    }
+  },
+  "goal": {
+    "first-curva": {
+      "name": "A place in the curva",
+      "body": "Watch {target} matches from the curva section this season, home or away. You need a ticket or a season ticket, and you pick your place in the curva under Career.",
+      "reached": {
+        "v1": "{target} matches watched from the curva. The faces around you are starting to repeat, and yours is now one of them.",
+        "v2": "You have sung among the others for {target} matches. The next step is outside the stadium, where {group} meet."
+      },
+      "failed": {
+        "v1": "The season closes before you got to {target} matches in the curva. Nothing is lost: the count starts again with the next one.",
+        "v2": "The curva did not see much of you this year. The section is not going anywhere, and your place can still be chosen under Career."
+      }
+    },
+    "first-hub": {
+      "name": "Through that door",
+      "body": "Drop by the {group} clubhouse {target} times. You do it from the Career screen, once a day, and each visit costs a few euros.",
+      "reached": {
+        "v1": "By visit number {target} nobody turned round to see who was coming in. At the {group} clubhouse you are now part of the scenery.",
+        "v2": "By now you know where to sit in there and when it is better to listen. When you come in, someone makes room without a word."
+      },
+      "failed": {
+        "v1": "Time went by and the {target} visits to the clubhouse did not happen. The ones you made still stand: the count picks up from there.",
+        "v2": "{group} saw you too rarely to remember you. Nobody has shut the door: it is a matter of going back."
+      }
+    },
+    "first-contact": {
+      "name": "Someone who knows you",
+      "body": "Bring your relationship with one person in {group} to at least {target}. It grows with visits to the clubhouse, with tasks and with whatever happens along the way.",
+      "reached": {
+        "v1": "There is someone in {group} who greets you by name. If you ask for a card one day, somebody will know who you are.",
+        "v2": "\"{protagonistFirst}? Yes, I know who you mean.\" That is what someone in {group} says when your name comes up, and for an outsider it counts for a lot."
+      },
+      "failed": {
+        "v1": "To {group} you are still one face among many. The time for this step is up; the ties you have built remain.",
+        "v2": "With nobody in {group} did it go beyond a few words. You try again, and what little there is does not go to waste."
+      }
+    },
+    "first-card": {
+      "name": "The card",
+      "body": "Ask for a {group} card. Requests are made under Career from July to October, and the card costs €{cardFee}.",
+      "reached": {
+        "v1": "The {group} card is in your wallet. From now on, what you do in the curva you also do in their name.",
+        "v2": "Your name is on the {group} membership list. The first tasks will come, and someone will be watching how you handle them."
+      },
+      "failed": {
+        "v1": "Membership has closed and you did not take the {group} card. It opens again in July: until then you can keep showing up.",
+        "v2": "October ended without a card for you. To {group} you are still a sympathizer, with a winter ahead to get to know each other better."
+      }
+    },
+    "away-ten": {
+      "name": "A season on the road",
+      "body": "Go to {target} away games this season, by June.",
+      "reached": {
+        "v1": "{target} away games in one season. The ones who always travel now take it for granted that you are coming too.",
+        "v2": "Your away count has reached {target}. That is a lot of hours on the road, and some people in the curva were counting along with you."
+      },
+      "failed": {
+        "v1": "The season is over and your away games number fewer than {target}. The ones you made stay on your career record.",
+        "v2": "Too many trips missed to make it to {target}. A new fixture list comes out in July."
+      }
+    },
+    "home-every-time": {
+      "name": "Always in your place",
+      "body": "Between now and June, the home matches you miss must be {target} at most.",
+      "reached": {
+        "v1": "When you add it all up, the home matches you missed never went past {target}. The people on your step never had to ask where you were.",
+        "v2": "A whole season in your place at home. It is the kind of thing nobody mentions and everybody knows."
+      },
+      "failed": {
+        "v1": "You missed another home match, and the limit was {target}. Your place is still there for the next ones.",
+        "v2": "Your place at home stayed empty once too often. It happens: commitments do not check the fixture list."
+      }
+    },
+    "in-a-row": {
+      "name": "Without missing one",
+      "body": "Go to {target} matches in a row by June, home and away both counting. Miss one and the run starts again from zero.",
+      "reached": {
+        "v1": "{target} in a row, home and away. By now it is the ones who were not there who have some explaining to do.",
+        "v2": "The run is complete: {target} consecutive matches, no gaps. It took planning, lost sleep and the odd excuse."
+      },
+      "failed": {
+        "v1": "The run always broke before {target}. June closes the count, and over the summer everyone goes back to zero.",
+        "v2": "A match missed here and there, and the {target} in a row never came. The appearances stand, the streak does not."
+      }
+    },
+    "winter-away": {
+      "name": "The second half of the road",
+      "body": "Between January and June, make {target} away trips. It is the part of the season when there are seats to spare.",
+      "reached": {
+        "v1": "You have put together {target} away games since January. The second half of the season shows who still feels like making the trip.",
+        "v2": "Goal closed: {target} away games in the new year. People talk on the road, and there are some you know better now."
+      },
+      "failed": {
+        "v1": "Since January there have been fewer than {target} away games for you. The second half of the season is done; the urge to travel can come back.",
+        "v2": "What with one thing and another, the new year saw you at fewer than {target} away games. The roads will be the same next season."
+      }
+    },
+    "make-peace": {
+      "name": "Mending fences",
+      "body": "There is bad blood between you and {person} right now. Bring the relationship back to at least {target}: it takes time, and it helps to go by the clubhouse, where sooner or later people talk.",
+      "reached": {
+        "v1": "You and {person} have talked, a little at first and then normally. You are not friends now, but the problem is gone.",
+        "v2": "\"As far as I'm concerned, that's the end of it.\" {person} says it without quite looking at you, then changes the subject. It is one way of closing the matter."
+      },
+      "failed": {
+        "v1": "Things between you and {person} are still frozen. You stand on the same side in the curva all the same, a few steps apart.",
+        "v2": "{person} is not ready to put it to rest yet. Forcing it will not help: there will be other chances to talk."
+      }
+    },
+    "boss-trust": {
+      "name": "The trust of whoever leads you",
+      "body": "{boss} wants to see how far you can be relied on. Bring your relationship to at least {target}: finished tasks and time spent together are what count.",
+      "reached": {
+        "v1": "{boss} has stopped checking your work twice. You notice because the questions have dried up.",
+        "v2": "\"If {protagonistFirst} is on it, I can think about something else.\" {boss} said it in front of the others, and it got back to you."
+      },
+      "failed": {
+        "v1": "With {boss} it has stayed a working relationship: you talk about what needs doing and little else. It is not a rejection, only early days.",
+        "v2": "{boss} still prefers to hand the delicate things to others, and wants to see more before changing that."
+      }
+    },
+    "board-friend": {
+      "name": "A name on the board",
+      "body": "{elder} sits on the board and knows little about you. Make yourself known, up to a relationship of at least {target}.",
+      "reached": {
+        "v1": "{elder} now knows who you are and how you think. When the board talks about you, at least one person is not going on hearsay.",
+        "v2": "{elder} took you aside to ask what you make of the group. Only a few questions, but the answers were listened to."
+      },
+      "failed": {
+        "v1": "With {elder} it never got past hello. Board members have a lot of people around them, and it takes time.",
+        "v2": "To {elder} you are still one of many names on a list. The board goes on with its work, and there is no lack of chances to step forward."
+      }
+    },
+    "more-friends": {
+      "name": "People to count on",
+      "body": "Get to {target} people in the group with whom you are on good terms, meaning a relationship of {min} or more.",
+      "reached": {
+        "v1": "There are {target} people in the group who would turn out for you without being asked twice. That did not come together in a week.",
+        "v2": "The phone rings more often, and not only about tasks. You are on good terms with {target} people in the group."
+      },
+      "failed": {
+        "v1": "You have fewer than {target} good relationships. The ones you do have are worth keeping: they loosen quickly when nobody calls.",
+        "v2": "You know plenty of people in the group, but with few of them does it go beyond the match. The circle will widen if you keep at it."
+      }
+    },
+    "next-role": {
+      "name": "A new role",
+      "body": "There is a role within your reach: $t(role.{roleId}.name). Try to get it by the end of next season.",
+      "reached": {
+        "v1": "$t(role.{roleId}.name): the role you were after is yours. Now there is the job to do.",
+        "v2": "The time you gave yourself was enough. This is the role you were aiming for in {group}, $t(role.{roleId}.name), and the goal is met."
+      },
+      "failed": {
+        "v1": "The role you wanted, $t(role.{roleId}.name), did not come in time. Places change hands, and you can put your name forward again.",
+        "v2": "The time is up, and your name is not next to \"$t(role.{roleId}.name)\". What you learned along the way is useful elsewhere too."
+      }
+    },
+    "into-the-board": {
+      "name": "A seat at the table",
+      "body": "Join the board of {group} by the end of next season. Respect, years served and your ties with those who decide all count.",
+      "reached": {
+        "v1": "You sit on the board of {group}. Until yesterday you were told about decisions; from today they carry your vote too.",
+        "v2": "There is now a chair of yours at the board's table. The others made room and picked the argument up where they had left it."
+      },
+      "failed": {
+        "v1": "The board of {group} did not open up for you this time. The work you already do goes on, and it is where people get noticed.",
+        "v2": "The deadline has passed and the board's table still belongs to others. The people who vote have long memories, for good and for ill."
+      }
+    },
+    "lead-the-group": {
+      "name": "At the head of the group",
+      "body": "Become leader of {group} by the end of next season. It takes votes, and the voters need convincing beforehand.",
+      "reached": {
+        "v1": "{group} have a new leader, and the name is yours. In the next few hours everyone will come looking for you, about everything.",
+        "v2": "{group} are now yours to lead. Some are pleased, others are waiting to see what you will do."
+      },
+      "failed": {
+        "v1": "The leadership of {group} has stayed in other hands. Mandates do not last forever, and people now know you want the job.",
+        "v2": "The time you gave yourself to become leader has run out. You now know who stood behind you, and that is useful as well."
+      }
+    },
+    "tasks-done": {
+      "name": "Work done",
+      "body": "Complete {target} tasks successfully this season. {boss} is keeping count.",
+      "reached": {
+        "v1": "{target} tasks done well since you started counting. {boss} already knows who to give the following job to.",
+        "v2": "\"When {protagonistFirst} takes something on, it comes back done.\" {boss} said it at a meeting, and nobody objected."
+      },
+      "failed": {
+        "v1": "The season is over with fewer than {target} tasks completed. {boss} is not making an issue of it: the work starts again in July.",
+        "v2": "The successful tasks did not get to {target}. Between what you were given and what came off, the sum fell short."
+      }
+    },
+    "clean-season": {
+      "name": "Out of trouble",
+      "body": "Get to June without being detained, arrested or handed a DASPO.",
+      "reached": {
+        "v1": "Not detained, not arrested, no DASPO. The season closes and you can keep going to the stadium.",
+        "v2": "It is June, and this season the questura had no reason to hold you. For someone who is in the curva every week, that is not a given."
+      },
+      "failed": {
+        "v1": "Your name has ended up in a police file. The goal closes here: now come the paperwork, the questura's timing and perhaps a lawyer.",
+        "v2": "The police got to you before June did. What happens now can be followed under Questura, one deadline at a time."
+      }
+    },
+    "low-profile": {
+      "name": "Under the radar",
+      "body": "Police attention on you is high. Bring it down to {target}: it falls by itself, if you give them no reasons for a while.",
+      "reached": {
+        "v1": "Attention on you is no higher than {target} now. Your file has slipped back into the pile with everyone else's.",
+        "v2": "You have kept your head down, and the questura has other things to look at. Staying off their minds means carrying on like this."
+      },
+      "failed": {
+        "v1": "Attention on you is still above {target}. It comes down slowly, and one incident is enough to set it off again.",
+        "v2": "Your name is still going round the questura. The fewer openings you give, the sooner they tire of it."
+      }
+    },
+    "savings": {
+      "name": "Something put by",
+      "body": "Have €{target} of your own by June. Tickets and away trips come out of the same account.",
+      "reached": {
+        "v1": "Your account has reached €{target}. For once an unexpected bill would only be a nuisance.",
+        "v2": "You have put together €{target}, following the team and doing the sums at the end of each month. It stays yours until you find a reason to spend it."
+      },
+      "failed": {
+        "v1": "It is June, and you have less than €{target}. Following a team costs money, and income is what it is.",
+        "v2": "Your savings stopped short of €{target}. What is there is still yours, and summer is a good time to go over the figures."
+      }
+    },
+    "give-back": {
+      "name": "Out of your own pocket",
+      "body": "Give the group €{target} of your own money by June, to the group fund or the legal fund. {leader} asks nobody for it, but knows who contributes.",
+      "reached": {
+        "v1": "One contribution after another, what you have given the group has reached €{target}. {leader} thanked you quietly, away from the others.",
+        "v2": "\"Nobody asked you to.\" {leader} has seen the €{target} in the accounts, and by the tone of it that is a thank-you."
+      },
+      "failed": {
+        "v1": "The full €{target} for the group did not come together. {leader} will not ask you about it: everyone puts in what they can.",
+        "v2": "June is here and your contribution stayed under €{target}. The group will still have a fund next season."
+      }
+    },
+    "time-for-two": {
+      "name": "Time for two",
+      "body": "Things have cooled with {partner}. Bring their satisfaction back to at least {target}: weekends together count, and away trips weigh against you.",
+      "reached": {
+        "v1": "You and {partner} are back to talking about ordinary things, without it always coming round to the next away trip.",
+        "v2": "\"You've been around lately.\" {partner} says it while you are both busy with something else. The fixture list is still there, but it causes fewer arguments."
+      },
+      "failed": {
+        "v1": "The distance between you and {partner} is still there. There are only so many weekends, and you are both keeping count of the ones spent away.",
+        "v2": "\"You tell me when.\" {partner} has stopped suggesting dates. Putting it right takes one weekend together, then another."
+      }
+    },
+    "good-worker": {
+      "name": "Regular attendance",
+      "body": "Between commitments and matches, the matches have been winning lately. Get back in good standing with the people who see you every day, to at least {target}: no absences to follow the team.",
+      "reached": {
+        "v1": "The people who see you every day have stopped checking the league fixtures. You are back in good standing.",
+        "v2": "No more excuses on a Monday. Your standing is back at {target}, and there is some slack for the day you need time off."
+      },
+      "failed": {
+        "v1": "The balance between commitments and matches was not found. Trust with the people who see you every day comes back slowly, and only by being there.",
+        "v2": "Your standing outside the curva is still below {target}. It is not beyond repair, but other people's patience has a limit."
+      }
+    },
+    "louder": {
+      "name": "A stronger voice",
+      "body": "Bring your voice up to {target} within a year. There is only one way to improve it: singing in the curva.",
+      "reached": {
+        "v1": "Your voice has reached {target}. It lasts longer, and the people in front of you noticed before you did.",
+        "v2": "You have learned to sing from the belly rather than the throat. Your voice is at {target}, and you can still speak the day after a match."
+      },
+      "failed": {
+        "v1": "A year was not enough to bring your voice to {target}. It improves slowly, match after match, and nothing you have gained is lost.",
+        "v2": "Your voice has stayed below {target}. Not everyone starts from the same place, and the curva sings with that too."
+      }
+    },
+    "a-name": {
+      "name": "Making a name",
+      "body": "Bring your respect in the curva to {target}. It is built by turning up, by doing your tasks and by how you behave when things get complicated.",
+      "reached": {
+        "v1": "Your respect in the curva has reached {target}. People you have never spoken to say hello.",
+        "v2": "When there is an argument on the steps, someone now turns to you to hear what you think. That did not use to happen."
+      },
+      "failed": {
+        "v1": "Your respect is still below {target}. Names are made slowly in the curva, and yours has not vanished.",
+        "v2": "To part of the curva you are still just \"one of the {group} lot\". Your own name will come with more matches."
+      }
+    },
+    "three-shows": {
+      "name": "Colour in the curva",
+      "body": "You work on the choreographies: see {target} of them come off this season. {boss} will want to know how each one went.",
+      "reached": {
+        "v1": "{target} successful choreographies in one season. {boss} has kept the photos and is already thinking about the next one.",
+        "v2": "{target} times the curva rose together and the display came out as it should. Behind it are evenings of work that the other stands never see."
+      },
+      "failed": {
+        "v1": "Fewer than {target} choreographies came off. {boss} wants to go over what worked, without rushing, before any more material is bought.",
+        "v2": "The season closes short of {target} successful choreographies. A lot can get in between an idea and the steps, and a crew learns from that as well."
+      }
+    },
+    "page-grows": {
+      "name": "The page grows",
+      "body": "Take the {group} page to {target} followers by June.",
+      "reached": {
+        "v1": "The {group} page has reached {target} followers. From now on, any clumsy line has a bigger audience.",
+        "v2": "{target} followers. Among them are fans who live far away, onlookers, and no doubt a few people taking notes."
+      },
+      "failed": {
+        "v1": "The page stopped short of {target} followers. Those already there keep reading, and the audience grows when there is something to tell.",
+        "v2": "June got here before the {target} followers did. {group} live on the steps first of all, but the page is still a job to carry on with."
+      }
+    },
+    "stall-sells": {
+      "name": "Busy at the stall",
+      "body": "Sell {target} items of the group's merchandise this season. Whatever stays in stock is money standing still, and {boss} is counting it.",
+      "reached": {
+        "v1": "{target} items sold. In the curva you can see the group's gear on people who do not carry its card.",
+        "v2": "The tally of items sold has reached {target}. {boss} looked at the ledger twice and asked when the next print run is."
+      },
+      "failed": {
+        "v1": "Fewer than {target} items were sold over the season. {boss} suggests starting again from what people actually ask for.",
+        "v2": "The {target} sales were not reached. Scarves and shirts do not go off, and there will be a stall again in July."
+      }
+    },
+    "full-coaches": {
+      "name": "No empty seats",
+      "body": "Organise {target} away trips with at least {min} people this season. {boss} wants the numbers before any transport is confirmed.",
+      "reached": {
+        "v1": "{target} times the group set off with {min} people or more. Numbers like that show in the away end, and the next list will have to live up to them.",
+        "v2": "\"The list was full and I didn't have to ring anyone.\" For {boss} that is the result: {target} away trips with {min} people or more."
+      },
+      "failed": {
+        "v1": "There were fewer than {target} trips with {min} people. {boss} has kept the lists: they show who always travels and who needs another call.",
+        "v2": "Too many empty seats to get to {target} trips of {min}. With work, money and distance, filling a coach is not only down to the organiser."
+      }
+    },
+    "defence-money": {
+      "name": "For whoever needs it",
+      "body": "Take the group's legal fund to €{target} by June. That money pays the lawyers of anyone who ends up in trouble.",
+      "reached": {
+        "v1": "The legal fund has reached €{target}. If a summons comes tomorrow, the first phone call will not be about money.",
+        "v2": "There is €{target} set aside for defending the members. Everyone hopes it stays untouched, and everyone knows it will be needed sooner or later."
+      },
+      "failed": {
+        "v1": "The legal fund did not reach €{target}. What there is covers part of the way; for the rest, everyone will be asked.",
+        "v2": "June comes with the legal fund still short of €{target}. Lawyers' bills do not wait for the new season, and the collecting can start again at once."
+      }
+    },
+    "club-door": {
+      "name": "The club's door",
+      "body": "Improve relations between {group} and the club, up to {target}. Permits, space and tickets depend on them.",
+      "reached": {
+        "v1": "Relations with the club have reached {target}. Calls now get an answer, and sometimes it is they who ring.",
+        "v2": "The club treats {group} as someone to talk to. That does not mean agreeing; it means sitting down and discussing it."
+      },
+      "failed": {
+        "v1": "Relations with the club have stayed below {target}. The channel is not closed, but neither side is ready to trust the other yet.",
+        "v2": "{group} and the club have not come as far as you hoped. There are people in the curva who do not see that as a bad thing."
+      }
+    },
+    "group-away-crowd": {
+      "name": "One big away day",
+      "body": "This season {group} want one away trip with at least {target} people.",
+      "reached": {
+        "v1": "At least {target} people travelled with {group}. Those who were there will remember what the away end looked like.",
+        "v2": "The big away day has happened, with {target} people or more travelling with {group}. \"It should always be like this\", says whoever counted heads at the start."
+      },
+      "failed": {
+        "v1": "No {group} away trip reached {target} people. The core that travels is there; the rest need convincing one match at a time.",
+        "v2": "The day with {target} people on the road never came. Within the group they argue over whether it was the cost, the dates or the will."
+      }
+    },
+    "group-away-often": {
+      "name": "Present everywhere",
+      "body": "{group} are aiming for {target} away trips with at least {min} people this season. Consistency matters more than any single day.",
+      "reached": {
+        "v1": "{target} away trips with {min} people or more. The other curvas know it by now: when the away end opens, {group} are there.",
+        "v2": "At least {min} people, {target} times over. A season like this rests on the ones who draw up the lists and the ones who always say yes."
+      },
+      "failed": {
+        "v1": "There were fewer than {target} away trips with at least {min} people. {group} have the numbers on some days and not on others, and they know which.",
+        "v2": "The count stops before {target}. Travelling with {min} every time takes money and days off, and not everybody has them."
+      }
+    },
+    "group-derby-show": {
+      "name": "In front of a rival",
+      "body": "By June {group} want a choreography to come off at home against a rival fanbase.",
+      "reached": {
+        "v1": "The choreography against the rivals came off. The away end had a clear view of it, which was the point.",
+        "v2": "At home, against a rival, the curva showed what {group} had prepared. The photos will be going round for a while."
+      },
+      "failed": {
+        "v1": "The season ended without a successful choreography against a rival. The ideas left in the drawer may still come in handy.",
+        "v2": "Against rivals at home, {group} did not get the choreography they wanted. Those matches come round again, and the next one can be prepared earlier."
+      }
+    },
+    "group-shows": {
+      "name": "A curva worth watching",
+      "body": "By June {group} want {target} successful choreographies. Each one takes money, hands and days of preparation.",
+      "reached": {
+        "v1": "That makes {target} successful choreographies. For {group} they are no longer something kept for special occasions.",
+        "v2": "{target} times it all came out as it should. \"We'll make the next one bigger\", the people who worked on it are already saying."
+      },
+      "failed": {
+        "v1": "Successful choreographies did not reach {target}. {group} pay for them out of the group fund, which has other things to cover.",
+        "v2": "Fewer than {target} successful choreographies by June. Whatever material is still good gets put away, to be discussed again with the new fixture list."
+      }
+    },
+    "group-legal-fund": {
+      "name": "A solid legal fund",
+      "body": "At the end of the season the {group} legal fund must hold at least €{target}. What counts is what is there in June, once the lawyers have been paid.",
+      "reached": {
+        "v1": "The season closes with at least €{target} in the legal fund. Anyone who takes a risk for {group} knows they are not alone.",
+        "v2": "The €{target} for legal defence is there. \"Let's hope we can leave it where it is\", is what people in the group are saying."
+      },
+      "failed": {
+        "v1": "In June the legal fund is below €{target}. If a trial comes, {group} will have to pass the collection box round.",
+        "v2": "The legal fund is not where {group} wanted it, at €{target}. It will come up again when membership opens and the dues come in."
+      }
+    },
+    "group-cash": {
+      "name": "Books in order",
+      "body": "{group} want to close the season with at least €{target} in the group fund.",
+      "reached": {
+        "v1": "The books close with €{target} or more in the fund. {group} can plan the summer without passing the hat round.",
+        "v2": "End of the season, and the {group} fund passes the test: the €{target} is there. Now the argument starts over how to use it."
+      },
+      "failed": {
+        "v1": "At the end of the season there is less than €{target} in the fund. Next year {group} will have to choose more carefully what to spend on.",
+        "v2": "The €{target} is not there. {group} start with less room to move, and the first expenses of July will need weighing."
+      }
+    },
+    "group-people": {
+      "name": "A bigger group",
+      "body": "Get to the end of the season with at least {target} people in {group}. Bringing new ones in is worth as much as not losing the ones you have.",
+      "reached": {
+        "v1": "{group} close the season with {target} people or more. There are names to learn, and people to put to work.",
+        "v2": "\"There are at least {target} of us, now we have to keep them.\" It comes from someone who has seen other years fill up and empty out."
+      },
+      "failed": {
+        "v1": "{group} finish with fewer than {target} people. Some join, some stop coming, and the balance is not what was hoped for.",
+        "v2": "The group did not get to {target} people. The ones who stayed know what the work is, and membership in July is another chance."
+      }
+    },
+    "group-together": {
+      "name": "A united group",
+      "body": "See {group} to the end of the season with cohesion at {target} or more. Grievances left alone are what bring it down.",
+      "reached": {
+        "v1": "Cohesion in {group} is at {target} or more at the end of the season. There are still arguments, but afterwards everyone sets off together.",
+        "v2": "A year of meetings, and {group} come out of it solid. \"We said things to each other's faces\", is the explanation going round."
+      },
+      "failed": {
+        "v1": "Cohesion stayed below {target}. There are conversations in {group} left half finished, and the summer may be the time to finish them.",
+        "v2": "{group} reach June less united than they wanted to be. Some people do not talk to each other much, and it shows when there is a decision to take."
+      }
+    },
+    "group-respect": {
+      "name": "Respect in the curva",
+      "body": "Get the respect {group} have in the curva to at least {target} by the end of the season. The other groups look at who turns up, who sings and who keeps their word.",
+      "reached": {
+        "v1": "Respect for {group} in the curva stands at {target} or more. When something is decided for everyone, their view is asked for earlier.",
+        "v2": "The other groups of the curva take {group} more seriously. At the end of the season, respect is where it was meant to be."
+      },
+      "failed": {
+        "v1": "Respect for {group} in the curva is below {target}. The other groups are not standing still, and gaining ground takes time.",
+        "v2": "The weight of {group} in the curva has not grown as planned. It starts again from the steps, which is where it is measured."
+      }
+    },
+    "group-image": {
+      "name": "The city is watching",
+      "body": "By the end of the season the public image of {group} must be at {target} or more. News, gestures and the things you avoid all shape it.",
+      "reached": {
+        "v1": "The public image of {group} finishes at {target} or more. People who would never set foot in the curva now speak of it in a different tone.",
+        "v2": "{group} are better thought of in the city. It lasts until the next front page, but in the meantime it opens a few doors."
+      },
+      "failed": {
+        "v1": "Public image stayed below {target}. Many people know {group} only from what they read, and good news travels less.",
+        "v2": "The city has not changed its mind about {group}, or not enough. For some in the curva that is a problem, for others a compliment."
+      }
+    },
+    "group-quiet": {
+      "name": "Fewer eyes on us",
+      "body": "At the end of the season police attention on {group} must be no higher than {target}. Every incident pushes it up; time wears it down.",
+      "reached": {
+        "v1": "Attention on {group} is at {target} or less. It leaves more room to work, for those who organise and for those who travel.",
+        "v2": "At the questura, the file on {group} is not at the top of the pile. \"Let's enjoy it while it lasts\", someone says."
+      },
+      "failed": {
+        "v1": "Police attention ends the season above {target}. {group} should expect checks when things start up again too.",
+        "v2": "There are still plenty of eyes on {group}. A summer without matches helps, as long as nothing else happens in the meantime."
+      }
+    },
+    "group-no-fines": {
+      "name": "Few fines",
+      "body": "Until June the fines the club receives because of the curva must be {target} at most. {group} can influence what happens in the stand, though not all of it.",
+      "reached": {
+        "v1": "The season is over, and the fines because of the curva never went past {target}. For the club it is a lighter item of expense, and one argument fewer against the stand.",
+        "v2": "The curva kept to the line {group} had set on fines. The club's accounts show it, even if nobody there says so."
+      },
+      "failed": {
+        "v1": "Another fine for the club because of the curva, and the limit was {target}. The goal {group} had set ends here.",
+        "v2": "The fines went beyond what {group} had allowed for. In a crowded stand it does not take much, and often it comes down to one person."
+      }
+    },
+    "group-noise": {
+      "name": "Making noise at home",
+      "body": "This season support at home must average at least {target}. A flat match can only be made up for by the ones that follow.",
+      "reached": {
+        "v1": "Support at home closes the season with an average of {target} or more. {group} wanted a curva that could be heard all year, not just on the big days.",
+        "v2": "Across all the home matches, support averaged what {group} wanted. Even the people in the main stand can tell."
+      },
+      "failed": {
+        "v1": "Average support at home stayed below {target}. The good days are not enough by themselves: it is the ordinary ones that set the average.",
+        "v2": "At home the curva was heard less than {group} had hoped. Work on the chants is done before the match, and the summer is long."
+      }
+    },
+    "group-club": {
+      "name": "Talking with the club",
+      "body": "At the end of the season relations between {group} and the club must be at {target} or more. Negotiating helps; protesting usually does not.",
+      "reached": {
+        "v1": "The season ends with relations with the club at {target} or more. When {group} have something to raise, they know who to call.",
+        "v2": "This year there was an understanding with the club. \"They do their job, we do ours\", they say in {group}, and for now that is enough."
+      },
+      "failed": {
+        "v1": "The club and {group} end the season with relations below {target}. There are matters left open, and nobody in the curva is pretending otherwise.",
+        "v2": "{group} and the club still talk only when they have to. The new season will show who makes the first move."
+      }
+    }
+  },
+  "goalsMsg": {
+    "proposed": {
+      "title": {
+        "v1": "New goals on the Home screen",
+        "v2": "What do you want next?"
+      },
+      "body": {
+        "v1": "Proposals to consider on the Home screen: {count}. You can follow {max} at a time at most, and you are free to choose none.",
+        "v2": "The Home screen has the goals you could set yourself for the coming months. Proposals: {count}. No more than {max} can be followed together."
+      }
+    },
+    "reached": {
+      "title": {
+        "v1": "Goal reached: $t(goal.{goalId}.name)",
+        "v2": "$t(goal.{goalId}.name): you made it"
+      }
+    },
+    "failed": {
+      "title": {
+        "v1": "Goal not reached: $t(goal.{goalId}.name)",
+        "v2": "$t(goal.{goalId}.name): it did not work out"
+      }
+    },
+    "void": {
+      "title": {
+        "v1": "Goal cancelled: $t(goal.{goalId}.name)",
+        "v2": "$t(goal.{goalId}.name): no longer needed"
+      },
+      "body": {
+        "v1": "Things have changed and this goal no longer makes sense: sometimes it is the people, sometimes the group, a role or everyday life. It closes with no consequences.",
+        "v2": "When you chose it the situation was different. \"$t(goal.{goalId}.name)\" comes off the list, costs you nothing and frees up a place."
+      }
+    },
+    "first": {
+      "reached": {
+        "title": {
+          "v1": "First steps: $t(goal.{goalId}.name), done",
+          "v2": "One step closer: $t(goal.{goalId}.name)"
+        }
+      },
+      "failed": {
+        "title": {
+          "v1": "First steps: $t(goal.{goalId}.name), starting over",
+          "v2": "Out of time, for now: $t(goal.{goalId}.name)"
+        }
+      }
+    },
+    "group": {
+      "choose": {
+        "title": {
+          "v1": "Goals for {group}",
+          "v2": "What kind of season do {group} want?"
+        },
+        "body": {
+          "v1": "It is up to you: choose {count} goals for the {group} season, on the Group screen. If there is still no choice, the board makes it on {day, day}.",
+          "v2": "The proposals for the season are on the Group screen, and as leader you pick {count}. If you do not, the board votes in your place on {day, day}."
+        }
+      },
+      "vote": {
+        "title": {
+          "v1": "{group} vote on their goals",
+          "v2": "The board sets the season"
+        },
+        "body": {
+          "v1": "The board of {group} decides the goals for the season on {day, day}. You can vote for {count} of them on the Group screen.",
+          "v2": "You have {count} preferences to give among the proposals for {group}, on the Group screen. Votes are counted on {day, day}, and anyone who stays silent leaves it to the others."
+        }
+      },
+      "decided": {
+        "title": {
+          "v1": "{group} have chosen their goals",
+          "v2": "The season ahead for {group}"
+        },
+        "body": {
+          "v1": "{group} have two goals for the season: \"$t(goal.{goalId}.name)\" and \"$t(goal.{goalId2}.name)\". The Group screen shows how they are going.",
+          "v2": "They have talked it over and this is the line: \"$t(goal.{goalId}.name)\" and \"$t(goal.{goalId2}.name)\". {group} will be working on them until June, and part of the work will fall to you."
+        }
+      },
+      "decidedVote": {
+        "title": {
+          "v1": "The board has voted on the goals",
+          "v2": "{group}: how the vote went"
+        },
+        "body": {
+          "v1": "The votes are in. \"$t(goal.{goalId}.name)\" and \"$t(goal.{goalId2}.name)\" go through, and from today they are the goals of {group} for the season.",
+          "v2": "Two goals come out of the board's vote, \"$t(goal.{goalId}.name)\" and \"$t(goal.{goalId2}.name)\". The other proposals are set aside, and the June assembly will look at how it went."
+        }
+      },
+      "reached": {
+        "title": {
+          "v1": "{group}, goal reached: $t(goal.{goalId}.name)",
+          "v2": "$t(goal.{goalId}.name): {group} have done it"
+        }
+      },
+      "failed": {
+        "title": {
+          "v1": "{group}, goal missed: $t(goal.{goalId}.name)",
+          "v2": "$t(goal.{goalId}.name): {group} fell short"
+        }
+      }
+    }
   }
 }

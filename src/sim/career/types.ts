@@ -89,6 +89,30 @@ export interface LastMatch {
   attended: boolean;
 }
 
+/** Vote of no confidence the protagonist has called against the leader of his group (sim/career/motion.ts). */
+export interface Motion {
+  groupId: ID;
+  leaderId: ID;
+  calledOn: GameDate;
+  voteOn: GameDate;
+  /** What the days before the vote have moved: added to what every voter thinks of him. */
+  push: number;
+}
+
+/** One that has been voted. */
+export interface MotionRecord {
+  groupId: ID;
+  leaderId: ID;
+  /** Name of the leader that day: he may be gone. */
+  leader: string;
+  season: number;
+  votedOn: GameDate;
+  won: boolean;
+  /** Weighted shares of the assembly, 0-100. */
+  yes: number;
+  no: number;
+}
+
 export interface CareerState {
   startedOn: GameDate;
   /** Group whose hub the protagonist frequents; his group once he is a member. */
@@ -118,4 +142,8 @@ export interface CareerState {
   splitOffer: SplitOffer | null;
   /** Newest last, capped at 10. */
   votes: VoteRecord[];
+  /** Waiting for its day, null: none. */
+  motion: Motion | null;
+  /** Newest last, capped at 10. */
+  motions: MotionRecord[];
 }

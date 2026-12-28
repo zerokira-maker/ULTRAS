@@ -16,6 +16,7 @@ import hqBalance from './balance/hq.json';
 import equipmentBalance from './balance/equipment.json';
 import accountsBalance from './balance/accounts.json';
 import politicsBalance from './balance/politics.json';
+import goalsBalance from './balance/goals.json';
 import purseBalance from './balance/purse.json';
 import merchBalance from './balance/merch.json';
 import clashesBalance from './balance/clashes.json';
@@ -45,6 +46,7 @@ import { loadGameData, type GameData, type RawGameData } from './loader';
 /** Content folders: every JSON file is picked up automatically (no code needed to add one). */
 const eventFiles = import.meta.glob('./events/*.json', { eager: true, import: 'default' });
 const taskFiles = import.meta.glob('./tasks/*.json', { eager: true, import: 'default' });
+const goalFiles = import.meta.glob('./goals/*.json', { eager: true, import: 'default' });
 
 /** Every JSON data file, unvalidated. Add new single files here (and in loader.ts). */
 export const rawGameData: RawGameData = {
@@ -77,6 +79,7 @@ export const rawGameData: RawGameData = {
     media: mediaBalance,
     trips: tripsBalance,
     politics: politicsBalance,
+    goals: goalsBalance,
     weather: weatherBalance,
   },
   world: {
@@ -99,6 +102,7 @@ export const rawGameData: RawGameData = {
   },
   events: eventFiles,
   tasks: taskFiles,
+  goals: goalFiles,
   text: { it: textIt },
 };
 
