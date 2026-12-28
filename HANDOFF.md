@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-28. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A e B chiusi). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A, B e C chiusi). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -379,7 +379,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
 
-Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A e B **chiusi** (sotto, «Blocco A: fatto» e «Blocco B: fatto»). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Si riparte dal blocco C: il materiale pronto è in `prove.local/bozza-c` e `prove.local/bozza-d` (`prepara.sh` costruisce le copie `m10-c` e `m10-d`).
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B e C **chiusi** (sotto, «Blocco A: fatto» e seguenti). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Si riparte dal blocco D: il materiale, già rivisto e corretto, è in `prove.local/bozza-d` (`prepara.sh` costruisce la copia `m10-d` da `m10-c`; poi si copiano `src` e `tests` nel progetto).
 
 #### Perché
 Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
@@ -519,6 +519,33 @@ Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol n
 
 **Controlli:** 1.296 test veloci, 202 lenti, 94 del browser, 36 salvataggi (18 aperti e giocati, 18 vecchi rifiutati). File principale 2.133 KB su 4.096.
 **Non verificato:** controller vero (provate le frecce e Invio).
+
+#### Blocco C: fatto (2026-12-28)
+**Nel gioco** (formato 19, invariato)
+- **Mozione di sfiducia** (`sim/career/motion.ts`, vista in `motionView.ts`, pannello `ui/screens/group/MotionPanel.tsx`; numeri in `balance/career.json`, `motion`): dal livello 4, con i requisiti da capo, una volta a stagione. Prima si vede quanto è probabile e chi sta con chi, senza numeri. Si vota dopo 7 giorni; in mezzo c’è una decisione che può spostare voti. Chi perde ci rimette rispetto e rapporti ma resta nel direttivo; chi vince guida il gruppo, e il vecchio capo resta come tesserato. Se cambia il capo, o il protagonista esce dal direttivo, il voto cade subito e non costa niente.
+- **Contenuti:** 10 compiti del livello 4 (`tasks/career-level4.json`), 6 storie (`events/stories-lead.json`), 25 eventi singoli (`events/lead-life.json`), la decisione prima del voto (`events/motion.json`). Ogni storia ha un messaggio di chiusura se una persona lascia il gruppo o se il protagonista cambia ruolo (`chain.otherwise`).
+- **Motore eventi, solo aggiunte:** condizioni `inGroup` e `motion`, `legalFund` fra i valori leggibili, `minYears` nella scelta delle persone, effetto `motionPush`.
+- **Sorteggio:** un evento uscito negli ultimi 300 giorni pesa un quinto (`balance/events.json`, `recentDays` e `recentFactor`).
+- **Corretto lungo la strada:** un capo NPC battuto restava senza nessun incarico, anche all’assemblea di giugno: ora torna tesserato. Chi diventa capo non ha più compiti aperti: si annullano senza costi.
+- Test: `tests/motion.test.ts`, `tests/stories.test.ts`, `e2e/motion.spec.ts`.
+
+**Misure** (6 carriere da 10 stagioni)
+| Cosa | Dopo il blocco B | Dopo il blocco C | Traguardo |
+|---|---|---|---|
+| Decisioni diverse | 133 | 170 | almeno 160 |
+| Ripetute nella stessa stagione | 23% | 14% | al massimo 15% |
+| Già viste, dalla sesta stagione | 92% | 88% | al massimo 85% |
+| Capo, puntandoci | mai in 10 | una carriera su tre, dopo 6 stagioni (mozione vinta 73 a 27); una ha perso la mozione alla decima (43 a 57) | fra 7 e 12 |
+
+**Capi degli altri gruppi** (`capi.measure.ts`, 58 anni-gruppo): nessuno è caduto all’assemblea di giugno, come prima di M10. Si cambia capo solo per ritiro o abbandono.
+
+**Scelte da confermare**
+- Chi perde la mozione: −10 rispetto, −12 morale, −20 col capo, −4 con chi ha votato per lui.
+- A parità di stima vince chi guida già il gruppo (`incumbent` 0,12).
+- Con una mozione già chiesta, l’assemblea di giugno non mette ai voti quel capo.
+
+**Controlli:** 1.391 test veloci, 202 lenti, 15 del browser (mozione, obiettivi, prova di base), 36 salvataggi. File principale 2.306 KB su 4.096.
+**Non verificato:** controller vero; quanto spesso si vince la mozione con una persona ai comandi.
 
 ---
 
