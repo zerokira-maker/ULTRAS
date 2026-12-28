@@ -38,7 +38,7 @@
 2. **Ogni scelta ha un prezzo.** Nessuna azione è sempre giusta o sempre sbagliata. Lo scontro, la contestazione, la pirotecnica, la trattativa con la società: tutto dipende dal contesto e ha esiti probabilistici con conseguenze concrete (rispetto, reputazione, attenzione delle forze dell'ordine, DASPO, finanze, morale).
 3. **La carriera è il cuore.** Si cresce da tifoso a capo ultras attraverso almeno 30 ruoli. Ogni livello cambia ciò che il giocatore controlla.
 4. **Il mondo vive senza di te.** Gli altri gruppi, le tifoserie rivali, la società, la questura, i media e la politica agiscono in autonomia.
-5. **Leggibile ovunque.** Si gioca bene nel browser da PC, dal browser di una console con controller e da mobile in orizzontale.
+5. **Leggibile ovunque.** Si gioca bene nel browser da PC e dal browser di una console con controller.
 
 ---
 
@@ -73,10 +73,10 @@ Obiettivo: atmosfera riconoscibile senza violare marchi o diritti.
 
 - **Target primario:** browser desktop (Chrome, Edge, Firefox, Safari recenti).
 - **Browser console:** Xbox (Edge) e Steam Deck. Nota: PS5 e Switch non hanno un browser generalista utilizzabile, quindi non sono target.
-- **Mobile:** solo orizzontale (landscape). In verticale mostra un messaggio "ruota il dispositivo".
-- **Input:** mouse e tastiera, touch, **controller** (Gamepad API) con navigazione a focus spaziale completa. Ogni schermata deve essere usabile al 100% con il solo controller.
+- **Smartphone:** esclusi (scelta di David, 28/12/2026). Nessuna schermata va adattata o provata sotto 1280×720.
+- **Input:** mouse e tastiera, touch (Steam Deck e portatili con schermo touch), **controller** (Gamepad API) con navigazione a focus spaziale completa. Ogni schermata deve essere usabile al 100% con il solo controller.
 - **Risoluzione minima:** 1280×720 in orizzontale. Scala fino a 4K. Interfaccia leggibile da divano (testo minimo 14px a 720p, scalabile dalle impostazioni).
-- **Prestazioni:** avanzamento di un giorno simulato in meno di 200 ms su desktop. Dalla fase M9a, la vista partita 2D deve girare a 60 fps su hardware modesto (browser console, telefoni di fascia media).
+- **Prestazioni:** avanzamento di un giorno simulato in meno di 200 ms su desktop. Dalla fase M9a, la vista partita 2D deve girare a 60 fps su hardware modesto (browser console, portatili di fascia bassa).
 - **Offline:** PWA installabile; dopo il primo caricamento il gioco funziona senza connessione.
 - **Lingue:** italiano (default) e inglese.
 - **Modello:** free to play. Nessuna monetizzazione nella prima versione; l'architettura non deve impedire di aggiungerla in futuro.
@@ -760,7 +760,8 @@ L'obiettivo immediato è un **MVP giocabile** al costo più basso possibile.
 | M7 | Curva, tifoserie, società, media completi | Egemonia, evoluzione dei rapporti, pressione sulla società | Media e social, comunicati, schermate | `/fase-m7` |
 | M8 | Economia completa, sede, meteo, politica | — | Merchandising, sede, finanze personali, meteo, misure governative | `/fase-m8` |
 | M9a | Grafica e audio: vista partita 2D, feedback dell'interfaccia | Solo se serve: contratto tra eventi del motore e livello grafico | Vista 2D, curva animata, effetti, audio generato, transizioni e feedback (sez. 16.5 e 26.2) | `/fase-m9a` |
-| M9b | Piattaforme e prestazioni | — | Mobile orizzontale, browser console, PWA offline, ottimizzazioni | `/fase-m9b` |
+| M10 | Obiettivi e carriera (si fa **prima** di M9b e M9c) | Sistema degli obiettivi personali e di gruppo (sez. 8.4), mozione di sfiducia | Storie, eventi e compiti dei livelli 2–5, primi passi (piano in `HANDOFF.md`, 0.15) | `/fase-m10` |
+| M9b | Piattaforme e prestazioni | — | Browser console, controller, altri browser, PWA offline, ottimizzazioni | `/fase-m9b` |
 | M9c | Bilanciamento | Analisi dei dati e decisioni di tuning | Script di simulazione su 20 stagioni, report | `/fase-m9c` |
 
 **MVP giocabile:** M0–M6 completate. Si inizia una carriera, si sale nei ruoli, si gestisce un gruppo, si vivono partite e trasferte, tutto raccontato da testi curati.
@@ -796,6 +797,7 @@ Le piccole correzioni fuori fase si fanno nella sessione normale (Sonnet), rispe
 | M7 | completata |
 | M8 | completata |
 | M9a | completata |
+| M10 | da iniziare |
 | M9b | da iniziare |
 | M9c | da iniziare |
 

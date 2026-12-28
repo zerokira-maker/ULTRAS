@@ -9,11 +9,11 @@ effort: medium
 
 # Fase M9b — Piattaforme e prestazioni (dopo l'MVP)
 
-**Prerequisito aggiuntivo:** M6 completata.
+**Prerequisito aggiuntivo:** M10 completata.
 **Sezioni di CLAUDE.md da leggere:** 5, 26, 29.
 
 **Carico → `ultras-dev-opus`**
-- Mobile in orizzontale con messaggio in verticale, target touch da 44px.
+- Smartphone esclusi (David, 28/12/2026): nessun lavoro sotto 1280×720.
 - Controller verificato con profilo Xbox Edge e Steam Deck.
 - PWA installabile e funzionante offline.
 - Prestazioni: giorno simulato sotto i 200 ms, nessuna crescita di memoria su 20 stagioni.

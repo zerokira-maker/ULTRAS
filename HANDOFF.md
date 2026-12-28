@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-28. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase M9b (piattaforme e prestazioni), in una chat nuova, solo quando David lancia `/fase-m9b`. La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: piano approvato in 0.15; parte in una chat nuova, solo quando David lancia `/fase-m10`. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -13,8 +13,8 @@
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
 - **Ultimo giro completo dei controlli:** fine di M9a (blocco C, 2026-12-28): typecheck e lint puliti, Vitest 1403 su 1403 (108 file, veloci e lenti), Playwright 89 su 89, i 18 salvataggi `m8-*` giocati 120 giorni e gli 11 vecchi rifiutati.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). Poi M9b, col suo comando. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). Poi **M10** (0.15, piano approvato), dal blocco A, col comando `/fase-m10`. M9b e M9c vengono dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
 
@@ -99,11 +99,12 @@
 
 ### 0.9 Da M7 in poi — cosa portarsi dietro
 
-Ordine: M7 → M8 → M9a → M9b → M9c, una chat per fase. Le voci qui sotto vanno messe nel piano della fase e confermate da David, non fatte di iniziativa.
+Ordine: M7 → M8 → M9a → **M10** → M9b → M9c, una chat per fase. Le voci qui sotto vanno messe nel piano della fase e confermate da David, non fatte di iniziativa.
 
 | Fase | Già fatto o lasciato in sospeso |
 |---|---|
-| M9b | Telefoni: sotto 1100×640 la partita scorre ancora. Mancano icona del sito e icone PWA (`icons: []` in `vite.config.ts`). Mai provati un controller vero, il touch, altri browser oltre a Edge e il caricamento di un salvataggio creato con la versione pubblicata prima (`a6ef918`) |
+| M10 | Piano in 0.15 |
+| M9b | **Smartphone esclusi** (David, 2026-12-28): niente formati sotto 1280×720. Mancano icona del sito e icone PWA (`icons: []` in `vite.config.ts`). Il service worker si aggiorna da solo, anche a partita aperta. Mai provati un controller vero e altri browser oltre a Edge. I salvataggi del sito pubblicato (`f4916fb`) sono in formato 7: il codice di oggi li rifiuta |
 | M9c | Simmetria dell’orientamento politico, aiuti dei gemellati senza costo (P10), frequenza degli scontri dopo P5; dalla prova di 10 stagioni (0.13, blocco 11): cassa che sale con un capo NPC, nostro gruppo che raddoppia, cassa legale degli altri che nessuno spende |
 
 P13 (allenamento) resta rimandata: non proporla.
@@ -257,7 +258,7 @@ I blocchi 1–10 e le decisioni prese la notte del 26 dicembre sono nello storic
 
 **Stato:** **M9a completata il 2026-12-28.** Blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`; tutti e tre da provare in gioco (qui sotto). Le 13 scelte sono state fatte.
 
-**Regole della fase:** tre blocchi in ordine, A (vista 2D), B (audio), C (interfaccia); alla fine di ognuno fermarsi, riepilogo in chat e attesa del via. Solo Opus 5.6, anche nei subagent. `liveEngine.ts`, risultati e formato 18 dei salvataggi non cambiano: se serve toccarli, o serve cambiare l’architettura, fermarsi e chiedere. Niente `Math.random()`, niente librerie di grafica o animazione, niente file audio o immagine, niente 3D né scene animate dei singoli tiri. Numeri di scena e volumi in `src/data/presentation/` con schema zod, misure in `rem`, testi solo da chiavi i18n in due lingue. Non modificare `src` mentre gira una misura o una suite. Niente commit né push finché David non lo chiede. Fuori da M9a: telefoni, icona, PWA, controller vero, altri browser (M9b), bilanciamento (M9c).
+**Regole della fase:** tre blocchi in ordine, A (vista 2D), B (audio), C (interfaccia); alla fine di ognuno fermarsi, riepilogo in chat e attesa del via. Solo Opus 5.6, anche nei subagent. `liveEngine.ts`, risultati e formato 18 dei salvataggi non cambiano: se serve toccarli, o serve cambiare l’architettura, fermarsi e chiedere. Niente `Math.random()`, niente librerie di grafica o animazione, niente file audio o immagine, niente 3D né scene animate dei singoli tiri. Numeri di scena e volumi in `src/data/presentation/` con schema zod, misure in `rem`, testi solo da chiavi i18n in due lingue. Non modificare `src` mentre gira una misura o una suite. Niente commit né push finché David non lo chiede. Fuori da M9a: icona, PWA, controller vero, altri browser (M9b), bilanciamento (M9c).
 
 #### Le 13 scelte (tutte confermate)
 
@@ -301,7 +302,7 @@ Testi approvati per la scelta 13 (chiavi sotto `chronicle.`). Le prime sei sment
 Fatto; il racconto intero, con le scelte e le misure, è in `HANDOFF-STORICO.md`, 0.14.
 - **Struttura:** `director.ts` mette in scena una riga alla volta (scene in `scenes.ts`), `show.ts` tiene insieme campo, telecamera, effetti e curve, `pitchCanvas.ts` e `standsCanvas.ts` disegnano; `match/useMatchPlayback.ts` è l’unico orologio di campo, testo, tabellone e suoni.
 
-**Non verificato:** controller vero, telefoni e altri browser (M9b); scheda nascosta e cambio di schermo provati solo con tempi finti; l’aspetto lo giudica David.
+**Non verificato:** controller vero e altri browser (M9b); scheda nascosta e cambio di schermo provati solo con tempi finti; l’aspetto lo giudica David.
 
 **Da provare:** una partita intera a 1× e una con «Occasioni»; un gol nostro e uno subito; un palo o una traversa (circa 0,7 a partita); una coreografia e i cori dal pannello, se il ruolo lo permette; Impostazioni, «Giorno di partita»: solo cronaca, effetti, qualità; «Animazioni: Ridotte».
 
@@ -311,7 +312,7 @@ Fatto; il racconto intero, con le scelte e le misure, è in `HANDOFF-STORICO.md`
 Fatto; il racconto intero, con le scelte e le misure, è in `HANDOFF-STORICO.md`, 0.14.
 - **Struttura** (`src/render/audio/`): `score.ts` sceglie i suoni, `synth.ts` li calcola, `mixer.ts` li suona, `speaker.ts` parla col browser, `check.ts` è la «Prova»; `match/useMatchSound.ts` decide quando si sente. Tutti i numeri sono in `src/data/presentation/audio.json`.
 
-**Non verificato:** il suono all’ascolto (timbro e volumi li giudica David); controller vero, altri browser e telefoni (M9b).
+**Non verificato:** il suono all’ascolto (timbro e volumi li giudica David); controller vero e altri browser (M9b).
 
 **Da provare:** «Prova» in Impostazioni e una partita con l’audio. Se un suono non piace, la tabella «Da ascoltare» nello storico dice quale numero cambiare.
 
@@ -349,7 +350,7 @@ Fatto; il racconto intero, con le scelte e le misure, è in `HANDOFF-STORICO.md`
 
 Aprire Membri con la CPU lenta varia molto da un giro all’altro (22–48% prima, 26–59% dopo): è un solo disegno lungo di 80 righe, come già prima. La partita non cambia: 16,7 ms mediani e 16,8 nel peggiore 5% in tutti i casi, persi 0–0,4% con CPU normale e lenta a 1×, fino a 1,5% con CPU lenta a 4× (con il codice di prima, stesso giorno, fino a 2,8%). Primi 4 secondi con CPU lenta: 1,3–1,8% (prima 1,3%).
 
-**Non verificato:** controller vero (le sue azioni sono provate con un controller finto), telefoni e altri browser (M9b); lettori di schermo; l’aspetto lo giudica David.
+**Non verificato:** controller vero (le sue azioni sono provate con un controller finto) e altri browser (M9b); lettori di schermo; l’aspetto lo giudica David.
 
 **Da provare, schermata per schermata:** barra in alto (Continua nei tre stati, cassa e soldi dopo qualche giorno, contatori nel menu, avviso in basso a destra); Home (variazioni, barra di un compito che scade); Membri e Classifiche (scorrere fino in fondo, ordinare, frecce dopo una giornata); Profilo (attributi cresciuti, rispetto, morale); Gruppo ed Economia (coesione, attenzione, casse); Questura (attenzione che sale = rosso); Curva, Tifoserie, Società, Trasferte, Sede, Scheda club (ordinamento, fasce di colore); Impostazioni → «Animazioni: Ridotte» (niente si muove, frecce e differenze restano); testo «Molto grande».
 
@@ -376,10 +377,101 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ---
 
+### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
+
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** piano e 10 scelte confermati, nessun blocco iniziato. Si parte dal blocco A.
+
+#### Perché
+Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
+
+| Cosa | Tifoso che sale (Romula, seme 2) | Capo dal primo giorno (Bolognia, seme 1) |
+|---|---|---|
+| Decisioni a stagione | 53 | 67 |
+| Decisioni diverse in 10 stagioni | 120 | 109 |
+| Ripetute nella stessa stagione | 28% | 32% |
+| Già viste, dalla sesta stagione | 92% | 91% |
+| Compiti a stagione | 13–16 ai livelli 2–3, **0 dal livello 4** | 0 |
+| Carriera | tesserato nel 2028, direttivo nel 2032, poi fermo fino al 2036 | — |
+
+- **Obiettivi (sez. 8.4):** assenti. `Protagonist.goals` è un segnaposto sempre vuoto (`sim/members/types.ts`), per il gruppo non c’è nulla.
+- **Contenuti:** 244 decisioni in `data/events`, di cui 207 partono dai livelli 0–1; ai livelli 2, 3, 4, 5 se ne aggiungono 8, 8, 6, 15. I 53 compiti si fermano al livello 3.
+- **Vertice chiuso:** si diventa capo solo se il posto si libera, o a giugno se il consenso del capo scende sotto 45 (`group.assembly.reviewBelow`). Il giocatore non ha un comando per provarci.
+- **Rispetto a 100** già verso la quarta stagione: come premio non vale più niente. Va tenuto presente per i premi e per M9c.
+- **Le più ripetute:** `equip-shopping-list` (fino a 6 a stagione), `gr-assembly-agenda` (6), `away-ticket-queue` (5), `gr-banner-night` (4).
+- **Prova su una copia** (`prove.local/prova-novita/src`): un sorteggio che preferisce gli eventi meno visti porta le decisioni diverse da 120 a 132 e da 109 a 124, ma le già viste restano il 90%. Da solo non basta: servono contenuti.
+
+#### Cosa si costruisce
+**Obiettivi personali.** A luglio, e quando uno si chiude, il gioco ne propone tre adatti a ruolo e situazione; il giocatore ne segue al massimo due. Ognuno ha misura, scadenza, premio e un piccolo costo se fallisce. Esempi: 10 trasferte in una stagione, un ruolo entro due stagioni, ricucire con una persona, una stagione senza guai con la questura, mettere da parte una somma.
+**Primi passi.** Al livello 0 gli obiettivi sono una guida che segue le regole vere: tre partite in curva, quattro serate in sede, farsi conoscere da qualcuno (rapporto 15), chiedere la tessera (luglio–ottobre, 30 €). Nessuna schermata di tutorial.
+**Obiettivi del gruppo.** Due a stagione, decisi a luglio: dal livello 5 li sceglie il giocatore, al 4 li vota, ai livelli 1–3 li riceve dal direttivo, con un capo NPC li sceglie il gruppo. Esempi: 300 in trasferta, coreografia al derby, cassa legale a una certa cifra, più gente in curva. A giugno pesano sul consenso del capo, NPC compreso.
+**Mozione di sfiducia.** Dal livello 4, con i requisiti da capo, si può chiedere il voto dell’assemblea. Prima si vede quanto è probabile (basso, medio, alto) e chi sta con te. Chi perde paga.
+**Storie.** Eventi in 3–4 passaggi con le stesse persone, costruiti con il motore che c’è già (`chain`, `delay`, `flag`).
+
+#### Blocchi, in ordine (alla fine di ognuno: controlli di 0.1, riepilogo, attesa del via)
+| Blocco | Contenuto | File principali |
+|---|---|---|
+| **A — Basi** | Misura di partenza su 6 carriere, con un giocatore simulato che compra anche i singoli biglietti. Limite di peso della cache PWA più alto (oggi il file principale è a 48 KB dai 2 MiB oltre cui la build fallisce). Rispetto degli NPC che cresce con gli anni (0.13, proposta 1). Sorteggio che preferisce il meno visto, pause più lunghe per gli eventi più ripetuti | `vite.config.ts`, `sim/members/system.ts`, `sim/events/engine.ts`, `balance/members.json`, `balance/events.json` |
+| **B — Obiettivi** | Sistema, catalogo, formato 19, pannello in Home, dettaglio in Carriera e Gruppo, messaggi, primi passi | nuovi `sim/goals/`, `data/goals/`, `balance/goals.json` e schemi; `core/systemOrder.ts`, `HomeScreen`, `CareerScreen`, `GroupScreen` |
+| **C — Il vertice** | Mozione di sfiducia, compiti del direttivo, storie ed eventi dei livelli 4–5 | `sim/group/assembly.ts`, `sim/career/votes.ts`, `data/tasks/`, `data/events/` |
+| **D — Specialisti e chiusura** | Storie ed eventi dei livelli 2–3, prova di 10 stagioni, giro completo dei controlli | `data/events/`, `HANDOFF.md`, `CLAUDE.md` |
+
+**Obiettivi, in breve:** un obiettivo è un dato JSON (condizioni degli eventi già esistenti, una misura, scadenza, effetti già esistenti). Il sistema gira dopo `career` e prima di `events`, legge lo stato del mondo e i segnali del bus, e salva solo valore di partenza, progresso e scadenza. Con DASPO o infortunio quelli che chiedono lo stadio si sospendono.
+
+**Testi** (italiano e inglese, a `ultras-content`)
+| Tipo | Quantità | Blocco |
+|---|---|---|
+| Obiettivi personali | 30, di cui 4 primi passi | B |
+| Obiettivi del gruppo | 14 | B |
+| Messaggi e notizie su obiettivi e mozione | 20 | B, C |
+| Compiti del direttivo (livello 4) | 10 | C |
+| Storie dei livelli 4–5 | 6, circa 20 decisioni | C |
+| Eventi singoli dei livelli 4–5 | 25 | C |
+| Storie dei livelli 2–3 | 4, circa 14 decisioni | D |
+| Eventi singoli dei livelli 2–3 | 25 | D |
+
+Decisioni da 244 a circa 330. Il loro numero a stagione non cambia: lo decide `events.pace`.
+
+#### Traguardi (stessa misura, 6 carriere, prima e dopo)
+| Cosa | Oggi | Traguardo |
+|---|---|---|
+| Decisioni diverse in 10 stagioni | 109–120 | almeno 160 |
+| Ripetute nella stessa stagione | 28–32% | al massimo 15% |
+| Già viste, dalla sesta stagione | 91–92% | al massimo 85% |
+| Tipi di incarico vuoti al decimo anno (su 17) | 9,5 | al massimo 2 |
+| Stagioni per diventare capo, puntandoci | mai in 10, nella carriera provata | possibile fra 7 e 12 |
+| Obiettivi raggiunti da chi ci prova | — | fra 50 e 75% |
+
+#### Le 10 scelte (tutte confermate)
+| # | Proposta | Alternativa |
+|---|---|---|
+| 1 | La fase si chiama M10 e viene prima di M9b e M9c | Dopo M9b |
+| 2 | Obiettivi personali scelti dal giocatore: tre proposti, due attivi | Assegnati dal gioco |
+| 3 | Fallire costa poco (morale, un rapporto); rinunciare costa meno | Nessun costo |
+| 4 | Premi: rapporti, morale, reputazione, coesione. Mai soldi, poco rispetto | Anche soldi |
+| 5 | I primi passi sono obiettivi, senza tutorial | Schermate di spiegazione |
+| 6 | Obiettivi del gruppo: due a stagione, chi decide dipende dal livello | Solo per chi è capo |
+| 7 | Mozione: una volta a stagione; chi perde ci rimette rispetto e rapporti ma resta nel direttivo | Chi perde esce dal direttivo |
+| 8 | Il capo non riceve compiti: i suoi sono gli obiettivi del gruppo | Compiti anche al livello 5 |
+| 9 | Rispetto degli NPC con gli anni, come nella prova: +3,5 punti l’anno, fino a 4 anni | Lasciare gli incarichi vuoti |
+| 10 | Formato 19: le partite di oggi non si aprono più, i 18 salvataggi `m8-*` si convertono | Nessuna: gli obiettivi vanno salvati |
+
+#### Test
+Ogni obiettivo si può proporre, raggiungere e fallire; il progresso non torna indietro dopo un caricamento; stesso seme e stesse scelte danno lo stesso stato; ogni storia arriva a una fine da ogni scelta, anche se la persona lascia il gruppo; mozione vinta, persa e rifiutata senza requisiti; Home usabile a 1280×720 con tastiera e controller.
+
+#### Rischi
+- **Più candidati per il protagonista** con gli incarichi pieni: mai misurato. Si guarda nel blocco A, prima di andare avanti.
+- **Il consenso del capo** cambia per tutti i gruppi: attenzione a non far cadere un capo ogni giugno.
+- **Peso dei testi:** stanno sia nel file principale sia nel worker. Dopo ogni blocco si controlla il peso della build.
+- **Fuori dalla fase:** sezioni territoriali, figli del protagonista, allenamento (P13), bilanciamento della cassa (M9c).
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `carriera.measure.ts` (`CLUB`, `SEED`, `SEASONS`, `LEAD=<ruolo>`, `TAG`, `SRC`; si ferma da sola dopo 50 secondi) e `riassunto-carriera.cjs`.
+
+---
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
-David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7, M8 e M9a sono completate (0.14), M9b e M9c da iniziare. Ognuna parte **solo** col suo comando (`/fase-m7` …).
+David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7, M8 e M9a sono completate (0.14). Il 2026-12-28 ha aggiunto M10 (0.15), da fare prima di M9b e M9c. Ognuna parte **solo** col suo comando (`/fase-m7` …).
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
