@@ -939,6 +939,64 @@ Fotogramma mediano 16,7 e peggiore 5% 16,8 ms in tutti questi casi: obiettivi ra
 
 **Strumenti nuovi** in `prove.local/strumenti/`: `schermate-m9a.cjs`, `gol-m9a.cjs`, `prova-m9a.cjs`, `prova-qualita.cjs` (porta e cartella immagini, con `fotogrammi-server.cjs` acceso), `scena.cjs` (una scena scelta), `campo-m9a.measure.ts`. Immagini e misure in `out/m9a/`.
 
+#### Blocco B — audio
+- **File:** nuovi in `src/render/audio/` (scelta dei suoni, sintesi, mixer) e `src/data/presentation/audio.json`; modificati `MatchScreen.tsx`, `prefs.ts`, `SettingsScreen.tsx`, testi. I suoni partono dalle stesse scene del campo, nello stesso istante dell’effetto visivo.
+- **Test:** 1, 2 e 3 fischi al momento giusto; niente dagli ospiti se il loro settore è vuoto; nessuna distorsione e ambiente più basso durante i fischi (audio calcolato fuori linea in Edge); ogni suono ha un segnale visivo; il gioco funziona senza audio.
+- **Misura:** la stessa del blocco A, con audio acceso e spento. La qualità adattiva non lo tocca: tetto fisso di suoni insieme.
+- **Impostazioni:** acceso o spento, volumi generale, effetti e ambiente, pulsante «Prova».
+- **Rischio:** Claude non può ascoltare: verifica numeri e tempi, il timbro lo giudica David.
+
+#### Blocco B — com’è andata (2026-12-28, `5f69909`)
+**Fatto:** tutto il blocco, con le scelte 6, 7, 8 e 12. Nessuna differenza in `src/sim`, `src/core`, `src/save`, `src/worker` e `src/data/balance`: motore, risultati e formato 18 sono quelli di prima.
+- **Struttura** (`src/render/audio/`): `score.ts` sceglie i suoni (puro: ascolta i `Cue` e tiene una sua copia di `Stands`), `synth.ts` li calcola (puro, da un seme fisso), `mixer.ts` li suona su qualunque contesto audio, `speaker.ts` è l’unico che parla col browser (primo gesto, pausa, sonno, fine), `check.ts` è la «Prova». `match/useMatchSound.ts` decide quando si sente e ascolta il tasto M.
+- **Perché non si accavallano:** la folla sono sei suoni continui (pubblico, boato e fischi, per due curve) che cambiano solo livello; colpi singoli sono arbitro, «oooh» e tamburi, al massimo 8 insieme, due posti riservati all’arbitro.
+- **«Solo cronaca»:** la scena gira senza essere disegnata (`StillPlayer`) e i suoni partono con la riga. `TextPlayer` resta solo se il campo non si può avere, e lì non c’è audio.
+- **Triplice fischio:** il motore chiude con `periodEnd` e poi `fullTime`; col blocco A sarebbero stati due fischi più tre. Ora `scenes.ts` ne fa tre sulla prima riga se la partita finisce lì, e nessuno sulla seconda; dopo i rigori li fa sulla riga del risultato.
+- **Numeri:** tutti in `src/data/presentation/audio.json` (volumi iniziali, `gains` = quanto è forte ogni suono, `crowd` = come reagisce il pubblico, `timbre` = di cosa è fatto). `stands.json` ha in più `whistled`: le 7 frasi in cui la nostra curva fischia o protesta oltre alla famiglia `curva.whistles`; un test controlla che non ne manchi nessuna.
+
+**Scelte prese in corso d’opera (da confermare ascoltando):**
+- Il pulsante dell’audio sta nella riga delle schede sotto il campo (Cronaca, Tabellino, Statistiche): non toglie altezza al campo e c’è anche con «Solo cronaca». Muto e «Acceso o spento» delle Impostazioni sono la stessa preferenza.
+- «Effetti» = arbitro, boati, «oooh»; «Ambiente» = pubblico, tamburi, fischi della curva. Durante i fischi dell’arbitro si abbassa solo l’ambiente.
+- Battimani e coreografie hanno il tamburo (104 e 96 battiti), non un suono di mani.
+- Curva di casa chiusa: resta un brusio basso delle tribune, senza cori, boati né fischi, anche quando la cronaca parla di fischi dalla tribuna.
+- A 2× e 4× i tamburi restano ai battiti veri; la curva disegnata salta 2 e 4 volte più in fretta (blocco A).
+- A 4× e con «Occasioni» il fischio d’inizio della ripresa aspetta la fine del doppio fischio (circa mezzo secondo a 4×, quasi uno con «Occasioni»): attaccato, sembrerebbero tre. Con «Occasioni» qualche fischio di fallo o fuorigioco si perde se l’arbitro sta già fischiando; il segno sul campo resta.
+- «Simula il resto» non suona niente, nemmeno alla fine.
+
+**Controlli:** typecheck e lint puliti; `test:fast` 1181 su 1181 (95 file; nuovi `matchSound` e `speaker`); Playwright intero 78 su 78 (nuovo `audio.spec.ts`; dopo, un solo test portato da «Occasioni» a 4× e rifatto); 18 salvataggi giocati 120 giorni e 11 vecchi rifiutati; `ultras-reviewer`: 11 voci, 9 corrette e 2 corrette in parte: i fischi delle tribune a curva chiusa e la curva disegnata a 2× e 4× restano come scelte qui sopra. **Non rifatti i 12 test lenti:** simulano stagioni e nessuno usa campo o audio; toccano al giro completo di fine fase.
+
+**Audio calcolato fuori linea in Edge:** tutto insieme a volume 100, picco 0,92 (sopra 1 distorcerebbe); un gol ai volumi iniziali, picco 0,44; pubblico durante il fischio al 34%, poi risale (88% tra 1,2 e 2,2 secondi dopo). Calcolare i suoni costa circa 0,2 secondi, una volta sola e a fette, quando compare «Gioca».
+
+**Misura del framerate** (`fotogrammi-audio.cjs`, stessa partita del blocco A, senza finestra, tre giri; persi con audio spento → acceso, disegno mediano in ms):
+
+| Schermo | CPU | Velocità | Persi spento | Persi acceso | Disegno spento → acceso |
+|---|---|---|---|---|---|
+| 1280×720 | normale | 1× | 0 / 0 / 0% | 0 / 0 / 0% | 1,4 → 1,4 |
+| 1280×720 | normale | 4× | 0 / 0,2 / 0% | 0 / 0 / 0% | 1,4 → 1,4 |
+| 1280×720 | 4 volte più lenta | 1× | 0 / 0,2 / 0% | 0,8 / 0 / 0,2% | 3,9 → 4,1 |
+| 1280×720 | 4 volte più lenta | 4× | 0,8 / 0,4 / 0,6% | 1,3 / 0,2 / 1,1% | 4,2 → 3,9 |
+| 1920×1080 | normale | 1× | 0,2 / 0 / 0% | 0 / 0 / 0% | 1,7 → 1,7 |
+| 1920×1080 | normale | 4× | 0 / 0 / 0,2% | 0 / 0 / 0% | 1,8 → 1,7 |
+| 1920×1080 | 4 volte più lenta | 1× | 0,6 / 0 / 0,4% | 0,8 / 0,2 / 0% | 4,5 → 4,3 |
+| 1920×1080 | 4 volte più lenta | 4× | 0,6 / 1,3 / 0,8% | 2,3 / 1,5 / 0,8% | 4,2 → 4,1 |
+
+Fotogramma mediano 16,7 e peggiore 5% entro 16,9 ms in tutti i casi: obiettivi raggiunti. I primi 4 secondi di partita con CPU lenta: 1,3–1,4% persi con audio, 0,9–1,3% senza.
+
+**Non verificato:** il suono all’ascolto (Claude non sente: timbro e volumi li giudica David); controller vero, in particolare se basta un suo tasto per far partire l’audio; Firefox, Safari e telefoni (M9b); la scheda nascosta è provata solo simulandola.
+
+**Da ascoltare, e cosa cambiare in `audio.json` se non va** (dopo la modifica basta ricaricare; «Prova» in Impostazioni li fa sentire uno per uno, con il nome):
+
+| Suono | Se non piace |
+|---|---|
+| Fischio dell’arbitro | troppo acuto o grave: `timbre.referee.pitch`; troppo tremolante: `depth` e `rattle`; troppo forte: `gains.referee`; durata: `referee.blows` |
+| Pubblico di base | sembra vento o mare: `timbre.crowd.bands` e `flutter`; troppo forte o piano: `gains.crowd` |
+| Boato | `gains.roar`; più pieno: `timbre.roar.drive`; quanto cresce nelle occasioni: `crowd.danger`; quanto cala dopo il gol: `crowd.joy` |
+| «Oooh» su palo e traversa | sembra finto: `timbre.gasp.bands` e `voices`; troppo cupo o acuto: `pitch`; `gains.gasp` |
+| Fischi della curva | troppo fitti: `timbre.whistles.count`; troppo acuti: `pitch`; `gains.whistles` |
+| Tamburi | poco corpo o troppo secchi: `timbre.drum.pitch`, `decay`, `push`; `gains.drum` |
+
+**Strumento nuovo** in `prove.local/strumenti/`: `fotogrammi-audio.cjs` (porta, 1280 o 1920, on o off per primo).
+
 ## 1. Commit fino a M7
 
 Commit recenti:
