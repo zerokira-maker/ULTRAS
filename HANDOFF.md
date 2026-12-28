@@ -1,9 +1,9 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-27. Branch `main`.
+> Ultimo aggiornamento: 2026-12-28. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 è completata** (0.13), da provare in gioco. **M9a: blocco A (vista 2D) fatto e committato (`5d83a80`), da provare (0.14)**; prossimo passo il blocco B (audio), in una chat nuova, quando David lo avvia. La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 è completata** (0.13), da provare in gioco. **M9a: blocco A (vista 2D) fatto e committato (`5d83a80`); blocco B (audio) fatto e committato (`5f69909`); tutti e due da provare (0.14)**. Prossimo passo il blocco C (interfaccia), in una chat nuova, quando David lo avvia. La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -13,8 +13,8 @@
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
 - **Ultimo giro completo dei controlli:** fine di M8 (blocco 11, 2026-12-27): typecheck e lint puliti, Vitest 1334 su 1334 (103 file, veloci e lenti), Playwright 71 su 71, i 18 salvataggi `m8-*` giocati 120 giorni e gli 11 vecchi rifiutati.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova del blocco A in gioco (elenco in 0.14), poi il suo via per il blocco B; il piano non va rifatto. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
-- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
+- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova dei blocchi A e B in gioco (elenchi in 0.14), poi il suo via per il blocco C; il piano non va rifatto. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
 
@@ -81,7 +81,7 @@
 
 **Fine blocco** (deciso con David il 2026-12-26, riassunto in CLAUDE.md 28.1; vale al posto delle regole scritte nei blocchi vecchi)
 1. **Prima la revisione, poi i controlli.** Codice e testi finiti → `ultras-reviewer` → correzioni → controlli finali **una volta sola**. Dopo una correzione si rifà solo il controllo che la riguarda.
-2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (91 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
+2. **A ogni blocco:** typecheck, lint, `npm run test:fast` (95 file), i test lenti dei sistemi toccati, Playwright solo su `smoke.spec.ts` e sui file delle schermate cambiate, i salvataggi di `prove.local/`, uno sguardo all’interfaccia in italiano e inglese.
 3. **Giro completo ogni 2–3 blocchi e a fine fase:** `npx vitest run`, `npx playwright test`, salvataggi. Uno alla volta: la macchina ha 4 core e due insieme danno falsi «tempo scaduto».
 4. **Test lenti** (12 file, elenco `SLOW_TESTS` in `vite.config.ts`): `economy`, `economyBooks` (cassa); `m3Curva`, `standing` (curva, gruppo, valori); `trips`; `clashBalance`; `rivals`; `footballSeasons`, `longRun` (calcio, 20 stagioni); `stadiumEvents`, `choiceDates`, `blocking` (eventi e scelte). Un test nuovo sopra i 20 secondi va in quell’elenco; prima di scriverlo, vedere se una simulazione lunga che c’è già può fare il controllo.
 5. **Misure prima e dopo** solo se il blocco cambia l’equilibrio (soldi, rispetto, risultati). Contratto breve solo se il lavoro si divide tra più subagent o cambia il modello dati.
@@ -256,7 +256,7 @@ I blocchi 1–10 e le decisioni prese la notte del 26 dicembre sono nello storic
 
 ### 0.14 M9a — piano approvato e stato (David: «Va bene l’opzione A», cioè «Confermo tutto», 2026-12-27)
 
-**Stato:** piano e 13 scelte confermati. **Blocco A fatto il 2026-12-27 (`5d83a80`), da provare** («Blocco A — com’è andata», qui sotto). Blocchi B e C non iniziati: il B parte solo col via di David. Vale CLAUDE.md 16.5 e 26.2, che vengono prima del comando di fase e di 0.9.
+**Stato:** piano e 13 scelte confermati. **Blocco A fatto il 2026-12-27 (`5d83a80`) e blocco B fatto il 2026-12-28 (`5f69909`), da provare** (qui sotto). Blocco C non iniziato: parte solo col via di David. Vale CLAUDE.md 16.5 e 26.2, che vengono prima del comando di fase e di 0.9.
 
 **Regole della fase:** tre blocchi in ordine, A (vista 2D), B (audio), C (interfaccia); alla fine di ognuno fermarsi, riepilogo in chat e attesa del via. Solo Opus 5.6, anche nei subagent. `liveEngine.ts`, risultati e formato 18 dei salvataggi non cambiano: se serve toccarli, o serve cambiare l’architettura, fermarsi e chiedere. Niente `Math.random()`, niente librerie di grafica o animazione, niente file audio o immagine, niente 3D né scene animate dei singoli tiri. Numeri di scena e volumi in `src/data/presentation/` con schema zod, misure in `rem`, testi solo da chiavi i18n in due lingue. Non modificare `src` mentre gira una misura o una suite. Niente commit né push finché David non lo chiede. Fuori da M9a: telefoni, icona, PWA, controller vero, altri browser (M9b), bilanciamento (M9c).
 
@@ -298,45 +298,9 @@ Testi approvati per la scelta 13 (chiavi sotto `chronicle.`). Le prime sei sment
 - Una tabella per variante dice al campo cosa mostra ogni frase di tiro e di gol (alto, largo, bloccato, respinto…). Le frasi dei legni stanno anche in `closedFamilies` e `absent` di `chronicle.json`: aggiornarle insieme.
 - Orologio a passi fissi: stessa partita identica a 1× e 4× e a qualunque framerate, pause comprese. La durata resta di circa 4 minuti a 1× (`pacing.pauseMs` non cambia); il rallentatore sta dentro le pause.
 
-#### Blocco A — vista 2D
-- **File:** nuovi in `src/render/` (`director`, `motion`, `camera`, `effects`, `stands`, `quality`); modificati `pitch.ts`, `pitchCanvas.ts`, `PitchView.tsx`, `MatchScreen.tsx`, `match/logic.ts`, `match.module.css`, `simService.ts`, `prefs.ts`, `SettingsScreen.tsx`, `chronicle.json` e schema, `it.json`, `en.json`.
-- **Ordine:** misura di partenza → testi e campi delle righe → orologio e movimento → telecamera ed effetti → curva → qualità adattiva → impostazioni → revisione, controlli di 0.1, misura finale.
-- **Test:** ogni frase di tiro e gol corrisponde alla scena; quote dei legni; posizioni uguali a 30, 60 e 144 Hz, a 1× e 4× e con una pausa in mezzo; nessun teletrasporto; stessi risultati di prima; in Edge nessuno scorrimento a 1280×720, animazioni ridotte, tastiera.
-- **Qualità adattiva:** scende di un gradino con più del 10% di fotogrammi persi per 3 secondi di fila («perso» = oltre 1,5 volte il tempo normale dello schermo, così uno schermo a 30 Hz non la fa scattare); ordine: particelle, luci e scie, tifosi; almeno 4 secondi tra due gradini. Risale di un gradino dopo 20 secondi puliti; se ricade entro 10 secondi quel gradino resta chiuso fino a fine partita. Si prova con tempi finti e in Edge con la CPU rallentata (discesa e risalita).
-- **Impostazioni** (in `prefs.ts`, mai nel salvataggio): qualità (automatica, alta, media, bassa), effetti e scosse (pieni, ridotti, nessuno), animazioni (come il sistema, ridotte, complete), campo e cronaca oppure solo cronaca, velocità iniziale.
-- **Rischi:** la barra in alto è già piena, «Occasioni» ci sta solo accorciando «Simula fino alla fine» (la cercano anche i test Playwright); l’aspetto lo giudica David.
-
-#### Blocco A — com’è andata (2026-12-27)
-**Fatto:** tutto il blocco, con le 13 scelte. `liveEngine.ts`, risultati e formato 18 non sono cambiati.
-- **Struttura:** `director.ts` mette in scena una riga alla volta (scene in `scenes.ts`, posizioni in `shape.ts`, corpi e palla in `motion.ts`), `show.ts` tiene insieme campo, telecamera, effetti e curve, `pitchCanvas.ts` e `standsCanvas.ts` disegnano. `match/useMatchPlayback.ts` (nuovo) è l’unico orologio di campo, testo e tabellone.
-- **Per il blocco B:** ogni scena manda segnali (`Cue` in `director.ts`: fischio con motivo, tiro, gol, legno con punto, parata, respinta, fuori, cartellino…); i suoni si agganciano lì, nello stesso istante dell’effetto. Tipo e durata dei cori arrivano già da `getMatchStage`; il battito delle curve è in `stands.ts`.
-- **Attenzione nel blocco B:** con «Solo cronaca» il campo non gira (`TextPlayer` in `match/logic.ts`) e di quei segnali arriva solo la rivelazione della riga: lì i suoni vanno ricavati dalla riga di cronaca, o la vista va fatta girare senza disegnarla.
-- **Testi:** le frasi sui legni passano da 17 a 52 per lingua (35 in più, come previsto), più le nove corrette. «Simula fino alla fine» è diventato «Simula il resto».
-
-**Scelte prese in corso d’opera (da confermare giocando):**
-- Se chi deve tirare è troppo lontano, scambia posto con un compagno vicino: così nessuno attraversa il campo di corsa impossibile.
-- I minuti nuovi si chiedono al motore 0,1 secondi prima che finisca l’ultima riga, per non fermare l’immagine.
-- Ogni curva occupa almeno il 10% della larghezza: a 1280×720 e 1920×1080 il campo è grande come prima, nei riquadri più stretti (1280×800, 1024×768) si riduce un po’.
-- Portiere espulso: in porta va un compagno di movimento.
-- Un numero sotto chi porta palla, perché sulle maglie a 1280×720 non si leggerebbe.
-- Con testo «Grande» e «Molto grande» la riga in alto usa i nomi corti e nasconde il meteo.
-- `tarp` e `giantBanner` hanno lo stesso disegno (un telo).
-
-**Controlli:** typecheck e lint puliti; `test:fast` 1152 su 1152 (93 file); nessun test lento usa cronaca o campo, quindi non rifatti; Playwright 15 su 15 (`smoke`, `matchLayout` con un test nuovo sulle impostazioni, `matchday`, `matchdayShortcut`, `screenScale`, `resume`); 18 salvataggi giocati 120 giorni e 11 vecchi rifiutati, campo richiesto su tutti i 18; `ultras-reviewer`: 19 voci, corrette tutte salvo una in parte: tempi, velocità, posizioni di tiro e corner e particelle stanno in `src/data/presentation/`, i numeri dei singoli movimenti sono rimasti in `scenes.ts`. Il giro completo tocca a fine blocco B o a fine fase.
-
-**Misura finale**, stessi strumenti e stessa partita, tre giri senza finestra (persi: i tre giri; disegno: tempo mediano di calcolo per fotogramma, in ms):
-
-| Schermo | CPU | Velocità | Persi prima | Persi dopo | Disegno prima → dopo |
-|---|---|---|---|---|---|
-| 1280×720 | normale | 1× | 0 / 0 / 0% | 0,2 / 0 / 0,4% | 0,3 → 1,3 |
-| 1280×720 | normale | 4× | 0 / 0 / 0% | 0 / 0 / 0% | 0,4 → 1,7 |
-| 1280×720 | 4 volte più lenta | 1× | 0,2 / 0,4 / 0,6% | 0,2 / 0,2 / 0,2% | 0,9 → 4,1 |
-| 1280×720 | 4 volte più lenta | 4× | 0,4 / 0,4 / 0,4% | 0,2 / 0,4 / 0,6% | 0,9 → 4,7 |
-| 1920×1080 | normale | 1× e 4× | 0% | 0% | 0,3 → 1,8 |
-| 1920×1080 | 4 volte più lenta | 1× | 1,1 / 1,3 / 0,8% | 0,6 / 0,4 / 0,6% | 1,4 → 4,8 |
-| 1920×1080 | 4 volte più lenta | 4× | 4,8 / 3,9 / 3,5% | 2,8 / 2,1 / 2,6% | 1,3 → 5,2 |
-
-Fotogramma mediano 16,7 e peggiore 5% 16,8 ms in tutti questi casi: obiettivi raggiunti. Con la finestra visibile (un giro): CPU normale 0–0,2% persi; CPU lenta a 1280×720 0,6% e 3,2% (prima 0,8% e 2,8%); a 1920×1080 1,5% e 7,0% (prima 0,8% e 5,5%), dove a 4× il peggiore 5% resta 33,3 ms come prima. Qualità adattiva provata in Edge con CPU 9 volte più lenta: in circa 7 secondi toglie particelle, luci e scie; tornato libero il computer, luci e scie ricompaiono dopo circa 40 secondi. L’ultimo gradino (particelle) è provato solo nei test, con tempi finti.
+#### Blocco A — vista 2D (2026-12-27, `5d83a80`)
+Fatto; il racconto intero, con le scelte e le misure, è in `HANDOFF-STORICO.md`, 0.14.
+- **Struttura:** `director.ts` mette in scena una riga alla volta (scene in `scenes.ts`), `show.ts` tiene insieme campo, telecamera, effetti e curve, `pitchCanvas.ts` e `standsCanvas.ts` disegnano; `match/useMatchPlayback.ts` è l’unico orologio di campo, testo, tabellone e suoni.
 
 **Non verificato:** controller vero, telefoni e altri browser (M9b); scheda nascosta e cambio di schermo provati solo con tempi finti; l’aspetto lo giudica David.
 
@@ -351,9 +315,62 @@ Fotogramma mediano 16,7 e peggiore 5% 16,8 ms in tutti questi casi: obiettivi ra
 - **Impostazioni:** acceso o spento, volumi generale, effetti e ambiente, pulsante «Prova».
 - **Rischio:** Claude non può ascoltare: verifica numeri e tempi, il timbro lo giudica David.
 
+#### Blocco B — com’è andata (2026-12-28, `5f69909`)
+**Fatto:** tutto il blocco, con le scelte 6, 7, 8 e 12. Nessuna differenza in `src/sim`, `src/core`, `src/save`, `src/worker` e `src/data/balance`: motore, risultati e formato 18 sono quelli di prima.
+- **Struttura** (`src/render/audio/`): `score.ts` sceglie i suoni (puro: ascolta i `Cue` e tiene una sua copia di `Stands`), `synth.ts` li calcola (puro, da un seme fisso), `mixer.ts` li suona su qualunque contesto audio, `speaker.ts` è l’unico che parla col browser (primo gesto, pausa, sonno, fine), `check.ts` è la «Prova». `match/useMatchSound.ts` decide quando si sente e ascolta il tasto M.
+- **Perché non si accavallano:** la folla sono sei suoni continui (pubblico, boato e fischi, per due curve) che cambiano solo livello; colpi singoli sono arbitro, «oooh» e tamburi, al massimo 8 insieme, due posti riservati all’arbitro.
+- **«Solo cronaca»:** la scena gira senza essere disegnata (`StillPlayer`) e i suoni partono con la riga. `TextPlayer` resta solo se il campo non si può avere, e lì non c’è audio.
+- **Triplice fischio:** il motore chiude con `periodEnd` e poi `fullTime`; col blocco A sarebbero stati due fischi più tre. Ora `scenes.ts` ne fa tre sulla prima riga se la partita finisce lì, e nessuno sulla seconda; dopo i rigori li fa sulla riga del risultato.
+- **Numeri:** tutti in `src/data/presentation/audio.json` (volumi iniziali, `gains` = quanto è forte ogni suono, `crowd` = come reagisce il pubblico, `timbre` = di cosa è fatto). `stands.json` ha in più `whistled`: le 7 frasi in cui la nostra curva fischia o protesta oltre alla famiglia `curva.whistles`; un test controlla che non ne manchi nessuna.
+
+**Scelte prese in corso d’opera (da confermare ascoltando):**
+- Il pulsante dell’audio sta nella riga delle schede sotto il campo (Cronaca, Tabellino, Statistiche): non toglie altezza al campo e c’è anche con «Solo cronaca». Muto e «Acceso o spento» delle Impostazioni sono la stessa preferenza.
+- «Effetti» = arbitro, boati, «oooh»; «Ambiente» = pubblico, tamburi, fischi della curva. Durante i fischi dell’arbitro si abbassa solo l’ambiente.
+- Battimani e coreografie hanno il tamburo (104 e 96 battiti), non un suono di mani.
+- Curva di casa chiusa: resta un brusio basso delle tribune, senza cori, boati né fischi, anche quando la cronaca parla di fischi dalla tribuna.
+- A 2× e 4× i tamburi restano ai battiti veri; la curva disegnata salta 2 e 4 volte più in fretta (blocco A).
+- A 4× e con «Occasioni» il fischio d’inizio della ripresa aspetta la fine del doppio fischio (circa mezzo secondo a 4×, quasi uno con «Occasioni»): attaccato, sembrerebbero tre. Con «Occasioni» qualche fischio di fallo o fuorigioco si perde se l’arbitro sta già fischiando; il segno sul campo resta.
+- «Simula il resto» non suona niente, nemmeno alla fine.
+
+**Controlli:** typecheck e lint puliti; `test:fast` 1181 su 1181 (95 file; nuovi `matchSound` e `speaker`); Playwright intero 78 su 78 (nuovo `audio.spec.ts`; dopo, un solo test portato da «Occasioni» a 4× e rifatto); 18 salvataggi giocati 120 giorni e 11 vecchi rifiutati; `ultras-reviewer`: 11 voci, 9 corrette e 2 corrette in parte: i fischi delle tribune a curva chiusa e la curva disegnata a 2× e 4× restano come scelte qui sopra. **Non rifatti i 12 test lenti:** simulano stagioni e nessuno usa campo o audio; toccano al giro completo di fine fase.
+
+**Audio calcolato fuori linea in Edge:** tutto insieme a volume 100, picco 0,92 (sopra 1 distorcerebbe); un gol ai volumi iniziali, picco 0,44; pubblico durante il fischio al 34%, poi risale (88% tra 1,2 e 2,2 secondi dopo). Calcolare i suoni costa circa 0,2 secondi, una volta sola e a fette, quando compare «Gioca».
+
+**Misura del framerate** (`fotogrammi-audio.cjs`, stessa partita del blocco A, senza finestra, tre giri; persi con audio spento → acceso, disegno mediano in ms):
+
+| Schermo | CPU | Velocità | Persi spento | Persi acceso | Disegno spento → acceso |
+|---|---|---|---|---|---|
+| 1280×720 | normale | 1× | 0 / 0 / 0% | 0 / 0 / 0% | 1,4 → 1,4 |
+| 1280×720 | normale | 4× | 0 / 0,2 / 0% | 0 / 0 / 0% | 1,4 → 1,4 |
+| 1280×720 | 4 volte più lenta | 1× | 0 / 0,2 / 0% | 0,8 / 0 / 0,2% | 3,9 → 4,1 |
+| 1280×720 | 4 volte più lenta | 4× | 0,8 / 0,4 / 0,6% | 1,3 / 0,2 / 1,1% | 4,2 → 3,9 |
+| 1920×1080 | normale | 1× | 0,2 / 0 / 0% | 0 / 0 / 0% | 1,7 → 1,7 |
+| 1920×1080 | normale | 4× | 0 / 0 / 0,2% | 0 / 0 / 0% | 1,8 → 1,7 |
+| 1920×1080 | 4 volte più lenta | 1× | 0,6 / 0 / 0,4% | 0,8 / 0,2 / 0% | 4,5 → 4,3 |
+| 1920×1080 | 4 volte più lenta | 4× | 0,6 / 1,3 / 0,8% | 2,3 / 1,5 / 0,8% | 4,2 → 4,1 |
+
+Fotogramma mediano 16,7 e peggiore 5% entro 16,9 ms in tutti i casi: obiettivi raggiunti. I primi 4 secondi di partita con CPU lenta: 1,3–1,4% persi con audio, 0,9–1,3% senza.
+
+**Non verificato:** il suono all’ascolto (Claude non sente: timbro e volumi li giudica David); controller vero, in particolare se basta un suo tasto per far partire l’audio; Firefox, Safari e telefoni (M9b); la scheda nascosta è provata solo simulandola.
+
+**Da ascoltare, e cosa cambiare in `audio.json` se non va** (dopo la modifica basta ricaricare; «Prova» in Impostazioni li fa sentire uno per uno, con il nome):
+
+| Suono | Se non piace |
+|---|---|
+| Fischio dell’arbitro | troppo acuto o grave: `timbre.referee.pitch`; troppo tremolante: `depth` e `rattle`; troppo forte: `gains.referee`; durata: `referee.blows` |
+| Pubblico di base | sembra vento o mare: `timbre.crowd.bands` e `flutter`; troppo forte o piano: `gains.crowd` |
+| Boato | `gains.roar`; più pieno: `timbre.roar.drive`; quanto cresce nelle occasioni: `crowd.danger`; quanto cala dopo il gol: `crowd.joy` |
+| «Oooh» su palo e traversa | sembra finto: `timbre.gasp.bands` e `voices`; troppo cupo o acuto: `pitch`; `gains.gasp` |
+| Fischi della curva | troppo fitti: `timbre.whistles.count`; troppo acuti: `pitch`; `gains.whistles` |
+| Tamburi | poco corpo o troppo secchi: `timbre.drum.pitch`, `decay`, `push`; `gains.drum` |
+
+**Strumento nuovo** in `prove.local/strumenti/`: `fotogrammi-audio.cjs` (porta, 1280 o 1920, on o off per primo).
+
 #### Blocco C — interfaccia
 - **Cosa:** transizioni di 180 ms che non bloccano i comandi; freccia e differenza sui numeri che cambiano (valori precedenti solo in memoria); intestazioni fisse che funzionano davvero; ordinamento dove ci sono righe confrontabili; riga evidenziata; colori per fasce di valore; contatori nel menu e avvisi non bloccanti; «Continua» con tre stati e il prossimo appuntamento in agenda (gli eventi casuali non si possono prevedere); messaggi chiari per vuoto, caricamento ed errore.
 - **File:** `global.css`, `ui.module.css`, `Shell`, i 14 file con tabelle dati, componenti nuovi per variazioni e avvisi.
+- **Com’è oggi il codice (controllato il 2026-12-28):** le intestazioni sono già `position: sticky`, ma `.tableWrap` (`football.module.css`, `group.module.css`) ha `overflow-x: auto` e chi scorre è `.main` di `shell.module.css`, quindi non si fermano. Si ordinano solo Classifiche, Membri e Scheda club. Solo «Inbox» ha un contatore. «Continua» ha due testi (`app.continue`, `app.decide`) e `snapshot.agenda` c’è già (lo usa la Home). `QueryView` (`football/common.tsx`) copre caricamento ed errore quasi ovunque; `MatchdayPlanScreen` e `MatchPlanList` fanno da sé. La scelta «Animazioni» vale solo nella partita (`useSystemReducedMotion` in `MatchScreen.tsx`): per le transizioni va portata a tutta l’interfaccia.
+- **Misura di partenza:** da fare come primo passo, sul codice di `5f69909`; uno strumento per il cambio schermata e l’ordinamento non c’è ancora (`fotogrammi.cjs` misura la partita e controlla solo le intestazioni).
 - **Test:** clic durante una transizione, intestazione visibile a fine tabella, verso e colore delle variazioni, focus.
 - **Misura:** cambio schermata, Membri, Classifiche e ordinamento, stesse risoluzioni e CPU (1× e 4× non si applicano). Se una transizione perde fotogrammi su una schermata densa, lì si toglie. Nessuna impostazione nuova: vale «Animazioni».
 
@@ -383,7 +400,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
-David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7 e M8 sono completate, M9a è in corso (blocco A fatto, 0.14), M9b e M9c da iniziare. Ognuna parte **solo** col suo comando (`/fase-m7` …).
+David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md): M7 e M8 sono completate, M9a è in corso (blocchi A e B fatti, 0.14), M9b e M9c da iniziare. Ognuna parte **solo** col suo comando (`/fase-m7` …).
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
@@ -400,11 +417,11 @@ npm run dev          # server di sviluppo (porta 5173)
 npm run build        # tsc --noEmit + vite build
 npm run typecheck
 npx eslint . --ignore-pattern prove.local   # gli strumenti locali non seguono le regole
-npm run test:fast    # ~4 min, 93 file: a ogni blocco
+npm run test:fast    # ~5 min, 95 file: a ogni blocco
 npm run test:slow    # i 12 file che simulano stagioni intere
 npx vitest run       # ~9 min, tutta la suite: giro completo, da sola
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 72 test, ~4,5 min
+npx playwright test  # 78 test, ~5 min (senza suono: --mute-audio)
 ```
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**

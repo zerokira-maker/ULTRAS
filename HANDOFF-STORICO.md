@@ -891,6 +891,54 @@ Un protagonista tesoriere che prende 50 € appena può (12 club, codice prima d
 
 ---
 
+### 0.14 M9a — blocchi chiusi
+
+#### Blocco A — vista 2D
+- **File:** nuovi in `src/render/` (`director`, `motion`, `camera`, `effects`, `stands`, `quality`); modificati `pitch.ts`, `pitchCanvas.ts`, `PitchView.tsx`, `MatchScreen.tsx`, `match/logic.ts`, `match.module.css`, `simService.ts`, `prefs.ts`, `SettingsScreen.tsx`, `chronicle.json` e schema, `it.json`, `en.json`.
+- **Ordine:** misura di partenza → testi e campi delle righe → orologio e movimento → telecamera ed effetti → curva → qualità adattiva → impostazioni → revisione, controlli di 0.1, misura finale.
+- **Test:** ogni frase di tiro e gol corrisponde alla scena; quote dei legni; posizioni uguali a 30, 60 e 144 Hz, a 1× e 4× e con una pausa in mezzo; nessun teletrasporto; stessi risultati di prima; in Edge nessuno scorrimento a 1280×720, animazioni ridotte, tastiera.
+- **Qualità adattiva:** scende di un gradino con più del 10% di fotogrammi persi per 3 secondi di fila («perso» = oltre 1,5 volte il tempo normale dello schermo, così uno schermo a 30 Hz non la fa scattare); ordine: particelle, luci e scie, tifosi; almeno 4 secondi tra due gradini. Risale di un gradino dopo 20 secondi puliti; se ricade entro 10 secondi quel gradino resta chiuso fino a fine partita. Si prova con tempi finti e in Edge con la CPU rallentata (discesa e risalita).
+- **Impostazioni** (in `prefs.ts`, mai nel salvataggio): qualità (automatica, alta, media, bassa), effetti e scosse (pieni, ridotti, nessuno), animazioni (come il sistema, ridotte, complete), campo e cronaca oppure solo cronaca, velocità iniziale.
+- **Rischi:** la barra in alto è già piena, «Occasioni» ci sta solo accorciando «Simula fino alla fine» (la cercano anche i test Playwright); l’aspetto lo giudica David.
+
+#### Blocco A — com’è andata (2026-12-27, committato in `5d83a80`)
+**Fatto:** tutto il blocco, con le 13 scelte. `liveEngine.ts`, risultati e formato 18 non sono cambiati.
+- **Struttura:** `director.ts` mette in scena una riga alla volta (scene in `scenes.ts`, posizioni in `shape.ts`, corpi e palla in `motion.ts`), `show.ts` tiene insieme campo, telecamera, effetti e curve, `pitchCanvas.ts` e `standsCanvas.ts` disegnano. `match/useMatchPlayback.ts` (nuovo) è l’unico orologio di campo, testo e tabellone.
+- **Per il blocco B:** ogni scena manda segnali (`Cue` in `director.ts`: fischio con motivo, tiro, gol, legno con punto, parata, respinta, fuori, cartellino…); i suoni si agganciano lì, nello stesso istante dell’effetto. Tipo e durata dei cori arrivano già da `getMatchStage`; il battito delle curve è in `stands.ts`.
+- **Attenzione nel blocco B:** con «Solo cronaca» il campo non gira (`TextPlayer` in `match/logic.ts`) e di quei segnali arriva solo la rivelazione della riga: lì i suoni vanno ricavati dalla riga di cronaca, o la vista va fatta girare senza disegnarla.
+- **Testi:** le frasi sui legni passano da 17 a 52 per lingua (35 in più, come previsto), più le nove corrette. «Simula fino alla fine» è diventato «Simula il resto».
+
+**Scelte prese in corso d’opera (da confermare giocando):**
+- Se chi deve tirare è troppo lontano, scambia posto con un compagno vicino: così nessuno attraversa il campo di corsa impossibile.
+- I minuti nuovi si chiedono al motore 0,1 secondi prima che finisca l’ultima riga, per non fermare l’immagine.
+- Ogni curva occupa almeno il 10% della larghezza: a 1280×720 e 1920×1080 il campo è grande come prima, nei riquadri più stretti (1280×800, 1024×768) si riduce un po’.
+- Portiere espulso: in porta va un compagno di movimento.
+- Un numero sotto chi porta palla, perché sulle maglie a 1280×720 non si leggerebbe.
+- Con testo «Grande» e «Molto grande» la riga in alto usa i nomi corti e nasconde il meteo.
+- `tarp` e `giantBanner` hanno lo stesso disegno (un telo).
+
+**Controlli:** typecheck e lint puliti; `test:fast` 1152 su 1152 (93 file); nessun test lento usa cronaca o campo, quindi non rifatti; Playwright 15 su 15 (`smoke`, `matchLayout` con un test nuovo sulle impostazioni, `matchday`, `matchdayShortcut`, `screenScale`, `resume`); 18 salvataggi giocati 120 giorni e 11 vecchi rifiutati, campo richiesto su tutti i 18; `ultras-reviewer`: 19 voci, corrette tutte salvo una in parte: tempi, velocità, posizioni di tiro e corner e particelle stanno in `src/data/presentation/`, i numeri dei singoli movimenti sono rimasti in `scenes.ts`. Il giro completo tocca a fine blocco B o a fine fase.
+
+**Misura finale**, stessi strumenti e stessa partita, tre giri senza finestra (persi: i tre giri; disegno: tempo mediano di calcolo per fotogramma, in ms):
+
+| Schermo | CPU | Velocità | Persi prima | Persi dopo | Disegno prima → dopo |
+|---|---|---|---|---|---|
+| 1280×720 | normale | 1× | 0 / 0 / 0% | 0,2 / 0 / 0,4% | 0,3 → 1,3 |
+| 1280×720 | normale | 4× | 0 / 0 / 0% | 0 / 0 / 0% | 0,4 → 1,7 |
+| 1280×720 | 4 volte più lenta | 1× | 0,2 / 0,4 / 0,6% | 0,2 / 0,2 / 0,2% | 0,9 → 4,1 |
+| 1280×720 | 4 volte più lenta | 4× | 0,4 / 0,4 / 0,4% | 0,2 / 0,4 / 0,6% | 0,9 → 4,7 |
+| 1920×1080 | normale | 1× e 4× | 0% | 0% | 0,3 → 1,8 |
+| 1920×1080 | 4 volte più lenta | 1× | 1,1 / 1,3 / 0,8% | 0,6 / 0,4 / 0,6% | 1,4 → 4,8 |
+| 1920×1080 | 4 volte più lenta | 4× | 4,8 / 3,9 / 3,5% | 2,8 / 2,1 / 2,6% | 1,3 → 5,2 |
+
+Fotogramma mediano 16,7 e peggiore 5% 16,8 ms in tutti questi casi: obiettivi raggiunti. Con la finestra visibile (un giro): CPU normale 0–0,2% persi; CPU lenta a 1280×720 0,6% e 3,2% (prima 0,8% e 2,8%); a 1920×1080 1,5% e 7,0% (prima 0,8% e 5,5%), dove a 4× il peggiore 5% resta 33,3 ms come prima. Qualità adattiva provata in Edge con CPU 9 volte più lenta: in circa 7 secondi toglie particelle, luci e scie; tornato libero il computer, luci e scie ricompaiono dopo circa 40 secondi. L’ultimo gradino (particelle) è provato solo nei test, con tempi finti.
+
+**Non verificato:** controller vero, telefoni e altri browser (M9b); scheda nascosta e cambio di schermo provati solo con tempi finti; l’aspetto lo giudica David.
+
+**Da provare:** una partita intera a 1× e una con «Occasioni»; un gol nostro e uno subito; un palo o una traversa (circa 0,7 a partita); una coreografia e i cori dal pannello, se il ruolo lo permette; Impostazioni, «Giorno di partita»: solo cronaca, effetti, qualità; «Animazioni: Ridotte».
+
+**Strumenti nuovi** in `prove.local/strumenti/`: `schermate-m9a.cjs`, `gol-m9a.cjs`, `prova-m9a.cjs`, `prova-qualita.cjs` (porta e cartella immagini, con `fotogrammi-server.cjs` acceso), `scena.cjs` (una scena scelta), `campo-m9a.measure.ts`. Immagini e misure in `out/m9a/`.
+
 ## 1. Commit fino a M7
 
 Commit recenti:
