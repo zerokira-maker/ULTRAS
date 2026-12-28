@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-28. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: piano approvato in 0.15; parte in una chat nuova, solo quando David lancia `/fase-m10`. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocco A chiuso). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -379,7 +379,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
 
-Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** piano e 10 scelte confermati, nessun blocco iniziato. Si parte dal blocco A.
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocco A **chiuso** (sotto, «Blocco A: fatto»). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Si riparte dal blocco B.
 
 #### Perché
 Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
@@ -464,7 +464,40 @@ Ogni obiettivo si può proporre, raggiungere e fallire; il progresso non torna i
 - **Peso dei testi:** stanno sia nel file principale sia nel worker. Dopo ogni blocco si controlla il peso della build.
 - **Fuori dalla fase:** sezioni territoriali, figli del protagonista, allenamento (P13), bilanciamento della cassa (M9c).
 
-**Strumenti nuovi** (`prove.local/strumenti/`): `carriera.measure.ts` (`CLUB`, `SEED`, `SEASONS`, `LEAD=<ruolo>`, `TAG`, `SRC`; si ferma da sola dopo 50 secondi) e `riassunto-carriera.cjs`.
+#### Blocco A: fatto (2026-12-28)
+**Nel gioco** (formato 18 invariato)
+- **Anni nel gruppo** (`sim/members/system.ts`, `earnRespect`; numeri in `balance/members.json`, `seniority`): il rispetto degli NPC tende a un livello che cresce di 2 punti l’anno per al massimo 6 anni, e ci si avvicina del 3% al mese. Il protagonista è escluso.
+- **Sorteggio** (`sim/events/engine.ts`, `effectiveWeight`; `balance/events.json`, `novelty`): peso diviso per 1 + le volte che l’evento è già uscito, contate fino a 4.
+- **Pause più lunghe:** `equip-shopping-list`, `gr-assembly-agenda`, `away-ticket-queue` 150 giorni, `gr-banner-night` 120.
+- **Cache PWA:** limite a 4 MiB (`vite.config.ts`). Il file principale è a 2.049 KB.
+- Test: `tests/careerPace.test.ts`.
+
+**Misure** (6 carriere da 10 stagioni; incarichi su 8 partite di 10 anni)
+| Cosa | Prima | Dopo il blocco A |
+|---|---|---|
+| Decisioni diverse in 10 stagioni | 117 | 130 |
+| Ripetute nella stessa stagione | 32% | 25% |
+| Già viste, dalla sesta stagione | 92% | 91% |
+| Decisioni a stagione | 63 | 62 |
+| Stagioni per arrivare ai livelli 1 / 2 / 3 / 4 | 1,3 / 2,2 / 3,9 / 6,7 | 1,8 / 2,6 / 4,6 / 5,6 |
+| Tipi di incarico vuoti al decimo anno, nel nostro gruppo | 9,3 | 2,6 (media degli ultimi quattro anni: 1,8) |
+| Partite senza tesoriere al decimo anno | 75% | 37,5% |
+| Tipi di incarico vuoti, altri gruppi | 10,1 | 7,0 |
+| Cassa al decimo anno | 17.546 € | 16.890 € |
+| Indice di tifo in casa / in trasferta | 50,8 / 32,2 | 50,9 / 32,0 |
+| Gol fatti / subiti | 1,44 / 1,14 | 1,37 / 1,21 |
+
+Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol non viene quindi dalla regola (sono altre partite, con forze dei club diverse).
+
+**Scelte da confermare**
+- La scelta 9 diceva +3,5 punti l’anno fino a 4 anni. Con quei numeri, applicati ogni mese, la carriera del protagonista rallentava. Ora sono 2 punti l’anno fino a 6 anni, con avvicinamento graduale: gli incarichi si riempiono quasi allo stesso modo.
+- Le pause sono scelte da me: 120–150 giorni, cioè al massimo tre volte a stagione.
+
+**Non raggiunto, e perché:** incarichi vuoti 2,6 contro 2 (al decimo anno; la metà dei casi è «nessuno adatto»); senza contenuti nuovi le decisioni già viste non scendono: è il lavoro dei blocchi C e D.
+**Non verificato:** quante figure storiche ha un gruppo dopo 10 anni con la regola nuova (la soglia del rispetto è 55); la partita giocata a mano.
+**Nota:** `liveMatch.test.ts` ha un test di velocità (100 ms) che può fallire se la suite gira in due metà insieme; da solo passa.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `carriera.measure.ts` (`CLUB`, `SEED`, `SEASONS`, `LEAD=<ruolo>`, `TAG`, `SRC`; si ferma da sola dopo 50 secondi) e `riassunto-carriera.cjs`. Per le sei carriere: `carriere.sh <TAG>` (due alla volta, 3–4 minuti) e `riassunto-carriere.cjs <TAG…>`; per gli incarichi `cariche.sh <TAG>` e `riassunto-cariche.cjs <TAG…>`; per il ritmo `passo.sh` e `riassunto-passo.cjs`. La copia del gioco di partenza è `prove.local/prima-m10/src`.
 
 ---
 
