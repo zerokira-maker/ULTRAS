@@ -6,7 +6,8 @@
  *   onDayEnd:   'evening' pass (after the day's matches and the career system)
  * A pass fires every eligible `forced` event (max pace.maxForcedPerPass), then at most
  * one random event: chance = pace.<phase>Chance (+ matchdayBonus), weighted draw
- * among eligible events (weight x weightMods), capped by pace.maxRandomPerDay.
+ * among eligible events (weight x weightMods, less for what has been seen often: novelty),
+ * capped by pace.maxRandomPerDay.
  * Eligible = not exhausted (repeatable / cooldownDays) + actors bound + conditions hold
  * + every param its texts use is resolvable now (no raw {param} is ever shown).
  * Quiet start: in the first balance noEventsDays days of a career the passes skip
@@ -227,7 +228,9 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
 }
 
 function effectiveWeight(ctx: SimContext, def: EventDef, scope: EffectScope): number {
-  let w = def.weight;
+  const { perTime, maxTimes } = ctx.data.balance.events.novelty;
+  const seen = Math.min(maxTimes, ctx.world.events.history[def.id]?.count ?? 0);
+  let w = def.weight / (1 + perTime * seen);
   for (const mod of def.weightMods) if (conditionsHold(ctx, mod.when, scope)) w *= mod.factor;
   return w;
 }

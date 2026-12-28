@@ -5,7 +5,7 @@
       "phase": "evening",
       "weight": 7,
       "repeatable": true,
-      "cooldownDays": 40,
+      "cooldownDays": 150,
       "conditions": [
         { "type": "hq", "value": true },
         {
@@ -261,7 +261,7 @@
       "phase": "evening",
       "weight": 6,
       "repeatable": true,
-      "cooldownDays": 50,
+      "cooldownDays": 150,
       "conditions": [
         { "type": "hq", "value": true },
         {

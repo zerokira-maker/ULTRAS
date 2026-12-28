@@ -6,6 +6,7 @@
     "maxRandomPerDay": 1,
     "maxForcedPerPass": 2
   },
+  "novelty": { "perTime": 1, "maxTimes": 4 },
   "noEventsDays": 7,
   "defaultCooldownDays": 30,
   "maxPendingDecisions": 3,

@@ -442,7 +442,7 @@
       "id": "away-ticket-queue",
       "weight": 7,
       "repeatable": true,
-      "cooldownDays": 45,
+      "cooldownDays": 120,
       "conditions": [
         {
           "type": "level",

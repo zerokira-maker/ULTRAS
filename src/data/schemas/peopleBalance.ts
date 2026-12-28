@@ -244,6 +244,17 @@ export const membersBalanceSchema = z.object({
   ageByLevel: byLevel(minMax),
   respectByLevel: byLevel(percentSchema),
   respectNoise: z.number().min(0),
+  /**
+   * Respect earned with the years by an NPC (sim/members/system.ts), upwards only. Every month it covers
+   * `monthlyRate` of the distance from respectByLevel[level] + perYear * min(maxYears, years in the group).
+   * monthlyRate 0: off. The protagonist earns his with what he does. What discipline or a bad day takes away comes
+   * back the same way, in months: a place in the group is not lost for one mistake.
+   */
+  seniority: z.object({
+    perYear: z.number().min(0),
+    maxYears: z.number().min(0),
+    monthlyRate: z.number().min(0).max(1),
+  }),
   femaleShare: z.number().min(0).max(1),
   /** Weekly, an NPC below baseline regains weeklyRecovery of the distance (sim/members/system.ts). */
   morale: z.object({ baseline: percentSchema, weeklyRecovery: z.number().min(0).max(1) }),
@@ -402,6 +413,12 @@ export const eventsBalanceSchema = z.object({
     maxRandomPerDay: z.number().int().min(0),
     maxForcedPerPass: z.number().int().min(0),
   }),
+  /**
+   * The random draw prefers what has been seen less: weight / (1 + perTime * times it has come out in this career),
+   * where more than `maxTimes` count as that many: what answers a fact (a fine, a summons) must still come out in
+   * the twentieth season. perTime 0: only the weights count.
+   */
+  novelty: z.object({ perTime: z.number().min(0), maxTimes: z.number().int().min(0) }),
   /**
    * Quiet start: during the first N days of a career (days since career.startedOn)
    * the morning/evening passes fire only events with `allowEarly: true`.
