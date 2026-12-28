@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-28. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A, B e C chiusi). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A, B e C chiusi e committati; blocco D scritto e **non ancora committato**). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -379,7 +379,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
 
-Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B e C **chiusi** (sotto, «Blocco A: fatto» e seguenti). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Si riparte dal blocco D: il materiale, già rivisto e corretto, è in `prove.local/bozza-d` (`prepara.sh` costruisce la copia `m10-d` da `m10-c`; poi si copiano `src` e `tests` nel progetto).
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B e C **chiusi** (sotto, «Blocco A: fatto» e seguenti). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Il blocco D è **in corso**: codice e testi sono nella cartella di lavoro, da committare dopo i controlli rimasti (in fondo, «Blocco D: in corso»).
 
 #### Perché
 Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
@@ -640,3 +640,39 @@ Preferenze dell'utente emerse finora:
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; a fine blocco i controlli di 0.1.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
+
+#### Blocco D: in corso (2026-12-28, fermato dal limite d’uso)
+**Nella cartella di lavoro, NON committato:** `src/data/events/stories-departments.json` (4 storie, 14 decisioni), `src/data/events/department-life.json` (25 eventi dei livelli 2–3), `maxYears` nella scelta delle persone (`schemas/events.ts`, `sim/events/context.ts`), testi it/en, `tests/stories.test.ts` e `tests/dayNames.test.ts`. Una copia uguale (senza l’ultimo test) è in `prove.local/m10-d`.
+
+**Fatto:** revisione di `ultras-reviewer` e correzioni; rilettura di tutti i testi del blocco in due lingue; typecheck e lint puliti; 1.443 test veloci su 1.443; Home, Carriera, Gruppo, Inbox e la storia dell’autista dall’inizio alla fine guardati a 1280×720, testo normale e «Molto grande» (niente fuori dai riquadri, nessuna chiave grezza).
+
+**Manca, in ordine**
+1. Test lenti, build, server sulla 4173, tutto Playwright, salvataggi (`verifica-v19.measure.ts`). Poi il commit del codice.
+2. `cariche.sh d1` con `SRC` su `prove.local/m10-d/src` (fermata a metà: gli incarichi vuoti dopo i blocchi B–D non sono misurati).
+3. I salvataggi di prova per David: `salvataggi-m10.measure.ts`, **mai lanciato**; poi copiarli in `prove.local/m10-<nome>.ultras.json.gz`.
+4. Uno sguardo alla mozione aperta dal salvataggio «mozione possibile» (il pannello è già stato visto in due lingue).
+5. M10 «completata» in `CLAUDE.md` 28.4, solo dopo i punti 1–3.
+
+**Misure** (6 carriere da 10 stagioni)
+| Cosa | Prima di M10 | Dopo il blocco D | Traguardo |
+|---|---|---|---|
+| Decisioni diverse | 117 | 178 | almeno 160: raggiunto |
+| Ripetute nella stessa stagione | 32% | 13,8% | al massimo 15%: raggiunto |
+| Già viste, dalla sesta stagione | 92% | 91% | al massimo 85%: **non raggiunto** |
+| Tipi di incarico vuoti al decimo anno | 9,3 | 2,6 (misurato dopo il blocco A) | al massimo 2: **non raggiunto** |
+| Capo, puntandoci | mai | nessuna delle 3 carriere in 10 stagioni (una ha perso la mozione); dopo il blocco C una su 3, dopo 6 stagioni | fra 7 e 12: **non dimostrato** |
+| Obiettivi personali raggiunti | — | 57% | 50–75%: raggiunto |
+
+- **Perché le già viste non scendono:** quasi tutto ciò che un livello può vedere esce nelle prime cinque stagioni. Chi parte da capo può incontrare circa 170 decisioni sulle 328 del catalogo. Un giro di numeri (`novelty` più dolce, freno di 330 giorni) ha dato 91,0%: nessun effetto, quindi **non è nel gioco**. Il secondo giro non è stato fatto: l’unica leva rimasta è meno decisioni a stagione, che il piano esclude. Servono altri contenuti dei livelli 4–5.
+- **Prova di 10 stagioni** (`lunga.sh d1`, 12 club): nessun errore. Cassa del nostro gruppo a giugno, mediana: 2.033 € il primo anno, 19.361 € il decimo; persone da 154 a 284; 3,2 gruppi vivi per curva. Il confronto con la partenza non è stato fatto; la crescita della cassa era già nota (M9c).
+
+**Scelte da confermare**
+- Chi non risponde a una decisione dei livelli 2–5 riceve in genere l’esito più mite.
+- Un nuovo arrivato, per gli eventi, è chi è nel gruppo da meno di un anno.
+
+**Proposte, non fatte**
+- La condizione fisica scende (16 effetti in eventi vecchi) ma non risale mai e non serve a niente: o recupera col tempo, o si toglie.
+- 18 testi vecchi mettono l’articolo davanti al nome del gruppo («Il The Bozyz in campo…»): meglio «il gruppo The Bozyz».
+- Home si apre scorsa di pochi pixel se ci si arriva dalle Impostazioni subito dopo aver cambiato lingua o dimensione del testo.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `mai-viste.cjs <TAG>` (decisioni mai uscite), `storia-schermo.measure.ts` (una storia salvata passaggio per passaggio), `capi.measure.ts`, `segnaposto.cjs`, `sguardo.cjs` (immagini delle schermate da un salvataggio).
