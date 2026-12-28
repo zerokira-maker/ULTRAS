@@ -18,6 +18,7 @@ import { startPlay, startSimulate } from './match/actions';
 import { CurvaPanel } from './match/CurvaPanel';
 import { PitchView } from './match/PitchView';
 import { useMatchPlayback } from './match/useMatchPlayback';
+import { toggleSound, useMatchSound } from './match/useMatchSound';
 import styles from './screens.module.css';
 import mstyles from './match/match.module.css';
 
@@ -143,6 +144,7 @@ function MatchPlayer({
     speed: prefs.matchSpeed,
   });
   const { state, apply, centre, errorKey, fetchActionLines } = playback;
+  useMatchSound(playback);
   // Keyboard and controller start from the pause button.
   useEffect(() => {
     if (initial.centre.live) void setFocus('match-pause');
@@ -326,15 +328,25 @@ function MatchPlayer({
             {done ? (
               <h2>{t('liveMatch.chronicleTitle')}</h2>
             ) : (
-              <OptionGroup<Tab>
-                label={t('liveMatch.tabs')}
-                options={TABS.filter((x) => !textOnly || x !== 'chronicle').map((x) => ({
-                  value: x,
-                  label: t(`liveMatch.tab.${x}`),
-                }))}
-                value={tab}
-                onChange={setTab}
-              />
+              <div className={mstyles.tabRow}>
+                <OptionGroup<Tab>
+                  label={t('liveMatch.tabs')}
+                  options={TABS.filter((x) => !textOnly || x !== 'chronicle').map((x) => ({
+                    value: x,
+                    label: t(`liveMatch.tab.${x}`),
+                  }))}
+                  value={tab}
+                  onChange={setTab}
+                />
+                <FocusButton
+                  role="switch"
+                  aria-checked={prefs.sound === 'on'}
+                  aria-keyshortcuts="M"
+                  onPress={toggleSound}
+                >
+                  {t(`liveMatch.sound.${prefs.sound}`)}
+                </FocusButton>
+              </div>
             )}
             <div className={mstyles.scroll}>
               {done || tab === 'chronicle' ? chronicle : tab === 'tabellino' ? tabellino : stats}

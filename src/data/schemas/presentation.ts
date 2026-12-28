@@ -219,6 +219,24 @@ export type StageConfig = z.infer<typeof stageSchema>;
 
 /* ------------------------------------------------------------------ stands */
 
+/** What a sector is doing. */
+export const MOODS = [
+  'usual',
+  'joy',
+  'grief',
+  'gasp',
+  'chant',
+  'clap',
+  'flags',
+  'silence',
+  'whistle',
+  'protest',
+  'pyro',
+  'banner',
+  'choreography',
+] as const;
+export type Mood = (typeof MOODS)[number];
+
 export const standsSchema = z.object({
   /** Beats per minute of a chant, by type (choice 7). */
   bpm: z.record(z.enum(CHANT_TYPES), positive),
@@ -251,6 +269,8 @@ export const standsSchema = z.object({
     choreography: positive,
     chant: positive,
   }),
+  /** Phrases of the match (family.variant) in which our curva whistles or protests, besides the family that is about it. */
+  whistled: z.array(z.string()),
   /** Flags always up in a sector (per 100 places), and during a display of flags. */
   flags: z.object({ usual: min0, display: min0 }),
   choreographies: z.record(z.enum(CHOREOGRAPHY_KINDS), z.enum(['cards', 'cloth', 'flags', 'bigFlags', 'scarves', 'smoke', 'levels'])),
@@ -274,10 +294,150 @@ export const qualitySchema = z.object({
 });
 export type QualityConfig = z.infer<typeof qualitySchema>;
 
+/* ------------------------------------------------------------------- audio */
+
+const hertz = positive.max(12_000);
+const volume = z.number().int().min(0).max(100);
+/** Resonances of a crowd voice: frequency (Hz), sharpness, weight. */
+const bands = z.array(z.tuple([hertz, positive, share])).min(1);
+/** A crowd that never stops, as a loop: how long, how it flutters (changes per second, how deep), how dense it is. */
+const crowdVoice = z.object({ seconds: positive.max(12), bands, flutter: positive, depth: share, drive: positive });
+
+/** Everything that can be heard: the names of the gains, and the steps of the sound check. */
+export const SOUND_NAMES = ['crowd', 'referee', 'drum', 'gasp', 'whistles', 'roar'] as const;
+export type SoundName = (typeof SOUND_NAMES)[number];
+export const VOLUME_NAMES = ['general', 'effects', 'ambience'] as const;
+export type VolumeName = (typeof VOLUME_NAMES)[number];
+
+export const audioSchema = z.object({
+  /** Volumes the first time (0-100), and how much one press changes them. */
+  volumes: z.record(z.enum(VOLUME_NAMES), volume),
+  volumeStep: z.number().int().min(1).max(50),
+  /** Loudest each sound can be, with every volume at 100 (1 = as loud as the machine goes). */
+  gains: z.record(z.enum(SOUND_NAMES), share),
+  /** Holds back the rare moments in which everything sounds together (dB, seconds). */
+  limiter: z.object({ threshold: z.number().min(-40).max(0), knee: min0, ratio: z.number().min(1).max(20), attack: min0, release: positive }),
+  /** Single sounds (referee, gasps, drums) that can be heard together: one more is not played. Two places are the referee's. */
+  maxVoices: z.number().int().min(4).max(32),
+  /** Ambience while the referee whistles: what is left of it, seconds to go down and to come back. */
+  duck: z.object({ to: share, down: positive, up: positive }),
+  /** How far to the sides the two curve are heard: ours left, theirs right, as on the screen. */
+  pan: share,
+  referee: z.object({
+    /** Seconds of each blow, by reason: as many blows as numbers. */
+    blows: z.object({
+      start: z.array(positive).length(1),
+      foul: z.array(positive).length(1),
+      offside: z.array(positive).length(1),
+      penalty: z.array(positive).length(1),
+      card: z.array(positive).length(1),
+      halfTime: z.array(positive).length(2),
+      fullTime: z.array(positive).length(3),
+    }),
+    /** Seconds between two blows, and after a series before a single one can be heard: two must not sound like three. */
+    gap: positive,
+    rest: min0,
+    /** A blow asked for while the sounds are not ready yet can still be heard this late (seconds). */
+    late: min0,
+  }),
+  crowd: z.object({
+    /** Loudness of a sector, from who is in it: `floor` as soon as somebody is there, 1 = a full home curva. */
+    presence: z.object({ floor: share, exponent: positive }),
+    /** The rest of the home ground, when its curva is closed. */
+    tribunes: share,
+    /** Murmur with the barometer at 0 and at 100. */
+    level: z.tuple([share, share]),
+    /** Share of the roar while the side attacks, by danger (0-3). */
+    danger: z.tuple([share, share, share, share]),
+    /** Roar of a goal: at the start and at the end of the joy. */
+    joy: z.tuple([share, share]),
+    /** Murmur in each mood, against the usual one. */
+    moods: z.record(z.enum(MOODS), z.number().min(0).max(2)),
+    /** Seconds a crowd takes to rise and to go down. */
+    rise: positive,
+    fall: positive,
+    /** Speed of the voices of theirs against ours: the two crowds must not sound like one. */
+    second: positive.min(0.5).max(2),
+  }),
+  drum: z.object({
+    /** Strength of the beats, over and over. */
+    accents: z.array(share).min(1),
+    /** Beats per minute under a choreography; chants have their own (stands.bpm). */
+    choreographyBpm: positive,
+    /** Seconds the beats are prepared in advance. */
+    ahead: positive.max(0.5),
+  }),
+  /** Seconds the sound takes to go away: pause, simulated rest or way out, end of the match, a whistle cut short. */
+  fade: z.object({ pause: positive, leave: positive, end: positive, cut: positive }),
+  /** What the sounds are made of. The noise comes from `seed`: always the same. */
+  timbre: z.object({
+    seed: z.number().int().min(0),
+    /** Samples per second. */
+    rate: z.number().int().min(16_000).max(48_000),
+    crowd: crowdVoice,
+    roar: crowdVoice,
+    /** Whistles of the crowd: how many in the loop, from and to which pitch, how much they slide, how long they last; how loud, and the murmur under them. */
+    whistles: crowdVoice.extend({
+      count: z.number().int().min(1).max(80),
+      pitch: z.tuple([hertz, hertz]),
+      slide: share,
+      length: z.tuple([positive, positive]),
+      loud: positive,
+      murmur: share,
+    }),
+    /** "Oooh": voices, their pitch, how low they end (1 = no fall), seconds to swell and between the first and the last to join, how fast it dies. */
+    gasp: z.object({
+      seconds: positive.max(4),
+      voices: z.number().int().min(1).max(60),
+      pitch: z.tuple([hertz, hertz]),
+      fall: share,
+      swell: positive,
+      late: min0,
+      fade: positive,
+      bands,
+    }),
+    /**
+     * Drum: pitch of the hit and of the skin after it, seconds to get there and to die out, how hard it is hit (the
+     * more, the better it is heard from small loudspeakers); share of stick, and how long it is heard.
+     */
+    drum: z.object({
+      seconds: positive.max(2),
+      pitch: z.tuple([hertz, hertz]),
+      sweep: positive,
+      decay: positive,
+      push: positive,
+      stick: share,
+      stickDecay: positive,
+    }),
+    /**
+     * Referee: the two notes, how strong the second one and the octave are against the first; the rattle of the pea
+     * (times per second, how deep, how much it bends the notes), share of breath; seconds a blow takes to start and
+     * to stop, and how much lower it is there.
+     */
+    referee: z.object({
+      seconds: positive.max(3),
+      pitch: z.tuple([hertz, hertz]),
+      second: share,
+      octave: share,
+      rattle: positive,
+      depth: share,
+      wobble: share,
+      breath: share,
+      attack: positive,
+      release: positive,
+      bend: share,
+    }),
+  }),
+  /** Sound check of the settings: what is heard, one after the other, and for how many seconds; ours and theirs under it. */
+  check: z.object({ crowd: z.tuple([share, share]), steps: z.array(z.object({ what: z.enum(SOUND_NAMES), seconds: positive })).min(1) }),
+});
+export type AudioConfig = z.infer<typeof audioSchema>;
+
 export interface Presentation {
   formations: Formations;
   phrases: Phrases;
   stage: StageConfig;
   stands: StandsConfig;
   quality: QualityConfig;
+  audio: AudioConfig;
 }

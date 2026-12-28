@@ -2,10 +2,12 @@
  * Plays a live match on the screen: one clock for pitch, text and scoreboard. Each frame runs the ticks the
  * chosen speed asks for (logic.ts), and the text of a line appears when the pitch gets there. More minutes are
  * asked to the simulation only when the last line is about to end, so that it stays on the minute on screen,
- * where the curva actions land.
+ * where the curva actions land. The sounds are chosen on the same clock (render/audio/score.ts).
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import { PRESENTATION } from '@/data/presentation';
+import { Score } from '@/render/audio/score';
+import { speaker } from '@/render/audio/speaker';
 import { TICK, type Cue } from '@/render/director';
 import { CALIBRATION } from '@/render/quality';
 import { Show } from '@/render/show';
@@ -53,7 +55,7 @@ export interface MatchPlayback {
   apply: (action: PlaybackAction) => void;
   centre: MatchChronicleView['centre'];
   errorKey: string | null;
-  /** The pitch, or null when the match is followed in the text alone (or is over). */
+  /** The pitch, or null when there is none to show (yet), or the match is over. */
   show: Show | null;
   still: boolean;
   running: boolean;
@@ -99,17 +101,17 @@ export function useMatchPlayback(
     setState(now.current);
   }, []);
 
-  const player = useMemo<LinePlayer | null>(() => {
-    if (!live) return null;
-    if (view === 'text' || stage === false) return new TextPlayer(pacing);
-    if (stage === null) return null;
+  const [player, show, score] = useMemo<readonly [LinePlayer | null, Show | null, Score | null]>(() => {
+    if (!live || stage === null) return [null, null, null];
+    if (stage === false) return [new TextPlayer(pacing), null, null];
     const show = new Show(stage, followedSide, PRESENTATION, pacing, { still, effects });
     // From what has been told so far: the system can ask for less motion while the match is on.
     show.resume(now.current.shown);
-    return still ? new StillPlayer(show) : show;
+    const score = new Score(PRESENTATION.audio, PRESENTATION.stands, stage, followedSide);
+    score.follow(show.stands);
+    return [still || view === 'text' ? new StillPlayer(show) : show, show, score];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live, view, stage, still, effects]);
-  const show = player instanceof Show ? player : player instanceof StillPlayer ? player.show : null;
 
   const fetchMore = useCallback(async () => {
     if (fetching.current) return;
@@ -135,7 +137,8 @@ export function useMatchPlayback(
   const running = player !== null && !state.paused && !held && !errorKey && !isDone(state);
   useEffect(() => {
     if (!player || !running) return;
-    player.onCue = (cue) => {
+    player.onCue = (cue, spot) => {
+      score?.take(cue, spot);
       if (cue.kind === 'reveal') apply({ type: 'next' });
       else listener.current?.cue(cue);
     };
@@ -143,6 +146,9 @@ export function useMatchPlayback(
     const next = () => {
       const [line, after] = now.current.queue;
       return line ? ([line, after ?? null] as const) : null;
+    };
+    const ticked = () => {
+      if (show) score?.tick(show.stage.danger, show.stage.attacking);
     };
     let last = performance.now();
     let budget = 0;
@@ -166,7 +172,11 @@ export function useMatchPlayback(
         listener.current.frame(0, gap, true);
         return schedule();
       }
-      budget = play(player, budget + Math.min(document.hidden ? MAX_HIDDEN : MAX_FRAME, gap / 1000), rate, next);
+      budget = play(player, budget + Math.min(document.hidden ? MAX_HIDDEN : MAX_FRAME, gap / 1000), rate, next, ticked);
+      if (score) {
+        speaker.play(score);
+        score.sounds.length = 0;
+      }
       const ahead = player.over || !player.line ? 0 : ((player.duration - player.t) * TICK) / rate(player.line);
       if (needsFetch(now.current) && ahead <= LEAD) void fetchMore();
       // Nothing to play: the time spent waiting is not made up for.
@@ -203,7 +213,7 @@ export function useMatchPlayback(
       document.removeEventListener('visibilitychange', onVisibility);
       cancel();
     };
-  }, [player, running, pacing, apply, fetchMore]);
+  }, [player, show, score, running, pacing, apply, fetchMore]);
 
   // Barometers and statistics move with the lines on screen, not before them.
   useEffect(() => {
@@ -211,7 +221,8 @@ export function useMatchPlayback(
   }, [state.queue.length, state.lastSeq]);
   useEffect(() => {
     show?.stands.setLevels(centre.home.barometer, centre.away.barometer);
-  }, [show, centre]);
+    score?.stands.setLevels(centre.home.barometer, centre.away.barometer);
+  }, [show, score, centre]);
 
   const fetchActionLines = useCallback(() => {
     void getSimClient()

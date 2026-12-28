@@ -10,6 +10,8 @@ export default defineConfig({
     channel: 'msedge',
     viewport: { width: 1280, height: 720 },
     locale: 'it-IT',
+    // The sounds are computed, and nobody hears them.
+    launchOptions: { args: ['--mute-audio'] },
   },
   webServer: {
     command: 'npm run build && npx vite preview --host 127.0.0.1 --port 4173 --strictPort',

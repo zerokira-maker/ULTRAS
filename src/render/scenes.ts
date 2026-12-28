@@ -36,9 +36,10 @@ export function sceneFor(s: Stage, line: ChronicleLine, next: ChronicleLine | nu
     case 'periodStart':
       return periodStart(s, line);
     case 'periodEnd':
-      return whistleAll(s, 'halfTime');
+      // The last period: three whistles now, and the line of the result only says how it ended.
+      return whistleAll(s, next?.eventKind === 'fullTime' ? 'fullTime' : 'halfTime');
     case 'fullTime':
-      return whistleAll(s, 'fullTime');
+      return s.mode === 'break' ? s.reveal() : whistleAll(s, 'fullTime');
     case 'possession':
       if (side) gain(s, side);
       return s.reveal();

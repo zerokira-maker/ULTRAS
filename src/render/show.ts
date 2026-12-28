@@ -25,7 +25,8 @@ export class Show {
   readonly camera: Camera;
   readonly effects: Effects;
   readonly stands: Stands;
-  onCue: ((cue: Cue) => void) | null = null;
+  /** @param spot the shot is a penalty, in the match or in the shoot-out */
+  onCue: ((cue: Cue, spot: boolean) => void) | null = null;
 
   constructor(
     view: MatchStageView,
@@ -75,7 +76,7 @@ export class Show {
       camera.take(cue);
       effects.take(cue, stage);
       stands.take(cue, spot);
-      this.onCue?.(cue);
+      this.onCue?.(cue, spot);
     }
     stage.cues.length = 0;
     camera.tick(stage);

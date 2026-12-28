@@ -135,6 +135,19 @@
   flex: 0 0 38%;
 }
 
+/* Tabs on the left, sound on the right: on one line also with the largest text. */
+.tabRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tabRow button {
+  padding-inline: 0.75rem;
+  white-space: nowrap;
+}
+
 .scroll {
   flex: 1;
   min-height: 0;

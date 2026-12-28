@@ -532,6 +532,28 @@
       "reduced": "Ridotti",
       "none": "Nessuno"
     },
+    "soundTitle": "Audio della partita",
+    "sound": "Audio",
+    "soundOption": {
+      "on": "Acceso",
+      "off": "Spento"
+    },
+    "volumeGeneral": "Volume generale",
+    "volumeEffects": "Effetti: arbitro, boati, occasioni",
+    "volumeAmbience": "Ambiente: pubblico, tamburi, fischi della curva",
+    "volumeDown": "Abbassa: {name}",
+    "volumeUp": "Alza: {name}",
+    "soundCheck": "Prova",
+    "soundCheckStop": "Ferma",
+    "soundCheckHint": "Ascolta tutti i suoni, uno dopo l’altro",
+    "soundStep": {
+      "crowd": "Il pubblico (ambiente)",
+      "referee": "L’arbitro: triplice fischio (effetti)",
+      "drum": "I tamburi di un coro (ambiente)",
+      "gasp": "Un palo (effetti)",
+      "whistles": "I fischi della curva (ambiente)",
+      "roar": "Il boato di un gol (effetti)"
+    },
     "interrupts": "Il Continua si ferma per",
     "autosaveLabel": "Salvataggio automatico",
     "controls": "Controlli"
@@ -1289,6 +1311,11 @@
     "inbox": {
       "label": "Apri inbox",
       "keyboard": "I",
+      "gamepad": "—"
+    },
+    "mute": {
+      "label": "Audio acceso o spento, durante la partita",
+      "keyboard": "M",
       "gamepad": "—"
     }
   },
@@ -10129,6 +10156,10 @@
     "support": "Indice di tifo prepartita: {home} - {away}",
     "energyLabel": "Energia della curva",
     "tensionLabel": "Tensione",
+    "sound": {
+      "on": "Audio acceso",
+      "off": "Audio spento"
+    },
     "tabs": "Cronaca, tabellino o statistiche",
     "tab": {
       "chronicle": "Cronaca",

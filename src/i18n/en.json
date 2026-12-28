@@ -532,6 +532,28 @@
       "reduced": "Reduced",
       "none": "None"
     },
+    "soundTitle": "Match sound",
+    "sound": "Sound",
+    "soundOption": {
+      "on": "On",
+      "off": "Off"
+    },
+    "volumeGeneral": "Overall volume",
+    "volumeEffects": "Effects: referee, roars, chances",
+    "volumeAmbience": "Ambience: crowd, drums, whistling from the stands",
+    "volumeDown": "Lower: {name}",
+    "volumeUp": "Raise: {name}",
+    "soundCheck": "Test",
+    "soundCheckStop": "Stop",
+    "soundCheckHint": "Hear every sound, one after the other",
+    "soundStep": {
+      "crowd": "The crowd (ambience)",
+      "referee": "The referee: full-time whistle (effects)",
+      "drum": "The drums of a chant (ambience)",
+      "gasp": "A shot against the post (effects)",
+      "whistles": "The curva whistling (ambience)",
+      "roar": "The roar of a goal (effects)"
+    },
     "interrupts": "Continue stops for",
     "autosaveLabel": "Autosave",
     "controls": "Controls"
@@ -1289,6 +1311,11 @@
     "inbox": {
       "label": "Open inbox",
       "keyboard": "I",
+      "gamepad": "—"
+    },
+    "mute": {
+      "label": "Sound on or off, during a match",
+      "keyboard": "M",
       "gamepad": "—"
     }
   },
@@ -10129,6 +10156,10 @@
     "support": "Pre-match support index: {home} - {away}",
     "energyLabel": "Curva energy",
     "tensionLabel": "Tension",
+    "sound": {
+      "on": "Sound on",
+      "off": "Sound off"
+    },
     "tabs": "Chronicle, match sheet or statistics",
     "tab": {
       "chronicle": "Chronicle",

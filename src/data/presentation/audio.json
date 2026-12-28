@@ -1,0 +1,116 @@
+{
+  "volumes": { "general": 60, "effects": 70, "ambience": 45 },
+  "volumeStep": 5,
+  "gains": { "crowd": 0.3, "referee": 0.24, "drum": 0.42, "gasp": 0.4, "whistles": 0.3, "roar": 0.62 },
+  "limiter": { "threshold": -9, "knee": 6, "ratio": 16, "attack": 0.002, "release": 0.2 },
+  "maxVoices": 8,
+  "duck": { "to": 0.35, "down": 0.03, "up": 0.5 },
+  "pan": 0.4,
+  "referee": {
+    "blows": {
+      "start": [0.55],
+      "foul": [0.28],
+      "offside": [0.28],
+      "penalty": [0.6],
+      "card": [0.4],
+      "halfTime": [0.24, 0.6],
+      "fullTime": [0.24, 0.24, 0.9]
+    },
+    "gap": 0.11,
+    "rest": 0.3,
+    "late": 0.6
+  },
+  "crowd": {
+    "presence": { "floor": 0.12, "exponent": 0.6 },
+    "tribunes": 0.14,
+    "level": [0.45, 1],
+    "danger": [0, 0.12, 0.3, 0.55],
+    "joy": [1, 0.35],
+    "moods": {
+      "usual": 1,
+      "joy": 1,
+      "grief": 0.22,
+      "gasp": 0.7,
+      "chant": 1.25,
+      "clap": 1.1,
+      "flags": 1.1,
+      "silence": 0.04,
+      "whistle": 0.8,
+      "protest": 0.9,
+      "pyro": 1.25,
+      "banner": 1.1,
+      "choreography": 1.25
+    },
+    "rise": 0.25,
+    "fall": 0.9,
+    "second": 0.97
+  },
+  "drum": { "accents": [1, 0.6, 0.8, 0.6], "choreographyBpm": 96, "ahead": 0.15 },
+  "fade": { "pause": 0.06, "leave": 0.25, "end": 3, "cut": 0.03 },
+  "timbre": {
+    "seed": 1910,
+    "rate": 24000,
+    "crowd": {
+      "seconds": 5,
+      "bands": [[310, 1.1, 1], [620, 1.4, 0.85], [1080, 1.6, 0.42], [2100, 1.8, 0.14]],
+      "flutter": 4,
+      "depth": 0.5,
+      "drive": 1.2
+    },
+    "roar": {
+      "seconds": 4,
+      "bands": [[480, 1, 1], [860, 1.3, 0.95], [1400, 1.5, 0.6], [2600, 1.6, 0.26]],
+      "flutter": 7,
+      "depth": 0.3,
+      "drive": 2.2
+    },
+    "whistles": {
+      "seconds": 4,
+      "bands": [[240, 2.5, 1], [430, 3, 0.7]],
+      "flutter": 5,
+      "depth": 0.4,
+      "drive": 1.4,
+      "count": 26,
+      "pitch": [1700, 3000],
+      "slide": 0.22,
+      "length": [0.4, 1.1],
+      "loud": 1.6,
+      "murmur": 0.35
+    },
+    "gasp": {
+      "seconds": 1.5,
+      "voices": 24,
+      "pitch": [105, 240],
+      "fall": 0.76,
+      "swell": 0.16,
+      "late": 0.06,
+      "fade": 1.6,
+      "bands": [[430, 4, 1], [790, 5, 0.65], [2400, 5, 0.06]]
+    },
+    "drum": { "seconds": 0.42, "pitch": [230, 88], "sweep": 0.03, "decay": 0.12, "push": 2.5, "stick": 0.3, "stickDecay": 0.01 },
+    "referee": {
+      "seconds": 1,
+      "pitch": [2870, 3090],
+      "second": 0.75,
+      "octave": 0.12,
+      "rattle": 38,
+      "depth": 0.55,
+      "wobble": 0.012,
+      "breath": 0.12,
+      "attack": 0.012,
+      "release": 0.05,
+      "bend": 0.05
+    }
+  },
+  "check": {
+    "crowd": [0.8, 0.5],
+    "steps": [
+      { "what": "crowd", "seconds": 2.5 },
+      { "what": "referee", "seconds": 1.6 },
+      { "what": "drum", "seconds": 3.2 },
+      { "what": "gasp", "seconds": 2 },
+      { "what": "whistles", "seconds": 2.6 },
+      { "what": "roar", "seconds": 4 }
+    ]
+  }
+}

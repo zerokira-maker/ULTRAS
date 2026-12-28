@@ -10,7 +10,11 @@ import {
   parsePrefs,
   PREFS_STORAGE_KEY,
   QUALITIES,
+  SOUND_STATES,
+  stepVolume,
+  VOLUME_PREFS,
 } from '@/ui/prefs';
+import { SOUND_NAMES } from '@/data/schemas/presentation';
 import { PLAY_SPEEDS, SIGNS } from '@/ui/screens/match/logic';
 import { formatCurrency, formatDate, formatMonth, formatSeason } from '@/ui/format';
 import { MAX_SEED, parseSeed } from '@/ui/seed';
@@ -33,6 +37,13 @@ describe('prefs', () => {
     store.getState().setPrefs({ language: 'en', textScale: 'large' });
     expect(JSON.parse(data.get(PREFS_STORAGE_KEY) ?? '{}')).toMatchObject({ language: 'en', textScale: 'large' });
     expect(createPrefsStore(storage).getState().language).toBe('en');
+  });
+
+  it('sound: on the first time, 60, 70 and 45; volumes stay between 0 and 100', () => {
+    const { sound, volumeGeneral, volumeEffects, volumeAmbience } = DEFAULT_PREFS;
+    expect([sound, volumeGeneral, volumeEffects, volumeAmbience]).toEqual(['on', 60, 70, 45]);
+    expect(parsePrefs('{"volumeGeneral":0,"volumeEffects":101,"volumeAmbience":"9","sound":"loud"}')).toEqual({ ...DEFAULT_PREFS, volumeGeneral: 0 });
+    expect([stepVolume(60, 1), stepVolume(98, 1), stepVolume(3, -1)]).toEqual([65, 100, 0]);
   });
 });
 
@@ -88,12 +99,15 @@ describe('ui i18n keys', () => {
       ...EFFECT_LEVELS.map((s) => `settings.effectsOption.${s}`),
       ...MOTIONS.map((s) => `settings.motionOption.${s}`),
       ...MATCH_VIEWS.map((s) => `settings.matchViewOption.${s}`),
-      ...['matchSpeed', 'quality', 'effects', 'motion', 'matchView'].map((s) => `settings.${s}`),
+      ...SOUND_STATES.flatMap((s) => [`settings.soundOption.${s}`, `liveMatch.sound.${s}`]),
+      ...SOUND_NAMES.map((s) => `settings.soundStep.${s}`),
+      ...VOLUME_PREFS.map((s) => `settings.${s}`),
+      ...['matchSpeed', 'quality', 'effects', 'motion', 'matchView', 'sound'].map((s) => `settings.${s}`),
       ...PLAY_SPEEDS.map((s) => `liveMatch.speedOption.${s}`),
       ...SIGNS.map((s) => `liveMatch.sign.${s}`),
       ...['info', 'news', 'decision'].map((k) => `inbox.kind.${k}`),
       ...['match', 'deadline'].map((k) => `agenda.${k}`),
-      ...['move', 'confirm', 'back', 'tabs', 'continue', 'inbox'].flatMap((r) =>
+      ...['move', 'confirm', 'back', 'tabs', 'continue', 'inbox', 'mute'].flatMap((r) =>
         ['label', 'keyboard', 'gamepad'].map((c) => `controls.${r}.${c}`),
       ),
     ];

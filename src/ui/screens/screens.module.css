@@ -82,6 +82,18 @@
   border-bottom: 1px solid var(--border);
 }
 
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepper output {
+  min-width: 2.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .actions {
   display: flex;
   gap: 0.5rem;

@@ -37,12 +37,13 @@ export interface LinePlayer {
   readonly duration: number;
   /** The line has run its length: the next one can start. */
   readonly over: boolean;
-  onCue: ((cue: Cue) => void) | null;
+  /** @param spot the shot is a penalty */
+  onCue: ((cue: Cue, spot: boolean) => void) | null;
   begin(line: ChronicleLine, next: ChronicleLine | null): void;
   tick(): void;
 }
 
-/** The chronicle without the pitch: each line appears at once and lasts as long as it would on the pitch. */
+/** The chronicle when there is no pitch to be had: each line appears at once and lasts as long as it would there. */
 export class TextPlayer implements LinePlayer {
   line: ChronicleLine | null = null;
   t = 0;
@@ -58,12 +59,15 @@ export class TextPlayer implements LinePlayer {
     this.duration = lineTicks(this.pacing, line.weight);
   }
   tick(): void {
-    if (this.line && this.t === 0) this.onCue?.({ kind: 'reveal', line: this.line });
+    if (this.line && this.t === 0) this.onCue?.({ kind: 'reveal', line: this.line }, false);
     this.t++;
   }
 }
 
-/** Reduced motion: one still picture per line, of the moment its text tells; the text comes with it. */
+/**
+ * One still picture per line, of the moment its text tells; the text comes with it. For who wants less motion, and for
+ * who follows the chronicle alone: nothing is drawn, but the scene is there and its sounds come with the line.
+ */
 export class StillPlayer implements LinePlayer {
   line: ChronicleLine | null = null;
   t = 0;
@@ -98,12 +102,14 @@ export class StillPlayer implements LinePlayer {
 /**
  * Plays `seconds` of the match, one fixed step at a time, going on to the next line when one is over.
  * Returns the seconds left: less than a step, or all that could not be played because there are no more lines.
+ * @param ticked told after every step
  */
 export function play(
   player: LinePlayer,
   seconds: number,
   rate: (line: ChronicleLine) => number,
   next: () => readonly [ChronicleLine, ChronicleLine | null] | null,
+  ticked?: () => void,
 ): number {
   let left = seconds;
   for (;;) {
@@ -116,6 +122,7 @@ export function play(
     if (left < step) return left;
     left -= step;
     player.tick();
+    ticked?.();
   }
 }
 

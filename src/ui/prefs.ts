@@ -1,8 +1,9 @@
 /**
- * UI-only preferences (not part of the save): language, text size, and how the match is shown
- * (starting speed, quality, effects, animations, pitch or text). Persisted in localStorage.
+ * UI-only preferences (not part of the save): language, text size, how the match is shown
+ * (starting speed, quality, effects, animations, pitch or text) and heard. Persisted in localStorage.
  */
 import { createStore, useStore } from 'zustand';
+import { PRESENTATION } from '@/data/presentation';
 import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from '@/i18n';
 
 export const TEXT_SCALES = ['normal', 'large', 'xlarge'] as const;
@@ -22,6 +23,8 @@ export type Motion = (typeof MOTIONS)[number];
 /** The match on the pitch with its chronicle, or the chronicle alone. */
 export const MATCH_VIEWS = ['pitch', 'text'] as const;
 export type MatchView = (typeof MATCH_VIEWS)[number];
+export const SOUND_STATES = ['on', 'off'] as const;
+export type SoundState = (typeof SOUND_STATES)[number];
 
 /** Root font size multiplier per scale (base 16px: 14px minimum text stays above the 720p floor). */
 export const TEXT_SCALE_FACTOR: Record<TextScale, number> = { normal: 1, large: 1.15, xlarge: 1.3 };
@@ -39,7 +42,8 @@ export function rootFontSize(width: number, height: number, textScale: TextScale
   return (Math.floor(BASE_SCREEN.fontSize * scale * 2) / 2) * TEXT_SCALE_FACTOR[textScale];
 }
 
-export interface Prefs {
+/** Preferences picked among a few options. */
+export interface ChoicePrefs {
   language: Language;
   textScale: TextScale;
   matchSpeed: MatchSpeed;
@@ -47,7 +51,16 @@ export interface Prefs {
   effects: EffectLevel;
   motion: Motion;
   matchView: MatchView;
+  sound: SoundState;
 }
+
+/** Volumes, 0-100. */
+export const VOLUME_PREFS = ['volumeGeneral', 'volumeEffects', 'volumeAmbience'] as const;
+export type VolumePref = (typeof VOLUME_PREFS)[number];
+
+export interface Prefs extends ChoicePrefs, Record<VolumePref, number> {}
+
+const { volumes: firstVolumes, volumeStep } = PRESENTATION.audio;
 
 export const DEFAULT_PREFS: Prefs = {
   language: DEFAULT_LANGUAGE,
@@ -57,7 +70,15 @@ export const DEFAULT_PREFS: Prefs = {
   effects: 'full',
   motion: 'system',
   matchView: 'pitch',
+  sound: 'on',
+  volumeGeneral: firstVolumes.general,
+  volumeEffects: firstVolumes.effects,
+  volumeAmbience: firstVolumes.ambience,
 };
+
+/** A volume one press up or down, within its limits. */
+export const stepVolume = (volume: number, direction: 1 | -1): number =>
+  Math.max(0, Math.min(100, volume + direction * volumeStep));
 
 /** Whether the animations are to be reduced, given what the system asks for. */
 export const isMotionReduced = (motion: Motion, system: boolean): boolean => (motion === 'system' ? system : motion === 'reduced');
@@ -69,6 +90,9 @@ type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
 function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
   return allowed.includes(value as T) ? (value as T) : fallback;
 }
+
+const volumeOf = (value: unknown, fallback: number): number =>
+  typeof value === 'number' && value >= 0 && value <= 100 ? Math.round(value) : fallback;
 
 export function parsePrefs(raw: string | null): Prefs {
   let data: Record<string, unknown> = {};
@@ -86,6 +110,10 @@ export function parsePrefs(raw: string | null): Prefs {
     effects: pick(data.effects, EFFECT_LEVELS, DEFAULT_PREFS.effects),
     motion: pick(data.motion, MOTIONS, DEFAULT_PREFS.motion),
     matchView: pick(data.matchView, MATCH_VIEWS, DEFAULT_PREFS.matchView),
+    sound: pick(data.sound, SOUND_STATES, DEFAULT_PREFS.sound),
+    volumeGeneral: volumeOf(data.volumeGeneral, DEFAULT_PREFS.volumeGeneral),
+    volumeEffects: volumeOf(data.volumeEffects, DEFAULT_PREFS.volumeEffects),
+    volumeAmbience: volumeOf(data.volumeAmbience, DEFAULT_PREFS.volumeAmbience),
   };
 }
 

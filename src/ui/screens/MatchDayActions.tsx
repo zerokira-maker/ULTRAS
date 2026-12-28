@@ -1,4 +1,7 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { speaker } from '@/render/audio/speaker';
+import { prefsStore } from '../prefs';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { FocusButton } from '../components/FocusButton';
 import { uiStore } from '../uiStore';
@@ -13,6 +16,10 @@ export function MatchDayActions({ matchId }: { matchId: string }) {
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
   const live = useGameStore((s) => s.snapshot?.liveMatchId === matchId);
+  // There is a match to follow: its sounds are made now, while nothing moves, and not at the first whistle.
+  useEffect(() => {
+    if (prefsStore.getState().sound === 'on') speaker.prepare();
+  }, []);
 
   const run = (action: typeof startPlay) =>
     void action(actions, matchId).then((err) => {

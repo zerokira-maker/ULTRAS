@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18next, { LANGUAGES } from '@/i18n';
 import type { AutosaveFrequency } from '@/data/schemas/balance';
+import type { SoundName } from '@/data/schemas/presentation';
+import { speaker } from '@/render/audio/speaker';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import {
   EFFECT_LEVELS,
@@ -8,32 +11,103 @@ import {
   MATCH_VIEWS,
   MOTIONS,
   QUALITIES,
+  SOUND_STATES,
   TEXT_SCALES,
+  VOLUME_PREFS,
   prefsStore,
+  stepVolume,
   usePrefs,
-  type Prefs,
+  type ChoicePrefs,
+  type VolumePref,
 } from '../prefs';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
+import { useSpeakerPrefs } from './match/useMatchSound';
 import styles from './screens.module.css';
 
 const AUTOSAVE_OPTIONS: AutosaveFrequency[] = ['off', 'weekly', 'monthly'];
-const CONTROL_ROWS = ['move', 'confirm', 'back', 'tabs', 'continue', 'inbox'] as const;
+const CONTROL_ROWS = ['move', 'confirm', 'back', 'tabs', 'continue', 'inbox', 'mute'] as const;
 
 /** One preference of the interface: its name and the choices. */
-function PrefRow<K extends keyof Prefs>({ name, options }: { name: K; options: readonly Prefs[K][] }) {
+function PrefRow<K extends keyof ChoicePrefs>({ name, options }: { name: K; options: readonly ChoicePrefs[K][] }) {
   const { t } = useTranslation();
   const value = usePrefs((s) => s[name]);
   const label = t(`settings.${name as string}`);
   return (
     <div className={styles.row}>
       <span>{label}</span>
-      <OptionGroup<Prefs[K]>
+      <OptionGroup<ChoicePrefs[K]>
         label={label}
         value={value}
         onChange={(v) => prefsStore.getState().setPrefs({ [name]: v })}
         options={options.map((o) => ({ value: o, label: t(`settings.${name as string}Option.${o as string}`) }))}
       />
+    </div>
+  );
+}
+
+/** One volume: down, how loud it is, up. */
+function VolumeRow({ name }: { name: VolumePref }) {
+  const { t } = useTranslation();
+  const value = usePrefs((s) => s[name]);
+  const label = t(`settings.${name}`);
+  const step = (direction: 1 | -1) => prefsStore.getState().setPrefs({ [name]: stepVolume(value, direction) });
+  return (
+    <div className={styles.row}>
+      <span>{label}</span>
+      <div className={styles.stepper} role="group" aria-label={label}>
+        {/* At the end of the scale the button stays there: the focus of a controller is on it. */}
+        <FocusButton aria-label={t('settings.volumeDown', { name: label })} onPress={() => step(-1)}>
+          −
+        </FocusButton>
+        <output aria-live="polite">{value}</output>
+        <FocusButton aria-label={t('settings.volumeUp', { name: label })} onPress={() => step(1)}>
+          +
+        </FocusButton>
+      </div>
+    </div>
+  );
+}
+
+/** Sound of the match: on or off, volumes, and a check that says what is being played. */
+function SoundPanel() {
+  const { t } = useTranslation();
+  const on = usePrefs((s) => s.sound) === 'on';
+  const [playing, setPlaying] = useState(false);
+  const [step, setStep] = useState<SoundName | null>(null);
+  const stop = useRef<(() => void) | null>(null);
+  useSpeakerPrefs();
+
+  const end = () => {
+    stop.current?.();
+    stop.current = null;
+    setPlaying(false);
+    setStep(null);
+  };
+  const start = () => {
+    setPlaying(true);
+    stop.current = speaker.check((what) => (what ? setStep(what) : end()));
+  };
+  useEffect(() => () => stop.current?.(), []);
+  useEffect(() => {
+    if (!on && stop.current) end();
+  }, [on]);
+
+  return (
+    <div className={styles.panel}>
+      <h2>{t('settings.soundTitle')}</h2>
+      <PrefRow name="sound" options={SOUND_STATES} />
+      {VOLUME_PREFS.map((name) => (
+        <VolumeRow key={name} name={name} />
+      ))}
+      <div className={styles.row}>
+        <span role="status" data-testid="sound-check">
+          {step ? t(`settings.soundStep.${step}`) : t('settings.soundCheckHint')}
+        </span>
+        <FocusButton disabled={!on} onPress={playing ? end : start}>
+          {t(playing ? 'settings.soundCheckStop' : 'settings.soundCheck')}
+        </FocusButton>
+      </div>
     </div>
   );
 }
@@ -83,6 +157,8 @@ export function SettingsScreen() {
         <PrefRow name="quality" options={QUALITIES} />
         <PrefRow name="effects" options={EFFECT_LEVELS} />
       </div>
+
+      <SoundPanel />
 
       {settings && (
         <div className={styles.panel}>

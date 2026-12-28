@@ -21,6 +21,15 @@
     "choreography": 10,
     "chant": 8
   },
+  "whistled": [
+    "card.red.own.v3",
+    "card.red.rival.v3",
+    "penaltyAwarded.rival.v1",
+    "penaltyAwarded.rival.v4",
+    "curva.steward.v8",
+    "curva.tension.v11",
+    "fullTime.loss.v4"
+  ],
   "flags": { "usual": 2, "display": 14 },
   "choreographies": {
     "mosaic": "cards",
