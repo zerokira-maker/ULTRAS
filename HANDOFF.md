@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-28. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocco A chiuso). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A e B chiusi). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -379,7 +379,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
 
-Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocco A **chiuso** (sotto, «Blocco A: fatto»). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Si riparte dal blocco B.
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A e B **chiusi** (sotto, «Blocco A: fatto» e «Blocco B: fatto»). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Si riparte dal blocco C: il materiale pronto è in `prove.local/bozza-c` e `prove.local/bozza-d` (`prepara.sh` costruisce le copie `m10-c` e `m10-d`).
 
 #### Perché
 Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
@@ -499,6 +499,27 @@ Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol n
 
 **Strumenti nuovi** (`prove.local/strumenti/`): `carriera.measure.ts` (`CLUB`, `SEED`, `SEASONS`, `LEAD=<ruolo>`, `TAG`, `SRC`; si ferma da sola dopo 50 secondi) e `riassunto-carriera.cjs`. Per le sei carriere: `carriere.sh <TAG>` (due alla volta, 3–4 minuti) e `riassunto-carriere.cjs <TAG…>`; per gli incarichi `cariche.sh <TAG>` e `riassunto-cariche.cjs <TAG…>`; per il ritmo `passo.sh` e `riassunto-passo.cjs`. La copia del gioco di partenza è `prove.local/prima-m10/src`.
 
+#### Blocco B: fatto (2026-12-28)
+**Nel gioco** (formato **19**, l’unico cambio della fase; contiene già i campi di mozione e storie)
+- **Sistema** (`src/sim/goals/`): gira dopo `career` e prima di `events`. `measures.ts` legge i numeri del mondo, `system.ts` segue e chiude, `personal.ts` propone, `groupGoals.ts` e `approval.ts` tengono quelli del gruppo, `views.ts` serve l’interfaccia. Numeri in `balance/goals.json`, catalogo in `data/goals/*.json` (schema `schemas/goals.ts`).
+- **Personali:** 26 più i 4 primi passi. Tre proposti (a luglio, a gennaio e quando uno si chiude), due seguiti. La scadenza non si sposta: chi resta fuori (DASPO, infortunio) per 30 giorni o più prima della scadenza chiude l’obiettivo senza conseguenze. Se cambia la situazione di partenza (partner, lavoro, incarico) l’obiettivo si annulla.
+- **Primi passi:** tre partite in curva, quattro serate in sede, un rapporto a 15, la tessera. Seguono le regole vere, senza schermate di spiegazione.
+- **Del gruppo:** 14, due a stagione. Dal livello 5 li sceglie il giocatore, al 4 li vota, sotto li riceve. A giugno pesano sul consenso del capo, NPC compreso (+5 se riuscito, −3 se mancato).
+- **Interfaccia:** pannello in Home, dettaglio in Carriera e in Gruppo. Rinunciare chiede conferma. Dopo ogni azione il fuoco resta nel pannello.
+- **Salvataggi:** una partita del formato 18 dà il messaggio di sempre. I 18 file `m8-*` sono convertiti; gli originali sono in `prove.local/formato-vecchio/v18`.
+- Test: `tests/goals.test.ts` (84: ogni obiettivo proposto, raggiunto e fallito), `e2e/goals.spec.ts`.
+
+**Misure** (6 carriere da 10 stagioni): obiettivi personali raggiunti **52%**, del gruppo **61%** (traguardo 50–75%). La prima versione dava 43% e 25%: ho abbassato i traguardi dei singoli obiettivi in due giri.
+
+**Scelte da confermare**
+- Un obiettivo mancato del gruppo toglie 3 punti al consenso del capo, uno riuscito ne dà 5.
+- `three-shows` (tre coreografie riuscite) si propone solo al responsabile delle coreografie, perché l’addetto non le decide.
+- Il giocatore simulato non cura i rapporti a mano: «più amici» gli riesce l’8% delle volte. Con una persona dovrebbe andare meglio; da guardare in M9c.
+- «Società» (`club-door`, `group-club`) non è mai riuscito nelle prove: il rapporto con il club scende da solo in quasi tutte le carriere. Resta, perché dipende dalle scelte.
+
+**Controlli:** 1.296 test veloci, 202 lenti, 94 del browser, 36 salvataggi (18 aperti e giocati, 18 vecchi rifiutati). File principale 2.133 KB su 4.096.
+**Non verificato:** controller vero (provate le frecce e Invio).
+
 ---
 
 ## 1. Stato del progetto
@@ -548,7 +569,7 @@ npx playwright test  # 89 test, ~6 min (senza suono: --mute-audio)
 - `src/data/balance/*.json` **tutti** i numeri di bilanciamento; `src/data/schemas/*` schemi zod; `src/data/events|tasks|content|world|names`.
 - `src/i18n/it.json`, `en.json` (stesse chiavi, ~4900) + `glossary.md` (lessico IT→EN: *telo* = cloth/sheet, *striscione* = banner, *pezza* = historic banner; i nomi delle testate inventate restano in italiano anche in EN).
 - `src/ui/screens/*` schermate; `src/ui/store/gameStore.ts` (Zustand, parla col worker); `src/worker/simService.ts` (engine + `SaveStore`).
-- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v18, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
+- `src/save/*` salvataggi (Dexie, DB `ultras`; slot `autosave` unico + slot manuali; formato v19, **senza migrazioni** dal blocco 4 di M8: una partita vecchia è rifiutata con un messaggio, vedi 0.13).
 - `tests/*` Vitest, `e2e/*` Playwright.
 
 **Regole non negoziabili (CLAUDE.md sez. 0):**
