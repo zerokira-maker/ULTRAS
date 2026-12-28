@@ -120,6 +120,18 @@
     "singleCandidateBar": 0.55,
     "majority": 0.5
   },
+  "motion": {
+    "minLevel": 4,
+    "weekAfterDays": 3,
+    "voteAfterDays": 7,
+    "incumbent": 0.12,
+    "chances": { "medium": 0.46, "high": 0.54 },
+    "sure": 0.7,
+    "shown": 5,
+    "called": { "relation": -15 },
+    "won": { "respect": 4, "morale": 12, "relationLeader": -25, "relationAgainst": -3 },
+    "lost": { "respect": -10, "morale": -12, "relationLeader": -20, "relationAgainst": -4 }
+  },
   "proposals": {
     "chancePerMonth": 0.3,
     "scoreMargin": 5,

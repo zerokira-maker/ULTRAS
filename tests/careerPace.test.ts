@@ -89,22 +89,22 @@ describe('respect of the NPCs grows with the years', () => {
 });
 
 describe('the draw prefers the events seen less', () => {
-  const twoEvents = (perTime: number, maxTimes: number): GameData => {
+  const twoEvents = (perTime: number, maxTimes: number, recentFactor = 1): GameData => {
     const data = dataWithContent([
       { id: 'known', repeatable: true, cooldownDays: 0, choices: [] },
       { id: 'fresh', repeatable: true, cooldownDays: 0, choices: [] },
     ]);
     data.balance.events.pace.morningChance = 1;
-    data.balance.events.novelty = { perTime, maxTimes };
+    data.balance.events.novelty = { perTime, maxTimes, recentDays: 300, recentFactor };
     return data;
   };
   /** How often `known`, already seen 9 times, comes out against `fresh` in 400 mornings. */
-  const share = (perTime: number, maxTimes = 20): number => {
-    const ctx = testContext(twoEvents(perTime, maxTimes));
+  const share = (perTime: number, maxTimes = 20, recentFactor = 1, lastFired = '2020-01-01'): number => {
+    const ctx = testContext(twoEvents(perTime, maxTimes, recentFactor));
     let known = 0;
     for (let i = 0; i < 400; i++) {
       ctx.world.events.randomToday.day = '';
-      ctx.world.events.history = { known: { count: 9, lastFired: '2020-01-01' } };
+      ctx.world.events.history = { known: { count: 9, lastFired } };
       runEventPass(ctx, 'morning');
       if (ctx.world.events.history.known!.count > 9) known += 1;
     }
@@ -120,6 +120,13 @@ describe('the draw prefers the events seen less', () => {
   it('beyond the limit it does not get any rarer', () => {
     expect(share(1, 1)).toBeGreaterThan(0.25);
     expect(share(1, 1)).toBeLessThan(0.42);
+  });
+
+  it('one of the last months waits for its turn, one of long ago does not', () => {
+    const lately = testContext(twoEvents(0, 0)).world.date;
+    expect(share(0, 0, 0.2, lately)).toBeLessThan(0.3);
+    expect(share(0, 0, 0.2, lately)).toBeGreaterThan(0.05);
+    expect(share(0, 0, 0.2, '2020-01-01')).toBeGreaterThan(0.4);
   });
 });
 

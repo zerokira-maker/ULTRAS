@@ -1,0 +1,129 @@
+{
+  "events": [
+    {
+      "id": "motion-week",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        }
+      ],
+      "actors": {
+        "boss": {
+          "pick": "leader"
+        },
+        "waverer": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "waverer",
+      "choices": [
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "motionPush",
+                  "delta": 0.04
+                },
+                {
+                  "type": "relation",
+                  "actor": "waverer",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.motion-week.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "waverer",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.motion-week.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "leadership"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "motionPush",
+                  "delta": 0.07
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.motion-week.outcome.openOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "motionPush",
+                  "delta": -0.05
+                },
+                {
+                  "type": "message",
+                  "key": "event.motion-week.outcome.openBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.motion-week.outcome.quiet"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    }
+  ]
+}

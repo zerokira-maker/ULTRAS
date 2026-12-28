@@ -42,6 +42,7 @@ const ALLOWED: Record<string, string[]> = {
   'an appointment that is not a match': [
     'event.fa-old-guard-dinner.body',
     'event.gr-leaked-meeting.body',
+    'event.ld-park',
     'event.msg-group-photo.body',
     'event.msg-newsletter-club.body',
     'event.msg-old-member-funeral.body',

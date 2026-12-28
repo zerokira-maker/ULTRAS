@@ -168,11 +168,15 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       return;
     case 'chain':
       if (e.delayDays && e.delayDays > 0)
-        scheduleEffects(ctx, e.delayDays, [{ type: 'chain', eventId: e.eventId }], scope);
-      else if (depth < MAX_CHAIN_DEPTH) fireChainedEvent(ctx, e.eventId, scope, depth + 1);
+        scheduleEffects(ctx, e.delayDays, [{ type: 'chain', eventId: e.eventId, ...(e.otherwise && { otherwise: e.otherwise }) }], scope);
+      else if (depth < MAX_CHAIN_DEPTH && !fireChainedEvent(ctx, e.eventId, scope, depth + 1) && e.otherwise)
+        applyEffects(ctx, e.otherwise, scope, depth + 1);
       return;
     case 'delay':
       scheduleEffects(ctx, e.days, e.effects, scope);
+      return;
+    case 'motionPush':
+      if (p.career.motion) p.career.motion.push += e.delta;
       return;
     case 'split': {
       const founderId = scope.actors[e.actor];

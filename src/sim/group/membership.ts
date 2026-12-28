@@ -111,6 +111,7 @@ function referencedIds(world: World): Set<string> {
   if (p) {
     for (const t of p.career.tasks) if (t.assignedBy) out.add(t.assignedBy);
     for (const pr of p.career.proposals) if (pr.proposedBy) out.add(pr.proposedBy);
+    if (p.career.motion) out.add(p.career.motion.leaderId);
   }
   for (const d of world.events.pending) for (const id of Object.values(d.scope.actors)) out.add(id);
   for (const s of world.events.scheduled) for (const id of Object.values(s.scope.actors)) out.add(id);

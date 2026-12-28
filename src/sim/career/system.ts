@@ -1,7 +1,7 @@
 /**
  * Career system (sez. 9). Runs after football/members/group/curva/ideology/economy
  * and before events (systemOrder.ts).
- *   onDayStart   random task assignment
+ *   onDayStart   vote of no confidence he has called; random task assignment
  *   onDayEnd     followed-club match (attendance, lastMatch), due tasks
  *   onWeekEnd    role applications (votes for levels 3-5), weekly duty practice, partner
  *   onMonthEnd   salary and living costs, job standing, availability; partner; misconduct decay,
@@ -15,9 +15,10 @@ import { practice } from '@/sim/members/growth';
 import { getProtagonist } from '@/sim/members/people';
 import { processFollowedMatch } from './attendance';
 import { processMonthlyJob } from './job';
+import { advanceMotion } from './motion';
 import { evaluateApplications, grantProtagonistRole } from './promotion';
 import { memberLevel, primaryRole, roleDef } from './roles';
-import { maybeAssignTask, resolveDueTasks } from './tasks';
+import { cancelTasksOfLeader, maybeAssignTask, resolveDueTasks } from './tasks';
 import { decayMisconduct, reviewProtagonist } from './discipline';
 import { considerProposals, expireProposals } from './proposals';
 import { listenForTrouble, monthForTwo, weekForTwo } from './partner';
@@ -56,6 +57,8 @@ export const careerSystem: SimSystem = {
     listenForTrouble(ctx);
   },
   onDayStart(ctx) {
+    advanceMotion(ctx);
+    cancelTasksOfLeader(ctx);
     maybeAssignTask(ctx);
   },
   onDayEnd(ctx) {

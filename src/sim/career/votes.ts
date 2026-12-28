@@ -51,6 +51,8 @@ export interface VoteRequest {
   body?: VoteBody;
   /** The protagonist's ballot when he is a voter (candidate id or null = no/abstain). Omitted = abstains. */
   protagonistChoice?: string | null;
+  /** candidateId -> added to what every voter thinks of him (motion.ts). */
+  bias?: Record<string, number>;
 }
 
 export interface VoteResult {
@@ -160,7 +162,7 @@ export function runVote(ctx: SimContext, req: VoteRequest): VoteResult {
       let best: string | null = null;
       let bestU = -Infinity;
       for (const c of candidates) {
-        const u = voterUtility(world, data, voter.id, c, req.roleId) + rng.range(-cfg.noise, cfg.noise);
+        const u = voterUtility(world, data, voter.id, c, req.roleId) + (req.bias?.[c] ?? 0) + rng.range(-cfg.noise, cfg.noise);
         if (u > bestU) {
           bestU = u;
           best = c;

@@ -237,16 +237,29 @@ function closeTask(ctx: SimContext, task: ActiveTask, outcome: TaskOutcome): voi
   ctx.bus.emit('career:taskClosed', { taskId: task.taskId, outcome });
 }
 
+/** Called off: what it cost comes back, and nobody pays for it. */
+function withdrawTask({ world, data }: SimContext, task: ActiveTask): void {
+  const p = getProtagonist(world);
+  const cost = taskDef(data, task.taskId)?.approaches.find((a) => a.id === task.approachId)?.cost ?? 0;
+  movePurse(world, data, 'tasks', cost);
+  p.career.tasks = p.career.tasks.filter((t) => t.id !== task.id);
+  world.agenda = world.agenda.filter((e) => e.id !== task.agendaId);
+}
+
+/** He leads the group now: nobody gives him tasks, the ones he still had are off (career onDayStart). */
+export function cancelTasksOfLeader(ctx: SimContext): void {
+  const p = getProtagonist(ctx.world);
+  const group = p.groupId ? ctx.world.groups[p.groupId] : undefined;
+  if (group && groupLeaderId(group) === p.id) for (const task of p.career.tasks) withdrawTask(ctx, task);
+}
+
 /** The sector is closed on `date`: what had to be done in the stand that day is off, nobody pays for it. */
 export function cancelStandTasks(ctx: SimContext, date: string): void {
   const { world, data } = ctx;
   const p = getProtagonist(world);
   for (const task of p.career.tasks) {
     const def = taskDef(data, task.taskId);
-    if (task.dueOn !== date || def?.dueBeforeMatch !== 0) continue;
-    movePurse(world, data, 'tasks', def.approaches.find((a) => a.id === task.approachId)?.cost ?? 0);
-    p.career.tasks = p.career.tasks.filter((t) => t.id !== task.id);
-    world.agenda = world.agenda.filter((e) => e.id !== task.agendaId);
+    if (task.dueOn === date && def?.dueBeforeMatch === 0) withdrawTask(ctx, task);
   }
 }
 

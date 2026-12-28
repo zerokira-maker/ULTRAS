@@ -112,6 +112,8 @@ export type Condition =
   | { type: 'stat'; key: ConditionStatKey; min?: number; max?: number }
   /** Relation protagonist <-> actor (-100..100). */
   | { type: 'relation'; actor: string; min?: number; max?: number }
+  /** M10: the actor is (true) / is not (false) in the group of the protagonist today: a story is about the same people to its end. */
+  | { type: 'inGroup'; actor: string; value: boolean }
   /** Followed club plays today (home: only home/away matches; evening: only those that kick off in the evening, or do not). */
   | { type: 'matchday'; value: boolean; home?: boolean; evening?: boolean }
   /**
@@ -124,6 +126,8 @@ export type Condition =
    * optionally within N days (0 = today). Negate with `not` for "no match coming".
    */
   | { type: 'hasNextMatch'; withinDays?: number; home?: boolean }
+  /** M10: a vote of no confidence he has called is still to be held (sim/career/motion.ts). */
+  | { type: 'motion'; value: boolean }
   /** set: present (true) / absent (false); min/max on the numeric value. */
   | { type: 'flag'; key: string; set?: boolean; min?: number; max?: number }
   | { type: 'ideology'; axes?: IdeologyAxis[]; minIntensity?: number; maxIntensity?: number }
@@ -328,6 +332,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('stat'), key: conditionStatKeySchema, ...range }),
     z.object({ type: z.literal('relation'), actor: actorNameSchema, ...range }),
+    z.object({ type: z.literal('inGroup'), actor: actorNameSchema, value: z.boolean() }),
     z.object({ type: z.literal('matchday'), value: z.boolean(), home: z.boolean().optional(), evening: z.boolean().optional() }),
     z.object({
       type: z.literal('recentResult'),
@@ -336,6 +341,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       attended: z.boolean().optional(),
     }),
     z.object({ type: z.literal('hasNextMatch'), withinDays: z.number().int().min(0).optional(), home: z.boolean().optional() }),
+    z.object({ type: z.literal('motion'), value: z.boolean() }),
     z.object({ type: z.literal('flag'), key: flagKeySchema, set: z.boolean().optional(), ...range }),
     z.object({
       type: z.literal('ideology'),
@@ -483,8 +489,11 @@ export type Effect =
   | { type: 'news'; key: string; scope?: 'local' | 'national'; important?: boolean; toInbox?: boolean }
   /** Inbox message (key.title / key.body). */
   | { type: 'message'; key: string; kind?: 'info' | 'news'; important?: boolean }
-  /** Fires another event now (delayDays 0/omitted) or later. Actors are inherited by name. */
-  | { type: 'chain'; eventId: string; delayDays?: number }
+  /**
+   * Fires another event now (delayDays 0/omitted) or later. Actors are inherited by name.
+   * otherwise (M10): what runs when that event cannot fire on its day, so that a story always has an end.
+   */
+  | { type: 'chain'; eventId: string; delayDays?: number; otherwise?: Effect[] }
   /** Runs `effects` after `days` days (stored in the world, survives saves). */
   | { type: 'delay'; days: number; effects: Effect[] }
   /**
@@ -532,6 +541,8 @@ export type Effect =
   | { type: 'rivalry'; kind: RivalryEventKind; opponent?: 'match' | 'rival' | 'friend'; scale?: number }
   /** M7: the protagonist's answer to the pending motion on a tie (sim/rivals/diplomacy.ts). */
   | { type: 'tieVote'; vote: 'yes' | 'no' | 'abstain' }
+  /** M10: in the days before the vote of no confidence he has called: added to what every voter thinks of him (sim/career/motion.ts). */
+  | { type: 'motionPush'; delta: number }
   /**
    * M7: relation between two groups of our curva. between: 'us' = ours and {otherGroup} (default),
    * 'pair' = {otherGroup} and {thirdGroup}. bond: lasting part (balance curva.bond).
@@ -657,7 +668,12 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       kind: z.enum(['info', 'news']).optional(),
       important: z.boolean().optional(),
     }),
-    z.object({ type: z.literal('chain'), eventId: idSchema, delayDays: z.number().int().min(0).optional() }),
+    z.object({
+      type: z.literal('chain'),
+      eventId: idSchema,
+      delayDays: z.number().int().min(0).optional(),
+      otherwise: z.array(effectSchema).min(1).optional(),
+    }),
     z.object({
       type: z.literal('delay'),
       days: z.number().int().min(1),
@@ -714,6 +730,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       scale: z.number().min(0).max(3).optional(),
     }),
     z.object({ type: z.literal('tieVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
+    z.object({ type: z.literal('motionPush'), delta: z.number().min(-1).max(1) }),
     z.object({
       type: z.literal('curvaRelation'),
       between: z.enum(['us', 'pair']).optional(),
@@ -790,6 +807,8 @@ export const actorSelectorSchema = z.object({
   maxRelation: z.number().optional(),
   minLevel: z.number().int().optional(),
   maxLevel: z.number().int().optional(),
+  /** Years in the group, for who remembers how it was. */
+  minYears: z.number().int().min(1).optional(),
 });
 export type ActorSelector = z.infer<typeof actorSelectorSchema>;
 

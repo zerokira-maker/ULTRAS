@@ -67,6 +67,8 @@ export function statValue(world: World, data: GameData, key: ConditionStatKey): 
       return p.attendance.career;
     case 'groupRespect':
       return affiliatedGroup(world)?.stats.respect ?? 0;
+    case 'legalFund':
+      return affiliatedGroup(world)?.legalFund ?? 0;
     case 'groupCohesion':
       return affiliatedGroup(world)?.stats.cohesion ?? 0;
     case 'tasksCompleted':
@@ -161,6 +163,7 @@ function matchesFilters(ctx: SimContext, p: Protagonist, id: string, sel: ActorS
   const level = memberLevel(ctx.data, m);
   if (sel.minLevel !== undefined && level < sel.minLevel) return false;
   if (sel.maxLevel !== undefined && level > sel.maxLevel) return false;
+  if (sel.minYears !== undefined && m.yearsInGroup < sel.minYears) return false;
   if (sel.roles && !sel.roles.some((r) => holdsOrImplies(ctx.data, m, r))) return false;
   return true;
 }

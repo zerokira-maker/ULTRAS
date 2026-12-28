@@ -140,7 +140,7 @@ export function revokeRole(ctx: SimContext, memberId: string, roleId: string): b
       const back = assignRole(world, data, p.id, ROLE.cardHolder, p.groupId);
       for (const r of back.added) p.career.roleHistory.push({ roleId: r, from: world.date, to: null });
     }
-  }
+  } else if (m.roles.length === 0 && m.groupId !== null) assignRole(world, data, m.id, ROLE.cardHolder, m.groupId);
   ctx.bus.emit('career:roleLost', { memberId, roleId });
   return true;
 }

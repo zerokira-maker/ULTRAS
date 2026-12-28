@@ -1,0 +1,2504 @@
+{
+  "events": [
+    {
+      "id": "st-heir-ask",
+      "phase": "morning",
+      "weight": 12,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 300
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "minRelation": -10
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "youth",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "take",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": 10
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -4
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-ask.outcome.take"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-slip",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "errand",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-ask.outcome.errand"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-slip",
+              "delayDays": 55,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -8,
+              "target": "youth"
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-ask.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "st-heir-slip",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "inGroup",
+          "actor": "youth",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember"
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "youth",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "cover",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": 12
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-slip.outcome.cover"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-alone",
+              "delayDays": 45,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "explain",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 8
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "leadership",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-heir-slip.outcome.explainOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": -5
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -5,
+                  "target": "youth"
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-heir-slip.outcome.explainBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-alone",
+              "delayDays": 45,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -14
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -12,
+              "target": "youth"
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-slip.outcome.close"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "close"
+    },
+    {
+      "id": "st-heir-alone",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "inGroup",
+          "actor": "youth",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember"
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "youth",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "praise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 4,
+              "target": "youth"
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-alone.outcome.praise"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-seat",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -4
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "discipline",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-alone.outcome.rules"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-seat",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "meeting",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "leadership"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "youth",
+                  "delta": 10
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 6,
+                  "target": "youth"
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-heir-alone.outcome.meetingOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -6,
+                  "target": "youth"
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-heir-alone.outcome.meetingBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-heir-seat",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-heir-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "rules"
+    },
+    {
+      "id": "st-heir-seat",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "inGroup",
+          "actor": "youth",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember"
+        },
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "youth",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "back",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": 10
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 10,
+              "target": "youth"
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-heir-seat.outcome.backOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -8
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-heir-seat.outcome.backBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vote",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 5,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 8,
+                      "target": "youth"
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "youth",
+                      "delta": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-heir-seat.outcome.voteYes"
+                    }
+                  ]
+                },
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "youth",
+                      "delta": -6
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -8,
+                      "target": "youth"
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-heir-seat.outcome.voteNo"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-heir-seat.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "st-cloth-call",
+      "phase": "morning",
+      "weight": 10,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 600
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember",
+          "minYears": 8
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-call.outcome.accept"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-cloth-claim",
+              "delayDays": 24,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-cloth-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-call.outcome.ask"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-cloth-claim",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-cloth-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -7
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-call.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "st-cloth-claim",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "give",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -5
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-claim.outcome.give"
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "groupRespect",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-claim.outcome.keep"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-cloth-place",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-cloth-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "share",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "groupRespect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-cloth-claim.outcome.shareOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupRespect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-cloth-claim.outcome.shareBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-cloth-place",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-cloth-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keep"
+    },
+    {
+      "id": "st-cloth-place",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "show",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-cloth-place.outcome.showOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": -3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-cloth-place.outcome.showWorn"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "archive",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-place.outcome.archive"
+            }
+          ]
+        },
+        {
+          "id": "keeper",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 8
+            },
+            {
+              "type": "message",
+              "key": "event.st-cloth-place.outcome.keeper"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keeper"
+    },
+    {
+      "id": "st-letters-first",
+      "phase": "morning",
+      "weight": 10,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 900
+        }
+      ],
+      "actors": {
+        "named": {
+          "pick": "groupMember",
+          "roles": [
+            "trip-organizer",
+            "tickets-officer"
+          ]
+        },
+        "writer": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        }
+      },
+      "subject": "named",
+      "choices": [
+        {
+          "id": "burn",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.st-letters-first.outcome.burn"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-letters-second",
+              "delayDays": 21,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-letters-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "face",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "named",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-letters-first.outcome.faceOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "named",
+                  "delta": -8
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-letters-first.outcome.faceBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-letters-second",
+              "delayDays": 21,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-letters-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "board",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -8,
+              "target": "named"
+            },
+            {
+              "type": "relation",
+              "actor": "named",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-letters-first.outcome.board"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-letters-second",
+              "delayDays": 21,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-letters-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "board"
+    },
+    {
+      "id": "st-letters-second",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "named",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "writer",
+          "value": true
+        }
+      ],
+      "actors": {
+        "named": {
+          "pick": "groupMember"
+        },
+        "writer": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "named",
+      "choices": [
+        {
+          "id": "compare",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-letters-second.outcome.compare"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-letters-writer",
+              "delayDays": 14,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-letters-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aloud",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "named",
+                  "delta": 6
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-letters-second.outcome.aloudOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "named",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-letters-second.outcome.aloudBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-letters-writer",
+              "delayDays": 10,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-letters-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "named",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -8,
+              "target": "named"
+            },
+            {
+              "type": "message",
+              "key": "event.st-letters-second.outcome.drop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drop"
+    },
+    {
+      "id": "st-letters-writer",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "named",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "writer",
+          "value": true
+        }
+      ],
+      "actors": {
+        "named": {
+          "pick": "groupMember"
+        },
+        "writer": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "writer",
+      "choices": [
+        {
+          "id": "quiet",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "writer",
+              "delta": 14
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.st-letters-writer.outcome.quietOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "named",
+                      "delta": -10
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-letters-writer.outcome.quietBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "face",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "writer",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "named",
+                  "delta": 8
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 8,
+                  "target": "named"
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-letters-writer.outcome.faceOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "writer",
+                  "delta": -6
+                },
+                {
+                  "type": "relation",
+                  "actor": "named",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-letters-writer.outcome.faceBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "writer",
+              "delta": -20
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -15,
+              "target": "writer"
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -6,
+              "target": "writer"
+            },
+            {
+              "type": "relation",
+              "actor": "named",
+              "delta": 10
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-letters-writer.outcome.tell"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "st-film-ask",
+      "phase": "morning",
+      "weight": 10,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1100
+        }
+      ],
+      "actors": {
+        "doubter": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "doubter",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "open",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-ask.outcome.open"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-film-scene",
+              "delayDays": 48,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-film-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "terms",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 4
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-ask.outcome.terms"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-film-scene",
+              "delayDays": 48,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-film-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-ask.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "st-film-scene",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "inGroup",
+          "actor": "doubter",
+          "value": true
+        }
+      ],
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        },
+        "doubter": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "hothead",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "cut",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "hothead",
+                  "delta": 6
+                },
+                {
+                  "type": "relation",
+                  "actor": "doubter",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-film-scene.outcome.cutOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -1
+                },
+                {
+                  "type": "relation",
+                  "actor": "hothead",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-film-scene.outcome.cutBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-film-show",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-film-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -6,
+              "target": "hothead"
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-scene.outcome.leave"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-film-show",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-film-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-scene.outcome.stop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stop"
+    },
+    {
+      "id": "st-film-show",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "inGroup",
+          "actor": "doubter",
+          "value": true
+        }
+      ],
+      "actors": {
+        "doubter": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "doubter",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "together",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 5,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": 4
+                    },
+                    {
+                      "type": "followers",
+                      "share": 0.05
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "doubter",
+                      "delta": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-film-show.outcome.togetherOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": -2
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "doubter",
+                      "delta": -5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-film-show.outcome.togetherBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-show.outcome.note"
+            }
+          ]
+        },
+        {
+          "id": "away",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 3
+            },
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-film-show.outcome.away"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "away"
+    },
+    {
+      "id": "st-works-rumour",
+      "phase": "morning",
+      "weight": 10,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1500
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "actors": {
+        "insider": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "insider",
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-rumour.outcome.ask"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-works-table",
+              "delayDays": 20,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-works-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "flyers",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -5
+            },
+            {
+              "type": "groupRespect",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-rumour.outcome.flyers"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-works-table",
+              "delayDays": 26,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-works-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "insider",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-rumour.outcome.wait"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-works-table",
+              "delayDays": 34,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-works-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "st-works-table",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "insider",
+          "value": true
+        }
+      ],
+      "actors": {
+        "insider": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "insider",
+      "choices": [
+        {
+          "id": "sides",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "clubRelation",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-works-table.outcome.sidesOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupRespect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-works-table.outcome.sidesBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-works-end",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-works-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -6
+            },
+            {
+              "type": "groupRespect",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-table.outcome.nothing"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-works-end",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-works-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "curva",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-table.outcome.curva"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-works-end",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-works-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "curva"
+    },
+    {
+      "id": "st-works-end",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "insider",
+          "value": true
+        }
+      ],
+      "actors": {
+        "insider": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "insider",
+      "choices": [
+        {
+          "id": "thanks",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 6
+            },
+            {
+              "type": "groupRespect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-end.outcome.thanks"
+            }
+          ]
+        },
+        {
+          "id": "ours",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -4
+            },
+            {
+              "type": "groupRespect",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-end.outcome.ours"
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "insider",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-works-end.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "st-mourning-news",
+      "phase": "morning",
+      "weight": 10,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 700
+        },
+        {
+          "type": "rivalry",
+          "with": "match",
+          "types": [
+            "rival",
+            "hatred"
+          ]
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 20
+        }
+      ],
+      "actors": {
+        "hardliner": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "hardliner",
+      "choices": [
+        {
+          "id": "flowers",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "solidarity",
+              "opponent": "match",
+              "scale": 0.6
+            },
+            {
+              "type": "message",
+              "key": "event.st-mourning-news.outcome.flowers"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-mourning-out",
+              "delayDays": 12,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-mourning-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "solidarity",
+              "opponent": "match",
+              "scale": 1
+            },
+            {
+              "type": "groupImage",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": -8
+            },
+            {
+              "type": "message",
+              "key": "event.st-mourning-news.outcome.words"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-mourning-meet",
+              "delayDays": 20,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-mourning-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-mourning-news.outcome.nothing"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "st-mourning-out",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "hardliner",
+          "value": true
+        }
+      ],
+      "actors": {
+        "hardliner": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "hardliner",
+      "choices": [
+        {
+          "id": "claim",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "hardliner",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-mourning-out.outcome.claimOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -3
+                },
+                {
+                  "type": "relation",
+                  "actor": "hardliner",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-mourning-out.outcome.claimBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-mourning-meet",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-mourning-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "aside",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-mourning-out.outcome.aside"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-mourning-meet",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-mourning-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deny",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.st-mourning-out.outcome.deny"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "deny"
+    },
+    {
+      "id": "st-mourning-meet",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "hardliner",
+          "value": true
+        }
+      ],
+      "actors": {
+        "hardliner": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "hardliner",
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 5,
+                  "effects": [
+                    {
+                      "type": "rivalry",
+                      "kind": "truce",
+                      "opponent": "match",
+                      "scale": 1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "practice",
+                      "key": "composure",
+                      "amount": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-mourning-meet.outcome.goOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "hardliner",
+                      "delta": -4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-mourning-meet.outcome.goBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "together",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 8
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "rivalry",
+                      "kind": "truce",
+                      "opponent": "match",
+                      "scale": 0.7
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-mourning-meet.outcome.togetherOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.st-mourning-meet.outcome.togetherCold"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-mourning-meet.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    }
+  ]
+}

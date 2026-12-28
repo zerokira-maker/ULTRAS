@@ -18,7 +18,7 @@ import { candidacyScore, grantProtagonistRole } from '@/sim/career/promotion';
 import { assignRole } from '@/sim/career/roles';
 import { runVote } from '@/sim/career/votes';
 import { goalsApproval } from '@/sim/goals/approval';
-import { fullName } from '@/sim/members/people';
+import { fullName, getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import { groupLeaderId, groupMembers, memberInfluence } from './queries';
 import type { Group } from './types';
@@ -59,7 +59,9 @@ export function holdAssembly(ctx: SimContext, group: Group): void {
   const leader = groupLeaderId(group);
   const voices = leaderApproval(ctx, group);
   const approval = voices === null ? null : voices + goalsApproval(world, data, group.id);
-  if (leader && approval !== null && approval < data.balance.group.assembly.reviewBelow) {
+  // The protagonist has already asked for that vote: it is a few days away.
+  const called = getProtagonist(world).career.motion?.groupId === group.id;
+  if (leader && !called && approval !== null && approval < data.balance.group.assembly.reviewBelow) {
     const rival = challenger(ctx, group, leader);
     if (rival) {
       const vote = runVote(ctx, {

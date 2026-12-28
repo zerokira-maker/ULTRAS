@@ -267,7 +267,8 @@
       "conditions": [
         {
           "type": "level",
-          "min": 4
+          "min": 4,
+          "max": 4
         },
         {
           "type": "stat",

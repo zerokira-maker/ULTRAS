@@ -14,6 +14,7 @@ export function walkEffects(effects: readonly Effect[], fn: (e: Effect) => void)
     fn(e);
     if (e.type === 'delay') walkEffects(e.effects, fn);
     else if (e.type === 'split') walkEffects(e.after ?? [], fn);
+    else if (e.type === 'chain') walkEffects(e.otherwise ?? [], fn);
     else if (e.type === 'random') for (const o of e.outcomes) walkEffects(o.effects, fn);
     else if (e.type === 'homeSearch') {
       walkEffects(e.found, fn);

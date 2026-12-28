@@ -79,8 +79,8 @@ export function registerGroupMessages(ctx: SimContext): void {
       },
     );
   });
-  bus.on('group:leaderChanged', ({ groupId, from, to }) => {
-    if (!mine(groupId)) return;
+  bus.on('group:leaderChanged', ({ groupId, from, to, motion }) => {
+    if (!mine(groupId) || motion) return;
     say(
       ctx,
       'leaderChanged',

@@ -23,6 +23,7 @@ import { buySeasonTicket, planMatch, setStandPosition, switchAffiliatedGroup, vi
 import { answerRoleProposal } from './proposals';
 import { applicationBlockers, resignProtagonistRole } from './promotion';
 import { chooseTaskApproach, declineTask } from './tasks';
+import { callMotion } from './motion';
 
 export const buySeasonTicketSchema = z.object({ type: z.literal('buySeasonTicket') });
 export const setStandPositionSchema = z.object({
@@ -48,6 +49,8 @@ export const chooseTaskApproachSchema = z.object({
 });
 export const declineTaskSchema = z.object({ type: z.literal('declineTask'), taskId: z.string().min(1) });
 
+/** M10: vote of no confidence against the leader of his group (motion.ts). */
+export const callMotionSchema = z.object({ type: z.literal('callMotion') });
 export const switchGroupSchema = z.object({ type: z.literal('switchGroup'), groupId: z.string().min(1) });
 export const answerRoleProposalSchema = z.object({
   type: z.literal('answerRoleProposal'),
@@ -69,6 +72,7 @@ export const CAREER_COMMAND_SCHEMAS = [
   switchGroupSchema,
   answerRoleProposalSchema,
   answerSplitOfferSchema,
+  callMotionSchema,
 ] as const;
 
 type Cmd<S extends z.ZodType> = z.infer<S>;
@@ -119,5 +123,8 @@ export const CAREER_COMMAND_HANDLERS = {
   },
   answerSplitOffer(ctx: SimContext, cmd: Cmd<typeof answerSplitOfferSchema>): CommandResult {
     return answerSplitOffer(ctx, cmd.accept);
+  },
+  callMotion(ctx: SimContext): CommandResult {
+    return callMotion(ctx);
   },
 };

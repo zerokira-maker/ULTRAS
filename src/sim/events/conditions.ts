@@ -63,6 +63,10 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       const id = scope.actors[c.actor];
       return id !== undefined && inRange(getRelation(world, p.id, id), c.min, c.max);
     }
+    case 'inGroup': {
+      const id = scope.actors[c.actor];
+      return (id !== undefined && p.groupId !== null && world.members[id]?.groupId === p.groupId) === c.value;
+    }
     case 'matchday': {
       const today = isMatchday(world);
       if (!today) return !c.value;
@@ -82,6 +86,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
         (c.withinDays === undefined || diffDays(world.date, next.date) <= c.withinDays)
       );
     }
+    case 'motion':
+      return (p.career.motion !== null) === c.value;
     case 'recentResult': {
       const last = p.career.lastMatch;
       return (

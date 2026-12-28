@@ -50,7 +50,8 @@ export interface SimEvents {
     roles: string[];
   };
   'group:roleFilled': { groupId: string; roleId: string; memberId: string };
-  'group:leaderChanged': { groupId: string; from: string; to: string };
+  /** motion: by a vote of no confidence, that has its own messages (sim/career/motion.ts). */
+  'group:leaderChanged': { groupId: string; from: string; to: string; motion?: true };
   'group:assembly': { groupId: string };
   'group:recruitment': { groupId: string; candidates: number; joined: number; detailed: number };
   'group:split': { fromGroupId: string; toGroupId: string; factionId: string | null };

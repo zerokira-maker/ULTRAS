@@ -45,6 +45,9 @@ export const standPositionSchema = z.object({
   practice: practiceMap,
 });
 
+/** relationAgainst: with everyone who voted for the other. */
+const motionOutcomeSchema = z.strictObject({ respect: z.number(), morale: z.number(), relationLeader: z.number(), relationAgainst: z.number() });
+
 export const careerBalanceSchema = z.object({
   protagonist: z.object({
     defaultAge: z.number().int(),
@@ -147,6 +150,24 @@ export const careerBalanceSchema = z.object({
     singleCandidateBar: z.number(),
     /** Share of the cast weight needed to win (plurality among several candidates if none reaches it). */
     majority: z.number().min(0).max(1),
+  }),
+  /** M10: vote of no confidence called by the protagonist (sim/career/motion.ts). */
+  motion: z.strictObject({
+    minLevel: z.number().int().min(1),
+    /** Days from the call to the event of the week before, and to the vote. */
+    weekAfterDays: z.number().int().min(1),
+    voteAfterDays: z.number().int().min(2),
+    /** Taken off what every voter thinks of him: with two alike, they keep the leader they have. */
+    incumbent: z.number().min(0),
+    /** Expected share of the assembly from which it is a medium, or a high chance. */
+    chances: z.strictObject({ medium: z.number().min(0).max(1), high: z.number().min(0).max(1) }),
+    /** From this chance on, a voter is shown as with him (and, below its opposite, against him); how many are shown. */
+    sure: z.number().min(0.5).max(1),
+    shown: z.number().int().min(1),
+    /** At once, with the leader. */
+    called: z.strictObject({ relation: z.number().max(0) }),
+    won: motionOutcomeSchema,
+    lost: motionOutcomeSchema,
   }),
   /** NPC deciders propose the protagonist for a vacant role (sim/career/proposals.ts). */
   proposals: z.object({
@@ -416,9 +437,15 @@ export const eventsBalanceSchema = z.object({
   /**
    * The random draw prefers what has been seen less: weight / (1 + perTime * times it has come out in this career),
    * where more than `maxTimes` count as that many: what answers a fact (a fine, a summons) must still come out in
-   * the twentieth season. perTime 0: only the weights count.
+   * the twentieth season. perTime 0: only the weights count. Fired in the last `recentDays`: weight x `recentFactor`
+   * on top (never 0: with nothing else to tell, it can come out again).
    */
-  novelty: z.object({ perTime: z.number().min(0), maxTimes: z.number().int().min(0) }),
+  novelty: z.object({
+    perTime: z.number().min(0),
+    maxTimes: z.number().int().min(0),
+    recentDays: z.number().int().min(0),
+    recentFactor: z.number().positive().max(1),
+  }),
   /**
    * Quiet start: during the first N days of a career (days since career.startedOn)
    * the morning/evening passes fire only events with `allowEarly: true`.

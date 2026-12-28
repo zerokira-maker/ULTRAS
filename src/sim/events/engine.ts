@@ -228,9 +228,10 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
 }
 
 function effectiveWeight(ctx: SimContext, def: EventDef, scope: EffectScope): number {
-  const { perTime, maxTimes } = ctx.data.balance.events.novelty;
-  const seen = Math.min(maxTimes, ctx.world.events.history[def.id]?.count ?? 0);
-  let w = def.weight / (1 + perTime * seen);
+  const { perTime, maxTimes, recentDays, recentFactor } = ctx.data.balance.events.novelty;
+  const past = ctx.world.events.history[def.id];
+  let w = def.weight / (1 + perTime * Math.min(maxTimes, past?.count ?? 0));
+  if (past && diffDays(past.lastFired, ctx.world.date) < recentDays) w *= recentFactor;
   for (const mod of def.weightMods) if (conditionsHold(ctx, mod.when, scope)) w *= mod.factor;
   return w;
 }

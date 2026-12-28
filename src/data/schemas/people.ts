@@ -91,6 +91,7 @@ export const DERIVED_STAT_KEYS = [
   'attendanceCareer',
   'groupRespect',
   'groupCohesion',
+  'legalFund',
   'tasksCompleted',
   'tasksFailed',
 ] as const;

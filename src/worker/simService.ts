@@ -49,6 +49,7 @@ import { getDecision } from '@/sim/events/views';
 import type { DecisionView } from '@/sim/events/views';
 import { getMedia, getNewsFeed, type MediaView, type NewsView } from '@/sim/media/views';
 import { getGoals, type GoalsView } from '@/sim/goals/views';
+import { getMotion, type MotionView } from '@/sim/career/motionView';
 import * as football from '@/sim/football/queries';
 import * as liveViews from '@/sim/football/liveViews';
 import type { MatchCentreView } from '@/sim/football/liveViews';
@@ -155,6 +156,8 @@ export interface SimWorkerApi {
   getTasks(): Promise<TasksView>;
   /** First step, goals followed and proposed, goals of the group. Commands: acceptGoal, dropGoal, chooseGroupGoals, voteGroupGoals. */
   getGoals(): Promise<GoalsView>;
+  /** Vote of no confidence: who is with him; null below the board and for who leads the group. Command: callMotion. */
+  getMotion(): Promise<MotionView | null>;
   /** Choices of a decision message (inbox kind 'decision'); null if not a decision. */
   getDecision(messageId: string): Promise<DecisionView | null>;
   /** Default: the protagonist's (affiliated) group. */
@@ -363,6 +366,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getGoals() {
       return query((w, d) => getGoals(w, d));
+    },
+    async getMotion() {
+      return query((w, d) => getMotion(w, d));
     },
     async getDecision(messageId) {
       return query((w, d) => getDecision(w, d, messageId));

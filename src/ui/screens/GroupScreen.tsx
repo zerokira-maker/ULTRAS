@@ -13,6 +13,7 @@ import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
 import { GroupGoalsPanel } from './goals/GroupGoalsPanel';
+import { MotionPanel } from './group/MotionPanel';
 import { RoleProposalCard, SplitOfferCard } from './group/Offers';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -319,6 +320,7 @@ function Body({ g }: { g: GroupDetailView }) {
       )}
 
       {g.ours && <GroupGoalsPanel />}
+      {g.ours && <MotionPanel />}
 
       <div className={styles.grid}>
         <Stats g={g} />
