@@ -49,6 +49,8 @@ export interface GameActions {
 
 export interface GameState {
   snapshot: Snapshot | null;
+  /** Counts the games opened: what was seen in one (changes.ts, queries) means nothing in the next. */
+  game: number;
   busy: boolean;
   lastContinue: LastContinue | null;
   /** i18n key of the last error, if any. */
@@ -83,6 +85,7 @@ export function createGameStore(getClient: () => SimWorkerApi) {
 
     return {
       snapshot: null,
+      game: 0,
       busy: false,
       lastContinue: null,
       errorKey: null,
@@ -91,7 +94,7 @@ export function createGameStore(getClient: () => SimWorkerApi) {
         async newGame(seed, setup) {
           lastAttempt = () => get().actions.newGame(seed, setup);
           const snapshot = await run((c) => c.newGame(seed, setup));
-          if (snapshot) set({ snapshot, lastContinue: null, autosaveFailed: false });
+          if (snapshot) set({ snapshot, game: get().game + 1, lastContinue: null, autosaveFailed: false });
         },
         async continueGame() {
           // A choice is waiting: show it instead of asking the engine to go on.
@@ -134,7 +137,7 @@ export function createGameStore(getClient: () => SimWorkerApi) {
         async load(slotId) {
           lastAttempt = () => get().actions.load(slotId);
           const snapshot = await run((c) => c.load(slotId));
-          if (snapshot) set({ snapshot, lastContinue: null });
+          if (snapshot) set({ snapshot, game: get().game + 1, lastContinue: null });
         },
         async listSaves() {
           return (await run((c) => c.listSaves())) ?? [];
@@ -152,7 +155,7 @@ export function createGameStore(getClient: () => SimWorkerApi) {
         async importSave(bytes) {
           lastAttempt = () => get().actions.importSave(bytes).then(() => undefined);
           const snapshot = await run((c) => c.importSave(bytes));
-          if (snapshot) set({ snapshot, lastContinue: null });
+          if (snapshot) set({ snapshot, game: get().game + 1, lastContinue: null });
           return snapshot !== null;
         },
         clearError() {

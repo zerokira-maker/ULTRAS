@@ -1,11 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
-import { useGameActions, useGameStore } from '../store/gameStore';
+import type { Snapshot } from '@/core/snapshot';
+import { useGameStore } from '../store/gameStore';
 import { SCREENS, uiStore, useUiStore, type Screen } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
-import { formatCurrency, formatDate } from '../format';
+import { CashOwner, GroupCash, OwnMoney } from '../components/Money';
+import { Enter } from '../components/Enter';
+import { formatDate } from '../format';
 import { useLanguage } from '../screens/shared';
 import { CareerScreen } from '../screens/CareerScreen';
 import { CurvaScreen } from '../screens/CurvaScreen';
@@ -33,8 +36,13 @@ import { EconomyScreen } from '../screens/EconomyScreen';
 import { InventoryScreen } from '../screens/InventoryScreen';
 import { JusticeScreen } from '../screens/JusticeScreen';
 import { AutosaveWarning, ErrorBanner } from './ErrorBanner';
+import { ContinueBox } from './ContinueBox';
+import { DeadlineBar } from './DeadlineBar';
 import { MatchDayBar } from './MatchDayBar';
+import { Notice } from './Notice';
+import { useNotice, useShellData } from './useShell';
 import styles from './shell.module.css';
+import uiStyles from '../components/ui.module.css';
 
 const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   home: HomeScreen,
@@ -64,69 +72,111 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   saves: SavesScreen,
 };
 
+/** How many things wait on a screen. Drawn by the style sheet: the name of the button stays the name of the screen. */
+interface Counter {
+  count: number;
+  text: string;
+}
+
 export function Shell() {
+  const snapshot = useGameStore((s) => s.snapshot);
+  return snapshot && <Frame snapshot={snapshot} />;
+}
+
+function Frame({ snapshot }: { snapshot: Snapshot }) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const snapshot = useGameStore((s) => s.snapshot);
-  const busy = useGameStore((s) => s.busy);
-  const actions = useGameActions();
   const screen = useUiStore((s) => s.screen);
-  const ScreenView = SCREEN_VIEWS[screen];
+  const { today, state, due, appointment, cash, toDecide, trials } = useShellData(snapshot);
+  const { notice, hide } = useNotice(snapshot, screen);
+  const onMatch = screen === 'match';
+  const shown = onMatch ? null : notice;
 
-  // Keep focus inside the app when the focused control disappears with a screen change.
+  const counters: Partial<Record<Screen, Counter>> = {
+    home: { count: toDecide, text: t('shell.toDecide', { count: toDecide }) },
+    inbox: { count: snapshot.unreadCount, text: t('app.unread', { count: snapshot.unreadCount }) },
+    match: { count: today ? 1 : 0, text: t('shell.matchToday') },
+    justice: { count: trials, text: t('shell.trials', { count: trials }) },
+  };
+
+  // The screen is drawn again when its own data change, not at every change of the frame.
+  const view = useMemo(() => {
+    const ScreenView = SCREEN_VIEWS[screen];
+    // The match fills the space left: no box around it, and its pitch starts at once.
+    if (screen === 'match') return <ScreenView />;
+    return (
+      <Enter key={screen} id={screen} className="">
+        <ScreenView />
+      </Enter>
+    );
+  }, [screen]);
+
+  // Keep focus inside the app when the focused control disappears with its screen, its bar or the notice.
+  const bars = `${today !== null} ${due.length > 0} ${shown !== null}`;
   useEffect(() => {
     const id = window.setTimeout(() => {
       if (document.activeElement === document.body || document.activeElement === null) void setFocus('content');
     }, 50);
     return () => window.clearTimeout(id);
-  }, [screen]);
-
-  if (!snapshot) return null;
+  }, [screen, bars]);
 
   return (
-    <div className={styles.shell}>
-      <FocusRegion focusKey="topbar" className={styles.topbar}>
-        <span className={styles.brand}>{t('app.title')}</span>
-        <span className={styles.date} data-testid="game-date">
-          {formatDate(snapshot.date, language)}
-        </span>
-        <span data-testid="treasury">{t('app.treasury', { amount: formatCurrency(snapshot.treasury, language) })}</span>
-        <span data-testid="personal-money">
-          {t('app.personalMoney', { amount: formatCurrency(snapshot.protagonist.personalMoney, language) })}
-        </span>
-        <span className={styles.spacer} />
-        <FocusButton
-          focusKey="continue"
-          variant="primary"
-          disabled={busy}
-          onPress={() => void actions.continueGame()}
-        >
-          {t(snapshot.blockedBy ? 'app.decide' : 'app.continue')}
-        </FocusButton>
-      </FocusRegion>
-      <FocusRegion focusKey="sidebar" className={styles.sidebar} role="navigation" aria-label={t('nav.label')}>
-        {SCREENS.map((s) => (
-          <FocusButton
-            key={s}
-            focusKey={`nav-${s}`}
-            variant="nav"
-            selected={s === screen}
-            aria-current={s === screen ? 'page' : undefined}
-            onPress={() => uiStore.getState().setScreen(s)}
-          >
-            {t(`nav.${s}`)}
-            {s === 'inbox' && snapshot.unreadCount > 0 && <span className={styles.badge}>{snapshot.unreadCount}</span>}
-          </FocusButton>
-        ))}
-      </FocusRegion>
-      <main className={`${styles.main} ${screen === 'match' ? styles.mainFill : ''}`}>
-        <ErrorBanner />
-        <AutosaveWarning />
-        <MatchDayBar />
-        <FocusRegion focusKey="content" className={styles.content} autoFocus={screen === 'home'}>
-          <ScreenView />
+    <CashOwner.Provider value={cash}>
+      <div className={styles.shell}>
+        <FocusRegion focusKey="topbar" className={styles.topbar}>
+          <span className={styles.brand}>{t('app.title')}</span>
+          <span className={styles.date} data-testid="game-date">
+            {formatDate(snapshot.date, language)}
+          </span>
+          <div className={styles.sums}>
+            <GroupCash testId="treasury" text={(amount) => t('app.treasury', { amount })} />
+            <OwnMoney testId="personal-money" text={(amount) => t('app.personalMoney', { amount })} />
+          </div>
+          <ContinueBox snapshot={snapshot} state={state} today={today} next={appointment} />
         </FocusRegion>
-      </main>
-    </div>
+        <FocusRegion focusKey="sidebar" className={styles.sidebar} role="navigation" aria-label={t('nav.label')}>
+          {SCREENS.map((s) => {
+            const counter = counters[s];
+            const on = counter !== undefined && counter.count > 0;
+            return (
+              <FocusButton
+                key={s}
+                focusKey={`nav-${s}`}
+                variant="nav"
+                selected={s === screen}
+                aria-current={s === screen ? 'page' : undefined}
+                aria-describedby={on ? `nav-count-${s}` : undefined}
+                onPress={() => uiStore.getState().setScreen(s)}
+              >
+                {t(`nav.${s}`)}
+                {on && <span className={styles.badge} data-testid={`count-${s}`} data-count={counter.count} aria-hidden="true" />}
+              </FocusButton>
+            );
+          })}
+          {SCREENS.map((s) => {
+            const counter = counters[s];
+            return counter && counter.count > 0 ? (
+              <span key={s} id={`nav-count-${s}`} hidden>
+                {counter.text}
+              </span>
+            ) : null;
+          })}
+        </FocusRegion>
+        <main className={`${styles.main} ${onMatch ? styles.mainFill : ''}`} data-notice={shown ? '' : undefined}>
+          <ErrorBanner />
+          <AutosaveWarning />
+          {today && !onMatch && <MatchDayBar plan={today} live={snapshot.liveMatchId === today.matchId} />}
+          {!onMatch && screen !== 'inbox' && <DeadlineBar due={due} />}
+          <FocusRegion focusKey="content" className={styles.content} autoFocus={screen === 'home'}>
+            {view}
+          </FocusRegion>
+        </main>
+        {/* Always there: a region that comes with its text is not read. */}
+        <div className={uiStyles.srOnly} aria-live="polite">
+          {shown && `${t('shell.newMessage')}: ${t(shown.message.titleKey, shown.message.params)}`}
+        </div>
+        {shown && <Notice notice={shown} onHide={hide} />}
+      </div>
+    </CashOwner.Provider>
   );
 }

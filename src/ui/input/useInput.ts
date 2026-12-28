@@ -1,6 +1,6 @@
 /** Global input: keyboard shortcuts and gamepad polling. Mounted once in App. */
 import { useEffect } from 'react';
-import { navigateByDirection } from '@noriginmedia/norigin-spatial-navigation';
+import { moveFocus } from './navigation';
 import { gameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { goBack } from './back';
@@ -25,7 +25,7 @@ function isTextField(target: EventTarget | null): boolean {
 }
 
 export const controlDeps: ControlDeps = {
-  navigate: (direction) => void navigateByDirection(direction, {}),
+  navigate: moveFocus,
   confirm() {
     const el = document.activeElement;
     confirmElement(el as HTMLElement | null, el === document.body);

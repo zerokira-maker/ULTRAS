@@ -1,9 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { MemberRowView2 } from '@/sim/group/views';
 import { FACTION_KINDS } from '@/sim/group/types';
 import { FocusButton } from '../components/FocusButton';
 import { FocusInput } from '../components/FocusInput';
+import { Enter } from '../components/Enter';
+import { CellChange } from '../components/Figure';
+import { SortHeader, TableBox } from '../components/Table';
+import { Tone } from '../components/Tone';
 import { NameText } from '../components/NameLink';
 import { OptionGroup } from '../components/OptionGroup';
 import { useGameStore } from '../store/gameStore';
@@ -18,7 +23,6 @@ import {
   filterMembers,
   levelsOf,
   nextSort,
-  percentTone,
   sortMembers,
   type MemberFilter,
   type MemberSortKey,
@@ -27,11 +31,8 @@ import {
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
 
-function Tone({ value }: { value: number }) {
-  return <span className={`${gstyles.tone} ${gstyles[percentTone(value)]}`}>{value}</span>;
-}
-
-function MemberRow({ r, selected }: { r: MemberRowView2; selected: boolean }) {
+/** Dozens of them: drawn again only when its member changes, not with the filters or the card next to them. */
+const MemberRow = memo(function MemberRow({ r, selected, own }: { r: MemberRowView2; selected: boolean; own: boolean }) {
   const { t } = useTranslation();
   return (
     <tr aria-selected={selected}>
@@ -53,10 +54,14 @@ function MemberRow({ r, selected }: { r: MemberRowView2; selected: boolean }) {
         {r.injured ? ` · ${t('membersUi.injuredShort')}` : ''}
       </td>
       <td>
-        <Tone value={r.respect} />
+        <CellChange id={`member:${r.id}:respect`} value={r.respect} better={r.isProtagonist ? 'higher' : 'neither'}>
+          <Tone value={r.respect} />
+        </CellChange>
       </td>
       <td>
-        <Tone value={r.morale} />
+        <CellChange id={`member:${r.id}:morale`} value={r.morale} better={r.isProtagonist || own ? 'higher' : 'neither'}>
+          <Tone value={r.morale} />
+        </CellChange>
       </td>
       <td>
         <Tone value={r.attachment} />
@@ -64,12 +69,20 @@ function MemberRow({ r, selected }: { r: MemberRowView2; selected: boolean }) {
       <td>
         <Tone value={r.availability} />
       </td>
-      <td>{r.isProtagonist ? '—' : r.relation}</td>
+      <td>
+        {r.isProtagonist ? (
+          '—'
+        ) : (
+          <CellChange id={`member:${r.id}:relation`} value={r.relation} better="higher">
+            {r.relation}
+          </CellChange>
+        )}
+      </td>
       <td className={gstyles.left}>{r.factionKind ? t(`faction.kind.${r.factionKind}`) : '—'}</td>
       <td>{r.yearsInGroup}</td>
     </tr>
   );
-}
+});
 
 /** Sortable, filterable members table with the profile of the selected member (sez. 26.5). */
 export function MembersScreen() {
@@ -88,6 +101,7 @@ export function MembersScreen() {
     () => (data ? sortMembers(filterMembers(data.rows, filter), sort) : []),
     [data, filter, sort],
   );
+  const own = data?.rows.some((r) => r.isProtagonist) === true;
   const levels = useMemo(() => (data ? levelsOf(data.rows) : []), [data]);
   useEffect(() => {
     if (tab === 'current' && memberId === null && data?.rows[0])
@@ -95,18 +109,13 @@ export function MembersScreen() {
   }, [data, memberId, tab]);
   const back = returnMessageId === null ? undefined : () => uiStore.getState().openMessage(returnMessageId);
 
-  const ariaSort = (key: MemberSortKey) =>
-    sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
   const header = (key: MemberSortKey, left = false) => (
-    <th scope="col" aria-sort={ariaSort(key)} className={left ? gstyles.left : undefined}>
-      <FocusButton
-        className={gstyles.sortButton}
-        aria-label={t('membersUi.sortBy', { column: t(`membersUi.column.${key}`) })}
-        onPress={() => setSort((s) => nextSort(s, key, MEMBER_SORT_DEFAULT_DIR[key]))}
-      >
-        {t(`membersUi.column.${key}`)}
-      </FocusButton>
-    </th>
+    <SortHeader
+      label={t(`membersUi.column.${key}`)}
+      dir={sort.key === key ? sort.dir : null}
+      onSort={() => setSort((s) => nextSort(s, key, MEMBER_SORT_DEFAULT_DIR[key]))}
+      className={left ? gstyles.left : undefined}
+    />
   );
 
   return (
@@ -124,11 +133,13 @@ export function MembersScreen() {
         />
       )}
       {tab === 'former' ? (
-        <QueryView loading={former.loading} errorKey={former.errorKey} hasData={former.data !== null}>
-          {former.data && <FormerMembers rows={former.data.rows} memberId={memberId} onBack={back} />}
+        <QueryView loading={former.loading} errorKey={former.errorKey} hasData={former.data !== null} retry={former.retry}>
+          <Enter key="former">
+            {former.data && <FormerMembers rows={former.data.rows} memberId={memberId} onBack={back} />}
+          </Enter>
         </QueryView>
       ) : (
-        <QueryView loading={q.loading} errorKey={q.errorKey} hasData={data !== null}>
+        <QueryView loading={q.loading} errorKey={q.errorKey} hasData={data !== null} retry={q.retry}>
           <div className={gstyles.filters}>
             <FocusInput
               focusKey="members-search"
@@ -168,31 +179,47 @@ export function MembersScreen() {
           <p className={styles.dim}>
             {t('membersUi.count', { shown: rows.length, total: data?.rows.length ?? 0 })}
           </p>
-          <div className={gstyles.tableWrap}>
-            <table className={gstyles.dense} data-testid="members-table">
-              <thead>
-                <tr>
-                  {header('name', true)}
-                  {header('age')}
-                  {header('role', true)}
-                  {header('respect')}
-                  {header('morale')}
-                  {header('attachment')}
-                  {header('availability')}
-                  {header('relation')}
-                  <th scope="col" className={gstyles.left}>
-                    {t('membersUi.faction')}
-                  </th>
-                  {header('years')}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <MemberRow key={r.id} r={r} selected={r.id === memberId} />
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {rows.length === 0 ? (
+            <div className={styles.panel} data-testid="members-empty">
+              <p>{t('membersUi.noMatch')}</p>
+              <div className={styles.actions}>
+                <FocusButton
+                  onPress={() => {
+                    setFilter(NO_FILTER);
+                    void setFocus('members-search');
+                  }}
+                >
+                  {t('membersUi.clearFilters')}
+                </FocusButton>
+              </div>
+            </div>
+          ) : (
+            <TableBox>
+              <table className={gstyles.dense} data-testid="members-table">
+                <thead>
+                  <tr>
+                    {header('name', true)}
+                    {header('age')}
+                    {header('role', true)}
+                    {header('respect')}
+                    {header('morale')}
+                    {header('attachment')}
+                    {header('availability')}
+                    {header('relation')}
+                    <th scope="col" className={gstyles.left}>
+                      {t('membersUi.faction')}
+                    </th>
+                    {header('years')}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <MemberRow key={r.id} r={r} selected={r.id === memberId} own={own} />
+                  ))}
+                </tbody>
+              </table>
+            </TableBox>
+          )}
           {memberId && <MemberProfile memberId={memberId} onBack={back} />}
         </QueryView>
       )}

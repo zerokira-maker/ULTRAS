@@ -2,6 +2,10 @@ import { useTranslation } from 'react-i18next';
 import type { CurvaTrendView } from '@/sim/curva/views';
 import type { CurvaGroupRowView } from '@/sim/group/views';
 import { FocusButton } from '../../components/FocusButton';
+import { CellChange } from '../../components/Figure';
+import { SortHeader, TableBox, useSort } from '../../components/Table';
+import type { SortColumns } from '../../components/sorting';
+import { Tone } from '../../components/Tone';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { TREND_ARROW, trendDelta } from './logic';
@@ -29,6 +33,14 @@ function Trend({ trend }: { trend: CurvaTrendView | undefined }) {
   );
 }
 
+type SortKey = 'group' | 'leader' | 'size' | 'respect';
+const COLUMNS: SortColumns<CurvaGroupRowView, SortKey> = {
+  group: { value: (g) => g.name, dir: 'asc' },
+  leader: { value: (g) => g.leader?.name ?? null, dir: 'asc' },
+  size: { value: (g) => g.size, dir: 'desc' },
+  respect: { value: (g) => g.respect, dir: 'desc' },
+};
+
 /** Groups of the curva: who leads, how strong they are and where they are heading. */
 export function GroupsTable({
   groups,
@@ -41,21 +53,18 @@ export function GroupsTable({
   level: number;
 }) {
   const { t } = useTranslation();
+  const { sorted, head } = useSort(groups, COLUMNS);
   const busy = useGameStore((s) => s.busy);
   const actions = useGameActions();
   return (
-    <div className={gstyles.tableWrap}>
+    <TableBox>
       <table className={gstyles.dense} data-testid="curva-table">
         <thead>
           <tr>
-            <th scope="col" className={gstyles.left}>
-              {t('curvaUi.column.group')}
-            </th>
-            <th scope="col" className={gstyles.left}>
-              {t('curvaUi.column.leader')}
-            </th>
-            <th scope="col">{t('curvaUi.column.size')}</th>
-            <th scope="col">{t('curvaUi.column.respect')}</th>
+            <SortHeader label={t('curvaUi.column.group')} {...head('group')} className={gstyles.left} />
+            <SortHeader label={t('curvaUi.column.leader')} {...head('leader')} className={gstyles.left} />
+            <SortHeader label={t('curvaUi.column.size')} {...head('size')} />
+            <SortHeader label={t('curvaUi.column.respect')} {...head('respect')} />
             <th scope="col" className={gstyles.left}>
               {t('curvaUi.column.trend')}
             </th>
@@ -68,7 +77,7 @@ export function GroupsTable({
           </tr>
         </thead>
         <tbody>
-          {groups.map((g) => (
+          {sorted.map((g) => (
             <tr key={g.id}>
               <td className={`${gstyles.left} ${cstyles.wrap}`}>
                 {g.name} {g.hegemon && <span className={gstyles.badge}>{t('groupUi.hegemon')}</span>}{' '}
@@ -76,7 +85,11 @@ export function GroupsTable({
               </td>
               <td className={`${gstyles.left} ${cstyles.wrap}`}>{g.leader?.name ?? '—'}</td>
               <td>{g.size}</td>
-              <td>{g.respect}</td>
+              <td>
+                <CellChange id={`curva:${g.id}:respect`} value={g.respect} better={g.own ? 'higher' : 'neither'}>
+                  <Tone value={g.respect} />
+                </CellChange>
+              </td>
               <td className={`${gstyles.left} ${cstyles.wrap} ${cstyles.trend}`}>
                 <Trend trend={trends.find((x) => x.groupId === g.id)} />
               </td>
@@ -107,6 +120,6 @@ export function GroupsTable({
           ))}
         </tbody>
       </table>
-    </div>
+    </TableBox>
   );
 }

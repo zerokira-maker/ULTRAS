@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { bandOf } from '@/ui/components/bands';
 import { describe, expect, it } from 'vitest';
 import { ATTRIBUTE_KEYS } from '@/data/schemas/people';
 import type { RoleOptionView } from '@/sim/career/views';
@@ -7,7 +8,6 @@ import { createGameStore } from '@/ui/store/gameStore';
 import {
   ATTRIBUTE_GROUPS,
   AGE_RANGE,
-  attrTone,
   buildSetup,
   canApply,
   characterError,
@@ -40,12 +40,12 @@ describe('career UI logic', () => {
     const order = ['poor', 'low', 'mid', 'good', 'high'];
     let last = 0;
     for (let v = 1; v <= 20; v++) {
-      const i = order.indexOf(attrTone(v));
+      const i = order.indexOf(bandOf(v, 'attribute'));
       expect(i).toBeGreaterThanOrEqual(last);
       last = i;
     }
-    expect(attrTone(1)).toBe('poor');
-    expect(attrTone(20)).toBe('high');
+    expect(bandOf(1, 'attribute')).toBe('poor');
+    expect(bandOf(20, 'attribute')).toBe('high');
   });
 
   it('attribute groups list every visible attribute exactly once', () => {

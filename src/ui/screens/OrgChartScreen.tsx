@@ -45,7 +45,7 @@ export function OrgChartScreen() {
   return (
     <section className={styles.screen} aria-labelledby="org-title">
       <h1 id="org-title">{chart ? t('orgUi.title', { group: chart.groupName }) : t('nav.orgchart')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={chart !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={chart !== null} retry={q.retry}>
         {chart &&
           levels.map((level) => (
             <Fragment key={level}>

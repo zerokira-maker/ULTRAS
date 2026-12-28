@@ -5,6 +5,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from './store/gameStore';
+import { useMotionStyles } from './motion';
 import { rootFontSize, usePrefs } from './prefs';
 import { uiStore } from './uiStore';
 import { accentFor, applyAccent } from './accent';
@@ -39,6 +40,7 @@ export function App() {
   const accentColor = useGameStore((s) => s.snapshot?.followedClub.colors[0] ?? null);
 
   useInput();
+  useMotionStyles();
 
   useEffect(() => {
     const resize = () => {

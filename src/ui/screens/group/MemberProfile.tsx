@@ -137,7 +137,7 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
           </FocusButton>
         </div>
       )}
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={m !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={m !== null} retry={q.retry}>
         {m && (
           <>
             <h2>{m.name}</h2>

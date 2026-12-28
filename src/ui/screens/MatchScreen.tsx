@@ -6,7 +6,8 @@ import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type { ClubRef } from '@/sim/football/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
-import { isMotionReduced, usePrefs, type EffectLevel } from '../prefs';
+import { useMotionReduced } from '../motion';
+import { usePrefs, type EffectLevel } from '../prefs';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
@@ -24,19 +25,6 @@ import mstyles from './match/match.module.css';
 
 /** Share of flash, shake and particles for each choice in the settings. */
 const EFFECTS: Record<EffectLevel, number> = { full: 1, reduced: PRESENTATION.stage.effects.reduced, none: 0 };
-
-/** What the system asks for, followed also when it changes. */
-function useSystemReducedMotion(): boolean {
-  const query = '(prefers-reduced-motion: reduce)';
-  const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const onChange = () => setReduced(media.matches);
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
-  return reduced;
-}
 
 /** Today's followed match (plan), or null. */
 function useTodayPlan() {
@@ -135,8 +123,7 @@ function MatchPlayer({
   /** A menu of the curva panel is open: the match waits, whatever the pause button says. */
   const [held, setHeld] = useState(false);
   const stage = useSimQuery((c) => c.getMatchStage(matchId), [matchId]);
-  const systemReduced = useSystemReducedMotion();
-  const still = isMotionReduced(prefs.motion, systemReduced);
+  const still = useMotionReduced();
   const playback = useMatchPlayback(initial, stage.data ?? (stage.loading ? null : false), held, {
     view: prefs.matchView,
     still,

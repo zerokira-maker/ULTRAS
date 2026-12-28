@@ -5,10 +5,6 @@
   align-items: center;
 }
 
-.tableWrap {
-  overflow-x: auto;
-}
-
 .dense {
   width: 100%;
   border-collapse: collapse;
@@ -33,22 +29,9 @@
 }
 
 .dense thead th {
-  position: sticky;
-  top: 0;
   background: var(--bg-panel);
   font-weight: 600;
   color: var(--text-dim);
-}
-
-.sortButton {
-  min-height: var(--target);
-  min-width: var(--target);
-  padding: 0.25rem 0.5rem;
-  background: transparent;
-  border-color: transparent;
-  font-weight: 600;
-  color: inherit;
-  justify-content: flex-end;
 }
 
 .clubButton {
@@ -72,7 +55,7 @@
 }
 
 .followed {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
   font-weight: 700;
 }
 
@@ -151,7 +134,7 @@
 }
 
 .matchRowFollowed {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
   font-weight: 700;
 }
 

@@ -77,3 +77,11 @@ p {
     padding: 1.5rem;
   }
 }
+
+/* "Animations: reduced" (motion.ts): nothing moves, whatever each screen asks for. */
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition: none !important;
+}

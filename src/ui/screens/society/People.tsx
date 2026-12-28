@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClubAffairsView, ClubPersonView } from '@/sim/club/views';
+import { Figure } from '../../components/Figure';
 import { relationBand, splitStandings } from './logic';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -49,7 +50,8 @@ export function People({ view }: { view: ClubAffairsView }) {
         <h2>{t('clubUi.relation.title')}</h2>
         {own ? (
           <p>
-            <strong>{t(`clubUi.relation.band.${relationBand(own.relation)}`)}</strong> ({own.relation}){' '}
+            <strong>{t(`clubUi.relation.band.${relationBand(own.relation)}`)}</strong> (
+            <Figure id={`club:${own.groupId}`} value={own.relation} better="higher" />){' '}
             <span className={styles.dim}>{own.name}</span>
           </p>
         ) : (

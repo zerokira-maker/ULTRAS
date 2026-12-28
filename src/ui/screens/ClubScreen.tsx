@@ -6,8 +6,11 @@ import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { SortHeader, TableBox } from '../components/Table';
+import { Tone } from '../components/Tone';
 import { formatSeason, formatShortDate } from '../format';
 import { useLanguage } from './shared';
+import { FocusRow } from './justice/Parts';
 import { ClubLink, QueryView, Swatch, roundText, scoreText } from './football/common';
 import { nextSort, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
 import styles from './screens.module.css';
@@ -30,13 +33,17 @@ function Person({ role, npc, extra }: { role: string; npc: NpcView; extra: [stri
         {extra.map(([label, value]) => (
           <div key={label} style={{ display: 'contents' }}>
             <dt>{t(label)}</dt>
-            <dd>{value}</dd>
+            <dd>
+              <Tone value={value} scale="attribute" />
+            </dd>
           </div>
         ))}
         {(['ambition', 'patience', 'temper', 'integrity'] as const).map((k) => (
           <div key={k} style={{ display: 'contents' }}>
             <dt>{t(`club.character.${k}`)}</dt>
-            <dd>{npc.character[k]}</dd>
+            <dd>
+              <Tone value={npc.character[k]} scale="attribute" />
+            </dd>
           </div>
         ))}
       </dl>
@@ -56,20 +63,17 @@ export function ClubScreen() {
   const isOther = useUiStore((s) => s.clubId) !== null;
 
   const sortHeader = (key: FootballerSortKey, label: string, dir: 'asc' | 'desc' = 'desc', left = false) => (
-    <th
-      scope="col"
+    <SortHeader
+      label={label}
+      dir={sort.key === key ? sort.dir : null}
+      onSort={() => setSort((s) => nextSort(s, key, dir))}
       className={left ? fstyles.left : undefined}
-      aria-sort={sort.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
-    >
-      <FocusButton className={fstyles.sortButton} onPress={() => setSort((s) => nextSort(s, key, dir))}>
-        {label}
-      </FocusButton>
-    </th>
+    />
   );
 
   return (
     <section className={styles.screen} aria-labelledby="club-title">
-      <QueryView loading={detail.loading} errorKey={detail.errorKey} hasData={d !== null}>
+      <QueryView loading={detail.loading} errorKey={detail.errorKey} hasData={d !== null} retry={detail.retry}>
         {d && (
           <>
             <div className={styles.header}>
@@ -148,7 +152,7 @@ export function ClubScreen() {
 
             <div className={styles.panel}>
               <h2>{t('club.footballers')}</h2>
-              <div className={fstyles.tableWrap}>
+              <TableBox>
                 <table className={fstyles.dense} data-testid="footballers-table">
                   <thead>
                     <tr>
@@ -162,20 +166,22 @@ export function ClubScreen() {
                   </thead>
                   <tbody>
                     {footballers.map((f) => (
-                      <tr key={f.id}>
+                      <FocusRow key={f.id}>
                         <td>{t(`football.position.${f.position}`)}</td>
                         <td className={fstyles.left}>
                           {f.firstName} {f.lastName} <span className={styles.dim}>({f.nationality})</span>
                         </td>
                         <td>{f.age}</td>
-                        <td>{f.rating}</td>
+                        <td>
+                          <Tone value={f.rating} />
+                        </td>
                         <td>{f.apps}</td>
                         <td>{f.goals}</td>
-                      </tr>
+                      </FocusRow>
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableBox>
             </div>
 
             <div className={fstyles.statGrid}>
@@ -235,7 +241,7 @@ export function ClubScreen() {
               {d.history.length === 0 ? (
                 <p className={styles.dim}>{t('club.none')}</p>
               ) : (
-                <div className={fstyles.tableWrap}>
+                <TableBox>
                   <table className={fstyles.dense}>
                     <thead>
                       <tr>
@@ -261,7 +267,7 @@ export function ClubScreen() {
                       ))}
                     </tbody>
                   </table>
-                </div>
+                </TableBox>
               )}
             </div>
           </>

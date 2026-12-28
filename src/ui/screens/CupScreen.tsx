@@ -31,7 +31,7 @@ export function CupScreen() {
       <h1 id="cup-title">{playoffLeague ? t('cup.playoffTitle') : (cup.data?.name ?? t('cup.title'))}</h1>
       <Tabs label={t('cup.competition')} options={options} value={competition} onChange={setCompetition} />
       {playoffLeague === null ? (
-        <QueryView loading={cup.loading} errorKey={cup.errorKey} hasData={cup.data !== null}>
+        <QueryView loading={cup.loading} errorKey={cup.errorKey} hasData={cup.data !== null} retry={cup.retry}>
           {cup.data?.winner && (
             <div className={styles.notice}>
               {t('cup.winner')}: <ClubLink club={cup.data.winner} />
@@ -44,6 +44,7 @@ export function CupScreen() {
           loading={playoff.loading}
           errorKey={playoff.errorKey}
           hasData={!playoff.loading || playoff.data !== null}
+          retry={playoff.retry}
         >
           {playoff.data ? (
             <>

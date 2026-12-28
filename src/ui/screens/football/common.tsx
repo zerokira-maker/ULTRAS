@@ -6,9 +6,9 @@ import type { FormLetter } from '@/sim/football/standings';
 import { FocusButton } from '../../components/FocusButton';
 import { NameText } from '../../components/NameLink';
 import { OptionGroup, type Option } from '../../components/OptionGroup';
+import { Failure, Loading } from '../../components/States';
 import { uiStore } from '../../uiStore';
 import styles from './football.module.css';
-import screenStyles from '../screens.module.css';
 
 export function roundText(t: TFunction, label: RoundLabel): string {
   return t(label.key, label.params);
@@ -84,16 +84,18 @@ export function QueryView({
   loading,
   errorKey,
   hasData,
+  retry,
   children,
 }: {
   loading: boolean;
   errorKey: string | null;
   hasData: boolean;
+  /** Asks again after an error. */
+  retry?: () => void;
   children: React.ReactNode;
 }) {
-  const { t } = useTranslation();
-  if (errorKey) return <p role="alert">{t(errorKey)}</p>;
-  if (!hasData) return <p className={screenStyles.dim}>{loading ? t('app.loading') : t('error.generic')}</p>;
+  if (errorKey || (!hasData && !loading)) return <Failure errorKey={errorKey ?? 'error.generic'} onRetry={retry} />;
+  if (!hasData) return <Loading />;
   return <>{children}</>;
 }
 

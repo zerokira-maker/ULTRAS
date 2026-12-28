@@ -1,7 +1,11 @@
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import type { FormerMemberView } from '@/sim/group/views';
 import { FocusButton } from '../../components/FocusButton';
 import { NameText } from '../../components/NameLink';
+import { SortHeader, TableBox, useSort } from '../../components/Table';
+import type { SortColumns } from '../../components/sorting';
 import { formatDate } from '../../format';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
@@ -65,6 +69,15 @@ function FormerCard({ m, onBack }: { m: FormerMemberView; onBack?: () => void })
   );
 }
 
+type SortKey = 'name' | 'age' | 'role' | 'date' | 'reason';
+const columnsOf = (t: TFunction): SortColumns<FormerMemberView, SortKey> => ({
+  name: { value: (r) => r.name, dir: 'asc' },
+  age: { value: (r) => r.age, dir: 'desc' },
+  role: { value: (r) => (r.roles[0] ? t(`role.${r.roles[0]}.name`) : null), dir: 'asc' },
+  date: { value: (r) => r.leftOn, dir: 'desc' },
+  reason: { value: (r) => t(`member.leftReason.${r.reason}`), dir: 'asc' },
+});
+
 /** Who left the group: latest first, with the card of the selected one. */
 export function FormerMembers({
   rows,
@@ -77,31 +90,24 @@ export function FormerMembers({
 }) {
   const { t } = useTranslation();
   const language = useLanguage();
+  const { sorted, head } = useSort(rows, useMemo(() => columnsOf(t), [t]), { key: 'date', dir: 'desc' });
   const selected = rows.find((r) => r.memberId === memberId) ?? rows[0];
   if (!selected) return <p className={styles.dim}>{t('membersUi.former.none')}</p>;
   return (
     <>
-      <div className={gstyles.tableWrap}>
+      <TableBox>
         <table className={gstyles.dense} data-testid="former-table">
           <thead>
             <tr>
-              <th scope="col" className={gstyles.left}>
-                {t('membersUi.column.name')}
-              </th>
-              <th scope="col">{t('membersUi.column.age')}</th>
-              <th scope="col" className={gstyles.left}>
-                {t('membersUi.column.role')}
-              </th>
-              <th scope="col" className={gstyles.left}>
-                {t('membersUi.former.date')}
-              </th>
-              <th scope="col" className={gstyles.left}>
-                {t('membersUi.former.reason')}
-              </th>
+              <SortHeader label={t('membersUi.column.name')} {...head('name')} className={gstyles.left} />
+              <SortHeader label={t('membersUi.column.age')} {...head('age')} />
+              <SortHeader label={t('membersUi.column.role')} {...head('role')} className={gstyles.left} />
+              <SortHeader label={t('membersUi.former.date')} {...head('date')} className={gstyles.left} />
+              <SortHeader label={t('membersUi.former.reason')} {...head('reason')} className={gstyles.left} />
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => {
+            {sorted.map((r) => {
               const on = r.memberId === selected.memberId;
               return (
                 <tr key={r.memberId} aria-selected={on}>
@@ -125,7 +131,7 @@ export function FormerMembers({
             })}
           </tbody>
         </table>
-      </div>
+      </TableBox>
       <FormerCard m={selected} onBack={selected.memberId === memberId ? onBack : undefined} />
     </>
   );

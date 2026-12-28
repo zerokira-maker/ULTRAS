@@ -128,6 +128,7 @@ function Fanbases({ data }: { data: FanbasesView }) {
       <div className={fstyles.layout}>
         {selected ? (
           <PairTable
+            key={view.scope}
             rows={rows}
             scope={view.scope}
             selectedKey={selected.key}
@@ -166,7 +167,7 @@ export function FanbasesScreen() {
   return (
     <section className={styles.screen} aria-labelledby="fanbases-title">
       <h1 id="fanbases-title">{t('fanbasesUi.title')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {q.data && <Fanbases data={q.data} />}
       </QueryView>
     </section>

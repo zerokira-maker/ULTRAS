@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { ClubListItem } from '@/sim/football/views';
 import { getSimClient } from '../../sim/simClient';
 import { FocusButton } from '../../components/FocusButton';
+import { Loading } from '../../components/States';
 import { FocusInput } from '../../components/FocusInput';
 import { OptionGroup } from '../../components/OptionGroup';
 import { Swatch } from './common';
@@ -51,7 +52,7 @@ export function ClubPicker({
         {failed ? (
           <p role="alert">{t('error.generic')}</p>
         ) : (
-          <p className={screenStyles.dim}>{t('app.loading')}</p>
+          <Loading />
         )}
         {children}
       </div>

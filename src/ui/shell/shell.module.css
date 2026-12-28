@@ -28,8 +28,52 @@
   font-weight: 600;
 }
 
-.spacer {
-  flex: 1;
+.topbar > * {
+  flex: none;
+}
+
+.sums {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.next.next {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  text-align: right;
+}
+
+.next > * {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nextTitle {
+  font-weight: 600;
+}
+
+.small {
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+/* The words change with the state; the border only helps to find them. Not an outline: that is the focus. */
+.continue[data-state='decide'],
+.continue[data-state='match'] {
+  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--text);
+}
+
+.continue.continue.continue[aria-disabled='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  opacity: 0.7;
 }
 
 .sidebar {
@@ -53,6 +97,15 @@
   overflow: auto;
   min-width: 0;
   min-height: 0;
+  /* A focused row stays clear of the header of its table, and its ring whole at the bottom. */
+  scroll-padding-top: 3.25rem;
+  scroll-padding-bottom: 0.5rem;
+}
+
+/* The end of the page can always be scrolled above the notice. */
+.main[data-notice] {
+  padding-bottom: 5.5rem;
+  scroll-padding-bottom: 5.5rem;
 }
 
 /* A screen that fills the space left under the banners, instead of growing with its content. */
@@ -74,4 +127,43 @@
   color: var(--accent-text);
   font-size: 0.875rem;
   font-weight: 700;
+}
+
+.badge::after {
+  content: attr(data-count);
+}
+
+.deadline {
+  border-left-color: var(--focus);
+}
+
+.notice {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1rem;
+  z-index: 10;
+  max-width: min(36rem, 60vw);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 50%);
+}
+
+.noticeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.noticeText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.noticeText > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

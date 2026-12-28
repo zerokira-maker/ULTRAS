@@ -3,8 +3,10 @@ import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { GroupCash, OwnMoney } from '../components/Money';
+import { Failure, Loading } from '../components/States';
 import { MatchPlanList } from './MatchPlanList';
-import { formatCurrency, formatDate, formatSeason, formatShortDate } from '../format';
+import { formatDate, formatSeason, formatShortDate } from '../format';
 import { stopReasonLabel, useLanguage, weatherText } from './shared';
 import styles from './screens.module.css';
 
@@ -48,7 +50,9 @@ export function HomeScreen() {
         </div>
         <div className={styles.panel}>
           <h2>{t('homeExt.openTasks')}</h2>
-          {!tasks.data || tasks.data.active.length === 0 ? (
+          {!tasks.data ? (
+            tasks.errorKey ? <Failure errorKey={tasks.errorKey} onRetry={tasks.retry} /> : <Loading />
+          ) : tasks.data.active.length === 0 ? (
             <p className={styles.dim}>{t('homeExt.noTasks')}</p>
           ) : (
             <ul className={styles.list} data-testid="open-tasks">
@@ -71,7 +75,9 @@ export function HomeScreen() {
         </div>
         <div className={styles.panel}>
           <h2>{t('homeExt.latestNews')}</h2>
-          {!news.data || news.data.length === 0 ? (
+          {!news.data ? (
+            news.errorKey ? <Failure errorKey={news.errorKey} onRetry={news.retry} /> : <Loading />
+          ) : news.data.length === 0 ? (
             <p className={styles.dim}>{t('newsScreen.empty')}</p>
           ) : (
             <ul className={styles.list}>
@@ -91,12 +97,16 @@ export function HomeScreen() {
           <p data-testid="todays-weather">
             {t('weatherUi.today', { city: snapshot.weather.city, weather: weatherText(t, snapshot.weather) })}
           </p>
-          <p>{t('app.treasury', { amount: formatCurrency(snapshot.treasury, language) })}</p>
+          <p>
+            <GroupCash text={(amount) => t('app.treasury', { amount })} />
+          </p>
           <p>{t('app.unread', { count: snapshot.unreadCount })}</p>
           <p>
             {snapshot.protagonist.name} · {t(`role.${snapshot.protagonist.roleId ?? 'occasional-fan'}.name`)}
           </p>
-          <p>{t('homeExt.personalMoney', { amount: formatCurrency(snapshot.protagonist.personalMoney, language) })}</p>
+          <p>
+            <OwnMoney text={(amount) => t('homeExt.personalMoney', { amount })} />
+          </p>
         </div>
         <div className={styles.panel}>
           <h2>{t('home.lastStop')}</h2>

@@ -1,4 +1,5 @@
 /** Pure helpers of the football screens (testable without a DOM). */
+import { nextSort, type SortState } from '../../components/sorting';
 import type { ClubListItem, FootballerView, StandingRowView } from '@/sim/football/views';
 
 /** Lower-case without accents, for text search. */
@@ -49,20 +50,8 @@ export function tiersOf(clubs: readonly ClubListItem[]): { tier: number; shortNa
 
 export type StandingSortKey =
   'pos' | 'club' | 'played' | 'won' | 'drawn' | 'lost' | 'gf' | 'ga' | 'gd' | 'points';
-export interface SortState<K extends string> {
-  key: K;
-  dir: 'asc' | 'desc';
-}
-
-/** Click on a header: same key flips direction, new key starts at its natural direction. */
-export function nextSort<K extends string>(
-  current: SortState<K>,
-  key: K,
-  naturalDir: 'asc' | 'desc',
-): SortState<K> {
-  if (current.key === key) return { key, dir: current.dir === 'asc' ? 'desc' : 'asc' };
-  return { key, dir: naturalDir };
-}
+export { nextSort };
+export type { SortState };
 
 /** Sorted copy; ties fall back to the official position. */
 export function sortStandings(

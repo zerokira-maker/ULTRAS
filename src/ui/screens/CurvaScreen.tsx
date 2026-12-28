@@ -24,7 +24,7 @@ export function CurvaScreen() {
   return (
     <section className={styles.screen} aria-labelledby="curva-title">
       <h1 id="curva-title">{t('curvaUi.title')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {curva && life && (
           <>
             <p className={styles.dim}>

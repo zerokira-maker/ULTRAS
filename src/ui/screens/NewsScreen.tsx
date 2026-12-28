@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { OptionGroup } from '../components/OptionGroup';
+import { Enter } from '../components/Enter';
 import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -31,6 +32,10 @@ export function NewsScreen() {
         loading={media.loading || news.loading}
         errorKey={media.errorKey ?? news.errorKey}
         hasData={view !== null && news.data !== null}
+        retry={() => {
+          media.retry();
+          news.retry();
+        }}
       >
         {view && news.data && (
           <>
@@ -54,9 +59,11 @@ export function NewsScreen() {
                 />
               )}
             </div>
-            {tab === 'news' && <NewsTab news={news.data} filter={filter} press={view.press} />}
-            {tab === 'social' && <SocialTab view={view} />}
-            {tab === 'statements' && <StatementsTab view={view} />}
+            <Enter key={tab}>
+              {tab === 'news' && <NewsTab news={news.data} filter={filter} press={view.press} />}
+              {tab === 'social' && <SocialTab view={view} />}
+              {tab === 'statements' && <StatementsTab view={view} />}
+            </Enter>
           </>
         )}
       </QueryView>

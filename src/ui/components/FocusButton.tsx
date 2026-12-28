@@ -10,6 +10,8 @@ import styles from './ui.module.css';
 
 export interface FocusButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'className'> {
   onPress?: () => void;
+  /** Arrow pressed on it; false = handled here, the focus does not move by itself. */
+  onArrow?: (direction: string) => boolean;
   focusKey?: string;
   variant?: 'default' | 'primary' | 'danger' | 'nav';
   selected?: boolean;
@@ -19,6 +21,7 @@ export interface FocusButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
 
 export function FocusButton({
   onPress,
+  onArrow,
   focusKey,
   variant = 'default',
   selected = false,
@@ -31,6 +34,7 @@ export function FocusButton({
   const { ref, focused, focusSelf } = useFocusable<object, HTMLButtonElement>({
     ...(focusKey ? { focusKey } : {}),
     focusable: !disabled,
+    ...(onArrow ? { onArrowPress: onArrow } : {}),
     onEnterPress: () => ref.current?.click(),
   });
   const classes = [

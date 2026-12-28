@@ -34,7 +34,7 @@ export function ResultsScreen() {
   return (
     <section className={styles.screen} aria-labelledby="results-title">
       <h1 id="results-title">{t('results.title')}</h1>
-      <QueryView loading={index.loading} errorKey={index.errorKey} hasData={index.data !== null}>
+      <QueryView loading={index.loading} errorKey={index.errorKey} hasData={index.data !== null} retry={index.retry}>
         {index.data && (
           <TableSelector
             index={index.data}
@@ -45,7 +45,7 @@ export function ResultsScreen() {
             }}
           />
         )}
-        <QueryView loading={round.loading} errorKey={round.errorKey} hasData={view !== null}>
+        <QueryView loading={round.loading} errorKey={round.errorKey} hasData={view !== null} retry={round.retry}>
           {view && (
             <>
               <div className={fstyles.tabs}>

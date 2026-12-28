@@ -1,4 +1,5 @@
 import 'fake-indexeddb/auto';
+import { bandOf } from '@/ui/components/bands';
 import { describe, expect, it } from 'vitest';
 import it_ from '@/i18n/it.json';
 import { UltrasDb } from '@/save/db';
@@ -13,7 +14,6 @@ import {
   hiddenText,
   levelsOf,
   nextSort,
-  percentTone,
   sortMembers,
 } from '@/ui/screens/group/logic';
 import { SCREENS, uiStore } from '@/ui/uiStore';
@@ -79,7 +79,7 @@ describe('members table logic', () => {
   });
 
   it('keeps the colour bands total and lists the allowed discipline in order', () => {
-    expect([0, 25, 50, 70, 95].map(percentTone)).toEqual(['poor', 'low', 'mid', 'good', 'high']);
+    expect([0, 25, 50, 70, 95].map((v) => bandOf(v, 'percent'))).toEqual(['poor', 'low', 'mid', 'good', 'high']);
     expect(allowedDiscipline({ warn: true, suspend: false, demote: true, expel: true })).toEqual([
       'warn',
       'demote',

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { GroupBooks } from '@/sim/economy/views';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
+import { Enter } from '../components/Enter';
+import { GroupCash, LegalFund } from '../components/Money';
 import { formatCurrency, formatMonth, formatSeason, formatShortMonth } from '../format';
 import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
@@ -34,8 +36,6 @@ function Summary({ books }: { books: GroupBooks }) {
   const { months, expected } = books;
   const signed = (n: number) => `${n > 0 ? '+' : ''}${formatCurrency(n, language)}`;
   const facts: [string, string, string][] = [
-    ['cash', t('groupUi.treasury'), formatCurrency(books.cash, language)],
-    ['legal-fund', t('groupUi.legalFund'), formatCurrency(books.legalFund, language)],
     ['month', t('economyUi.thisMonth'), signed(months.net.at(-1) ?? 0)],
     ['season', t('economyUi.thisSeason'), signed(months.net.reduce((a, b) => a + b, 0))],
     [
@@ -47,6 +47,18 @@ function Summary({ books }: { books: GroupBooks }) {
   return (
     <div className={styles.panel}>
       <dl className={`${cstyles.stats} ${estyles.summary}`}>
+        <div>
+          <dt>{t('groupUi.treasury')}</dt>
+          <dd>
+            <GroupCash testId="economy-cash" />
+          </dd>
+        </div>
+        <div>
+          <dt>{t('groupUi.legalFund')}</dt>
+          <dd>
+            <LegalFund group={books.groupName} value={books.legalFund} testId="economy-legal-fund" />
+          </dd>
+        </div>
         {facts.map(([id, label, value]) => (
           <div key={id}>
             <dt>{label}</dt>
@@ -127,13 +139,15 @@ export function EconomyScreen() {
           options={TABS.map((value) => ({ value, label: t(`economyUi.tab.${value}`) }))}
         />
       </div>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {books ? (
           <>
             <Summary books={books} />
-            {tab !== 'merch' && tab !== 'accounts' && <Book books={books} tab={tab} />}
-            {tab === 'merch' && q.data?.merch && <MerchPanel merch={q.data.merch} />}
-            {tab === 'accounts' && q.data?.accounts && <AccountsPanel accounts={q.data.accounts} />}
+            <Enter key={tab}>
+              {tab !== 'merch' && tab !== 'accounts' && <Book books={books} tab={tab} />}
+              {tab === 'merch' && q.data?.merch && <MerchPanel merch={q.data.merch} />}
+              {tab === 'accounts' && q.data?.accounts && <AccountsPanel accounts={q.data.accounts} />}
+            </Enter>
           </>
         ) : (
           <p className={styles.notice}>{t('economyUi.noGroup')}</p>

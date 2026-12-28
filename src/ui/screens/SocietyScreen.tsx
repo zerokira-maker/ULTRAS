@@ -33,7 +33,7 @@ export function SocietyScreen() {
           {t('clubUi.clubPage')}
         </FocusButton>
       </div>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null} retry={q.retry}>
         {view && (
           <>
             <People view={view} />

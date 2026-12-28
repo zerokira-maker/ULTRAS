@@ -86,15 +86,6 @@ export function levelsOf(rows: readonly MemberRowView2[]): number[] {
   return [...new Set(rows.map((r) => r.level))].sort((a, b) => a - b);
 }
 
-/** Colour band (0-100 scale) of respect / morale / attachment cells. */
-export function percentTone(value: number): 'poor' | 'low' | 'mid' | 'good' | 'high' {
-  if (value < 20) return 'poor';
-  if (value < 40) return 'low';
-  if (value < 60) return 'mid';
-  if (value < 80) return 'good';
-  return 'high';
-}
-
 /** Ids of discipline actions the protagonist can take, in display order. */
 export function allowedDiscipline(
   actions: Record<'warn' | 'suspend' | 'demote' | 'expel', boolean>,

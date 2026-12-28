@@ -2,7 +2,11 @@ import { CASH_KINDS } from '@/sim/economy/ledger';
 import { useTranslation } from 'react-i18next';
 import type { GroupDetailView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
+import { Figure } from '../components/Figure';
+import { GroupCash, LegalFund } from '../components/Money';
 import { NameText } from '../components/NameLink';
+import { SortHeader, TableBox, useSort } from '../components/Table';
+import type { SortColumns } from '../components/sorting';
 import { formatCurrency, formatDate } from '../format';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -15,6 +19,8 @@ import cstyles from './career/career.module.css';
 import gstyles from './group/group.module.css';
 
 const STAT_KEYS = ['respect', 'reputation', 'publicImage', 'cohesion', 'heat'] as const;
+/** The numbers that count up or down to the new value. */
+const COUNTED: ReadonlySet<string> = new Set(['respect', 'cohesion', 'heat']);
 const TERM_KEYS = ['relations', 'results', 'morale', 'factions', 'ideology'] as const;
 
 function Stats({ g }: { g: GroupDetailView }) {
@@ -26,12 +32,21 @@ function Stats({ g }: { g: GroupDetailView }) {
         {STAT_KEYS.map((k) => (
           <div key={k}>
             <dt>{t(`groupUi.stat.${k}`)}</dt>
-            <dd>{Math.round(g.stats[k])}</dd>
+            <dd>
+              <Figure
+                id={`group:${g.id}:${k}`}
+                value={Math.round(g.stats[k])}
+                better={!g.ours ? 'neither' : k === 'heat' ? 'lower' : 'higher'}
+                count={COUNTED.has(k)}
+              />
+            </dd>
           </div>
         ))}
         <div>
           <dt>{t('groupUi.factionTension')}</dt>
-          <dd>{g.factionTension}</dd>
+          <dd>
+            <Figure id={`group:${g.id}:tension`} value={g.factionTension} better={g.ours ? 'lower' : 'neither'} />
+          </dd>
         </div>
       </dl>
       {/* The media screen is about our group only. */}
@@ -83,11 +98,11 @@ function Finance({ g }: { g: GroupDetailView }) {
       <dl className={cstyles.stats}>
         <div>
           <dt>{t('groupUi.treasury')}</dt>
-          <dd>{money(g.finance.treasury)}</dd>
+          <dd>{g.ours ? <GroupCash /> : money(g.finance.treasury)}</dd>
         </div>
         <div>
           <dt>{t('groupUi.legalFund')}</dt>
-          <dd>{money(g.finance.legalFund)}</dd>
+          <dd>{g.ours ? <LegalFund group={g.name} value={g.finance.legalFund} /> : money(g.finance.legalFund)}</dd>
         </div>
       </dl>
       <h3>{t('groupUi.monthlyProjection')}</h3>
@@ -177,6 +192,54 @@ function LineControl({ g }: { g: GroupDetailView }) {
         </FocusButton>
       </div>
     </div>
+  );
+}
+
+type FactionRow = GroupDetailView['factions'][number];
+type FactionKey = 'leader' | 'size' | 'strength' | 'age';
+const FACTION_COLUMNS: SortColumns<FactionRow, FactionKey> = {
+  leader: { value: (f) => f.leader?.name ?? null, dir: 'asc' },
+  size: { value: (f) => f.size, dir: 'desc' },
+  strength: { value: (f) => f.strength, dir: 'desc' },
+  age: { value: (f) => f.meanAge, dir: 'desc' },
+};
+
+function FactionsTable({ factions }: { factions: FactionRow[] }) {
+  const { t } = useTranslation();
+  const { sorted, head } = useSort(factions, FACTION_COLUMNS);
+  const header = (key: FactionKey, left = false) => (
+    <SortHeader label={t(`groupUi.faction.${key}`)} {...head(key)} className={left ? gstyles.left : undefined} />
+  );
+  return (
+    <TableBox>
+      <table className={gstyles.dense} data-testid="factions-table">
+        <thead>
+          <tr>
+            <th scope="col" className={gstyles.left}>
+              {t('groupUi.faction.kind')}
+            </th>
+            {header('leader', true)}
+            {header('size')}
+            {header('strength')}
+            {header('age')}
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((f) => (
+            <tr key={f.id}>
+              <td className={gstyles.left}>
+                {t(`faction.kind.${f.kind}`)}
+                {f.withProtagonist ? ` (${t('groupUi.faction.yours')})` : ''}
+              </td>
+              <td className={gstyles.left}>{f.leader?.name ?? '—'}</td>
+              <td>{f.size}</td>
+              <td>{f.strength}%</td>
+              <td>{f.meanAge}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableBox>
   );
 }
 
@@ -288,37 +351,7 @@ function Body({ g }: { g: GroupDetailView }) {
         {g.factions.length === 0 ? (
           <p className={styles.dim}>{t('groupUi.factionsEmpty')}</p>
         ) : (
-          <div className={gstyles.tableWrap}>
-            <table className={gstyles.dense} data-testid="factions-table">
-              <thead>
-                <tr>
-                  <th scope="col" className={gstyles.left}>
-                    {t('groupUi.faction.kind')}
-                  </th>
-                  <th scope="col" className={gstyles.left}>
-                    {t('groupUi.faction.leader')}
-                  </th>
-                  <th scope="col">{t('groupUi.faction.size')}</th>
-                  <th scope="col">{t('groupUi.faction.strength')}</th>
-                  <th scope="col">{t('groupUi.faction.age')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {g.factions.map((f) => (
-                  <tr key={f.id}>
-                    <td className={gstyles.left}>
-                      {t(`faction.kind.${f.kind}`)}
-                      {f.withProtagonist ? ` (${t('groupUi.faction.yours')})` : ''}
-                    </td>
-                    <td className={gstyles.left}>{f.leader?.name ?? '—'}</td>
-                    <td>{f.size}</td>
-                    <td>{f.strength}%</td>
-                    <td>{f.meanAge}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <FactionsTable factions={g.factions} />
         )}
       </div>
 
@@ -358,7 +391,7 @@ export function GroupScreen() {
   return (
     <section className={styles.screen} aria-labelledby="group-title">
       <h1 id="group-title">{g ? g.name : t('groupScreen.title')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null} retry={q.retry}>
         {g && <Body g={g} />}
       </QueryView>
     </section>

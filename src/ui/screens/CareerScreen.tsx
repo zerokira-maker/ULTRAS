@@ -80,7 +80,7 @@ export function CareerScreen() {
   return (
     <section className={styles.screen} aria-labelledby="career-title">
       <h1 id="career-title">{t('careerScreen.title')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={o !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={o !== null} retry={q.retry}>
         {o && (
           <>
             <div className={styles.grid}>

@@ -1,7 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import type { FanbasePairView, FanbaseSideView } from '@/sim/rivals/views';
+import { RIVALRY_TYPES } from '@/sim/rivals/types';
 import { FocusButton } from '../../components/FocusButton';
+import { CellChange } from '../../components/Figure';
 import { NameText } from '../../components/NameLink';
+import { SortHeader, TableBox, useSort } from '../../components/Table';
+import type { SortColumns } from '../../components/sorting';
+import { Tone } from '../../components/Tone';
 import { formatDate } from '../../format';
 import { useLanguage } from '../shared';
 import { lastEpisode, type FanbasesScope } from './logic';
@@ -12,6 +17,16 @@ export const rowFocusKey = (key: string) => `fanbase-${key}`;
 
 export const pairName = (pair: { a: FanbaseSideView; b: FanbaseSideView }) =>
   `${pair.a.club.name} – ${pair.b.club.name}`;
+
+type SortKey = 'name' | 'type' | 'value' | 'members' | 'last';
+const COLUMNS: SortColumns<FanbasePairView, SortKey> = {
+  name: { value: pairName, dir: 'asc' },
+  type: { value: (p) => RIVALRY_TYPES.indexOf(p.type), dir: 'asc' },
+  value: { value: (p) => p.value, dir: 'desc' },
+  members: { value: (p) => p.b.numbers, dir: 'desc' },
+  last: { value: (p) => lastEpisode(p)?.date ?? null, dir: 'desc' },
+};
+const OWN_COLUMNS = { ...COLUMNS, name: { ...COLUMNS.name, value: (p: FanbasePairView) => p.b.club.name } };
 
 /** Dense table of the pairs; ours name the other fanbase only and say more about it. */
 export function PairTable({
@@ -28,33 +43,28 @@ export function PairTable({
   const { t } = useTranslation();
   const language = useLanguage();
   const own = scope === 'own';
+  const { sorted, head } = useSort(rows, own ? OWN_COLUMNS : COLUMNS);
   return (
-    <div className={`${gstyles.tableWrap} ${fstyles.table}`}>
+    <TableBox className={fstyles.table}>
       <table className={gstyles.dense} aria-label={t('fanbasesUi.tableLabel')} data-testid="fanbases-table">
         <thead>
           <tr>
-            <th scope="col" className={gstyles.left}>
-              {t(own ? 'fanbasesUi.column.fanbase' : 'fanbasesUi.column.pair')}
-            </th>
-            <th scope="col" className={gstyles.left}>
-              {t('fanbasesUi.column.type')}
-            </th>
-            <th scope="col">{t('fanbasesUi.column.value')}</th>
+            <SortHeader label={t(own ? 'fanbasesUi.column.fanbase' : 'fanbasesUi.column.pair')} {...head('name')} className={gstyles.left} />
+            <SortHeader label={t('fanbasesUi.column.type')} {...head('type')} className={gstyles.left} />
+            <SortHeader label={t('fanbasesUi.column.value')} {...head('value')} />
             {own && (
               <>
-                <th scope="col">{t('fanbasesUi.column.members')}</th>
+                <SortHeader label={t('fanbasesUi.column.members')} {...head('members')} />
                 <th scope="col" className={`${gstyles.left} ${fstyles.wrap}`}>
                   {t('fanbasesUi.column.ideology')}
                 </th>
               </>
             )}
-            <th scope="col" className={gstyles.left}>
-              {t('fanbasesUi.column.last')}
-            </th>
+            <SortHeader label={t('fanbasesUi.column.last')} {...head('last')} className={gstyles.left} />
           </tr>
         </thead>
         <tbody>
-          {rows.map((p) => {
+          {sorted.map((p) => {
             const on = p.key === selectedKey;
             const name = own ? p.b.club.name : pairName(p);
             const last = lastEpisode(p);
@@ -75,7 +85,11 @@ export function PairTable({
                   </FocusButton>
                 </td>
                 <td className={gstyles.left}>{t(`rivalry.type.${p.type}`)}</td>
-                <td>{p.value}</td>
+                <td>
+                  <CellChange id={`pair:${p.key}`} value={p.value} better="neither">
+                    <Tone value={p.value} scale="relation" />
+                  </CellChange>
+                </td>
                 {own && (
                   <>
                     <td>{p.b.numbers}</td>
@@ -104,6 +118,6 @@ export function PairTable({
           })}
         </tbody>
       </table>
-    </div>
+    </TableBox>
   );
 }

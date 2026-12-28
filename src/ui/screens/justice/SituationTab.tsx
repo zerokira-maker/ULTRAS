@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import type { HomeStockView, JusticeView } from '@/sim/law/views';
 import { FocusButton } from '../../components/FocusButton';
+import { Figure } from '../../components/Figure';
 import { FocusRegion } from '../../components/FocusRegion';
 import { FocusStop } from '../../components/FocusStop';
 import { NameText } from '../../components/NameLink';
+import { LegalFund } from '../../components/Money';
 import { formatCurrency, formatDate } from '../../format';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
@@ -21,7 +23,9 @@ function You({ view }: { view: JusticeView }) {
   return (
     <FocusStop focusKey="justice-you" className={card} data-testid="justice-protagonist">
       <h2>{t('justice.you.title')}</h2>
-      <p>{t('justice.heat', { heat })}</p>
+      <p>
+        <Figure id="me:heat" value={Math.round(heat)} better="lower" count show={(n) => t('justice.heat', { heat: n })} />
+      </p>
       {daspo ? (
         <p role="status" data-testid="justice-daspo">
           {t('justice.daspo.active', {
@@ -54,8 +58,18 @@ function OurGroup({ view }: { view: JusticeView }) {
       <h2>{t('justice.group.title')}</h2>
       {group ? (
         <>
-          <p>{t('justice.group.heat', { name: group.name, heat: group.heat })}</p>
-          <p>{t('justice.group.legalFund', { amount: formatCurrency(group.legalFund, language) })}</p>
+          <p>
+            <Figure
+              id={`justice:${group.name}:heat`}
+              value={Math.round(group.heat)}
+              better="lower"
+              count
+              show={(n) => t('justice.group.heat', { name: group.name, heat: n })}
+            />
+          </p>
+          <p>
+            <LegalFund group={group.name} value={group.legalFund} text={(amount) => t('justice.group.legalFund', { amount })} />
+          </p>
           <p className={cstyles.sub}>
             {t(group.strictChecks ? 'justice.group.strict' : 'justice.group.normal', {
               threshold: thresholds.strictChecks,

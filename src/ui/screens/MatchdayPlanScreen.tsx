@@ -6,6 +6,7 @@ import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { Failure, Loading } from '../components/States';
 import { FocusInput } from '../components/FocusInput';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
@@ -42,7 +43,7 @@ export function MatchdayPlanScreen() {
     [actions, view?.match],
   );
 
-  if (!view) return <p className={styles.dim}>{q.errorKey ? t(q.errorKey) : t('app.loading')}</p>;
+  if (!view) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
   const { plan, access, limits } = view;
   const editable = view.lockedReason === null && !busy;
   const can = (part: keyof typeof access) => editable && access[part];

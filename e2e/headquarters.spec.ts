@@ -77,11 +77,13 @@ async function moveTo(page: Page, target: Locator): Promise<void> {
 
 /** Nothing wider than its box, no text missing (it would show its key). */
 async function expectTidy(page: Page): Promise<void> {
-  const wide = await page.evaluate(() => {
-    const main = document.querySelector('main')!;
-    return main.scrollWidth - main.clientWidth;
-  });
-  expect(wide).toBe(0);
+  // A table finds out that it is too wide just before it is painted.
+  const wide = () =>
+    page.evaluate(() => {
+      const main = document.querySelector('main')!;
+      return main.scrollWidth - main.clientWidth;
+    });
+  await expect.poll(wide).toBe(0);
   const text = await page.getByRole('main').innerText();
   expect(text.match(/\b(?:hqUi|hqPlace|hqMsg|groupUi|inventory|error)\.[\w.-]+/g) ?? []).toEqual([]);
 }

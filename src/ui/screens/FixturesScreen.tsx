@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
+import { TableBox } from '../components/Table';
 import { MatchDayActions } from './MatchDayActions';
 import { formatShortDate } from '../format';
 import { ClubLink, QueryView, Tabs, roundText, scoreText } from './football/common';
@@ -36,8 +37,8 @@ export function FixturesScreen() {
           label: t(`fixtures.filterOption.${f}`),
         }))}
       />
-      <QueryView loading={fixtures.loading} errorKey={fixtures.errorKey} hasData={fixtures.data !== null}>
-        <div className={fstyles.tableWrap}>
+      <QueryView loading={fixtures.loading} errorKey={fixtures.errorKey} hasData={fixtures.data !== null} retry={fixtures.retry}>
+        <TableBox>
           <table className={fstyles.dense} data-testid="fixtures-table">
             <thead>
               <tr>
@@ -88,7 +89,7 @@ export function FixturesScreen() {
               })}
             </tbody>
           </table>
-        </div>
+        </TableBox>
         {list.length === 0 && <p className={styles.dim}>{t('fixtures.empty')}</p>}
       </QueryView>
     </section>

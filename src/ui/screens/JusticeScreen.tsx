@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { OptionGroup } from '../components/OptionGroup';
+import { Enter } from '../components/Enter';
 import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -39,13 +40,13 @@ export function JusticeScreen() {
           options={tabs.map((value) => ({ value, label: labelOf(value) }))}
         />
       </div>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null} retry={q.retry}>
         {view && (
-          <>
+          <Enter key={tab}>
             {tab === 'situation' && <SituationTab view={view} />}
             {tab === 'trials' && <TrialsTab view={view} />}
             {tab === 'group' && <GroupTab view={view} />}
-          </>
+          </Enter>
         )}
       </QueryView>
     </section>

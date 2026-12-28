@@ -1443,6 +1443,7 @@
     "relations": "Rapporti della tifoseria"
   },
   "standings": {
+    "trend": "La freccia accanto alla posizione dice quanti posti sono cambiati dall'ultima volta che hai guardato la classifica.",
     "title": "Classifiche",
     "currentSeason": "Stagione in corso",
     "pastSeason": "Stagione passata",
@@ -10385,6 +10386,8 @@
     "openEconomy": "Apri i conti"
   },
   "membersUi": {
+    "clearFilters": "Togli i filtri",
+    "noMatch": "Nessun membro corrisponde ai filtri.",
     "backToMessage": "Torna al messaggio",
     "title": "Membri · {group}",
     "search": "Cerca per nome",
@@ -10396,7 +10399,6 @@
     "noFaction": "Nessuna fazione",
     "onlyUnavailable": "Solo indisponibili",
     "count": "{shown} di {total}",
-    "sortBy": "Ordina per {column}",
     "column": {
       "name": "Nome",
       "age": "Età",
@@ -15997,5 +15999,29 @@
       "ourMatches": "Le nostre partite: {matches}",
       "more": "e altre {count}"
     }
+  },
+  "shell": {
+    "next": "{date} · {kind}",
+    "noAppointment": "Nessuna fermata prevista",
+    "waiting": "In attesa di una tua decisione",
+    "matchToday": "Oggi si gioca",
+    "busy": "Un momento…",
+    "toDecide": "Da decidere: {count}",
+    "trials": "Processi in attesa dell'avvocato: {count}",
+    "newMessage": "Nuovo messaggio",
+    "newMessages": "Nuovi messaggi: {count}",
+    "open": "Apri",
+    "due": "Scade {when}",
+    "dueHint": "Il giorno della scadenza il tempo si ferma finché non scegli.",
+    "dueOthers": "Altri compiti in scadenza: {count}",
+    "choose": "Scegli"
+  },
+  "changes": {
+    "better": "(meglio per te)",
+    "worse": "(peggio per te)",
+    "neutral": "(variazione)"
+  },
+  "states": {
+    "failure": "I dati non sono arrivati, ma la partita non è cambiata. Riprova, oppure passa a un'altra schermata."
   }
 }

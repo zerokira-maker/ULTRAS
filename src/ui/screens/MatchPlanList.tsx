@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { Failure, Loading } from '../components/States';
 import { formatCurrency, formatShortDate } from '../format';
 import { uiStore } from '../uiStore';
 import { startPlay, startSimulate } from './match/actions';
@@ -23,7 +24,7 @@ export function MatchPlanList({ limit }: { limit: number }) {
       if (!err) uiStore.getState().openMatch(matchId);
     });
   const q = useSimQuery((c) => c.getMatchPlans(limit), [snapshot, limit]);
-  if (!q.data) return <p className={styles.dim}>{q.errorKey ? t(q.errorKey) : t('app.loading')}</p>;
+  if (!q.data) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
   if (q.data.length === 0) return <p className={styles.dim}>{t('homeExt.noMatches')}</p>;
   return (
     <>

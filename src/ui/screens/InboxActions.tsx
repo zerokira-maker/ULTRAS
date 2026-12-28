@@ -3,6 +3,7 @@ import type { InboxMessage } from '@/core/world';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
+import { Failure, Loading } from '../components/States';
 import { NamedText } from '../components/NamedText';
 import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from './shared';
@@ -17,7 +18,7 @@ export function DecisionPanel({ message }: { message: InboxMessage }) {
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getDecision(message.id), [snapshot, message.id]);
   const d = q.data;
-  if (!d) return q.errorKey ? <p role="alert">{t(q.errorKey)}</p> : null;
+  if (!d) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
 
   if (d.resolved) {
     return (
@@ -69,7 +70,7 @@ export function VacancyPanel({ message }: { message: InboxMessage }) {
   const busy = useGameStore((s) => s.busy);
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getCareerOptions(), [snapshot]);
-  if (!q.data) return q.errorKey ? <p role="alert">{t(q.errorKey)}</p> : null;
+  if (!q.data) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
   return (
     <div data-testid="vacancy-panel">
       {(message.vacancies ?? []).map((roleId) => {
@@ -105,7 +106,7 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
   const busy = useGameStore((s) => s.busy);
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getTasks(), [snapshot]);
-  if (!q.data) return q.errorKey ? <p role="alert">{t(q.errorKey)}</p> : null;
+  if (!q.data) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
   const task = q.data.active.find((x) => x.id === message.refId);
   if (!task) {
     const record = q.data.history.find((h) => h.id === message.refId);

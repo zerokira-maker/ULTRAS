@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { BookView } from '@/sim/economy/views';
+import { TableBox } from '../../components/Table';
 import { formatNumber, formatSigned } from '../../format';
 import { FocusRow } from '../justice/Parts';
 import { useLanguage } from '../shared';
@@ -48,7 +49,7 @@ export function BookTable({
     </FocusRow>
   );
   return (
-    <div className={gstyles.tableWrap}>
+    <TableBox>
       <table className={`${gstyles.dense} ${estyles.book}`} aria-label={label} data-testid={testId}>
         <thead>
           <tr>
@@ -77,6 +78,6 @@ export function BookTable({
           )}
         </tbody>
       </table>
-    </div>
+    </TableBox>
   );
 }

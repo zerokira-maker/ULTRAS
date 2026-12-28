@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
+import { TableBox } from '../components/Table';
 import { formatSeason } from '../format';
 import { ClubLink, QueryView } from './football/common';
 import styles from './screens.module.css';
@@ -15,13 +16,13 @@ export function HonoursScreen() {
   return (
     <section className={styles.screen} aria-labelledby="honours-title">
       <h1 id="honours-title">{t('honours.title')}</h1>
-      <QueryView loading={honours.loading} errorKey={honours.errorKey} hasData={data !== null}>
+      <QueryView loading={honours.loading} errorKey={honours.errorKey} hasData={data !== null} retry={honours.retry}>
         {data && data.cup.length === 0 && <p className={styles.dim}>{t('honours.empty')}</p>}
         {data?.leagues.map((league) =>
           league.seasons.length === 0 ? null : (
             <div key={league.leagueId} className={styles.panel}>
               <h2>{league.name}</h2>
-              <div className={fstyles.tableWrap}>
+              <TableBox>
                 <table className={fstyles.dense}>
                   <thead>
                     <tr>
@@ -60,14 +61,14 @@ export function HonoursScreen() {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableBox>
             </div>
           ),
         )}
         {data && data.cup.length > 0 && (
           <div className={styles.panel}>
             <h2>{t('honours.cup')}</h2>
-            <div className={fstyles.tableWrap}>
+            <TableBox>
               <table className={fstyles.dense}>
                 <thead>
                   <tr>
@@ -90,7 +91,7 @@ export function HonoursScreen() {
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableBox>
           </div>
         )}
       </QueryView>

@@ -433,6 +433,29 @@ export const audioSchema = z.object({
 });
 export type AudioConfig = z.infer<typeof audioSchema>;
 
+/* --------------------------------------------------------------- interface */
+
+const rising = z
+  .tuple([z.number(), z.number(), z.number(), z.number()])
+  .refine((b) => b.every((v, i) => i === 0 || v > (b[i - 1] as number)), 'bands must rise');
+
+/** Feedback of the interface outside the match (sez. 26.2). */
+export const interfaceSchema = z.object({
+  /** A screen or a tab that opens: fade, and a shift in rem. `still` = screens that open at once. */
+  enter: z.object({ ms: z.number().int().min(0).max(250), shift: min0.max(1), still: z.array(z.string()) }),
+  /** A number that changed: how long its cell stays lit, how long it takes to count to the new value. */
+  change: z.object({ glowMs: z.number().int().min(0).max(5000), countMs: z.number().int().min(0).max(1500) }),
+  /** Seconds a notice stays when nobody is on it. */
+  notice: z.object({ seconds: positive.max(60) }),
+  /** From how many days before a choice with a deadline is shown on every screen. */
+  deadlineDays: z.number().int().min(0).max(14),
+  /** Nothing is said of a loading shorter than this. */
+  loadingDelayMs: z.number().int().min(0).max(2000),
+  /** Colour bands: first value of the second, third, fourth and fifth one. */
+  bands: z.object({ attribute: rising, percent: rising, relation: rising }),
+});
+export type InterfaceConfig = z.infer<typeof interfaceSchema>;
+
 export interface Presentation {
   formations: Formations;
   phrases: Phrases;
@@ -440,4 +463,5 @@ export interface Presentation {
   stands: StandsConfig;
   quality: QualityConfig;
   audio: AudioConfig;
+  interface: InterfaceConfig;
 }

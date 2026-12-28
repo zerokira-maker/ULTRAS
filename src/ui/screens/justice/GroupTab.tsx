@@ -5,6 +5,7 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusRegion } from '../../components/FocusRegion';
 import { FocusStop } from '../../components/FocusStop';
+import { GroupCash, LegalFund } from '../../components/Money';
 import { formatCurrency, formatList } from '../../format';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -114,14 +115,14 @@ function Fund({
         <div className={jstyles.sums} role="status">
           <p>
             <span className={cstyles.sub}>{t('justiceUi.fund.legal')}</span>
-            <strong className={styles.big} data-testid="fund-legal">
-              {money(group.legalFund)}
+            <strong className={styles.big}>
+              <LegalFund group={group.name} value={group.legalFund} testId="fund-legal" count={false} />
             </strong>
           </p>
           <p>
             <span className={cstyles.sub}>{t('justiceUi.fund.treasury')}</span>
-            <strong className={styles.big} data-testid="fund-treasury">
-              {money(group.treasury)}
+            <strong className={styles.big}>
+              <GroupCash testId="fund-treasury" count={false} />
             </strong>
           </p>
         </div>

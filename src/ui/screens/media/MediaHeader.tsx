@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { MediaView } from '@/sim/media/views';
 import { FocusButton } from '../../components/FocusButton';
+import { Figure } from '../../components/Figure';
 import { uiStore } from '../../uiStore';
 import styles from '../screens.module.css';
 import sstyles from '../society/society.module.css';
@@ -20,7 +21,9 @@ export function MediaHeader({ view }: { view: MediaView | null }) {
         <div className={mstyles.image} data-testid="media-image">
           <div className={sstyles.meterHead}>
             <span>{label}</span>
-            <strong>{t('mediaUi.image.value', { value: view.image })}</strong>
+            <strong>
+              <Figure id={`media:${view.group.id}:image`} value={view.image} better="higher" show={(value) => t('mediaUi.image.value', { value })} />
+            </strong>
           </div>
           <div
             className={sstyles.meter}

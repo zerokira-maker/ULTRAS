@@ -3,6 +3,7 @@ import type { GiveTo } from '@/data/schemas/purseBalance';
 import type { PurseView } from '@/sim/economy/purseViews';
 import type { BookView } from '@/sim/economy/views';
 import { FocusButton } from '../../components/FocusButton';
+import { OwnMoney } from '../../components/Money';
 import { formatCurrency, formatList, formatSeason, formatShortMonth } from '../../format';
 import { useSimQuery } from '../../sim/useSimQuery';
 import { gameStore, useGameActions, useGameStore } from '../../store/gameStore';
@@ -26,7 +27,6 @@ function Summary({ purse }: { purse: PurseView }) {
   const signed = (n: number) => `${n > 0 ? '+' : ''}${euro(n)}`;
   const { net } = purse.months;
   const facts: [string, string, string][] = [
-    ['pocket', t('purseUi.pocket'), euro(purse.money)],
     ['month', t('economyUi.thisMonth'), signed(net.at(-1) ?? 0)],
     ['season', t('economyUi.thisSeason'), signed(net.reduce((a, b) => a + b, 0))],
     ['salary', t('purseUi.salary'), euro(purse.salary)],
@@ -35,6 +35,12 @@ function Summary({ purse }: { purse: PurseView }) {
   return (
     <div className={styles.panel}>
       <dl className={`${cstyles.stats} ${estyles.summary}`}>
+        <div>
+          <dt>{t('purseUi.pocket')}</dt>
+          <dd>
+            <OwnMoney testId="purse-pocket" />
+          </dd>
+        </div>
         {facts.map(([id, label, value]) => (
           <div key={id}>
             <dt>{label}</dt>
@@ -167,7 +173,7 @@ export function MoneyTab() {
   const q = useSimQuery((c) => c.getPurse(), [snapshot]);
   const purse = q.data;
   return (
-    <QueryView loading={q.loading} errorKey={q.errorKey} hasData={purse !== null}>
+    <QueryView loading={q.loading} errorKey={q.errorKey} hasData={purse !== null} retry={q.retry}>
       {purse && (
         <>
           <Summary purse={purse} />

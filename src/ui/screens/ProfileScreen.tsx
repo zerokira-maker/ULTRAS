@@ -4,11 +4,15 @@ import type { TFunction } from 'i18next';
 import { HIDDEN_KEYS } from '@/data/schemas/people';
 import type { ProtagonistView } from '@/sim/career/views';
 import { OptionGroup } from '../components/OptionGroup';
+import { bandOf } from '../components/bands';
+import { Enter } from '../components/Enter';
+import { CellChange, Figure } from '../components/Figure';
+import { OwnMoney } from '../components/Money';
 import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { formatCurrency, formatDate } from '../format';
 import { QueryView } from './football/common';
-import { ATTRIBUTE_GROUPS, attrTone, neighbourhoodZoneKey } from './career/logic';
+import { ATTRIBUTE_GROUPS, neighbourhoodZoneKey } from './career/logic';
 import { MoneyTab } from './profile/MoneyTab';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -27,8 +31,23 @@ function Stat({ label, value }: { label: string; value: ReactNode }) {
   );
 }
 
+const Attribute = ({ value }: { value: number }) => (
+  <span className={`${cstyles.attrValue} ${cstyles[bandOf(value, 'attribute')]}`}>{value}</span>
+);
+
 /** One attribute cell: the number is always shown, the colour is a second cue. */
-export function AttributeCell({ t, name, value }: { t: TFunction; name: string; value: number | null }) {
+export function AttributeCell({
+  t,
+  name,
+  value,
+  changeId,
+}: {
+  t: TFunction;
+  name: string;
+  value: number | null;
+  /** Says how it has grown: the protagonist's own. */
+  changeId?: string;
+}) {
   return (
     <li className={cstyles.attr}>
       <span>{name}</span>
@@ -36,8 +55,12 @@ export function AttributeCell({ t, name, value }: { t: TFunction; name: string; 
         <span className={`${cstyles.attrValue} ${cstyles.unknown}`} aria-label={t('profile.hiddenValue')}>
           ?
         </span>
+      ) : changeId ? (
+        <CellChange id={changeId} value={value} better="higher">
+          <Attribute value={value} />
+        </CellChange>
       ) : (
-        <span className={`${cstyles.attrValue} ${cstyles[attrTone(value)]}`}>{value}</span>
+        <Attribute value={value} />
       )}
     </li>
   );
@@ -62,7 +85,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
             <Stat label={t('profile.mainRole')} value={t(`role.${p.roles[0] ?? 'occasional-fan'}.name`)} />
             {p.roles[1] && <Stat label={t('profile.secondRole')} value={t(`role.${p.roles[1]}.name`)} />}
             <Stat label={t('profile.level')} value={p.level} />
-            <Stat label={t('profile.respect')} value={Math.round(status.respect)} />
+            <Stat label={t('profile.respect')} value={<Figure id="me:respect" value={Math.round(status.respect)} better="higher" count />} />
             <Stat label={t('profile.joinedOn')} value={p.joinedOn ? formatDate(p.joinedOn, language, false) : '—'} />
             <Stat label={t('profile.attendance')} value={t('profile.attendanceValue', { home: p.attendance.home, away: p.attendance.away })} />
             <Stat
@@ -75,9 +98,9 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         <div className={styles.panel}>
           <h2>{t('profile.condition')}</h2>
           <dl className={cstyles.stats}>
-            <Stat label={t('profile.morale')} value={Math.round(status.morale)} />
-            <Stat label={t('profile.fitness')} value={Math.round(status.condition)} />
-            <Stat label={t('profile.availability')} value={`${Math.round(status.availability)}%`} />
+            <Stat label={t('profile.morale')} value={<Figure id="me:morale" value={Math.round(status.morale)} better="higher" />} />
+            <Stat label={t('profile.fitness')} value={<Figure id="me:condition" value={Math.round(status.condition)} better="higher" />} />
+            <Stat label={t('profile.availability')} value={<Figure id="me:availability" value={Math.round(status.availability)} better="higher" show={(n) => `${n}%`} />} />
             <Stat
               label={t('profile.injury')}
               value={status.injuryUntil ? t('profile.injuredUntil', { date: formatDate(status.injuryUntil, language, false) }) : t('profile.fit')}
@@ -89,7 +112,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
           <dl className={cstyles.stats}>
             <Stat label={t('profile.occupation')} value={t(`career.occupation.${p.job.kind}`)} />
             <Stat label={t('profile.salary')} value={money(p.job.monthlySalary)} />
-            <Stat label={t('profile.standing')} value={Math.round(p.job.standing)} />
+            <Stat label={t('profile.standing')} value={<Figure id={`me:standing:${p.job.kind}`} value={Math.round(p.job.standing)} better="higher" />} />
             <Stat
               label={t('profile.absences')}
               value={
@@ -98,7 +121,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
                   : p.job.absences
               }
             />
-            <Stat label={t('profile.money')} value={money(p.personalMoney)} />
+            <Stat label={t('profile.money')} value={<OwnMoney />} />
             <Stat label={t('profile.residence')} value={[hoodLabel, p.residence.city].filter(Boolean).join(', ')} />
           </dl>
         </div>
@@ -108,9 +131,9 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
             <Stat label={t('profile.partner')} value={t(`profile.partnerState.${partner}`, loved ?? {})} />
             {person && since && <Stat label={t(`profile.partnerSince.${partner}`)} value={formatDate(since, language, false)} />}
             {person && (
-              <Stat label={t('profile.partnerSatisfaction', { name: person.firstName })} value={Math.round(p.personalLife.partnerSatisfaction)} />
+              <Stat label={t('profile.partnerSatisfaction', { name: person.firstName })} value={<Figure id={`me:partner:${since ?? person.firstName}`} value={Math.round(p.personalLife.partnerSatisfaction)} better="higher" />} />
             )}
-            <Stat label={t('profile.familyPressure')} value={Math.round(p.personalLife.familyPressure)} />
+            <Stat label={t('profile.familyPressure')} value={<Figure id="me:family" value={Math.round(p.personalLife.familyPressure)} better="lower" />} />
             <Stat label={t('profile.children')} value={p.personalLife.children} />
           </dl>
         </div>
@@ -125,7 +148,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
                   : t('profile.none')
               }
             />
-            <Stat label={t('profile.heat')} value={Math.round(status.heat)} />
+            <Stat label={t('profile.heat')} value={<Figure id="me:heat" value={Math.round(status.heat)} better="lower" count />} />
             <Stat
               label={t('profile.cases')}
               value={p.legalRecord.length === 0 ? t('profile.none') : p.legalRecord.length}
@@ -138,7 +161,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
           <h2>{t(`profile.group.${g}`)}</h2>
           <ul className={cstyles.attrGrid}>
             {ATTRIBUTE_GROUPS[g].map((k) => (
-              <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={p.attributes[k]} />
+              <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={p.attributes[k]} changeId={`me:${k}`} />
             ))}
           </ul>
         </div>
@@ -165,7 +188,7 @@ export function ProfileScreen() {
   return (
     <section className={styles.screen} aria-labelledby="profile-title">
       {!q.data && <h1 id="profile-title">{t('profile.title')}</h1>}
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {q.data && (
           <>
             <div className={mstyles.header}>
@@ -182,7 +205,7 @@ export function ProfileScreen() {
                 options={TABS.map((value) => ({ value, label: t(`profile.tab.${value}`) }))}
               />
             </div>
-            {tab === 'card' ? <ProfileBody p={q.data} /> : <MoneyTab />}
+            <Enter key={tab}>{tab === 'card' ? <ProfileBody p={q.data} /> : <MoneyTab />}</Enter>
           </>
         )}
       </QueryView>

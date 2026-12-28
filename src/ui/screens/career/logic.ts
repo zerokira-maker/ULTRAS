@@ -9,20 +9,6 @@ import type { RoleOptionView } from '@/sim/career/views';
 
 export { ATTRIBUTE_GROUPS, IDEOLOGY_AXES };
 
-export type AttrTone = 'poor' | 'low' | 'mid' | 'good' | 'high';
-
-/** Colour band of a 1-20 attribute (sez. 26: colour-coded grid). */
-export function attrTone(value: number): AttrTone {
-  if (value <= 5) return 'poor';
-  if (value <= 9) return 'low';
-  if (value <= 13) return 'mid';
-  if (value <= 16) return 'good';
-  return 'high';
-}
-
-/** Attribute colours must never be the only cue: the number is always printed. */
-export const ATTR_TONES: readonly AttrTone[] = ['poor', 'low', 'mid', 'good', 'high'];
-
 /* ------------------------------------------------------------ new game form */
 
 type OccupationConfig = { ageRange: { min: number; max: number } };

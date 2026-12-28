@@ -32,7 +32,7 @@ export function StandingsScreen() {
   const honours = useSimQuery((c) => c.getHonours(), [date]);
   const tableId = tableChoice ?? index.data?.followedTableId ?? '';
   const current = useSimQuery(
-    (c) => (tableId ? c.getStandings(tableId) : Promise.reject(new Error('error.generic'))),
+    (c) => (tableId ? c.getStandings(tableId) : Promise.resolve(null)),
     [date, tableId],
   );
   const past = useSimQuery(
@@ -78,17 +78,22 @@ export function StandingsScreen() {
           {t('standings.newerSeason')}
         </FocusButton>
       </div>
-      <QueryView loading={index.loading} errorKey={index.errorKey} hasData={index.data !== null}>
+      <QueryView loading={index.loading} errorKey={index.errorKey} hasData={index.data !== null} retry={index.retry}>
         {index.data && <TableSelector index={index.data} tableId={tableId} onChange={setTableChoice} />}
         <QueryView
-          loading={pastSeason === null ? current.loading : past.loading}
+          loading={pastSeason === null ? current.loading || !tableId : past.loading}
           errorKey={pastSeason === null ? current.errorKey : past.errorKey}
           hasData={pastSeason === null ? current.data !== null : past.data !== null}
+          retry={pastSeason === null ? current.retry : past.retry}
         >
           {rows.length === 0 ? (
             <p className={styles.dim}>{t('standings.empty')}</p>
           ) : (
-            <StandingsTable rows={rows} showForm={pastSeason === null} />
+            <StandingsTable
+              rows={rows}
+              showForm={pastSeason === null}
+              trendId={pastSeason === null && current.data ? `standings:${current.data.tableId}:${current.data.season}` : null}
+            />
           )}
           {pastSeason === null && (
             <div className={fstyles.legend}>

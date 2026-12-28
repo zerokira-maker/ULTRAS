@@ -1443,6 +1443,7 @@
     "relations": "Fanbase relations"
   },
   "standings": {
+    "trend": "The arrow next to the position shows who has moved since you last looked at the table.",
     "title": "Standings",
     "currentSeason": "Current season",
     "pastSeason": "Past season",
@@ -10385,6 +10386,8 @@
     "openEconomy": "Open the books"
   },
   "membersUi": {
+    "clearFilters": "Clear the filters",
+    "noMatch": "No member matches the filters.",
     "backToMessage": "Back to the message",
     "title": "Members · {group}",
     "search": "Search by name",
@@ -10396,7 +10399,6 @@
     "noFaction": "No faction",
     "onlyUnavailable": "Unavailable only",
     "count": "{shown} of {total}",
-    "sortBy": "Sort by {column}",
     "column": {
       "name": "Name",
       "age": "Age",
@@ -15997,5 +15999,29 @@
       "ourMatches": "Our matches: {matches}",
       "more": "and {count} more"
     }
+  },
+  "shell": {
+    "next": "{date} · {kind}",
+    "noAppointment": "No stop planned",
+    "waiting": "Waiting for your decision",
+    "matchToday": "Match today",
+    "busy": "One moment…",
+    "toDecide": "To decide: {count}",
+    "trials": "Trials waiting for a lawyer: {count}",
+    "newMessage": "New message",
+    "newMessages": "New messages: {count}",
+    "open": "Open",
+    "due": "Due {when}",
+    "dueHint": "On the due date, time stops until you choose.",
+    "dueOthers": "Other tasks about to expire: {count}",
+    "choose": "Choose"
+  },
+  "changes": {
+    "better": "(better for you)",
+    "worse": "(worse for you)",
+    "neutral": "(change)"
+  },
+  "states": {
+    "failure": "The data did not arrive, but your game has not changed. Try again, or go to another screen."
   }
 }

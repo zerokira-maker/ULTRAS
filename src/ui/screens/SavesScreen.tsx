@@ -5,6 +5,7 @@ import { isOldSave } from '@/save/version';
 import { gameStore, useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
+import { Loading } from '../components/States';
 import { ConfirmDialog } from '../components/Dialog';
 import { formatDate, formatSeason, formatTimestamp } from '../format';
 import { useLanguage } from './shared';
@@ -34,7 +35,7 @@ export function SavesScreen() {
   const language = useLanguage();
   const snapshot = useGameStore((s) => s.snapshot);
   const actions = useGameActions();
-  const [slots, setSlots] = useState<SaveSlotMeta[]>([]);
+  const [slots, setSlots] = useState<SaveSlotMeta[] | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -148,7 +149,9 @@ export function SavesScreen() {
           {t(notice)}
         </p>
       )}
-      {slots.length === 0 ? (
+      {slots === null ? (
+        <Loading />
+      ) : slots.length === 0 ? (
         <p className={styles.dim}>{t('saves.empty')}</p>
       ) : (
         <ul className={styles.list}>

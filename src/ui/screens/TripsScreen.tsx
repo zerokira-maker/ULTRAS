@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TRANSPORTS, type Transport, type TripBan } from '@/sim/trips/types';
-import type { TripMatchView } from '@/sim/trips/views';
+import type { TripMatchView, TripsView } from '@/sim/trips/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
+import { SortHeader, TableBox, useSort } from '../components/Table';
+import type { SortColumns } from '../components/sorting';
 import { formatCurrency, formatShortDate } from '../format';
 import { QueryView } from './football/common';
+import { FocusRow } from './justice/Parts';
 import { forecastText, useLanguage } from './shared';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
@@ -17,6 +20,133 @@ const STEPS = [-10, -1, 1, 10] as const;
 /** A ban says who decided it. */
 const tripKey = (group: 'status' | 'locked', value: string, by: TripBan | null): string =>
   `trips.${group}.${value === 'banned' && by && by !== 'questura' ? 'bannedMeasure' : value}`;
+
+type TripOption = TripMatchView['options'][number];
+type OptionKey = 'transport' | 'capacity' | 'max' | 'cost' | 'group' | 'perHead';
+const OPTION_COLUMNS: SortColumns<TripOption, OptionKey> = {
+  transport: { value: (o) => TRANSPORTS.indexOf(o.transport), dir: 'asc' },
+  capacity: { value: (o) => o.capacity, dir: 'desc' },
+  max: { value: (o) => o.max, dir: 'desc' },
+  cost: { value: (o) => o.cost, dir: 'asc' },
+  group: { value: (o) => o.groupPays, dir: 'asc' },
+  perHead: { value: (o) => o.perHead, dir: 'asc' },
+};
+
+/** Ways to travel, one to choose. */
+function OptionsTable({
+  options,
+  transport,
+  editable,
+  onPick,
+}: {
+  options: TripOption[];
+  transport: Transport | null;
+  editable: boolean;
+  onPick: (option: TripOption) => void;
+}) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const { sorted, head } = useSort(options, OPTION_COLUMNS, { key: 'transport', dir: 'asc' });
+  return (
+    <TableBox>
+      <table className={gstyles.dense} data-testid="trip-options">
+        <thead>
+          <tr>
+            <SortHeader label={t('trips.column.transport')} {...head('transport')} className={gstyles.left} />
+            <SortHeader label={t('trips.column.capacity')} {...head('capacity')} />
+            <SortHeader label={t('trips.column.max')} {...head('max')} />
+            <SortHeader label={t('trips.column.cost')} {...head('cost')} />
+            <SortHeader label={t('trips.column.group')} {...head('group')} />
+            <SortHeader label={t('trips.column.perHead')} {...head('perHead')} />
+            <th scope="col" className={gstyles.left}>
+              {t('trips.column.note')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((o) => (
+            <tr key={o.transport}>
+              <td className={gstyles.left}>
+                <FocusButton
+                  role="radio"
+                  aria-checked={transport === o.transport}
+                  selected={transport === o.transport}
+                  disabled={!editable || o.block !== null}
+                  onPress={() => onPick(o)}
+                >
+                  {t(`trip.transport.${o.transport}`)}
+                </FocusButton>
+              </td>
+              <td>{o.capacity}</td>
+              <td>{o.max}</td>
+              <td>{formatCurrency(o.cost, language)}</td>
+              <td>{formatCurrency(o.groupPays, language)}</td>
+              <td>{formatCurrency(o.perHead, language)}</td>
+              <td className={gstyles.left}>{o.block ? t(`trips.block.${o.block}`) : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableBox>
+  );
+}
+
+type TripHistory = TripsView['history'][number];
+type HistoryKey = 'date' | 'opponent' | 'transport' | 'participants' | 'paid' | 'reputation';
+const HISTORY_COLUMNS: SortColumns<TripHistory, HistoryKey> = {
+  date: { value: (h) => h.date, dir: 'desc' },
+  opponent: { value: (h) => h.opponentName, dir: 'asc' },
+  transport: { value: (h) => (h.transport ? TRANSPORTS.indexOf(h.transport) : null), dir: 'asc' },
+  participants: { value: (h) => h.participants, dir: 'desc' },
+  paid: { value: (h) => h.paidByGroup, dir: 'desc' },
+  reputation: { value: (h) => h.reputation, dir: 'desc' },
+};
+
+function HistoryTable({ history }: { history: TripHistory[] }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const { sorted, head } = useSort(history, HISTORY_COLUMNS);
+  return (
+    <TableBox>
+      <table className={gstyles.dense} data-testid="trip-history">
+        <thead>
+          <tr>
+            <SortHeader label={t('trips.history.date')} {...head('date')} className={gstyles.left} />
+            <SortHeader label={t('trips.history.opponent')} {...head('opponent')} className={gstyles.left} />
+            <SortHeader label={t('trips.column.transport')} {...head('transport')} className={gstyles.left} />
+            <SortHeader label={t('trips.history.participants')} {...head('participants')} />
+            <SortHeader label={t('trips.history.paid')} {...head('paid')} />
+            <SortHeader label={t('trips.history.reputation')} {...head('reputation')} />
+            <th scope="col" className={gstyles.left}>
+              {t('trips.history.events')}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((h) => (
+            <FocusRow key={h.matchId}>
+              <td className={gstyles.left}>{formatShortDate(h.date, language)}</td>
+              <td className={gstyles.left}>
+                {h.opponentName}
+                {h.status !== 'done' && <span className={gstyles.badge}>{t(tripKey('status', h.status, h.bannedBy))}</span>}
+              </td>
+              <td className={gstyles.left}>{h.transport ? t(`trip.transport.${h.transport}`) : '—'}</td>
+              <td>{h.participants}</td>
+              <td>{formatCurrency(h.paidByGroup, language)}</td>
+              <td>{h.reputation}</td>
+              <td className={gstyles.left}>
+                {[
+                  ...h.clashes.map((c) => t(`clash.resolution.${c.resolution}`)),
+                  ...h.hospitality.map((club) => t('trips.history.hosted', { club })),
+                ].join(' · ') || '—'}
+              </td>
+            </FocusRow>
+          ))}
+        </tbody>
+      </table>
+    </TableBox>
+  );
+}
 
 /** Away trips (sez. 17): plan of the next away matches, questura prescriptions, history. */
 export function TripsScreen() {
@@ -56,7 +186,7 @@ export function TripsScreen() {
   return (
     <section className={styles.screen} aria-labelledby="trips-title">
       <h1 id="trips-title">{t('trips.title')}</h1>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null}>
+      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null} retry={q.retry}>
         {view && (
           <>
             <p className={styles.dim}>
@@ -158,55 +288,15 @@ export function TripsScreen() {
                     size: match.groupSize,
                   })}
                 </p>
-                <div className={gstyles.tableWrap}>
-                  <table className={gstyles.dense} data-testid="trip-options">
-                    <thead>
-                      <tr>
-                        <th scope="col" className={gstyles.left}>
-                          {t('trips.column.transport')}
-                        </th>
-                        <th scope="col">{t('trips.column.capacity')}</th>
-                        <th scope="col">{t('trips.column.max')}</th>
-                        <th scope="col">{t('trips.column.cost')}</th>
-                        <th scope="col">{t('trips.column.group')}</th>
-                        <th scope="col">{t('trips.column.perHead')}</th>
-                        <th scope="col" className={gstyles.left}>
-                          {t('trips.column.note')}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {TRANSPORTS.map((kind) => {
-                        const o = match.options.find((x) => x.transport === kind);
-                        if (!o) return null;
-                        return (
-                          <tr key={kind}>
-                            <td className={gstyles.left}>
-                              <FocusButton
-                                role="radio"
-                                aria-checked={transport === kind}
-                                selected={transport === kind}
-                                disabled={!editable || o.block !== null}
-                                onPress={() => {
-                                  setTransport(kind);
-                                  setPeople((p) => Math.min(Math.max(1, p), Math.max(1, o.max)));
-                                }}
-                              >
-                                {t(`trip.transport.${kind}`)}
-                              </FocusButton>
-                            </td>
-                            <td>{o.capacity}</td>
-                            <td>{o.max}</td>
-                            <td>{formatCurrency(o.cost, language)}</td>
-                            <td>{formatCurrency(o.groupPays, language)}</td>
-                            <td>{formatCurrency(o.perHead, language)}</td>
-                            <td className={gstyles.left}>{o.block ? t(`trips.block.${o.block}`) : ''}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
+                <OptionsTable
+                  options={match.options}
+                  transport={transport}
+                  editable={editable}
+                  onPick={(o) => {
+                    setTransport(o.transport);
+                    setPeople((p) => Math.min(Math.max(1, p), Math.max(1, o.max)));
+                  }}
+                />
                 <div className={styles.actions} role="group" aria-label={t('trips.participants', { count: people })}>
                   <span data-testid="trip-people">{t('trips.participants', { count: people })}</span>
                   {STEPS.map((step) => (
@@ -238,50 +328,7 @@ export function TripsScreen() {
             {view.history.length === 0 ? (
               <p className={styles.dim}>{t('trips.history.empty')}</p>
             ) : (
-              <div className={gstyles.tableWrap}>
-                <table className={gstyles.dense} data-testid="trip-history">
-                  <thead>
-                    <tr>
-                      <th scope="col" className={gstyles.left}>
-                        {t('trips.history.date')}
-                      </th>
-                      <th scope="col" className={gstyles.left}>
-                        {t('trips.history.opponent')}
-                      </th>
-                      <th scope="col" className={gstyles.left}>
-                        {t('trips.column.transport')}
-                      </th>
-                      <th scope="col">{t('trips.history.participants')}</th>
-                      <th scope="col">{t('trips.history.paid')}</th>
-                      <th scope="col">{t('trips.history.reputation')}</th>
-                      <th scope="col" className={gstyles.left}>
-                        {t('trips.history.events')}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {view.history.map((h) => (
-                      <tr key={h.matchId}>
-                        <td className={gstyles.left}>{formatShortDate(h.date, language)}</td>
-                        <td className={gstyles.left}>
-                          {h.opponentName}
-                          {h.status !== 'done' && <span className={gstyles.badge}>{t(tripKey('status', h.status, h.bannedBy))}</span>}
-                        </td>
-                        <td className={gstyles.left}>{h.transport ? t(`trip.transport.${h.transport}`) : '—'}</td>
-                        <td>{h.participants}</td>
-                        <td>{formatCurrency(h.paidByGroup, language)}</td>
-                        <td>{h.reputation}</td>
-                        <td className={gstyles.left}>
-                          {[
-                            ...h.clashes.map((c) => t(`clash.resolution.${c.resolution}`)),
-                            ...h.hospitality.map((club) => t('trips.history.hosted', { club })),
-                          ].join(' · ') || '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <HistoryTable history={view.history} />
             )}
           </>
         )}
