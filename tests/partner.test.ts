@@ -3,6 +3,7 @@ import i18next from 'i18next';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { addDays, weekday } from '@/core/date';
 import { GameEngine } from '@/core/engine';
+import { as } from './clubHelpers';
 import { daysBeforeMeeting, getSnapshotDecision, partnerIn, playMatchDay, together } from './partnerHelpers';
 import { initI18n } from '@/i18n';
 import { validateProtagonistSetup } from '@/sim/career/setup';
@@ -14,6 +15,7 @@ import { openTrial } from '@/sim/law/trials';
 import { getProtagonist } from '@/sim/members/people';
 import type { Protagonist } from '@/sim/members/types';
 import { answerPending, dataWith, realData, testContext, type TestContext } from './helpers';
+import { withReasons } from './pastHelpers';
 
 const data = realData();
 const cfg = data.balance.career.partner;
@@ -42,6 +44,12 @@ const SETUPS: Record<string, (ctx: TestContext) => void> = {
     ctx.rng.chance = () => true;
   },
   'partner-weekend': () => undefined,
+  'pa-anniversary-derby': (ctx) => {
+    as(ctx, 'board-member');
+    const def = eventDef(data, 'pa-anniversary-derby')!;
+    withReasons(ctx, { ...def, conditions: def.conditions.filter((c) => c.type !== 'partner') });
+    getProtagonist(ctx.world).personalLife.since = addDays(ctx.world.date, -700);
+  },
   'partner-daspo': (ctx) => {
     ctx.setDate(nextMatchDay(ctx));
     getProtagonist(ctx.world).status.daspo = { from: ctx.world.date, until: '2027-06-01', reporting: false };

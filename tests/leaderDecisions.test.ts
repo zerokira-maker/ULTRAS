@@ -43,6 +43,8 @@ const LEADER_ONLY = [
   'merch-club-brand',
   'merch-first-line',
   'merch-leftovers',
+  'pa-motion-winner',
+  'pa-your-pick',
   'st-film-ask',
   'st-film-scene',
   'st-film-show',

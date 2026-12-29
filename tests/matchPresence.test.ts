@@ -147,6 +147,7 @@ const PRESENCE: Record<string, { goes: boolean; match: Target; price?: number | 
   'freezing-midweek/skip': { goes: false, match: 'today' },
   'heavy-rain/go': { goes: true, match: 'today' },
   'heavy-rain/stay': { goes: false, match: 'today' },
+  'pa-anniversary-derby/home': { goes: false, match: 'home' },
   'partner-sunday/stay': { goes: false, match: 'today' },
   'partner-sunday/both': { goes: true, match: 'today' },
   'partner-sunday/match': { goes: true, match: 'today' },

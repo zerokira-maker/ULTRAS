@@ -13586,6 +13586,889 @@
           "body": "{painter} appreciates it, and tells you so while stirring. The amounts stay where they have always been. {pupil} washes the brushes and counts the empty tins, trying to guess."
         }
       }
+    },
+    "st-return-word": {
+      "title": "A message from {former}",
+      "body": {
+        "v1": "\"Could I drop by the hub one of these evenings? Just to say hello.\" The message is from {former}, who left {group} some time ago, by choice. {hurt} heard about it before you had answered, and has been scowling ever since.",
+        "v2": "When {former} left the group it was by choice, and {hurt} has never got over it. Now there is a message: {former} would like to come by the hub one evening, \"just to say hello\". \"Say hello to who?\" says {hurt}."
+      },
+      "choice": {
+        "invite": "\"Come whenever you like\"",
+        "ask": "Talk to {hurt} first",
+        "no": "\"Better not\""
+      },
+      "outcome": {
+        "invite": {
+          "title": "Four words",
+          "body": "You answer straight away, and {former} thanks you with a message longer than the question. {hurt} hears it from you, which is something. \"The hub belongs to everybody,\" says {hurt}, and spends the rest of the evening talking to other people."
+        },
+        "ask": {
+          "title": "One question first",
+          "body": "You ask {hurt} if it's all right. The answer comes the next day, in writing: \"Fine, come. I'm not promising to be nice.\" You tell {former} it will take a few weeks, and don't explain why."
+        },
+        "no": {
+          "title": "\"I understand\"",
+          "body": "You write that for now it's better not, and twice you delete the word \"unfortunately\". {former} answers \"I understand\". {hurt} agrees with you. You read that \"I understand\" again in the evening, and once more the next morning."
+        }
+      }
+    },
+    "st-return-evening": {
+      "title": "The evening of the visit",
+      "body": {
+        "v1": "{former} is at the hub, as requested, holding a bottle with nowhere to put it. When the door opened, the conversation dropped all at once. {hurt} is facing the other way, studying the fixture list with great attention.",
+        "v2": "\"You've changed the lights.\" Those are {former}'s first words, and they fall flat. This is the visit everybody has been talking about since that message: a full room, low voices, {hurt} facing the fixture list on the wall."
+      },
+      "choice": {
+        "middle": "Sit {former} and {hurt} at the same table",
+        "side": "Stay close to {hurt}",
+        "leave": "Let the evening take its course"
+      },
+      "outcome": {
+        "middleOk": {
+          "title": "Two short",
+          "body": "You get the cards out and say you are two short for a game. {hurt} partners {former} without a word, then finds several over a card thrown away. They argue about it, with relish. People who were standing come over to watch."
+        },
+        "middleBad": {
+          "title": "An explanation nobody asked for",
+          "body": "{hurt} sits down, because you asked. {former} starts with \"I owe you an explanation\", and {hurt}'s place is already empty. Later, out on the pavement, you are the one who gets the explanation: spring that sort of surprise on somebody else."
+        },
+        "side": {
+          "title": "On the fixture list side",
+          "body": "You stand next to {hurt}, and together you read a list you both know by heart. \"You could have gone over there.\" \"I could.\" Across the room {former} is describing a new job to anybody who feels like listening."
+        },
+        "leave": {
+          "title": "\"Bye\" to the wall",
+          "body": "The evening finds its own shape: {former} on one side, {hurt} on the other, and people ferrying glasses in between. At eleven {former} says goodnight to the whole room. {hurt} says \"bye\" to the fixture list."
+        }
+      }
+    },
+    "st-return-boxes": {
+      "title": "An extra pair of arms",
+      "body": {
+        "v1": "You are getting the materials ready, and at some point one of the people shifting boxes is {former}. A few weeks have gone by since the evening of the visit. {former} didn't ask if help was needed: backpack on the hook, and straight to work. {hurt} is counting the poles for the third time.",
+        "v2": "\"Do these still go under there?\" {former} doesn't wait for the answer, knowing it already. A few weeks after that visit, here is {former} at the hub again, in among the materials, working. \"Was this your idea?\" {hurt} asks you, with an armful of poles."
+      },
+      "choice": {
+        "word": "A clear word, off to one side",
+        "let": "Leave things be",
+        "home": "\"That's enough for now\""
+      },
+      "outcome": {
+        "wordOk": {
+          "title": "A hand is a hand",
+          "body": "\"A hand is a hand. Coming back is something else.\" {former} had gathered as much, and says the boxes weigh the same either way. Back inside you repeat it to {hurt}, in the same words. The poles, now, have been counted."
+        },
+        "wordBad": {
+          "title": "When, not if",
+          "body": "You start a long way off, and {former} thinks you are saying thank you. You try to put it right and make it worse: now the talk is of when, not if. {hurt} caught the last part, which was the most muddled."
+        },
+        "let": {
+          "title": "Label to the wall",
+          "body": "You finish an hour early. {former} closes the last box, writes on it what's inside and says goodnight. {hurt} waits for the door to shut, then turns the box round so the label faces the wall."
+        },
+        "home": {
+          "title": "The backpack off the hook",
+          "body": "You say that's enough for now, and that you'll finish the rest yourselves. {former} puts the box back where it came from and collects the backpack, hurt, but without making a fuss. {hurt} hands you a pair of gloves, and you all start again."
+        }
+      }
+    },
+    "st-return-place": {
+      "title": "The dues, already counted",
+      "body": {
+        "v1": "After the visit and after the boxes, {former} comes to the point and asks you for a card again, having waited until {hurt} was in the room too.",
+        "v2": "First a hello, then a hand with the materials. Now {former} asks you about having a card again, with the dues already counted out in an envelope. {hurt} has seen the envelope as well."
+      },
+      "choice": {
+        "queue": "\"Like everybody: bottom of the list\"",
+        "guest": "\"Stay a guest, and the door's open\"",
+        "hurt": "{hurt} decides"
+      },
+      "outcome": {
+        "queue": {
+          "title": "The same form",
+          "body": "When the list opens, {former}'s name will go at the bottom, below people who don't know the chants yet. \"Is there a form?\" There is, and it's the same for everybody. {hurt} is fine with that, and several people at the hub notice that you made no exceptions."
+        },
+        "guest": {
+          "title": "As a guest",
+          "body": "No card, and no closed door. {former} had feared worse, you can tell, and spends the money for the dues on a round of drinks. {former} stays late, as a guest, and as a guest washes the glasses too."
+        },
+        "hurtYes": {
+          "title": "An hour on the pavement",
+          "body": "{hurt} takes so long that somebody coughs. \"When the list opens, we'll see. I won't stand in the way.\" Then {hurt} wants to know from {former} why, back then, the news had to come from other people. They go out to talk about it on the pavement and stay there an hour."
+        },
+        "hurtNo": {
+          "title": "A no with a reason",
+          "body": "\"No. Not yet, and possibly never.\" {hurt} says it to {former}'s face and gives the reason, which was news to you. {former} hears it all, says goodbye and goes. Later {hurt} thanks you: usually that kind of thing gets decided without asking."
+        }
+      }
+    },
+    "st-return-over": {
+      "title": "The door of the hub",
+      "body": {
+        "v1": "The door of the hub stays as it was. There was a lot of talk about that visit, then less, and now the talk is of other things.",
+        "v2": "Some would have opened up, others would rather not. It faded away like that, and nobody is asking you any more."
+      }
+    },
+    "st-seats-letter": {
+      "title": "Now the money is there",
+      "body": {
+        "v1": "The envelope has the club's crest on it, and the news is in the third line: the seats in the middle of the curva, postponed some time ago \"for now\", can go ahead. The money is there. {elder}'s glasses come off: \"So that's how long a for now lasts.\"",
+        "v2": "\"For now, they wrote. Well, now it's over.\" {elder} reads you the club's letter out loud: the seats in the centre of the curva, the postponed ones, are back, and this time with the money. {hot} wants to know what time you are all going down to the offices."
+      },
+      "choice": {
+        "curva": "Call the other groups first",
+        "club": "Ask the club for a meeting at once",
+        "wait": "Wait and see how serious it is"
+      },
+      "outcome": {
+        "curva": {
+          "title": "The letter does the rounds",
+          "body": "Before answering the club you call the other groups, and read each of them the letter from the top. Some thank you, some want to know why it was sent to you. You all agree on one thing: it gets discussed together, in one room."
+        },
+        "club": {
+          "title": "The club's coffee",
+          "body": "You phone, and get your meeting within two days. They show you the measurements, take notes, offer you coffee. The offices were pleased that you called. {hot} finds out and asks whether it was good coffee, at least."
+        },
+        "wait": {
+          "title": "A copy made by hand",
+          "body": "You say that a letter is a letter, and a building site is another matter. {elder} copies it out by hand, date included, \"because later they'll say we didn't know\". The other groups, meanwhile, have heard the news anyway."
+        }
+      }
+    },
+    "st-seats-room": {
+      "title": "Standing room only",
+      "body": {
+        "v1": "There isn't space for one more person, and they keep coming in. This is the meeting about the letter and the seats. {hot} wants a hard protest, and wants it now. {elder} points out that last time everything was stopped without breaking a thing.",
+        "v2": "\"They want to put them in? Let them do it with us standing there.\" {hot} has half the room onside. This meeting has been coming ever since the letter arrived, and {elder} has a hand up to remind people how it went last time: with patience, more than with shouting."
+      },
+      "choice": {
+        "talk": "Speak yourself",
+        "elder": "Give the floor to {elder}",
+        "hot": "Side with {hot}"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "On a drinks crate",
+          "body": "You climb on a drinks crate, because they can't see you from the back. You say what can be got and what can't, starting with what can't. {hot} interrupts twice, and the third time listens. When you get down, you're the one they ask about tomorrow."
+        },
+        "talkBad": {
+          "title": "\"Louder!\"",
+          "body": "\"Louder!\" they shout from the back. You start again, lose your thread over the measurements and quote a line that isn't in the letter: three people point it out. The meeting goes on, and others do the talking."
+        },
+        "elder": {
+          "title": "A whole speech",
+          "body": "{elder} starts from a very long way back, and {hot} sighs. But it gets where it was going: who signs, who pays, who gains by waiting. Somebody takes notes on the back of a ticket. \"It's years since I got to the end of a speech,\" {elder} confides on the way out."
+        },
+        "hot": {
+          "title": "Until the lights go off",
+          "body": "\"{hot} is right.\" That's all it takes, and half the room already has its coat on. The next evening there are a lot of you below the club's offices, with drums, until the lights go off. {hot} has no voice left and feels wonderful; the club, rather less so."
+        }
+      }
+    },
+    "st-seats-offer": {
+      "title": "Rails in the middle",
+      "body": {
+        "v1": "After the letter and the meeting, the club has redone the drawing: standing in the centre, with steel rails between the rows, and seats at the sides. {elder} puts a finger on the rails: \"I'll be here.\" {hot} puts one on the sides: \"And them?\"",
+        "v2": "\"Standing, but with rails.\" That is the compromise the club is offering, after everything that has been said: seats at the sides, and none in the centre. {hot} won't even hear of it. {elder} would like to know how high they are, these rails."
+      },
+      "choice": {
+        "accept": "Accept",
+        "more": "Ask for more",
+        "refuse": "Refuse"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Pens at the ready",
+          "body": "You say yes, and in the offices the pens come out before you can change your mind. For {elder} it's more than anybody could have hoped for. {hot} is waiting for you outside, furious: \"And who's going to tell the ones at the sides? You?\""
+        },
+        "moreOk": {
+          "title": "Two rows",
+          "body": "You ask for too much, and both you and they know it. They leave you two more rows without seats, and a store cupboard for the drums. You never raised your voice, and in the curva that's the part people most like to tell."
+        },
+        "moreBad": {
+          "title": "Talk of the traffic",
+          "body": "You ask for more. \"How much more?\" The figure you give doesn't fit the measurements, and the engineer proves it. The offer stays as it was, the tone doesn't, and all the way to the lift they talk to you about the traffic."
+        },
+        "refuse": {
+          "title": "No, in one page",
+          "body": "The answer is no, and it takes up a page. {hot} wants to read it to the other groups, and reads it well. They back you, some out loud, some by signing underneath. The club takes note in two icy lines: the works are still going ahead."
+        }
+      }
+    },
+    "st-seats-last": {
+      "title": "Orange crosses on the ground",
+      "body": {
+        "v1": "The workmen have marked the ground in orange where the rails will go. In one corner they have already taken out the first bits of the steps. {elder} walks among the marks, looking for a familiar spot. {hot} stays at the top of the stairs and won't come down.",
+        "v2": "\"I used to stand here. Now there's a cross.\" After the letter, the meetings and the offer, the works have begun: orange paint where the rails will go, the first bits of the steps piled against the fence. {elder} and {hot} have come to look, and so have you."
+      },
+      "choice": {
+        "stone": "Take a piece away with you",
+        "banner": "A farewell banner, €60 from the group fund",
+        "nothing": "Nothing, just watch"
+      },
+      "outcome": {
+        "stone": {
+          "title": "Concrete in the bag",
+          "body": "{elder} picks a piece the size of a fist, with a trace of old paint on it. You take a smaller one. You ask a workman's permission, and he wants to know what use a lump of concrete is. Then he starts looking for a better one for you."
+        },
+        "bannerOk": {
+          "title": "\"It was a squeeze here\"",
+          "body": "Cloth and paint, €60 from the group fund. \"It was a squeeze here\", it says, and you hang it on the site fence. The other groups come by to see it, one after another. One of the workmen has his picture taken in front of it."
+        },
+        "bannerBad": {
+          "title": "A farewell misread",
+          "body": "The cloth takes €60 out of the group fund. It's a goodbye to the old steps, but the club reads it as a protest, and phones to ask who you are angry with. Nobody, you explain. They have it taken down all the same."
+        },
+        "nothing": {
+          "title": "The hammer stops and starts",
+          "body": "You stay there. The hammer stops, starts, stops. {hot} was expecting a speech, and it's a relief that none comes. After an hour {hot} buys coffee for everybody, workmen included, a thing never seen before."
+        }
+      }
+    },
+    "st-seats-over": {
+      "title": "Somebody else will see to the steps",
+      "body": {
+        "v1": "Somebody else will be dealing with the steps. You are left with a copy of the club's letter, with two lines underlined.",
+        "v2": "Seats or no seats: the discussion goes on, but your place at that table has gone to somebody else."
+      }
+    },
+    "pa-motion-winner": {
+      "title": "A lift of the chin",
+      "body": {
+        "v1": "Ever since that evening, {sulky} greets you with a lift of the chin. The vote of no confidence went your way, and everybody will tell you which side {sulky} was on. {loyal}, on the board, still knows the votes by heart, name by name.",
+        "v2": "\"There goes a vote against.\" {loyal} mutters it every time {sulky} comes in, and since you won the vote of no confidence that has been a good many times. To you {sulky} says good evening, and changes rooms."
+      },
+      "choice": {
+        "open": "Go and talk to {sulky}",
+        "forget": "\"That's old history\"",
+        "count": "Keep count of the votes too"
+      },
+      "outcome": {
+        "openOk": {
+          "title": "A whole sentence",
+          "body": "\"That evening's over. What was wrong?\" {sulky} has had the answer ready since then, and is right on two points. You admit it, though not on the third. The next time you meet, the greeting is a whole sentence."
+        },
+        "openBad": {
+          "title": "\"Am I allowed?\"",
+          "body": "You choose a moment when there are people about, and it sounds like an interrogation. \"I voted the way I wanted. Am I allowed?\" Yes. {sulky} goes back to the job in hand. {loyal} heard it all, and can't see what got into you."
+        },
+        "forget": {
+          "title": "Votes past their sell-by date",
+          "body": "\"That's old history,\" you tell {loyal}, and you say it in front of others. {loyal} drops the subject with an unconvinced shrug. Those who weren't with you that evening were listening closely, and the next day two of them ask you for a shift."
+        },
+        "count": {
+          "title": "Name by name",
+          "body": "You sit down and put them back in order. There's one vote you don't agree on, and {loyal} defends that version with passion. {sulky} walks in just as you are saying that very name. From the next day even the lift of the chin is gone."
+        }
+      }
+    },
+    "pa-motion-loser": {
+      "title": "The missing subject",
+      "body": {
+        "v1": "With {boss}, who leads the group, you talk about everything: shifts, coaches, money. About the vote of no confidence that you asked for, and lost, never. You have been stepping round it ever since, and by now you both do it well.",
+        "v2": "\"Like that evening when...\" {boss} breaks off and moves on to the coaches. That evening was the vote of no confidence: you asked for it, and you lost it. Now {boss} leads the group, you sit on the board, and it has never been mentioned between you."
+      },
+      "choice": {
+        "clear": "Bring it up, now",
+        "work": "Work, and let that do the talking",
+        "wait": "Wait for a better moment"
+      },
+      "outcome": {
+        "clearOk": {
+          "title": "A kilometre of road",
+          "body": "You say it in the car, where you can both watch the road: \"I asked for it because I believed in it. And I lost.\" {boss} drives for a kilometre. \"I was wondering when you'd bring it up.\" The rest of the journey goes quickly, and the coaches don't come up."
+        },
+        "clearBad": {
+          "title": "One \"but\" too many",
+          "body": "You start well and finish with a \"but\". That's mostly what {boss} hears. Very calmly, {boss} explains to you how a vote works, you who asked for that one, and then has a phone call to make."
+        },
+        "work": {
+          "title": "Nothing to correct",
+          "body": "You turn up with the sums done and the coaches booked. {boss} checks, finds nothing to correct and gives you the following week as well. That evening isn't mentioned. The phone calls, though, are now shared between the two of you."
+        },
+        "wait": {
+          "title": "Weighing every word",
+          "body": "A moment will come. Meanwhile you measure every sentence in meetings, and on the way home you wonder what {boss} heard in it. It's an effort you hadn't reckoned with."
+        }
+      }
+    },
+    "pa-tie-broken": {
+      "title": "\"How are you all?\"",
+      "body": {
+        "v1": "The message came to {reader}: \"How are you all?\" It's from the curva of {pastClub}, from people who used to put you up in their living rooms when you were twinned. Then the twinning broke, and the phone calls went with it.",
+        "v2": "At the back of a drawer {reader} found a {pastClub} pennant, from when the two curvas were twinned, and sent a photo to the person it came from. The answer took an hour: \"I've still got yours. How are you all?\""
+      },
+      "choice": {
+        "answer": "Write back",
+        "table": "Bring it to the board",
+        "nothing": "No answer"
+      },
+      "outcome": {
+        "answer": {
+          "title": "Three voice messages",
+          "body": "You and {reader} write the answer together, taking out a line at a time. What's left is \"we're well\" and a question about the family. Back come three voice messages, long ones. The twinning is still broken, but {reader} saves the number."
+        },
+        "table": {
+          "title": "Any other business",
+          "body": "You take it to the board, under any other business. Two would answer at once, one remembers how it ended and in what words. Nothing is decided, but they appreciated hearing it from you rather than at the bar."
+        },
+        "nothing": {
+          "title": "Read",
+          "body": "You tell {reader} to leave it. \"It's only asking how we are.\" Exactly, you say. The message shows as read, and whoever sent it can see that."
+        }
+      }
+    },
+    "pa-goal-missed": {
+      "title": "That other thing",
+      "body": {
+        "v1": "{critic} waits for the last item of the meeting before asking to speak. It's about the goal the group had set itself and didn't reach. \"Before, we talked about it all the time. After, never.\"",
+        "v2": "\"And that other thing, when do we talk about it?\" The other thing is the goal you had set yourselves, and missed. {critic} asked it out loud, in the middle of a meeting, and now some people are studying their fingernails."
+      },
+      "choice": {
+        "own": "\"It's my fault\"",
+        "task": "{critic} sees to the next one",
+        "cut": "Cut it short"
+      },
+      "outcome": {
+        "ownOk": {
+          "title": "The useful question",
+          "body": "\"It's my fault. I believed in it, and I checked too late.\" {critic} had another three questions ready and asks only one, the most useful. From there on the talk is of how to do better, and it gets late."
+        },
+        "ownBad": {
+          "title": "A shrinking fault",
+          "body": "You say it's your fault, then the tight schedule's, then everybody's, a bit. With every addition your share shrinks. \"So whose is it?\" they ask from the back. That's how it goes into the minutes, question mark and all."
+        },
+        "task": {
+          "title": "With a date at the bottom",
+          "body": "\"You prepare the next one, and bring it to us in writing.\" {critic} was expecting an argument and goes home with a job. Over the next few days {critic} phones half the group to find out who is really in, and half the group picks up."
+        },
+        "cut": {
+          "title": "Next item",
+          "body": "\"That's how it went. Next item.\" The next item is photocopies. {critic} puts the papers back in their folder, one by one, and leaves before the vote."
+        }
+      }
+    },
+    "pa-goal-reached": {
+      "title": "A story that keeps growing",
+      "body": {
+        "v1": "To hear {proud} tell it, the group reached that goal thanks to one person. The story grows with every performance. {quiet}, who worked on it to the very end, listens and goes on coiling cables.",
+        "v2": "\"So I said: leave it to me.\" It was a goal for the group, and a lot of you reached it together. In {proud}'s version you have become the audience. {quiet}, who did the work, corrects a date and then lets it go."
+      },
+      "choice": {
+        "say": "Say in front of everybody who did the work",
+        "aside": "Thank {quiet} in private",
+        "let": "Let it go"
+      },
+      "outcome": {
+        "say": {
+          "title": "The missing name",
+          "body": "You wait for a pause and add: \"The rest was {quiet}. Meaning nearly all of it.\" Heads turn. {quiet} changes colour and gets more slaps on the back in a minute than in a season. {proud} reaches the conclusion very quickly, and is distant with you afterwards."
+        },
+        "aside": {
+          "title": "Two steps further down",
+          "body": "You stop {quiet} on the stairs: \"I know who did it.\" \"As long as you know.\" Then, two steps further down: \"Although, now and then, saying so...\" The rest of the sentence goes out through the front door."
+        },
+        "let": {
+          "title": "Another performance",
+          "body": "The story gets to the end, with one new detail. {proud} wants to buy you a drink, to celebrate all over again. {quiet} didn't hear it, being already out in the street."
+        }
+      }
+    },
+    "pa-expelled": {
+      "title": "Three steps along",
+      "body": {
+        "v1": "In the curva {former} always stands three steps further along, without company. The group threw {former} out some time ago. {kid}, who hasn't been here long, has noticed: \"Who's that? Sings everything, and doesn't talk to anybody.\"",
+        "v2": "\"Why isn't {former} with us?\" {kid} is new to the group, and only caught the name in passing. In the curva, three steps further along, there is always space around one person standing alone. The group threw {former} out some time ago."
+      },
+      "choice": {
+        "explain": "Explain how it went",
+        "nod": "A nod to {former}, first chance you get",
+        "order": "\"We don't look over there\""
+      },
+      "outcome": {
+        "explain": {
+          "title": "\"For good?\"",
+          "body": "You tell what was decided, without flattering the group's part in it. {kid} wants to know if it's for good. You say that nobody used those words at the time. {kid} takes that in, and the next question is about shifts."
+        },
+        "nod": {
+          "title": "Outside a newsagent's",
+          "body": "The chance comes in the street, outside a newsagent's. You nod, {former} turns round to see if it was meant for somebody else, then nods back. Somebody from the group saw it too, and that evening they ask how long you two have been on speaking terms."
+        },
+        "order": {
+          "title": "Four versions",
+          "body": "{kid} obeys, and asks you nothing more. The questions go elsewhere, and bring back four versions that don't agree. One of them blames you. {kid} comes back to tell you so, in a slightly different tone."
+        }
+      }
+    },
+    "pa-supermarket": {
+      "title": "By the pasta",
+      "body": {
+        "v1": "{friend} is pushing the trolley, you are reading the list. At the end of the aisle, by the pasta, is {former}, who left the group some time ago, by choice, and who for now is busy with a label.",
+        "v2": "\"Down the end, by the pasta. Don't turn round straight away.\" You turn round straight away. {friend}, who is out shopping with you, has spotted {former}, who chose to leave the group some time ago and is now comparing two prices."
+      },
+      "choice": {
+        "stop": "Stop and talk",
+        "tell": "Tell {former} the curva misses them",
+        "aisle": "Change aisle"
+      },
+      "outcome": {
+        "stop": {
+          "title": "The frozen food",
+          "body": "You talk about work, about relatives, about an away trip with broken heating. {friend} supplies the details you had both forgotten. You say goodbye at the tills half an hour later, with the frozen food reduced to soup."
+        },
+        "tellOk": {
+          "title": "One by one",
+          "body": "It isn't the place, but you say it: \"We miss you in the curva.\" {former} puts something back on the shelf. \"I miss you lot too. Mostly when I can hear the drums from the balcony.\" {former} asks after everybody, one by one, until they announce closing time."
+        },
+        "tellBad": {
+          "title": "The car keys",
+          "body": "It comes out badly, and sounds like a reproach. \"It was my choice, and I'm fine.\" {former} says it kindly, which is worse. In the car park {friend} looks for the keys for far longer than necessary."
+        },
+        "aisle": {
+          "title": "Not on the list",
+          "body": "You cut through the cleaning products, which weren't on the list. {friend} picks up a bottle, to give the detour a purpose. At the tills {former} is two queues along, and waves to you both."
+        }
+      }
+    },
+    "pa-retired-flag": {
+      "title": "{former}'s flag",
+      "body": {
+        "v1": "On the day of the farewell, with everybody clapping, {former} left a flag to the group. {heir}, who hasn't been here long, took it from the corner and waved it in the yard, thinking it was a flag like any other. {elder} did not take it well.",
+        "v2": "\"It was the lightest one.\" {heir} is new to the group, and had no way of knowing: the flag they were waving outside the hub was {former}'s, left to the group on retiring, with full honours. {elder} is still in the doorway, arms folded."
+      },
+      "choice": {
+        "wave": "Let {heir} wave it",
+        "wall": "It belongs on the wall",
+        "back": "Take it back to {former}"
+      },
+      "outcome": {
+        "wave": {
+          "title": "One hand high, one near the bottom",
+          "body": "\"Flags are for using.\" {heir} wants to know how {former} used to hold it, and it's {elder} who shows how, reluctantly: one hand high, the other near the bottom. \"And it's hand wash only,\" {elder} adds, to you."
+        },
+        "wall": {
+          "title": "Two fingers to the left",
+          "body": "You hang it high up, out of reach. {elder} has it moved two fingers to the left, then two fingers to the right. {heir} picks another flag, a heavier one, and after an hour has blisters."
+        },
+        "back": {
+          "title": "A pole in the lift",
+          "body": "The pole won't go in the lift, so you take the stairs. {former} receives it at the door and asks who's been using it. \"Holding it properly?\" You say yes. By the time you are out in the street, the flag is already on the balcony."
+        }
+      }
+    },
+    "pa-daspo-advice": {
+      "title": "The letterbox",
+      "body": {
+        "v1": "{kid} got stopped at a check: documents, two questions, a name written on a form. Since then {kid} has been sleeping badly, afraid that a DASPO is on its way. \"You've had yours. What's it like?\"",
+        "v2": "\"How long do they take to let you know?\" {kid} is asking you because you too, some time ago, had a DASPO. There was a check, and from that day on {kid} has been opening the letterbox three times a day."
+      },
+      "choice": {
+        "truth": "Tell {kid} what it's really like",
+        "job": "A job for the group, whatever happens",
+        "lecture": "A lecture, for {kid}'s own good"
+      },
+      "outcome": {
+        "truth": {
+          "title": "The first match outside",
+          "body": "You describe the first match spent outside, on the phone to somebody who was no good at describing. The extra streets, so as not to pass the stadium. And the day it ends, because it does end. {kid} asks practical questions, and by the fifth the voice has changed."
+        },
+        "job": {
+          "title": "Whatever happens",
+          "body": "\"If it comes, you already know what to do. If it doesn't, you do it anyway.\" You put {kid} on the inventory lists, which had been waiting for months and are a disaster. After the first evening {kid} shows you the corrections, and doesn't mention the check."
+        },
+        "lectureOk": {
+          "title": "\"I've had that at home\"",
+          "body": "You talk about stunts, about family, about cameras. {kid} takes it, head down. \"I've had that at home already. But it did happen to you.\" That night {kid} goes home early, and writes to tell you so, without your having asked."
+        },
+        "lectureBad": {
+          "title": "A question in return",
+          "body": "\"And what had you done?\" You start an answer, and even you don't like it. {kid} wanted to know how you get through those months, and got a lesson. {kid} makes a show of thanking you and goes to ask somebody else."
+        }
+      }
+    },
+    "pa-classroom": {
+      "title": "A ticket held by the edges",
+      "body": {
+        "v1": "Outside the hub there is a girl with a curva ticket in her hand. She was in the class where the group went, some time ago, to talk about the curva, and she wants to know how you get in. {guard} doesn't move from the door: \"Through the turnstiles.\"",
+        "v2": "\"You lot came to my school.\" {guard} has no idea what she's talking about, and stops her at the door of the hub. The girl is holding a curva ticket by the edges, so as not to crease it. You told her what it's like in there, now she wants to know how you get in."
+      },
+      "choice": {
+        "row": "Have her sit with all of you",
+        "wait": "\"For today, stay here and listen\"",
+        "test": "Ask her for a chant"
+      },
+      "outcome": {
+        "row": {
+          "title": "Who wins",
+          "body": "You wave her through, and {guard} steps aside. She lands in the middle of an argument about shifts and follows it wide-eyed: \"So who wins?\" You tell her where you all meet before matches. You've had worse afternoons."
+        },
+        "wait": {
+          "title": "Next to {guard}",
+          "body": "She stays next to {guard}, and from there she hears who's missing, who's late, what a coach costs. {guard} appreciated the caution. Half an hour later {guard} is explaining the turnstiles to her, all of them, one by one."
+        },
+        "testOk": {
+          "title": "From the window opposite",
+          "body": "She sings it right there at the door, all of it, with the pauses in the right places. From the window opposite comes applause, from a lady who usually complains. \"I've been learning them all since that morning,\" says the girl. For a few days you get more hellos in the street."
+        },
+        "testBad": {
+          "title": "The second part",
+          "body": "She starts well and stops halfway. \"You can never make out the second part in the videos.\" It's true. {guard} dictates it to her word by word, and she goes off repeating it as far as the corner."
+        }
+      }
+    },
+    "pa-rules": {
+      "title": "Point four",
+      "body": {
+        "v1": "{lawyer} won't be doing the shift, and recites the reason from memory: point four, \"shifts fall to those who can\". \"And I can't.\" {clerk}, who knows every line of the rules you adopted some time ago, goes to check: that is exactly what it says.",
+        "v2": "\"Point four: shifts fall to those who can.\" {lawyer} quotes the group's rules word for word, and is skipping the shift this time. {clerk}, who sits on the board and keeps the original, can't decide between anger and congratulations."
+      },
+      "choice": {
+        "apply": "Apply it to the letter",
+        "amend": "Amend that point",
+        "laugh": "Tease {lawyer} in front of everybody"
+      },
+      "outcome": {
+        "apply": {
+          "title": "Those who can",
+          "body": "It holds even when it's a nuisance: {lawyer} is off the shift, and says thank you. It still has to be covered, and since you can, it falls to you. You spend the evening loading poles. Everybody noticed that you didn't look for excuses, and your back hurts."
+        },
+        "amend": {
+          "title": "Two days' notice",
+          "body": "It becomes: \"those who can't must say so two days before and find a replacement\". It takes three versions and an hour. {clerk} copies the whole thing out again, and points out to you that point four, as it was, had a certain rhythm."
+        },
+        "laugh": {
+          "title": "Your Honour",
+          "body": "You call {lawyer} \"Your Honour\" and ask if the shift is going to appeal. A lot of people laugh. Not {clerk}, who cares about those lines, and now sees the board laughing at them. The next day somebody else skips a shift, and quotes point six."
+        }
+      }
+    },
+    "pa-visitors": {
+      "title": "Now it's your turn",
+      "body": {
+        "v1": "The foreign fans you once hosted in the curva are inviting you to their place. {translator} has translated everything but one word, which could be a dish or a threat. {eager} has already got the suitcase down from the wardrobe.",
+        "v2": "\"Now you come here.\" Signed: the people you hosted in the curva, some time ago. {translator} translates the invitation line by line, and by the second one {eager} is asking how many pairs of socks to bring."
+      },
+      "choice": {
+        "go": "Go with {eager}, €140 of your own",
+        "send": "{eager} and {translator} go, €120 of group money",
+        "parcel": "Scarves and stickers by post, €30 of group money",
+        "no": "It can't be done"
+      },
+      "outcome": {
+        "go": {
+          "title": "Two nights on the same sofa",
+          "body": "You pay for the trip yourself, €140. The two of you sleep on the same sofa, and {eager} gets the short end. At dinner they sing you your own chants the way they had learnt them, with three made-up words. You sing them that way too."
+        },
+        "send": {
+          "title": "Forty-two photographs",
+          "body": "€120 leaves the group fund. {eager} sends forty-two photographs in two days, {translator} just one: a whole table on its feet and one of your scarves in the window. It ends up in a newspaper over there, with a kind caption."
+        },
+        "parcel": {
+          "title": "A lamp post, somewhere",
+          "body": "Scarves, stickers and stamps: €30 from the group fund. {translator} spends longer choosing how to sign off than writing the rest. Two weeks later a photo arrives of a lamp post, with one of your stickers on it."
+        },
+        "no": {
+          "title": "\"Complicated\"",
+          "body": "You have them told that it's complicated just now. \"Complicated how?\" asks {eager}. {translator} looks up the term and finds that in their language it's very close to a no. {eager} unpacks the suitcase, slamming the drawers."
+        }
+      }
+    },
+    "pa-lawyer": {
+      "title": "The lawyer writes about renewing",
+      "body": {
+        "v1": "When you gave her an advance, the lawyer promised to keep herself free. Now she is writing about renewing: €150. So far you have never called her in the middle of the night. To {worried}, that proves it works.",
+        "v2": "\"It's like an umbrella: take it with you and it doesn't rain.\" {worried} would renew the deal with the lawyer at once. To stay available she is asking for €150. So far there has been no need to wake her, which is just what some on the board are pointing out."
+      },
+      "choice": {
+        "renew": "Renew: €150 from the legal fund",
+        "haggle": "Haggle over the price",
+        "stop": "That's enough"
+      },
+      "outcome": {
+        "renew": {
+          "title": "A test at night",
+          "body": "€150 leaves the legal fund. The lawyer thanks you and hopes not to hear from you. {worried} runs a test at eleven at night, to check that she picks up. She does, and {worried} apologises at length."
+        },
+        "haggleOk": {
+          "title": "A legible list",
+          "body": "The lawyer laughs: it's true, you've never once got her out of bed. She settles for €60 from the legal fund. In return she wants an updated list of names and numbers, written so that it can be read. You are the one who prepares it."
+        },
+        "haggleBad": {
+          "title": "The same price",
+          "body": "You offer half, then a little more than half. The lawyer answers that her time costs the same even when nobody uses it. No deal. \"And who do we call tonight?\" asks {worried}."
+        },
+        "stop": {
+          "title": "In with the plumbers",
+          "body": "You answer that for the time being the deal ends here. The money stays in the legal fund, and that isn't enough for {worried}. In the contacts book, the lawyer's number moves from the first page to the one with the plumbers."
+        }
+      }
+    },
+    "pa-film-face": {
+      "title": "Forty seconds in close-up",
+      "body": {
+        "v1": "The film about the group is going round online now, and {face}'s employer has seen it too. Forty seconds in close-up, with a scarf up to the chin. \"I know that face,\" said the employer, walking into the stockroom. It wasn't a compliment.",
+        "v2": "\"I got asked if I still do that sort of thing.\" {face} is talking about an employer who came across the film about the group online, and found a familiar face in it. Forty seconds, in close-up. The rest of the film, apparently, got skipped."
+      },
+      "choice": {
+        "call": "Ask the director to take that bit out",
+        "boss": "Go and talk to the employer",
+        "his": "\"You knew there was a camera\""
+      },
+      "outcome": {
+        "callOk": {
+          "title": "In place of a face",
+          "body": "The director sighs, then wants to know the exact minute. From that week, in the online version, where {face} used to be there is a flag filling with wind. {face} watches it three times and maintains that the film is better for it."
+        },
+        "callBad": {
+          "title": "\"They'll ask me for ten more\"",
+          "body": "\"If I take one face out, tomorrow they'll ask me for ten more.\" The director is sorry, and doesn't change her mind. {face} thanks you anyway, for having phoned straight away. The scene stays where it is, at minute twelve."
+        },
+        "bossOk": {
+          "title": "A matter of punctuality",
+          "body": "You say who you are, and what {face} does in the group. Across the desk they are curious about one thing only: whether {face} always turns up early for you as well. Always, you confirm. The next day {face} calls you from the lunch break, laughing."
+        },
+        "bossBad": {
+          "title": "One visit too many",
+          "body": "Until now it was a face in a film. Now the group has turned up as well, in person, and the whole thing looks bigger. They say goodbye without offering you a seat. {face} heard about it from a colleague, and would have liked a phone call first."
+        },
+        "his": {
+          "title": "One evening, one cinema",
+          "body": "\"You knew there was a camera.\" {face} did know. \"One cinema, one evening. Not everybody, for ever.\" {face} waits to hear if you have anything else to say, then gets up and goes to look for advice somewhere else."
+        }
+      }
+    },
+    "pa-cloth-niece": {
+      "title": "The painter's niece",
+      "body": {
+        "v1": "\"In the photo my uncle is on his knees, with paint up to his elbows.\" A woman writes: the old banner that turned up some time ago was painted by him, and she would like to see it. {elder} remembers the uncle: \"Up to his elbows, always.\"",
+        "v2": "{elder} holds the photo under the lamp: a boy on his knees, and in front of him the banner, still unfinished. It's the old one, found again some time ago, and {elder} knew the boy well. The photo was sent by a niece. She would like to see the real banner."
+      },
+      "choice": {
+        "show": "Take her to see it",
+        "curva": "Invite her to the curva, next home match",
+        "photo": "Send her a photo"
+      },
+      "outcome": {
+        "show": {
+          "title": "Cross with anybody who helped",
+          "body": "To get here she takes a train and half a day off. In front of the banner she follows one letter with her finger, without touching it. {elder} tells her about a man who whistled as he painted and got cross with anybody who tried to help. \"He was the same at home,\" she says."
+        },
+        "curvaOk": {
+          "title": "Give or take a row",
+          "body": "On the phone she says yes, then her voice breaks, and you wait. {elder} already knows where to put her: where he used to stand, give or take a row. The other groups have heard too, and for the next home match they will keep that spot free."
+        },
+        "curvaBad": {
+          "title": "One half only",
+          "body": "She says yes, then asks if there is a quiet corner. {elder}, very tactfully, explains that there isn't. They settle on the first half: at the interval she will leave, because crowds are not for her."
+        },
+        "photo": {
+          "title": "Lighter",
+          "body": "You pick the best photo, straighten it and send it. She thanks you: she had imagined the colours lighter. In {elder}'s view, somebody looking for her uncle could at least have been offered a coffee."
+        }
+      }
+    },
+    "pa-mourning-back": {
+      "title": "Washed and folded",
+      "body": {
+        "v1": "In the parcel there is one of your scarves, washed and folded. It comes from the daughter of that rival leader: when he died the group had made a gesture, and she remembers it. She found the scarf while clearing the house. {hardliner} turns it over, looking for the trick.",
+        "v2": "\"It was in one of Dad's drawers. I don't know how he came by it, but he looked after it.\" Dad led a rival curva, and when he died the group had made a gesture. Now a parcel comes from his daughter, with one of your scarves in it. {hardliner} starts to say something, and stops."
+      },
+      "choice": {
+        "accept": "Hang it up where you all meet",
+        "quiet": "Keep it yourself, and don't spread it about",
+        "return": "Send it back"
+      },
+      "outcome": {
+        "accept": {
+          "title": "The long way round",
+          "body": "One nail, and the scarf is up with the others. Plenty of people wonder how it ended up over there, and each theory is worse than the last. {hardliner}, when passing, goes the long way round. You write to the daughter to say where you've put it."
+        },
+        "quiet": {
+          "title": "Behind the jumpers",
+          "body": "It goes to live in your wardrobe, behind the jumpers. You send the daughter two lines, signed by you. {hardliner} wants to know what became of the parcel. \"It arrived,\" you answer."
+        },
+        "return": {
+          "title": "With plenty of tape",
+          "body": "You do the parcel up again with more tape than it needs. In the note you write that a thing kept for so many years is his, and the family's. {hardliner} goes to post it, and thinks that's right. You wonder how she'll look when she sees it come back."
+        }
+      }
+    },
+    "pa-moving-box": {
+      "title": "Urgent, underlined twice",
+      "body": {
+        "v1": "Behind the shelves {finder} has found a box done up with three rounds of tape. It dates from the move to the hub, and has stayed shut ever since. On the cardboard it says \"urgent\", underlined twice.",
+        "v2": "\"This one's still from the move.\" {finder} pushes it into the middle of the room with one foot. It was behind the shelves, never opened, with the word \"urgent\" underlined twice. {elder} claims not to recognise the handwriting."
+      },
+      "choice": {
+        "open": "Open it together with {elder}",
+        "owner": "Find out whose it is",
+        "out": "Out it goes, unopened"
+      },
+      "outcome": {
+        "open": {
+          "title": "The lights work",
+          "body": "{finder} cuts the tape, {elder} holds the box. Inside are a train timetable long out of date, the Christmas lights and half a bottle of amaro. The lights work. {elder} vouches for the amaro."
+        },
+        "ownerFound": {
+          "title": "Given up for lost",
+          "body": "You ask around. Then {elder} recognises a certain way of closing boxes, and remembers the rest as well: the boots for away trips, the postcards never sent. They had been given up for lost. One of the postcards is for you, already stamped."
+        },
+        "ownerNone": {
+          "title": "Two different vans",
+          "body": "Everybody is sure it's somebody else's. Two people swear they loaded it, into two different vans. It goes back behind the shelves, still shut, and next to \"urgent\" {finder} adds a question mark."
+        },
+        "out": {
+          "title": "Now you can get through",
+          "body": "By dinner time it's gone, and now you can get through behind the shelves. {elder} finds out the next day and starts listing what might have been in there. The list goes on for quite a while, and all of it is addressed to you."
+        }
+      }
+    },
+    "pa-anniversary-derby": {
+      "title": "Two things on the same day",
+      "body": {
+        "v1": "{partner}'s birthday falls on the day of the next home match, against {opponent}. You realise it out loud, with the calendar in front of you. {friend} has to lean on the wall, laughing.",
+        "v2": "\"Tell me it's not that day.\" It's that day. Real rivals are coming, {opponent}, and it's {partner}'s birthday. {friend} stares at you and bursts out laughing: \"Many happy returns. You'll need them.\""
+      },
+      "choice": {
+        "both": "Try to fit both things in",
+        "home": "No stadium that day",
+        "match": "Go to the match"
+      },
+      "outcome": {
+        "bothOk": {
+          "title": "A programme with footnotes",
+          "body": "You present a programme, with times: the match, and all the rest of the day for the two of you. {partner} reads it, moves one line by a quarter of an hour and adds a condition: no talk of the match before dessert. Done."
+        },
+        "bothBad": {
+          "title": "{partner}'s slot",
+          "body": "You explain how it all fits, with times. {partner} wants to know which slot is the birthday: \"Between the car park and the second half?\" You try moving dinner, then lunch. After all that moving, what's left of the day is the match."
+        },
+        "home": {
+          "title": "A whole day",
+          "body": "\"That day is yours.\" {partner} asks if you're feeling all right, then believes it and starts making plans. The news reaches the curva before you do. {friend} shakes your hand and offers condolences, but some people aren't joking."
+        },
+        "match": {
+          "title": "On the kitchen calendar",
+          "body": "You say you'll celebrate the day after. \"The day after is another day,\" answers {partner}, and on the kitchen calendar, next to a heart, writes the time of kick-off. {friend} has stopped laughing, and recommends flowers, plenty of them."
+        }
+      }
+    },
+    "pa-old-promises": {
+      "title": "Point one, point two",
+      "body": {
+        "v1": "The flyer with your promises on it, from when you were asking for people's trust: {reader} has got hold of it, and is reading it out at a meeting, one promise at a time, with a pause after each. Some of them you kept.",
+        "v2": "\"Point one.\" {reader} is holding an old flyer with the promises you made, back before you had all these meetings. Point one is fine. \"Point two,\" {reader} goes on, after a small cough."
+      },
+      "choice": {
+        "one": "Keep one now, €90 from the group fund",
+        "admit": "Admit you haven't kept them all",
+        "joke": "Laugh it off"
+      },
+      "outcome": {
+        "one": {
+          "title": "Point three",
+          "body": "Point three was help for those who can't afford the away trip. You take €90 from the group fund, put it in an envelope and write on the envelope what it's for. {reader} borrows the pen and draws a line through something on the flyer."
+        },
+        "admitOk": {
+          "title": "This one yes, this one no",
+          "body": "You ask for the flyer and carry on yourself: this one yes, this one no, this one you'd forgotten. For the ones you missed you give the reason, in a sentence. {reader} wants it back: \"I'll need it for next time.\" But with a laugh."
+        },
+        "admitBad": {
+          "title": "More points than expected",
+          "body": "You admit the first, explain the second, and by the third you're blaming the times. {reader} goes on reading, and there are more points than you remembered. On the way out they are still talking about it, and keeping count on their fingers."
+        },
+        "joke": {
+          "title": "Quality paper",
+          "body": "\"It was good paper, though.\" Quite a few laugh. {reader} folds the flyer along the old creases and slips it back into the wallet it came from. For the rest of the meeting, whenever you speak, {reader} picks up the phone."
+        }
+      }
+    },
+    "pa-your-pick": {
+      "title": "Your choice",
+      "body": {
+        "v1": "{accuser} says it to the board, after yet another delay from {pick}: \"That was your choice.\" It's true. {pick} is in that job because you wanted it that way, and it's going badly: missed deadlines, unanswered phone calls.",
+        "v2": "For some weeks now {pick} hasn't got a single thing right. You were the one who confirmed the appointment, and the board remembers it. \"Who made that choice?\" asks {accuser}, who knows the answer."
+      },
+      "choice": {
+        "defend": "Defend {pick}",
+        "help": "Put somebody alongside {pick}",
+        "sorry": "Admit you chose badly"
+      },
+      "outcome": {
+        "defendOk": {
+          "title": "A comma",
+          "body": "\"Another month, and we'll talk again.\" Three weeks later the delays are over, and {pick} comes to the meeting with a list of things done. {accuser} reads it twice, looking for a mistake, and finds a comma."
+        },
+        "defendBad": {
+          "title": "The wrong month",
+          "body": "You vouch for {pick}. Two weeks later everything is as it was, plus a van booked for the wrong month. {pick} is grateful to you. {accuser} does the sum out loud: \"One mistake for {pick}, two for you.\""
+        },
+        "help": {
+          "title": "Labels on everything",
+          "body": "Alongside {pick} you put the kind of person who labels everything. For a few days they tread on each other's toes, then they split the work. {accuser} wanted more, but concedes that the phone calls now get answered."
+        },
+        "sorry": {
+          "title": "The door to the corridor",
+          "body": "\"I chose badly.\" {accuser} had come for a fight, and ends up shaking your hand. The door to the corridor was open, and {pick} was standing just outside. {pick} carries on with the job, head down, and speaks to you only in writing."
+        }
+      }
+    },
+    "pa-pezza-taken": {
+      "title": "The one hanging on the wall",
+      "body": {
+        "v1": "On the wall of the hub hangs a pezza taken from the fans of {pastClub}. {proud} walks everybody who comes in over to it, even the postman. {keeper}, on the board, has been sleeping badly ever since. And one of theirs has let it be known that a talk would be welcome.",
+        "v2": "\"Come here, I'll show you something.\" That something is a pezza taken from the curva of {pastClub}, and {proud} shows it to everybody. {keeper}, who sits on the board, pulls the blind down every time. Meanwhile, one of theirs sends word: could you talk about it?"
+      },
+      "choice": {
+        "keep": "It stays on the wall",
+        "away": "Somewhere safe, away from here",
+        "listen": "Hear out the one who wants to talk"
+      },
+      "outcome": {
+        "keep": {
+          "title": "A spotlight",
+          "body": "\"It stays where it is.\" By the next day {proud} has already put a spotlight over it, paid for out of {proud}'s own pocket. {keeper} goes out to check, comes back in and reports that you can now see it from the pavement opposite as well."
+        },
+        "away": {
+          "title": "Three of you know",
+          "body": "Three of you move it, in the evening, and the same three know where it is. {keeper} is sleeping again. {proud} still walks people over to the wall, but without the pezza the story is half as long."
+        },
+        "listen": {
+          "title": "Who had sewn it",
+          "body": "He's a man who doesn't raise his voice, and for now he asks for nothing: he tells you who had sewn it. You listen and make no promises. But word of the meeting gets out, and many don't like it. \"Did you take them the nail as well?\" asks {proud}."
+        }
+      }
+    },
+    "pa-pezza-gone": {
+      "title": "Ten hands in the photograph",
+      "body": {
+        "v1": "In an old photo of the group you can still see the pezza, held up by ten hands. {kid}, who hasn't been here long, puts a finger on it: \"Where's this one, then?\" {elder} gets up and leaves the room.",
+        "v2": "\"That's a good one. Why do we never take it with us?\" {kid} is new to the group, and has found a photo from years ago: in the middle is the pezza, the one you later lost. A door closes. {elder} is no longer in the room."
+      },
+      "choice": {
+        "tell": "Tell {kid} the whole story",
+        "elder": "Go and find {elder}",
+        "silence": "Change the subject"
+      },
+      "outcome": {
+        "tell": {
+          "title": "The part you had left out",
+          "body": "You tell it from the beginning, and halfway through you notice {elder} is back in the doorway. {elder} corrects a detail, then adds the part you had left out. {kid} listens with the photo in hand. You aren't hungry that evening."
+        },
+        "elderOk": {
+          "title": "The low wall",
+          "body": "{elder} is outside, on a low wall. You stay there until the street lamps come on. Then {elder} goes back in and tells {kid} the story, leaving nothing out. In the days that follow other groups ask to hear it too, and they listen standing up."
+        },
+        "elderBad": {
+          "title": "The wrong sentence",
+          "body": "You catch {elder} up at the corner and say that it was a long time ago. It's the wrong sentence. \"For you.\" {elder} sets off again faster than you expected, and you find yourself talking to a hairdresser's window."
+        },
+        "silence": {
+          "title": "Face down",
+          "body": "You say it's old stuff, and point to another photo, one of a choreography. {kid} puts the first one back, face down. A few days later {kid} knows the story, gets it wrong, and also knows that you didn't want to tell it."
+        }
+      }
     }
   },
   "newGame": {

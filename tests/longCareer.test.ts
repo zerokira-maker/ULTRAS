@@ -13,6 +13,7 @@ import { pastEpisode, yearsHeld } from '@/sim/events/past';
 import type { GameData } from '@/data';
 import { as, ourMatches, setup, US } from './clubHelpers';
 import { dataWithContent, realData, testContext, type TestContext } from './helpers';
+import { storedRivalriesOf } from '@/sim/rivals/relations';
 import { happened } from './pastHelpers';
 
 const scope = { actors: {}, params: {} };
@@ -40,6 +41,16 @@ describe('condition past', () => {
     const ctx = veteran();
     for (const fact of ['motionWon', 'promoted', 'tieMade', 'groupGoalReached'] as const) happened(ctx, fact);
     for (const fact of ['motionLost', 'relegated', 'tieBroken', 'groupGoalMissed'] as const) expect(holds(ctx, { type: 'past', fact }), fact).toBe(false);
+  });
+
+  it('a tie broken and mended since is not a broken one', () => {
+    const ctx = veteran();
+    happened(ctx, 'tieBroken');
+    const [, pair] = storedRivalriesOf(ctx.world, US)[0]!;
+    pair.type = 'neutral';
+    expect(holds(ctx, { type: 'past', fact: 'tieBroken' })).toBe(true);
+    pair.type = 'twinned';
+    expect(holds(ctx, { type: 'past', fact: 'tieBroken' })).toBe(false);
   });
 
   it('is about the last time, among those as old as it asks', () => {

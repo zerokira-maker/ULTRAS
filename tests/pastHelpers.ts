@@ -85,6 +85,11 @@ export function withReasons(ctx: TestContext, def: EventDef): void {
   // A job in the group that asks for years: who has it has them.
   for (const sel of Object.values(def.actors))
     for (const id of (sel.roles ?? []).flatMap((r) => group.roles[r] ?? [])) world.members[id]!.yearsInGroup = Math.max(world.members[id]!.yearsInGroup, sel.minYears ?? 0);
+  // The same for who has been in the group for years, whatever they do there.
+  for (const sel of Object.values(def.actors))
+    if ((sel.minYears ?? 0) > 8 && !sel.roles)
+      for (const id of group.memberIds.filter((m) => m !== p.id && memberLevel(data, world.members[m]!) >= (sel.minLevel ?? 1)).slice(0, 3))
+        world.members[id]!.yearsInGroup = Math.max(world.members[id]!.yearsInGroup, sel.minYears!);
   // Some months, some days before a match: the first day that will do.
   if (def.phase !== 'chain')
     for (let i = 0; i < 365 && !prepareEvent(ctx, def); i++) {

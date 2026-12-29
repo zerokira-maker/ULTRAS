@@ -2156,6 +2156,11 @@
           "riskHint": "medium",
           "effects": [
             {
+              "type": "flag",
+              "key": "deed.mourning",
+              "op": "set"
+            },
+            {
               "type": "rivalry",
               "kind": "solidarity",
               "opponent": "match",
@@ -2182,6 +2187,11 @@
           "id": "words",
           "riskHint": "high",
           "effects": [
+            {
+              "type": "flag",
+              "key": "deed.mourning",
+              "op": "set"
+            },
             {
               "type": "rivalry",
               "kind": "solidarity",

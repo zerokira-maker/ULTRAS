@@ -612,6 +612,11 @@
           "riskHint": "medium",
           "effects": [
             {
+              "type": "flag",
+              "key": "deed.two-pages",
+              "op": "set"
+            },
+            {
               "type": "relation",
               "actor": "clerk",
               "delta": 7
@@ -636,6 +641,11 @@
           "id": "shorten",
           "riskHint": "low",
           "effects": [
+            {
+              "type": "flag",
+              "key": "deed.two-pages",
+              "op": "set"
+            },
             {
               "type": "relation",
               "actor": "clerk",
@@ -727,6 +737,11 @@
           "riskHint": "medium",
           "effects": [
             {
+              "type": "flag",
+              "key": "deed.classroom",
+              "op": "set"
+            },
+            {
               "type": "check",
               "attributes": [
                 "communication",
@@ -770,6 +785,11 @@
           "id": "send",
           "riskHint": "low",
           "effects": [
+            {
+              "type": "flag",
+              "key": "deed.classroom",
+              "op": "set"
+            },
             {
               "type": "groupImage",
               "delta": 1
@@ -2311,6 +2331,11 @@
           ],
           "effects": [
             {
+              "type": "flag",
+              "key": "deed.lawyer",
+              "op": "set"
+            },
+            {
               "type": "legalFund",
               "delta": -200
             },
@@ -2336,6 +2361,11 @@
             }
           ],
           "effects": [
+            {
+              "type": "flag",
+              "key": "deed.lawyer",
+              "op": "set"
+            },
             {
               "type": "treasury",
               "delta": -200
@@ -2482,6 +2512,11 @@
           "riskHint": "low",
           "effects": [
             {
+              "type": "flag",
+              "key": "deed.visitors",
+              "op": "set"
+            },
+            {
               "type": "followers",
               "share": 0.03
             },
@@ -2505,6 +2540,11 @@
           "id": "rules",
           "riskHint": "low",
           "effects": [
+            {
+              "type": "flag",
+              "key": "deed.visitors",
+              "op": "set"
+            },
             {
               "type": "practice",
               "key": "communication",

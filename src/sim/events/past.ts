@@ -50,7 +50,8 @@ function episodes(world: World, data: GameData, fact: PastFact): Episode[] {
     case 'tieBroken':
       return storedRivalriesOf(world, club).flatMap(([other, r]) =>
         r.history
-          .filter((h) => (fact === 'tieMade' ? h.change?.to === 'twinned' : h.change?.from === 'twinned'))
+          // A broken tie that has been mended since is not broken.
+          .filter((h) => (fact === 'tieMade' ? h.change?.to === 'twinned' : h.change?.from === 'twinned' && r.type !== 'twinned'))
           .map((h) => ({ on: h.date, params: { pastClub: clubDef(data, other).name } })),
       );
     case 'daspo':

@@ -13586,6 +13586,889 @@
           "body": "{painter} apprezza, e te lo dice mescolando. Le dosi restano dove sono sempre state. {pupil} lava i pennelli e conta i barattoli vuoti, per provare a indovinare."
         }
       }
+    },
+    "st-return-word": {
+      "title": "Un messaggio di {former}",
+      "body": {
+        "v1": "«Una di queste sere passo in sede? Solo per salutare.» Il messaggio è di {former}, che il gruppo {group} l'ha lasciato di sua volontà, tempo fa. {hurt} l'ha saputo prima che tu rispondessi, e da allora ha la faccia scura.",
+        "v2": "Quando {former} ha lasciato il gruppo l'ha fatto per scelta, e a {hurt} non è mai andata giù. Adesso arriva un messaggio: vorrebbe passare una sera in sede, «solo per salutare». «Salutare chi?», dice {hurt}."
+      },
+      "choice": {
+        "invite": "«Vieni quando vuoi»",
+        "ask": "Prima ne parli con {hurt}",
+        "no": "«Meglio di no»"
+      },
+      "outcome": {
+        "invite": {
+          "title": "Tre parole",
+          "body": "Rispondi subito, e {former} ringrazia con un messaggio più lungo della domanda. {hurt} viene a saperlo da te, che è già qualcosa. «La sede è di tutti», dice, e per il resto della sera parla con gli altri."
+        },
+        "ask": {
+          "title": "Prima una domanda",
+          "body": "Chiedi a {hurt} se può andare. La risposta arriva il giorno dopo, per iscritto: «Che venga. Io non prometto di essere gentile.» A {former} dici che ci vorrà qualche settimana, e non spieghi il perché."
+        },
+        "no": {
+          "title": "«Capisco»",
+          "body": "Scrivi che per adesso è meglio di no, e due volte cancelli la parola «purtroppo». {former} risponde «capisco». {hurt} è d'accordo con te. Tu quel «capisco» lo rileggi la sera, e di nuovo la mattina dopo."
+        }
+      }
+    },
+    "st-return-evening": {
+      "title": "La sera della visita",
+      "body": {
+        "v1": "{former} è in sede, come aveva chiesto, con una bottiglia che non sa dove appoggiare. Quando si è aperta la porta, la conversazione si è abbassata di colpo. {hurt} sta di spalle e studia con molta attenzione il calendario delle partite.",
+        "v2": "«Avete cambiato le luci.» È la prima frase di {former}, e cade nel vuoto. La visita di cui si parlava da quel messaggio è questa: una stanza piena, voci basse, {hurt} di spalle davanti al calendario."
+      },
+      "choice": {
+        "middle": "Fai sedere {former} e {hurt} allo stesso tavolo",
+        "side": "Resti vicino a {hurt}",
+        "leave": "Lasci che la serata vada da sé"
+      },
+      "outcome": {
+        "middleOk": {
+          "title": "Ne mancano due",
+          "body": "Prendi le carte e dici che per la briscola ne mancano due. {hurt} gioca in coppia con {former} senza rivolgere la parola, poi la rivolge per un carico buttato male. Litigano su quello, con gusto. Chi era in piedi si avvicina a vedere."
+        },
+        "middleBad": {
+          "title": "Una spiegazione non richiesta",
+          "body": "{hurt} si siede, perché l'hai chiesto tu. {former} comincia con «ti devo una spiegazione», e il posto di {hurt} è già vuoto. Più tardi, sul marciapiede, la spiegazione la danno a te: certe sorprese puoi farle a qualcun altro."
+        },
+        "side": {
+          "title": "Dalla parte del calendario",
+          "body": "Ti metti accanto a {hurt}, e leggete insieme un calendario che sapete a memoria. «Potevi andare di là.» «Potevo.» Dall'altro lato della stanza {former} racconta del lavoro nuovo a chi ha voglia di ascoltare."
+        },
+        "leave": {
+          "title": "«Ciao» al calendario",
+          "body": "La serata trova una sua forma: {former} da un lato, {hurt} dall'altro, e in mezzo gente che fa la spola con i bicchieri. Alle undici {former} saluta la stanza intera. {hurt} risponde «ciao» al calendario."
+        }
+      }
+    },
+    "st-return-boxes": {
+      "title": "Due braccia in più",
+      "body": {
+        "v1": "State preparando il materiale, e a un certo punto gli scatoloni li sposta anche {former}. Dalla sera della visita è passata qualche settimana. Non ha chiesto se serviva una mano: ha appeso lo zaino e ha cominciato. {hurt} conta le aste per la terza volta.",
+        "v2": "«Questi vanno sempre lì sotto?» {former} non aspetta la risposta, perché la sa. Qualche settimana dopo quella visita è di nuovo in sede, in mezzo al materiale da preparare, e lavora. «È un'idea tua?», ti chiede {hurt}, con le aste in mano."
+      },
+      "choice": {
+        "word": "Due parole chiare, in disparte",
+        "let": "Lasci fare",
+        "home": "«Per ora basta così»"
+      },
+      "outcome": {
+        "wordOk": {
+          "title": "Una mano è una mano",
+          "body": "«Una mano è una mano. Un rientro è un'altra cosa.» {former} dice che l'aveva capito, e che gli scatoloni pesano lo stesso. Quando torni dentro lo ripeti a {hurt}, con le stesse parole. Le aste, adesso, sono contate."
+        },
+        "wordBad": {
+          "title": "Di quando, non di se",
+          "body": "Cominci da lontano, e {former} crede che tu stia ringraziando. Provi a correggere e peggiori: adesso si parla di quando, non di se. {hurt} ha sentito l'ultima parte, che era la più confusa."
+        },
+        "let": {
+          "title": "La scritta contro il muro",
+          "body": "Finite un'ora prima del previsto. {former} chiude l'ultimo scatolone, ci scrive sopra che cosa c'è dentro e saluta. {hurt} aspetta che la porta si chiuda, poi gira lo scatolone con la scritta contro il muro."
+        },
+        "home": {
+          "title": "Lo zaino dal gancio",
+          "body": "Dici che per ora basta così, e che il resto lo finite voi. {former} posa lo scatolone dove l'aveva preso e recupera lo zaino. Ci resta male, e non fa storie. {hurt} ti passa un paio di guanti, e ricominciate."
+        }
+      }
+    },
+    "st-return-place": {
+      "title": "La quota già contata",
+      "body": {
+        "v1": "Dopo la visita e dopo gli scatoloni, {former} viene al punto: vorrebbe riprendere la tessera. Lo chiede a te, ma ha aspettato che nella stanza ci fosse anche {hurt}.",
+        "v2": "Prima un saluto, poi una mano con il materiale. Adesso {former} ti domanda se può riavere la tessera, e ha la quota già contata in una busta. La busta l'ha vista anche {hurt}."
+      },
+      "choice": {
+        "queue": "«Come tutti: in fondo alla lista»",
+        "guest": "«Resti ospite, e la porta è aperta»",
+        "hurt": "Decide {hurt}"
+      },
+      "outcome": {
+        "queue": {
+          "title": "Lo stesso modulo",
+          "body": "Quando si aprirà la lista, il nome di {former} andrà in fondo, sotto quelli di chi non sa ancora i cori. «C'è un modulo?» C'è, ed è lo stesso per tutti. A {hurt} sta bene, e in sede in diversi notano che non hai fatto eccezioni."
+        },
+        "guest": {
+          "title": "Da ospite",
+          "body": "Niente tessera, e niente porta chiusa. {former} temeva di peggio, si vede, e i soldi della quota li spende per un giro da bere. Resta fino a tardi, da ospite, e da ospite lava anche i bicchieri."
+        },
+        "hurtYes": {
+          "title": "Un'ora sul marciapiede",
+          "body": "{hurt} ci mette tanto che qualcuno tossisce. «Quando si apre la lista, si vedrà. Io non mi metto di traverso.» Poi vuole sapere da {former} perché, quella volta, l'ha saputo da altri. Escono a parlarne sul marciapiede e ci restano un'ora."
+        },
+        "hurtNo": {
+          "title": "Un no con il motivo",
+          "body": "«No. Non ancora, e può darsi mai.» {hurt} lo dice a {former} in faccia e spiega il motivo, che tu non conoscevi. {former} ascolta tutto, saluta e va. Più tardi {hurt} ti ringrazia: di solito, certe cose, si decidono senza chiedere."
+        }
+      }
+    },
+    "st-return-over": {
+      "title": "La porta della sede",
+      "body": {
+        "v1": "La porta della sede resta com'era. Di quella visita si è parlato molto, poi meno, e adesso si parla d'altro.",
+        "v2": "C'era chi avrebbe aperto e chi preferiva di no. La cosa si è spenta così, e a te non chiedono più niente."
+      }
+    },
+    "st-seats-letter": {
+      "title": "Adesso i soldi ci sono",
+      "body": {
+        "v1": "La busta ha lo stemma della società, e la notizia sta alla terza riga: i seggiolini in mezzo alla curva, rimandati tempo fa «per ora», si possono fare. I soldi ci sono. {elder} si toglie gli occhiali: «Ecco quanto dura, un per ora.»",
+        "v2": "«Avevano scritto per ora. Ecco, è finito.» {elder} ti legge ad alta voce la lettera della società: i seggiolini al centro della curva, quelli rimandati, tornano, e stavolta con i soldi. {hot} vuole sapere a che ora si va sotto gli uffici."
+      },
+      "choice": {
+        "curva": "Chiami prima gli altri gruppi",
+        "club": "Chiedi subito un incontro alla società",
+        "wait": "Aspetti di capire quanto è serio"
+      },
+      "outcome": {
+        "curva": {
+          "title": "La lettera fa il giro",
+          "body": "Prima di rispondere alla società chiami gli altri gruppi, e a ognuno leggi la lettera dall'inizio. C'è chi ringrazia e chi vuole sapere perché l'abbiano mandata a voi. Su una cosa siete d'accordo: se ne parla tutti insieme, in una stanza sola."
+        },
+        "club": {
+          "title": "Il caffè della società",
+          "body": "Telefoni, e l'incontro te lo danno in due giorni. Ti fanno vedere le misure, prendono appunti, ti offrono il caffè. Negli uffici è piaciuto che tu abbia chiamato. {hot} lo viene a sapere e ti domanda se almeno era buono."
+        },
+        "wait": {
+          "title": "Una copia scritta a mano",
+          "body": "Dici che una lettera è una lettera, e che un cantiere è un'altra cosa. {elder} se la ricopia a mano, data compresa, «perché poi si racconta che non lo sapevamo». Agli altri gruppi, intanto, la notizia è arrivata lo stesso."
+        }
+      }
+    },
+    "st-seats-room": {
+      "title": "Una riunione da stare in piedi",
+      "body": {
+        "v1": "Non ci sta più una persona, e continuano a entrare. È la riunione sulla lettera dei seggiolini. {hot} vuole una protesta dura, e la vuole subito. {elder} ricorda che l'altra volta si era fermato tutto senza spaccare niente.",
+        "v2": "«Li vogliono montare? Che vengano a montarli con noi sopra.» {hot} ha mezza stanza dalla sua. Da quando è arrivata la lettera si aspettava questa riunione, e {elder} tiene la mano alzata per ricordare come andò la volta scorsa: con la pazienza, più che con le grida."
+      },
+      "choice": {
+        "talk": "Parli tu",
+        "elder": "Lasci la parola a {elder}",
+        "hot": "Dai ragione a {hot}"
+      },
+      "outcome": {
+        "talkOk": {
+          "title": "Sopra una cassa di bibite",
+          "body": "Sali su una cassa di bibite, perché dal fondo non ti vedono. Dici che cosa si può ottenere e che cosa no, e cominci dai no. {hot} ti interrompe due volte, la terza ascolta. Quando scendi, è a te che chiedono che cosa si fa domani."
+        },
+        "talkBad": {
+          "title": "«Più forte!»",
+          "body": "«Più forte!», gridano dal fondo. Ricominci, perdi il filo sulla faccenda delle misure e citi una frase che nella lettera non c'è: te lo fanno notare in tre. La riunione va avanti, e a parlare sono altri."
+        },
+        "elder": {
+          "title": "Un discorso intero",
+          "body": "{elder} parte da molto lontano, e {hot} sbuffa. Però arriva dove voleva: chi firma, chi paga, a chi conviene aspettare. Qualcuno prende appunti sul retro di un biglietto. «Erano anni che non arrivavo in fondo a un discorso», ti confida uscendo."
+        },
+        "hot": {
+          "title": "Finché si spengono le luci",
+          "body": "«Ha ragione {hot}.» Tanto basta, e mezza stanza ha già la giacca addosso. La sera dopo siete in molti sotto gli uffici della società, con i tamburi, finché si spengono le luci. {hot} non ha più voce e sta benissimo, alla società un po' meno."
+        }
+      }
+    },
+    "st-seats-offer": {
+      "title": "Le barre in mezzo",
+      "body": {
+        "v1": "Dopo la lettera e la riunione, la società ha rifatto il disegno: al centro si resta in piedi, con le barre di ferro tra una fila e l'altra, e i seggiolini vanno ai lati. {elder} appoggia un dito sulle barre: «Io sto qui.» {hot} lo appoggia sui lati: «E loro?»",
+        "v2": "«In piedi, però con le barre.» È il compromesso che propone la società, dopo tutto quello che si è detto: seggiolini ai lati, e al centro no. {hot} non vuole nemmeno sentirlo. {elder} vorrebbe sapere quanto sono alte, le barre."
+      },
+      "choice": {
+        "accept": "Accetti",
+        "more": "Chiedi di più",
+        "refuse": "Rifiuti"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Penne pronte",
+          "body": "Dici di sì, e negli uffici tirano fuori le penne prima che tu possa cambiare idea. Per {elder} è più di quanto si potesse sperare. {hot} ti aspetta fuori, su tutte le furie: «E a quelli dei lati, chi glielo dice? Tu?»"
+        },
+        "moreOk": {
+          "title": "Due file",
+          "body": "Chiedi troppo, e lo sapete sia tu sia loro. Vi lasciano due file in più senza seggiolini e un ripostiglio per i tamburi. Non hai mai alzato la voce, e in curva è la parte che si racconta più volentieri."
+        },
+        "moreBad": {
+          "title": "Si parla del traffico",
+          "body": "Chiedi di più. «Quanto di più?» Il numero che dici non torna con le misure, e l'ingegnere te lo dimostra. La proposta resta quella di prima, il tono no, e fino all'ascensore ti parlano del traffico."
+        },
+        "refuse": {
+          "title": "No, in una pagina",
+          "body": "La risposta è no, e occupa una pagina. {hot} vuole leggerla agli altri gruppi, e la legge bene. Vi danno ragione, chi a voce, chi firmando sotto. La società prende atto con due righe gelide: i lavori restano in programma."
+        }
+      }
+    },
+    "st-seats-last": {
+      "title": "Croci arancioni per terra",
+      "body": {
+        "v1": "Gli operai hanno segnato per terra, in arancione, dove andranno le barre. In un angolo hanno già tolto i primi pezzi di gradone. {elder} cammina fra i segni e cerca il suo posto. {hot} resta in cima alla scala e non scende.",
+        "v2": "«Io stavo qui. Adesso c'è una croce.» Dopo la lettera, le riunioni e la proposta, i lavori sono cominciati: vernice arancione dove andranno le barre, i primi pezzi di gradone ammucchiati contro la rete. A vedere, con te, ci sono {elder} e {hot}."
+      },
+      "choice": {
+        "stone": "Ve ne portate via un pezzo",
+        "banner": "Uno striscione di saluto, 60 € dalla cassa",
+        "nothing": "Niente, si sta a vedere"
+      },
+      "outcome": {
+        "stone": {
+          "title": "Cemento nella borsa",
+          "body": "{elder} sceglie un pezzo grande come un pugno, con un resto di vernice vecchia. Tu ne prendi uno più piccolo. Chiedete il permesso a un operaio, che vuole sapere a che cosa serva un sasso. Poi si mette a cercarvene uno migliore."
+        },
+        "bannerOk": {
+          "title": "«Qui si stava stretti»",
+          "body": "Stoffa e vernice, 60 € dalla cassa. «Qui si stava stretti», c'è scritto, e lo appendete alla rete del cantiere. Gli altri gruppi passano a vederlo, uno dopo l'altro. Un operaio si fa fotografare davanti."
+        },
+        "bannerBad": {
+          "title": "Un saluto letto male",
+          "body": "Per la stoffa escono 60 € dalla cassa. È un saluto ai vecchi gradoni, ma alla società ci leggono una protesta, e telefonano per sapere con chi ce l'abbiate. Con nessuno, spieghi. Lo fanno togliere lo stesso."
+        },
+        "nothing": {
+          "title": "Il martello si ferma e riparte",
+          "body": "Restate lì. Il martello si ferma, riparte, si ferma. {hot} si aspettava un discorso, ed è un sollievo che non arrivi. Dopo un'ora offre il caffè a tutti, operai compresi, cosa mai vista prima."
+        }
+      }
+    },
+    "st-seats-over": {
+      "title": "I gradoni li segue qualcun altro",
+      "body": {
+        "v1": "Dei gradoni si occuperà qualcun altro. A te resta una copia della lettera della società, con due righe sottolineate.",
+        "v2": "Seggiolini sì, seggiolini no: la discussione va avanti, ma a quel tavolo non tocca più a te."
+      }
+    },
+    "pa-motion-winner": {
+      "title": "Un saluto con il mento",
+      "body": {
+        "v1": "{sulky} ti saluta con il mento, da quella sera. La mozione di sfiducia l'hai vinta tu, e da che parte stesse {sulky} lo raccontano tutti. {loyal}, in direttivo, i voti li sa ancora a memoria, nome per nome.",
+        "v2": "«Eccolo, un voto contro.» {loyal} lo mormora ogni volta che entra {sulky}, e da quando hai vinto la mozione di sfiducia sono state molte volte. A te {sulky} dice buonasera e cambia stanza."
+      },
+      "choice": {
+        "open": "Vai a parlare con {sulky}",
+        "forget": "«È storia vecchia»",
+        "count": "I voti li conti anche tu"
+      },
+      "outcome": {
+        "openOk": {
+          "title": "Una frase intera",
+          "body": "«Quella sera è passata. Che cosa non andava?» {sulky} ha la risposta pronta da allora, e su due punti ha ragione. Lo ammetti, sul terzo no. Quando vi rivedete, il saluto è una frase intera."
+        },
+        "openBad": {
+          "title": "«Si può?»",
+          "body": "Scegli un momento in cui c'è gente, e sembra un'interrogazione. «Ho votato come mi pareva. Si può?» Si può. {sulky} torna a quello che faceva. {loyal} ha sentito tutto, e non capisce che cosa ti sia venuto in mente."
+        },
+        "forget": {
+          "title": "Voti scaduti",
+          "body": "«È storia vecchia», dici a {loyal}, e lo dici davanti ad altri. {loyal} chiude il discorso con un'alzata di spalle poco convinta. Quelli che quella sera non stavano con te hanno ascoltato bene, e il giorno dopo in due ti chiedono un turno."
+        },
+        "count": {
+          "title": "Nome per nome",
+          "body": "Vi sedete e li rimettete in fila. Su un voto non siete d'accordo, e {loyal} difende la sua versione con passione. {sulky} entra proprio mentre pronunciate il suo, di nome. Dal giorno dopo spariscono anche i saluti con il mento."
+        }
+      }
+    },
+    "pa-motion-loser": {
+      "title": "L'argomento che manca",
+      "body": {
+        "v1": "Con {boss}, che guida il gruppo, parli di tutto: turni, pullman, soldi. Della mozione di sfiducia che avevi chiesto tu, e che hai perso, mai. Ci girate intorno da allora, e ormai vi riesce bene.",
+        "v2": "«Come quella sera che...» {boss} si interrompe e passa ai pullman. Quella sera si votava la mozione di sfiducia, l'avevi chiesta tu e l'hai persa. Adesso {boss} guida il gruppo, tu stai in direttivo, e fra voi non è mai stata nominata."
+      },
+      "choice": {
+        "clear": "Ne parli tu, adesso",
+        "work": "Lavori, e lasci parlare quello",
+        "wait": "Aspetti un'occasione migliore"
+      },
+      "outcome": {
+        "clearOk": {
+          "title": "Un chilometro di strada",
+          "body": "Lo dici in macchina, dove si può guardare la strada: «L'avevo chiesta perché ci credevo. E l'ho persa.» {boss} guida per un chilometro. «Mi chiedevo quando ne avresti parlato.» Il resto del viaggio passa in fretta, e i pullman non li nominate."
+        },
+        "clearBad": {
+          "title": "Un «però» di troppo",
+          "body": "Cominci bene e finisci con un «però». {boss} sente soprattutto quello. Con molta calma ti spiega come funziona una votazione, a te che quella l'avevi chiesta, e poi dice che ha una telefonata da fare."
+        },
+        "work": {
+          "title": "Niente da correggere",
+          "body": "Arrivi con i conti già fatti e i pullman prenotati. {boss} controlla, non trova niente da correggere e ti affida anche la settimana dopo. Di quella sera non si parla. Le telefonate, però, ormai ve le dividete."
+        },
+        "wait": {
+          "title": "Parole pesate",
+          "body": "Un'occasione verrà. Intanto in riunione misuri ogni frase, e tornando a casa ti chiedi che cosa ci abbia sentito {boss}. È una fatica che non avevi messo in conto."
+        }
+      }
+    },
+    "pa-tie-broken": {
+      "title": "«Voi come state?»",
+      "body": {
+        "v1": "Il messaggio è arrivato a {reader}: «Voi come state?» Viene dalla curva {pastClub, del}, da gente che, quando eravate gemellati, vi faceva dormire in salotto. Poi il gemellaggio si è rotto, e con quello anche le telefonate.",
+        "v2": "In fondo a un cassetto {reader} ha trovato un gagliardetto {pastClub, del}, di quando le due curve erano gemellate. Ha mandato una foto a chi l'aveva regalato. La risposta è arrivata in un'ora: «Io ho ancora il vostro. Voi come state?»"
+      },
+      "choice": {
+        "answer": "Rispondete",
+        "table": "Ne parli in direttivo",
+        "nothing": "Nessuna risposta"
+      },
+      "outcome": {
+        "answer": {
+          "title": "Tre messaggi vocali",
+          "body": "La risposta la scrivete tu e {reader}, togliendo una riga per volta. Restano «stiamo bene» e una domanda sulla famiglia. Dall'altra parte arrivano tre messaggi vocali, lunghi. Il gemellaggio resta rotto, ma {reader} salva il numero."
+        },
+        "table": {
+          "title": "Varie ed eventuali",
+          "body": "Lo porti in direttivo, fra le varie. Due risponderebbero subito, uno ricorda com'è finita e con quali parole. Non si decide niente, ma hanno apprezzato di saperlo da te invece che al bar."
+        },
+        "nothing": {
+          "title": "Letto",
+          "body": "Dici a {reader} di lasciar stare. «Chiede solo come stiamo.» Appunto, rispondi. Il messaggio risulta letto, e chi l'ha mandato può vederlo."
+        }
+      }
+    },
+    "pa-goal-missed": {
+      "title": "Quell'altra cosa",
+      "body": {
+        "v1": "{critic} aspetta l'ultimo punto della riunione per chiedere la parola. Vuole tornare sull'obiettivo che il gruppo si era dato e non ha raggiunto. «Prima ne parlavamo sempre. Dopo, mai.»",
+        "v2": "«E di quell'altra cosa, quando si parla?» L'altra cosa è l'obiettivo che vi eravate dati, e che avete mancato. {critic} l'ha chiesto in piena riunione, a voce alta, e adesso c'è chi si studia le unghie."
+      },
+      "choice": {
+        "own": "«È colpa mia»",
+        "task": "Al prossimo ci pensa {critic}",
+        "cut": "Tagli corto"
+      },
+      "outcome": {
+        "ownOk": {
+          "title": "La domanda utile",
+          "body": "«È colpa mia. Ci credevo, e ho controllato tardi.» {critic} aveva pronte altre tre domande e ne fa una soltanto, la più utile. Da lì in avanti si parla di come fare meglio, e si fa tardi."
+        },
+        "ownBad": {
+          "title": "Una colpa che si restringe",
+          "body": "Dici che è colpa tua, poi dei tempi stretti, poi un po' di tutti. A ogni aggiunta la tua parte si restringe. «Quindi di chi è?», chiedono dal fondo. Finisce a verbale così, con il punto di domanda."
+        },
+        "task": {
+          "title": "Con una data in fondo",
+          "body": "«Il prossimo lo prepari tu, e ce lo porti scritto.» {critic} si aspettava una discussione e torna a casa con un lavoro. Nei giorni dopo telefona a mezzo gruppo per sapere chi c'è davvero, e mezzo gruppo risponde."
+        },
+        "cut": {
+          "title": "Punto successivo",
+          "body": "«È andata così. Punto successivo.» Il punto successivo sono le fotocopie. {critic} rimette le sue carte nella cartellina, una per una, ed esce prima del voto."
+        }
+      }
+    },
+    "pa-goal-reached": {
+      "title": "Un racconto che si allunga",
+      "body": {
+        "v1": "A sentire {proud}, quell'obiettivo il gruppo l'ha raggiunto grazie a una persona sola. Il racconto cresce a ogni replica. {quiet}, che ci ha lavorato fino all'ultimo, ascolta e continua ad avvolgere cavi.",
+        "v2": "«E allora ho detto: ci penso io.» Era un obiettivo del gruppo, e l'avete raggiunto in tanti. Nella versione di {proud} siete diventati il pubblico. {quiet}, che il lavoro l'ha fatto, corregge una data e poi lascia perdere."
+      },
+      "choice": {
+        "say": "Dici davanti a tutti chi ha lavorato",
+        "aside": "Ringrazi {quiet} in privato",
+        "let": "Lasci correre"
+      },
+      "outcome": {
+        "say": {
+          "title": "Il nome che mancava",
+          "body": "Aspetti una pausa e aggiungi: «Il resto l'ha fatto {quiet}. Cioè quasi tutto.» Si voltano. {quiet} cambia colore e prende più pacche sulle spalle in un minuto che in una stagione. {proud} arriva alla conclusione molto in fretta, e con te resta sulle sue."
+        },
+        "aside": {
+          "title": "Due gradini più giù",
+          "body": "Fermi {quiet} sulle scale: «Lo so chi l'ha fatto.» «Basta che lo sappia tu.» Poi, due gradini più giù: «Anche se ogni tanto, dirlo...» Il resto della frase esce dal portone."
+        },
+        "let": {
+          "title": "Un'altra replica",
+          "body": "Il racconto arriva in fondo, con un particolare nuovo. {proud} vuole offrirti da bere, per festeggiare un'altra volta. {quiet} non l'ha sentito: è già in strada."
+        }
+      }
+    },
+    "pa-expelled": {
+      "title": "Tre gradoni più in là",
+      "body": {
+        "v1": "In curva {former} sta sempre tre gradoni più in là, senza compagnia. È {former_g, gender(m: stato allontanato; f: stata allontanata)} dal gruppo, tempo fa. {kid}, che è qui da poco, l'ha notato: «Chi è? Canta tutto, e non parla con nessuno.»",
+        "v2": "«Perché {former} non sta con noi?» {kid} è nel gruppo da poco, e quel nome l'ha sentito di sfuggita. In curva, tre gradoni più in là, c'è sempre spazio intorno a una persona sola. Tempo fa il gruppo l'ha allontanata."
+      },
+      "choice": {
+        "explain": "Spieghi com'è andata",
+        "nod": "Un cenno a {former}, alla prima occasione",
+        "order": "«Da quella parte non si guarda»"
+      },
+      "outcome": {
+        "explain": {
+          "title": "«Per sempre?»",
+          "body": "Racconti che cosa si decise, senza abbellire la parte del gruppo. {kid} vuole sapere se è per sempre. Dici che quella parola, allora, non l'aveva usata nessuno. {kid} fa di sì con la testa, e la domanda dopo riguarda i turni."
+        },
+        "nod": {
+          "title": "Davanti a un'edicola",
+          "body": "L'occasione viene per strada, davanti a un'edicola. Fai un cenno, {former} si volta a vedere se era per un altro, poi ricambia. Ha visto la scena anche una persona del gruppo, e la sera ti domandano da quando si saluta."
+        },
+        "order": {
+          "title": "Quattro versioni",
+          "body": "{kid} obbedisce, e a te non fa altre domande. Le fa in giro, e raccoglie quattro versioni che non vanno d'accordo. Una dà la colpa a te. Torna a dirtelo, e il tono è un po' cambiato."
+        }
+      }
+    },
+    "pa-supermarket": {
+      "title": "Davanti alla pasta",
+      "body": {
+        "v1": "{friend} spinge il carrello, tu leggi la lista. In fondo alla corsia, davanti alla pasta, c'è {former}, che tempo fa ha lasciato il gruppo di sua volontà. Per ora è alle prese con un'etichetta.",
+        "v2": "«In fondo, vicino alla pasta. Non voltarti subito.» Ti volti subito. {friend}, che è con te a fare la spesa, ha riconosciuto {former}: il gruppo l'ha lasciato per scelta, tempo fa, e adesso confronta due prezzi."
+      },
+      "choice": {
+        "stop": "Ti fermi a parlare",
+        "tell": "Dici a {former} che in curva manca",
+        "aisle": "Cambi corsia"
+      },
+      "outcome": {
+        "stop": {
+          "title": "I surgelati",
+          "body": "Parlate del lavoro, dei parenti, di una trasferta con il riscaldamento rotto. {friend} aggiunge i particolari che avevate dimenticato. Vi salutate alle casse mezz'ora dopo, con i surgelati ridotti a zuppa."
+        },
+        "tellOk": {
+          "title": "Uno per uno",
+          "body": "Non è il posto, ma lo dici: «In curva ci manchi.» {former} rimette sullo scaffale quello che aveva preso. «Anche voi. Quando sento i tamburi dal balcone, soprattutto.» Chiede di tutti, uno per uno, finché annunciano la chiusura."
+        },
+        "tellBad": {
+          "title": "Le chiavi della macchina",
+          "body": "Ti esce male, e sembra un rimprovero. «È stata una scelta mia, e sto bene.» {former} lo dice con gentilezza, che è peggio. Nel parcheggio {friend} cerca le chiavi molto più a lungo del necessario."
+        },
+        "aisle": {
+          "title": "Un detersivo in più",
+          "body": "Girate dai detersivi, che non erano sulla lista. {friend} ne prende uno, per dare un senso alla deviazione. Alle casse {former} è due file più in là, e vi saluta con la mano."
+        }
+      }
+    },
+    "pa-retired-flag": {
+      "title": "La bandiera di {former}",
+      "body": {
+        "v1": "Il giorno del ritiro, fra gli applausi, {former} ha lasciato al gruppo la sua bandiera. {heir}, che è qui da poco, l'ha presa dall'angolo e l'ha sventolata in cortile, credendola una come le altre. {elder} non l'ha presa bene.",
+        "v2": "«Era la più leggera.» {heir} è nel gruppo da poco, e non poteva saperlo: la bandiera che ha sventolato davanti alla sede l'ha lasciata al gruppo {former}, il giorno del suo ritiro, con tutti gli onori. {elder} è ancora sulla porta, a braccia conserte."
+      },
+      "choice": {
+        "wave": "Che la sventoli {heir}",
+        "wall": "Va appesa al muro",
+        "back": "La riporti a {former}"
+      },
+      "outcome": {
+        "wave": {
+          "title": "Una mano in alto, una in fondo",
+          "body": "«Le bandiere si usano.» {heir} vuole sapere come la teneva {former}, ed è {elder} a mostrarlo, controvoglia: una mano in alto, l'altra quasi in fondo. «E si lava a mano», aggiunge, a te."
+        },
+        "wall": {
+          "title": "Due dita a sinistra",
+          "body": "La appendete in alto, dove le mani non arrivano. {elder} la fa spostare di due dita a sinistra, poi di due dita a destra. {heir} si sceglie un'altra bandiera, più pesante, e dopo un'ora ha le vesciche."
+        },
+        "back": {
+          "title": "Un'asta in ascensore",
+          "body": "L'asta in ascensore non entra, e sali a piedi. {former} la prende sulla porta e chiede chi l'ha usata. «La teneva bene?» Dici di sì. Quando esci dal portone la bandiera è già sul balcone."
+        }
+      }
+    },
+    "pa-daspo-advice": {
+      "title": "La cassetta della posta",
+      "body": {
+        "v1": "Hanno fermato {kid} per un controllo: documenti, due domande, un nome scritto su un modulo. Da allora dorme poco, e ha paura che arrivi un DASPO. «Tu il tuo l'hai avuto. Com'è?»",
+        "v2": "«Quanto ci mettono, a farti sapere?» {kid} lo chiede a te perché un DASPO, tempo fa, l'hai avuto anche tu. C'è stato un controllo, e da quel giorno apre la cassetta della posta tre volte al giorno."
+      },
+      "choice": {
+        "truth": "Racconti a {kid} com'è davvero",
+        "job": "Un lavoro per il gruppo, comunque vada",
+        "lecture": "Una predica a {kid}, per il suo bene"
+      },
+      "outcome": {
+        "truth": {
+          "title": "La prima partita fuori",
+          "body": "Racconti la prima partita passata fuori, al telefono con uno che non sapeva raccontare. La strada più lunga, per non passare davanti allo stadio. E il giorno in cui finisce, perché finisce. {kid} fa domande pratiche, e alla quinta la voce è già un'altra."
+        },
+        "job": {
+          "title": "Comunque vada",
+          "body": "«Se arriva, sai già che cosa fare. Se non arriva, lo fai lo stesso.» Metti {kid} sugli elenchi del materiale, che aspettavano da mesi e sono un disastro. Dopo la prima sera ti fa vedere le correzioni, e del controllo non parla."
+        },
+        "lectureOk": {
+          "title": "«Me l'hanno già detto a casa»",
+          "body": "Parli di bravate, di famiglia, di telecamere. {kid} incassa a testa bassa. «Me l'hanno già detto a casa. Però a te è successo.» Quella sera torna a casa presto, e te lo scrive, senza che tu l'abbia chiesto."
+        },
+        "lectureBad": {
+          "title": "Una domanda di ritorno",
+          "body": "«E tu che cosa avevi fatto?» Cominci una risposta, e non piace nemmeno a te. {kid} voleva sapere come si passano quei mesi, e ha avuto una lezione. Ringrazia per finta e va a chiedere a qualcun altro."
+        }
+      }
+    },
+    "pa-classroom": {
+      "title": "Un biglietto tenuto con due dita",
+      "body": {
+        "v1": "Davanti alla sede c'è una ragazza con un biglietto di curva in mano. Era nella classe dove tempo fa il gruppo andò a raccontare la curva, e vuole sapere come si entra. {guard} non si sposta dalla porta: «Dai tornelli.»",
+        "v2": "«Siete venuti nella mia scuola.» {guard} non sa di che cosa parli, e la ferma sulla porta della sede. La ragazza tiene un biglietto di curva con due dita, per non piegarlo. Come si sta lì dentro gliel'avete raccontato, adesso vuole sapere come si entra."
+      },
+      "choice": {
+        "row": "La fai sedere con voi",
+        "wait": "«Per oggi stai qui e ascolti»",
+        "test": "Le chiedi un coro"
+      },
+      "outcome": {
+        "row": {
+          "title": "Chi vince",
+          "body": "La fai passare, e {guard} si scansa. Capita nel mezzo di una discussione sui turni e la segue con gli occhi spalancati: «E chi vince?» Le dici dove vi trovate prima delle partite. Hai passato pomeriggi peggiori."
+        },
+        "wait": {
+          "title": "Accanto a {guard}",
+          "body": "Resta accanto a {guard}, e da lì sente chi manca, chi è in ritardo, quanto costa un pullman. {guard} ha apprezzato la prudenza. Dopo mezz'ora le sta spiegando i tornelli, tutti, uno per uno."
+        },
+        "testOk": {
+          "title": "Dalla finestra di fronte",
+          "body": "Lo canta lì sulla porta, intero, con le pause giuste. Dalla finestra di fronte applaude una signora che di solito si lamenta. «Da quella mattina li sto imparando tutti», dice la ragazza. Nella via, per qualche giorno, vi salutano in più."
+        },
+        "testBad": {
+          "title": "La seconda parte",
+          "body": "Comincia bene e si ferma a metà. «La seconda parte, nei video, non si capisce mai.» È vero. {guard} gliela detta parola per parola, e lei se ne va ripetendola fino all'angolo."
+        }
+      }
+    },
+    "pa-rules": {
+      "title": "Il punto quattro",
+      "body": {
+        "v1": "{lawyer} non farà il turno, e il motivo lo recita a memoria: punto quattro, «i turni toccano a chi può». «E io non posso.» {clerk}, che conosce ogni riga del regolamento che vi siete dati tempo fa, va a controllare: c'è scritto proprio così.",
+        "v2": "«Punto quattro: i turni toccano a chi può.» {lawyer} cita il regolamento del gruppo parola per parola, e il turno, stavolta, lo salta. {clerk}, che in direttivo ne custodisce l'originale, non sa se arrabbiarsi o fare i complimenti."
+      },
+      "choice": {
+        "apply": "Si applica alla lettera",
+        "amend": "Si corregge quel punto",
+        "laugh": "Prendi in giro {lawyer} davanti a tutti"
+      },
+      "outcome": {
+        "apply": {
+          "title": "Chi può",
+          "body": "Vale anche quando dà fastidio: {lawyer} è fuori dal turno, e ringrazia. Resta da coprirlo, e siccome tu puoi, tocca a te. Passi la serata a caricare aste. Hanno notato tutti che non hai cercato scuse, e la schiena ti fa male."
+        },
+        "amend": {
+          "title": "Due giorni prima",
+          "body": "Diventa: «chi non può lo dice due giorni prima e trova chi lo sostituisce». Servono tre versioni e un'ora. {clerk} ricopia tutto da capo, e ti fa notare che il punto quattro, com'era, aveva un suo ritmo."
+        },
+        "laugh": {
+          "title": "Vostro onore",
+          "body": "Chiami {lawyer} «vostro onore» e chiedi se il turno vada in appello. Ridono in tanti. {clerk} no: a quelle righe ci tiene, e a riderne è il direttivo. Il giorno dopo un altro salta il turno, e cita il punto sei."
+        }
+      }
+    },
+    "pa-visitors": {
+      "title": "Adesso tocca a voi",
+      "body": {
+        "v1": "I tifosi stranieri che avevate ospitato in curva vi invitano a casa loro. {translator} ha tradotto tutto tranne una parola, che può essere un piatto o una minaccia. {eager} ha già tirato giù la valigia dall'armadio.",
+        "v2": "«Adesso venite voi.» Firmato: quelli che avevate ospitato in curva, tempo fa. {translator} traduce l'invito riga per riga, e alla seconda {eager} chiede già quante paia di calze servono."
+      },
+      "choice": {
+        "go": "Ci vai con {eager}, 140 € tuoi",
+        "send": "Vanno {eager} e {translator}, 120 € dalla cassa",
+        "parcel": "Un pacco con sciarpe e adesivi, 30 € di cassa",
+        "no": "Non si può"
+      },
+      "outcome": {
+        "go": {
+          "title": "Due notti sullo stesso divano",
+          "body": "Il viaggio lo paghi tu, 140 €. Dormite in due sullo stesso divano, e a {eager} tocca la parte corta. A tavola vi cantano i vostri cori come li avevano imparati, con tre parole inventate. Li cantate così anche voi."
+        },
+        "send": {
+          "title": "Quarantadue fotografie",
+          "body": "Dalla cassa escono 120 €. {eager} manda quarantadue fotografie in due giorni, {translator} una sola: una tavolata in piedi e una vostra sciarpa alla finestra. Finisce su un giornale di là, con una didascalia gentile."
+        },
+        "parcel": {
+          "title": "Un lampione, da qualche parte",
+          "body": "Sciarpe, adesivi e francobolli: 30 € dalla cassa. {translator} impiega più tempo a scegliere il saluto che a scrivere il resto. Dopo due settimane arriva la foto di un lampione, con sopra un adesivo vostro."
+        },
+        "no": {
+          "title": "«Complicato»",
+          "body": "Fai rispondere che adesso è complicato. «Complicato come?», chiede {eager}. {translator} cerca il termine e scopre che nella loro lingua somiglia molto a un no. {eager} disfa la valigia sbattendo i cassetti."
+        }
+      }
+    },
+    "pa-lawyer": {
+      "title": "L'avvocata scrive per il rinnovo",
+      "body": {
+        "v1": "Quando le avevate dato un anticipo, l'avvocata aveva promesso di tenersi libera. Adesso scrive per il rinnovo: 150 €. Di notte, finora, non l'avete mai chiamata. Per {worried} è la prova che funziona.",
+        "v2": "«È come l'ombrello: se lo porti, non piove.» {worried} rinnoverebbe subito l'accordo con l'avvocata, che per restare a disposizione chiede 150 €. Finora non c'è stato bisogno di svegliarla. In direttivo c'è chi fa notare proprio questo."
+      },
+      "choice": {
+        "renew": "Rinnovi: 150 € dalla cassa legale",
+        "haggle": "Tratti sul prezzo",
+        "stop": "Basta così"
+      },
+      "outcome": {
+        "renew": {
+          "title": "Una prova di notte",
+          "body": "Escono 150 € dalla cassa legale. L'avvocata ringrazia e si augura di non sentirvi. {worried} fa una prova alle undici di sera, per controllare che risponda. Risponde, e {worried} si scusa a lungo."
+        },
+        "haggleOk": {
+          "title": "Un elenco leggibile",
+          "body": "L'avvocata ride: in effetti, di notte non l'avete mai svegliata. Si accontenta di 60 €, che escono dalla cassa legale. In cambio vuole un elenco aggiornato di nomi e numeri, scritto in modo che si legga. Lo prepari tu."
+        },
+        "haggleBad": {
+          "title": "Lo stesso prezzo",
+          "body": "Proponi la metà, poi poco più della metà. L'avvocata risponde che il suo tempo costa uguale anche quando non si usa. Niente accordo. «E stanotte chi si chiama?», chiede {worried}."
+        },
+        "stop": {
+          "title": "Tra gli idraulici",
+          "body": "Rispondi che per adesso l'accordo finisce qui. I soldi restano nella cassa legale, e a {worried} non basta. Il numero dell'avvocata, in rubrica, passa dalla prima pagina a quella degli idraulici."
+        }
+      }
+    },
+    "pa-film-face": {
+      "title": "Quaranta secondi in primo piano",
+      "body": {
+        "v1": "Il film sul gruppo adesso gira in rete, e l'ha visto anche chi dà lavoro a {face}. Quaranta secondi in primo piano, con la sciarpa sul mento. «Quella faccia la conosco», ha detto entrando in magazzino. Non era un complimento.",
+        "v2": "«Mi ha chiesto se faccio ancora quelle cose.» {face} parla del suo datore di lavoro, che in rete ha trovato il film sul gruppo e si è visto davanti una faccia conosciuta. Quaranta secondi, in primo piano. Il resto del film, a quanto pare, l'ha saltato."
+      },
+      "choice": {
+        "call": "Chiedi alla regista di togliere quel pezzo",
+        "boss": "Vai a parlare con il datore di lavoro",
+        "his": "«Lo sapevi che c'era una telecamera»"
+      },
+      "outcome": {
+        "callOk": {
+          "title": "Al posto di una faccia",
+          "body": "La regista sospira, poi vuole sapere il minuto esatto. Da quella settimana, nella versione in rete, al posto di {face} c'è una bandiera che si gonfia. {face} la rivede tre volte e sostiene che il film ci guadagna."
+        },
+        "callBad": {
+          "title": "«Me ne chiederanno altre dieci»",
+          "body": "«Se tolgo una faccia, domani me ne chiedono altre dieci.» Alla regista dispiace, e non cambia idea. {face} ti ringrazia comunque, perché hai telefonato subito. Quella scena resta dov'è, al minuto dodici."
+        },
+        "bossOk": {
+          "title": "Una questione di puntualità",
+          "body": "Dici chi sei, e che cosa fa {face} nel gruppo. Dall'altra parte della scrivania hanno una sola curiosità: se anche da voi arrivi sempre in anticipo. Sempre, confermi. Il giorno dopo {face} ti chiama dalla pausa pranzo, e ride."
+        },
+        "bossBad": {
+          "title": "Una visita di troppo",
+          "body": "Finora era una faccia in un film. Adesso si è presentato anche il gruppo, di persona, e la faccenda sembra più grossa. Ti salutano senza farti sedere. {face} l'ha saputo da un collega, e avrebbe gradito una telefonata prima."
+        },
+        "his": {
+          "title": "Una sera, una sala",
+          "body": "«Lo sapevi che c'era una telecamera.» {face} lo sapeva. «Una sala, una sera. Mica tutti, per sempre.» Aspetta di sentire se hai altro da dire. Poi si alza e va a chiedere consiglio da un'altra parte."
+        }
+      }
+    },
+    "pa-cloth-niece": {
+      "title": "La nipote di chi lo dipinse",
+      "body": {
+        "v1": "«Nella foto mio zio è in ginocchio, con la vernice fino ai gomiti.» Scrive una donna: il vecchio striscione che è saltato fuori tempo fa l'aveva dipinto lui, e lei vorrebbe vederlo. {elder} lo zio se lo ricorda: «Fino ai gomiti, sempre.»",
+        "v2": "{elder} tiene la foto sotto la lampada: un ragazzo in ginocchio, e davanti lo striscione ancora da finire. È quello vecchio, ritrovato tempo fa, e il ragazzo {elder} l'ha conosciuto bene. La foto l'ha mandata una nipote. Vorrebbe vedere lo striscione vero."
+      },
+      "choice": {
+        "show": "La portate a vederlo",
+        "curva": "La inviti in curva alla prossima in casa",
+        "photo": "Le mandi una foto"
+      },
+      "outcome": {
+        "show": {
+          "title": "Si arrabbiava con chi aiutava",
+          "body": "Per venire prende un treno e mezza giornata libera. Davanti allo striscione segue una lettera con il dito, senza toccarla. {elder} le racconta di uno che dipingeva fischiando e si arrabbiava con chi voleva aiutare. «A casa era uguale», dice lei."
+        },
+        "curvaOk": {
+          "title": "Fila più, fila meno",
+          "body": "Al telefono dice di sì, poi le si rompe la voce, e aspettate. {elder} ha già in mente dove metterla: dove stava lui, fila più, fila meno. L'hanno saputo anche gli altri gruppi, e quel posto, per la prossima in casa, lo terranno libero."
+        },
+        "curvaBad": {
+          "title": "Un tempo soltanto",
+          "body": "Dice di sì, poi domanda se c'è un angolo tranquillo. {elder}, con molto tatto, le spiega di no. Si mettono d'accordo per il primo tempo: all'intervallo lei andrà via, perché la folla non fa per lei."
+        },
+        "photo": {
+          "title": "Più chiari",
+          "body": "Scegli la foto migliore, la raddrizzi, la mandi. Lei ringrazia: i colori se li immaginava più chiari. Secondo {elder}, a una persona che cerca suo zio si poteva offrire almeno un caffè."
+        }
+      }
+    },
+    "pa-mourning-back": {
+      "title": "Lavata e piegata",
+      "body": {
+        "v1": "Nel pacco c'è una sciarpa vostra, lavata e piegata. La manda la figlia di quel capo rivale: quando lui morì, il gruppo aveva fatto un gesto, e lei se lo ricorda. L'ha trovata svuotando casa. {hardliner} la rigira cercando il trucco.",
+        "v2": "«Era in un cassetto di papà. Come l'abbia avuta non lo so, ma la teneva bene.» Papà guidava una curva rivale, e quando è morto il gruppo aveva fatto un gesto. Adesso dalla figlia arriva un pacco, con dentro una vostra sciarpa. {hardliner} apre la bocca e la richiude."
+      },
+      "choice": {
+        "accept": "La appendete dove vi riunite",
+        "quiet": "La tieni tu, senza dirlo in giro",
+        "return": "La rimandate indietro"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Il giro largo",
+          "body": "Un chiodo, e la sciarpa sta con le altre. Come fosse finita là se lo chiedono in tanti, e le ipotesi sono una peggio dell'altra. {hardliner}, quando passa, fa il giro largo. Alla figlia scrivi dove l'avete messa."
+        },
+        "quiet": {
+          "title": "Dietro i maglioni",
+          "body": "Va a stare nel tuo armadio, dietro i maglioni. Alla figlia mandi due righe, firmate da te. {hardliner} vuole sapere che fine ha fatto il pacco. «È arrivato», rispondi."
+        },
+        "return": {
+          "title": "Con molto nastro",
+          "body": "Rifate il pacco con più nastro del necessario. Nel biglietto scrivi che una cosa tenuta tanti anni è sua, e della famiglia. A spedirlo va {hardliner}, e lo trova giusto. Tu ti chiedi che faccia farà lei, quando lo vedrà tornare."
+        }
+      }
+    },
+    "pa-moving-box": {
+      "title": "Urgente, sottolineato due volte",
+      "body": {
+        "v1": "Dietro gli scaffali {finder} ha trovato uno scatolone chiuso con tre giri di nastro. È del trasloco della sede, e chiuso è rimasto da allora. Sul cartone c'è scritto «urgente», sottolineato due volte.",
+        "v2": "«Questo è ancora del trasloco.» {finder} lo spinge in mezzo alla stanza con un piede. Era dietro gli scaffali, mai aperto, con la scritta «urgente» sottolineata due volte. {elder} sostiene di non riconoscere la calligrafia."
+      },
+      "choice": {
+        "open": "Lo aprite insieme a {elder}",
+        "owner": "Cercate di chi è",
+        "out": "Via, senza aprirlo"
+      },
+      "outcome": {
+        "open": {
+          "title": "Le luci funzionano",
+          "body": "{finder} taglia il nastro, {elder} regge il cartone. Dentro ci sono un orario dei treni scaduto da un pezzo, le luci di Natale e mezza bottiglia di amaro. Le luci funzionano. Per l'amaro garantisce {elder}."
+        },
+        "ownerFound": {
+          "title": "Dato per perso",
+          "body": "Chiedete in giro. Poi {elder} riconosce il proprio modo di chiudere gli scatoloni, e si ricorda anche il resto: gli scarponi da trasferta, le cartoline mai spedite. Li dava per persi. Una cartolina la regala a te, già affrancata."
+        },
+        "ownerNone": {
+          "title": "Due furgoni diversi",
+          "body": "Ognuno è sicuro che sia di un altro. In due giurano di averlo caricato, su due furgoni diversi. Torna dietro gli scaffali, ancora chiuso, e accanto a «urgente» {finder} aggiunge un punto di domanda."
+        },
+        "out": {
+          "title": "Adesso si passa",
+          "body": "Prima di cena è già fuori, e dietro gli scaffali adesso si passa. {elder} lo viene a sapere il giorno dopo e comincia a elencare che cosa poteva esserci. Va avanti parecchio, e guarda te."
+        }
+      }
+    },
+    "pa-anniversary-derby": {
+      "title": "Due cose lo stesso giorno",
+      "body": {
+        "v1": "Il compleanno di {partner} cade il giorno della prossima in casa, contro {opponent, il}. Te ne accorgi a voce alta, con il calendario davanti. {friend} ride tanto che deve appoggiarsi al muro.",
+        "v2": "«Dimmi che non è quel giorno.» È quel giorno. In casa arriva una rivale vera, {opponent, il}, ed è il compleanno di {partner}. {friend} ti fissa e scoppia a ridere: «Auguri. A te, però.»"
+      },
+      "choice": {
+        "both": "Provi a farci stare tutte e due le cose",
+        "home": "Quel giorno niente stadio",
+        "match": "Vai alla partita"
+      },
+      "outcome": {
+        "bothOk": {
+          "title": "Un programma con le postille",
+          "body": "Presenti un programma con gli orari: la partita, e tutto il resto della giornata per voi due. {partner} lo legge, sposta una riga di un quarto d'ora e aggiunge una condizione: della partita non si parla prima del dolce. Affare fatto."
+        },
+        "bothBad": {
+          "title": "La casella di {partner}",
+          "body": "Spieghi l'incastro, con gli orari. {partner} vuole sapere in quale casella sta: «Fra il parcheggio e il secondo tempo?» Provi a spostare la cena, poi il pranzo. A forza di spostare, di quel giorno rimane la partita."
+        },
+        "home": {
+          "title": "Un giorno intero",
+          "body": "«Quel giorno è tuo.» {partner} vuole sapere se stai bene, poi ci crede e comincia a fare programmi. In curva la notizia arriva prima di te. {friend} ti stringe la mano e fa le condoglianze, ma c'è chi non scherza."
+        },
+        "match": {
+          "title": "Sul calendario di cucina",
+          "body": "Dici che festeggerete il giorno dopo. «Il giorno dopo è un altro giorno», risponde {partner}, e sul calendario di cucina, accanto a un cuore, scrive l'ora della partita. {friend} non ride più: consiglia dei fiori, molti."
+        }
+      }
+    },
+    "pa-old-promises": {
+      "title": "Punto uno, punto due",
+      "body": {
+        "v1": "Il volantino con le tue promesse, quello di quando chiedevi fiducia, ce l'ha {reader}. Lo legge in riunione, ad alta voce, una promessa alla volta, e dopo ognuna fa una pausa. Qualcuna l'hai mantenuta.",
+        "v2": "«Punto uno.» {reader} ha in mano un vecchio volantino con le promesse che avevi fatto tu, prima di avere tutte queste riunioni. Il punto uno è a posto. «Punto due», continua, e si schiarisce la voce."
+      },
+      "choice": {
+        "one": "Ne mantieni una adesso, 90 € dalla cassa",
+        "admit": "Ammetti che non le hai mantenute tutte",
+        "joke": "Ci ridi sopra"
+      },
+      "outcome": {
+        "one": {
+          "title": "Punto tre",
+          "body": "Al punto tre c'era un aiuto per chi non può pagarsi la trasferta. Prendi 90 € dalla cassa, li metti in una busta e sulla busta scrivi a che cosa servono. {reader} si fa prestare la penna e tira una riga sul volantino."
+        },
+        "admitOk": {
+          "title": "Questa sì, questa no",
+          "body": "Ti fai dare il volantino e continui tu: questa sì, questa no, questa l'avevi dimenticata. Di quelle mancate dici il motivo, in una frase. {reader} lo rivuole indietro: «Mi serve per la prossima volta.» Ma ride."
+        },
+        "admitBad": {
+          "title": "Più punti del previsto",
+          "body": "Ammetti la prima, spieghi la seconda, alla terza dai la colpa ai tempi. {reader} va avanti a leggere, e i punti sono più di quanti ricordassi. Uscendo ne parlano ancora, e tengono il conto sulle dita."
+        },
+        "joke": {
+          "title": "Carta di qualità",
+          "body": "«Però la carta era buona.» Ridono in parecchi. {reader} ripiega il volantino lungo le vecchie pieghe e lo rimette nel portafoglio. Per il resto della riunione, quando parli tu, prende il telefono."
+        }
+      }
+    },
+    "pa-your-pick": {
+      "title": "Una scelta tua",
+      "body": {
+        "v1": "{accuser} lo dice in direttivo, dopo l'ennesimo ritardo di {pick}: «La scelta è stata tua.» È vero. In quell'incarico {pick} c'è perché l'hai voluto tu, e sta andando male: scadenze saltate, telefonate senza risposta.",
+        "v2": "Da qualche settimana a {pick} non ne riesce una. Quell'incarico l'hai confermato tu, e in direttivo se lo ricordano. «Chi ha scelto?», domanda {accuser}, che la risposta la conosce."
+      },
+      "choice": {
+        "defend": "Difendi {pick}",
+        "help": "Metti qualcuno accanto a {pick}",
+        "sorry": "Ammetti di aver scelto male"
+      },
+      "outcome": {
+        "defendOk": {
+          "title": "Una virgola",
+          "body": "«Un altro mese, e ne riparliamo.» Dopo tre settimane i ritardi sono finiti, e {pick} arriva in riunione con l'elenco delle cose fatte. {accuser} lo legge due volte in cerca di un errore. Trova una virgola."
+        },
+        "defendBad": {
+          "title": "Il mese sbagliato",
+          "body": "Ci metti la faccia. Due settimane dopo è tutto come prima, con in più un furgone prenotato per il mese sbagliato. {pick} ti è riconoscente. {accuser} fa i conti ad alta voce: «Un errore suo, due tuoi.»"
+        },
+        "help": {
+          "title": "Etichette dappertutto",
+          "body": "Accanto a {pick} metti una persona di quelle che etichettano tutto. Per qualche giorno si pestano i piedi, poi si dividono il lavoro. {accuser} voleva di più, ma riconosce che le telefonate, adesso, hanno una risposta."
+        },
+        "sorry": {
+          "title": "La porta del corridoio",
+          "body": "«Ho scelto male io.» {accuser} era sul piede di guerra, e si ritrova a darti la mano. La porta sul corridoio era aperta, e di là c'era {pick}. L'incarico continua a svolgerlo, a testa bassa, e con te parla solo per iscritto."
+        }
+      }
+    },
+    "pa-pezza-taken": {
+      "title": "Quella appesa al muro",
+      "body": {
+        "v1": "Al muro della sede c'è una pezza presa alla tifoseria {pastClub, del}. {proud} ci porta davanti chiunque entri, anche il postino. {keeper}, in direttivo, da allora dorme male. E uno di loro ha fatto sapere che ne parlerebbe volentieri.",
+        "v2": "«Vieni, ti faccio vedere una cosa.» La cosa è una pezza presa alla curva {pastClub, del}, e {proud} la mostra a tutti. {keeper}, che sta in direttivo, ogni volta abbassa la tapparella. Da là, intanto, uno manda a dire che ne vorrebbe parlare."
+      },
+      "choice": {
+        "keep": "Resta al muro",
+        "away": "In un posto sicuro, fuori di qui",
+        "listen": "Ascolti chi di loro vuole parlarne"
+      },
+      "outcome": {
+        "keep": {
+          "title": "Un faretto",
+          "body": "«Resta dov'è.» Il giorno dopo {proud} ci ha già montato sopra un faretto, pagato di tasca sua. {keeper} esce a controllare, rientra e riferisce che adesso si vede anche dal marciapiede di fronte."
+        },
+        "away": {
+          "title": "Lo sapete in tre",
+          "body": "La spostate di sera, in tre, e in tre sapete dove sta. {keeper} torna a dormire. {proud} davanti al muro continua a portarci la gente, ma il racconto senza la pezza dura la metà."
+        },
+        "listen": {
+          "title": "Chi l'aveva cucita",
+          "body": "È un uomo che non alza la voce, e per ora non chiede niente: ti racconta chi l'aveva cucita. Tu ascolti e non prometti. Dell'incontro però si viene a sapere, e a molti non va giù. «Gli hai portato anche il chiodo?», chiede {proud}."
+        }
+      }
+    },
+    "pa-pezza-gone": {
+      "title": "Dieci mani nella fotografia",
+      "body": {
+        "v1": "In una vecchia foto del gruppo la pezza si vede ancora, tenuta su da dieci mani. {kid}, che è qui da poco, ci mette sopra il dito: «E questo dov'è?» {elder} si alza ed esce dalla stanza.",
+        "v2": "«Bello, questo. Perché non lo portiamo mai?» {kid} è nel gruppo da poco, e ha trovato una foto di anni fa: in mezzo c'è la pezza, quella che poi avete perso. Si sente chiudere una porta. {elder} non è più nella stanza."
+      },
+      "choice": {
+        "tell": "Racconti tutto a {kid}",
+        "elder": "Vai a cercare {elder}",
+        "silence": "Cambi discorso"
+      },
+      "outcome": {
+        "tell": {
+          "title": "La parte che avevi saltato",
+          "body": "Racconti dall'inizio, e a metà ti accorgi che {elder} è di nuovo sulla porta. Corregge un particolare, poi aggiunge la parte che avevi saltato. {kid} ascolta con la foto sulle ginocchia. Quella sera non hai fame."
+        },
+        "elderOk": {
+          "title": "Il muretto",
+          "body": "{elder} è fuori, su un muretto. Restate lì finché si accendono i lampioni. Poi rientra, e la storia a {kid} la racconta senza saltare niente. Nei giorni dopo la chiedono anche da altri gruppi, e ascoltano in piedi."
+        },
+        "elderBad": {
+          "title": "La frase sbagliata",
+          "body": "Raggiungi {elder} all'angolo e dici che è passato tanto tempo. È la frase sbagliata. «Per te.» Riparte a un passo che non ti aspettavi, e ti ritrovi a parlare con la vetrina di un parrucchiere."
+        },
+        "silence": {
+          "title": "A faccia in giù",
+          "body": "Dici che è roba vecchia, e indichi un'altra foto, quella di una coreografia. {kid} rimette a posto la prima, a faccia in giù. Qualche giorno dopo la storia la sa, sbagliata, e sa anche che tu non hai voluto raccontarla."
+        }
+      }
     }
   },
   "newGame": {
