@@ -1,0 +1,1838 @@
+{
+  "events": [
+    {
+      "id": "st-tickets-seen",
+      "phase": "morning",
+      "weight": 11,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "daysPlayed",
+          "min": 250
+        },
+        {
+          "type": "role",
+          "roles": [
+            "tickets-officer",
+            "treasurer"
+          ],
+          "has": false
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "win",
+            "draw",
+            "loss"
+          ],
+          "withinDays": 3,
+          "attended": true
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "minRelation": 15
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -3
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-seen.outcome.ask"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-story",
+              "delayDays": 10,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cover",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 8
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-seen.outcome.cover"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-story",
+              "delayDays": 24,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -18
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-seen.outcome.report"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-after",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cover"
+    },
+    {
+      "id": "st-tickets-story",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "inGroup",
+          "actor": "friend",
+          "value": true
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "lend",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -60
+            },
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 10
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-story.outcome.lend"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-table",
+              "delayDays": 21,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-story.outcome.stopOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": -8
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-story.outcome.stopBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-table",
+              "delayDays": 21,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-story.outcome.silent"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-table",
+              "delayDays": 28,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "st-tickets-table",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "friend",
+          "value": true
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember"
+        },
+        "judge": {
+          "pick": "supervisor"
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "truth",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -10
+            },
+            {
+              "type": "relation",
+              "actor": "judge",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-table.outcome.truth"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-after",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "soften",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "charisma"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 8
+                },
+                {
+                  "type": "relation",
+                  "actor": "judge",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-table.outcome.softenOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "judge",
+                  "delta": -6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-table.outcome.softenBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-after",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "judge",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-table.outcome.nothing"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-tickets-after",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-tickets-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "st-tickets-after",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "inGroup",
+          "actor": "friend",
+          "value": true
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "hand",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 10
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-after.outcome.hand"
+            }
+          ]
+        },
+        {
+          "id": "slow",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-after.outcome.slow"
+            }
+          ]
+        },
+        {
+          "id": "shut",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -12
+            },
+            {
+              "type": "practice",
+              "key": "determination",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-tickets-after.outcome.shut"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "slow"
+    },
+    {
+      "id": "st-peer-both",
+      "phase": "morning",
+      "weight": 11,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "daysPlayed",
+          "min": 400
+        }
+      ],
+      "actors": {
+        "peer": {
+          "pick": "groupMember",
+          "minLevel": 2,
+          "maxLevel": 2
+        },
+        "chief": {
+          "pick": "supervisor"
+        }
+      },
+      "subject": "peer",
+      "choices": [
+        {
+          "id": "pact",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 8
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-both.outcome.pact"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-work",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "race",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-both.outcome.race"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-work",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 10
+            },
+            {
+              "type": "relation",
+              "actor": "chief",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-both.outcome.step"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "race"
+    },
+    {
+      "id": "st-peer-work",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "inGroup",
+          "actor": "peer",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "chief",
+          "value": true
+        }
+      ],
+      "actors": {
+        "peer": {
+          "pick": "groupMember"
+        },
+        "chief": {
+          "pick": "supervisor"
+        }
+      },
+      "subject": "peer",
+      "choices": [
+        {
+          "id": "night",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -4
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "organization",
+                "determination"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "chief",
+                  "delta": 7
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-peer-work.outcome.nightOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "chief",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-peer-work.outcome.nightBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-slip",
+              "delayDays": 18,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "together",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "chief",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-work.outcome.together"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-slip",
+              "delayDays": 18,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "show",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "chief",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "peer",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-peer-work.outcome.showOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "peer",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-peer-work.outcome.showBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-slip",
+              "delayDays": 18,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "together"
+    },
+    {
+      "id": "st-peer-slip",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "inGroup",
+          "actor": "peer",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "chief",
+          "value": true
+        }
+      ],
+      "actors": {
+        "peer": {
+          "pick": "groupMember"
+        },
+        "chief": {
+          "pick": "supervisor"
+        }
+      },
+      "subject": "peer",
+      "choices": [
+        {
+          "id": "fix",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 14
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-slip.outcome.fix"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-word",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": -18
+            },
+            {
+              "type": "relation",
+              "actor": "chief",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-slip.outcome.tell"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-word",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-slip.outcome.leave"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-peer-word",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-peer-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "st-peer-word",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "inGroup",
+          "actor": "peer",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "chief",
+          "value": true
+        }
+      ],
+      "actors": {
+        "peer": {
+          "pick": "groupMember"
+        },
+        "chief": {
+          "pick": "supervisor"
+        }
+      },
+      "subject": "chief",
+      "choices": [
+        {
+          "id": "me",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "chief",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-peer-word.outcome.meOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "chief",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-peer-word.outcome.meBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "peer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 12
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 4,
+              "target": "peer"
+            },
+            {
+              "type": "relation",
+              "actor": "chief",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-word.outcome.peer"
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "peer",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "chief",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-peer-word.outcome.both"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "both"
+    },
+    {
+      "id": "st-song-sheet",
+      "phase": "morning",
+      "weight": 11,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "daysPlayed",
+          "min": 180
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "type": "daspo",
+          "value": false
+        }
+      ],
+      "actors": {
+        "author": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1
+        },
+        "voice": {
+          "pick": "groupMember",
+          "roles": [
+            "chief-chant-leader",
+            "sector-chant-leader"
+          ]
+        }
+      },
+      "subject": "author",
+      "choices": [
+        {
+          "id": "push",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "author",
+              "delta": 10
+            },
+            {
+              "type": "relation",
+              "actor": "voice",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-sheet.outcome.push"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-song-first",
+              "delayDays": 20,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-song-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "author",
+              "delta": 6
+            },
+            {
+              "type": "practice",
+              "key": "creativity",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-sheet.outcome.work"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-song-first",
+              "delayDays": 34,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-song-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drawer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "author",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -6,
+              "target": "author"
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-sheet.outcome.drawer"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drawer"
+    },
+    {
+      "id": "st-song-first",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "inGroup",
+          "actor": "author",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "voice",
+          "value": true
+        },
+        {
+          "type": "daspo",
+          "value": false
+        }
+      ],
+      "actors": {
+        "author": {
+          "pick": "groupMember"
+        },
+        "voice": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "author",
+      "choices": [
+        {
+          "id": "again",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "chantKnowledge"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "author",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-song-first.outcome.againOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -6,
+                  "target": "author"
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-song-first.outcome.againBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-song-whose",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-song-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "small",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "voice",
+              "delta": 5
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-first.outcome.small"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-song-whose",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-song-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "author",
+              "delta": -8
+            },
+            {
+              "type": "relation",
+              "actor": "voice",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-first.outcome.stop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stop"
+    },
+    {
+      "id": "st-song-whose",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "inGroup",
+          "actor": "author",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "voice",
+          "value": true
+        }
+      ],
+      "actors": {
+        "author": {
+          "pick": "groupMember"
+        },
+        "voice": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "author",
+      "choices": [
+        {
+          "id": "name",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "author",
+              "delta": 12
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 6,
+              "target": "author"
+            },
+            {
+              "type": "relation",
+              "actor": "voice",
+              "delta": -7
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-whose.outcome.name"
+            }
+          ]
+        },
+        {
+          "id": "group",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "voice",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "author",
+              "delta": -3
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-song-whose.outcome.group"
+            }
+          ]
+        },
+        {
+          "id": "settle",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "author",
+                  "delta": 6
+                },
+                {
+                  "type": "relation",
+                  "actor": "voice",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-song-whose.outcome.settleOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "author",
+                  "delta": -5
+                },
+                {
+                  "type": "relation",
+                  "actor": "voice",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-song-whose.outcome.settleBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "settle"
+    },
+    {
+      "id": "st-driver-news",
+      "phase": "morning",
+      "weight": 11,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "type": "daysPlayed",
+          "min": 500
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "daspo",
+          "value": false
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3,
+          "minYears": 4
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "letter",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-news.outcome.letter"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-driver-firm",
+              "delayDays": 18,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-driver-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "firm",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "contacts"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "practice",
+                  "key": "negotiation",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-driver-news.outcome.firmOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-driver-news.outcome.firmBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-driver-firm",
+              "delayDays": 14,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-driver-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shrug",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-news.outcome.shrug"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shrug"
+    },
+    {
+      "id": "st-driver-firm",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "inGroup",
+          "actor": "mate",
+          "value": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "hat",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-firm.outcome.hat"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-driver-last",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-driver-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "word",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-firm.outcome.word"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-driver-last",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-driver-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "forget",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-firm.outcome.forget"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "forget"
+    },
+    {
+      "id": "st-driver-last",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 2
+        },
+        {
+          "type": "inGroup",
+          "actor": "mate",
+          "value": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "scarf",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-last.outcome.scarf"
+            }
+          ]
+        },
+        {
+          "id": "speech",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-driver-last.outcome.speechOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-driver-last.outcome.speechBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-driver-last.outcome.hand"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "hand"
+    }
+  ]
+}

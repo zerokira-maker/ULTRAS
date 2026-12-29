@@ -40,6 +40,7 @@ const ALLOWED: Record<string, string[]> = {
     'news.transport-strike',
   ],
   'an appointment that is not a match': [
+    'event.dp-late-payers',
     'event.fa-old-guard-dinner.body',
     'event.gr-leaked-meeting.body',
     'event.ld-park',

@@ -809,6 +809,8 @@ export const actorSelectorSchema = z.object({
   maxLevel: z.number().int().optional(),
   /** Years in the group, for who remembers how it was. */
   minYears: z.number().int().min(1).optional(),
+  /** 0: come in during this season. */
+  maxYears: z.number().int().min(0).optional(),
 });
 export type ActorSelector = z.infer<typeof actorSelectorSchema>;
 

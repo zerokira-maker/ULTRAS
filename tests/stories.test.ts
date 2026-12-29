@@ -208,6 +208,15 @@ describe('single events of levels 2-5', () => {
     expect(shown).toBeGreaterThanOrEqual(3);
   });
 
+  it('a newcomer is somebody who has just come in, and there may be none', () => {
+    const def = eventDef(data, 'dp-newcomer-alone')!;
+    const ctx = scene(roleFor(def));
+    const { actors } = prepareEvent(ctx, def)!;
+    expect(ctx.world.members[actors.new!]!.yearsInGroup).toBe(0);
+    for (const m of Object.values(ctx.world.members)) m.yearsInGroup = Math.max(1, m.yearsInGroup);
+    expect(prepareEvent(ctx, def)).toBeNull();
+  });
+
   it('never to who is not there yet, nor to who has gone past it', () => {
     const outside = scene('active-member');
     const leader = scene(ROLE.groupLeader);

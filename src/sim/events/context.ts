@@ -164,6 +164,7 @@ function matchesFilters(ctx: SimContext, p: Protagonist, id: string, sel: ActorS
   if (sel.minLevel !== undefined && level < sel.minLevel) return false;
   if (sel.maxLevel !== undefined && level > sel.maxLevel) return false;
   if (sel.minYears !== undefined && m.yearsInGroup < sel.minYears) return false;
+  if (sel.maxYears !== undefined && m.yearsInGroup > sel.maxYears) return false;
   if (sel.roles && !sel.roles.some((r) => holdsOrImplies(ctx.data, m, r))) return false;
   return true;
 }
