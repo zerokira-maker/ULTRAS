@@ -4,7 +4,9 @@
  *   publicImage, clubRelation   value += (target - value) * rate, from both sides; the target of the
  *                               club relation follows the public image (clubTarget)
  *   respect, reputation         only above the threshold: value -= (value - above) * rate
- *                               (whoever is below never goes up by itself)
+ *                               (below it, driftStanding leaves them where they are)
+ * A group that fell very low does not stay there for ever: under `respectFloor.below` its respect goes slowly
+ * back up to it (liftFallen). The reputation has no such floor.
  * Values keep one decimal: a step is at least that decimal (and never passes the target),
  * otherwise rounding would stop a slow drift points away from its target.
  * The respect of the groups that live on their own (isNpcGroup) follows their phases: sim/curva/phases.ts.
@@ -45,4 +47,11 @@ export function driftStanding(world: World, data: GameData, group: Group): void 
   const relation = relations?.[group.id];
   if (relations && relation !== undefined)
     relations[group.id] = clamp(approach(relation, clubTarget(data, group), cfg.clubRelation.rate), -100, 100);
+}
+
+/** A group that is still in the curva every Sunday is not nobody: from the bottom the respect climbs back, slowly. */
+export function liftFallen(world: World, data: GameData, group: Group): void {
+  if (isNpcGroup(world, group)) return;
+  const { below, rate } = data.balance.group.drift.respectFloor;
+  if (group.stats.respect < below) group.stats.respect = clamp(approach(group.stats.respect, below, rate), 0, 100);
 }

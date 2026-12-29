@@ -311,6 +311,7 @@ export const groupBalanceSchema = z.object({
    *   publicImage, clubRelation   value += (target - value) * rate; the club has a better or worse
    *                               opinion of a group with its public image (perImage)
    *   respect, reputation         only when value > above: value -= (value - above) * rate
+   *   respectFloor                only when respect < below: respect += (below - respect) * rate
    * One decimal; a step is never smaller than 0.1, so rounding cannot stop a value on the way
    * (rate 0 = no drift).
    */
@@ -325,7 +326,8 @@ export const groupBalanceSchema = z.object({
     }),
     respect: z.object({ above: percentSchema, rate: z.number().min(0).max(1) }),
     reputation: z.object({ above: percentSchema, rate: z.number().min(0).max(1) }),
-  }),
+    respectFloor: z.object({ below: percentSchema, rate: z.number().min(0).max(1) }),
+  }).refine((d) => d.respectFloor.below <= d.respect.above, 'respectFloor.below over respect.above'),
   generation: generationSchema,
   commands: commandsSchema,
   /** sez. 13: hegemony and relations between groups of the same curva (sim/curva). */

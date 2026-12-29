@@ -23,7 +23,7 @@ import { dissolveIfEmpty } from './membership';
 import { activeGroups } from './queries';
 import { runRecruitment } from './recruitment';
 import { checkSplit, expireSplitOffer } from './split';
-import { driftStanding } from './standing';
+import { driftStanding, liftFallen } from './standing';
 
 export const groupSystem: SimSystem = {
   id: 'group',
@@ -41,6 +41,7 @@ export const groupSystem: SimSystem = {
     for (const group of activeGroups(world)) {
       if (dissolveIfEmpty(ctx, group)) continue;
       driftStanding(world, data, group);
+      liftFallen(world, data, group);
       recomputeFactions(world, data, group);
       updateCohesion(world, data, group);
       checkSplit(ctx, group);

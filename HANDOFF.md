@@ -13,7 +13,7 @@
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
 - **Ultimo giro completo dei controlli:** fine di M10 (2026-12-29): typecheck e lint puliti, 1.641 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), Playwright 97 su 97, salvataggi 43 su 43 (25 di prova giocati 120 giorni, 18 del formato vecchio rifiutati).
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** **M9c, parte 2: David deve rispondere alle proposte in fondo a 0.16** (numeri 1–10, codice A e B); poi parti 3 e 4 senza fermarsi. la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. **M9c** è in corso (0.16), M9b viene dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Prossimo passo:** **M9c, parte 3 in corso** (0.16, «Taratura»): David ha approvato tutte le voci; poi parte 4 senza fermarsi. la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. **M9c** è in corso (0.16), M9b viene dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
@@ -683,7 +683,7 @@ La regola da sola non basta e i contenuti da soli nemmeno: servono tutt’e due.
 
 Non riusciti nella prova: la linea dura da capo resta a 92–97 di rispetto anche con più perquisizioni e chiusure (tolte dalle proposte); `time-for-two` a 58 non cambia niente (tolto). Rischio visto: 3 carriere su 8 (4 per copia) senza il livello 4 in 10 stagioni, contro 0 su 4 oggi.
 
-**Proposte in attesa del sì di David (2026-12-29)**
+**Proposte: David ha detto sì a tutte (2026-12-29): voci 1–10 e codice A e B, «una alla volta»**
 
 | # | Voce | File e chiave | Prima → dopo | Traguardo |
 |---|---|---|---|---|
@@ -701,6 +701,14 @@ Non riusciti nella prova: la linea dura da capo resta a 92–97 di rispetto anch
 | B | **Codice:** gruppo caduto in basso | ritorno mensile verso 40 quando è sotto (5%) | — | nessun gruppo fermo a 0 |
 
 Proposto di lasciare com’è: politica, P10, frequenza degli scontri, `club-door`, cassa legale degli altri, multe. Rimandati perché chiedono codice e contenuti nuovi: composizione politica delle città, più di una coreografia al mese, conseguenze vere di una società ostile.
+
+**Parte 3: taratura** (in corso). Ordine: B, 5, 1, 2, 6, 3, 4, A, 8, 7, 9, 10: prima ciò da cui dipendono le altre; 8 e 7 dopo A perché nel voto conta il rispetto.
+- Copia di lavoro: `prove.local/m9c-lav/src`, dove le voci accettate si sommano. Stessi semi: `venti`. Semi nuovi: `ventinuovi` (`romula:21`, `genuense:22` da capo; `romula:23`, `genuense:24` da tifoso; 5 stili, 20 stagioni, codice di partenza).
+- Una voce entra in `src` solo dopo la prova con gli stessi semi e quella con i semi nuovi; poi controlli e commit.
+
+| Voce | Chiave | Prima → dopo | Misura (stagioni 6–10; stessi semi · semi nuovi) | Perché questo numero |
+|---|---|---|---|---|
+| **B** fatta | codice `liftFallen` (`sim/group/standing.ts`), `group.json` `drift.respectFloor` | non c’era → `below` 40, `rate` 0,05 | rispetto del gruppo di chi concilia da capo: 1,3 e 2,7 → 28,6 e 23,2 · 16,7 e 4,3 → 33,4 e 15,7; persone 132 → 149 | sotto 40 risale del 5% di ciò che manca, lo stesso passo del ritorno verso il basso: anni, non settimane. Solo il gruppo del protagonista: gli altri seguono le loro fasi (`curva.json`). La regola «chi è sotto non risale mai da solo» vale ancora per la reputazione |
 
 ---
 
