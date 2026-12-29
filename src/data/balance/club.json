@@ -13,11 +13,11 @@
     "answerDays": { "min": 3, "max": 7 },
     "pauseDays": 21,
     "restDays": 120,
-    "granted": { "respect": -1, "relation": 2 },
+    "granted": { "respect": -0.5, "relation": 2 },
     "refused": { "relation": -1 },
     "moods": { "low": 0.35, "high": 0.65 }
   },
-  "talk": { "base": 0.3, "maxRelation": 0, "success": 8, "failure": -2, "respect": -0.5, "pauseDays": 30 },
+  "talk": { "base": 0.3, "maxRelation": 0, "success": 8, "failure": -2, "respect": -0.25, "pauseDays": 30 },
   "agreements": {
     "tickets": { "home": 0.8, "away": 0.85 },
     "storage": { "prepDays": 0.7, "cost": 0.9 },

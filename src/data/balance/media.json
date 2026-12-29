@@ -44,7 +44,7 @@
     "occasionDays": 10,
     "clubDays": 45,
     "stances": {
-      "open": { "image": 2.5, "respect": -1, "reputation": -0.3, "heat": -1, "club": 2 },
+      "open": { "image": 2.5, "respect": -0.5, "reputation": -0.3, "heat": -1, "club": 2 },
       "firm": { "image": 0.8, "respect": 0.4, "reputation": 0.2, "heat": 0, "club": 0 },
       "hard": { "image": -2, "respect": 0.9, "reputation": 0.5, "heat": 2, "club": -2.5 }
     },
