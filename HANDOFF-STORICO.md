@@ -997,6 +997,91 @@ Fotogramma mediano 16,7 e peggiore 5% entro 16,9 ms in tutti i casi: obiettivi r
 
 **Strumento nuovo** in `prove.local/strumenti/`: `fotogrammi-audio.cjs` (porta, 1280 o 1920, on o off per primo).
 
+### 0.15 M10 — blocchi chiusi
+
+#### Blocco A: fatto (2026-12-28)
+**Nel gioco** (formato 18 invariato)
+- **Anni nel gruppo** (`sim/members/system.ts`, `earnRespect`; numeri in `balance/members.json`, `seniority`): il rispetto degli NPC tende a un livello che cresce di 2 punti l’anno per al massimo 6 anni, e ci si avvicina del 3% al mese. Il protagonista è escluso.
+- **Sorteggio** (`sim/events/engine.ts`, `effectiveWeight`; `balance/events.json`, `novelty`): peso diviso per 1 + le volte che l’evento è già uscito, contate fino a 4.
+- **Pause più lunghe:** `equip-shopping-list`, `gr-assembly-agenda`, `away-ticket-queue` 150 giorni, `gr-banner-night` 120.
+- **Cache PWA:** limite a 4 MiB (`vite.config.ts`). Il file principale è a 2.049 KB.
+- Test: `tests/careerPace.test.ts`.
+
+**Misure** (6 carriere da 10 stagioni; incarichi su 8 partite di 10 anni)
+| Cosa | Prima | Dopo il blocco A |
+|---|---|---|
+| Decisioni diverse in 10 stagioni | 117 | 130 |
+| Ripetute nella stessa stagione | 32% | 25% |
+| Già viste, dalla sesta stagione | 92% | 91% |
+| Decisioni a stagione | 63 | 62 |
+| Stagioni per arrivare ai livelli 1 / 2 / 3 / 4 | 1,3 / 2,2 / 3,9 / 6,7 | 1,8 / 2,6 / 4,6 / 5,6 |
+| Tipi di incarico vuoti al decimo anno, nel nostro gruppo | 9,3 | 2,6 (media degli ultimi quattro anni: 1,8) |
+| Partite senza tesoriere al decimo anno | 75% | 37,5% |
+| Tipi di incarico vuoti, altri gruppi | 10,1 | 7,0 |
+| Cassa al decimo anno | 17.546 € | 16.890 € |
+| Indice di tifo in casa / in trasferta | 50,8 / 32,2 | 50,9 / 32,0 |
+| Gol fatti / subiti | 1,44 / 1,14 | 1,37 / 1,21 |
+
+Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol non viene quindi dalla regola (sono altre partite, con forze dei club diverse).
+
+**Scelte (confermate da David il 2026-12-29)**
+- La scelta 9 diceva +3,5 punti l’anno fino a 4 anni. Con quei numeri, applicati ogni mese, la carriera del protagonista rallentava. Ora sono 2 punti l’anno fino a 6 anni, con avvicinamento graduale: gli incarichi si riempiono quasi allo stesso modo.
+- Le pause sono scelte da me: 120–150 giorni, cioè al massimo tre volte a stagione.
+
+**Non raggiunto, e perché:** incarichi vuoti 2,6 contro 2 (al decimo anno; la metà dei casi è «nessuno adatto»); senza contenuti nuovi le decisioni già viste non scendono: è il lavoro dei blocchi C e D.
+**Non verificato:** quante figure storiche ha un gruppo dopo 10 anni con la regola nuova (la soglia del rispetto è 55); la partita giocata a mano.
+**Nota:** `liveMatch.test.ts` ha un test di velocità (100 ms) che può fallire se la suite gira in due metà insieme; da solo passa.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `carriera.measure.ts` (`CLUB`, `SEED`, `SEASONS`, `LEAD=<ruolo>`, `TAG`, `SRC`; si ferma da sola dopo 50 secondi) e `riassunto-carriera.cjs`. Per le sei carriere: `carriere.sh <TAG>` (due alla volta, 3–4 minuti) e `riassunto-carriere.cjs <TAG…>`; per gli incarichi `cariche.sh <TAG>` e `riassunto-cariche.cjs <TAG…>`; per il ritmo `passo.sh` e `riassunto-passo.cjs`. La copia del gioco di partenza è `prove.local/prima-m10/src`.
+
+#### Blocco B: fatto (2026-12-28)
+**Nel gioco** (formato **19**, l’unico cambio della fase; contiene già i campi di mozione e storie)
+- **Sistema** (`src/sim/goals/`): gira dopo `career` e prima di `events`. `measures.ts` legge i numeri del mondo, `system.ts` segue e chiude, `personal.ts` propone, `groupGoals.ts` e `approval.ts` tengono quelli del gruppo, `views.ts` serve l’interfaccia. Numeri in `balance/goals.json`, catalogo in `data/goals/*.json` (schema `schemas/goals.ts`).
+- **Personali:** 26 più i 4 primi passi. Tre proposti (a luglio, a gennaio e quando uno si chiude), due seguiti. La scadenza non si sposta: chi resta fuori (DASPO, infortunio) per 30 giorni o più prima della scadenza chiude l’obiettivo senza conseguenze. Se cambia la situazione di partenza (partner, lavoro, incarico) l’obiettivo si annulla.
+- **Primi passi:** tre partite in curva, quattro serate in sede, un rapporto a 15, la tessera. Seguono le regole vere, senza schermate di spiegazione.
+- **Del gruppo:** 14, due a stagione. Dal livello 5 li sceglie il giocatore, al 4 li vota, sotto li riceve. A giugno pesano sul consenso del capo, NPC compreso (+5 se riuscito, −3 se mancato).
+- **Interfaccia:** pannello in Home, dettaglio in Carriera e in Gruppo. Rinunciare chiede conferma. Dopo ogni azione il fuoco resta nel pannello.
+- **Salvataggi:** una partita del formato 18 dà il messaggio di sempre. I 18 file `m8-*` sono convertiti; gli originali sono in `prove.local/formato-vecchio/v18`.
+- Test: `tests/goals.test.ts` (84: ogni obiettivo proposto, raggiunto e fallito), `e2e/goals.spec.ts`.
+
+**Misure** (6 carriere da 10 stagioni): obiettivi personali raggiunti **52%**, del gruppo **61%** (traguardo 50–75%). La prima versione dava 43% e 25%: ho abbassato i traguardi dei singoli obiettivi in due giri.
+
+**Scelte (confermate da David il 2026-12-29)**
+- Un obiettivo mancato del gruppo toglie 3 punti al consenso del capo, uno riuscito ne dà 5.
+- `three-shows` (tre coreografie riuscite) si propone solo al responsabile delle coreografie, perché l’addetto non le decide.
+- Il giocatore simulato non cura i rapporti a mano: «più amici» gli riesce l’8% delle volte. Con una persona dovrebbe andare meglio; da guardare in M9c.
+- «Società» (`club-door`, `group-club`) non è mai riuscito nelle prove: il rapporto con il club scende da solo in quasi tutte le carriere. Resta, perché dipende dalle scelte.
+
+**Controlli:** 1.296 test veloci, 202 lenti, 94 del browser, 36 salvataggi (18 aperti e giocati, 18 vecchi rifiutati). File principale 2.133 KB su 4.096.
+**Non verificato:** controller vero (provate le frecce e Invio).
+
+#### Blocco C: fatto (2026-12-28)
+**Nel gioco** (formato 19, invariato)
+- **Mozione di sfiducia** (`sim/career/motion.ts`, vista in `motionView.ts`, pannello `ui/screens/group/MotionPanel.tsx`; numeri in `balance/career.json`, `motion`): dal livello 4, con i requisiti da capo, una volta a stagione. Prima si vede quanto è probabile e chi sta con chi, senza numeri. Si vota dopo 7 giorni; in mezzo c’è una decisione che può spostare voti. Chi perde ci rimette rispetto e rapporti ma resta nel direttivo; chi vince guida il gruppo, e il vecchio capo resta come tesserato. Se cambia il capo, o il protagonista esce dal direttivo, il voto cade subito e non costa niente.
+- **Contenuti:** 10 compiti del livello 4 (`tasks/career-level4.json`), 6 storie (`events/stories-lead.json`), 25 eventi singoli (`events/lead-life.json`), la decisione prima del voto (`events/motion.json`). Ogni storia ha un messaggio di chiusura se una persona lascia il gruppo o se il protagonista cambia ruolo (`chain.otherwise`).
+- **Motore eventi, solo aggiunte:** condizioni `inGroup` e `motion`, `legalFund` fra i valori leggibili, `minYears` nella scelta delle persone, effetto `motionPush`.
+- **Sorteggio:** un evento uscito negli ultimi 300 giorni pesa un quinto (`balance/events.json`, `recentDays` e `recentFactor`).
+- **Corretto lungo la strada:** un capo NPC battuto restava senza nessun incarico, anche all’assemblea di giugno: ora torna tesserato. Chi diventa capo non ha più compiti aperti: si annullano senza costi.
+- Test: `tests/motion.test.ts`, `tests/stories.test.ts`, `e2e/motion.spec.ts`.
+
+**Misure** (6 carriere da 10 stagioni)
+| Cosa | Dopo il blocco B | Dopo il blocco C | Traguardo |
+|---|---|---|---|
+| Decisioni diverse | 133 | 170 | almeno 160 |
+| Ripetute nella stessa stagione | 23% | 14% | al massimo 15% |
+| Già viste, dalla sesta stagione | 92% | 88% | al massimo 85% |
+| Capo, puntandoci | mai in 10 | una carriera su tre, dopo 6 stagioni (mozione vinta 73 a 27); una ha perso la mozione alla decima (43 a 57) | fra 7 e 12 |
+
+**Capi degli altri gruppi** (`capi.measure.ts`, 58 anni-gruppo): nessuno è caduto all’assemblea di giugno, come prima di M10. Si cambia capo solo per ritiro o abbandono.
+
+**Scelte (confermate da David il 2026-12-29)**
+- Chi perde la mozione: −10 rispetto, −12 morale, −20 col capo, −4 con chi ha votato per lui.
+- A parità di stima vince chi guida già il gruppo (`incumbent` 0,12).
+- Con una mozione già chiesta, l’assemblea di giugno non mette ai voti quel capo.
+
+**Controlli:** 1.391 test veloci, 202 lenti, 15 del browser (mozione, obiettivi, prova di base), 36 salvataggi. File principale 2.306 KB su 4.096.
+**Non verificato:** controller vero; quanto spesso si vince la mozione con una persona ai comandi.
+
 ## 1. Commit fino a M7
 
 Commit recenti:

@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-29. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A, B e C chiusi e committati; blocco D scritto e **non ancora committato**; poi il blocco E, catalogo lungo). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). La prossima è **M9b**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -11,9 +11,9 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **Ultimo giro completo dei controlli:** fine di M9a (blocco C, 2026-12-28): typecheck e lint puliti, Vitest 1403 su 1403 (108 file, veloci e lenti), Playwright 89 su 89, i 18 salvataggi `m8-*` giocati 120 giorni e gli 11 vecchi rifiutati.
+- **Ultimo giro completo dei controlli:** fine di M10 (2026-12-29): typecheck e lint puliti, 1.641 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), Playwright 97 su 97, salvataggi 43 su 43 (25 di prova giocati 120 giorni, 18 del formato vecchio rifiutati).
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) riparte col comando `/fase-m10` dalla chiusura del blocco D, poi il blocco E. M9b e M9c vengono dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b e M9c vengono dopo, col loro comando. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
@@ -47,6 +47,8 @@
 | M8, blocco 9 | Profilo → «Soldi»: registro, versare alla cassa e alla cassa legale, un lavoretto; la voce «Versati da te» in «Economia» (`m8-blocco9-soldi`); nell’inbox «Un posto in macchina» con il prezzo vero (`m8-blocco9-trasferta`) |
 | M8, blocco 10 | «Questura» → «Misure del governo», «Trasferte» e «Piano partita»; rispondere nell’inbox a «La tessera» (`m8-blocco10-tessera`); il derby vietato da una misura (`m8-blocco10-divieto`); il giorno di una trasferta vietata, «Vietato partire» (`m8-blocco10-giorno`) |
 | M8, blocco 11 | il protagonista tesoriere scoperto con 600 € in meno (`m8-blocco11-scoperto`); cosa dice il gruppo su una misura (`m8-blocco11-comunicato`); il nome sul biglietto (`m8-blocco11-biglietto`, misura messa a mano: da sola è rara); una partita in casa senza ospiti (`m8-blocco11-senza-ospiti`) |
+| M10, obiettivi e mozione | Home e «Carriera» all'inizio (`m10-inizio-carriera`), le proposte (`m10-obiettivi-proposti`), un obiettivo quasi raggiunto (`m10-obiettivo-quasi`), la sfiducia al capo (`m10-mozione-possibile`), una storia a metà (`m10-storia-a-meta`) |
+| M10, decisioni nuove | da capo dopo sette stagioni (`m10-carriera-lunga`) e nel direttivo con una storia aperta (`m10-direttivo-da-anni`): rispondere, poi giocare qualche mese e vedere se le decisioni si ripetono e se il ritmo piace |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -379,7 +381,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
 
-Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B, C e D **chiusi** (sotto, «Blocco A: fatto» e seguenti). In corso il **blocco E**, chiesto da David il 2026-12-29: lo stato pezzo per pezzo è in «Blocco E: stato».
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B, C e D **chiusi** (sotto, «Blocco A: fatto» e seguenti). Chiuso anche il **blocco E**, chiesto da David il 2026-12-29 («E6: chiusura di M10»). **M10 è completata.**
 
 #### Perché
 Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
@@ -464,88 +466,15 @@ Ogni obiettivo si può proporre, raggiungere e fallire; il progresso non torna i
 - **Peso dei testi:** stanno sia nel file principale sia nel worker. Dopo ogni blocco si controlla il peso della build.
 - **Fuori dalla fase:** sezioni territoriali, figli del protagonista, allenamento (P13), bilanciamento della cassa (M9c).
 
-#### Blocco A: fatto (2026-12-28)
-**Nel gioco** (formato 18 invariato)
-- **Anni nel gruppo** (`sim/members/system.ts`, `earnRespect`; numeri in `balance/members.json`, `seniority`): il rispetto degli NPC tende a un livello che cresce di 2 punti l’anno per al massimo 6 anni, e ci si avvicina del 3% al mese. Il protagonista è escluso.
-- **Sorteggio** (`sim/events/engine.ts`, `effectiveWeight`; `balance/events.json`, `novelty`): peso diviso per 1 + le volte che l’evento è già uscito, contate fino a 4.
-- **Pause più lunghe:** `equip-shopping-list`, `gr-assembly-agenda`, `away-ticket-queue` 150 giorni, `gr-banner-night` 120.
-- **Cache PWA:** limite a 4 MiB (`vite.config.ts`). Il file principale è a 2.049 KB.
-- Test: `tests/careerPace.test.ts`.
-
-**Misure** (6 carriere da 10 stagioni; incarichi su 8 partite di 10 anni)
-| Cosa | Prima | Dopo il blocco A |
-|---|---|---|
-| Decisioni diverse in 10 stagioni | 117 | 130 |
-| Ripetute nella stessa stagione | 32% | 25% |
-| Già viste, dalla sesta stagione | 92% | 91% |
-| Decisioni a stagione | 63 | 62 |
-| Stagioni per arrivare ai livelli 1 / 2 / 3 / 4 | 1,3 / 2,2 / 3,9 / 6,7 | 1,8 / 2,6 / 4,6 / 5,6 |
-| Tipi di incarico vuoti al decimo anno, nel nostro gruppo | 9,3 | 2,6 (media degli ultimi quattro anni: 1,8) |
-| Partite senza tesoriere al decimo anno | 75% | 37,5% |
-| Tipi di incarico vuoti, altri gruppi | 10,1 | 7,0 |
-| Cassa al decimo anno | 17.546 € | 16.890 € |
-| Indice di tifo in casa / in trasferta | 50,8 / 32,2 | 50,9 / 32,0 |
-| Gol fatti / subiti | 1,44 / 1,14 | 1,37 / 1,21 |
-
-Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol non viene quindi dalla regola (sono altre partite, con forze dei club diverse).
-
-**Scelte (confermate da David il 2026-12-29)**
-- La scelta 9 diceva +3,5 punti l’anno fino a 4 anni. Con quei numeri, applicati ogni mese, la carriera del protagonista rallentava. Ora sono 2 punti l’anno fino a 6 anni, con avvicinamento graduale: gli incarichi si riempiono quasi allo stesso modo.
-- Le pause sono scelte da me: 120–150 giorni, cioè al massimo tre volte a stagione.
-
-**Non raggiunto, e perché:** incarichi vuoti 2,6 contro 2 (al decimo anno; la metà dei casi è «nessuno adatto»); senza contenuti nuovi le decisioni già viste non scendono: è il lavoro dei blocchi C e D.
-**Non verificato:** quante figure storiche ha un gruppo dopo 10 anni con la regola nuova (la soglia del rispetto è 55); la partita giocata a mano.
-**Nota:** `liveMatch.test.ts` ha un test di velocità (100 ms) che può fallire se la suite gira in due metà insieme; da solo passa.
-
-**Strumenti nuovi** (`prove.local/strumenti/`): `carriera.measure.ts` (`CLUB`, `SEED`, `SEASONS`, `LEAD=<ruolo>`, `TAG`, `SRC`; si ferma da sola dopo 50 secondi) e `riassunto-carriera.cjs`. Per le sei carriere: `carriere.sh <TAG>` (due alla volta, 3–4 minuti) e `riassunto-carriere.cjs <TAG…>`; per gli incarichi `cariche.sh <TAG>` e `riassunto-cariche.cjs <TAG…>`; per il ritmo `passo.sh` e `riassunto-passo.cjs`. La copia del gioco di partenza è `prove.local/prima-m10/src`.
-
-#### Blocco B: fatto (2026-12-28)
-**Nel gioco** (formato **19**, l’unico cambio della fase; contiene già i campi di mozione e storie)
-- **Sistema** (`src/sim/goals/`): gira dopo `career` e prima di `events`. `measures.ts` legge i numeri del mondo, `system.ts` segue e chiude, `personal.ts` propone, `groupGoals.ts` e `approval.ts` tengono quelli del gruppo, `views.ts` serve l’interfaccia. Numeri in `balance/goals.json`, catalogo in `data/goals/*.json` (schema `schemas/goals.ts`).
-- **Personali:** 26 più i 4 primi passi. Tre proposti (a luglio, a gennaio e quando uno si chiude), due seguiti. La scadenza non si sposta: chi resta fuori (DASPO, infortunio) per 30 giorni o più prima della scadenza chiude l’obiettivo senza conseguenze. Se cambia la situazione di partenza (partner, lavoro, incarico) l’obiettivo si annulla.
-- **Primi passi:** tre partite in curva, quattro serate in sede, un rapporto a 15, la tessera. Seguono le regole vere, senza schermate di spiegazione.
-- **Del gruppo:** 14, due a stagione. Dal livello 5 li sceglie il giocatore, al 4 li vota, sotto li riceve. A giugno pesano sul consenso del capo, NPC compreso (+5 se riuscito, −3 se mancato).
-- **Interfaccia:** pannello in Home, dettaglio in Carriera e in Gruppo. Rinunciare chiede conferma. Dopo ogni azione il fuoco resta nel pannello.
-- **Salvataggi:** una partita del formato 18 dà il messaggio di sempre. I 18 file `m8-*` sono convertiti; gli originali sono in `prove.local/formato-vecchio/v18`.
-- Test: `tests/goals.test.ts` (84: ogni obiettivo proposto, raggiunto e fallito), `e2e/goals.spec.ts`.
-
-**Misure** (6 carriere da 10 stagioni): obiettivi personali raggiunti **52%**, del gruppo **61%** (traguardo 50–75%). La prima versione dava 43% e 25%: ho abbassato i traguardi dei singoli obiettivi in due giri.
-
-**Scelte (confermate da David il 2026-12-29)**
-- Un obiettivo mancato del gruppo toglie 3 punti al consenso del capo, uno riuscito ne dà 5.
-- `three-shows` (tre coreografie riuscite) si propone solo al responsabile delle coreografie, perché l’addetto non le decide.
-- Il giocatore simulato non cura i rapporti a mano: «più amici» gli riesce l’8% delle volte. Con una persona dovrebbe andare meglio; da guardare in M9c.
-- «Società» (`club-door`, `group-club`) non è mai riuscito nelle prove: il rapporto con il club scende da solo in quasi tutte le carriere. Resta, perché dipende dalle scelte.
-
-**Controlli:** 1.296 test veloci, 202 lenti, 94 del browser, 36 salvataggi (18 aperti e giocati, 18 vecchi rifiutati). File principale 2.133 KB su 4.096.
-**Non verificato:** controller vero (provate le frecce e Invio).
-
-#### Blocco C: fatto (2026-12-28)
-**Nel gioco** (formato 19, invariato)
-- **Mozione di sfiducia** (`sim/career/motion.ts`, vista in `motionView.ts`, pannello `ui/screens/group/MotionPanel.tsx`; numeri in `balance/career.json`, `motion`): dal livello 4, con i requisiti da capo, una volta a stagione. Prima si vede quanto è probabile e chi sta con chi, senza numeri. Si vota dopo 7 giorni; in mezzo c’è una decisione che può spostare voti. Chi perde ci rimette rispetto e rapporti ma resta nel direttivo; chi vince guida il gruppo, e il vecchio capo resta come tesserato. Se cambia il capo, o il protagonista esce dal direttivo, il voto cade subito e non costa niente.
-- **Contenuti:** 10 compiti del livello 4 (`tasks/career-level4.json`), 6 storie (`events/stories-lead.json`), 25 eventi singoli (`events/lead-life.json`), la decisione prima del voto (`events/motion.json`). Ogni storia ha un messaggio di chiusura se una persona lascia il gruppo o se il protagonista cambia ruolo (`chain.otherwise`).
-- **Motore eventi, solo aggiunte:** condizioni `inGroup` e `motion`, `legalFund` fra i valori leggibili, `minYears` nella scelta delle persone, effetto `motionPush`.
-- **Sorteggio:** un evento uscito negli ultimi 300 giorni pesa un quinto (`balance/events.json`, `recentDays` e `recentFactor`).
-- **Corretto lungo la strada:** un capo NPC battuto restava senza nessun incarico, anche all’assemblea di giugno: ora torna tesserato. Chi diventa capo non ha più compiti aperti: si annullano senza costi.
-- Test: `tests/motion.test.ts`, `tests/stories.test.ts`, `e2e/motion.spec.ts`.
-
-**Misure** (6 carriere da 10 stagioni)
-| Cosa | Dopo il blocco B | Dopo il blocco C | Traguardo |
-|---|---|---|---|
-| Decisioni diverse | 133 | 170 | almeno 160 |
-| Ripetute nella stessa stagione | 23% | 14% | al massimo 15% |
-| Già viste, dalla sesta stagione | 92% | 88% | al massimo 85% |
-| Capo, puntandoci | mai in 10 | una carriera su tre, dopo 6 stagioni (mozione vinta 73 a 27); una ha perso la mozione alla decima (43 a 57) | fra 7 e 12 |
-
-**Capi degli altri gruppi** (`capi.measure.ts`, 58 anni-gruppo): nessuno è caduto all’assemblea di giugno, come prima di M10. Si cambia capo solo per ritiro o abbandono.
-
-**Scelte (confermate da David il 2026-12-29)**
-- Chi perde la mozione: −10 rispetto, −12 morale, −20 col capo, −4 con chi ha votato per lui.
-- A parità di stima vince chi guida già il gruppo (`incumbent` 0,12).
-- Con una mozione già chiesta, l’assemblea di giugno non mette ai voti quel capo.
-
-**Controlli:** 1.391 test veloci, 202 lenti, 15 del browser (mozione, obiettivi, prova di base), 36 salvataggi. File principale 2.306 KB su 4.096.
-**Non verificato:** controller vero; quanto spesso si vince la mozione con una persona ai comandi.
+#### Blocchi A, B e C: chiusi (2026-12-28), dettagli e misure in `HANDOFF-STORICO.md` (0.15)
+Ancora utile:
+- **Rispetto con gli anni** (`sim/members/system.ts`, `earnRespect`; `balance/members.json`, `seniority`): quello degli NPC tende a un livello che cresce di 2 punti l’anno per al massimo 6 anni. Il protagonista è escluso.
+- **Obiettivi** (`src/sim/goals/`; `balance/goals.json`, `data/goals/*.json`): 26 personali più 4 primi passi, tre proposti e due seguiti; 14 del gruppo, due a stagione, che a giugno pesano sul consenso del capo (+5, −3).
+- **Mozione di sfiducia** (`sim/career/motion.ts`, `motionView.ts`; `balance/career.json`, `motion`): dal livello 4, una volta a stagione, si vota dopo 7 giorni.
+- **Storie** (`events/stories-*.json`): ogni passaggio `chain` ha un messaggio di chiusura (`otherwise`) se una persona lascia il gruppo o il protagonista cambia ruolo.
+- **Da guardare in M9c:** «più amici» riesce l’8% delle volte e «Società» mai, con il giocatore simulato.
+- **Misure:** `carriere.sh <TAG>` e `riassunto-carriere.cjs <TAG…>` (sei carriere, 4 minuti), `cariche.sh` e `riassunto-cariche.cjs`, `lunga.sh` e `riassunto-lunga.cjs`; `SRC=` per un’altra copia del codice. Partenza della fase: `prove.local/prima-m10/src`.
+- **Mai provato:** un controller vero.
 
 #### Blocco D: chiuso (2026-12-29)
 Codice in `bc7efc0`: 4 storie (14 decisioni) e 25 eventi dei livelli 2–3, `maxYears` nella scelta delle persone, testi it/en, test. Controlli prima del commit, tutti verdi: typecheck, lint, veloci 1.443 su 1.443, lenti 202 su 202, build, Playwright 97 su 97, salvataggi 36 su 36.
@@ -578,7 +507,7 @@ Codice in `bc7efc0`: 4 storie (14 decisioni) e 25 eventi dei livelli 2–3, `max
 
 **Strumenti nuovi** (`prove.local/strumenti/`): `mai-viste.cjs <TAG>` (decisioni mai uscite), `storia-schermo.measure.ts` (una storia salvata passaggio per passaggio), `capi.measure.ts`, `segnaposto.cjs`, `sguardo.cjs` (immagini delle schermate da un salvataggio).
 
-#### Blocco E: catalogo lungo e rifiniture (richiesto da David il 2026-12-29, in corso)
+#### Blocco E: catalogo lungo e rifiniture (richiesto da David il 2026-12-29, chiuso)
 David: scelte dei blocchi A–D **tutte confermate**; la condizione fisica deve recuperare; le decisioni già viste vanno ridotte «drasticamente, anche producendo altri contenuti per i livelli 4–5»; i 18 testi vecchi vanno rinfrescati. Si fa **dopo** aver chiuso e committato il blocco D. Formato 19 invariato.
 
 **Perché le già viste restano alte** (`nuove-per-stagione.cjs d1`): si prendono 58–73 decisioni a stagione; quelle mai viste sono 49, 36, 23, 23, 18 nelle prime cinque stagioni e poi 5–7. Dalla sesta alla decima sono circa 350 decisioni e 30 nuove: ciò che si può raggiungere è finito, e nessun peso nel sorteggio lo cambia.
@@ -607,8 +536,40 @@ La regola da sola non basta e i contenuti da soli nemmeno: servono tutt’e due.
 - **Test cambiato:** `tests/i18n.test.ts` chiede ora gli stessi *nomi* nelle due lingue, non più lo stesso numero di volte: l'inglese ripete un nome per non dare un genere a una persona. Un nome mancante o in più fallisce come prima.
 - **Accettato:** dopo `st-chair-last` l'anziano ({elder}) resta un membro come gli altri, e un altro evento può ancora raccontarlo sui gradoni.
 
+**E6: chiusura di M10** (2026-12-29)
+
+| Cosa (6 carriere da 10 stagioni) | Prima di M10 | Blocco D | Fine di M10 | Traguardo |
+|---|---|---|---|---|
+| Già viste, dalla sesta stagione | 92% | 91% | **54,4%** | al massimo 55%: raggiunto |
+| Ripetute nella stessa stagione | 32% | 13,8% | **6,7%** | al massimo 15%: raggiunto |
+| Decisioni a stagione | 63 | 67 | 48 | circa 50 |
+| Decisioni diverse in 10 stagioni | 117 | 178 | 264 | almeno 160: raggiunto |
+| Tipi di incarico vuoti al decimo anno | 9,3 | 1,8 | **1,3** | al massimo 2: raggiunto |
+| Obiettivi personali raggiunti | — | 57% | **47%** | 50–75% |
+| Cassa al decimo anno, persone | 17.546 € | 3.068 €, 246 | 1.750 €, 234 (sotto, «Cassa») | senza cambi visibili |
+| Tifo in casa e in trasferta | 50,8 e 32,2 | 51,3 e 32,2 | 50,8 e 31,7 | senza cambi visibili |
+
+- **Numeri: due giri, il massimo concordato.** Con quelli di E1 (3 anni e 65%) e tutte le 120 decisioni nuove le già viste restavano al 63%: circa 12 decisioni a stagione erano più vecchie di 3 anni, e la regola non le frenava. Primo giro (richiamo ai fatti più lungo, `host-newcomers` più rara): scartato, chi guida il gruppo restava al 69%. Secondo giro: **la finestra passa da 3 a 10 anni e il silenzio dal 65% al 73%**. È nel gioco. Per tornare indietro bastano i due numeri in `balance/events.json`.
+- **Conferma con altre 6 carriere** (semi 11–13, `altre-sei.sh` e `chiusura-m10.cjs`): già viste 54,3% contro 91,9% del blocco D, ripetute 7,5% contro 15,5%, 42 decisioni a stagione contro 60. Sulle 12 carriere le già viste vanno dal 38% al 70%: è una media, non un tetto.
+- **Obiettivi personali: 47%, sotto il traguardo di 50–75%.** Su 12 carriere 140 su 295, contro 171 su 315 del blocco D (54%). Presi uno per uno riescono quasi come prima: sono usciti meno spesso quelli facili (`defence-money` da 27 a 18) e più spesso quelli difficili (`next-role` da 5 a 11, riuscito 4 volte; `club-door` da 6 a 10, mai riuscito). `more-friends` riesce 2 volte su 44, come prima (3 su 43). Può essere il caso; da guardare in M9c, partendo da `more-friends` e `club-door`.
+- **Cassa:** nelle sei carriere il calo rispetto alla partenza non viene dal gioco. Dal blocco B lo script di misura prepara una coreografia al mese e versa alla cassa legale: per chi guida il gruppo la cassa al decimo anno passa da 26.446 € (blocco A) a 2.029 € (blocco B), poi resta lì (1.779 € nel blocco D, 1.541 € ora). In M8 un capo che preparava coreografie finiva a 3.173 €.
+
+- **Prova di 10 stagioni** (`lunga.sh`, 12 club): nessun errore. Protagonista tifoso, capo NPC. Nostra cassa a giugno 2.480 € il primo anno e 20.974 € il decimo (blocco D: 2.033 e 19.361; M8 con un capo NPC: 2.965 e 16.330, altri semi 2.189 e 23.176); persone 280 (284); rispetto, coesione e morale 81, 74 e 66 (79, 76 e 72); tifo 55,0 e 34,1 (55,3 e 34,6); gruppi per curva 3,2 come prima; un giorno circa 25 ms.
+- **Carriera:** chi parte da tifoso entra nel gruppo negli stessi tempi: su 24 partenze (`ingressi.sh`) metà entro una stagione in entrambi i casi, media 1,6 contro 1,5, e 5 contro 4 non entrano in cinque anni. Dalla tessera al livello 3 passano 3,3 stagioni (2,5), al livello 4 ne passano 4,0 (4,8). Una carriera su 6 è arrivata a capo partendo dal basso, nella decima stagione. Incarichi vuoti negli altri gruppi della curva: 8,3 tipi al decimo anno (blocco D 5,7; prima di M10 10,1), con circa 22 persone schedate a testa: da guardare in M9c.
+- **Vale per 10 stagioni:** dopo, i contenuti nuovi finiscono e le ripetizioni tornano a salire. Lo si vede già nella nona e nella decima (novità a stagione, con le prime 6 carriere: 58, 30, 21, 19, 30, 28, 26, 24, 16, 11).
+- **Interfaccia** a 1280×720, testo normale e «Molto grande», italiano e inglese: guardati Home, Carriera, Gruppo e Inbox sui due salvataggi nuovi: testi e scelte si leggono interi; con «Molto grande» le ultime scelte si raggiungono scorrendo. Due decisioni risposte dal vero, una è un passaggio di una storia nuova: l'esito arriva nell'inbox e Continua riparte. Gli altri testi nuovi sono riletti nei file, non uno per uno a schermo.
+- **Controlli finali:** typecheck e lint puliti, 1.641 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), Playwright 97 su 97, salvataggi 43 su 43 (25 di prova giocati 120 giorni, 18 del formato vecchio rifiutati).
+- **Salvataggi di prova nuovi:** `m10-carriera-lunga` (capo a Bologna nel 2033, una decisione nuova aperta) e `m10-direttivo-da-anni` (membro del direttivo a Lucca nel 2032, una storia nuova a metà). Controllo corretto: un gruppo sciolto tiene il suo materiale segnato «in sede» ma non ha più una sede; nessuno lo legge (`activeGroups`), quindi il limite di capienza vale solo per i gruppi vivi.
+
+**Proposte, nessuna fatta**
+- Condizione fisica: sotto 70, un po' più di rischio di farsi male negli scontri. Oggi recupera ma non ha effetti.
+- `sp-ultimatum` resta con una soglia che di fatto non si raggiunge: è l'unico evento che porta a una scissione.
+- L'informatore che confessa risulta fra chi «se n'è andato»: per distinguerlo serve un campo nuovo nel salvataggio.
+- «Gente che non conosciamo» (`host-newcomers`) torna quasi tre volte a stagione a chi guida il gruppo: è la decisione più ripetuta. Pausa da 90 a 300 giorni? Toglie però occasioni di far nascere amicizie.
+- Un segno `deed.*` non sa di quale gruppo era: chi cambia gruppo può sentirne parlare solo dopo 1.200 giorni nel nuovo.
+
 **E1: com'è fatto**
-- **Meglio niente che un ripetuto:** `isStale` in `sim/events/engine.ts`; numeri `novelty.staleDays` 1.095 e `staleChance` 0,35 in `balance/events.json`. Se il sorteggio pesca una decisione già vista, conta come sorteggio del giorno: se non esce, quel giorno non esce altro.
+- **Meglio niente che un ripetuto:** `isStale` in `sim/events/engine.ts`; numeri `novelty.staleDays` 3.650 e `staleChance` 0,27 in `balance/events.json` (in E1 erano 1.095 e 0,35: cambiati in E6). Se il sorteggio pesca una decisione già vista, conta come sorteggio del giorno: se non esce, quel giorno non esce altro.
 - **Condizioni nuove** (`schemas/events.ts`, `sim/events/past.ts`), tutte ricavate da ciò che è già salvato: `past` (mozione vinta o persa, promozione, retrocessione, pezza presa o persa, gemellaggio nato o rotto, DASPO, chi è stato espulso, si è ritirato o se n'è andato, obiettivo del gruppo raggiunto o mancato), con `minYears`/`maxYears` e le parole `{former}` e `{pastClub}`; `tenure` (anni a un livello o in un ruolo); `minDays` su `event`; valore `groupPeople`.
 - **Limiti di `past`:** gli archivi letti sono tagliati (12 episodi per coppia di tifoserie, 100 schede di chi è uscito, 10 mozioni, 60 obiettivi). La scissione non è fra i fatti: `lastSplitOn` si scrive anche quando è solo offerta. Fra chi «se n'è andato» c'è anche l'informatore che ha confessato: raro, da distinguere solo con un campo nuovo nel salvataggio (proposta).
 - **Mai usciti:** corretti i tre con condizioni impossibili. `sp-murmurs` 60→66 e `vo-confidence` 55→68 (coesione minima misurata in sei carriere da dieci stagioni: 58–73), tutti e due solo se non sei tu il capo; `colleague-rival-fan` chiedeva giorno di partita e risultato di ieri insieme. `sp-ultimatum` resta a 50 (mai raggiunta): è l'unico che porta a una scissione. Gli altri dipendono da lavori, incarichi, rapporti o fatti rari: raggiungibili, lasciati come sono.
