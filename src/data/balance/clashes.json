@@ -65,6 +65,7 @@
     "flee": { "injury": 0.3, "arrest": 0.5, "respect": -8, "relation": -4 }
   },
   "protectBonus": 6,
+  "riskPerMissingCondition": 0.01,
   "injuryDays": { "min": 3, "max": 45 },
   "loot": { "minQuantity": 1, "maxQuantity": 4 },
   "pezza": { "respect": -30, "reputation": -20, "cohesion": -25, "morale": -25, "captureRespect": 12, "captureReputation": 15 },

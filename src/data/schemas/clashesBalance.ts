@@ -213,6 +213,8 @@ export const clashesBalanceSchema = z.object({
   stances: z.object({ front: stanceSchema, rear: stanceSchema, protect: stanceSchema, flee: stanceSchema }),
   /** Relation multiplier with the protected companion. */
   protectBonus: z.number().min(0),
+  /** Added to the protagonist's own risks (hurt, stopped, arrested) for every point of condition under 100. */
+  riskPerMissingCondition: z.number().min(0),
   injuryDays: z.object({ min: z.number().int().min(1), max: z.number().int().min(1) }),
   loot: z.object({ minQuantity: z.number().int().min(1), maxQuantity: z.number().int().min(1) }),
   pezza: z.object({

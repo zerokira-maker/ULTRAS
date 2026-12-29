@@ -13,6 +13,7 @@
     "personalLife": { "partnerSatisfaction": 60, "familyPressure": 20 }
   },
   "conditionPerDay": 0.33,
+  "injuryCondition": { "perDay": 1, "min": 15 },
   "familyPressureAvailabilityFactor": 0.25,
   "partner": {
     "minAge": 18,

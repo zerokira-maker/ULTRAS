@@ -6,7 +6,8 @@
  *     group: respect, reputation, public image, cohesion, heat; members: morale
  *     (losses are smaller for those who were not there, and for a hopeless fight)
  *     participants: injuries (injuryUntil), stops / arrests (sim/law/justice.ts), heat
- *     protagonist: stance effects (respect, relations, injury, arrest)
+ *     protagonist: stance effects (respect, relations, injury, arrest); a low physical
+ *     condition raises his injury and arrest risks (sim/career/condition.ts)
  *     material: clash items used up; carried material lost; the pezza (captured by them)
  *     loot: legal material kept at once; illegal items returned for the keep/discard choice
  *     their pezza taken (trophy), rivalry change (sim/rivals), questore incident (sim/law)
@@ -25,6 +26,7 @@ import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
 import type { RivalryEventKind } from '@/data/schemas/rivalsBalance';
+import { clashRiskFactor, injureProtagonist } from '@/sim/career/condition';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, round1 } from '@/sim/football/math';
 import { addItems, findItem, hasUse, removeItems } from '@/sim/group/inventory';
@@ -319,17 +321,18 @@ function protagonistEffects(
   res.respect = respect;
   if (!fight) return res;
   addMemberHeat(p, fx.memberHeat * st.arrest);
-  if (rng.float() < clamp(fx.injury * st.injury, 0, 1)) {
-    const until = addDays(world.date, rng.int(cfg.injuryDays.min, cfg.injuryDays.max));
-    if (p.status.injuryUntil === null || p.status.injuryUntil < until) p.status.injuryUntil = until;
+  // As fit as he came to the fight: what it costs him does not weigh on the arrest too.
+  const worse = clashRiskFactor(data, p);
+  if (rng.float() < clamp(fx.injury * st.injury * worse, 0, 1)) {
+    injureProtagonist(world, data, rng.int(cfg.injuryDays.min, cfg.injuryDays.max));
     res.injuredUntil = p.status.injuryUntil;
   }
   const u = rng.float();
   const roll: Roll = () => rng.float();
-  if (u < clamp(fx.arrest * st.arrest, 0, 1)) {
+  if (u < clamp(fx.arrest * st.arrest * worse, 0, 1)) {
     res.arrested = true;
     res.daspoMonths = arrestMember(ctx, p.id, roll).daspo?.months ?? null;
-  } else if (u < clamp((fx.arrest + fx.stop) * st.arrest, 0, 1)) {
+  } else if (u < clamp((fx.arrest + fx.stop) * st.arrest * worse, 0, 1)) {
     res.stopped = true;
     res.daspoMonths = stopMember(ctx, p.id, roll).daspo?.months ?? null;
   }

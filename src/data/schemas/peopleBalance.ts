@@ -64,6 +64,8 @@ export const careerBalanceSchema = z.object({
   }),
   /** Points of physical condition that come back every day, up to 100 (not during an injury). */
   conditionPerDay: z.number().min(0),
+  /** Condition an injury takes: `perDay` for every day out, never less than `min` (sim/career/condition.ts). */
+  injuryCondition: z.object({ perDay: z.number().min(0), min: percentSchema }),
   /** Availability for a match slot = occupation.availability[slot] - familyPressure * factor. */
   familyPressureAvailabilityFactor: z.number().min(0),
   /**

@@ -22,6 +22,7 @@ import { finalizeClash, settleLoot } from './consequences';
 import { sidePowers } from './power';
 import { avoidChance, negotiateChance, policeChance, winOdds } from './resolve';
 import type { ClashContext, ClashGroupChoice, ClashStance, PendingClash } from './types';
+import { clashRiskFactor } from '@/sim/career/condition';
 import { getProtagonist } from '@/sim/members/people';
 
 const ERR = ['error', 'events'].join('.');
@@ -81,9 +82,10 @@ export function clashChoices(world: World, data: GameData, c: PendingClash): Cla
     }));
   }
   if (c.stage === 'stance') {
+    const worse = clashRiskFactor(data, getProtagonist(world));
     return CLASH_STANCES.map((id) => {
       const st = data.balance.clashes.stances[id];
-      const risk = Math.max(st.injury, st.arrest);
+      const risk = Math.max(st.injury, st.arrest) * worse;
       return { id, textKey: `clash.stance.${id}`, riskHint: risk >= 1.5 ? 'high' : risk >= 1 ? 'medium' : 'low', available: true };
     });
   }
