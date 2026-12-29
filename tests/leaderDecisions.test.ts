@@ -19,6 +19,10 @@ import { GameEngine } from '@/core/engine';
 const data = realData();
 const LEADER_ONLY = [
   'acc-found',
+  'bg-biggest-cloth',
+  'bg-queue-for-money',
+  'bg-same-hour',
+  'bg-wrong-name',
   'club-closure-leader',
   'curva-common-vote-support',
   'curva-common-vote-trip',

@@ -14469,6 +14469,888 @@
           "body": "You say it's old stuff, and point to another photo, one of a choreography. {kid} puts the first one back, face down. A few days later {kid} knows the story, gets it wrong, and also knows that you didn't want to tell it."
         }
       }
+    },
+    "st-money-count": {
+      "title": "Counted three times",
+      "body": {
+        "v1": "\"You count it, because I don't believe it.\" {cashier} has been through the group fund three times, and three times it has come to the same figure. {group} have never had this much money.",
+        "v2": "The first time {cashier} thought it was a mistake, the second time tiredness. After the third came a call to you. There has never been this much money in the group fund, and so far only the two of you know."
+      },
+      "choice": {
+        "tell": "Tell everybody, at the meeting",
+        "board": "It stays on the board",
+        "wait": "Wait before saying anything"
+      },
+      "outcome": {
+        "tell": {
+          "title": "A whistle from the back",
+          "body": "You give the figure at the meeting, and an admiring whistle comes from the back. They ask to see the accounts, and you show them. {cashier} would have been more careful: \"From tomorrow I'll have relatives everywhere.\""
+        },
+        "board": {
+          "title": "\"Accounts in order\"",
+          "body": "The board knows the figure, and you all undertake to keep it in the room. {cashier} is grateful: if word got round, that would be the end of quiet evenings. In the minutes you write \"accounts in order\"."
+        },
+        "wait": {
+          "title": "A dated envelope",
+          "body": "You ask for a few weeks. {cashier} writes the figure down, seals it in an envelope and puts the date on the front. You say goodnight talking about something else entirely, a little too cheerfully."
+        }
+      }
+    },
+    "st-money-over": {
+      "title": "Accounts in order",
+      "body": {
+        "v1": "The accounts are in order, with the totals underlined. What to do with all that money is for others to decide now.",
+        "v2": "People still talk about the full fund, but somebody else is leading the discussion now. They'll find the receipts filed by date."
+      }
+    },
+    "st-money-ideas": {
+      "title": "Everybody has an idea",
+      "body": {
+        "v1": "It's no secret any more that the fund is full, and for days you've been offered everything: a coach of your own, a billiard table, a statue. {dreamer} is the only one to turn up with a quote: new drums and other materials, €600.",
+        "v2": "\"They'll hear us on the other side of town.\" {dreamer} has picked it all out already, new drums and other materials, for €600. Ever since word got out about the money, suggestions have been coming in daily. This is the first with a price on it."
+      },
+      "choice": {
+        "drums": "Drums and materials, €600",
+        "legal": "€500 into the legal fund",
+        "keep": "The money stays where it is"
+      },
+      "outcome": {
+        "drums": {
+          "title": "Anybody passing can have a go",
+          "body": "€600 leaves the group fund. {dreamer} goes to collect everything in person, and lets anybody who passes have a go on the new drums, children included. Two days later a lady from the neighbourhood asks you when the party ends."
+        },
+        "legal": {
+          "title": "From one fund to the other",
+          "body": "€500 goes from the group fund to the legal one. {cashier} enters the transfer on both pages, with satisfaction. {dreamer} wonders what sort of noise a lawyer makes."
+        },
+        "keep": {
+          "title": "Patched drums",
+          "body": "\"It stays where it is.\" {dreamer} folds the quote in four, then in eight. The old drums carry on, with tape patches on the skins, and for a few evenings patches are the only thing {dreamer} will discuss with you."
+        }
+      }
+    },
+    "st-money-deal": {
+      "title": "A guaranteed profit",
+      "body": {
+        "v1": "\"I'm telling you exactly what I was told.\" Ever since word got out about the fund, {cashier} has been getting calls from people who hadn't rung in years. One of them is buying a batch of T-shirts to resell: the group puts up part of the money, and the profit is guaranteed. {dreamer} would like to see one of these T-shirts.",
+        "v2": "After all those ideas for spending the group's money, here is one for making it grow. Somebody {cashier} knows is looking for cash up front, for a batch of T-shirts to resell, \"guaranteed profit\". If it's guaranteed, asks {dreamer}, why not use their own?"
+      },
+      "choice": {
+        "refuse": "Say no",
+        "papers": "Show the paperwork to somebody who'd know",
+        "small": "€400 from the group fund, just to try"
+      },
+      "outcome": {
+        "refuse": {
+          "title": "No, twice over",
+          "body": "{cashier} passes on your no. The contact feels sorry for you, and rings back the next day to feel sorry again, this time with a discount. The answer is the same. The board likes it: short, and with no excuses."
+        },
+        "papersOk": {
+          "title": "Dates that don't add up",
+          "body": "You go through the paperwork with somebody's aunt, a retired bookkeeper. The batch turns out to have been bought before the firm existed. {cashier} checks the dates and deletes a number from the phone. The aunt won't take anything for her trouble."
+        },
+        "papersBad": {
+          "title": "The price of a maybe",
+          "body": "The person who looks at the paperwork takes half an hour and charges €120, which comes out of the group fund. The verdict: it could all be fine, or not. The seller, meanwhile, has got tired of waiting. {dreamer} asks how much a yes would have cost."
+        },
+        "smallOk": {
+          "title": "Sold out",
+          "body": "The T-shirts are gone in three weeks. The €400 comes back, with another €260 on top, and {cashier} puts it back in the fund, hardly daring to breathe. There's an immediate offer to do it again, on a bigger scale. You say you've tried enough for now."
+        },
+        "smallBad": {
+          "title": "T-shirts nobody saw",
+          "body": "The €400 goes out, and no T-shirts come in. First there's a problem with the supplier, then with the van, then with the phone. {cashier} had vouched for it, and turns stiff with you: you could always have said no."
+        }
+      }
+    },
+    "st-money-end": {
+      "title": "Who decides on the big money",
+      "body": {
+        "v1": "First everybody's ideas, then the T-shirt offer. {dreamer} would like a rule: when there's a lot of money involved, who decides? And meanwhile, there are two families in the neighbourhood who can't make it to the end of the month. {cashier} has stopped writing.",
+        "v2": "\"From now on, with the big money, who decides?\" {dreamer} isn't picking a fight, and after everything that has gone on around the fund plenty of people are wondering the same. There are also, says {dreamer}, two families in the neighbourhood who are struggling. {cashier} waits, pen in hand."
+      },
+      "choice": {
+        "board": "The whole board, every time",
+        "families": "€300 now, for the two families",
+        "quiet": "Carry on as before"
+      },
+      "outcome": {
+        "board": {
+          "title": "Everybody signs",
+          "body": "Above a certain sum there's a vote, and if anybody is missing you wait. {cashier} gets the whole board to sign and pins the rule to the front of the accounts. The other groups hear about it, and some admit that with them it's still whoever gets there first."
+        },
+        "families": {
+          "title": "Two staircases",
+          "body": "€300 from the group fund, half for each family, and you and {dreamer} take it round in the evening. In one home they make you coffee, in the other they can't find the words. You told nobody, yet the next day the baker says good morning first. The rule can wait."
+        },
+        "quiet": {
+          "title": "Whoever is there, and quickly",
+          "body": "\"It's worked so far.\" {dreamer} reminds you of a couple of times when it only just did. No rule gets written, and next time it will be decided the usual way: by whoever is there, and quickly."
+        }
+      }
+    },
+    "st-halves-names": {
+      "title": "Half the names",
+      "body": {
+        "v1": "\"The one with the moustache, do you know him?\" At dinner in the hub {friday} realises that half the people sitting there are strangers. They're the ones you only see at the match. {friday} is here every Friday evening, and on Fridays they aren't.",
+        "v2": "{friday} hands out the plates, with a name for each person, and gets halfway down the room. After that, the names run out. On Friday evenings, when there's work to do at the hub, these people aren't around. At the match they are, always."
+      },
+      "choice": {
+        "sit": "Sit with the ones you don't know",
+        "speak": "Get everybody to stand and say their name",
+        "nothing": "\"That's normal, there are a lot of us\""
+      },
+      "outcome": {
+        "sit": {
+          "title": "Down the far end",
+          "body": "You take your plate and sit where you don't know a single name. The next seat belongs to {sunday}, who goes to every match and until tonight knew the hub only as an address. By dessert you have eleven jobs and nine names. {friday} asks if you could lend out a few."
+        },
+        "speakOk": {
+          "title": "Name and step",
+          "body": "A name each, plus whereabouts in the curva they stand. After the first table it's already a contest to see who can say it loudest, and three people find out they've been singing side by side for months. {friday} takes notes on the paper tablecloth."
+        },
+        "speakBad": {
+          "title": "Roll call",
+          "body": "The first few stand up, the rest say their names to their plates, with their mouths full. At the fifth \"present\" the room laughs, and not kindly. {friday} wanted to know who people were, not to call the register, and tells you so while you clear up together."
+        },
+        "nothing": {
+          "title": "\"Pass it to him down there\"",
+          "body": "{friday} thinks it over, holding a stack of plates: a lot of you, yes, that's true. Then it's back to serving. \"Is this yours?\" \"Pass it to him down there, in the jumper.\""
+        }
+      }
+    },
+    "st-halves-over": {
+      "title": "The same curva",
+      "body": {
+        "v1": "Some come on Fridays and some come to the match. They are learning to stand in the same curva, or nearly.",
+        "v2": "There's less arguing about who is always there and who only comes to sing. On the steps they stand together, and the rest of the week they all do what they have always done."
+      }
+    },
+    "st-halves-work": {
+      "title": "{friday}'s hands",
+      "body": {
+        "v1": "{friday} holds out two hands for you to see: paint, one black nail, two plasters. Banners, storeroom, cleaning: on Fridays it's always the same people, the ones who already knew each other's names at that dinner. \"Nobody ever asked us,\" says {sunday}, who comes for the match.",
+        "v2": "\"And who ever called us?\" {sunday} is speaking for the ones who only come to the match, the same ones {friday} couldn't put a name to at that dinner. {friday} is showing you two hands covered in plasters and paint. Banners, storeroom, floors: it always falls to the same people."
+      },
+      "choice": {
+        "turns": "A rota for everybody",
+        "thank": "Thank the ones who do the work",
+        "mix": "A work evening, open to all"
+      },
+      "outcome": {
+        "turns": {
+          "title": "Next to \"toilets\"",
+          "body": "You draw up a rota, and anybody with a card is on it. {friday} hangs it up and takes a step back to admire it. {sunday} has been put down for \"toilets\", and rings to ask whose idea that was."
+        },
+        "thank": {
+          "title": "Applause and rubbish",
+          "body": "At the meeting you read out the names of the people who are there every Friday, and what they do. There's a round of applause. {friday} changes colour twice, then makes the most of it: since you're all here, who's taking the rubbish down?"
+        },
+        "mixOk": {
+          "title": "More arms than tools",
+          "body": "A lot of people come, and there aren't enough tools. {sunday} turns out to sew a better hem than anybody, which is news to {sunday} too. {friday} explains, corrects, explains again. By midnight the storeroom is tidy, and it will take a week to find anything."
+        },
+        "mixBad": {
+          "title": "Drinks for fifty",
+          "body": "You had got in drinks for a crowd. Four people come, plus {friday}, who is there on a Friday anyway. {sunday} writes to apologise for not seeing the invitation in time. You do what needed doing, and carry the bottles home again."
+        }
+      }
+    },
+    "st-halves-word": {
+      "title": "One line in the chat",
+      "body": {
+        "v1": "\"People who only come to sing shouldn't get a vote.\" After all the talk about who works and who doesn't, somebody put it in the chat. {sunday} reads it to you twice, and the second time is worse. Among the thumbs up underneath is {friday}'s.",
+        "v2": "{sunday} is waiting for you on the pavement, screen lit, shaking with anger. In the chat, on the subject of who does the work at the hub, somebody has written that people who only come to sing shouldn't get a vote. There are quite a few thumbs up. One is {friday}'s."
+      },
+      "choice": {
+        "sunday": "Take {sunday}'s side",
+        "friday": "Say {friday} is right",
+        "both": "Try to keep them together"
+      },
+      "outcome": {
+        "sunday": {
+          "title": "One card, one vote",
+          "body": "\"One card, one vote.\" You write it under that line, and soon afterwards the line disappears. {sunday} thanks you three times. That evening {friday} leaves a full bucket in the middle of the hub: if everybody votes the same, everybody can mop the same."
+        },
+        "friday": {
+          "title": "Half dues",
+          "body": "You say that the people who keep the hub going deserve something more. {friday} wasn't expecting that, and buys you a drink. {sunday} asks whether the dues, in that case, are half price too, and isn't joking. You write no new rules, but you've said it now."
+        },
+        "bothOk": {
+          "title": "One thumb fewer",
+          "body": "You ask {friday} to describe a Friday, and {sunday} a match, from the beginning. They turn out to be two different ways of getting home in pieces. {friday} takes the thumb down, and later whoever wrote the line deletes it. Word gets round that you had a hand in it."
+        },
+        "bothBad": {
+          "title": "The truth is in the middle",
+          "body": "You start with \"the truth is somewhere in the middle\", and find there's only room for you there. {sunday} mutes the chat in front of you. {friday} goes off to wash the floor, with an awful lot of water."
+        }
+      }
+    },
+    "st-halves-table": {
+      "title": "Where to go from here",
+      "body": {
+        "v1": "\"It can't go on like this.\" That's the board talking, after the dinner with the names, the arguments over the work and that line in the chat. On one side {friday} and the Friday people, on the other {sunday} and the ones who come to sing. They want a proposal, and they want it from you.",
+        "v2": "On the blackboard in the meeting room somebody has drawn a circle cut in two: Fridays, matches. First it was the names, then the work, then the business about the vote. {friday} and {sunday} are waiting outside, at opposite ends of the corridor. You are handed the chalk."
+      },
+      "choice": {
+        "dinner": "One dinner for all, €180 from the group fund",
+        "seat": "{sunday} speaks for the others at meetings",
+        "leave": "Let the two halves live side by side"
+      },
+      "outcome": {
+        "dinnerOk": {
+          "title": "Places drawn from a hat",
+          "body": "€180 from the group fund, and the places drawn from a hat. {sunday} lands between two people who have never missed a Friday, {friday} opposite an entire family. By coffee they've swapped places another three times, and there are too many people doing the washing-up."
+        },
+        "dinnerTwo": {
+          "title": "The place cards move",
+          "body": "€180 from the group fund, and a card with a name at every place. After the first course the cards have wandered, and there are two camps again. But the food is good, there's singing from both sides, and once it's even the same song. You go home in a good mood."
+        },
+        "seat": {
+          "title": "Forgotten questions",
+          "body": "From now on {sunday} comes to meetings and reports: times, prices, the things people don't follow. Questions get asked that the board had stopped asking. {friday} has worked out how many Fridays it usually takes to get that far, and lets you have the figure."
+        },
+        "leave": {
+          "title": "Two timetables",
+          "body": "You propose leaving it alone: the Friday people come on Fridays, the match people come to the match. The board was expecting something else, and says so frankly. You let them say it. When they're singing, from outside, you can't tell them apart."
+        }
+      }
+    },
+    "bg-unknown-face": {
+      "title": "Hello, by name",
+      "body": {
+        "v1": "\"There you are, at last!\" {stranger} calls you by name and shakes your hand with both of theirs. New to the group, by the look of the card. You search your memory, and find nothing.",
+        "v2": "Somebody shouts your name from the far pavement and crosses over specially. It's {stranger}, with a brand new card, but you'll only learn that later. For now there's a face you've never seen before, asking how you are."
+      },
+      "choice": {
+        "ask": "Ask for a name",
+        "bluff": "Pretend you know",
+        "nod": "A nod, and off you go"
+      },
+      "outcome": {
+        "ask": {
+          "title": "A second introduction",
+          "body": "\"Sorry, I don't know your name.\" {stranger} tells you, and adds that you've already shaken hands once. You stand there talking for ten minutes: where in the curva, who with, who knows every word and who just moves their lips."
+        },
+        "bluffOk": {
+          "title": "\"How's work?\"",
+          "body": "You ask about work, which does for anybody. {stranger} answers at length, and along the way mentions a street, some colleagues and a nickname from school. By the time you say goodbye you know nearly everything. The name you'll ask somebody else."
+        },
+        "bluffBad": {
+          "title": "\"What's my name?\"",
+          "body": "\"Everything all right at home?\" \"What's my name?\" says {stranger}, with half a smile. You play for time, then spread your arms. The half smile goes, and shortly afterwards so does {stranger}."
+        },
+        "nod": {
+          "title": "A nod",
+          "body": "You nod and keep walking. Behind you {stranger} is telling somebody who you are, in some detail. Nearly all of it is right."
+        }
+      }
+    },
+    "bg-waiting-list": {
+      "title": "Card applications",
+      "body": {
+        "v1": "{clerk} sorted them into piles, and then had to split the piles. They're applications for a card, and they come in faster than anyone can read them. \"At this rate I'll be done by Christmas.\"",
+        "v2": "\"This one wrote two pages. This one enclosed a school essay.\" {clerk} has been reading applications for days, and the pile keeps growing. Before starting on the next one, {clerk} would like to know what the rule is."
+      },
+      "choice": {
+        "open": "Everybody in",
+        "line": "A waiting list",
+        "vouch": "In, if somebody will vouch for them"
+      },
+      "outcome": {
+        "open": {
+          "title": "Stamping until late",
+          "body": "Everybody in, and the first dues, €220, for the group fund. {clerk} stamps until late, and from halfway on stops reading the names. You find that out as you're handed the stamp: if anybody ever asks who let whom in, the answer is you."
+        },
+        "line": {
+          "title": "Numbered",
+          "body": "Every application gets a number, and people are called when there's room. {clerk} can breathe again. The phone calls start at once, wanting to know how the queue is moving, and the answer is the same for all: further on than yesterday."
+        },
+        "vouch": {
+          "title": "Nine cousins",
+          "body": "You get in with the signature of a card holder. It means €90 in dues for the group fund, and a much lower pile. All that's left for {clerk} is to check the signatures. One person has vouched for nine cousins, and you both have doubts about the third."
+        }
+      }
+    },
+    "bg-nobodys-job": {
+      "title": "\"Wasn't it your turn?\"",
+      "body": {
+        "v1": "The van stayed loaded all night: poles, cloths, crates of water. One person thought it was somebody else's job, and somebody else thought the same. In the end {tidy} emptied it, without help, and is now rubbing a sore wrist.",
+        "v2": "\"Weren't you supposed to do that?\" The line has been going round since this morning, and only the speaker changes. The van with the materials was emptied by {tidy}, without help, while the others wondered whose turn it was."
+      },
+      "choice": {
+        "name": "A name for every job, starting with {tidy}",
+        "self": "\"Next time I'll unload it\"",
+        "again": "\"It happened once\""
+      },
+      "outcome": {
+        "name": {
+          "title": "Van, colon, {tidy}",
+          "body": "From today there's a name next to everything: keys, water, poles, van. Next to the van it says {tidy}, who asks if that's a prize or a punishment. Meanwhile, when something goes missing, {tidy} is the one people have started to ask."
+        },
+        "self": {
+          "title": "Three quarters of an hour, in the dark",
+          "body": "And next time you keep your word: three quarters of an hour in the dark, with cloths twice as heavy as you remembered. {tidy} holds the torch. By morning plenty of people know about it, and you've had four hours' sleep."
+        },
+        "again": {
+          "title": "Keys on the bonnet",
+          "body": "\"Twice,\" says {tidy}, and tells you when the other time was. The rest suddenly find things to do on the far side of the van. {tidy} leaves the keys on the bonnet and goes home."
+        }
+      }
+    },
+    "bg-iron-box": {
+      "title": "The iron box",
+      "body": {
+        "v1": "To show you the group's money, {keeper} has to move the bed. It's in an iron box, the kind biscuits come in, and while there wasn't much in it that was fine. \"Now, if a floorboard creaks, I get up to check.\"",
+        "v2": "{keeper} has been sleeping badly for weeks. The group's money is at home, in an iron box, and now that there's a lot of it the box gets a new hiding place every night. Yesterday it took an hour to find again."
+      },
+      "choice": {
+        "bank": "An account in two people's names",
+        "two": "Two keys, for two people",
+        "safe": "A small safe, €160"
+      },
+      "outcome": {
+        "bank": {
+          "title": "Activity: sport",
+          "body": "At the counter they want to know what the group does. {keeper} turns to you, you say \"sport\", and that will do. The money comes out of the box and turns into a printed line. It takes two signatures, and {keeper} signs in very large letters."
+        },
+        "two": {
+          "title": "The second padlock",
+          "body": "One more padlock, and it takes two of you to open it. {keeper} is in no hurry to hand you the second key: \"So it's not safe with one person any more.\" You explain that it would be the same for anybody, and the board likes that. {keeper} rather less."
+        },
+        "safe": {
+          "title": "Bolted to the floor",
+          "body": "€160 from the group fund, to lock up the group fund. You fit it at {keeper}'s place, at the bottom of a wardrobe, and holding the screws is your job. The message comes the next morning: nine hours' sleep, and could you repeat the combination."
+        }
+      }
+    },
+    "bg-queue-for-money": {
+      "title": "Everybody has an emergency",
+      "body": {
+        "v1": "Since people found out that the fund is full, you've learned how many boilers break down in one group. Today it's {asker}'s, and the request is for a €250 loan, \"just for a bit\". Right behind is {second}, waiting in line.",
+        "v2": "\"It's an emergency.\" You've heard that a lot lately. {asker} wants to borrow €250 from the group fund, and has a speech ready about paying it back. {second} is two steps behind, rehearsing another one."
+      },
+      "choice": {
+        "lend": "Lend {asker} €250",
+        "rule": "Write a rule, the same for everybody",
+        "no": "\"The fund doesn't lend\""
+      },
+      "outcome": {
+        "lend": {
+          "title": "A receipt, in duplicate",
+          "body": "€250 leaves the group fund. {asker} signs two copies of the receipt without rereading them, and promises to be quick. {second} heard the figure, and heard the yes. When it's time for the next request, you explain that the fund has done its lending for now, and the explanation goes down badly."
+        },
+        "back": {
+          "title": "{asker}'s loan",
+          "body": "{asker} comes looking for you with a roll of notes held by a rubber band. It's the €250 the group fund lent back when everybody had an emergency, and it's all there. In among the notes you find your own receipt."
+        },
+        "lost": {
+          "title": "The loan to {asker}",
+          "body": "Of the €250 lent to {asker}, when so many were knocking at the group fund's door, there's a receipt left. First there was a date, then \"end of the month\", then no reply at all. By now it's clear it won't be coming back. You write it off, and read the next request rather differently."
+        },
+        "ruleOk": {
+          "title": "How much, what for, by when",
+          "body": "How much you can ask for, what for, when it has to be paid back. You write it with {asker} on one side and {second} on the other, and it comes out short. {asker} does the sums and says that will work. {second} discovers it can wait."
+        },
+        "ruleBad": {
+          "title": "Does it cover the dentist?",
+          "body": "The rule covers everything except {asker}'s case. You add an exception, {second} asks whether it covers the dentist, and the page fills up. {asker} leaves with no money and no answer. That same evening you tear the page up."
+        },
+        "no": {
+          "title": "A fund that doesn't lend",
+          "body": "You say it once, for {asker} and for whoever is waiting behind. {second} beats a discreet retreat. {asker} stays put, wanting to hear from you what else a full fund is for."
+        }
+      }
+    },
+    "bg-microphone": {
+      "title": "They can't hear at the back",
+      "body": {
+        "v1": "{back} has been waving both arms since you opened your mouth. There have never been so many of you at a meeting, and by the far end of the hub your words arrive in pieces: a few numbers, a verb, never the right one.",
+        "v2": "\"What did they say?\" \"No idea.\" At the far end of the hub that's how people follow the meeting, by word of mouth. {back} is waving above the heads: either to speak, or to get you to speak up."
+      },
+      "choice": {
+        "buy": "A second-hand microphone and speaker, €70",
+        "voice": "Raise your voice",
+        "closer": "Have them come forward and stand"
+      },
+      "outcome": {
+        "buy": {
+          "title": "Testing, testing",
+          "body": "They cost €70, out of the group fund, and squeal whenever you go near the wall. {back} can hear everything now, including what you mutter to the person beside you. By the second meeting you've learned where the switch is."
+        },
+        "voiceOk": {
+          "title": "As far as the back wall",
+          "body": "You start again, one sentence at a time, and your voice carries as far as the back wall. {back}'s arms come down. They settle to listen back there, and when they laugh it's because you've made a joke."
+        },
+        "voiceBad": {
+          "title": "Just at the part about money",
+          "body": "You last ten minutes, then your voice cracks just at the part about money. At the back they hear the opposite, and pass it on. Putting it right takes half an hour, mostly in gestures, and on the way out somebody is doing an impression of you."
+        },
+        "closer": {
+          "title": "Tight and quick",
+          "body": "You call them forward, and you all stand, packed in. {back} ends up a hand's breadth from your nose. It's hot, it's uncomfortable, and nobody feels like making a long speech: you're done in half the time."
+        }
+      }
+    },
+    "bg-closed-number": {
+      "title": "A group or an audience",
+      "body": {
+        "v1": "\"Past a certain number it's not a group any more, it's an audience.\" {gate}, who has seen plenty come and go, wants to close the membership. {wide} wants it left open: people who knock, says {wide}, have their reasons. They're waiting for you to have your say.",
+        "v2": "{wide} points out having joined only a few years ago: if you'd closed the membership before that, there'd be one voice fewer in the room. {gate}, who goes back a lot further, won't budge: past a certain number, a group becomes an audience. Over to you."
+      },
+      "choice": {
+        "close": "Membership closed, for now",
+        "open": "Membership open",
+        "trial": "Come in, for a trial season"
+      },
+      "outcome": {
+        "close": {
+          "title": "Full",
+          "body": "{gate} writes \"full\" on a piece of card, in capitals, and asks if that's clear enough. It is. {wide} had already given a couple of people a promise, and now has two phone calls to make."
+        },
+        "open": {
+          "title": "How many is too many",
+          "body": "\"While there's room, people come in.\" {wide} is already outside spreading the word. {gate} asks how many it will take, in your view, before somebody starts to feel like one too many. There's one standing in front of you, says {gate}."
+        },
+        "trial": {
+          "title": "A season to get acquainted",
+          "body": "Newcomers get a season to make themselves known, then you'll talk. {gate} wanted two, {wide} would have been happy with three months, and they grumble equally loudly. It remains to be settled who does the judging. That will need another meeting."
+        }
+      }
+    },
+    "bg-wrong-name": {
+      "title": "The wrong name",
+      "body": {
+        "v1": "In front of everybody you thanked {misnamed} for a job well done. Only the name you said was somebody else's. {misnamed} has been in the group for two years, at least, and is now waiting to see if you notice.",
+        "v2": "\"Who's that meant to be?\" The murmur starts in the second row. You wanted to thank {misnamed}, in front of everybody, and the name that came out was another person's. After two years of matches together, at the very least."
+      },
+      "choice": {
+        "sorry": "Apologise",
+        "joke": "Make a joke of it",
+        "pretend": "Act as if nothing happened"
+      },
+      "outcome": {
+        "sorry": {
+          "title": "The thank you, from the top",
+          "body": "\"I got the name wrong, and there's no excuse.\" You do the thank you again from the top, with the right one. {misnamed} waves it away, though it plainly mattered. The second time, they clap."
+        },
+        "jokeOk": {
+          "title": "Double dues",
+          "body": "\"Well, now you owe two lots of dues.\" Fine by {misnamed}, as long as there are two places as well. The laugh goes round the room, and yours is the loudest. For a few days the whole group greets each other by the wrong name."
+        },
+        "jokeBad": {
+          "title": "A name badge",
+          "body": "\"With all these faces, you ought to wear badges.\" One person laughs, out of politeness. \"I learned yours the first day,\" says {misnamed}, and goes to stand at the back."
+        },
+        "pretend": {
+          "title": "First name and surname",
+          "body": "You press on, and hope it went unnoticed. When {misnamed} gets up to speak, first name and surname come first, nice and clear, as if at a counter. You are spared the date of birth."
+        }
+      }
+    },
+    "bg-big-chat": {
+      "title": "Hundreds of messages a day",
+      "body": {
+        "v1": "Good mornings, photos of dinners, a cat in a scarf, and somewhere in the middle the time of the meeting, which is why three people missed it. The group chat gets hundreds of messages a day. Half of them are from {poster}, always in excellent spirits.",
+        "v2": "\"But it was in the chat!\" It was, yes, between a cat in a scarf and a long run of good mornings. There are hundreds of messages a day, half of them from {poster}, and the notices that matter drown in there."
+      },
+      "choice": {
+        "mute": "Only a few people can post",
+        "split": "Two chats, one for notices only",
+        "paper": "Notices go up on paper"
+      },
+      "outcome": {
+        "mute": {
+          "title": "Two messages in a day",
+          "body": "From tonight only people with a notice to give can post. On the first day there are two messages, and everybody reads them. {poster} sends you thirty-one in private, cat included."
+        },
+        "splitOk": {
+          "title": "Notices, and everything else",
+          "body": "Notices in one, everything else in the other. It takes a week and a couple of tellings-off, and then people find the times straight away. In the other chat, {poster} has doubled production."
+        },
+        "splitBad": {
+          "title": "Which of the two",
+          "body": "The notices end up in the chatter, and the chatter in the notices. Some people only open one, usually the other one. You spend your evenings copying messages from here to there, and {poster} answers you in both."
+        },
+        "paper": {
+          "title": "Four drawing pins",
+          "body": "Notices go up on paper now, where you all meet and outside the stadium. {poster} offers to do the round, and draws a cat at the bottom of each one. People stop to read, then stay to talk. That hadn't happened for a while."
+        }
+      }
+    },
+    "bg-more-stewards": {
+      "title": "Too few stewards",
+      "body": {
+        "v1": "\"I can keep an eye on ten. The rest I have to imagine.\" {tired} is one of the group's stewards, with a face that needs a holiday. There are more people in the curva, there are no more stewards, and the next home match is coming up.",
+        "v2": "{tired} explains the next home match to you with bottle tops: the tops are the stewards, the bar is the curva. It's a very long bar. \"I can't do it like this,\" says {tired}, and leaves one of the tops in your hand."
+      },
+      "choice": {
+        "young": "Try some of the younger ones",
+        "board": "The board does it, starting with you",
+        "same": "You make do with the numbers you have"
+      },
+      "outcome": {
+        "youngOk": {
+          "title": "Six new faces",
+          "body": "You pick six, and hold a trial in a courtyard. They learn fast: where to stand, when to speak, when to let things go. The board admits you chose well. {tired} would have liked to be asked first, and says so now."
+        },
+        "youngBad": {
+          "title": "Too keen",
+          "body": "For practice you put them on the door at one of the group's evenings. They ask the pizza delivery for ID, make a pensioner open her bag, direct the traffic. The neighbourhood is talking, and not kindly. {tired} asks who will be stewarding them."
+        },
+        "board": {
+          "title": "Backs to the pitch",
+          "body": "You announce it to the board, and the first name is yours. One of them remembers an old knee, the others sign up. At the next home match you'll be standing with your backs to the pitch. {tired} explains this very cheerfully, and you take it rather less so."
+        },
+        "same": {
+          "title": "Bigger pieces",
+          "body": "\"You've always managed.\" {tired} says it back out loud, to hear how it sounds. Then the curva gets divided into as many pieces as there are people, and the pieces are bigger than last time."
+        }
+      }
+    },
+    "bg-bar-till": {
+      "title": "Always a few coins out",
+      "body": {
+        "v1": "\"It's never much. But it's always.\" {sums}, who is on the board, has put the hub bar's takings in a column: they're excellent, and every evening they're out by a few coins. Behind the bar is {barman}, who works out the change without writing anything down.",
+        "v2": "The hub bar has never taken so much. {barman} serves, jokes, works out the change without writing anything down, and at the end of the evening the total is always out by a few coins. On the board the one who redoes the sums is {sums}, who has brought them to you."
+      },
+      "choice": {
+        "roll": "Receipts and a second-hand till, €40",
+        "talk": "Have a word with {barman}",
+        "trust": "Let it go"
+      },
+      "outcome": {
+        "roll": {
+          "title": "The seven key",
+          "body": "€40 from the group fund buys a receipt book and a second-hand till with a seven that sticks. {sums} couldn't ask for more. {barman} rings up every coffee with one finger, while the queue grows, and tells everybody whose idea it was."
+        },
+        "talkOk": {
+          "title": "Behind the cups",
+          "body": "You go back over an evening together, coffee by coffee. At the ninth, {barman} remembers: the money from returned bottles has been going into a jar behind the cups, for months. You tip it out on the bar, and it's €120. It goes into the group fund, and the books balance."
+        },
+        "talkBad": {
+          "title": "Without the apron",
+          "body": "You had chosen your words, and it wasn't enough. \"Are you saying I steal?\" No, you say, and have to say it again. {barman} takes the apron off and finishes the shift without it, serving everybody except you."
+        },
+        "trust": {
+          "title": "A column every week",
+          "body": "\"It's a few coins.\" {barman} has sensed something, and that evening your coffee is on the house. {sums} goes on sending you the column every week, with the shortfall at the bottom and no comment."
+        }
+      }
+    },
+    "bg-thirty-together": {
+      "title": "Thirty or so at once",
+      "body": {
+        "v1": "\"Either they all join or none of them does.\" {guide} has brought them over from another neighbourhood: an entire crowd of friends, thirty or so, and the pavement isn't big enough. {wary}, who has been here for years, watches with folded arms: \"That lot already have a group.\"",
+        "v2": "They say hello together, laugh together, and want their cards together: thirty or so people from another neighbourhood, friends for as long as they can remember. {guide} is with them. {wary}, who has been here for years, isn't convinced: \"When something doesn't suit them, it won't suit thirty of them.\""
+      },
+      "choice": {
+        "welcome": "In, all together",
+        "spread": "In, but split between the work teams",
+        "later": "Not now"
+      },
+      "outcome": {
+        "welcome": {
+          "title": "A whole corner",
+          "body": "The first dues come to €150, the rest in instalments. {guide} goes round shaking hands, old friends' included. On their first evening the newcomers take over one side of the room, and when one laughs they all laugh. {wary} finds the usual seat taken, and goes home early."
+        },
+        "spread": {
+          "title": "Ten metres apart",
+          "body": "The first dues, €150, go into the group fund. Two on banners, three on materials, the others wherever they're needed. {wary} approves, and offers to look after a couple of them. {guide} has to explain it to the friends, and the goodbyes last a quarter of an hour: they're about to be ten metres apart."
+        },
+        "later": {
+          "title": "Another time",
+          "body": "You say there are a lot of you already, and that you'll talk about it another time. {guide} goes out to tell them. The thirty turn and leave the way they came, all together. {wary} gives you an approving nod. {guide} walks them to the bus stop, and in the days after has very little to say to you."
+        }
+      }
+    },
+    "bg-paperwork": {
+      "title": "Doing things properly",
+      "body": {
+        "v1": "\"On paper we don't exist.\" {scribe}, who is on the board, has put it in a letter, and reads it to you. With this many people and this much money, you ought to have a constitution, and somebody keeping proper accounts. The letter runs to three pages.",
+        "v2": "{scribe}'s letter has numbered sections, and a copy is already going round the board. When there were only a few of you, it says, your word was enough. Now there are cards, suppliers, real money, and it's time to do things properly: a constitution, and somebody to keep the accounts."
+      },
+      "choice": {
+        "pay": "A professional, €240",
+        "learn": "Learn to do it yourselves",
+        "drawer": "The letter goes in a drawer"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Article eleven, flags",
+          "body": "€240 from the group fund, for an accountant who speaks very softly. Two meetings later you have a constitution, a ledger and an article about flags, which {scribe} insisted on. {scribe} looks after the stamped copy, and is happy to show it to people."
+        },
+        "learn": {
+          "title": "See attached",
+          "body": "You and {scribe} spend your evenings on forms that refer you to other forms. At the fourth attempt the constitution holds together. You now know what a financial statement is, and your life is no better for it. {scribe} feels otherwise."
+        },
+        "drawer": {
+          "title": "Under the oven instructions",
+          "body": "The letter ends up in a drawer, under the instructions for an oven. {scribe} knows which drawer it is, and stops mid-sentence whenever you open it."
+        },
+        "drawerBad": {
+          "title": "Page two, underlined",
+          "body": "A fine arrives, €320, payable by the group fund, because the group handles money and doesn't exist on paper. It brings back {scribe}'s letter, the one that went into a drawer a couple of months ago. You go and dig it out. Page two, underlined."
+        }
+      }
+    },
+    "bg-biggest-cloth": {
+      "title": "The biggest cloth ever seen",
+      "body": {
+        "v1": "{hands} has drawn it to scale, and even to scale it runs off the edges. It would be the biggest cloth the curva has ever seen: €1500 of fabric and paint. {purse}, who is on the board, turns pale and asks for a glass of water.",
+        "v2": "\"It covers everything. From here to here.\" {hands} spreads both arms, and they aren't wide enough. The curva has never had a cloth like it: €1500 of fabric and paint. {purse}, who is on the board, asks to hear the figure again and loses all colour."
+      },
+      "choice": {
+        "yes": "€1500, let's do it",
+        "half": "A smaller version, €600",
+        "no": "No cloth"
+      },
+      "outcome": {
+        "yesOk": {
+          "title": "A borrowed pitch",
+          "body": "€1500 leaves the group fund, and weeks go by. You need to borrow a pitch to spread it out, and only there does {hands} see it whole. People from the other groups come to look too, and it's you they congratulate. {purse} walks all the way round it, counting out the cost in paces."
+        },
+        "yesHalf": {
+          "title": "A shade lighter",
+          "body": "€1500 from the group fund, and halfway through the paint runs out. The new lot ought to be identical. Spread out on a pitch, the cloth is enormous, magnificent on one side and a shade lighter on the other. {hands} says you can't tell from a distance, and {purse} walks off to check."
+        },
+        "half": {
+          "title": "\"Real version\"",
+          "body": "€600 from the group fund. {hands} redraws it, and sends you a farewell message for every piece cut. The cloth turns out well, and the other groups tell you so. The first drawing is still rolled up in a corner, marked \"real version\"."
+        },
+        "no": {
+          "title": "A long roll",
+          "body": "{purse} gets some colour back and buys you a drink. {hands} rolls the drawing up, which takes a while, because it's long. In the days after, whenever there's painting to be done, {hands} asks whether you can afford a slightly wider letter."
+        }
+      }
+    },
+    "bg-far-section": {
+      "title": "An hour down the road",
+      "body": {
+        "v1": "\"The small room won't do any more, they've given us the big one.\" {far} lives in a town an hour down the road, and by now there are enough of you there to watch the matches together. They'd like you to join them one evening.",
+        "v2": "{far} sends you a photo: a small-town bar, an hour down the road, full of your scarves. You recognise one face, the one that sent it. They watch the matches together there now, and the invitation is for you."
+      },
+      "choice": {
+        "go": "Go one evening, €35 of your own",
+        "invite": "\"You come to us\"",
+        "call": "A phone call"
+      },
+      "outcome": {
+        "go": {
+          "title": "Who the applause is for",
+          "body": "Petrol and dinner come to €35, out of your own pocket. When you walk in they start clapping, and you turn round to see who has arrived. {far} introduces everybody, the barman too. They know the chants, at a pace all their own, and in the car you catch yourself singing them that way."
+        },
+        "invite": {
+          "title": "Is there parking?",
+          "body": "{far} agrees: they'll come, as soon as they find an evening that suits everybody. They work different hours and have one minibus between them. Meanwhile you swap numbers and addresses. The last question is whether there's parking."
+        },
+        "call": {
+          "title": "A room you can't see",
+          "body": "You ring while they're all together, and {far} turns up the volume. You say hello to a room you can't see. They answer in chorus, then the line drops. When you ring back they thank you, and in the background the match has started again."
+        }
+      }
+    },
+    "bg-late-rows": {
+      "title": "Two hours early",
+      "body": {
+        "v1": "\"I can spread my arms. I can't spread the rest of me.\" {early} is on the steps two hours early, keeping the group's place. The others turn up when it's full and find the place taken. The next home match isn't far off.",
+        "v2": "Two hours early {early} is already on the steps, with a rucksack on one side, a bag on the other and both arms out. Then the group arrives, in its own time, and other people have taken the place. There's another home match coming, and {early} wonders about bringing more rucksacks."
+      },
+      "choice": {
+        "rope": "A tape, and whoever's there is there",
+        "talk": "Bring it up at the meeting",
+        "leave": "If they're late, that's their problem"
+      },
+      "outcome": {
+        "rope": {
+          "title": "Barrier tape",
+          "body": "At the next home match there'll be a tape, and a time when it comes down. {early} has already had a trial run in the street, and stopped a cyclist. Some have let you know they'll be late all the same, and will be looking for you afterwards."
+        },
+        "talkOk": {
+          "title": "Minute by minute",
+          "body": "At the meeting you go through {early}'s two hours, minute by minute, while the others are still on the sofa. Some stop laughing. For the next home match eleven people offer to go along, and {early} asks who's bringing the cards."
+        },
+        "talkBad": {
+          "title": "Those who weren't at the meeting",
+          "body": "You bring it up at the meeting, and everybody agrees. They would: these are the ones who arrive early. The others come in when you've finished, and ask what it was about. {early} had told you so, and tells you again."
+        },
+        "leave": {
+          "title": "The same for everybody",
+          "body": "You say it just like that, and as far as you're concerned that's settled. {early} asks if it goes for the early ones too. In that case, two hours before the next home match, there might not be a soul on those steps."
+        }
+      }
+    },
+    "bg-same-hour": {
+      "title": "Two meetings at the same time",
+      "body": {
+        "v1": "Same evening, same time: {south}, who is on the board, has called a meeting about away trips, {north} one about materials. Neither had told the other. Both invitations say that you'll be there.",
+        "v2": "\"We'll see you there, then.\" You've been told that twice, for the same evening and the same time, and it's two different places. Away trips are with {south}, who is on the board, materials with {north}. They hadn't mentioned it to each other."
+      },
+      "choice": {
+        "south": "Go to {south}'s",
+        "north": "Go to {north}'s",
+        "neither": "Neither: make them one meeting"
+      },
+      "outcome": {
+        "south": {
+          "title": "Away trips",
+          "body": "They see you come in, and the meeting starts on time. {south} gives you the floor at the beginning and at the end. Across town {north} waited twenty minutes before starting. The next day the notes on materials reach you, without so much as a hello."
+        },
+        "north": {
+          "title": "Materials",
+          "body": "{north} had given up on you, and is surprised enough to skip an item. A lot gets decided, and you finish early. At {south}'s, meanwhile, they kept a place free to the very end, with a full glass in front of it. You get the description the next day, glass included."
+        },
+        "neither": {
+          "title": "Three items out of five",
+          "body": "You send {south} and {north} the same message: one meeting, half an hour later. They arrive with long faces and two agendas. Three items out of five were the same, and you make up the half hour."
+        }
+      }
+    },
+    "bg-crooked-message": {
+      "title": "The opposite of what you said",
+      "body": {
+        "v1": "\"So it's off, right?\" What you'd said, in fact, was that it was on. {last}, who has only just joined, heard it from somebody, who'd heard it from {first}. And {first} had heard it from you.",
+        "v2": "You had said something simple: it's on, same time. By the time it reached {last}, whose card is still new, it was off, perhaps some other day. The first link is {first}. After that, who knows."
+      },
+      "choice": {
+        "trace": "Follow the chain back",
+        "write": "From now on it's in writing",
+        "laugh": "Laugh about it"
+      },
+      "outcome": {
+        "traceOk": {
+          "title": "A motorbike running",
+          "body": "You take it patiently, one person at a time. {first} had passed it on correctly. At the fourth link there was a motorbike running, and \"it's on\" became \"it's gone\". From there down they all did their best to make sense of it."
+        },
+        "traceBad": {
+          "title": "Everybody said it right",
+          "body": "You start with {first}. \"I said it right.\" They all say that, and each points to the next. Half an hour later you're arguing about what you said in the first place, and {first} invites you to speak more clearly."
+        },
+        "write": {
+          "title": "Four seconds",
+          "body": "From today a message is written down: a time, a place, and whoever gets it answers \"read\". {last} answers in four seconds. {first} answers \"read\", then rings to ask what it said."
+        },
+        "laugh": {
+          "title": "Your aunt is selling the coach",
+          "body": "You do it again as a game, there and then: a whisper in the ear, ten people. What comes out at the far end is that your aunt is selling the coach. {last} cries with laughter. The real message you repeat yourself, face to face."
+        }
+      }
+    },
+    "bg-knew-everyone": {
+      "title": "\"And who are these?\"",
+      "body": {
+        "v1": "There was a time when {elder} greeted everybody by name, one by one, and asked after their parents. Now the place where you meet is packed. {elder} comes to stand by you and says, behind a raised hand: \"And who are these?\"",
+        "v2": "\"That one in the coat? And the one next to her?\" It's you that {elder} is asking, under the noise. For years {elder} knew everybody in the group, one by one, nicknames and stories and all. Tonight it's hard to know who to say good evening to."
+      },
+      "choice": {
+        "walk": "Go round together, one by one",
+        "task": "\"You welcome the new ones\"",
+        "agree": "\"It was better before\""
+      },
+      "outcome": {
+        "walk": {
+          "title": "Two hours to cross a room",
+          "body": "You stop at each person: name, neighbourhood, how long they've been coming. For every one {elder} finds a relative, a street, a match. It takes you two hours to cross the room, and in the last one it's the others who come up to you. You go home feeling lighter."
+        },
+        "task": {
+          "title": "Whose child are you?",
+          "body": "From tonight new arrivals see {elder} first, who wants to know whose child they are, where they live and whether they've eaten. Some, to be on the safe side, produce a document. Two weeks later it's {elder} who has the names, and when you're short of one you go and ask."
+        },
+        "agree": {
+          "title": "Who was there",
+          "body": "{elder} squeezes your arm, and for a quarter of an hour the two of you list who used to be there. Somebody says hello in passing, and neither of you knows who it is. The list starts up again, but your heart has gone out of it."
+        }
+      }
+    },
+    "bg-roof": {
+      "title": "Two buckets under the roof",
+      "body": {
+        "v1": "The first bucket is under the stain, the second under what had looked like a reflection. The hub's roof is leaking. {mason}, who can turn a hand to anything, is already up the ladder, rapping on the beams.",
+        "v2": "\"You could do the washing-up under there.\" {mason} can turn a hand to anything, and has had a look at the hub's roof: it's leaking in two places, so far. There are two buckets underneath already, and you have to step over them to get by."
+      },
+      "choice": {
+        "pay": "A roofing firm, €450 from the group fund",
+        "hands": "Fix it yourselves, €160 of materials",
+        "owner": "Talk to the landlord"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Hands on hips",
+          "body": "€450 from the group fund. The roofers work for two days, and {mason} follows it all from below, hands on hips and tools within reach. They aren't needed. The buckets go back in the cupboard, and {mason}'s verdict on the job is \"honest\"."
+        },
+        "handsOk": {
+          "title": "Look up",
+          "body": "€160 of tiles and felt, from the group fund, and a whole afternoon up there. {mason} gives the orders, you pass the tools, nearly always the right ones. The roof holds. For days {mason} and you make everybody who comes in look up."
+        },
+        "handsBad": {
+          "title": "A bandaged hand",
+          "body": "€160 of materials, from the group fund, and the roof holds. Your hand did less well, and got caught under a tile: nothing much, a few days' nuisance. {mason} bandages it with care, and wants you on the ground for the rest of the job."
+        },
+        "ownerOk": {
+          "title": "The landlord's water",
+          "body": "You tell the landlord that the roof is his, so is the water coming through it, and all you lay claim to is the buckets. He sighs, sends a builder and pays the bill. {mason} finds fault with two of the tiles."
+        },
+        "ownerBad": {
+          "title": "An old roof's ways",
+          "body": "The landlord stands under the stain and studies it. \"It's an old roof, you have to know its ways.\" Paying is out of the question: there's a line in the contract you had all missed. You buy the materials yourselves, €160 from the group fund, and {mason} does the job in a bad mood."
+        }
+      }
+    },
+    "bg-always-tied": {
+      "title": "Another tie",
+      "body": {
+        "v1": "\"A tie. That makes two.\" {boss} keeps count of the board votes that end like this, because {boss} is the one who then has to decide. {other} voted against you, and had started raising a hand before you'd finished speaking.",
+        "v2": "\"All right, I'll decide.\" {boss} says it at every meeting now, because on the board every vote ends in a tie. If you suggest nine o'clock, {other} votes for ten. If you suggest ten, it turns out that nine had its advantages."
+      },
+      "choice": {
+        "break": "Vote in writing first, then talk",
+        "trade": "A deal with {other}, one vote each",
+        "boss": "Let {boss} decide"
+      },
+      "outcome": {
+        "breakOk": {
+          "title": "Votes folded in four",
+          "body": "One slip of paper each, before anybody opens their mouth. Of three votes, two don't end in a tie. The slips also show that on one matter you and {other} thought the same, which worries you both for a second. {boss} wants to keep the system, and so do the others."
+        },
+        "breakBad": {
+          "title": "A vote on the method",
+          "body": "According to {other}, the idea is to make people vote before they can think. Or rather, before they can listen to {other}. It's argued over for half an hour, and bitterly. Then you vote on the method, and it's a tie."
+        },
+        "trade": {
+          "title": "One for you, one for me",
+          "body": "You settle it beforehand: on away trips {other} goes with you, on materials you return the favour. Two votes, two majorities, and home in time for dinner. It's the speed that gives you away to {boss}. \"When I was deciding, at least I knew what was going on.\""
+        },
+        "boss": {
+          "title": "The last word",
+          "body": "You propose putting it in writing: if it's a tie, {boss} decides. {boss} thanks you, and that same evening clears three things that had been waiting. {other} asks, while you're at it, what the rest of you should discuss next time."
+        }
+      }
+    },
+    "bg-list-of-names": {
+      "title": "A list of names",
+      "body": {
+        "v1": "{boss} passes you a list written in pen. There are too many of you for the group's next event, and these are the people to leave out. On the fourth line is {named}. \"It's nothing personal,\" says {boss}, \"it's the space.\"",
+        "v2": "\"That's all we can fit.\" {boss} has already chosen who, at the group's next event, will be staying at home: a column of names, with a cross beside each. Halfway down is {named}. You are left holding the list."
+      },
+      "choice": {
+        "keep": "Put {named} back in",
+        "cut": "{named} stays out",
+        "call": "Still out, but you ring {named} yourself"
+      },
+      "outcome": {
+        "keep": {
+          "title": "One too many",
+          "body": "You take the name off the list, and {named} hears of it before evening: you get a thank you in person, and an offer to stand, if need be. {boss} counts again, and there's one too many. \"If everybody rescues their own, what am I making a list for?\""
+        },
+        "cut": {
+          "title": "From first line to last",
+          "body": "You leave it as it is, and {boss} appreciates not having to argue. {named} finds out along with everybody else, when the names of those going are read out. {named} listens to the very last one, then comes over and asks how long you've known."
+        },
+        "call": {
+          "title": "A pause on the phone",
+          "body": "You ring before word gets round. There's a pause, then an \"all right\" that isn't quite all right. You give the reason, without hiding behind {boss}. \"Better from you than from somebody else,\" says {named}, and asks if you need a hand setting up."
+        }
+      }
     }
   },
   "newGame": {
