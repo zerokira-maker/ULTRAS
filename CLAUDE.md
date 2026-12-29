@@ -761,8 +761,8 @@ L'obiettivo immediato è un **MVP giocabile** al costo più basso possibile.
 | M8 | Economia completa, sede, meteo, politica | — | Merchandising, sede, finanze personali, meteo, misure governative | `/fase-m8` |
 | M9a | Grafica e audio: vista partita 2D, feedback dell'interfaccia | Solo se serve: contratto tra eventi del motore e livello grafico | Vista 2D, curva animata, effetti, audio generato, transizioni e feedback (sez. 16.5 e 26.2) | `/fase-m9a` |
 | M10 | Obiettivi e carriera (si fa **prima** di M9b e M9c) | Sistema degli obiettivi personali e di gruppo (sez. 8.4), mozione di sfiducia | Storie, eventi e compiti dei livelli 2–5, primi passi (piano in `HANDOFF.md`, 0.15) | `/fase-m10` |
+| M9c | Bilanciamento (si fa **prima** di M9b: David, 2026-12-29) | Analisi dei dati e decisioni di tuning | Script di simulazione su 20 stagioni, report | `/fase-m9c` |
 | M9b | Piattaforme e prestazioni | — | Browser console, controller, altri browser, PWA offline, ottimizzazioni | `/fase-m9b` |
-| M9c | Bilanciamento | Analisi dei dati e decisioni di tuning | Script di simulazione su 20 stagioni, report | `/fase-m9c` |
 
 **MVP giocabile:** M0–M6 completate. Si inizia una carriera, si sale nei ruoli, si gestisce un gruppo, si vivono partite e trasferte, tutto raccontato da testi curati.
 
@@ -798,8 +798,8 @@ Le piccole correzioni fuori fase si fanno nella sessione normale (Sonnet), rispe
 | M8 | completata |
 | M9a | completata |
 | M10 | completata |
+| M9c | in corso |
 | M9b | da iniziare |
-| M9c | da iniziare |
 
 Stati ammessi: da iniziare, in corso, completata.
 

@@ -3,7 +3,7 @@
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
 > Ultimo aggiornamento: 2026-12-29. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). La prossima è **M9b**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). È **in corso M9c** (0.16); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -13,7 +13,7 @@
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
 - **Ultimo giro completo dei controlli:** fine di M10 (2026-12-29): typecheck e lint puliti, 1.641 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), Playwright 97 su 97, salvataggi 43 su 43 (25 di prova giocati 120 giorni, 18 del formato vecchio rifiutati).
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b e M9c vengono dopo, col loro comando. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Prossimo passo:** **M9c, parte 2: David deve rispondere alle proposte in fondo a 0.16** (numeri 1–10, codice A e B); poi parti 3 e 4 senza fermarsi. la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. **M9c** è in corso (0.16), M9b viene dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
@@ -101,7 +101,7 @@
 
 ### 0.9 Da M7 in poi — cosa portarsi dietro
 
-Ordine: M7 → M8 → M9a → **M10** → M9b → M9c, una chat per fase. Le voci qui sotto vanno messe nel piano della fase e confermate da David, non fatte di iniziativa.
+Ordine: M7 → M8 → M9a → **M10** → **M9c** → M9b (David, 2026-12-29: il bilanciamento prima delle piattaforme), una chat per fase. Le voci qui sotto vanno messe nel piano della fase e confermate da David, non fatte di iniziativa.
 
 | Fase | Già fatto o lasciato in sospeso |
 |---|---|
@@ -620,6 +620,87 @@ La regola da sola non basta e i contenuti da soli nemmeno: servono tutt’e due.
 - Testi in italiano e inglese, almeno due varianti; un solo subagent alla volta scrive in `it.json` ed `en.json`. Ogni storia arriva a una fine da ogni scelta, anche se la persona lascia il gruppo o il protagonista cambia ruolo.
 - Solo proposte, da non fare: `liveEngine.ts` e formule delle partite, cambi di architettura, dipendenze, altri cambi di formato.
 - Nel dubbio la scelta più prudente, scritta qui. Dopo tre tentativi falliti: ultimo stato buono, nota, e avanti.
+
+---
+
+### 0.16 M9c — Bilanciamento (aperta il 2026-12-29, prima di M9b per scelta di David)
+
+**Piano di David:** parte 1 misure (solo strumenti, `src` non si tocca) → parte 2 proposte, **ci si ferma una volta sola** → dopo il sì, parte 3 taratura (una voce alla volta, prima su una copia con `SRC=...`, stessi semi, al massimo due giri di numeri, conferma con semi diversi, commit per ogni voce) → parte 4 chiusura (tutte le strategie su 20 stagioni prima e dopo, revisione, giro completo, salvataggi, CLAUDE.md sez. 30 punti 1, 9 e 10).
+**Solo da misurare, non cambiare:** pausa di 10 anni delle decisioni già viste, condizione fisica negli scontri, scissioni (spiegare perché quella automatica non scatta, non aumentarle), P13. **Solo proposte:** `liveEngine.ts` e formule delle partite, architettura, dipendenze, formato 19. I cambi che chiedono codice vogliono un sì a parte da quelli dei soli file `balance/`.
+
+**Stato**
+- Copia del codice di partenza: `prove.local/m9c-prima/src` (commit `089a347`).
+- **Strumenti nuovi** in `prove.local/strumenti/`:
+  - `strategie.measure.ts`: una carriera giocata con uno stile (`STYLE` = `prudente`, `aggressiva`, `sinistra`, `destra`, `apolitica`), da tifoso o da capo (`LEAD=group-leader`). Scrive i valori di ogni stagione, chi ha spostato ogni valore (`attr`: ogni sistema, comando e decisione) e cosa guarda la scissione automatica (`split`).
+  - `strategie.sh <TAG> <STAGIONI> <cartella src|-> STILE:club:seme[:capo] …`: più carriere, mai più di due insieme.
+  - `riassunto-strategie.cjs <TAG[,TAG2]> [fan|capo|all] [1-5,6-10,11-20]`: le strategie affiancate, con lo scarto fra un seme e l'altro; `*` = differenza più grande di quello scarto. `chi-sposta.cjs <TAG> <valori> [stile] [fan|capo|all] [A|B|C]`: da dove viene un valore.
+  - `simmetria.measure.ts`: il test dello specchio politico su 20 stagioni invece di una.
+  - `voci-strategie.cjs <TAG>`: le voci di M9c una per una (cassa, persone, cassa legale, tempi di carriera, obiettivi, incarichi vuoti, alleati). `perche-scissione.cjs <TAG>`: quanto spesso vale ogni condizione della scissione automatica.
+  - `lati.cjs <TAG> <A> <B>`: due stili sugli stessi semi, coppia per coppia. `confronto.cjs <TAG prima> <TAG dopo> [stagioni]`: le stesse carriere prima e dopo. `mirate.cjs`, `voto.cjs`: scontri per risposta, amicizie, quote della mozione. `applica.py <cartella src> file.json:chiave=valore …`: cambia numeri su una copia senza rovinare il formato (rifiuta `src` vera se non c’è `REAL=1`).
+- **Giro corto da 5 stagioni** (`corto`, Bolognia, seme 1, da tifoso e da capo): le strategie si comportano in modo diverso. Primo giro: il protagonista non aveva i soldi per le trasferte e negli scontri decideva quasi sempre il capo NPC; ora tutti gli stili fanno i lavoretti quando hanno meno di 200 € (`corto2`).
+- **Giro da 20 stagioni** (`venti`): 4 carriere per strategia, `bolognia:1` e `atalanda:2` da tifoso, `bolognia:11` e `atalanda:12` da capo. Si riparte con `strategie.sh venti 20 - STILE:club:seme[:capo] …` per quelle che mancano in `out/strategie-venti-*.json` (circa 3 minuti la coppia).
+
+**Parte 1: chiusa il 2026-12-29. Misure sul codice di oggi** (`venti`: 20 carriere da 20 stagioni; `mirate`: 6 da 14; `voto`: 4 da 9; `senzastriscione`: 4 da 10)
+
+| Da capo, stagioni 11–20 (2 semi per stile) | Prudente | Aggressiva | Sinistra | Destra | Apolitica |
+|---|---|---|---|---|---|
+| Rispetto del gruppo | **1,9** | 94,5 | 92,7 | 95,2 | 93,6 |
+| Reputazione | 62 | 97 | 97 | 97 | 98 |
+| Immagine | 62 | 9 | 26 | 25 | 43 |
+| Società | +14 | −90 | −58 | −57 | −12 |
+| Persone | **76** | 313 | 293 | 296 | 372 |
+| Cassa | **127 €** | 6.157 | 5.582 | 6.103 | 5.666 |
+
+- **Strategie:** nessuna domina. Chi concilia sempre da capo crolla: rispetto a 0 entro il quinto anno e mai più su (sotto 60 non risale da solo, `standing.ts`). La linea dura paga con immagine, società, attenzione, DASPO (4,1 contro 2,3 a stagione) e multe (4,6 contro 3,3; stagioni 1–20, contro gli apolitici), ma niente di questo ferma il gruppo.
+- **Reputazione:** 96–98 dal settimo anno per tutti, tranne chi concilia sempre da capo (62–70). **Rispetto del protagonista:** 100 dopo 1,5–3,7 anni da tifoso, 0,3–1,6 da capo. Viene dai compiti (15–17 a stagione) più che dalle partite: dimezzare le partite non basta (misurato).
+- **Simmetria politica:** mondo e specchio identici dopo 20 stagioni (`stateHash`, bolognia 1 e atalanda 2); dati di partenza pari; i due eventi con un lato sono uguali al segno. Sinistra contro destra: nessuna differenza più grande di quella fra i semi. Gli apolitici stanno meglio con società (+35), immagine (+13) e multe (−1,2), ma **è tutto lo striscione politico mensile**: senza, le distanze spariscono. La composizione politica delle città (CLAUDE.md 14.1) **non esiste** nel codice.
+- **Tempi di carriera** (14 carriere da tifoso): livello 3 dopo circa 2,5 anni, livello 4 dopo 3,5; capo dopo 4,6 · 8,3 · 10,2 · 10,5 · 10,8 · 11,1 · 13,9 · 14,3 anni, mai in 6 (3 da 20 stagioni, 3 da 14). Nella finestra 7–12: 5 su 14. Il voto è «improbabile» quasi ogni volta: con il vantaggio di oggi il protagonista prende di solito dal 2 al 34% dell’assemblea, perché il capo ha anzianità 100, attributi 68–98 e rispetto 77–92.
+- **Persone:** 154 → 247 (10°) → 379 (20°), senza rallentare. **Cassa con un capo NPC:** 1.965 → 3.796 (10°) → 14.842 (15°) → 26.108 € (20°) con un protagonista attivo; con uno passivo resta la misura di M10 (2.480 → 20.974).
+- **Cassa legale degli altri:** 162 → 1.906 (10°) → 4.637 € (20°). Conta solo se un gruppo si unisce a noi.
+- **Incarichi vuoti degli altri:** 7 tipi su 17 al decimo anno.
+- **Obiettivi personali:** 52% (567 su 1.091), nel traguardo. `more-friends` 43 su 211, `club-door` 25 su 54 (non è più un problema), `time-for-two` 2 su 63: chi va a tutte le partite non può riuscirci. `savings` 27 su 188, ma il protagonista simulato spende tutto in trasferte.
+- **Scontri:** 6,8 a stagione. **Gemellati (P10):** disponibili in 2,7 scontri a stagione dove ce n’è uno vicino, usati 0,7. Con loro si vince il 49% contro il 36%, ma gli arresti sono 2,6 a scontro contro 1,1: un prezzo c’è già.
+- **Multe:** circa 3 a stagione anche per chi è prudente: nascono dagli episodi casuali del settore (`matchday.json`, `panel.incidents`), non dalle scelte.
+- **Trovato in più:** gli altri gruppi della nostra curva calano da 3,5 a 1,4 in 20 stagioni (CLAUDE.md, sez. 13: da 2 a 6 gruppi).
+
+**Cause trovate nel codice** (non cambiate)
+- **Scissione automatica, perché non scatta:** chiede insieme coesione ≤40, tensione ≥35 e una fazione senza il capo ≥20%. In 15.666 mesi di gruppo la coesione non è mai scesa sotto 45 e la tensione ha passato 35 nello 0,03% dei casi: le condizioni insieme mai. La tensione fra fazioni pesa solo il 20% della coesione, quindi una lite interna da sola non può portarla a 40.
+- **Cassa con un capo NPC:** una coreografia al mese al massimo (`leaderPlan.ts`, `monthTaken`).
+- **Cassa legale degli altri gruppi:** pagano solo i costi di fermi e arresti, mai un avvocato.
+- **Incarichi vuoti degli altri gruppi:** hanno al massimo 30 schedati e i livelli 2–5 chiedono circa 23 titolari; dal livello 3 si nomina solo a giugno.
+
+**Prova d’insieme su copie** (non è la taratura: tutte le voci insieme, 8 carriere da 10 stagioni con gli stessi semi). `prove.local/m9c-prova/src` = solo numeri (`prova10`); `prove.local/m9c-prova2/src` = con le due regole in codice e `seniority` 2,5/5 (`prova10b`); passivo `m9cprova` contro `n2`.
+
+| Stagioni 6–10, media | Oggi | Solo numeri | Con le due regole |
+|---|---|---|---|
+| Reputazione | 90–94 | 80 | 79 |
+| Rispetto suo | 99,6 | 99,6 | **89** |
+| Rispetto del gruppo, chi concilia (2 semi) | 1,3 e 2,7 | — e 47 (ma ha perso il posto da capo nel 2028) | **45 e 43** |
+| Persone | 220–233 | 189 | 194 |
+| Incarichi vuoti degli altri | 6,1 | **3,7** (`seniority` 3/5) | 6,6 (2,5/5: non basta) |
+| Cassa al 10° anno, passivo, 4 club | 5.844 · 8.460 · 11.901 · 27.222 | — | 5.525 · 4.071 · 5.031 · 9.224 |
+| `more-friends` | 6% | 24% | 37% |
+
+Non riusciti nella prova: la linea dura da capo resta a 92–97 di rispetto anche con più perquisizioni e chiusure (tolte dalle proposte); `time-for-two` a 58 non cambia niente (tolto). Rischio visto: 3 carriere su 8 (4 per copia) senza il livello 4 in 10 stagioni, contro 0 su 4 oggi.
+
+**Proposte in attesa del sì di David (2026-12-29)**
+
+| # | Voce | File e chiave | Prima → dopo | Traguardo |
+|---|---|---|---|---|
+| 1 | Reputazione | `group.json` `drift.reputation.rate` | 0,05 → 0,09 | attivi 75–88 |
+| 2 | Rispetto del gruppo | `group.json` `drift.respect.rate` | 0,05 → 0,08 | capo normale 70–85 |
+| 3 | Persone | `group.json` `recruitment.baseMembersDrift`, `respectFactor`, `imageFactor` | 8 → 4; 0,06 → 0,04; 0,02 → 0,05 | circa 210 al 10°, 270 al 20° (il 20° non è misurato) |
+| 4 | Cassa, capo NPC | `economy.json` `spending.choreography.chance` | 0,35 → 0,6 | sotto 8.000 € al 10° |
+| 5 | Chi concilia | `media.json` `statements.stances.open.respect`; `club.json` `requests.granted.respect`, `talk.respect` | −1 → −0,5; −1 → −0,5; −0,5 → −0,25 | con la B: 35–55 |
+| 6 | Linea dura | `media.json` `statements.stances.hard.respect`; `club.json` `campaign.picket.respect` | 0,9 → 0,6; 1 → 0,5 | rispetto sotto 90 (non raggiunto nella prova) |
+| 7 | Diventare capo | `career.json` `motion.incumbent` | 0,12 → 0,04 | mediana fra 7 e 12 anni (**non provata**: con 0,07 nessuno dei due giri ha dato capi entro 10 stagioni) |
+| 8 | Incarichi vuoti | `members.json` `seniority.perYear`, `maxYears` | 2 → 3; 6 → 5 | al massimo 5 tipi su 17 |
+| 9 | Gruppi della curva | `curva.json` `lifecycle.births.chanceByGroups` (3° e 4° valore) | 0,06 → 0,12; 0,02 → 0,05 | almeno 2 altri gruppi al 20° (**non provata**) |
+| 10 | `more-friends` (file di contenuto) | `data/goals/personal.json` `measure.min` | 20 → 10 | 35–60% |
+| A | **Codice:** rispetto del protagonista | ritorno mensile sopra 60, come i gruppi (6%), con `standPositions` 0,6 → 0,3 e 0,3 → 0,15, `awayRespectBonus` 1 → 0,5 | — | 75–95, 100 solo a tratti |
+| B | **Codice:** gruppo caduto in basso | ritorno mensile verso 40 quando è sotto (5%) | — | nessun gruppo fermo a 0 |
+
+Proposto di lasciare com’è: politica, P10, frequenza degli scontri, `club-door`, cassa legale degli altri, multe. Rimandati perché chiedono codice e contenuti nuovi: composizione politica delle città, più di una coreografia al mese, conseguenze vere di una società ostile.
 
 ---
 
