@@ -7173,7 +7173,7 @@
     "msg-group-news-weekly": {
       "title": "News from the group",
       "body": {
-        "v1": "The internal bulletin of {group}: the season's numbers, the next appointment at the clubhouse, thanks to those who worked on the equipment.",
+        "v1": "The internal bulletin of {group} is out: the season's numbers, the next evening at the clubhouse and a couple of lines of thanks to those who worked on the material.",
         "v2": "Weekly summary from the group: who did what, what is missing, who needs a hand."
       }
     },
@@ -7300,7 +7300,7 @@
       "title": "A year in the curva",
       "body": {
         "v1": "A year has passed since you started going to the curva seriously. Some faces have changed, others have not.",
-        "v2": "Do you remember what {group} meant to you a year ago? Less than now, perhaps."
+        "v2": "A year ago {group} was a name on a banner. Now, when you read it, you think of faces."
       }
     },
     "matchday-gathering": {
@@ -14861,8 +14861,8 @@
         "v2": "Pezza taken: the blow that weighs on {club}"
       },
       "body": {
-        "v1": "Images of the {group} pezza displayed by another group circulate online. No official confirmation from the group; that silence says more than a statement.",
-        "v2": "For a historic group it is the deepest wound. The {group} pezza, taken in recent days, is now somebody else's trophy. In the stand a response is awaited; the rest of {club}'s support watches."
+        "v1": "Photos of the {group} pezza in another group's hands are going round online. No confirmation from those concerned: a silence that says more than a statement.",
+        "v2": "For a historic group there is no deeper wound. The {group} pezza, taken in recent days, is now somebody else's trophy. In the curva they are waiting for an answer; the rest of {club}'s support looks on."
       }
     },
     "pezza-exhibit": {
@@ -14918,7 +14918,7 @@
     "clash": {
       "decisiveWin": {
         "title": {
-          "v1": "Clashes with {opponent}: the {group} side comes out on top",
+          "v1": "Clashes with {opponent}: {group} come out on top",
           "v2": "{group} prevail over {opponent} {place}"
         },
         "body": {
@@ -14929,7 +14929,7 @@
       "win": {
         "title": {
           "v1": "Contact {place} between {opponent} and {group} fans",
-          "v2": "Contact {place}: {group} hold"
+          "v2": "Contact {place}: {group} stand their ground"
         },
         "body": {
           "v1": "Contact was recorded between groups of fans. According to La Voce dello Stadio the home group held its ground. Injured: {injured}, stopped: {arrested}.",
@@ -14948,7 +14948,7 @@
       },
       "defeat": {
         "title": {
-          "v1": "A bad evening for {group}",
+          "v1": "A black day for {group}",
           "v2": "{group} in trouble {place}"
         },
         "body": {
@@ -15087,31 +15087,31 @@
     },
     "group-banner": {
       "title": {
-        "v1": "{group} banner: the message to the club",
-        "v2": "New banner in the curva, {group} take a stand"
+        "v1": "{group}'s banner: a message to the club",
+        "v2": "New banner in the curva: {group} take a stand"
       },
       "body": {
-        "v1": "During the game {group} displayed a banner aimed at the {club} management. The wording, restrained, asked for clarity on the transfer market.",
-        "v2": "A short message with no heated tone: {group} used a banner to put their requests to the club. The management made no comment."
+        "v1": "During the match {group} held up a banner aimed at the {club} management. Few words, no insults: they want some clarity on the transfer market.",
+        "v2": "A short message, no raised voices: {group} put on a banner what they are asking of the club. The management made no comment."
       }
     },
     "group-charity": {
       "title": {
-        "v1": "{group} charity collection",
-        "v2": "{group} step up for a social cause"
+        "v1": "{group} raise money for the children's ward",
+        "v2": "From the terraces to the hospital: {group}'s collection"
       },
       "body": {
-        "v1": "{group} organised a fundraiser for a local children's ward. Hundreds of euros were raised within a few days.",
-        "v2": "A stall in the street, a collection among the terraces and a cheque handed over at the hospital. That is how {group} express their solidarity."
+        "v1": "{group} raised a few hundred euros for the city's children's ward. It took a few days and word of mouth.",
+        "v2": "A stall in the street, a collection on the terraces, a cheque handed over at the hospital. {group} usually make the papers for other reasons."
       }
     },
     "group-choreo": {
       "title": {
-        "v1": "Choreography in the curva: applause for {group}",
+        "v1": "Choreography in the curva, applause for {group}",
         "v2": "A striking sight from the {club} curva"
       },
       "body": {
-        "v1": "Placards and flags coloured the sector before kick-off. {group} say they worked on it for weeks.",
+        "v1": "Cards and flags coloured the sector before kick-off. {group} had worked on it for weeks.",
         "v2": "A polished display, met with long applause. The visitors also acknowledged the effort, according to L'Eco del Gradone."
       }
     },

@@ -82,8 +82,10 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
         issues.push(`${where}: undeclared actor ${name}`);
     };
     walkConditions(conditions, (c) => {
-      if (c.type === 'role')
-        for (const r of c.roles) if (!roleIds.has(r)) issues.push(`${where}: unknown role ${r}`);
+      if (c.type === 'role' || (c.type === 'tenure' && c.roles))
+        for (const r of c.roles ?? []) if (!roleIds.has(r)) issues.push(`${where}: unknown role ${r}`);
+      if (c.type === 'tenure' && !c.roles && c.level === undefined) issues.push(`${where}: tenure without a level or a role`);
+      if (c.type === 'past' && (c.minYears ?? 0) > (c.maxYears ?? Infinity)) issues.push(`${where}: past ${c.fact} with minYears over maxYears`);
       if (c.type === 'event' && !eventIds.has(c.id)) issues.push(`${where}: unknown event ${c.id}`);
       if (c.type === 'occupation')
         for (const k of c.kinds) if (!occupations.has(k)) issues.push(`${where}: unknown occupation ${k}`);

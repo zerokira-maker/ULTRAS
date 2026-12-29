@@ -80,7 +80,7 @@ export function MotionPanel() {
       {asking && (
         <ConfirmDialog
           title={t('motionUi.confirmTitle', { boss: v.leader.name })}
-          body={t('motionUi.confirmBody')}
+          body={t('motionUi.confirmBody', { boss: v.leader.name })}
           onCancel={() => setAsking(false)}
           onConfirm={() => {
             setAsking(false);

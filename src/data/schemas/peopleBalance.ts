@@ -62,6 +62,8 @@ export const careerBalanceSchema = z.object({
     defaultIdeology: ideologySchema,
     personalLife: z.object({ partnerSatisfaction: percentSchema, familyPressure: percentSchema }),
   }),
+  /** Points of physical condition that come back every day, up to 100 (not during an injury). */
+  conditionPerDay: z.number().min(0),
   /** Availability for a match slot = occupation.availability[slot] - familyPressure * factor. */
   familyPressureAvailabilityFactor: z.number().min(0),
   /**
@@ -445,6 +447,9 @@ export const eventsBalanceSchema = z.object({
     maxTimes: z.number().int().min(0),
     recentDays: z.number().int().min(0),
     recentFactor: z.number().positive().max(1),
+    /** A decision drawn again within staleDays comes out only with this chance: otherwise nothing happens. */
+    staleDays: z.number().int().min(0),
+    staleChance: z.number().min(0).max(1),
   }),
   /**
    * Quiet start: during the first N days of a career (days since career.startedOn)

@@ -7173,7 +7173,7 @@
     "msg-group-news-weekly": {
       "title": "Notizie dal gruppo",
       "body": {
-        "v1": "Il bollettino interno del {group}: i numeri della stagione, il prossimo appuntamento in sede, un ringraziamento a chi ha lavorato sui materiali.",
+        "v1": "È uscito il bollettino interno di {group}: i numeri della stagione, il prossimo appuntamento in sede e due righe di ringraziamento per chi ha lavorato ai materiali.",
         "v2": "Riepilogo settimanale del gruppo: chi ha fatto cosa, cosa manca, chi cerca una mano."
       }
     },
@@ -7300,7 +7300,7 @@
       "title": "Un anno in curva",
       "body": {
         "v1": "È passato un anno da quando hai iniziato ad andare in curva sul serio. Alcuni volti sono cambiati, altri no.",
-        "v2": "Ricordi cos'era il {group} per te un anno fa? Meno di adesso, forse."
+        "v2": "Un anno fa {group} era un nome su uno striscione. Adesso, quando lo leggi, pensi a delle facce."
       }
     },
     "matchday-gathering": {
@@ -14861,8 +14861,8 @@
         "v2": "Pezza sottratta: il colpo che pesa {club, sul}"
       },
       "body": {
-        "v1": "Circolano online le immagini della pezza del {group} esposta da un altro gruppo. Nessuna conferma ufficiale dal gruppo; quel silenzio dice più di un comunicato.",
-        "v2": "Per un gruppo storico è la ferita più profonda. La pezza del {group}, tolta nei giorni scorsi, ora è trofeo altrui. In curva si attende una risposta; il resto del tifo {club, del} osserva."
+        "v1": "Girano in rete le foto della pezza di {group} nelle mani di un altro gruppo. Dai diretti interessati nessuna conferma: un silenzio che dice più di un comunicato.",
+        "v2": "Per un gruppo storico non c'è ferita più profonda. La pezza di {group}, presa nei giorni scorsi, adesso è il trofeo di qualcun altro. In curva si aspetta una risposta; il resto del tifo {club, del} sta a guardare."
       }
     },
     "pezza-exhibit": {
@@ -14918,7 +14918,7 @@
     "clash": {
       "decisiveWin": {
         "title": {
-          "v1": "Scontri con {opponent}: la parte del {group} ha la meglio",
+          "v1": "Scontri con {opponent}: {group} ha la meglio",
           "v2": "{group} prevale {opponent, sul} {place}"
         },
         "body": {
@@ -14929,7 +14929,7 @@
       "win": {
         "title": {
           "v1": "Contatti {place} tra tifosi {opponent, del} e {group}",
-          "v2": "Contatto {place}: tiene il {group}"
+          "v2": "Contatto {place}: {group} non arretra"
         },
         "body": {
           "v1": "Si è registrato contatto tra gruppi di tifosi. Secondo La Voce dello Stadio il gruppo di casa ha tenuto il terreno. Feriti: {injured}, fermati: {arrested}.",
@@ -14948,7 +14948,7 @@
       },
       "defeat": {
         "title": {
-          "v1": "Brutta serata per il {group}",
+          "v1": "Giornata nera per {group}",
           "v2": "{group} in difficoltà {place}"
         },
         "body": {
@@ -14958,7 +14958,7 @@
       },
       "flight": {
         "title": {
-          "v1": "Il {group} si disperde {place}",
+          "v1": "Fuga {place}: {group} si disperde",
           "v2": "{group} lascia la zona {place}"
         },
         "body": {
@@ -15087,31 +15087,31 @@
     },
     "group-banner": {
       "title": {
-        "v1": "Striscione del {group}: il messaggio alla società",
-        "v2": "Nuovo striscione in curva, il {group} prende posizione"
+        "v1": "Lo striscione di {group}: un messaggio alla società",
+        "v2": "Nuovo striscione in curva: {group} prende posizione"
       },
       "body": {
-        "v1": "Durante la partita il {group} ha esposto uno striscione rivolto alla dirigenza {club, del}. Il testo, sobrio, chiedeva chiarezza sul mercato.",
-        "v2": "Un messaggio breve e senza toni accesi: il {group} ha affidato a uno striscione le proprie richieste alla società. La dirigenza non ha commentato."
+        "v1": "Durante la partita {group} ha esposto uno striscione rivolto alla dirigenza {club, del}. Poche parole, nessun insulto: la richiesta è di fare chiarezza sul mercato.",
+        "v2": "Un messaggio breve, senza alzare i toni: {group} ha messo su uno striscione quello che chiede alla società. La dirigenza non ha commentato."
       }
     },
     "group-charity": {
       "title": {
-        "v1": "Raccolta di beneficenza del {group}",
-        "v2": "Il {group} in campo per una causa sociale"
+        "v1": "{group} raccoglie fondi per la pediatria",
+        "v2": "Dai gradoni all'ospedale: la colletta di {group}"
       },
       "body": {
-        "v1": "Il {group} ha organizzato una raccolta fondi per un reparto pediatrico locale. In pochi giorni sono stati raccolti centinaia di euro.",
-        "v2": "Un banchetto in strada, una colletta tra i gradoni e un assegno consegnato in ospedale. Il {group} racconta così la propria solidarietà."
+        "v1": "{group} ha raccolto alcune centinaia di euro per il reparto pediatrico della città. Sono bastati pochi giorni e un passaparola.",
+        "v2": "Un banchetto in strada, una colletta sui gradoni, un assegno consegnato in ospedale. Di {group}, di solito, si scrive per altri motivi."
       }
     },
     "group-choreo": {
       "title": {
-        "v1": "Coreografia in curva: applausi per il {group}",
+        "v1": "Coreografia in curva, applausi per {group}",
         "v2": "Colpo d'occhio dalla curva {club, del}"
       },
       "body": {
-        "v1": "Cartoncini e bandiere hanno colorato il settore prima del fischio. Il {group} dice di aver lavorato per settimane.",
+        "v1": "Cartoncini e bandiere hanno colorato il settore prima del fischio d'inizio. {group} ci ha lavorato per settimane.",
         "v2": "Una scenografia curata, accolta da un lungo applauso. Anche gli ospiti hanno riconosciuto l'impegno, secondo L'Eco del Gradone."
       }
     },

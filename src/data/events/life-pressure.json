@@ -492,18 +492,22 @@
       "conditions": [
         {
           "type": "matchday",
-          "value": true
+          "value": false
+        },
+        {
+          "type": "weekday",
+          "days": [1, 2, 3, 4, 5]
         },
         {
           "type": "recentResult",
           "results": ["loss", "draw"],
-          "withinDays": 1
+          "withinDays": 2
         },
         {
           "type": "not",
           "condition": {
             "type": "occupation",
-            "kinds": ["unemployed"]
+            "kinds": ["unemployed", "student"]
           }
         }
       ],

@@ -12,6 +12,7 @@
     "defaultIdeology": { "axis": "apolitical", "intensity": 10 },
     "personalLife": { "partnerSatisfaction": 60, "familyPressure": 20 }
   },
+  "conditionPerDay": 0.33,
   "familyPressureAvailabilityFactor": 0.25,
   "partner": {
     "minAge": 18,

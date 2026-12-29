@@ -1,4 +1,4 @@
-/** Stories in several decisions with the same people, and the single events of levels 2-5 (M10, blocks C and D). */
+/** Stories in several decisions with the same people, and the single events of levels 2-5 (M10, blocks C, D and E). */
 import { describe, expect, it } from 'vitest';
 import { addDays } from '@/core/date';
 import type { World } from '@/core/world';
@@ -14,10 +14,11 @@ import { memberLevel } from '@/sim/career/roles';
 import { as, ourMatches, setup, US } from './clubHelpers';
 import { checkTexts } from './goalsHelpers';
 import { realData, type TestContext } from './helpers';
+import { withReasons } from './pastHelpers';
 
 const data = realData();
 const STORIES = data.events.filter((e) => e.id.startsWith('st-'));
-const SINGLES = data.events.filter((e) => /^(ld|bd|dp)-/.test(e.id));
+const SINGLES = data.events.filter((e) => /^(ld|bd|dp|yr|pa|bg|ou)-/.test(e.id));
 const storyOf = (id: string): string => id.split('-').slice(0, 2).join('-');
 const chainsOf = (effects: readonly Effect[]): Extract<Effect, { type: 'chain' }>[] => {
   const out: Extract<Effect, { type: 'chain' }>[] = [];
@@ -70,6 +71,7 @@ function scene(roleId: string, seed = 1): TestContext {
 
 /** Fires it as it comes in the game: the first step by itself, the others with the people of the story. */
 function fire(ctx: TestContext, def: EventDef): string {
+  withReasons(ctx, def);
   const scope = prepareEvent(ctx, def);
   expect(scope, `${def.id} can come out`).not.toBeNull();
   fireEvent(ctx, def, scope!);
@@ -87,7 +89,7 @@ function untilDue(ctx: TestContext): void {
 }
 
 describe('stories', () => {
-  it('ten of them: every road goes forward, to a step without a next one', () => {
+  it('every road goes forward, to a step without a next one', () => {
     const heads = STORIES.filter((e) => e.phase !== 'chain');
     expect(new Set(STORIES.map((e) => storyOf(e.id))).size).toBe(heads.length);
     const reached = new Set<string>();

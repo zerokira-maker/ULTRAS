@@ -1,7 +1,7 @@
 /**
  * Career system (sez. 9). Runs after football/members/group/curva/ideology/economy
  * and before events (systemOrder.ts).
- *   onDayStart   vote of no confidence he has called; random task assignment
+ *   onDayStart   vote of no confidence he has called; random task assignment; physical condition
  *   onDayEnd     followed-club match (attendance, lastMatch), due tasks
  *   onWeekEnd    role applications (votes for levels 3-5), weekly duty practice, partner
  *   onMonthEnd   salary and living costs, job standing, availability; partner; misconduct decay,
@@ -12,7 +12,7 @@ import type { SimContext, SimSystem } from '@/core/system';
 import { ATTRIBUTE_KEYS, type AttributeKey } from '@/data/schemas/people';
 import { ROLE } from '@/data/schemas/content';
 import { practice } from '@/sim/members/growth';
-import { getProtagonist } from '@/sim/members/people';
+import { getProtagonist, isInjured } from '@/sim/members/people';
 import { processFollowedMatch } from './attendance';
 import { processMonthlyJob } from './job';
 import { advanceMotion } from './motion';
@@ -32,6 +32,13 @@ function dutyPractice(ctx: SimContext): void {
   for (const key of roleDef(ctx.data, role).keyAttributes) {
     if ((ATTRIBUTE_KEYS as readonly string[]).includes(key)) practice(ctx.data, p, key as AttributeKey, xp);
   }
+}
+
+/** What tiring days have taken comes back by itself, a little a day. Not while he is hurt. */
+function recoverCondition(ctx: SimContext): void {
+  const p = getProtagonist(ctx.world);
+  if (p.status.condition >= 100 || isInjured(p, ctx.world.date)) return;
+  p.status.condition = Math.min(100, Math.round((p.status.condition + ctx.data.balance.career.conditionPerDay) * 100) / 100);
 }
 
 function seasonRollover(ctx: SimContext): void {
@@ -60,6 +67,7 @@ export const careerSystem: SimSystem = {
     advanceMotion(ctx);
     cancelTasksOfLeader(ctx);
     maybeAssignTask(ctx);
+    recoverCondition(ctx);
   },
   onDayEnd(ctx) {
     processFollowedMatch(ctx);

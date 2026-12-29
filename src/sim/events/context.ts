@@ -71,6 +71,10 @@ export function statValue(world: World, data: GameData, key: ConditionStatKey): 
       return affiliatedGroup(world)?.legalFund ?? 0;
     case 'groupCohesion':
       return affiliatedGroup(world)?.stats.cohesion ?? 0;
+    case 'groupPeople': {
+      const group = affiliatedGroup(world);
+      return group ? group.memberIds.length + group.baseMembers : 0;
+    }
     case 'tasksCompleted':
       return p.career.taskStats.completed;
     case 'tasksFailed':
@@ -249,6 +253,8 @@ export interface ParamOptions {
   strangers?: ScopeStrangers;
   /** Place offered to our group, bound to {newPlace}, {newRent} and {newCost}. */
   place?: EffectScope['place'];
+  /** Who or what a condition `past` is about: {former}, {pastClub}. */
+  past?: TextParams;
   /** Params the texts actually use: lets expensive ones ({opponent}, {friend}) be skipped. Omit = all. */
   needs?: readonly string[];
 }
@@ -259,7 +265,7 @@ export interface ParamOptions {
  * {thirdGroup} (condition curvaGroup), {rent} {owed} {newPlace} {newRent} {newCost} (condition hq),
  * {missing} {missingCost} (condition equipment), {scarfCost} {hoodieCost} {tshirtCost} {pieces} {oldPieces} (condition merch),
  * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {measure} (condition measure), {president} {coach} {slo} of the followed club, {partner} (first name) while he
- * has one, {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
+ * has one, {former} {former_g} {pastClub} (condition past), {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
  * the texts' needs with missingParams() before showing anything.
@@ -269,7 +275,7 @@ export function buildParams(
   actors: Record<string, string>,
   opts: ParamOptions = {},
 ): TextParams {
-  const { subject, opponent = 'auto', clubs, groups, strangers, place, needs } = opts;
+  const { subject, opponent = 'auto', clubs, groups, strangers, place, past, needs } = opts;
   const { world, data } = ctx;
   const p = getProtagonist(world);
   const club = clubDef(data, world.followedClubId);
@@ -311,6 +317,7 @@ export function buildParams(
   const { person } = p.personalLife;
   if (person) Object.assign(params, personParams('partner', person.firstName, person.gender));
   Object.assign(params, measureParams(world));
+  if (past) Object.assign(params, past);
   if (strangers) Object.assign(params, { woman: strangers.woman.firstName, man: strangers.man.firstName });
   for (const [name, id] of Object.entries(actors)) {
     const m = world.members[id];
@@ -334,10 +341,11 @@ export function peopleNamed(
   addLeader(affiliatedGroup(world), params.leader);
   addLeader(world.groups[groups?.other ?? ''], params.otherLeader);
   ids.delete(world.protagonistId);
+  const left = world.formerMembers?.findLast((f) => f.name === params.former);
   return [...ids].flatMap((id) => {
     const m = world.members[id];
     return m ? [{ id, name: fullName(m) }] : [];
-  });
+  }).concat(left ? [{ id: left.memberId, name: left.name }] : []);
 }
 
 /** Names in `needs` that `params` does not provide (empty = every text can be rendered). */

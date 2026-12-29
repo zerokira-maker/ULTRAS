@@ -27,6 +27,7 @@ import { politicsCondition } from '@/sim/politics/events';
 import { pickCurvaGroups } from '@/sim/curva/picks';
 import { followedGroups } from '@/sim/curva/queries';
 import { weatherCondition } from '@/sim/weather/condition';
+import { pastEpisode, yearsHeld } from './past';
 import { affiliatedGroup, nextMatch, resolveOpponent, statValue, todaysMatch } from './context';
 import type { EffectScope } from './types';
 
@@ -119,9 +120,13 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     case 'event': {
       const h = world.events.history[c.id];
       const fired =
-        h !== undefined && (c.withinDays === undefined || diffDays(h.lastFired, world.date) <= c.withinDays);
+        h !== undefined && inRange(diffDays(h.lastFired, world.date), c.minDays, c.withinDays);
       return fired === c.fired;
     }
+    case 'past':
+      return pastEpisode(world, data, c) !== null;
+    case 'tenure':
+      return yearsHeld(world, data, c) >= c.minYears;
     case 'seasonTicket':
       return (p.career.seasonTicketSeason === world.season) === c.value;
     case 'injured':

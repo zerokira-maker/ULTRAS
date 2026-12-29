@@ -91,6 +91,8 @@ export const DERIVED_STAT_KEYS = [
   'attendanceCareer',
   'groupRespect',
   'groupCohesion',
+  /** Members of his group, those without a card of their own included. */
+  'groupPeople',
   'legalFund',
   'tasksCompleted',
   'tasksFailed',

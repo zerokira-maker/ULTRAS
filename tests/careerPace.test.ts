@@ -95,7 +95,7 @@ describe('the draw prefers the events seen less', () => {
       { id: 'fresh', repeatable: true, cooldownDays: 0, choices: [] },
     ]);
     data.balance.events.pace.morningChance = 1;
-    data.balance.events.novelty = { perTime, maxTimes, recentDays: 300, recentFactor };
+    data.balance.events.novelty = { perTime, maxTimes, recentDays: 300, recentFactor, staleDays: 0, staleChance: 1 };
     return data;
   };
   /** How often `known`, already seen 9 times, comes out against `fresh` in 400 mornings. */

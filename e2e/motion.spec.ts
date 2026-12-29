@@ -22,7 +22,7 @@ test('from the board he asks for a vote of no confidence, and it is held a week 
   await moveTo(page, ask);
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('La richiesta non si ritira');
+  await expect(dialog).toContainText(/La richiesta non si ritira\. \S+ .*lo saprà subito/);
   await dialog.getByRole('button', { name: 'Annulla' }).click();
   await expect(ask).toHaveCount(1);
   await ask.click();

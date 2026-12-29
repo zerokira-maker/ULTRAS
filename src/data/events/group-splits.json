@@ -9,7 +9,8 @@
       "conditions": [
         {
           "type": "level",
-          "min": 1
+          "min": 1,
+          "max": 4
         },
         {
           "type": "activityToday",
@@ -18,12 +19,13 @@
         {
           "type": "stat",
           "key": "groupCohesion",
-          "max": 60
+          "max": 66
         }
       ],
       "actors": {
         "mate": {
-          "pick": "contact"
+          "pick": "contact",
+          "maxLevel": 4
         }
       },
       "subject": "mate",

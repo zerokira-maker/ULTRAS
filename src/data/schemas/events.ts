@@ -87,6 +87,21 @@ export type CurvaGroupPick = (typeof CURVA_GROUP_PICKS)[number];
 export const HQ_OFFERS = ['bigger', 'cheaper'] as const;
 export type HqOffer = (typeof HQ_OFFERS)[number];
 
+/**
+ * What has happened in this career (condition past, sim/events/past.ts): a vote of no confidence won or lost, the club
+ * promoted or relegated, our pezza gone, one taken, a twinning made or broken (texts: {pastClub}), a DASPO, somebody who
+ * was expelled, retired or quit our group (texts: {former}), a goal of the group reached or missed.
+ */
+export const PAST_FACTS = [
+  'motionWon', 'motionLost', 'promoted', 'relegated', 'pezzaGone', 'pezzaTaken', 'tieMade', 'tieBroken',
+  'daspo', 'expelled', 'retired', 'quit', 'groupGoalReached', 'groupGoalMissed',
+] as const;
+export type PastFact = (typeof PAST_FACTS)[number];
+/** The word a fact gives to the texts. */
+export const PAST_WORDS: Partial<Record<PastFact, 'former' | 'pastClub'>> = {
+  pezzaTaken: 'pastClub', tieMade: 'pastClub', tieBroken: 'pastClub', expelled: 'former', retired: 'former', quit: 'former',
+};
+
 /** Which open trials a condition is about, every field given must hold. maxDays: days left to the next date. */
 export interface TrialFilter {
   stage?: 'investigation' | 'hearing' | undefined;
@@ -141,8 +156,15 @@ export type Condition =
    * minDays: at least that long in the present situation (always true for who has been single since the start).
    */
   | { type: 'partner'; value: boolean; married?: boolean; minDays?: number }
-  /** fired: the event has (true) / has not (false) fired, optionally within N days. */
-  | { type: 'event'; id: string; fired: boolean; withinDays?: number }
+  /** fired: the event has (true) / has not (false) fired, optionally within N days; minDays (M10): the last time was at least N days ago. */
+  | { type: 'event'; id: string; fired: boolean; withinDays?: number; minDays?: number }
+  /**
+   * M10: something of this career is minYears to maxYears old. The texts name who or what the last one was about
+   * (PAST_FACTS), to the end of a story.
+   */
+  | { type: 'past'; fact: PastFact; minYears?: number; maxYears?: number }
+  /** M10: years spent so far with a role of `level` or more, or with one of `roles`, all the spells together. Not whether he holds it today. */
+  | { type: 'tenure'; level?: number; roles?: string[]; minYears: number }
   | { type: 'seasonTicket'; value: boolean }
   | { type: 'injured'; value: boolean }
   /**
@@ -363,6 +385,19 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       id: idSchema,
       fired: z.boolean(),
       withinDays: z.number().int().min(0).optional(),
+      minDays: z.number().int().min(1).optional(),
+    }),
+    z.object({
+      type: z.literal('past'),
+      fact: z.enum(PAST_FACTS),
+      minYears: z.number().min(0).optional(),
+      maxYears: z.number().min(0).optional(),
+    }),
+    z.object({
+      type: z.literal('tenure'),
+      level: z.number().int().min(1).max(5).optional(),
+      roles: z.array(idSchema).min(1).optional(),
+      minYears: z.number().positive(),
     }),
     z.object({ type: z.literal('seasonTicket'), value: z.boolean() }),
     z.object({ type: z.literal('injured'), value: z.boolean() }),

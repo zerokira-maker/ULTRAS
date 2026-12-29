@@ -42,7 +42,6 @@ const ELSEWHERE: Record<string, string> = {
   'lw-daspo-outside': 'for who is kept out',
   'partner-daspo': 'for who is kept out',
   'club-outside-gates': 'the sector is closed: he is outside with the group',
-  'colleague-rival-fan': 'at work',
   'online-taunt': 'on the phone',
   'matchday-club-call': 'on the phone',
   'matchday-questura-talk': 'at the questura',

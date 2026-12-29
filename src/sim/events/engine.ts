@@ -7,7 +7,8 @@
  * A pass fires every eligible `forced` event (max pace.maxForcedPerPass), then at most
  * one random event: chance = pace.<phase>Chance (+ matchdayBonus), weighted draw
  * among eligible events (weight x weightMods, less for what has been seen often: novelty),
- * capped by pace.maxRandomPerDay.
+ * capped by pace.maxRandomPerDay. A decision seen in the last novelty.staleDays comes out only
+ * with chance novelty.staleChance: otherwise nothing happens (better than the same thing again).
  * Eligible = not exhausted (repeatable / cooldownDays) + actors bound + conditions hold
  * + every param its texts use is resolvable now (no raw {param} is ever shown).
  * Quiet start: in the first balance noEventsDays days of a career the passes skip
@@ -23,7 +24,7 @@ import { walkConditions, walkEffects, eventTextKeys } from '@/data/contentRefs';
 import { paramsOfKeys } from '@/data/textCatalog';
 import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
-import { newId, type World } from '@/core/world';
+import { newId, type TextParams, type World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Condition, CurvaGroupPick, Effect, EventChoice, EventDef, EventPhase, HqOffer } from '@/data/schemas/events';
 import { matchCost, shutOutOf } from '@/sim/career/attendance';
@@ -41,6 +42,7 @@ import { findMatch } from '@/sim/football/state';
 import { affiliatedGroup, bindActors, buildParams, matchOfEffect, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
 import { applyEffects } from './effects';
+import { PAST_PARAMS, pastEpisode, type PastCondition } from './past';
 import type { EffectScope, PendingDecision, ScopeClubs } from './types';
 
 type ClubName = keyof ScopeClubs;
@@ -67,6 +69,8 @@ interface EventMeta {
   aware: boolean;
   /** Matches it offers him to go to (effect attendMatch): not when he could not get in. */
   offers: Extract<Effect, { type: 'attendMatch' }>[];
+  /** What of the past its texts name (the first one with a name). */
+  past: PastCondition[];
   /** It is about a trip that has been forbidden. */
   tripBan: boolean;
 }
@@ -105,9 +109,11 @@ function index(data: GameData): EventIndex {
       const conditionClubs = new Set<ClubName>();
       const curvaPicks: CurvaGroupPick[] = [];
       const offers: EventMeta['offers'] = [];
+      const past: PastCondition[] = [];
       let hqOffer: HqOffer | null = null;
       walkConditions(e.conditions, (c) => {
         if (c.type === 'recentResult') postMatch = true;
+        if (c.type === 'past') past.push(c);
         if (c.type === 'curvaGroup') curvaPicks.push(c.pick);
         if (c.type === 'hq') hqOffer ??= c.offer ?? null;
         if (c.type === 'rivalry') conditionClubs.add(c.with === 'friend' ? 'friend' : 'opponent');
@@ -126,6 +132,7 @@ function index(data: GameData): EventIndex {
         curvaPicks,
         hqOffer,
         ...happensInStand(e.conditions),
+        past,
         tripBan: e.conditions.some((c) => c.type === 'guests' && !c.value),
         offers,
       });
@@ -204,6 +211,9 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
   const needs = meta?.needs ?? [];
   const strangers = inherited?.strangers ?? (needs.includes('woman') || needs.includes('man') ? meetTwo(ctx.world, ctx.data) : null);
   if (strangers) scope.strangers = structuredClone(strangers);
+  // The first condition that has a name for a word keeps it.
+  const past: TextParams = {};
+  for (const c of meta?.past ?? []) Object.assign(past, { ...pastEpisode(ctx.world, ctx.data, c)?.params, ...past });
   scope.params = buildParams(ctx, actors, {
     subject: def.subject,
     opponent,
@@ -211,9 +221,14 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
     ...(groups && { groups }),
     ...(strangers && { strangers }),
     ...(place !== undefined && { place }),
+    past,
     needs: needs.filter((n) => !kept.some((name) => name === n)),
   });
   for (const name of kept) scope.params[name] = inherited!.params[name]!;
+  for (const name of PAST_PARAMS) {
+    const value = inherited?.params[name];
+    if (value !== undefined && !(name in actors)) scope.params[name] = value;
+  }
   if (needs.includes('fare')) {
     const fare = fareOf(ctx, meta?.offers[0]);
     if (fare > 0) scope.params.fare = fare;
@@ -234,6 +249,12 @@ function effectiveWeight(ctx: SimContext, def: EventDef, scope: EffectScope): nu
   if (past && diffDays(past.lastFired, ctx.world.date) < recentDays) w *= recentFactor;
   for (const mod of def.weightMods) if (conditionsHold(ctx, mod.when, scope)) w *= mod.factor;
   return w;
+}
+
+/** A decision he has taken not so long ago. */
+function isStale(ctx: SimContext, def: EventDef): boolean {
+  const past = def.choices.length > 0 ? ctx.world.events.history[def.id] : undefined;
+  return past !== undefined && diffDays(past.lastFired, ctx.world.date) < ctx.data.balance.events.novelty.staleDays;
 }
 
 /** The match an event offers him is one he is shut out of (DASPO, injury, away ban): there is nothing to choose. */
@@ -355,8 +376,10 @@ export function runEventPass(ctx: SimContext, phase: 'morning' | 'evening'): voi
   }
   if (candidates.length === 0) return;
   const pick = ctx.rng.weighted(candidates, (c) => c.weight);
-  fireEvent(ctx, pick.def, pick.scope);
+  // Drawn but already known: that was the draw of the day, whether it comes out or not.
   today.count += 1;
+  if (isStale(ctx, pick.def) && !ctx.rng.chance(data.balance.events.novelty.staleChance)) return;
+  fireEvent(ctx, pick.def, pick.scope);
 }
 
 /** Runs scheduled effects due today or earlier (oldest first). */

@@ -45,11 +45,16 @@ export function registerFormatters(instance: typeof i18next): void {
   }
 }
 
-/** "il gruppo {group}" with a group called «Gruppo Caruggi»: the word is said once. */
+/** "il gruppo {group}" with a group called «Gruppo Caruggi»; in English "the {group} banner", "a {group} card" with «The Bozyz»: the word is said once. */
 const groupNames: PostProcessorModule = {
   type: 'postProcessor',
   name: 'groupNames',
-  process: (value: string) => (typeof value === 'string' ? value.replace(/\bgruppo (?=Gruppo )/gi, '') : value),
+  process: (value: string, _key, options: { lng?: string }, translator: { language?: string }) => {
+    if (typeof value !== 'string') return value;
+    const once = value.replace(/\bgruppo (?=Gruppo )/gi, '');
+    // Only in English: the Italian "a" is a preposition ("in mano a The Bozyz").
+    return (options.lng ?? translator.language) === 'en' ? once.replace(/\bthe (?=The )/gi, '').replace(/\b(an?) The /gi, '$1 ') : once;
+  },
 };
 
 export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<typeof i18next> {

@@ -273,12 +273,17 @@
         {
           "type": "stat",
           "key": "groupCohesion",
-          "max": 55
+          "max": 68
+        },
+        {
+          "type": "motion",
+          "value": false
         }
       ],
       "actors": {
         "promoter": {
-          "pick": "boardMember"
+          "pick": "boardMember",
+          "maxLevel": 4
         }
       },
       "subject": "promoter",
