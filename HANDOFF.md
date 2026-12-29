@@ -595,9 +595,18 @@ David: scelte dei blocchi A–D **tutte confermate**; la condizione fisica deve 
 La regola da sola non basta e i contenuti da soli nemmeno: servono tutt’e due. **Traguardo: già viste al massimo 55%.** Il piano di M10 diceva che il numero di decisioni a stagione non cambia: con questa regola scende, ed è voluto.
 
 **Blocco E: stato** (2026-12-29)
-- **E1:** codice scritto, rivisto e corretto; mancano controlli e commit.
-- **Tabella delle 120:** `prove.local/bozza-e/tabella.md`. Nessuna può uscire prima della quinta stagione. Regole in `e2.cjs`…`e5.cjs`, trame in `trama-e2.md`…, istruzioni di scrittura in `istruzioni.md`. `genera.cjs <pacchetto>` scrive il file degli eventi in `src/data/events/`, `controlla-testi.cjs <pacchetto>` controlla `testi-<pacchetto>-it.json` e `-en.json`, `aggancia-e.cjs .` mette negli eventi del blocco C i `flag` che servono a E3.
-- **E2:** testi scritti (0 problemi), da rivedere e unire. **E3:** testi in scrittura. **E4, E5:** solo regole e trame.
+- **E1: chiuso** (sotto, «E1: com'è fatto»).
+- **Tabella delle 120:** `prove.local/bozza-e/tabella.md`. Nessuna può uscire prima della quinta stagione; ne aprono 28 nella quinta, poi 20, 25, 21, 16 e 10 (la decima). Regole in `e2.cjs`…`e5.cjs` (parti comuni in `base.cjs`), trame in `trama-e2.md`…, istruzioni di scrittura in `istruzioni.md`.
+- **Come si porta un pacchetto nel gioco:** `bash prove.local/bozza-e/in-src.sh e3 .` (controlla i testi, scrive il file degli eventi in `src/data/events/`, unisce i testi; per E3 mette anche negli eventi del blocco C i `flag` `deed.*`). Correzioni dopo una revisione: `correggi.cjs`, esempi in `_corr-e2.cjs` e `_corr-e3.cjs`.
+- **E2:** scritto, rivisto e corretto; da portare in `src`. **E3:** scritto, rivisto e corretto; dopo E2. **E4, E5:** testi in scrittura.
+
+**E1: com'è fatto**
+- **Meglio niente che un ripetuto:** `isStale` in `sim/events/engine.ts`; numeri `novelty.staleDays` 1.095 e `staleChance` 0,35 in `balance/events.json`. Se il sorteggio pesca una decisione già vista, conta come sorteggio del giorno: se non esce, quel giorno non esce altro.
+- **Condizioni nuove** (`schemas/events.ts`, `sim/events/past.ts`), tutte ricavate da ciò che è già salvato: `past` (mozione vinta o persa, promozione, retrocessione, pezza presa o persa, gemellaggio nato o rotto, DASPO, chi è stato espulso, si è ritirato o se n'è andato, obiettivo del gruppo raggiunto o mancato), con `minYears`/`maxYears` e le parole `{former}` e `{pastClub}`; `tenure` (anni a un livello o in un ruolo); `minDays` su `event`; valore `groupPeople`.
+- **Limiti di `past`:** gli archivi letti sono tagliati (12 episodi per coppia di tifoserie, 100 schede di chi è uscito, 10 mozioni, 60 obiettivi). La scissione non è fra i fatti: `lastSplitOn` si scrive anche quando è solo offerta. Fra chi «se n'è andato» c'è anche l'informatore che ha confessato: raro, da distinguere solo con un campo nuovo nel salvataggio (proposta).
+- **Mai usciti:** corretti i tre con condizioni impossibili. `sp-murmurs` 60→66 e `vo-confidence` 55→68 (coesione minima misurata in sei carriere da dieci stagioni: 58–73), tutti e due solo se non sei tu il capo; `colleague-rival-fan` chiedeva giorno di partita e risultato di ieri insieme. `sp-ultimatum` resta a 50 (mai raggiunta): è l'unico che porta a una scissione. Gli altri dipendono da lavori, incarichi, rapporti o fatti rari: raggiungibili, lasciati come sono.
+- **Condizione fisica:** +0,33 al giorno fino a 100 (`career.json`, `conditionPerDay`), ferma durante un infortunio. **Nessun effetto sul gioco**, come ha scritto David. *Proposta, non fatta:* sotto 70 un po' più di rischio di farsi male negli scontri.
+- **18 testi** riscritti nelle due lingue. In inglese l'articolo di «The Bozyz» si dice una volta sola (postprocessore in `src/i18n/index.ts`). I test sono in `tests/longCareer.test.ts`.
 
 **E1 — Regole e rifiniture**
 - **Meglio niente che un ripetuto:** in `sim/events/engine.ts` (`runEventPass`, dopo `rng.weighted`), con i due numeri in `balance/events.json` (`novelty`) e nello schema `peopleBalance.ts`. Vale solo per gli eventi con scelte sorteggiati, mai per `forced`, `chain` e quelli chiamati dal codice.
