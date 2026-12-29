@@ -312,3 +312,25 @@ describe('names of the groups', () => {
     expect(texts(enTexts).filter(([, s]) => /\b(the|an?) \{(group|newGroup|otherGroup|thirdGroup)\}(?! [a-z])/i.test(s)).map(([k]) => k)).toEqual([]);
   });
 });
+
+/** The four packs of block E: the years weigh, what you have done, a big group, the curva and outside. */
+describe('decisions for a career that goes on', () => {
+  const PACKS = /^(yr|pa|bg|ou)-|^st-(ages|chair|return|seats|money|halves|officer|pitch)-/;
+  const heads = realData().events.filter((e) => PACKS.test(e.id) && e.phase !== 'chain');
+  const opens = heads.map((e) => e.conditions.flatMap((c) => (c.type === 'daysPlayed' ? [c.min ?? 0] : []))[0] ?? 0);
+
+  it('none before the fifth season, and they do not open all together', () => {
+    expect(Math.min(...opens)).toBeGreaterThanOrEqual(Math.floor(4 * DAYS_PER_YEAR));
+    for (let season = 5; season <= 10; season++) {
+      const n = opens.filter((d) => Math.floor(d / DAYS_PER_YEAR + 0.01) + 1 === season).length;
+      expect(n, `season ${season}`).toBeGreaterThan(0);
+      expect(n, `season ${season}`).toBeLessThanOrEqual(heads.length / 3);
+    }
+  });
+
+  it('they are for who leads or sits on the board, most of them for both', () => {
+    const levels = heads.map((e) => e.conditions.find((c) => c.type === 'level')!);
+    for (const c of levels) expect(c.type === 'level' && c.min! >= 4).toBe(true);
+    expect(levels.filter((c) => c.type === 'level' && c.min === 4 && c.max === undefined).length).toBeGreaterThanOrEqual(heads.length / 2);
+  });
+});

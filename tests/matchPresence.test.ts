@@ -161,6 +161,8 @@ const PRESENCE: Record<string, { goes: boolean; match: Target; price?: number | 
   'transport-strike/skip': { goes: false, match: 'today' },
   'transport-strike/wait/waitOk': { goes: true, match: 'today' },
   'transport-strike/wait/waitBad': { goes: false, match: 'today' },
+  'yr-sunday-morning/home': { goes: false, match: 'home' },
+  'yr-wedding-day/church': { goes: false, match: 'home' },
 };
 /** Events of the partner that give up "the next match", whichever it is (tests/partner.test.ts). */
 const NEXT_ONE = /^partner-(crisis|trial)/;

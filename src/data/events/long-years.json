@@ -1,0 +1,3611 @@
+{
+  "events": [
+    {
+      "id": "st-ages-phone",
+      "phase": "morning",
+      "weight": 12,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "old": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        },
+        "young": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "maxYears": 4
+        }
+      },
+      "subject": "young",
+      "choices": [
+        {
+          "id": "both",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-ages-phone.outcome.bothOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": -4
+                },
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-ages-phone.outcome.bothBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-starts",
+              "delayDays": 24,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "old",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -8
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-phone.outcome.old"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-starts",
+              "delayDays": 24,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "young",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": -8
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-phone.outcome.young"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-starts",
+              "delayDays": 24,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "young"
+    },
+    {
+      "id": "st-ages-starts",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "old",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "young",
+          "value": true
+        }
+      ],
+      "actors": {
+        "old": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        },
+        "young": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "maxYears": 4
+        }
+      },
+      "subject": "young",
+      "choices": [
+        {
+          "id": "pact",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-ages-starts.outcome.pactOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-ages-starts.outcome.pactBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-night",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "one",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -5
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-starts.outcome.one"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-night",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-starts.outcome.wait"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-night",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "st-ages-night",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "old",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "young",
+          "value": true
+        }
+      ],
+      "actors": {
+        "old": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        },
+        "young": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "maxYears": 4
+        }
+      },
+      "subject": "old",
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-night.outcome.stay"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-rule",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alone",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "old",
+                      "delta": 5
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "young",
+                      "delta": 6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-ages-night.outcome.aloneOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "old",
+                      "delta": -3
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "young",
+                      "delta": -3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-ages-night.outcome.aloneBad"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-rule",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "song",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "voice",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 4
+                },
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": 4
+                },
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-ages-night.outcome.songOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-night.outcome.songBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-ages-rule",
+              "delayDays": 40,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-ages-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "alone"
+    },
+    {
+      "id": "st-ages-rule",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "old",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "young",
+          "value": true
+        }
+      ],
+      "actors": {
+        "old": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        },
+        "young": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "maxYears": 4
+        }
+      },
+      "subject": "young",
+      "choices": [
+        {
+          "id": "half",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": 3
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-rule.outcome.half"
+            }
+          ]
+        },
+        {
+          "id": "ban",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": 9
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -9
+            },
+            {
+              "type": "message",
+              "key": "event.st-ages-rule.outcome.ban"
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "young",
+                      "delta": 8
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-ages-rule.outcome.trustOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "young",
+                      "delta": 3
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "old",
+                      "delta": -7
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-ages-rule.outcome.trustBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "half"
+    },
+    {
+      "id": "st-chair-late",
+      "phase": "morning",
+      "weight": 12,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 10
+        },
+        "helper": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "near",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-late.outcome.near"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-steps",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 8
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-chair-late.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-chair-late.outcome.askBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-steps",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.st-chair-late.outcome.nothing"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-steps",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "st-chair-steps",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "helper",
+          "value": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 10
+        },
+        "helper": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "row",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "helper",
+              "delta": -1
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-steps.outcome.row"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-box",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "arms",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": 5
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "helper",
+                      "delta": 5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-chair-steps.outcome.armsOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": -4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-chair-steps.outcome.armsProud"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-box",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "door",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-steps.outcome.door"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-box",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "row"
+    },
+    {
+      "id": "st-chair-box",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "helper",
+          "value": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 10
+        },
+        "helper": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "helper",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "helper",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3,
+              "target": "helper"
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-box.outcome.helper"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-last",
+              "delayDays": 42,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "you",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "helper",
+              "delta": -3
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-box.outcome.you"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-last",
+              "delayDays": 42,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5,
+              "target": "elder"
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-box.outcome.keep"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-chair-last",
+              "delayDays": 42,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-chair-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keep"
+    },
+    {
+      "id": "st-chair-last",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "elder",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "helper",
+          "value": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 10
+        },
+        "helper": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "chant",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "voice"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 8
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-chair-last.outcome.chantOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-chair-last.outcome.chantBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-last.outcome.quiet"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "helper",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-chair-last.outcome.home"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "yr-first-card",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "daysPlayed",
+            "min": 2922
+          }
+        }
+      ],
+      "actors": {
+        "kid": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        },
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "kid",
+      "choices": [
+        {
+          "id": "tell",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "kid",
+              "delta": 6
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-first-card.outcome.tell"
+            }
+          ]
+        },
+        {
+          "id": "elder",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "kid",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-first-card.outcome.elder"
+            }
+          ]
+        },
+        {
+          "id": "shrug",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "kid",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-first-card.outcome.shrug"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shrug"
+    },
+    {
+      "id": "yr-dead-numbers",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        }
+      ],
+      "actors": {
+        "clerk": {
+          "pick": "groupMember",
+          "minLevel": 2,
+          "maxLevel": 3
+        }
+      },
+      "subject": "clerk",
+      "choices": [
+        {
+          "id": "call",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "sociability",
+              "amount": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "clerk",
+                      "delta": 5
+                    },
+                    {
+                      "type": "groupRespect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-dead-numbers.outcome.callOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "clerk",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-dead-numbers.outcome.callFew"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "clerk",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-dead-numbers.outcome.message"
+            }
+          ]
+        },
+        {
+          "id": "cut",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "clerk",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-dead-numbers.outcome.cut"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cut"
+    },
+    {
+      "id": "yr-drum-back",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "drummer": {
+          "pick": "groupMember",
+          "roles": [
+            "drummer"
+          ],
+          "minYears": 4
+        },
+        "spare": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        }
+      },
+      "subject": "drummer",
+      "choices": [
+        {
+          "id": "pair",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "drummer",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "spare",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-drum-back.outcome.pair"
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "drummer",
+                  "delta": 7
+                },
+                {
+                  "type": "relation",
+                  "actor": "spare",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-drum-back.outcome.stopOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "drummer",
+                  "delta": -10
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-drum-back.outcome.stopBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "drummer",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.yr-drum-back.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "yr-wedding-day",
+      "phase": "morning",
+      "weight": 9,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 12,
+          "home": true
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "hasNextMatch",
+            "withinDays": 3
+          }
+        },
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "injured",
+          "value": false
+        }
+      ],
+      "actors": {
+        "groom": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minRelation": 15,
+          "minYears": 3
+        }
+      },
+      "subject": "groom",
+      "choices": [
+        {
+          "id": "church",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "groom",
+              "delta": 14
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "skipMatch",
+              "which": "next",
+              "home": true
+            },
+            {
+              "type": "message",
+              "key": "event.yr-wedding-day.outcome.church"
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "groom",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-wedding-day.outcome.after"
+            }
+          ]
+        },
+        {
+          "id": "match",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "groom",
+              "delta": -9
+            },
+            {
+              "type": "message",
+              "key": "event.yr-wedding-day.outcome.match"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "after"
+    },
+    {
+      "id": "yr-same-speech",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        },
+        {
+          "type": "month",
+          "months": [
+            8,
+            9
+          ]
+        },
+        {
+          "type": "tenure",
+          "level": 5,
+          "minYears": 2
+        }
+      ],
+      "actors": {
+        "listener": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 4
+        }
+      },
+      "subject": "listener",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "change",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-same-speech.outcome.changeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-same-speech.outcome.changeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "listener",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 3,
+              "target": "listener"
+            },
+            {
+              "type": "message",
+              "key": "event.yr-same-speech.outcome.other"
+            }
+          ]
+        },
+        {
+          "id": "same",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "listener",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.yr-same-speech.outcome.same"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "same"
+    },
+    {
+      "id": "yr-old-rule",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        }
+      ],
+      "actors": {
+        "newer": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        },
+        "keeper": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "newer",
+      "choices": [
+        {
+          "id": "drop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newer",
+              "delta": 8
+            },
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-rule.outcome.drop"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "chantKnowledge",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-rule.outcome.ask"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newer",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-rule.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "yr-formal-you",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        }
+      ],
+      "actors": {
+        "polite": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        }
+      },
+      "subject": "polite",
+      "choices": [
+        {
+          "id": "drink",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 6
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "polite",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-formal-you.outcome.drink"
+            }
+          ]
+        },
+        {
+          "id": "clear",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "polite",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-formal-you.outcome.clear"
+            }
+          ]
+        },
+        {
+          "id": "let",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-formal-you.outcome.let"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "let"
+    },
+    {
+      "id": "yr-vice-waiting",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "tenure",
+          "level": 5,
+          "minYears": 3
+        }
+      ],
+      "actors": {
+        "vice": {
+          "pick": "groupMember",
+          "roles": [
+            "vice-leader"
+          ],
+          "minYears": 4
+        }
+      },
+      "subject": "vice",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "date",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "vice",
+              "delta": 12
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 4,
+              "target": "vice"
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-vice-waiting.outcome.date"
+            }
+          ]
+        },
+        {
+          "id": "piece",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "leadership"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "vice",
+                  "delta": 6
+                },
+                {
+                  "type": "practice",
+                  "key": "leadership",
+                  "amount": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-vice-waiting.outcome.pieceOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "vice",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-vice-waiting.outcome.pieceBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "vice",
+              "delta": -12
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -8,
+              "target": "vice"
+            },
+            {
+              "type": "message",
+              "key": "event.yr-vice-waiting.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "piece"
+    },
+    {
+      "id": "yr-sunday-morning",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 3287
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 2,
+          "home": true
+        },
+        {
+          "type": "matchday",
+          "value": false
+        },
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "injured",
+          "value": false
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "contact"
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "determination",
+              "amount": 5
+            },
+            {
+              "type": "message",
+              "key": "event.yr-sunday-morning.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "home",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "skipMatch",
+              "which": "next",
+              "home": true
+            },
+            {
+              "type": "message",
+              "key": "event.yr-sunday-morning.outcome.home"
+            }
+          ]
+        },
+        {
+          "id": "say",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.yr-sunday-morning.outcome.say"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "go"
+    },
+    {
+      "id": "yr-six-years-old",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 8,
+          "home": true
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "hasNextMatch",
+            "withinDays": 3
+          }
+        }
+      ],
+      "actors": {
+        "father": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 6
+        }
+      },
+      "subject": "father",
+      "choices": [
+        {
+          "id": "centre",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "father",
+                      "delta": 8
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-six-years-old.outcome.centreOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "father",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-six-years-old.outcome.centreBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "father",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-six-years-old.outcome.side"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "father",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.yr-six-years-old.outcome.later"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "side"
+    },
+    {
+      "id": "yr-far-vote",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        },
+        {
+          "type": "month",
+          "months": [
+            6,
+            7,
+            9,
+            10,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "far": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 5
+        },
+        "strict": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "far",
+      "choices": [
+        {
+          "id": "phone",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "far",
+              "delta": 8
+            },
+            {
+              "type": "relation",
+              "actor": "strict",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.yr-far-vote.outcome.phone"
+            }
+          ]
+        },
+        {
+          "id": "present",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "far",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "strict",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-far-vote.outcome.present"
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "far",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-far-vote.outcome.voice"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "voice"
+    },
+    {
+      "id": "yr-bar-closes",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "sign",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 120
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -120
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 7
+            },
+            {
+              "type": "message",
+              "key": "event.yr-bar-closes.outcome.sign"
+            }
+          ]
+        },
+        {
+          "id": "night",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-bar-closes.outcome.night"
+            }
+          ]
+        },
+        {
+          "id": "past",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-bar-closes.outcome.past"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "past"
+    },
+    {
+      "id": "yr-old-tape",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 3287
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "actors": {
+        "finder": {
+          "pick": "groupMember",
+          "minLevel": 1
+        },
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "finder",
+      "choices": [
+        {
+          "id": "learn",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "voice",
+                "chantKnowledge"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "groupRespect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 7
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-old-tape.outcome.learnOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-old-tape.outcome.learnBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "finder",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-tape.outcome.listen"
+            }
+          ]
+        },
+        {
+          "id": "shelf",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "finder",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-tape.outcome.shelf"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shelf"
+    },
+    {
+      "id": "yr-oldest-at-table",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "tenure",
+          "level": 4,
+          "minYears": 1
+        }
+      ],
+      "actors": {
+        "newer": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        }
+      },
+      "subject": "newer",
+      "choices": [
+        {
+          "id": "last",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.yr-oldest-at-table.outcome.last"
+            }
+          ]
+        },
+        {
+          "id": "wing",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newer",
+              "delta": 8
+            },
+            {
+              "type": "message",
+              "key": "event.yr-oldest-at-table.outcome.wing"
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-oldest-at-table.outcome.checkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "newer",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-oldest-at-table.outcome.checkBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "last"
+    },
+    {
+      "id": "yr-father-gone",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 3,
+          "minRelation": 0
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "many",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 10
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-father-gone.outcome.manyOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-father-gone.outcome.manyMuch"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 8
+            },
+            {
+              "type": "message",
+              "key": "event.yr-father-gone.outcome.two"
+            }
+          ]
+        },
+        {
+          "id": "song",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "hasNextMatch",
+              "withinDays": 21
+            }
+          ],
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 9
+                },
+                {
+                  "type": "groupRespect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-father-gone.outcome.songOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-father-gone.outcome.songBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "two"
+    },
+    {
+      "id": "yr-old-jacket",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        }
+      ],
+      "actors": {
+        "young": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        },
+        "seller": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 5
+        }
+      },
+      "subject": "young",
+      "choices": [
+        {
+          "id": "print",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 180
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -180
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "seller",
+              "delta": -2
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-jacket.outcome.print"
+            }
+          ]
+        },
+        {
+          "id": "yours",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-jacket.outcome.yours"
+            }
+          ]
+        },
+        {
+          "id": "earn",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-old-jacket.outcome.earn"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "earn"
+    },
+    {
+      "id": "yr-first-notebook",
+      "phase": "morning",
+      "weight": 9,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "hq",
+          "value": true
+        }
+      ],
+      "actors": {
+        "finder": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "subject": "finder",
+      "choices": [
+        {
+          "id": "read",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-first-notebook.outcome.readOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "message",
+                  "key": "event.yr-first-notebook.outcome.readBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pocket",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.yr-first-notebook.outcome.pocket"
+            }
+          ]
+        },
+        {
+          "id": "fix",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "finder",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-first-notebook.outcome.fix"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "fix"
+    },
+    {
+      "id": "yr-doctor-voice",
+      "phase": "morning",
+      "weight": 9,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "type": "daspo",
+          "value": false
+        }
+      ],
+      "actors": {
+        "substitute": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        }
+      },
+      "subject": "substitute",
+      "choices": [
+        {
+          "id": "obey",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "substitute",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-doctor-voice.outcome.obey"
+            }
+          ]
+        },
+        {
+          "id": "ignore",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-doctor-voice.outcome.ignoreOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "attribute",
+                      "key": "voice",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-doctor-voice.outcome.ignoreBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "half",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-doctor-voice.outcome.half"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "half"
+    },
+    {
+      "id": "yr-one-more-year",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "month",
+          "months": [
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "actors": {
+        "friend": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 5,
+          "minRelation": 20
+        }
+      },
+      "subject": "friend",
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "negotiation"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": 5
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 8,
+                  "target": "friend"
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-one-more-year.outcome.stayOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "friend",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.yr-one-more-year.outcome.stayBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "thank",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": 8
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.yr-one-more-year.outcome.thank"
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "friend",
+              "delta": -9
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -6,
+              "target": "friend"
+            },
+            {
+              "type": "message",
+              "key": "event.yr-one-more-year.outcome.angry"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "thank"
+    },
+    {
+      "id": "yr-painted-name",
+      "phase": "morning",
+      "weight": 9,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 3287
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "elder",
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": 5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-painted-name.outcome.askFound"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "elder",
+                      "delta": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-painted-name.outcome.askNobody"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "paint",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.yr-painted-name.outcome.paint"
+            }
+          ]
+        },
+        {
+          "id": "let",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-painted-name.outcome.let"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "let"
+    },
+    {
+      "id": "yr-party-for-you",
+      "phase": "morning",
+      "weight": 9,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "tenure",
+          "level": 5,
+          "minYears": 4
+        }
+      ],
+      "actors": {
+        "plotter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "plotter",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "play",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "plotter",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.yr-party-for-you.outcome.play"
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "plotter",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.yr-party-for-you.outcome.stop"
+            }
+          ]
+        },
+        {
+          "id": "turn",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "plotter",
+              "delta": 2
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "legalFund",
+                      "delta": 250
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-party-for-you.outcome.turnOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "legalFund",
+                      "delta": 90
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.yr-party-for-you.outcome.turnPoor"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "turn"
+    },
+    {
+      "id": "yr-only-one",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        }
+      ],
+      "actors": {
+        "painter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 5
+        },
+        "pupil": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        }
+      },
+      "subject": "painter",
+      "choices": [
+        {
+          "id": "saturdays",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "pupil",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 4,
+              "target": "pupil"
+            },
+            {
+              "type": "message",
+              "key": "event.yr-only-one.outcome.saturdays"
+            }
+          ]
+        },
+        {
+          "id": "write",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": -1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.yr-only-one.outcome.write"
+            }
+          ]
+        },
+        {
+          "id": "trust",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "pupil",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.yr-only-one.outcome.trust"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "trust"
+    }
+  ]
+}

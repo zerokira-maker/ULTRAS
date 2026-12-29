@@ -52,6 +52,9 @@ const LEADER_ONLY = [
   'st-heir-slip',
   'tie-leader-break',
   'tie-leader-twin',
+  'yr-party-for-you',
+  'yr-same-speech',
+  'yr-vice-waiting',
 ];
 
 /** The protagonist leads a group and has this question on the table. */

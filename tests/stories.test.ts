@@ -5,7 +5,7 @@ import type { World } from '@/core/world';
 import { walkEffects } from '@/data/contentRefs';
 import { ROLE } from '@/data/schemas/content';
 import type { Effect, EventDef } from '@/data/schemas/events';
-import { eventDef, fireEvent, prepareEvent, resolveDecision, runScheduled, triggerEvent } from '@/sim/events/engine';
+import { eventDef, eventNeeds, fireEvent, prepareEvent, resolveDecision, runScheduled, triggerEvent } from '@/sim/events/engine';
 import { getRivalry } from '@/sim/rivals/relations';
 import { removeMemberFromGroup } from '@/sim/group/membership';
 import { getProtagonist } from '@/sim/members/people';
@@ -72,7 +72,9 @@ function scene(roleId: string, seed = 1): TestContext {
 /** Fires it as it comes in the game: the first step by itself, the others with the people of the story. */
 function fire(ctx: TestContext, def: EventDef): string {
   withReasons(ctx, def);
-  const scope = prepareEvent(ctx, def);
+  // Who has left the group is named by the first step.
+  const before = def.phase === 'chain' && eventNeeds(data, def).includes('former') ? { actors: {}, params: { former: 'Aldo Neri', former_g: 'm' }, eventId: def.id } : undefined;
+  const scope = prepareEvent(ctx, def, before);
   expect(scope, `${def.id} can come out`).not.toBeNull();
   fireEvent(ctx, def, scope!);
   const pending = ctx.world.events.pending.find((d) => d.eventId === def.id);
@@ -193,6 +195,7 @@ describe('single events of levels 2-5', () => {
     // Every choice with the first job, and the event with all the others.
     for (const [choice, job] of [...def.choices.map((c) => [c, jobs[0]!] as const), ...jobs.slice(1).map((j) => [def.choices[0]!, j] as const)]) {
       const ctx = scene(job);
+      withReasons(ctx, def);
       const start = ctx.world.date;
       // Some want a season, or a day of the week: within a year there must be one.
       for (let d = 0; d < 365 && !waiting(ctx).length; d += 1) {

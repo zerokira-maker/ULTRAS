@@ -2,6 +2,7 @@
 import { addDays } from '@/core/date';
 import type { EventDef, PastFact } from '@/data/schemas/events';
 import { setCurvaRelation } from '@/sim/curva/relations';
+import { prepareEvent } from '@/sim/events/engine';
 import { followedGroups } from '@/sim/curva/queries';
 import { removeMemberFromGroup } from '@/sim/group/membership';
 import { getProtagonist } from '@/sim/members/people';
@@ -69,6 +70,8 @@ export function withReasons(ctx: TestContext, def: EventDef): void {
   const group = world.groups[p.groupId!]!;
   const others = followedGroups(world).filter((g) => g.id !== group.id);
   for (const c of def.conditions) {
+    // As soon as it opens: some are not for later.
+    if (c.type === 'daysPlayed' && c.min) p.career.startedOn = addDays(world.date, -c.min - 30);
     if (c.type === 'past') happened(ctx, c.fact, Math.round(365.25 * ((c.minYears ?? 0) + 0.3)));
     if (c.type === 'event' && c.fired) world.events.history[c.id] = { count: 1, lastFired: addDays(world.date, -(c.minDays ?? 1) - 5) };
     if (c.type === 'flag' && c.set) world.flags[c.key] = 1;
@@ -79,4 +82,13 @@ export function withReasons(ctx: TestContext, def: EventDef): void {
     if (c.type === 'rivalry' && c.with === 'friend') Object.assign(storedRivalriesOf(world, world.followedClubId)[0]![1], { type: 'friendly', value: 60 });
     if (c.type === 'hq' && group.hq) group.hq.level = c.levels?.[0] ?? group.hq.level;
   }
+  // A job in the group that asks for years: who has it has them.
+  for (const sel of Object.values(def.actors))
+    for (const id of (sel.roles ?? []).flatMap((r) => group.roles[r] ?? [])) world.members[id]!.yearsInGroup = Math.max(world.members[id]!.yearsInGroup, sel.minYears ?? 0);
+  // Some months, some days before a match: the first day that will do.
+  if (def.phase !== 'chain')
+    for (let i = 0; i < 365 && !prepareEvent(ctx, def); i++) {
+      ctx.setDate(addDays(world.date, 1));
+      if (p.career.lastMatch) p.career.lastMatch.date = world.date;
+    }
 }
