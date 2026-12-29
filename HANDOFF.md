@@ -598,7 +598,12 @@ La regola da sola non basta e i contenuti da soli nemmeno: servono tutt’e due.
 - **E1: chiuso** (sotto, «E1: com'è fatto»).
 - **Tabella delle 120:** `prove.local/bozza-e/tabella.md`. Nessuna può uscire prima della quinta stagione; ne aprono 28 nella quinta, poi 20, 25, 21, 16 e 10 (la decima). Regole in `e2.cjs`…`e5.cjs` (parti comuni in `base.cjs`), trame in `trama-e2.md`…, istruzioni di scrittura in `istruzioni.md`.
 - **Come si porta un pacchetto nel gioco:** `bash prove.local/bozza-e/in-src.sh e3 .` (controlla i testi, scrive il file degli eventi in `src/data/events/`, unisce i testi; per E3 mette anche negli eventi del blocco C i `flag` `deed.*`). Correzioni dopo una revisione: `correggi.cjs`, esempi in `_corr-e2.cjs` e `_corr-e3.cjs`.
-- **E2:** scritto, rivisto e corretto; da portare in `src`. **E3:** scritto, rivisto e corretto; dopo E2. **E4, E5:** testi in scrittura.
+- **E2 «gli anni pesano»: chiuso** (`src/data/events/long-years.json`: storie `st-ages`, `st-chair`, 22 eventi `yr-`).
+- **E3 «quello che hai fatto», E4 «un gruppo grande», E5 «curva e fuori»:** scritti, rivisti e corretti; si portano in `src` uno alla volta. Prima dei testi, `node prove.local/bozza-e/_patch-src.cjs e3` (o `e5`): le piccole aggiunte al codice e ai test di quel pacchetto.
+- **Giro di controlli di un pacchetto:** `bash prove.local/strumenti/giro.sh <nome> event` (con `all` tutti i test lenti), poi `schermo.sh <nome> [file]` per Playwright in due metà.
+- **Tabelle scritte a mano nei test**, da completare quando si aggiunge una decisione: `matchPresence` (fa saltare o seguire una partita), `leaderDecisions` (`leaderOnly`: la aggiorna `node prove.local/bozza-e/_soli-capi.cjs <file di eventi>`), `partner` (riguarda la coppia), `dayNames` (il testo nomina un giorno della settimana).
+- **Test cambiato:** `tests/i18n.test.ts` chiede ora gli stessi *nomi* nelle due lingue, non più lo stesso numero di volte: l'inglese ripete un nome per non dare un genere a una persona. Un nome mancante o in più fallisce come prima.
+- **Accettato:** dopo `st-chair-last` l'anziano ({elder}) resta un membro come gli altri, e un altro evento può ancora raccontarlo sui gradoni.
 
 **E1: com'è fatto**
 - **Meglio niente che un ripetuto:** `isStale` in `sim/events/engine.ts`; numeri `novelty.staleDays` 1.095 e `staleChance` 0,35 in `balance/events.json`. Se il sorteggio pesca una decisione già vista, conta come sorteggio del giorno: se non esce, quel giorno non esce altro.
