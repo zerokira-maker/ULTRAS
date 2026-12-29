@@ -2,6 +2,7 @@
 import { addDays } from '@/core/date';
 import type { EventDef, PastFact } from '@/data/schemas/events';
 import { setCurvaRelation } from '@/sim/curva/relations';
+import { curvaState } from '@/sim/curva/state';
 import { prepareEvent } from '@/sim/events/engine';
 import { followedGroups } from '@/sim/curva/queries';
 import { removeMemberFromGroup } from '@/sim/group/membership';
@@ -72,11 +73,20 @@ export function withReasons(ctx: TestContext, def: EventDef): void {
   for (const c of def.conditions) {
     // As soon as it opens: some are not for later.
     if (c.type === 'daysPlayed' && c.min) p.career.startedOn = addDays(world.date, -c.min - 30);
-    if (c.type === 'past') happened(ctx, c.fact, Math.round(365.25 * ((c.minYears ?? 0) + 0.3)));
+    const ago = c.type === 'past' ? Math.round(365.25 * ((c.minYears ?? 0) + 0.3)) : 0;
+    if (c.type === 'past') happened(ctx, c.fact, ago);
+    // And at the end of the next season too, for who is asked about it in the summer.
+    if (c.type === 'past' && (c.fact === 'promoted' || c.fact === 'relegated')) happened(ctx, c.fact, ago - 365);
     if (c.type === 'event' && c.fired) world.events.history[c.id] = { count: 1, lastFired: addDays(world.date, -(c.minDays ?? 1) - 5) };
     if (c.type === 'flag' && c.set) world.flags[c.key] = 1;
     if (c.type === 'tenure') p.career.roleHistory = p.career.roleHistory.map((s) => (s.to === null ? { ...s, from: addDays(world.date, -3600) } : s));
     if (c.type === 'stat' && c.key === 'groupPeople') group.baseMembers = Math.max(group.baseMembers, 260);
+    // First in the curva, with the others behind.
+    if ((c.type === 'hegemony' && c.value) || (c.type === 'curvaGroup' && c.pick === 'challenger')) {
+      world.fanbases[world.followedClubId]!.hegemonGroupId = group.id;
+      group.stats.respect = 100;
+    }
+    if (c.type === 'curvaGroup' && c.pick === 'falling' && others[0]) curvaState(world).phases[others[0].id] = { kind: 'fall', cause: 'aging', since: world.date, until: addDays(world.date, 400) };
     if (c.type === 'partner') together({ world }, 'partner').personalLife.since = addDays(world.date, -1500);
     if (c.type === 'curvaGroup' && c.pick !== 'pair' && others[0]) setCurvaRelation(world, data, world.followedClubId, group.id, others[0].id, c.pick === 'tense' ? -70 : 80);
     if (c.type === 'rivalry' && c.with === 'friend') Object.assign(storedRivalriesOf(world, world.followedClubId)[0]![1], { type: 'friendly', value: 60 });

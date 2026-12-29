@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
-import { addDays } from '@/core/date';
+import { addDays, diffDays } from '@/core/date';
 import { initI18n } from '@/i18n';
 import { rollAbsence } from '@/sim/career/job';
 import { conditionsHold } from '@/sim/events/conditions';
@@ -10,26 +10,28 @@ import { answerPending, dataWith, realData, testContext } from './helpers';
 
 const WORKER = { protagonist: { occupation: 'worker', age: 30 } };
 
-/** Dates of the boss talks over a year with a low standing and no match ever attended. */
-function bossTalks(seed: number): string[] {
+/** Dates of the boss talks over a year with a low standing that follow no absence (a decision can take him to a match on a working day). */
+function groundlessTalks(seed: number): string[] {
   const engine = GameEngine.newGame(seed, realData(), {}, WORKER);
   const me = engine.world.protagonistId;
   (engine.world.members[me] as Protagonist).job.standing = 30;
   const talks = new Map<string, string>();
+  const absences = new Set<string>();
   for (let guard = 0; engine.world.date < '2027-07-01' && guard < 900; guard++) {
     answerPending(engine);
-    for (const m of engine.continue().snapshot.inbox)
+    for (const m of engine.continue().snapshot.inbox) {
       if (m.titleKey.startsWith('event.boss-talk-absences.title')) talks.set(m.id, m.date);
+      if (m.titleKey === 'inbox.career.absence.title') absences.add(m.date);
+    }
   }
   const p = engine.world.members[me] as Protagonist;
   expect(p.job.kind).toBe('worker');
-  expect(p.job.absences).toBe(0);
-  return [...talks.values()];
+  return [...talks.values()].filter((on) => ![...absences].some((day) => day <= on && diffDays(day, on) <= 21));
 }
 
 describe('work and absences (P4)', () => {
   it.each([1, 2, 3])('the boss does not bring up absences that never happened, seed %i', (seed) => {
-    expect(bossTalks(seed)).toEqual([]);
+    expect(groundlessTalks(seed)).toEqual([]);
   });
 
   it('a salaried worker never misses work for a weekend match', () => {

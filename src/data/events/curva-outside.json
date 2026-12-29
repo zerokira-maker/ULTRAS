@@ -1,0 +1,3694 @@
+{
+  "events": [
+    {
+      "id": "st-officer-coffee",
+      "phase": "morning",
+      "weight": 13,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "daspo",
+          "value": false
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 4
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-coffee.outcome.go"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-favour",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 4
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-coffee.outcome.two"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-favour",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "office",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-coffee.outcome.office"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-favour",
+              "delayDays": 38,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "office"
+    },
+    {
+      "id": "st-officer-favour",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "witness",
+          "value": true
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-favour.outcome.accept"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-name",
+              "delayDays": 44,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "group",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "witness",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-officer-favour.outcome.groupOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "witness",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-officer-favour.outcome.groupBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-name",
+              "delayDays": 44,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-favour.outcome.refuse"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-name",
+              "delayDays": 44,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "st-officer-name",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "witness",
+          "value": true
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "silence",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-name.outcome.silence"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-transfer",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lawyer",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "legalFund",
+              "min": 80
+            }
+          ],
+          "effects": [
+            {
+              "type": "legalFund",
+              "delta": -80
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-name.outcome.lawyer"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-transfer",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vague",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.st-officer-name.outcome.vagueOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -4
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "witness",
+                      "delta": -9
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-officer-name.outcome.vagueBad"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-officer-transfer",
+              "delayDays": 60,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-officer-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silence"
+    },
+    {
+      "id": "st-officer-transfer",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "witness",
+          "value": true
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "hand",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "practice",
+                      "key": "composure",
+                      "amount": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-officer-transfer.outcome.handOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-officer-transfer.outcome.handSeen"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nod",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.st-officer-transfer.outcome.nod"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-officer-transfer.outcome.next"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nod"
+    },
+    {
+      "id": "st-pitch-ask",
+      "phase": "morning",
+      "weight": 13,
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 300
+        }
+      ],
+      "actors": {
+        "coachy": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        },
+        "doubter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "coachy",
+      "choices": [
+        {
+          "id": "pay",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 250
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -250
+            },
+            {
+              "type": "groupImage",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-ask.outcome.pay"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-parents",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "work",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-ask.outcome.work"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-parents",
+              "delayDays": 25,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-ask.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "work"
+    },
+    {
+      "id": "st-pitch-parents",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "coachy",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "doubter",
+          "value": true
+        }
+      ],
+      "actors": {
+        "coachy": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        },
+        "doubter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "coachy",
+      "choices": [
+        {
+          "id": "meet",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "sociability"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "groupImage",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-parents.outcome.meetOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-parents.outcome.meetBad"
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-sunday",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coachy",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2,
+              "target": "coachy"
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-parents.outcome.coachy"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-sunday",
+              "delayDays": 30,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "back",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-parents.outcome.back"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "coachy"
+    },
+    {
+      "id": "st-pitch-sunday",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "coachy",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "doubter",
+          "value": true
+        }
+      ],
+      "actors": {
+        "coachy": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        },
+        "doubter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "doubter",
+      "choices": [
+        {
+          "id": "sing",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 5
+                    },
+                    {
+                      "type": "groupImage",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-pitch-sunday.outcome.singOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.st-pitch-sunday.outcome.singBad"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-shirt",
+              "delayDays": 45,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fence",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-sunday.outcome.fence"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-shirt",
+              "delayDays": 45,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "away",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-sunday.outcome.away"
+            },
+            {
+              "type": "chain",
+              "eventId": "st-pitch-shirt",
+              "delayDays": 45,
+              "otherwise": [
+                {
+                  "type": "message",
+                  "key": "event.st-pitch-over"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "fence"
+    },
+    {
+      "id": "st-pitch-shirt",
+      "phase": "chain",
+      "important": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "inGroup",
+          "actor": "coachy",
+          "value": true
+        },
+        {
+          "type": "inGroup",
+          "actor": "doubter",
+          "value": true
+        }
+      ],
+      "actors": {
+        "coachy": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        },
+        "doubter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "coachy",
+      "choices": [
+        {
+          "id": "name",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-shirt.outcome.name"
+            }
+          ]
+        },
+        {
+          "id": "blank",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "doubter",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-shirt.outcome.blank"
+            }
+          ]
+        },
+        {
+          "id": "ball",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -60
+            },
+            {
+              "type": "relation",
+              "actor": "coachy",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.st-pitch-shirt.outcome.ball"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "blank"
+    },
+    {
+      "id": "ou-promoted",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 1100,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "past",
+          "fact": "promoted",
+          "maxYears": 0.4
+        },
+        {
+          "type": "month",
+          "months": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "actors": {
+        "newcomer": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        },
+        "veteran": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "veteran",
+      "choices": [
+        {
+          "id": "pull",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newcomer",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-promoted.outcome.pull"
+            }
+          ]
+        },
+        {
+          "id": "before",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "newcomer",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-promoted.outcome.before"
+            }
+          ]
+        },
+        {
+          "id": "count",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-promoted.outcome.count"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "count"
+    },
+    {
+      "id": "ou-relegated",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 1100,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "past",
+          "fact": "relegated",
+          "maxYears": 0.4
+        },
+        {
+          "type": "month",
+          "months": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "actors": {
+        "loyal": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        },
+        "leaving": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "leaving",
+      "choices": [
+        {
+          "id": "speech",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "leadership"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-relegated.outcome.speechOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-relegated.outcome.speechBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leaving",
+              "delta": 8
+            },
+            {
+              "type": "message",
+              "key": "event.ou-relegated.outcome.call"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "loyal",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "leaving",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-relegated.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "ou-referee",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "hothead",
+      "choices": [
+        {
+          "id": "coffee",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 2
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-referee.outcome.coffee"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-referee.outcome.leave"
+            }
+          ]
+        },
+        {
+          "id": "word",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "hothead",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-referee.outcome.wordOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "heat",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-referee.outcome.wordBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "ou-councillor",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "keen": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "keen",
+      "choices": [
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-councillor.outcome.no"
+            }
+          ]
+        },
+        {
+          "id": "list",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "discretion"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "groupImage",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "keen",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-councillor.outcome.listOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-councillor.outcome.listBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "all",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-councillor.outcome.all"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "all"
+    },
+    {
+      "id": "ou-podcast",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "listener": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "maxYears": 6
+        }
+      },
+      "subject": "listener",
+      "choices": [
+        {
+          "id": "guest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "followers",
+                  "share": 0.04
+                },
+                {
+                  "type": "groupImage",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-podcast.outcome.guestOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "listener",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-podcast.outcome.guestBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "listener",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "listener",
+              "delta": 9
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-podcast.outcome.listenerOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-podcast.outcome.listenerBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.ou-podcast.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "ou-tribune",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 12,
+          "home": true
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "hasNextMatch",
+            "withinDays": 3
+          }
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        }
+      ],
+      "actors": {
+        "proud": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "proud",
+      "choices": [
+        {
+          "id": "sing",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-tribune.outcome.singOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.ou-tribune.outcome.singBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "proud",
+              "delta": 5
+            },
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.ou-tribune.outcome.answer"
+            }
+          ]
+        },
+        {
+          "id": "letter",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "proud",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-tribune.outcome.letter"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "letter"
+    },
+    {
+      "id": "ou-drums-loan",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "falling"
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 12
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "hasNextMatch",
+            "withinDays": 3
+          }
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 90
+        }
+      ],
+      "actors": {
+        "drummer": {
+          "pick": "groupMember",
+          "roles": [
+            "drummer"
+          ]
+        }
+      },
+      "subject": "drummer",
+      "choices": [
+        {
+          "id": "lend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 6
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "drummer",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-drums-loan.outcome.lendOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "treasury",
+                      "delta": -90
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "drummer",
+                      "delta": -6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-drums-loan.outcome.lendBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "player",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "drummer",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-drums-loan.outcome.player"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "drummer",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-drums-loan.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "player"
+    },
+    {
+      "id": "ou-over-chant",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 1400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "tense"
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 12,
+          "home": true
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "hasNextMatch",
+            "withinDays": 3
+          }
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        }
+      ],
+      "actors": {
+        "singer": {
+          "pick": "groupMember",
+          "minLevel": 2,
+          "maxLevel": 3
+        }
+      },
+      "subject": "singer",
+      "choices": [
+        {
+          "id": "louder",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -8
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-over-chant.outcome.louderOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-over-chant.outcome.louderBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "turns",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "curvaRelation",
+                  "delta": 8
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-over-chant.outcome.turnsOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-over-chant.outcome.turnsBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "singer",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.ou-over-chant.outcome.stop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "turns"
+    },
+    {
+      "id": "ou-school-fight",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 1700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "tense"
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "father": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 14
+        }
+      },
+      "subject": "father",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "meet",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "curvaRelation",
+                  "delta": 9
+                },
+                {
+                  "type": "relation",
+                  "actor": "father",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-school-fight.outcome.meetOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-school-fight.outcome.meetBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "father",
+              "delta": 6
+            },
+            {
+              "type": "curvaRelation",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-school-fight.outcome.father"
+            }
+          ]
+        },
+        {
+          "id": "kids",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "father",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-school-fight.outcome.kids"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "kids"
+    },
+    {
+      "id": "ou-policeman-son",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 1800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "lad": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        },
+        "wary": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "lad",
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "lad",
+              "delta": 9
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": -6
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 4,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-policeman-son.outcome.stayOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-policeman-son.outcome.stayBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "lad",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-policeman-son.outcome.talk"
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "lad",
+              "delta": -14
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-policeman-son.outcome.out"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "talk"
+    },
+    {
+      "id": "ou-cleaners",
+      "phase": "morning",
+      "weight": 8,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "recentResult",
+          "results": [
+            "win",
+            "draw",
+            "loss"
+          ],
+          "withinDays": 2,
+          "home": true
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "bags",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.ou-cleaners.outcome.bags"
+            }
+          ]
+        },
+        {
+          "id": "coffee",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-cleaners.outcome.coffee"
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-cleaners.outcome.nothing"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "ou-camp-beds",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1900,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 3287
+        },
+        {
+          "type": "hq",
+          "levels": [
+            "small",
+            "full"
+          ]
+        },
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "neighbour": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2
+        },
+        "cautious": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "neighbour",
+      "choices": [
+        {
+          "id": "open",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -60
+            },
+            {
+              "type": "groupImage",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "neighbour",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "cautious",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-camp-beds.outcome.open"
+            }
+          ]
+        },
+        {
+          "id": "blankets",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "neighbour",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-camp-beds.outcome.blankets"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "neighbour",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.ou-camp-beds.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "blankets"
+    },
+    {
+      "id": "ou-twin-young",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 1600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": [
+            "twinned",
+            "friendly"
+          ]
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "host": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "host",
+      "choices": [
+        {
+          "id": "host",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 80
+            }
+          ],
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend"
+            },
+            {
+              "type": "relation",
+              "actor": "host",
+              "delta": 5
+            },
+            {
+              "type": "treasury",
+              "delta": -80
+            },
+            {
+              "type": "message",
+              "key": "event.ou-twin-young.outcome.host"
+            }
+          ]
+        },
+        {
+          "id": "listen",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-twin-young.outcome.listen"
+            }
+          ]
+        },
+        {
+          "id": "cold",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "snub",
+              "opponent": "friend"
+            },
+            {
+              "type": "message",
+              "key": "event.ou-twin-young.outcome.cold"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "listen"
+    },
+    {
+      "id": "ou-returned-wallet",
+      "phase": "morning",
+      "weight": 8,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 3287
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "finder": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 1,
+          "maxYears": 1
+        }
+      },
+      "subject": "finder",
+      "choices": [
+        {
+          "id": "tell",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "finder",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-returned-wallet.outcome.tell"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "finder",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1,
+              "target": "finder"
+            },
+            {
+              "type": "message",
+              "key": "event.ou-returned-wallet.outcome.quiet"
+            }
+          ]
+        },
+        {
+          "id": "dinner",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -20
+            },
+            {
+              "type": "relation",
+              "actor": "finder",
+              "delta": 8
+            },
+            {
+              "type": "message",
+              "key": "event.ou-returned-wallet.outcome.dinner"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "ou-tv-monday",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2557
+        },
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "actors": {
+        "planner": {
+          "pick": "groupMember",
+          "minLevel": 2,
+          "maxLevel": 3
+        }
+      },
+      "subject": "planner",
+      "choices": [
+        {
+          "id": "banner",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -30
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupRespect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-tv-monday.outcome.bannerOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "clubRelation",
+                      "delta": -3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-tv-monday.outcome.bannerBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "planner",
+              "delta": 6
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-tv-monday.outcome.cars"
+            }
+          ]
+        },
+        {
+          "id": "few",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-tv-monday.outcome.few"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cars"
+    },
+    {
+      "id": "ou-museum",
+      "phase": "morning",
+      "weight": 10,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 3287
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "pezza",
+          "state": "held"
+        }
+      ],
+      "actors": {
+        "keeper": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "keeper",
+      "choices": [
+        {
+          "id": "lend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-museum.outcome.lend"
+            }
+          ]
+        },
+        {
+          "id": "photos",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-museum.outcome.photos"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "keeper",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.ou-museum.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "photos"
+    },
+    {
+      "id": "ou-one-number",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2192
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "hegemony",
+          "value": true
+        },
+        {
+          "type": "clubRelation",
+          "min": -40
+        }
+      ],
+      "actors": {
+        "rival": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "rival",
+      "choices": [
+        {
+          "id": "you",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "rival",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.ou-one-number.outcome.you"
+            }
+          ]
+        },
+        {
+          "id": "rival",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "rival",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2,
+              "target": "rival"
+            },
+            {
+              "type": "message",
+              "key": "event.ou-one-number.outcome.rival"
+            }
+          ]
+        },
+        {
+          "id": "nobody",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.ou-one-number.outcome.nobody"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nobody"
+    },
+    {
+      "id": "ou-prefect-table",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 1800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "type": "hegemony",
+          "value": true
+        },
+        {
+          "type": "daspo",
+          "value": false
+        }
+      ],
+      "actors": {
+        "second": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "second",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "speak",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "groupImage",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-prefect-table.outcome.speakOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "groupImage",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-prefect-table.outcome.speakBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "second",
+              "delta": 6
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-prefect-table.outcome.second"
+            }
+          ]
+        },
+        {
+          "id": "empty",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-prefect-table.outcome.empty"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "second"
+    },
+    {
+      "id": "ou-old-reporter",
+      "phase": "morning",
+      "weight": 9,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "month",
+          "months": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "actors": {
+        "reader": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "minYears": 8
+        }
+      },
+      "subject": "reader",
+      "choices": [
+        {
+          "id": "dinner",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -40
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "groupImage",
+                      "delta": 2
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "reader",
+                      "delta": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-old-reporter.outcome.dinnerOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "reader",
+                      "delta": -5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-old-reporter.outcome.dinnerBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "letter",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-old-reporter.outcome.letter"
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.ou-old-reporter.outcome.nothing"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nothing"
+    },
+    {
+      "id": "ou-radio",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1461
+        },
+        {
+          "type": "month",
+          "months": [
+            9,
+            10,
+            11,
+            12,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "actors": {
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "boss",
+      "choices": [
+        {
+          "id": "call",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "boss",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-radio.outcome.callOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "boss",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.ou-radio.outcome.callBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boss",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.ou-radio.outcome.boss"
+            }
+          ]
+        },
+        {
+          "id": "off",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.ou-radio.outcome.off"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "off"
+    },
+    {
+      "id": "ou-why-me",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 1600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "daysPlayed",
+          "min": 1827
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "challenger"
+        }
+      ],
+      "actors": {
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "boss",
+      "choices": [
+        {
+          "id": "boss",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 7
+            },
+            {
+              "type": "curvaRelation",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.ou-why-me.outcome.boss"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -5
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-why-me.outcome.answer"
+            }
+          ]
+        },
+        {
+          "id": "dodge",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "message",
+                      "key": "event.ou-why-me.outcome.dodgeOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "boss",
+                      "delta": -7
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.ou-why-me.outcome.dodgeBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "boss"
+    },
+    {
+      "id": "ou-common-lawyer",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 1900,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "daysPlayed",
+          "min": 2922
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "challenger"
+        },
+        {
+          "type": "stat",
+          "key": "legalFund",
+          "min": 200
+        }
+      ],
+      "actors": {
+        "careful": {
+          "pick": "boardMember"
+        }
+      },
+      "subject": "careful",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "share",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "legalFund",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "legalFund",
+              "delta": -200
+            },
+            {
+              "type": "curvaRelation",
+              "delta": 9
+            },
+            {
+              "type": "relation",
+              "actor": "careful",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-common-lawyer.outcome.share"
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "careful",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.ou-common-lawyer.outcome.name"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "careful",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.ou-common-lawyer.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "name"
+    }
+  ]
+}

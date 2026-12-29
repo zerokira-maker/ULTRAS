@@ -15351,6 +15351,884 @@
           "body": "Chiami prima che si sappia in giro. Segue una pausa, poi un «va bene» che non va tanto bene. Spieghi il motivo senza nasconderti dietro {boss}. «Meglio da te che da un altro», dice {named}, e domanda se serve aiuto a preparare."
         }
       }
+    },
+    "st-officer-coffee": {
+      "title": "Un caffè per conoscersi",
+      "body": {
+        "v1": "L'ispettore che seguiva le tifoserie ha cambiato ufficio, e quello nuovo ha già il tuo numero. Propone un caffè, «per conoscersi, niente di formale». {witness}, che sta con te in direttivo, dell'invito non sa ancora niente.",
+        "v2": "«Un caffè, per conoscersi. Offro io.» È l'ispettore nuovo, quello che da poco segue le tifoserie. {witness}, in direttivo, sta già chiedendo in giro che tipo sia. Che ti abbia telefonato, per ora, lo sai soltanto tu."
+      },
+      "choice": {
+        "go": "Ci vai, senza dirlo in giro",
+        "two": "Ci vai con {witness}",
+        "office": "«Se deve dirmi qualcosa, mi convochi»"
+      },
+      "outcome": {
+        "go": {
+          "title": "Un bar dall'altra parte della città",
+          "body": "Scegli un bar lontano. Lui parla di viabilità e di un figlio che fa il portiere, e tu misuri ogni risposta. Non chiede niente di preciso. Due giorni dopo {witness} sa il nome del bar e anche che cosa hai ordinato: avrebbe preferito saperlo da te."
+        },
+        "two": {
+          "title": "Il terzo caffè",
+          "body": "L'ispettore aspettava una persona e ne arrivano due. Ordina il terzo caffè e rinuncia a un paio di domande, si vede da come cambia discorso. {witness} gli spiega per un quarto d'ora i problemi del parcheggio. Al ritorno confrontate che cosa avete imparato, e che cosa ha imparato lui."
+        },
+        "office": {
+          "title": "«Come preferisce»",
+          "body": "Dall'altra parte c'è una pausa, poi un «come preferisce» molto educato. La convocazione non arriva. In direttivo la tua frase la ripetono in diversi, e a ogni passaggio diventa un po' più dura di com'era."
+        }
+      }
+    },
+    "st-officer-over": {
+      "title": "Un altro numero da chiamare",
+      "body": {
+        "v1": "A ogni cambio, in questura, si ricomincia dalle presentazioni. Con l'ispettore nuovo, però, non tocca più a te.",
+        "v2": "Adesso l'ispettore, quando gli serve qualcosa, chiama altri. In questura cambiano le facce. Le domande, a quanto raccontano, sono sempre quelle."
+      }
+    },
+    "st-officer-favour": {
+      "title": "Meno controlli, in cambio di un orario",
+      "body": {
+        "v1": "L'ispettore nuovo manda a dire che ha una proposta: meno controlli ai cancelli, se il gruppo gli fa sapere in anticipo da che parte arriva e a che ora. {witness} ci trova subito il difetto: «E dopo l'orario, che cosa vorrà sapere?»",
+        "v2": "«Ci guadagniamo tutti.» L'ispettore nuovo chiama con uno scambio in mente: lui alleggerisce i cancelli, voi gli dite prima che strada fate. {witness} ha sentito la telefonata e vuole sapere chi sarebbero, di preciso, questi «tutti»."
+      },
+      "choice": {
+        "accept": "Accetti lo scambio",
+        "group": "Prima ne parli con tutto il gruppo",
+        "refuse": "Niente scambi"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Dieci minuti di coda",
+          "body": "Mandi strada e orario, e da lì in avanti ai cancelli si passa in dieci minuti. In curva qualcuno si chiede come mai, e la risposta fa il giro senza di te. {witness} te l'aveva detto e non te lo ripete. Ti saluta, risponde se chiedi, e si siede altrove."
+        },
+        "groupOk": {
+          "title": "Compresa la parte comoda",
+          "body": "Racconti la proposta dall'inizio, compresa la parte che farebbe comodo a tutti. Discutono in tanti, senza urlare, e il no arriva quasi da solo. {witness} lo mette a verbale con una grafia bellissima. All'ispettore lo riferisci tu, in una riga."
+        },
+        "groupBad": {
+          "title": "Una cosa che non hai fatto",
+          "body": "Lo spieghi male, e mezza sala capisce che hai già accettato. Passi la serata a difenderti da una cosa che non hai fatto. {witness} avrebbe voluto discuterne prima in direttivo, e te lo ripete fino al parcheggio. All'ispettore, il giorno dopo, rispondi di no."
+        },
+        "refuse": {
+          "title": "Una coda onesta",
+          "body": "L'ispettore ringrazia lo stesso, con la voce di chi richiamerà. Ai cancelli continuano ad aprire ogni zaino. {witness}, in fila con le tasche già rovesciate, sostiene che almeno è una coda onesta."
+        }
+      }
+    },
+    "st-officer-name": {
+      "title": "Una foto sgranata",
+      "body": {
+        "v1": "Un cappuccio, una sciarpa fin sugli occhi, mezzo braccio alzato: la foto è così sgranata che potrebbe essere chiunque. L'ispettore nuovo la gira verso di te. «Mi basta un nome.» {witness} aspetta in corridoio, dietro il vetro.",
+        "v2": "«È uno dei vostri, credo.» L'ispettore nuovo ha voluto vederti nel suo ufficio, e stavolta non propone scambi. Ti mostra una foto presa da una telecamera, tutta puntini, e vuole un nome. {witness} ha fatto la strada con te, ma deve aspettare in corridoio."
+      },
+      "choice": {
+        "silence": "«Non riconosco nessuno»",
+        "lawyer": "Solo con l'avvocata accanto, 80 € di cassa legale",
+        "vague": "«Mi sembra di averlo visto, forse»"
+      },
+      "outcome": {
+        "silence": {
+          "title": "La stessa risposta",
+          "body": "Lui avvicina la foto, tu ripeti la frase. Prima di lasciarti uscire aggiunge due righe a una cartellina con il tuo cognome, più spessa di quanto immaginassi. In macchina {witness} vuole sapere tutto, e ti fa rifare la voce dell'ispettore due volte."
+        },
+        "lawyer": {
+          "title": "Tre risposte corte",
+          "body": "L'avvocata arriva dopo un'ora e legge ogni riga prima che tu apra bocca. Dalla cassa legale escono 80 €. Le tue risposte sono tre, cortissime, e una te la fa accorciare ancora. In corridoio ti spiega perché, e ti conviene ricordartelo."
+        },
+        "vagueOk": {
+          "title": "Un forse di troppo",
+          "body": "L'ispettore aspetta il resto della frase, e il resto non c'è. Ti chiede dove, quando, con chi. «In mezzo a tanti.» Rimette via la foto e ti ringrazia con poca convinzione. A {witness} riferisci tutto, forse compreso."
+        },
+        "vagueBad": {
+          "title": "Una frase che cammina",
+          "body": "Nomi non ne hai fatti. Ma quel «mi sembra» esce dalla questura quasi prima di te, e quando arriva in curva è diventato «ha parlato». Qualcuno smette di salutarti. {witness} ti fa ripetere la frase esatta, parola per parola. «Bastava un no.»"
+        }
+      }
+    },
+    "st-officer-transfer": {
+      "title": "L'ispettore saluta",
+      "body": {
+        "v1": "Lo trasferiscono. L'ispettore, che per voi è rimasto sempre quello nuovo, è venuto a dirtelo di persona, sul marciapiede, con la cravatta allentata. {witness} resta un passo indietro e controlla chi passa.",
+        "v2": "«Altra città, altra curva. Volevo salutare.» L'ispettore nuovo non ha fatto in tempo a diventare vecchio: lo trasferiscono. Dopo la faccenda della foto non pensavi di trovartelo davanti, e {witness} ancora meno."
+      },
+      "choice": {
+        "hand": "Gli dai la mano",
+        "nod": "Un cenno con la testa",
+        "next": "Pensi già a quello che verrà"
+      },
+      "outcome": {
+        "handOk": {
+          "title": "Due secondi",
+          "body": "Gliela dai, e dura due secondi. Lui dice che da voi ha imparato a leggere gli striscioni, tu che da lui hai imparato a leggere i verbali. In strada non passa anima viva. {witness} tossisce, e ognuno va per conto suo."
+        },
+        "handSeen": {
+          "title": "Due della curva all'angolo",
+          "body": "Proprio in quel momento svoltano l'angolo due della curva. Salutano, tirano dritto, e la sera lo raccontano. Quando la storia torna da te, la stretta di mano è diventata un abbraccio."
+        },
+        "nod": {
+          "title": "La freccia",
+          "body": "Lui ne fa uno uguale. Risale in macchina e mette la freccia, anche se la strada è vuota. {witness} chiede se era tutto lì. Era tutto lì."
+        },
+        "next": {
+          "title": "Mezza pagina da imparare",
+          "body": "Lui sta ancora parlando, e tu pensi a chi prenderà il suo posto. La sera, con {witness}, scrivete come ci si comporta: chi risponde al telefono, in quanti si va, che cosa non si dice. Viene mezza pagina, da imparare e poi stracciare."
+        }
+      }
+    },
+    "st-pitch-ask": {
+      "title": "Le reti del campo di periferia",
+      "body": {
+        "v1": "La sera, dopo il lavoro, {coachy} allena una squadra di bambini su un campo di periferia. Le porte sono senza reti, e di palloni buoni ne restano due. «Al gruppo si può chiedere?» {doubter} risponde prima di te: «Noi siamo ultras, non una banca.»",
+        "v2": "«Quando segnano, il pallone finisce nel canale.» {coachy} la sera allena dei bambini in periferia, e mancano i soldi per le reti e per i palloni nuovi. Lo racconta senza chiedere, ma {doubter} ha capito e mette le mani avanti: «Noi siamo ultras, non una banca.»"
+      },
+      "choice": {
+        "pay": "Paga la cassa del gruppo, 250 €",
+        "work": "Ci andate a lavorare voi",
+        "no": "Non tocca al gruppo"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Tre palloni sulle ginocchia",
+          "body": "Dalla cassa escono 250 €, e reti e palloni li scegli insieme a {coachy}. Nel bagagliaio non ci sta tutto: tre palloni viaggiano sulle tue ginocchia. {doubter} chiede lo scontrino, lo legge riga per riga e te lo ridà senza commenti."
+        },
+        "work": {
+          "title": "Un paio di mattine",
+          "body": "Vi trovate in otto, un paio di mattine, con le pale, il fil di ferro e due vecchie reti da rammendare. {coachy} dirige i lavori con il fischietto. I palloni restano quelli, gonfiati meglio. Torni a casa con la schiena a pezzi e di ottimo umore."
+        },
+        "no": {
+          "title": "Bisognava chiederlo",
+          "body": "Dici che i soldi del gruppo servono ad altro. {coachy} risponde che bisognava chiederlo, e cambia argomento troppo in fretta. {doubter} ti offre una birra, soddisfazione rara. Al campo si continuerà a correre dietro ai palloni."
+        }
+      }
+    },
+    "st-pitch-over": {
+      "title": "Le luci del campo",
+      "body": {
+        "v1": "Il campo resta dov'è, con voi o senza di voi. Dei bambini che ci giocano, adesso, ti arriva qualche notizia ogni tanto.",
+        "v2": "La sera, in periferia, le luci del campo si accendono alla solita ora. Di quello che il gruppo può farci, però, non ti occupi più tu."
+      }
+    },
+    "st-pitch-parents": {
+      "title": "I genitori hanno fatto domande",
+      "body": {
+        "v1": "Al campo qualche genitore ha scoperto chi è che dà una mano alla squadra, e non ne è contento. Una madre ha chiesto a {coachy} se siate «quelli che si vedono al telegiornale». {doubter} lo trova quasi un complimento.",
+        "v2": "«Ma lei lo sa, che gente è?» Un padre l'ha detto a {coachy} a bordo campo, dopo aver saputo che una mano, al campo, la dà il gruppo {group}. In tre parlano di tenere a casa i figli. {doubter} allarga le braccia: «Io l'avevo detto.»"
+      },
+      "choice": {
+        "meet": "Li incontri tu",
+        "coachy": "Ci parla {coachy}",
+        "back": "Vi tirate indietro"
+      },
+      "outcome": {
+        "meetOk": {
+          "title": "«Non per offendere»",
+          "body": "Rispondi a tutto, anche alle domande che cominciano con «non per offendere». Una madre vuole sapere se in curva si dicono parolacce. Dici di sì, e scappa da ridere anche a lei. Un padre, andando via, ti chiede se avanza una sciarpa."
+        },
+        "meetBad": {
+          "title": "«E in cambio?»",
+          "body": "Arrivi con un discorso pronto, e si sente che è pronto. Un padre domanda che cosa volete in cambio. «Niente» non gli basta, e lo ripeterà in giro. I bambini continuano a venire, ma quando passate c'è sempre un genitore che li chiama più vicino."
+        },
+        "coachy": {
+          "title": "Vicino agli spogliatoi",
+          "body": "{coachy} li riunisce accanto agli spogliatoi: «I vostri figli me li affidate tre sere a settimana. Fidatevi anche di chi ci porto.» Due restano dubbiosi, gli altri passano a parlare di orari. In curva la frase è già arrivata, e la citano."
+        },
+        "back": {
+          "title": "Quello che c'è resta",
+          "body": "Fai sapere ai genitori che il gruppo si fa da parte. Quello che avete sistemato resta al campo. «Avete fatto presto», dice {coachy}, e sul «presto» si ferma un attimo. {doubter}, invece, ti aggiorna con entusiasmo sui turni delle bandiere."
+        }
+      }
+    },
+    "st-pitch-sunday": {
+      "title": "Una partita di bambini",
+      "body": {
+        "v1": "Siete andati a vederli giocare, in una decina. {doubter} è lì «solo per controllare», e sa già come si chiama il portiere. {coachy} dalla panchina vi ha visti, e si raddrizza il fischietto sul petto.",
+        "v2": "«Io sono qui solo per controllare.» Che cosa, {doubter} non lo spiega. Sta per giocare la squadra di {coachy}. Qualche genitore si volta verso di voi, e dal campo un terzino alto un metro vi saluta con tutte e due le mani."
+      },
+      "choice": {
+        "sing": "Attaccate un coro",
+        "fence": "State alla rete, zitti",
+        "away": "Chiedete il risultato e andate via"
+      },
+      "outcome": {
+        "singOk": {
+          "title": "A richiesta degli avversari",
+          "body": "Cominciate con le mani, poi con la voce. Dopo un minuto metà dei bambini gioca voltata verso di voi, e {coachy} grida di pensare al pallone. Cantano anche due nonne. Quando smettete, a chiedere il bis è la squadra avversaria."
+        },
+        "singBad": {
+          "title": "Un volume da stadio",
+          "body": "Siete in dieci, e abituati a farvi sentire da lontano. Al primo coro un bambino si blocca con il pallone fra i piedi, un altro va a cercare la madre. {coachy} vi fa segno di abbassare, poi di smettere. I genitori hanno smesso di chiacchierare."
+        },
+        "fence": {
+          "title": "Le dita nella rete",
+          "body": "Restate zitti, con le dita infilate nella rete. A ogni tiro la gamba di {doubter} parte per conto suo. Un bambino cade, e il primo «su, che non è niente» arriva da lì. Al ritorno {doubter} s'informa su dove si gioca la volta dopo."
+        },
+        "away": {
+          "title": "Di passaggio",
+          "body": "Vi affacciate al cancello, chiedete a quanto stanno, alzate il pollice e ripartite. {coachy} vi aveva tenuto un pezzo di panchina. La sera ti scrive il risultato finale, senza aggiungere altro."
+        }
+      }
+    },
+    "st-pitch-shirt": {
+      "title": "Maglie nuove, ancora da scrivere",
+      "body": {
+        "v1": "{coachy} apre la scatola e ne tira fuori una: le maglie nuove dei bambini sono arrivate. Davanti c'è spazio per una scritta, e più d'uno ha già proposto il nome del gruppo. {doubter} storce il naso: «Su una maglia di quella misura?»",
+        "v2": "«Qui davanti ci scriviamo qualcosa?» Le maglie nuove della squadra di {coachy} sono arrivate, ancora piegate, e sul petto c'è un rettangolo vuoto. {doubter} lo misura con la mano aperta. L'idea la aspettano da te."
+      },
+      "choice": {
+        "name": "Il nome del gruppo",
+        "blank": "Niente, resta bianca",
+        "ball": "Decidono i bambini, fino a 60 € di cassa"
+      },
+      "outcome": {
+        "name": {
+          "title": "Sotto il colletto",
+          "body": "Lo stampate piccolo, sotto il colletto. {coachy} le distribuisce chiamando i numeri, e una finisce subito a rovescio. La foto fa il giro degli altri gruppi della curva, che si mangiano le mani. Fra i genitori c'è chi, sopra, fa tenere la tuta anche in partita."
+        },
+        "blank": {
+          "title": "Un rettangolo bianco",
+          "body": "A chi vuole sapere da dove vengano gli aiuti, {coachy} fa il vostro nome a voce, e nel quartiere la cosa piace più di una scritta. Anche a {doubter} il bianco va bene: «Così se perdono non c'entriamo.»"
+        },
+        "ball": {
+          "title": "A maggioranza",
+          "body": "Lo domandate a loro, e della scritta non gliene importa niente: vogliono un pallone nuovo, «ma uno di quelli veri». Costa 60 €, dalla cassa. {coachy} lo tira fuori a fine allenamento, e l'allenamento dura un'altra ora."
+        }
+      }
+    },
+    "ou-promoted": {
+      "title": "Arrivati con la promozione",
+      "body": {
+        "v1": "Dopo la promozione {club, del} vogliono venire in curva tutti. Chiedono dove si sta, che cori si cantano, se la sciarpa è obbligatoria. {veteran} borbotta risposte di una sillaba. {newcomer}, che nel gruppo c'è da poco, si domanda se ce l'abbia anche con chi è appena entrato.",
+        "v2": "«E quando si perdeva, dov'erano?» {veteran} ce l'ha con quelli arrivati insieme alla promozione {club, del}, pochi mesi fa, e non abbassa la voce. A due passi c'è {newcomer}, che è nel gruppo da poco e ha sentito benissimo."
+      },
+      "choice": {
+        "pull": "«Chi canta è dei nostri»",
+        "before": "Ricordi a tutti chi c'era prima",
+        "count": "Contate chi resterà quando si perderà"
+      },
+      "outcome": {
+        "pull": {
+          "title": "Tre in più",
+          "body": "Lo dici in modo che ti sentano tutti e due. La volta dopo {newcomer} ne porta altri tre, che i cori li hanno studiati per strada. A te questa confusione mette allegria. {veteran} si sposta qualche metro più in là, con l'aria di chi trasloca."
+        },
+        "before": {
+          "title": "Gli anni magri",
+          "body": "Racconti le gradinate mezze vuote e i ritorni a notte fonda, e {veteran} aggiunge i nomi che dimentichi. {newcomer} ascolta tutto. Poi chiede se per contare qualcosa bisognava esserci, e la domanda resta senza risposta."
+        },
+        "count": {
+          "title": "Pronostici in una busta",
+          "body": "Ognuno scrive quanti ne resteranno alla prima serie storta. {veteran} scrive tre, {newcomer} trenta. Tu prepari turni e posti per una via di mezzo. I pronostici finiscono in una busta chiusa, e chi sbaglia di più pagherà la benzina."
+        }
+      }
+    },
+    "ou-relegated": {
+      "title": "Una categoria più giù",
+      "body": {
+        "v1": "{leaving} lo annuncia mentre si parla d'altro: quest'anno non rinnova niente. La retrocessione è di pochi mesi fa e brucia ancora. {loyal}, che ne ha viste altre, sta studiando sulla carta le trasferte nuove e chiede dove si mangia bene.",
+        "v2": "«Io quest'anno passo.» Per {leaving} la retrocessione {club, del}, pochi mesi fa, è stata di troppo. {loyal} non si scompone: «Se smettevo a ogni retrocessione, avevo un hobby.» Gli altri ascoltano, e qualcuno sta facendo i conti in silenzio."
+      },
+      "choice": {
+        "speech": "Parli a tutti",
+        "call": "Chiami {leaving}",
+        "wait": "«Chi vuole restare, resta»"
+      },
+      "outcome": {
+        "speechOk": {
+          "title": "Senza promettere niente",
+          "body": "Di risalire non prometti niente. Dici che cosa c'è da fare adesso, e quante mani servono. A metà ti interrompono, ma per offrirsi. Torni a casa senza voce, con la testa già alla prossima trasferta."
+        },
+        "speechBad": {
+          "title": "La parola «progetto»",
+          "body": "Ti scappa la parola «progetto», che in curva hanno sentito solo dai dirigenti. Da lì in poi ti ascoltano per educazione. Due escono a fumare e non rientrano, e anche a te passa la voglia di arrivare in fondo."
+        },
+        "call": {
+          "title": "Un «vediamo»",
+          "body": "Per mezz'ora parla {leaving}: i soldi, la rabbia, i sabati buttati. Non chiedi di ripensarci. Chiedi se ogni tanto ci si può vedere lo stesso, e ti arriva un «vediamo» che assomiglia parecchio a un sì."
+        },
+        "wait": {
+          "title": "Chi c'è, c'è",
+          "body": "Non rincorri nessuno. {loyal} ti dà ragione: a ogni retrocessione, sostiene, si scopre chi veniva per la squadra e chi per i risultati. Da {leaving} arrivano solo saluti corti: forse una telefonata se l'aspettava."
+        }
+      }
+    },
+    "ou-referee": {
+      "title": "Il signore al bancone",
+      "body": {
+        "v1": "Al bancone del bar c'è un uomo che mescola il caffè da troppo tempo. {hothead} ti stringe il gomito: «È lui. L'arbitro.» La partita è di qualche anno fa, e {hothead} ricorda ancora il minuto.",
+        "v2": "«Io quella faccia la conosco.» {hothead} non ha abbassato abbastanza la voce. Accanto a voi, al bar, un signore posa il giornale: qualche anno fa ha arbitrato {club, il}, e ha capito benissimo accanto a chi sta bevendo il caffè."
+      },
+      "choice": {
+        "coffee": "Gli paghi il caffè",
+        "leave": "Porti via {hothead}",
+        "word": "Gli dici due parole, civili"
+      },
+      "outcome": {
+        "coffee": {
+          "title": "Offerto dalla curva",
+          "body": "Fai segno che paghi tu, 2 €. L'uomo vuole sapere chi ringraziare. «La curva.» Resta con la tazzina a mezz'aria, poi ride, e ridi anche tu. {hothead} è già in strada e, quando esci, cammina dieci metri avanti."
+        },
+        "leave": {
+          "title": "Fino al semaforo",
+          "body": "Prendi {hothead} sottobraccio e uscite. Fino al semaforo ti tocca il racconto completo dell'azione, con le posizioni di tutti e ventidue. Viene verde, poi rosso, poi di nuovo verde. L'azione non è ancora finita."
+        },
+        "wordOk": {
+          "title": "Rivista a casa",
+          "body": "Gli dici chi siete, e che quella partita ve la ricordate. «Anch'io. L'ho rivista a casa, la sera. Avevo sbagliato.» {hothead} aveva pronta una frase da anni, e invece gli stringe la mano. Poi vuole sapere del guardalinee."
+        },
+        "wordBad": {
+          "title": "Documenti, per favore",
+          "body": "Comincia civile. Poi lui dice che rifarebbe tutto uguale, {hothead} alza la voce e la barista alza la cornetta. Arriva una pattuglia, e i documenti che si fa dare sono i vostri."
+        }
+      }
+    },
+    "ou-councillor": {
+      "title": "Due stanze e una fotografia",
+      "body": {
+        "v1": "Un consigliere comunale vi offre uno spazio: due stanze, il riscaldamento, un affitto da niente. In cambio vorrebbe una foto con voi sulla porta. {keen}, che sta in direttivo, fa notare che una foto dura un secondo.",
+        "v2": "«Una stretta di mano, una foto, e le chiavi sono vostre.» Il consigliere comunale la mette così, dopo aver descritto le due stanze che il gruppo {group} potrebbe avere. {keen}, in direttivo, ha già deciso dove andrebbero gli striscioni."
+      },
+      "choice": {
+        "no": "Rifiutate",
+        "list": "Una lista per il quartiere, senza foto",
+        "all": "«Venga a dirlo a tutti, in riunione»"
+      },
+      "outcome": {
+        "no": {
+          "title": "Le stanze restano al comune",
+          "body": "Rispondi che uno spazio, se serve, lo cercherete da soli. Il consigliere si rimette in tasca le chiavi, che aveva portato davvero. Fra i vostri la cosa si sa, e piace. {keen} per giorni ti descrive il riscaldamento."
+        },
+        "listOk": {
+          "title": "Tre lampioni",
+          "body": "Un marciapiede, tre lampioni, la fontana che perde. Gli dai la lista e gli chiedi di lasciar perdere i fotografi. Qualche settimana dopo i lampioni si accendono, e nel quartiere sanno chi ringraziare. {keen} passa la sera apposta, per vederli."
+        },
+        "listBad": {
+          "title": "Di profilo",
+          "body": "La lista la prende, e la tiene bene in vista. Due giorni dopo siete su un giornale: lui che legge, tu di profilo, lo scatto fatto da una macchina parcheggiata. «Intesa con la curva», dice il titolo. Di quello che serve al quartiere non c'è una riga."
+        },
+        "all": {
+          "title": "Quinto all'ordine del giorno",
+          "body": "Gli dai giorno, ora e indirizzo, e spieghi che parlerebbe per quinto, dopo le bandiere e le chiavi del furgone. Dice che deve controllare l'agenda. Intanto prepari due righe da leggere in riunione, così la proposta la sentono tutti uguale, che venga o no."
+        }
+      }
+    },
+    "ou-podcast": {
+      "title": "Un'ora di domande in rete",
+      "body": {
+        "v1": "Due ragazzi registrano in una cantina un programma in rete sulle curve, e cercano qualcuno del gruppo {group}. {listener} non ha perso una puntata, e te ne riassume quattro prima che tu possa rispondere.",
+        "v2": "«Un'ora, domande libere, niente tagli.» Lo scrivono due ragazzi che in rete hanno un programma sulle curve, e vorrebbero uno di voi. {listener} li segue da sempre: sa chi dei due fa le domande cattive, e su che cosa."
+      },
+      "choice": {
+        "guest": "Ci vai tu",
+        "listener": "Ci va {listener}",
+        "no": "«Grazie, ma no»"
+      },
+      "outcome": {
+        "guestOk": {
+          "title": "Un'ora che diventa due",
+          "body": "Vogliono sapere quanto costa una trasferta, che cosa si dice a chi ha paura, perché non smetti. Alla terza ci metti tanto a rispondere, e la pausa la lasciano com'è. Sulla pagina del gruppo arriva gente che una curva l'ha vista solo da fuori."
+        },
+        "guestBad": {
+          "title": "Al quarantesimo",
+          "body": "Rispondi come un comunicato, e per mezz'ora provano a tirarti fuori una frase vera. Al quarantesimo la trovano, ed è quella sbagliata. In rete gira da sola, senza il resto. {listener} aveva invitato gente a sentirti, e adesso evita l'argomento."
+        },
+        "listenerOk": {
+          "title": "Appunti dimenticati",
+          "body": "{listener} arriva con un'ora di anticipo e tre pagine di appunti, che poi restano chiuse. Parla del primo coro imparato e di chi glielo insegnò. Ti chiama appena esce, e la voce trema ancora. In città, dopo, c'è chi dice di aver cambiato idea su di voi."
+        },
+        "listenerBad": {
+          "title": "Dieci minuti preparati",
+          "body": "{listener} dice in dieci minuti tutto quello che aveva preparato, e nei cinquanta che restano anche il resto. Una storia di pullman fa il giro della città, e il gruppo non ci fa una gran figura. A te arriva un messaggio felice: «Mi hanno chiesto di tornare!»"
+        },
+        "no": {
+          "title": "Un'altra puntata",
+          "body": "Ringraziano e chiamano un'altra curva. Quando la puntata esce, {listener} te la racconta e ti rifà le domande. A qualcuna rispondi, lì per lì, senza microfono."
+        }
+      }
+    },
+    "ou-tribune": {
+      "title": "Una lettera dalla tribuna",
+      "body": {
+        "v1": "«Paghiamo il biglietto intero e vediamo mezza partita.» Dalla tribuna si lamentano per iscritto: le bandiere della curva coprono la visuale. La prossima in casa è vicina, e {proud} ha già tre risposte pronte, una peggio dell'altra.",
+        "v2": "Quando la curva sventola, dalla tribuna una porta sparisce. L'hanno scritto loro, con tanto di firme, e fra poco si gioca di nuovo in casa. {proud} vuole rispondere: «Le bandiere stanno lì da prima dei loro cuscini.»"
+      },
+      "choice": {
+        "sing": "Un coro per la tribuna, senza offese",
+        "answer": "Uno striscione secco",
+        "letter": "Una risposta scritta, educata"
+      },
+      "outcome": {
+        "singOk": {
+          "title": "Istruzioni per battere le mani",
+          "body": "Due strofe per chi sta seduto, senza una parola storta. Le provate una sera e le mandate alla tribuna, registrate. La risposta arriva firmata da tutti: alla partita ci staranno, ma vogliono sapere in che punto si battono le mani. In curva lo canticchiano già."
+        },
+        "singBad": {
+          "title": "Niente posta",
+          "body": "Lo scrivete, lo provate, lo mandate alla tribuna con un saluto. Non arriva risposta. {proud} passa ogni sera a chiedere se c'è posta. Alla partita lo canterete comunque, e si vedrà se di là qualcuno si alza."
+        },
+        "answer": {
+          "title": "Cinque parole",
+          "body": "«Da qui si vede benissimo.» Cinque parole, già asciutte e pronte per la prossima in casa. {proud} le rilegge da tre distanze diverse, con soddisfazione crescente. La frase però esce in anticipo su un giornale, e i maleducati, nell'articolo, siete voi."
+        },
+        "letter": {
+          "title": "Distinti saluti",
+          "body": "Scrivi che sui calci d'angolo proverete ad abbassarle, e che per il resto una curva senza bandiere è una scala. Dalla tribuna ringraziano, sorpresi. {proud} si ferma a «gentili signori» e ti chiede se ti senti bene."
+        }
+      }
+    },
+    "ou-drums-loan": {
+      "title": "Un tamburo per una partita",
+      "body": {
+        "v1": "Al gruppo {otherGroup} si è rotto un tamburo, e i soldi per aggiustarlo non ci sono. Sono sempre meno, e senza quel colpo sotto non li si sente più. Ne chiedono uno a voi, per la prossima partita. {drummer} ha appoggiato una mano sul suo.",
+        "v2": "«Per una partita. Poi ve lo riportiamo.» Quelli di {otherGroup} sono rimasti in pochi e con pochi soldi, e adesso anche senza tamburo. {drummer}, che il tamburo da voi lo suona, fa domande da pediatra: dove dorme, chi lo tiene, chi lo copre se si bagna."
+      },
+      "choice": {
+        "lend": "Lo prestate",
+        "player": "Ci va anche {drummer}, a suonarlo",
+        "no": "«Serve a noi»"
+      },
+      "outcome": {
+        "lendOk": {
+          "title": "Avvolto in una coperta",
+          "body": "Se lo portano via la sera stessa, avvolto in una coperta. Il giorno dopo arriva a {drummer} il video di una prova: il tempo è giusto, la pelle è intera, la coperta è piegata lì accanto. Finita la partita, giurano, sarà di nuovo da voi."
+        },
+        "lendBad": {
+          "title": "Alla prima prova",
+          "body": "Alla partita non ci arriva: la pelle si apre alla prima prova. Te lo riportano in tre, per dirtelo in faccia. La riparazione costa 90 €, e li mette la vostra cassa, perché loro non li hanno. {drummer} passa un dito sullo strappo e non ti rivolge la parola."
+        },
+        "player": {
+          "title": "Venti metri più in là",
+          "body": "«Il tamburo va dove vado io.» Alla prossima {drummer} suonerà con loro, venti metri più in là. Una sera ci va a provare e torna con un ritmo che non conoscevate. Quelli di {otherGroup} hanno già scelto chi terrà l'acqua. Da voi ci sarà un tamburo in meno, e già ti pesa."
+        },
+        "no": {
+          "title": "Con le mani",
+          "body": "Loro ringraziano lo stesso, ed era meglio se si arrabbiavano. {drummer} tira il fiato e ricontrolla i tiranti, uno per uno. Alla prossima, da quella parte della curva, il tempo lo terranno con le mani."
+        }
+      }
+    },
+    "ou-over-chant": {
+      "title": "Uno sopra l'altro",
+      "body": {
+        "v1": "Da una parte voi, dall'altra il gruppo {otherGroup}, e in mezzo gente che non sa più quale coro seguire. Vi cantate sopra a vicenda, e di smettere non se ne parla. {singer} vorrebbe più voci. La prossima in casa è vicina.",
+        "v2": "«Appena apriamo bocca, attaccano loro.» {singer} parla del gruppo {otherGroup}, dove di voi raccontano la stessa cosa. Fra poco si gioca in casa. A vederla da fuori la curva è una sola, a sentirla no."
+      },
+      "choice": {
+        "louder": "Più forte voi",
+        "turns": "Proponi dei turni",
+        "stop": "Vi fermate voi per primi"
+      },
+      "outcome": {
+        "louderOk": {
+          "title": "Prova nel piazzale",
+          "body": "Convochi tutti in un piazzale, una sera, a provare. Vengono anche quelli che non vengono mai, e dal palazzo di fronte aprono le finestre per ascoltare. Negli altri gruppi se ne parla con rispetto. Quelli di {otherGroup}, il giorno dopo, provano anche loro, e a voi hanno tolto il saluto."
+        },
+        "louderBad": {
+          "title": "In nove nel piazzale",
+          "body": "Convochi una prova in un piazzale per far sentire quanti siete, e siete in nove. Passa uno di {otherGroup}, riprende tutto e saluta con la mano. In curva il video l'hanno visto in tanti. {singer} propone di dire che era una riunione."
+        },
+        "turnsOk": {
+          "title": "Testa o croce",
+          "body": "Vi trovate in quattro, a metà strada: un pezzo di partita comincia un gruppo, un pezzo comincia l'altro. Sul primo turno si discute mezz'ora, poi si tira una moneta, che entrambi vogliono controllare. Alla prossima in casa si prova così."
+        },
+        "turnsBad": {
+          "title": "Tutti primi",
+          "body": "I turni andrebbero bene, dicono quelli di {otherGroup}, purché comincino sempre loro. Rispondi, ti rispondono, e in un minuto parlate tutti insieme. {singer} osserva che è esattamente come in curva. Non aiuta."
+        },
+        "stop": {
+          "title": "Se attaccano loro",
+          "body": "Alla prossima, se attaccano loro, vi fermate voi. Lo mandi a dire al gruppo {otherGroup}, dove si aspettavano tutt'altro. {singer} vuole sapere se bisogna anche battere le mani. «Se il coro è bello, sì.» Era la risposta sbagliata."
+        }
+      }
+    },
+    "ou-school-fight": {
+      "title": "Una lite nell'intervallo",
+      "body": {
+        "v1": "A scuola il figlio di {father} si è picchiato con un altro ragazzo, figlio di uno di {otherGroup}. Sul registro il motivo occupa una parola: «curva». {father} l'ha fotografato, e te lo mostra senza sapere bene che cosa chiederti.",
+        "v2": "«Ha detto che noi non cantiamo.» È la spiegazione che il figlio di {father} ha dato alla preside. L'altro ragazzo è figlio di uno di {otherGroup}, e adesso la tensione che c'è in curva è arrivata nei corridoi di una scuola. {father} vuole sapere che cosa ne pensi."
+      },
+      "choice": {
+        "meet": "Vi vedete con loro, genitori compresi",
+        "father": "Stai con {father}",
+        "kids": "«È roba da ragazzi»"
+      },
+      "outcome": {
+        "meetOk": {
+          "title": "Il professore di matematica",
+          "body": "I grandi si spiegano per dieci minuti, molto seri. Poi vi accorgete che i due ragazzi, di fianco, ridono del professore di matematica. {father} paga il primo giro, quelli di {otherGroup} il secondo. Vi salutate scambiandovi i numeri di telefono, e non era mai successo."
+        },
+        "meetBad": {
+          "title": "Chi ha cominciato",
+          "body": "«Ha cominciato il tuo.» «No, il tuo.» Lo dicono i genitori. I ragazzi stanno a testa bassa e vorrebbero essere altrove. Quelli di {otherGroup} si alzano prima del caffè, e fuori ne parleranno a modo loro."
+        },
+        "father": {
+          "title": "Dalla vostra parte",
+          "body": "Dici a {father} che il gruppo sta con la sua famiglia, e lo ripeti a chi te lo chiede. Una mano sulla spalla, un grazie. Al gruppo {otherGroup} la frase arriva in una versione più corta e più dura, e se la tengono da parte."
+        },
+        "kids": {
+          "title": "Per colpa dei grandi",
+          "body": "Dici che domani saranno di nuovo amici. «Hanno litigato per noi, mica per una penna.» {father} aspetta che tu aggiunga qualcosa, poi guarda l'ora: deve andare a prenderlo."
+        }
+      }
+    },
+    "ou-policeman-son": {
+      "title": "Il mestiere di suo padre",
+      "body": {
+        "v1": "Il padre di {lad} fa il poliziotto. Si è saputo da altri, e in una sera lo sapevano tutti. {lad}, che nel gruppo c'è da poco, non l'aveva detto. Per {wary} il discorso è già chiuso: «Fuori.»",
+        "v2": "«Me l'avessero chiesto, l'avrei detto.» {lad} è nel gruppo da poco, e adesso si sa che suo padre è un poliziotto. {wary} non vuole sentire spiegazioni: chi tace su questo, dice, può tacere su tutto."
+      },
+      "choice": {
+        "stay": "{lad} resta",
+        "talk": "Ne parlate in tre",
+        "out": "Meglio che {lad} se ne vada"
+      },
+      "outcome": {
+        "stayOk": {
+          "title": "Un cognome qualunque",
+          "body": "«Nel gruppo c'è {lad}, non suo padre.» {wary} esce sbattendo la porta. Passano le settimane, {lad} carica, monta, canta, e il cognome torna a essere un cognome. Due dei più duri vengono a dirti che avevi visto giusto. {wary} no."
+        },
+        "stayBad": {
+          "title": "Voci che si abbassano",
+          "body": "{lad} resta, e da allora si offre per ogni lavoro. Quando entra, però, le voci si abbassano, e c'è chi la colpa la dà a te. {wary} lo ripete a chiunque: «Se succede qualcosa, sapete chi ringraziare.»"
+        },
+        "talk": {
+          "title": "Domande dure",
+          "body": "Due ore, in tre. {lad} racconta che a casa della curva non si parla, e della questura nemmeno. {wary} fa domande dure, ma le risposte le ascolta. {lad} resta, e certe cose per adesso non le sentirà. Glielo dite in faccia."
+        },
+        "out": {
+          "title": "«Per tutti»",
+          "body": "Dici che è meglio così, per tutti. {lad} chiede se in quel «tutti» ci sei anche tu, poi saluta. Per qualche tempo non si farà vedere. {wary} ti dà ragione. Tu quella sera la ragione la vorresti restituire."
+        }
+      }
+    },
+    "ou-cleaners": {
+      "title": "Chi pulisce la curva",
+      "body": {
+        "v1": "La mattina passi davanti allo stadio con {witness}. I cancelli sono aperti, e in curva c'è gente con le scope: bicchieri, cartacce, nastro adesivo appiccicato ai gradoni. Una buona parte è roba vostra.",
+        "v2": "«Qui si va avanti fino a mezzogiorno.» L'uomo con la ramazza parla da solo, non sa nemmeno chi siate. Tu e {witness} passavate di lì, stamattina, e dal cancello aperto si vede com'è la curva dopo di voi."
+      },
+      "choice": {
+        "bags": "Prendete dei sacchi e date una mano",
+        "coffee": "Porti il caffè a tutti, 10 € tuoi",
+        "nothing": "Vi allontanate"
+      },
+      "outcome": {
+        "bags": {
+          "title": "Dalla vostra fila",
+          "body": "Cominciate dalla fila dove state di solito. {witness} trova due accendini e un guanto, e del guanto conosce il padrone. A mezzogiorno è finita. Uno di loro vi domanda se venite anche la volta dopo, e scherza solo a metà."
+        },
+        "coffee": {
+          "title": "Dieci minuti di pausa",
+          "body": "Spendi 10 € di tasca tua e torni con un vassoio di bicchierini. Si siedono sui gradoni, e viene fuori che uno di loro tifa per un'altra squadra. «Pulire qui è la mia penitenza.» Ridi ancora per strada."
+        },
+        "nothing": {
+          "title": "Dall'altro marciapiede",
+          "body": "Attraversate la strada. «Almeno i bicchieri potevamo portarli via noi», dice {witness}. Rispondi che c'è chi lo fa di mestiere. È vero, e il discorso finisce lì, un po' prima di quanto dovrebbe."
+        }
+      }
+    },
+    "ou-camp-beds": {
+      "title": "Un palazzo senza gas",
+      "body": {
+        "v1": "C'è stata una perdita di gas, e hanno sgomberato un palazzo intero. Per qualche notte servono posti dove dormire, e in sede lo spazio c'è. {neighbour} abita lì accanto e li conosce tutti. {cautious}, in direttivo, vuole sapere chi risponde se succede qualcosa.",
+        "v2": "«Sono ancora sul marciapiede, con le borse della spesa.» {neighbour} abita accanto al palazzo sgomberato per una perdita di gas, e chiede se la sede può aprire per qualche notte. {cautious}, che sta in direttivo, pensa all'assicurazione."
+      },
+      "choice": {
+        "open": "Aprite la sede, 60 € dalla cassa",
+        "blankets": "Portate delle coperte",
+        "no": "La sede resta chiusa"
+      },
+      "outcome": {
+        "open": {
+          "title": "Sotto gli striscioni",
+          "body": "Brande in prestito, latte, biscotti: 60 € dalla cassa. La prima notte dormono in undici sotto gli striscioni, più un cane che ce l'ha con i tamburi. {neighbour} resta fino a tardi. {cautious} ripete che è una pazzia, e lo dice sottovoce per non svegliarli."
+        },
+        "blankets": {
+          "title": "Due sacchi pieni",
+          "body": "Girate per le case e mettete insieme due sacchi di coperte. Li portate nella palestra dove il comune ha sistemato le famiglie. Una signora ne riconosce una: l'aveva regalata lei, a un matrimonio. {neighbour} la aiuta a piegarla."
+        },
+        "no": {
+          "title": "Posti in casa",
+          "body": "Dici che la sede non è fatta per dormirci, e che i rischi sarebbero vostri. {neighbour} non discute, e due persone se le porta a casa. Nel quartiere, nei giorni dopo, si racconta chi ha aperto e chi no."
+        }
+      }
+    },
+    "ou-twin-young": {
+      "title": "Amici, ma perché",
+      "body": {
+        "v1": "Con la tifoseria {friend, del} siete amici da tempo, e i loro ragazzi non sanno più perché. Uno ha chiesto a {host} se vi eravate conosciuti in vacanza. {host} con i loro vecchi si telefona a ogni compleanno. Di questi non ha nemmeno un numero.",
+        "v2": "«Ma noi e voi, di preciso, perché siamo amici?» La domanda è di un ragazzo della curva {friend, del}, e {host} non ha saputo da dove cominciare. Con i loro vecchi, che conosce tutti, certe cose non si sono mai spiegate. Con i giovani, a quanto pare, bisogna."
+      },
+      "choice": {
+        "host": "Una cena per i loro giovani, 80 € di cassa",
+        "listen": "Chiami i loro vecchi e ascolti",
+        "cold": "«Se non lo sanno, si vedrà»"
+      },
+      "outcome": {
+        "host": {
+          "title": "Come vi siete conosciuti",
+          "body": "Arrivano affamati, e la cena la paga la cassa: 80 €. {host} racconta come vi siete conosciuti, e si zittiscono anche i vostri giovani, che non l'avevano mai sentito. A mezzanotte i vecchi sbadigliano e gli altri si scambiano i numeri."
+        },
+        "listen": {
+          "title": "Una gomma a terra",
+          "body": "Chiami e per un'ora parli pochissimo. Secondo loro cominciò tutto con una gomma a terra, secondo {host} con un pullman sbagliato. Ti appunti le due versioni. Ai loro ragazzi, promettono, la racconteranno, appena si mettono d'accordo."
+        },
+        "cold": {
+          "title": "Un messaggio corto",
+          "body": "Fai sapere che un'amicizia, se va spiegata, forse non è più la stessa. Dalla curva {friend, del} rispondono con una riga, loro che ne mandavano venti. {host} esce a fare una telefonata, e la telefonata è lunga."
+        }
+      }
+    },
+    "ou-returned-wallet": {
+      "title": "«Uno della curva»",
+      "body": {
+        "v1": "Fra le lettere a un giornale c'è quella di un signore che ringrazia chi gli ha riportato il portafoglio, soldi compresi. «Uno della curva», ha scritto. È {finder}, che nel gruppo c'è da poco. Non l'aveva raccontato, e preferirebbe non farlo adesso.",
+        "v2": "«Dentro c'era la foto di un cane. Che dovevo fare?» {finder}, nel gruppo da poco, ha trovato un portafoglio e l'ha riportato. Il padrone ha scritto a un giornale, ringraziando «uno della curva». «Il nome però lasciamolo stare», dice {finder}."
+      },
+      "choice": {
+        "tell": "Lo raccontate sulla pagina del gruppo",
+        "quiet": "Resta fra voi, come vuole {finder}",
+        "dinner": "Una pizza insieme, 20 € dalla cassa"
+      },
+      "outcome": {
+        "tell": {
+          "title": "Tre righe e una lettera",
+          "body": "La foto della lettera, tre righe, e il nome solo dopo un sì strappato a fatica. In un giorno lo leggono più persone di qualunque comunicato. La fruttivendola regala a {finder} due arance e fa dieci domande. Te lo racconta senza ridere."
+        },
+        "quiet": {
+          "title": "Un posto nella fila",
+          "body": "Con chi è fuori non ne parli. Dentro il gruppo, però, le cose si sanno, e la volta dopo a {finder} fanno posto nella fila senza spiegare perché. A te arriva un «grazie» che non riguarda il portafoglio."
+        },
+        "dinner": {
+          "title": "Contati due volte",
+          "body": "La cassa ci mette 20 €. {finder} ripete che non ha fatto niente di speciale. Al secondo trancio ammette di aver contato i soldi due volte, sul marciapiede, prima di suonare il campanello. «Erano tanti.» Ordinate anche il dolce."
+        }
+      }
+    },
+    "ou-tv-monday": {
+      "title": "Di sera, in mezzo alla settimana",
+      "body": {
+        "v1": "La televisione ha spostato un'altra partita di sera, a metà settimana. {planner} gli orari ormai li scrive a matita. Fra voi c'è chi esce dal lavoro alle otto e chi la mattina dopo attacca alle cinque, e il conto di chi può venire si fa in fretta.",
+        "v2": "«E io alle cinque chi mi sveglia?» In curva lo chiedono in tanti, da quando la televisione vuole le partite di sera, in mezzo alla settimana. {planner} raccoglie i nomi di chi c'è. Ha portato una penna nuova, e per ora la usa poco."
+      },
+      "choice": {
+        "banner": "Uno striscione, 30 € dalla cassa",
+        "cars": "Organizzate le macchine",
+        "few": "Ci va chi può"
+      },
+      "outcome": {
+        "bannerOk": {
+          "title": "I clacson dei furgoni",
+          "body": "Stoffa e vernice, 30 € dalla cassa: «La sveglia suona anche per noi». Lo appendete a un cavalcavia, e all'alba suonano il clacson i furgoni. Altri gruppi vi scrivono che la frase avrebbero voluto trovarla loro."
+        },
+        "bannerBad": {
+          "title": "Chi paga i conti",
+          "body": "La cassa ci mette 30 €. «La sveglia suona anche per noi», avete scritto, e ce l'avete con la televisione. Alla società, che con la televisione ci paga gli stipendi, non fa ridere. Telefonano per chiedere se si poteva evitare."
+        },
+        "cars": {
+          "title": "I nomi dentro le macchine",
+          "body": "Con {planner} parti dal fondo: prima chi si alza presto, poi chi può guidare. Chi attacca alle cinque dorme dietro, al ritorno, e davanti uno resta sveglio con chi guida. {planner} disegna le macchine su un cartone, con i nomi dentro, e lo appende."
+        },
+        "few": {
+          "title": "Un elenco corto",
+          "body": "Ci va chi può, e possono in pochi. {planner} ti legge i nomi a voce alta, e ci mette meno del previsto. A deciderlo sembrava normale, a sentire l'elenco un po' meno."
+        }
+      }
+    },
+    "ou-museum": {
+      "title": "La pezza al museo",
+      "body": {
+        "v1": "Il museo della città prepara una mostra sullo stadio, e vorrebbe la vostra pezza al centro della sala. La direttrice parla di luci basse e di temperatura costante. {keeper} si fa ripetere due volte la parola «costante».",
+        "v2": "Di tutta la lettera del museo, {keeper} ha sentito soltanto la parola «prestito». Preparano una mostra sullo stadio, e chiedono la pezza del gruppo {group}: sotto vetro, con l'assicurazione e un cartellino. {keeper} vuole sapere se il vetro si apre dall'interno."
+      },
+      "choice": {
+        "lend": "La prestate, sotto vetro",
+        "photos": "Soltanto fotografie",
+        "no": "La pezza non si muove"
+      },
+      "outcome": {
+        "lend": {
+          "title": "Un patto scritto",
+          "body": "La prestate con un patto scritto: a ogni partita torna da voi, e la mattina dopo rientra in sala. Ci va mezza città, e più di un padre legge il cartellino ai figli. {keeper} ci passa tutti i pomeriggi, sta in piedi davanti al vetro e a te non lo perdona."
+        },
+        "photos": {
+          "title": "Con i guanti",
+          "body": "Il fotografo si mette i guanti, e {keeper} gli indica dove non deve appoggiarsi. Per tre scatti ci vuole una mattina. In sala andrà un pannello a grandezza naturale, rammendi compresi. La pezza, a mezzogiorno, è già di nuovo al suo posto."
+        },
+        "no": {
+          "title": "La cucitura in basso",
+          "body": "Rispondi di no, con un grazie. La direttrice chiede se può almeno scrivere che esiste. {keeper} l'accompagna alla macchina e le spiega da dove viene la cucitura in basso. Tornano dopo mezz'ora."
+        }
+      }
+    },
+    "ou-one-number": {
+      "title": "Un numero per tutta la curva",
+      "body": {
+        "v1": "La società vuole un solo numero da chiamare per tutta la curva. {slo}, che per loro tiene i rapporti con i tifosi, ha già pronta la penna. {rival}, in direttivo, si schiarisce la voce.",
+        "v2": "«Se c'è un problema alle nove di sera, io chi chiamo?» {slo} tiene i rapporti con i tifosi per conto della società, e vuole un numero, uno solo, che valga per tutta la curva. {rival}, che sta con te in direttivo, un'idea ce l'ha: il suo."
+      },
+      "choice": {
+        "you": "Il tuo",
+        "rival": "Quello di {rival}",
+        "nobody": "Nessuno: si chiama il gruppo"
+      },
+      "outcome": {
+        "you": {
+          "title": "La prima telefonata",
+          "body": "Lo detti, e {slo} lo rilegge ad alta voce. La prima telefonata arriva il giorno dopo, per un cancello. Alla società sono contenti: rispondi al secondo squillo. {rival} ti fa sapere che al primo avrebbe risposto un'altra persona."
+        },
+        "rival": {
+          "title": "Suoneria al massimo",
+          "body": "{rival} detta le cifre senza prendere fiato, e da quel giorno tiene la suoneria al massimo. Quando chiama {slo} esce a rispondere, ma lascia la finestra aperta. Poi ti riferisce ogni parola. In società hanno smesso di lamentarsi."
+        },
+        "nobody": {
+          "title": "Una casella in bianco",
+          "body": "«Un numero per tutta la curva non c'è. Per il gruppo chiamate il gruppo.» {slo} lascia in bianco la casella e scrive una nota lunga. Dalla società rispondono che così è scomodo. Fra i vostri, la scomodità è piaciuta."
+        }
+      }
+    },
+    "ou-prefect-table": {
+      "title": "L'invito del prefetto",
+      "body": {
+        "v1": "Il prefetto convoca un tavolo sullo stadio: questura, comune, società, vigili del fuoco. L'ultima riga degli invitati dice «un rappresentante della curva». {second}, in direttivo, chiede se ci vuole la cravatta.",
+        "v2": "«Per la curva è previsto un posto.» La lettera viene dalla prefettura: un tavolo sullo stadio, con tutti quelli che di solito parlano di voi quando non ci siete. {second}, che sta in direttivo, la rilegge in cerca della trappola."
+      },
+      "choice": {
+        "speak": "Ci vai tu, e parli",
+        "second": "Ci va {second}",
+        "empty": "Lasciate la sedia vuota"
+      },
+      "outcome": {
+        "speakOk": {
+          "title": "Un cancello per tutta la curva",
+          "body": "Ti danno la parola quando stanno già riordinando le carte. Parli di un cancello solo per tutta la curva, con i minuti d'attesa segnati partita per partita. Il prefetto chiede di vederli. Il giorno dopo i giornali scrivono «la proposta della curva»."
+        },
+        "speakBad": {
+          "title": "Messo a verbale",
+          "body": "Avevi tre cose da dire, e sulla prima ti contraddicono in due. Alzi il tono, e a verbale ci va il tono. Le altre due te le tieni. Sui giornali la curva diventa «poco disponibile al dialogo»."
+        },
+        "second": {
+          "title": "La parte del prefetto",
+          "body": "La sera prima ripassate le domande cattive, e la parte del prefetto la fai tu, con un certo gusto. {second} va, risponde, torna con quattro pagine. «Hanno chiesto di te. Ho detto che lavoravi.»"
+        },
+        "empty": {
+          "title": "La didascalia",
+          "body": "Davanti alla sedia vuota c'è un cartoncino con scritto «curva». Negli altri gruppi vi danno ragione: delle cose della curva si parla in curva. I giornali, invece, pubblicano la foto della sedia, e la didascalia non è tenera."
+        }
+      }
+    },
+    "ou-old-reporter": {
+      "title": "L'ultimo articolo del cronista",
+      "body": {
+        "v1": "Va in pensione il cronista che per anni ha scritto di voi: quasi sempre male, un paio di volte bene. {reader} ha tutti i ritagli, divisi in due cartelle. Una delle due è sottilissima.",
+        "v2": "«Questo è di quando ci dava dei teppisti. Questo è di quando chiese scusa.» {reader} sfoglia i ritagli di un cronista che di voi ha scritto per anni, e che adesso va in pensione. Con le scuse, a cercare bene, ce n'è un altro."
+      },
+      "choice": {
+        "dinner": "Lo invitate a cena, 40 € dalla cassa",
+        "letter": "Gli scrivete due righe",
+        "nothing": "Lo lasciate andare in pensione"
+      },
+      "outcome": {
+        "dinnerOk": {
+          "title": "Quello che gli tagliavano",
+          "body": "La cena costa 40 €, dalla cassa. Arriva con una bottiglia e un po' di paura. {reader} apre le cartelle, e lui per ogni articolo racconta la frase che gli avevano tagliato. Si litiga fino al dolce, poi si ride. L'ultimo pezzo, prima della pensione, lo scrive su quella sera."
+        },
+        "dinnerBad": {
+          "title": "Un posto libero",
+          "body": "{reader} non viene: «A cena vado con chi mi vuole bene.» La cassa ci mette 40 €. Il cronista mangia poco e s'informa sul posto rimasto libero. Glielo dici. L'articolo che non gli è stato perdonato se lo ricorda, e sa anche in che pagina era."
+        },
+        "letter": {
+          "title": "Risposta a mano",
+          "body": "«Non siamo stati quasi mai d'accordo. Buon riposo.» Ci mettete una sera, perché {reader} vorrebbe allegare l'elenco degli errori. Lui risponde a mano, e il giornale pubblica tutte e due le lettere, una accanto all'altra. Siete quasi eleganti."
+        },
+        "nothing": {
+          "title": "Un'altra firma",
+          "body": "{reader} ritaglia anche l'ultimo articolo, ci scrive la data e chiude la cartella. Dal giorno dopo, in fondo alla pagina, c'è un'altra firma. Le prime tre righe su di voi contengono due errori."
+        }
+      }
+    },
+    "ou-radio": {
+      "title": "Alla radio parlano di voi",
+      "body": {
+        "v1": "Alla radio locale un ospite parla del gruppo {group}, e in cinque minuti ha già sbagliato l'anno, il settore e il nome di un coro. Invitano chi ascolta a telefonare. {boss}, che guida il gruppo, a quest'ora la radio non la sente.",
+        "v2": "«Mi dicono che i capi non pagano il biglietto.» L'ospite di una radio locale parla di voi e non ne indovina una. Fra un errore e l'altro ripetono il numero per intervenire. {boss} non sta ascoltando, altrimenti il tuo telefono squillerebbe già."
+      },
+      "choice": {
+        "call": "Telefoni in diretta",
+        "boss": "Avvisi {boss}",
+        "off": "Spegni"
+      },
+      "outcome": {
+        "callOk": {
+          "title": "In linea",
+          "body": "Aspetti in linea per tutta la pubblicità, poi tocca a te. Correggi tre cose senza alzare la voce, e alla quarta l'ospite si corregge da solo. A {boss} lo raccontano la sera stessa, e la prima telefonata è per farti i complimenti."
+        },
+        "callBad": {
+          "title": "«A nome di chi?»",
+          "body": "«A nome di chi parla?» Dici «del gruppo», e da lì in poi parli troppo. Ti sfumano con la pubblicità. {boss} chiama dopo tre minuti e vuole sapere chi ti abbia dato l'incarico. Te lo chiede due volte, e la seconda è più bassa della prima."
+        },
+        "boss": {
+          "title": "La stessa voce, due volte",
+          "body": "Dai a {boss} la frequenza e restate al telefono. L'ospite si sente doppio, da una radio e dall'altra. «Domani ci scrivo io. Hai fatto bene a chiamarmi.» Poi rimanete in linea a contare gli errori."
+        },
+        "off": {
+          "title": "Dal barbiere",
+          "body": "Spegni a metà di una frase, e il finale te lo immagini. Il giorno dopo te lo racconta il barbiere, con il rasoio in mano, e non ti sembra il caso di correggerlo."
+        }
+      }
+    },
+    "ou-why-me": {
+      "title": "Una chiamata per te",
+      "body": {
+        "v1": "Il telefono suona, ed è ancora {otherLeader}, che guida il gruppo {otherGroup}. Da un po' chiama te: per i posti, per gli orari, per sapere che aria tira. {boss}, che da voi comanda, di queste telefonate non riceve nemmeno l'eco.",
+        "v2": "«Con te si ragiona.» {otherLeader} è a capo del gruppo {otherGroup}, che in curva viene subito dopo di voi, e da un po' le cose le chiede a te. Il gruppo però lo guida {boss}, e finora non ne avete parlato."
+      },
+      "choice": {
+        "boss": "Lo dici a {boss}",
+        "answer": "Continui a rispondere tu",
+        "dodge": "Resti sul vago"
+      },
+      "outcome": {
+        "boss": {
+          "title": "Una pausa in linea",
+          "body": "Racconti tutto, giorni e orari compresi. «E tu che cosa rispondevi?» Glielo dici. Quando {otherLeader} richiama, passi il telefono a {boss}. Si sente una pausa, poi due persone molto cordiali. A te, da quel giorno, non telefona più."
+        },
+        "answer": {
+          "title": "«Decidi tu»",
+          "body": "Rispondi, e risolvi: un cancello, un ritardo, una fila contesa. Con {otherLeader} vi capite in due frasi. {boss} l'ha saputo da altri, e anche con te adesso ne usa due, di solito «va bene» e «vedi tu»."
+        },
+        "dodgeOk": {
+          "title": "«Sento e ti dico»",
+          "body": "«Sento e ti dico.» Lo ripeti tre volte in una settimana, e le chiamate si diradano. {otherLeader} avrà trovato un altro numero, o avrà capito. Con {boss} l'argomento non è mai venuto fuori."
+        },
+        "dodgeBad": {
+          "title": "Un nome sullo schermo",
+          "body": "Non prometti e non rifiuti, finché il telefono suona davanti a {boss}, che sullo schermo legge il nome prima di te. «Da quanto va avanti?» Dirlo un mese fa sarebbe costato meno."
+        }
+      }
+    },
+    "ou-common-lawyer": {
+      "title": "Un'avvocata per tutta la curva",
+      "body": {
+        "v1": "La proposta viene dal gruppo {otherGroup}, che in curva è subito dopo di voi: un'avvocata in comune, 200 € a testa dalle casse legali. «Quando fermano uno, non gli chiedono di che gruppo è.» {careful}, in direttivo, chiede chi ha fatto il prezzo.",
+        "v2": "«Se è la stessa per tutti, risponde prima.» {otherLeader} guida il gruppo {otherGroup}, il secondo della curva dopo di voi, e propone un'avvocata in comune: 200 € per gruppo, dalla cassa legale. {careful}, che sta in direttivo, domanda chi passa per primo, se i fermati sono due."
+      },
+      "choice": {
+        "share": "Ci state, 200 € dalla cassa legale",
+        "name": "Per ora un nome e un numero in comune",
+        "no": "Ognuno con il suo"
+      },
+      "outcome": {
+        "share": {
+          "title": "Dalla stessa parte",
+          "body": "Dalla cassa legale escono 200 €. L'avvocata riceve i due gruppi insieme, e per una volta con quelli di {otherGroup} siete seduti dalla stessa parte. Scoprite che ridete delle stesse cose. {careful} pretende due ricevute separate."
+        },
+        "name": {
+          "title": "Cinquanta cartoncini",
+          "body": "Soldi in comune no, per adesso. Un nome e un numero sì, uguali per tutti. {careful} li fa stampare su cartoncini piccoli e controlla ogni cifra. Al gruppo {otherGroup} speravano in qualcosa di più, ma ne chiedono cinquanta."
+        },
+        "no": {
+          "title": "Ognuno con il suo",
+          "body": "Rispondi che voi avete già chi vi segue. Quelli di {otherGroup} ringraziano per la franchezza, e il giro degli altri gruppi lo continuano senza di voi. {careful} respira, e ti dice quanto c'è nella cassa legale, centesimi compresi."
+        }
+      }
     }
   },
   "newGame": {

@@ -95,7 +95,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
         last !== null &&
         c.results.includes(last.outcome) &&
         diffDays(last.date, world.date) <= c.withinDays &&
-        (c.attended === undefined || last.attended === c.attended)
+        (c.attended === undefined || last.attended === c.attended) &&
+        (c.home === undefined || last.home === c.home)
       );
     }
     case 'flag': {

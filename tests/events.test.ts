@@ -47,6 +47,8 @@ describe('event conditions', () => {
       attended: true,
     };
     expect(ok({ type: 'recentResult', results: ['win'], withinDays: 3 })).toBe(true);
+    expect(ok({ type: 'recentResult', results: ['win'], withinDays: 3, home: true })).toBe(true);
+    expect(ok({ type: 'recentResult', results: ['win'], withinDays: 3, home: false })).toBe(false);
     expect(ok({ type: 'activityToday', activity: 'match' })).toBe(true);
     expect(ok({ type: 'event', id: 'e', fired: false })).toBe(true);
     ctx.world.events.history.e = { count: 1, lastFired: '2026-06-01' };

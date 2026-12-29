@@ -134,8 +134,9 @@ export type Condition =
   /**
    * Last followed-club result is one of `results`, played within N days.
    * Also makes {opponent} the opponent of that match. attended: he was (true) / was not (false) there.
+   * home: played at home (true) / away (false).
    */
-  | { type: 'recentResult'; results: MatchResultKind[]; withinDays: number; attended?: boolean }
+  | { type: 'recentResult'; results: MatchResultKind[]; withinDays: number; attended?: boolean; home?: boolean }
   /**
    * The followed club has a match still to play (today's before kickoff, or later),
    * optionally within N days (0 = today). Negate with `not` for "no match coming".
@@ -361,6 +362,7 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       results: z.array(z.enum(['win', 'draw', 'loss'])).min(1),
       withinDays: z.number().int().min(0),
       attended: z.boolean().optional(),
+      home: z.boolean().optional(),
     }),
     z.object({ type: z.literal('hasNextMatch'), withinDays: z.number().int().min(0).optional(), home: z.boolean().optional() }),
     z.object({ type: z.literal('motion'), value: z.boolean() }),

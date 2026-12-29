@@ -30,6 +30,7 @@ const ALLOWED: Record<string, string[]> = {
     'event.msg-dues-reminder.body',
     'event.msg-work-deadline.body',
     'event.msg-young-turnout.body',
+    'event.ou-relegated.outcome.call.body',
     'event.partner-meets-curva.body',
     'event.partner-sunday.body.v1',
     'event.st-halves-names',
