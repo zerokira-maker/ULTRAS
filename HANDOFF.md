@@ -710,6 +710,7 @@ Proposto di lasciare com’è: politica, P10, frequenza degli scontri, `club-doo
 |---|---|---|---|---|
 | **B** fatta | codice `liftFallen` (`sim/group/standing.ts`), `group.json` `drift.respectFloor` | non c’era → `below` 40, `rate` 0,05 | rispetto del gruppo di chi concilia da capo: 1,3 e 2,7 → 28,6 e 23,2 · 16,7 e 4,3 → 33,4 e 15,7; persone 132 → 149 | sotto 40 risale del 5% di ciò che manca, lo stesso passo del ritorno verso il basso: anni, non settimane. Solo il gruppo del protagonista: gli altri seguono le loro fasi (`curva.json`). La regola «chi è sotto non risale mai da solo» vale ancora per la reputazione |
 | **5** fatta | `media.json` `statements.stances.open.respect`; `club.json` `requests.granted.respect`, `talk.respect` | −1 → −0,5; −1 → −0,5; −0,5 → −0,25 | chi concilia da capo, con la B: 28,6 e 23,2 → 32,9 e 41,5 · 33,4 e 15,7 → 50,9 e 20,4 (media 25 → 36, traguardo 35–55); persone 154 → 168; capo normale e tifoso prudente invariati | erano le tre perdite più grandi di chi parla con tutti (comunicati aperti −8,1 punti a stagione, richieste e incontri −4,1): dimezzate, conciliare costa ancora rispetto ma non affonda più il gruppo |
+| **1** fatta | `group.json` `drift.reputation.rate` | 0,05 → 0,09 | reputazione: 97,7 e 97,2 → 93,9 e 74,1 · 95,4 e 93,4 → 89,7 e 73 (media 96 → 83, traguardo 75–88); immagine, società e nuovi ingressi uguali | sopra 50 ogni mese se ne va il 9% dell’eccesso invece del 5%: per stare a 98 servivano 2,4 punti al mese, ora 4,3. Un capo molto attivo resta sopra 88, chi non guida il gruppo sta a 73–74 |
 
 ---
 
