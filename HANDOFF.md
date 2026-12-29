@@ -1,9 +1,9 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-28. Branch `main`.
+> Ultimo aggiornamento: 2026-12-29. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A, B e C chiusi e committati; blocco D scritto e **non ancora committato**). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. Prossima fase **M10 (obiettivi e carriera)**: in corso, piano e stato in 0.15 (blocchi A, B e C chiusi e committati; blocco D scritto e **non ancora committato**; poi il blocco E, catalogo lungo). Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -13,7 +13,7 @@
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
 - **Ultimo giro completo dei controlli:** fine di M9a (blocco C, 2026-12-28): typecheck e lint puliti, Vitest 1403 su 1403 (108 file, veloci e lenti), Playwright 89 su 89, i 18 salvataggi `m8-*` giocati 120 giorni e gli 11 vecchi rifiutati.
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). Poi **M10** (0.15, piano approvato), dal blocco A, col comando `/fase-m10`. M9b e M9c vengono dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Prossimo passo:** la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) riparte col comando `/fase-m10` dalla chiusura del blocco D, poi il blocco E. M9b e M9c vengono dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
@@ -379,7 +379,7 @@ Prova del 2026-12-27 sul codice di fine M8, Edge senza finestra, 8 secondi per c
 
 ### 0.15 M10 — Obiettivi e carriera: piano approvato (David: «Confermo tutto», 2026-12-28)
 
-Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B e C **chiusi** (sotto, «Blocco A: fatto» e seguenti). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Il blocco D è **in corso**: codice e testi sono nella cartella di lavoro, da committare dopo i controlli rimasti (in fondo, «Blocco D: in corso»).
+Si fa **prima** di M9b e M9c, col comando `/fase-m10`. **Stato:** blocchi A, B e C **chiusi** (sotto, «Blocco A: fatto» e seguenti). David ha dato il via a tutti e quattro i blocchi di fila (2026-12-28, lavoro notturno). Il blocco D è **in corso**: codice e testi sono nella cartella di lavoro, da committare dopo i controlli rimasti («Blocco D: in corso»). Poi viene il **blocco E**, chiesto da David il 2026-12-29.
 
 #### Perché
 Misura del 2026-12-28 (`carriera.measure.ts`: un protagonista che vuole salire, 10 stagioni). Sono **due sole carriere**: danno l’ordine di grandezza, non una media. Il giocatore simulato va allo stadio solo se ha l’abbonamento: a Romula il primo anno non ha i soldi, e la carriera parte un anno dopo.
@@ -489,7 +489,7 @@ Ogni obiettivo si può proporre, raggiungere e fallire; il progresso non torna i
 
 Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol non viene quindi dalla regola (sono altre partite, con forze dei club diverse).
 
-**Scelte da confermare**
+**Scelte (confermate da David il 2026-12-29)**
 - La scelta 9 diceva +3,5 punti l’anno fino a 4 anni. Con quei numeri, applicati ogni mese, la carriera del protagonista rallentava. Ora sono 2 punti l’anno fino a 6 anni, con avvicinamento graduale: gli incarichi si riempiono quasi allo stesso modo.
 - Le pause sono scelte da me: 120–150 giorni, cioè al massimo tre volte a stagione.
 
@@ -511,7 +511,7 @@ Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol n
 
 **Misure** (6 carriere da 10 stagioni): obiettivi personali raggiunti **52%**, del gruppo **61%** (traguardo 50–75%). La prima versione dava 43% e 25%: ho abbassato i traguardi dei singoli obiettivi in due giri.
 
-**Scelte da confermare**
+**Scelte (confermate da David il 2026-12-29)**
 - Un obiettivo mancato del gruppo toglie 3 punti al consenso del capo, uno riuscito ne dà 5.
 - `three-shows` (tre coreografie riuscite) si propone solo al responsabile delle coreografie, perché l’addetto non le decide.
 - Il giocatore simulato non cura i rapporti a mano: «più amici» gli riesce l’8% delle volte. Con una persona dovrebbe andare meglio; da guardare in M9c.
@@ -539,13 +539,102 @@ Il direttivo arriva prima, non dopo. Il tifo non cambia: la differenza dei gol n
 
 **Capi degli altri gruppi** (`capi.measure.ts`, 58 anni-gruppo): nessuno è caduto all’assemblea di giugno, come prima di M10. Si cambia capo solo per ritiro o abbandono.
 
-**Scelte da confermare**
+**Scelte (confermate da David il 2026-12-29)**
 - Chi perde la mozione: −10 rispetto, −12 morale, −20 col capo, −4 con chi ha votato per lui.
 - A parità di stima vince chi guida già il gruppo (`incumbent` 0,12).
 - Con una mozione già chiesta, l’assemblea di giugno non mette ai voti quel capo.
 
 **Controlli:** 1.391 test veloci, 202 lenti, 15 del browser (mozione, obiettivi, prova di base), 36 salvataggi. File principale 2.306 KB su 4.096.
 **Non verificato:** controller vero; quanto spesso si vince la mozione con una persona ai comandi.
+
+#### Blocco D: in corso (2026-12-28, fermato dal limite d’uso)
+**Nella cartella di lavoro, NON committato:** `src/data/events/stories-departments.json` (4 storie, 14 decisioni), `src/data/events/department-life.json` (25 eventi dei livelli 2–3), `maxYears` nella scelta delle persone (`schemas/events.ts`, `sim/events/context.ts`), testi it/en, `tests/stories.test.ts` e `tests/dayNames.test.ts`. Una copia uguale (senza l’ultimo test) è in `prove.local/m10-d`.
+
+**Fatto:** revisione di `ultras-reviewer` e correzioni; rilettura di tutti i testi del blocco in due lingue; typecheck e lint puliti; 1.443 test veloci su 1.443; Home, Carriera, Gruppo, Inbox e la storia dell’autista dall’inizio alla fine guardati a 1280×720, testo normale e «Molto grande» (niente fuori dai riquadri, nessuna chiave grezza).
+
+**Manca, in ordine**
+1. Test lenti, build, server sulla 4173, tutto Playwright, salvataggi (`verifica-v19.measure.ts`). Poi il commit del codice.
+2. `cariche.sh d1` con `SRC` su `prove.local/m10-d/src` (fermata a metà: gli incarichi vuoti dopo i blocchi B–D non sono misurati).
+3. I salvataggi di prova per David: `salvataggi-m10.measure.ts`, **mai lanciato**; poi copiarli in `prove.local/m10-<nome>.ultras.json.gz`.
+4. Uno sguardo alla mozione aperta dal salvataggio «mozione possibile» (il pannello è già stato visto in due lingue).
+5. M10 «completata» in `CLAUDE.md` 28.4, solo dopo i punti 1–3.
+
+**Misure** (6 carriere da 10 stagioni)
+| Cosa | Prima di M10 | Dopo il blocco D | Traguardo |
+|---|---|---|---|
+| Decisioni diverse | 117 | 178 | almeno 160: raggiunto |
+| Ripetute nella stessa stagione | 32% | 13,8% | al massimo 15%: raggiunto |
+| Già viste, dalla sesta stagione | 92% | 91% | al massimo 85%: **non raggiunto** |
+| Tipi di incarico vuoti al decimo anno | 9,3 | 2,6 (misurato dopo il blocco A) | al massimo 2: **non raggiunto** |
+| Capo, puntandoci | mai | nessuna delle 3 carriere in 10 stagioni (una ha perso la mozione); dopo il blocco C una su 3, dopo 6 stagioni | fra 7 e 12: **non dimostrato** |
+| Obiettivi personali raggiunti | — | 57% | 50–75%: raggiunto |
+
+- **Perché le già viste non scendono:** quasi tutto ciò che un livello può vedere esce nelle prime cinque stagioni. Chi parte da capo può incontrare circa 170 decisioni sulle 328 del catalogo. Un giro di numeri (`novelty` più dolce, freno di 330 giorni) ha dato 91,0%: nessun effetto, quindi **non è nel gioco**. Il secondo giro non è stato fatto: l’unica leva rimasta è meno decisioni a stagione, che il piano esclude. Servono altri contenuti dei livelli 4–5.
+- **Prova di 10 stagioni** (`lunga.sh d1`, 12 club): nessun errore. Cassa del nostro gruppo a giugno, mediana: 2.033 € il primo anno, 19.361 € il decimo; persone da 154 a 284; 3,2 gruppi vivi per curva. Il confronto con la partenza non è stato fatto; la crescita della cassa era già nota (M9c).
+
+**Scelte (confermate da David il 2026-12-29)**
+- Chi non risponde a una decisione dei livelli 2–5 riceve in genere l’esito più mite.
+- Un nuovo arrivato, per gli eventi, è chi è nel gruppo da meno di un anno.
+
+**Proposte** (le prime due accettate da David il 2026-12-29: sono nel blocco E)
+- La condizione fisica scende (16 effetti in eventi vecchi) ma non risale mai e non serve a niente: o recupera col tempo, o si toglie.
+- 18 testi vecchi mettono l’articolo davanti al nome del gruppo («Il The Bozyz in campo…»): meglio «il gruppo The Bozyz».
+- Home si apre scorsa di pochi pixel se ci si arriva dalle Impostazioni subito dopo aver cambiato lingua o dimensione del testo.
+
+**Strumenti nuovi** (`prove.local/strumenti/`): `mai-viste.cjs <TAG>` (decisioni mai uscite), `storia-schermo.measure.ts` (una storia salvata passaggio per passaggio), `capi.measure.ts`, `segnaposto.cjs`, `sguardo.cjs` (immagini delle schermate da un salvataggio).
+
+#### Blocco E: catalogo lungo e rifiniture (richiesto da David il 2026-12-29, da fare)
+David: scelte dei blocchi A–D **tutte confermate**; la condizione fisica deve recuperare; le decisioni già viste vanno ridotte «drasticamente, anche producendo altri contenuti per i livelli 4–5»; i 18 testi vecchi vanno rinfrescati. Si fa **dopo** aver chiuso e committato il blocco D. Formato 19 invariato.
+
+**Perché le già viste restano alte** (`nuove-per-stagione.cjs d1`): si prendono 58–73 decisioni a stagione; quelle mai viste sono 49, 36, 23, 23, 18 nelle prime cinque stagioni e poi 5–7. Dalla sesta alla decima sono circa 350 decisioni e 30 nuove: ciò che si può raggiungere è finito, e nessun peso nel sorteggio lo cambia.
+
+**Prova già fatta su una copia** (`prove.local/m10-e1/src`, TAG `e1`, sei carriere): se il sorteggio pesca una decisione vista negli ultimi 1.095 giorni, nel 65% dei casi quel giorno non succede niente.
+
+| Cosa | Blocco D | Con la regola | Con regola e contenuti (stima) |
+|---|---|---|---|
+| Già viste, dalla sesta stagione | 91% | 86% | 50–55% |
+| Ripetute nella stessa stagione | 13,8% | 8,3% | uguale o meno |
+| Decisioni a stagione | 67 | 47 | circa 50 |
+| Decisioni diverse in 10 stagioni | 178 | 176 | circa 260 |
+
+La regola da sola non basta e i contenuti da soli nemmeno: servono tutt’e due. **Traguardo: già viste al massimo 55%.** Il piano di M10 diceva che il numero di decisioni a stagione non cambia: con questa regola scende, ed è voluto.
+
+**E1 — Regole e rifiniture**
+- **Meglio niente che un ripetuto:** in `sim/events/engine.ts` (`runEventPass`, dopo `rng.weighted`), con i due numeri in `balance/events.json` (`novelty`) e nello schema `peopleBalance.ts`. Vale solo per gli eventi con scelte sorteggiati, mai per `forced`, `chain` e quelli chiamati dal codice.
+- **Contenuti che aprono tardi:** condizioni nuove, solo aggiunte e ricavate da ciò che è già salvato (`career.roleHistory`, `career.startedOn`, `yearsInGroup`): da quanto tempo è a quel livello o nel gruppo, quante persone ha il gruppo. Prima guardare se `daysPlayed`, `stat` e `flag` bastano già.
+- **I 54 mai usciti** (`mai-viste.cjs d1`): correggere solo quelli con soglie che il mondo non raggiunge mai (per esempio `sp-murmurs`, `sp-ultimatum`, `vo-confidence` sulla coesione), dopo aver misurato i valori veri. Non sono un errore quelli che chiedono un lavoro (il protagonista simulato è studente) o un incarico che nessuna carriera ha avuto. Attenzione a non far aumentare le scissioni.
+- **Condizione fisica:** risale da sola fino a 100, un po’ al giorno (numeri in configurazione, circa un mese per 10 punti), ferma durante un infortunio. Niente RNG. Si vede già nel Profilo. Oggi non ha effetti sul gioco: un uso piccolo (per esempio il rischio di farsi male sotto una soglia) resta una **proposta** da scrivere qui, non da fare.
+- **18 testi** con l’articolo davanti a `{group}` («Il The Bozyz in campo…»), da riscrivere bene, non solo da rattoppare: `event.msg-group-news-weekly.body.v1`, `event.msg-protagonist-anniversary.body.v2`, `news.pezza-lost.body.v1/v2`, `news.clash.decisiveWin.title.v1`, `news.clash.win.title.v2`, `news.clash.defeat.title.v1`, `news.clash.flight.title.v1`, `news.group-banner.title.v1/v2` e `.body.v1/v2`, `news.group-charity.title.v1/v2` e `.body.v1/v2`, `news.group-choreo.title.v1` e `.body.v1`. Rileggere anche l’inglese delle stesse chiavi. Un test cerca un articolo o una preposizione articolata davanti a un gruppo in tutto `it.json`.
+
+**E2–E5 — 120 decisioni dei livelli 4–5**, quattro pacchetti da 30 (2 storie da 4 passaggi e 22 eventi singoli ciascuno), uno alla volta con revisione e commit:
+
+| Pacchetto | Tema | Quando si apre |
+|---|---|---|
+| E2 | **Gli anni pesano:** ricambio, vecchi che lasciano, giovani che non ricordano, eredi | dalla quinta stagione, o dopo anni nello stesso ruolo |
+| E3 | **Quello che hai fatto:** conseguenze di fatti veri della partita (mozione, pezza, gemellaggi rotti, promesse, persone promosse o allontanate) | solo se il fatto è successo, a distanza di una stagione o più |
+| E4 | **Un gruppo grande:** tanta gente, cassa piena, sede, ruoli che si pestano i piedi | con persone e cassa che oggi si raggiungono dopo il quinto anno (mediana: 154 persone il primo, 284 il decimo) |
+| E5 | **Curva e fuori:** altri gruppi, società, istituzioni, media, tifoserie, promozioni e retrocessioni | sparsi dalla quarta alla nona stagione |
+
+- Almeno 80 su 120 non devono poter uscire prima della quinta stagione, e le aperture vanno distribuite: se si aprono tutte insieme finiscono in una stagione.
+- Almeno metà deve valere sia al livello 4 sia al 5; gli altri divisi fra i due.
+- Prima di E2, una tabella con id, livello, condizioni, apertura e variabili di tutti e 120, senza doppioni con i 328 di oggi. I testi partono da quella.
+- Se la qualità cala se ne fanno meno, e si scrive quanti ne mancano.
+- Il file principale è a 2.427 KB su 4.096: 120 decisioni ne aggiungono circa 400.
+
+**E6 — Chiusura di M10:** `carriere.sh e2`, `cariche.sh` e `lunga.sh`, contro blocco D e partenza (rispetto, cassa, tifo, tempi di carriera non devono cambiare in modo visibile); al massimo due giri di numeri; rilettura dei testi; giro completo dei controlli; M10 «completata». La misura vale per 10 stagioni: dopo, le ripetizioni tornano a salire, e va scritto.
+
+**Comandi dei controlli** (una suite alla volta; 2 core fisici)
+- Veloci: `npx vitest run --project fast --shard=1/2 --maxWorkers=2`, poi `2/2`. Lenti: `--project slow --shard=1/2 --maxWorkers=1` insieme a `2/2`.
+- Il test di velocità di `liveMatch.test.ts` può fallire sotto carico: rifarlo da solo con `-t performance`.
+- Playwright: build nuova, poi il server sulla 4173, poi i test. Il server si ferma per id del processo.
+- Salvataggi: `PART=1/2` e `PART=2/2` di `verifica-v19.measure.ts`, senza `SRC`.
+
+**Regole valide per tutta la fase** (dal via di David del 2026-12-28)
+- Commit locali su `main`, in inglese, mai con typecheck, lint o test rossi. **Mai push.**
+- Codice e testi → `ultras-reviewer` → correzioni → controlli → commit → questo file aggiornato → commit → pezzo dopo.
+- Testi in italiano e inglese, almeno due varianti; un solo subagent alla volta scrive in `it.json` ed `en.json`. Ogni storia arriva a una fine da ogni scelta, anche se la persona lascia il gruppo o il protagonista cambia ruolo.
+- Solo proposte, da non fare: `liveEngine.ts` e formule delle partite, cambi di architettura, dipendenze, altri cambi di formato.
+- Nel dubbio la scelta più prudente, scritta qui. Dopo tre tentativi falliti: ultimo stato buono, nota, e avanti.
 
 ---
 
@@ -640,39 +729,3 @@ Preferenze dell'utente emerse finora:
 2. Se il lavoro tocca codice: `npx tsc --noEmit`, poi i test pertinenti; a fine blocco i controlli di 0.1.
 3. Aggiorna la sez. 0 di questo file man mano che le voci passano da "Da fare" a "Fatto" (con hash del commit).
 4. Suggerisci all'utente `/compact` tra un blocco e l'altro e `/clear` tra una fase e l'altra (risparmio token).
-
-#### Blocco D: in corso (2026-12-28, fermato dal limite d’uso)
-**Nella cartella di lavoro, NON committato:** `src/data/events/stories-departments.json` (4 storie, 14 decisioni), `src/data/events/department-life.json` (25 eventi dei livelli 2–3), `maxYears` nella scelta delle persone (`schemas/events.ts`, `sim/events/context.ts`), testi it/en, `tests/stories.test.ts` e `tests/dayNames.test.ts`. Una copia uguale (senza l’ultimo test) è in `prove.local/m10-d`.
-
-**Fatto:** revisione di `ultras-reviewer` e correzioni; rilettura di tutti i testi del blocco in due lingue; typecheck e lint puliti; 1.443 test veloci su 1.443; Home, Carriera, Gruppo, Inbox e la storia dell’autista dall’inizio alla fine guardati a 1280×720, testo normale e «Molto grande» (niente fuori dai riquadri, nessuna chiave grezza).
-
-**Manca, in ordine**
-1. Test lenti, build, server sulla 4173, tutto Playwright, salvataggi (`verifica-v19.measure.ts`). Poi il commit del codice.
-2. `cariche.sh d1` con `SRC` su `prove.local/m10-d/src` (fermata a metà: gli incarichi vuoti dopo i blocchi B–D non sono misurati).
-3. I salvataggi di prova per David: `salvataggi-m10.measure.ts`, **mai lanciato**; poi copiarli in `prove.local/m10-<nome>.ultras.json.gz`.
-4. Uno sguardo alla mozione aperta dal salvataggio «mozione possibile» (il pannello è già stato visto in due lingue).
-5. M10 «completata» in `CLAUDE.md` 28.4, solo dopo i punti 1–3.
-
-**Misure** (6 carriere da 10 stagioni)
-| Cosa | Prima di M10 | Dopo il blocco D | Traguardo |
-|---|---|---|---|
-| Decisioni diverse | 117 | 178 | almeno 160: raggiunto |
-| Ripetute nella stessa stagione | 32% | 13,8% | al massimo 15%: raggiunto |
-| Già viste, dalla sesta stagione | 92% | 91% | al massimo 85%: **non raggiunto** |
-| Tipi di incarico vuoti al decimo anno | 9,3 | 2,6 (misurato dopo il blocco A) | al massimo 2: **non raggiunto** |
-| Capo, puntandoci | mai | nessuna delle 3 carriere in 10 stagioni (una ha perso la mozione); dopo il blocco C una su 3, dopo 6 stagioni | fra 7 e 12: **non dimostrato** |
-| Obiettivi personali raggiunti | — | 57% | 50–75%: raggiunto |
-
-- **Perché le già viste non scendono:** quasi tutto ciò che un livello può vedere esce nelle prime cinque stagioni. Chi parte da capo può incontrare circa 170 decisioni sulle 328 del catalogo. Un giro di numeri (`novelty` più dolce, freno di 330 giorni) ha dato 91,0%: nessun effetto, quindi **non è nel gioco**. Il secondo giro non è stato fatto: l’unica leva rimasta è meno decisioni a stagione, che il piano esclude. Servono altri contenuti dei livelli 4–5.
-- **Prova di 10 stagioni** (`lunga.sh d1`, 12 club): nessun errore. Cassa del nostro gruppo a giugno, mediana: 2.033 € il primo anno, 19.361 € il decimo; persone da 154 a 284; 3,2 gruppi vivi per curva. Il confronto con la partenza non è stato fatto; la crescita della cassa era già nota (M9c).
-
-**Scelte da confermare**
-- Chi non risponde a una decisione dei livelli 2–5 riceve in genere l’esito più mite.
-- Un nuovo arrivato, per gli eventi, è chi è nel gruppo da meno di un anno.
-
-**Proposte, non fatte**
-- La condizione fisica scende (16 effetti in eventi vecchi) ma non risale mai e non serve a niente: o recupera col tempo, o si toglie.
-- 18 testi vecchi mettono l’articolo davanti al nome del gruppo («Il The Bozyz in campo…»): meglio «il gruppo The Bozyz».
-- Home si apre scorsa di pochi pixel se ci si arriva dalle Impostazioni subito dopo aver cambiato lingua o dimensione del testo.
-
-**Strumenti nuovi** (`prove.local/strumenti/`): `mai-viste.cjs <TAG>` (decisioni mai uscite), `storia-schermo.measure.ts` (una storia salvata passaggio per passaggio), `capi.measure.ts`, `segnaposto.cjs`, `sguardo.cjs` (immagini delle schermate da un salvataggio).
