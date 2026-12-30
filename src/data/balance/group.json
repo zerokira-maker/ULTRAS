@@ -73,12 +73,12 @@
   "recruitment": {
     "month": 7,
     "base": 1,
-    "respectFactor": 0.06,
+    "respectFactor": 0.02,
     "reputationFactor": 0.03,
-    "imageFactor": 0.02,
+    "imageFactor": 0.05,
     "noise": 2,
     "ideologyReject": 0.85,
-    "baseMembersDrift": 8,
+    "baseMembersDrift": 2,
     "age": {
       "min": 16,
       "max": 30
