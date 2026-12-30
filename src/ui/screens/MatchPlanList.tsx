@@ -4,7 +4,7 @@ import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { Failure, Loading } from '../components/States';
-import { formatCurrency, formatShortDate } from '../format';
+import { formatCurrency, formatShortDateWithDay } from '../format';
 import { uiStore } from '../uiStore';
 import { startPlay, startSimulate } from './match/actions';
 import { forecastText, useLanguage } from './shared';
@@ -33,7 +33,7 @@ export function MatchPlanList({ limit }: { limit: number }) {
       {q.data.map((m) => (
         <li key={m.matchId} className={styles.row}>
           <span>
-            {formatShortDate(m.date, language)} · {m.kickoff} ·{' '}
+            {formatShortDateWithDay(m.date, language)} · {m.kickoff} ·{' '}
             {m.home ? t('homeExt.vsHome', { opponent: m.opponentName }) : t('homeExt.vsAway', { opponent: m.opponentName })}
             <br />
             <span className={styles.dim}>
