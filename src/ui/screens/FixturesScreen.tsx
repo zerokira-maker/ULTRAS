@@ -4,7 +4,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { TableBox } from '../components/Table';
 import { MatchDayActions } from './MatchDayActions';
-import { formatShortDate } from '../format';
+import { formatShortDateWithDay } from '../format';
 import { ClubLink, QueryView, Tabs, roundText, scoreText } from './football/common';
 import { outcomeFor } from './football/logic';
 import { useLanguage } from './shared';
@@ -61,7 +61,7 @@ export function FixturesScreen() {
                 const outcome = m.result ? outcomeFor(followedId, m.home.id, m.result) : null;
                 return (
                   <tr key={m.id}>
-                    <td>{formatShortDate(m.date, language)}</td>
+                    <td>{formatShortDateWithDay(m.date, language)}</td>
                     <td className={fstyles.left}>
                       {m.competition.shortName} · {roundText(t, m.round)}
                     </td>

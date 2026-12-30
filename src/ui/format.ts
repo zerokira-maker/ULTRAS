@@ -22,6 +22,12 @@ export function formatShortDate(date: string, language: Language): string {
   );
 }
 
+/** "23 ago dom": the short date followed by the day of the week. */
+export function formatShortDateWithDay(date: string, language: Language): string {
+  const day = new Intl.DateTimeFormat(language, { timeZone: 'UTC', weekday: 'short' }).format(dateFromGame(date));
+  return `${formatShortDate(date, language)} ${day}`;
+}
+
 /** Month name, month in 1-12. */
 export function formatMonth(month: number, language: Language): string {
   return new Intl.DateTimeFormat(language, { timeZone: 'UTC', month: 'long' }).format(
