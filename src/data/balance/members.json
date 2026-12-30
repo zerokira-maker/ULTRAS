@@ -11,7 +11,7 @@
   ],
   "respectByLevel": [3, 15, 30, 45, 62, 80],
   "respectNoise": 6,
-  "seniority": { "perYear": 2, "maxYears": 6, "monthlyRate": 0.03 },
+  "seniority": { "perYear": 3, "maxYears": 5, "monthlyRate": 0.03 },
   "femaleShare": 0.08,
   "startingRelation": { "mean": 0, "stdev": 6 },
   "startingMorale": 60,
