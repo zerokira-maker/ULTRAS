@@ -10,7 +10,10 @@ import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './career/career.module.css';
 
-/** Choices of a decision message (getDecision); resolved decisions show the choice taken. */
+/**
+ * Choices of a decision message (getDecision); resolved decisions show the choice taken.
+ * Like in the tasks, their risk (riskHint) is left out on purpose: the protagonist does not know everything.
+ */
 export function DecisionPanel({ message }: { message: InboxMessage }) {
   const { t } = useTranslation();
   const actions = useGameActions();
@@ -53,7 +56,6 @@ export function DecisionPanel({ message }: { message: InboxMessage }) {
               onPress={() => void actions.dispatch({ type: 'resolveDecision', messageId: message.id, choiceId: c.id })}
             >
               <span>{t(c.textKey, d.params)}</span>
-              {c.riskHint && <span className={cstyles.risk}>{t(`risk.${c.riskHint}`)}</span>}
               {!c.available && <span className={cstyles.risk}>{t('inboxExt.unavailable')}</span>}
             </FocusButton>
           </li>
@@ -98,7 +100,10 @@ export function VacancyPanel({ message }: { message: InboxMessage }) {
   );
 }
 
-/** Approach choice of a task message (getTasks); a task no longer active shows its outcome. */
+/**
+ * Approach choice of a task message (getTasks); a task no longer active shows its outcome.
+ * The risk of an approach (riskHint) is left out on purpose, see DecisionPanel.
+ */
 export function TaskPanel({ message }: { message: InboxMessage }) {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -167,7 +172,6 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
               <span>{t(a.textKey, task.params)}</span>
               <span className={cstyles.risk}>
                 {t('inboxExt.successChance', { chance: t(`careerScreen.chanceLevel.${a.successHint}`) })}
-                {a.riskHint ? ` · ${t(`risk.${a.riskHint}`)}` : ''}
                 {a.cost > 0 ? ` · ${t('inboxExt.cost', { cost: formatCurrency(a.cost, language) })}` : ''}
               </span>
             </FocusButton>
