@@ -35,7 +35,7 @@
     "maxGroups": 6,
     "births": {
       "months": [9, 10, 2, 3],
-      "chanceByGroups": [0.3, 0.2, 0.06, 0.02, 0.01, 0.005],
+      "chanceByGroups": [0.3, 0.2, 0.15, 0.02, 0.01, 0.005],
       "members": { "min": 9, "max": 14 },
       "baseMembers": { "min": 4, "max": 12 },
       "respect": { "min": 14, "max": 24 },
