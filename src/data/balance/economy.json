@@ -27,7 +27,7 @@
   "spending": {
     "reserve": { "rentMonths": 3, "base": 1000, "perPerson": 8 },
     "choreography": {
-      "chance": 0.35,
+      "chance": 0.85,
       "minShare": 0.35,
       "newsFrom": 400,
       "exclude": ["anniversary-tarp", "tribute-banner"]
