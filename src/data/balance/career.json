@@ -126,7 +126,7 @@
     "minLevel": 4,
     "weekAfterDays": 3,
     "voteAfterDays": 7,
-    "incumbent": 0.12,
+    "incumbent": 0.04,
     "chances": { "medium": 0.46, "high": 0.54 },
     "sure": 0.7,
     "shown": 5,
