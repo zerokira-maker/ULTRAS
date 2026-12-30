@@ -32,6 +32,7 @@ import rivalries from './world/rivalries.json';
 import chants from './content/chants.json';
 import choreographies from './content/choreographies.json';
 import bannerFilter from './content/banner-filter.json';
+import pets from './content/pets.json';
 import groups from './world/groups.json';
 import roles from './content/roles.json';
 import textIt from '@/i18n/it.json';
@@ -99,6 +100,7 @@ export const rawGameData: RawGameData = {
     chants,
     choreographies,
     bannerFilter,
+    pets,
   },
   events: eventFiles,
   tasks: taskFiles,

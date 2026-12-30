@@ -26,6 +26,7 @@
  *     politics first of all: trips, gates and events of the morning already know the measures of the government.
  * M10: goals between career and events: attendance, tasks and roles of the day are known, and what is reached on
  *     30 June counts at the assembly of that evening (group, onSeasonEnd).
+ * pet last: the animal of the group, nothing depends on it.
  */
 import type { SimSystem } from './system';
 import { accountsSystem } from '@/sim/economy/accountsSystem';
@@ -40,6 +41,7 @@ import { eventsSystem } from '@/sim/events/system';
 import { membersSystem } from '@/sim/members/system';
 import { groupSystem } from '@/sim/group/system';
 import { equipmentSystem } from '@/sim/group/equipmentSystem';
+import { petSystem } from '@/sim/group/pet';
 import { hqSystem } from '@/sim/group/hqSystem';
 import { curvaSystem } from '@/sim/curva/system';
 import { ideologySystem } from '@/sim/ideology/system';
@@ -72,4 +74,5 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   careerSystem,
   goalsSystem,
   eventsSystem,
+  petSystem,
 ];

@@ -25,6 +25,7 @@ import type { LiveMatchState, MatchReport } from '@/sim/football/liveTypes';
 import { emptyFootballState, generateFootballWorld } from '@/sim/football/worldgen';
 import type { FormerMember, Member } from '@/sim/members/types';
 import type { Faction, Group } from '@/sim/group/types';
+import type { PetState } from '@/sim/group/pet';
 import type { RelationEdge } from '@/sim/members/relations';
 import type { Fanbase } from '@/sim/curva/types';
 import type { MatchdayPlan } from '@/sim/support/types';
@@ -135,6 +136,8 @@ export interface World {
   members: Record<ID, Member>;
   protagonistId: ID;
   groups: Record<ID, Group>;
+  /** The animal of the group (sim/group/pet.ts). Absent until it turns up. */
+  pet?: PetState;
   /** Cards of who left the protagonist's group (absent: none yet). */
   formerMembers?: FormerMember[];
   /** Sparse social graph: pairKey(a, b) -> edge. Only through sim/members/relations.ts. */

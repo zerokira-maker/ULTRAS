@@ -120,6 +120,7 @@ export const LOT_SALTS = {
   },
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
   goals: { dice: 'goals.dice', draw: 'goals.draw' },
+  pets: { dice: 'pets.dice' },
 } as const;
 
 export type LotModule = keyof typeof LOT_SALTS;

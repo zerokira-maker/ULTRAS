@@ -23089,5 +23089,76 @@
         "v2": "{group} has chosen {boss}: {no} to {yes}, out of a hundred. You will still be on the board, across from {boss}. Those who voted the other way will remember it for a while."
       }
     }
+  },
+  "pet": {
+    "puntino": {
+      "arrival": {
+        "title": "A cat has turned up",
+        "body": {
+          "v1": "He found an open door, took a look around, chose the best chair and went to sleep. He is white, with one grey spot. Nobody voted and nobody objected: his name is {pet}, and he is the group's cat.",
+          "v2": "A white cat with one grey spot has been following everyone for a few days. Yesterday they gave him some tuna, today he already has a name, {pet}, and his own place on the sofa. From now on he is the group's cat."
+        }
+      },
+      "title": {
+        "v1": "{pet} has done it again",
+        "v2": "News of {pet}",
+        "v3": "{pet}, again",
+        "v4": "Meanwhile, {pet}",
+        "v5": "The group's cat",
+        "v6": "Everyone is talking about {pet}"
+      },
+      "note": {
+        "v1": "{pet} knocked the screen over. There is a green line down the left side now, and everyone pretends not to see it.",
+        "v2": "{pet} knocked the PlayStation 5 over. Once put back together it starts up again, with a few extra little noises.",
+        "v3": "{pet} slept on the keyboard for six hours. The leaflet ends with four lines of \"ggggg\", and some people like it better that way.",
+        "v4": "{pet} walked across the wet paint. The practice sheet has a row of paw prints along the edge, and nobody wants to cover them.",
+        "v5": "{pet} climbed inside a drum and fell asleep in there. Practice is put off until he wakes up.",
+        "v6": "{pet} stole the ham from the sandwich of someone who was giving a speech. The speech ended there.",
+        "v7": "There was a show of hands on where to go for dinner. {pet} raised a paw, and some wanted it counted.",
+        "v8": "{pet} spilled a beer over the playing cards. The hand ended in a draw, say the ones who were losing.",
+        "v9": "A scarf is missing. {pet} took it to make a bed, and nobody has the nerve to ask for it back.",
+        "v10": "{pet} ate a corner of the calendar on the wall. Some dates now have to be known by heart.",
+        "v11": "{pet} switched the megaphone on at three in the morning by walking on it. The neighbours recognised the miaow.",
+        "v12": "{pet} knocked over the five-a-side cup. One handle is glued on backwards, but you have to know.",
+        "v13": "{pet} shut himself in a wardrobe. Five people looked for him for two hours while he slept on the flags.",
+        "v14": "{pet} brought a present: a lizard, on the oldest member's chair. It was alive, and quite fast too.",
+        "v15": "Someone bought {pet} a padded bed with his name stitched on it. He sleeps in the box.",
+        "v16": "{pet} unplugged the fridge. It was noticed two days later, by the smell.",
+        "v17": "{pet} answered a video call with his paw. The other end looked at an ear for ten minutes.",
+        "v18": "{pet} sharpened his claws on the sofa. It was ugly before, now it has character.",
+        "v19": "Everyone in the neighbourhood knows {pet}. The fishmonger asks after him before asking about the match.",
+        "v20": "{pet} tipped over the box of drawing pins. All found, except one. Shoes stay on for now.",
+        "v21": "{pet} walked over the remote in the ninetieth minute. Others saw the ending, here it was penguins.",
+        "v22": "{pet} stared at the same spot on the wall for twenty minutes. They checked: there is nothing there. Maybe.",
+        "v23": "Someone made a card for {pet} too: number zero, photo in profile. He has never paid his dues.",
+        "v24": "{pet} bit through the stereo cable. Music now comes out of the right side only.",
+        "v25": "{pet} spilled coffee on the rota. Nobody knows whose turn it is to clean any more, and nobody is asking.",
+        "v26": "They tried to give {pet} a bath. The outcome: three people with plasters and one dry cat.",
+        "v27": "{pet} climbed to the top of the shelves and could not get down. It took a ladder, some tuna and a lot of diplomacy.",
+        "v28": "{pet} vanished for two days. He came back fatter than before: somewhere he has another family.",
+        "v29": "{pet} purred through the whole meeting. It lasted half as long as usual, and nobody raised their voice.",
+        "v30": "There is a new photo of everyone together. {pet} is the only one looking at the camera.",
+        "v31": "{pet} sat on the photocopier. The copy came out well, and now it hangs on the wall.",
+        "v32": "{pet} slept on a black hoodie. It is a white hoodie now.",
+        "v33": "{pet} buried a set of keys in the litter tray. They drew lots to get them back.",
+        "v34": "A lady asked whether {pet} has an owner. Six people answered, all at once.",
+        "v35": "{pet} knocked the plant over. It was fake, but the soil was real.",
+        "v36": "{pet} left a hairball on a freshly printed leaflet. Some took it as a comment on the writing.",
+        "v37": "{pet} is scared of the vacuum cleaner. Nobody has used it since, and they all say it is for the cat's sake.",
+        "v38": "Someone wrote a chant for {pet}. By the second verse he had walked out.",
+        "v39": "{pet} sat on the map, right on the spot everyone needed to look at. They went from memory.",
+        "v40": "{pet} has learned to open the door by hanging from the handle. Closing it is another matter.",
+        "v41": "{pet} slipped off the windowsill, landed on his feet and looked around. Nobody laughed, out of respect.",
+        "v42": "{pet} unravelled half a woollen scarf. What is left is a neck warmer, the ball of wool is his.",
+        "v43": "{pet} had hiccups and they tried to scare him. Everyone else got scared.",
+        "v44": "{pet} ate a piece of confetti. He is fine. The vet said to close the bags properly.",
+        "v45": "The vet has put {pet} on a diet. Four people were already feeding him, each behind the others' backs.",
+        "v46": "{pet} settled a game of cards: he was sitting on the ace, and did not move until the end.",
+        "v47": "{pet} sent a four-minute voice message to the group chat. Many listened to the whole thing.",
+        "v48": "{pet} scratched the poster of an old line-up. The goalkeeper is missing an eye, but he still makes saves.",
+        "v49": "Another white cat came in, without the grey spot. {pet} stared at him until he left.",
+        "v50": "{pet} pushed a glass off the table while looking straight at the person telling him not to."
+      }
+    }
   }
 }

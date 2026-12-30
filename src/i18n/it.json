@@ -23089,5 +23089,76 @@
         "v2": "Il gruppo {group} ha scelto {boss}: {no} a {yes}, su cento. In direttivo ci sarai ancora anche tu, di fronte a {boss}. Chi ha votato dall'altra parte, per un po', se ne ricorderà."
       }
     }
+  },
+  "pet": {
+    "puntino": {
+      "arrival": {
+        "title": "È arrivato un gatto",
+        "body": {
+          "v1": "Ha trovato una porta aperta, ha fatto il giro, ha scelto la sedia migliore e si è messo a dormire. È bianco, con un punto grigio. Nessuno ha votato e nessuno ha obiettato: si chiama {pet}, ed è il gatto del gruppo.",
+          "v2": "Un gatto bianco con un punto grigio segue tutti da qualche giorno. Ieri gli hanno dato del tonno, oggi ha già un nome, {pet}, e un posto fisso sul divano. Da adesso è il gatto del gruppo."
+        }
+      },
+      "title": {
+        "v1": "{pet} ne ha fatta un'altra",
+        "v2": "Notizie di {pet}",
+        "v3": "{pet}, di nuovo",
+        "v4": "Intanto, {pet}",
+        "v5": "Il gatto del gruppo",
+        "v6": "Si parla di {pet}"
+      },
+      "note": {
+        "v1": "{pet} ha fatto cadere lo schermo. Adesso c'è una riga verde a sinistra, e tutti fanno finta di non vederla.",
+        "v2": "{pet} ha fatto cadere la PlayStation 5. Dopo averla rimontata riparte, ma con qualche rumorino in più.",
+        "v3": "{pet} ha dormito sei ore sulla tastiera. Il volantino finisce con quattro righe di «ggggg», e a qualcuno piace di più così.",
+        "v4": "{pet} è passato sulla vernice fresca. Il telo di prova ha una fila di impronte lungo il bordo, e nessuno vuole coprirle.",
+        "v5": "{pet} si è infilato dentro un tamburo e ci si è addormentato. Le prove sono rimandate a quando si sveglia.",
+        "v6": "{pet} ha rubato il prosciutto dal panino di chi stava facendo un discorso. Il discorso è finito lì.",
+        "v7": "Si votava per alzata di mano, su dove andare a cena. {pet} ha alzato la zampa, e c'è chi voleva contarla.",
+        "v8": "{pet} ha rovesciato una birra sulle carte da gioco. La mano è finita in parità, dice chi stava perdendo.",
+        "v9": "Manca una sciarpa. L'ha presa {pet} per farci la cuccia, e nessuno ha il coraggio di chiedergliela indietro.",
+        "v10": "{pet} ha mangiato un angolo del calendario appeso al muro. Per certe date bisogna andare a memoria.",
+        "v11": "{pet} ha acceso il megafono alle tre di notte, camminandoci sopra. I vicini hanno riconosciuto il miagolio.",
+        "v12": "{pet} ha fatto cadere la coppa del torneo di calcetto. Un manico è incollato al contrario, ma bisogna saperlo.",
+        "v13": "{pet} si è chiuso in un armadio. L'hanno cercato in cinque per due ore, mentre dormiva sulle bandiere.",
+        "v14": "{pet} ha portato un regalo: una lucertola, sulla sedia del più anziano. Era viva, e anche piuttosto veloce.",
+        "v15": "Qualcuno ha comprato a {pet} una cuccia imbottita, con il nome ricamato. Lui dorme nella scatola.",
+        "v16": "{pet} ha staccato la spina del frigo. Se ne sono accorti due giorni dopo, dall'odore.",
+        "v17": "{pet} ha risposto a una videochiamata con la zampa. Dall'altra parte hanno visto un orecchio per dieci minuti.",
+        "v18": "{pet} si è fatto le unghie sul divano. Era già brutto, adesso ha carattere.",
+        "v19": "Nel quartiere {pet} lo conoscono tutti. Il pescivendolo chiede di lui prima ancora che della partita.",
+        "v20": "{pet} ha rovesciato la scatola delle puntine. Ritrovate tutte, tranne una. Per ora si sta con le scarpe.",
+        "v21": "{pet} ha camminato sul telecomando al novantesimo. Il finale lo hanno visto altri, qui c'erano i pinguini.",
+        "v22": "{pet} ha fissato lo stesso punto del muro per venti minuti. Hanno controllato: non c'è niente. Forse.",
+        "v23": "Qualcuno ha fatto una tessera anche a {pet}: numero zero, foto di profilo. La quota non l'ha mai pagata.",
+        "v24": "{pet} ha morso il cavo dello stereo. La musica adesso esce solo a destra.",
+        "v25": "{pet} ha rovesciato il caffè sul foglio dei turni. Nessuno sa più a chi tocca pulire, e nessuno chiede.",
+        "v26": "Hanno provato a fare il bagno a {pet}. Il bilancio è di tre persone con i cerotti e un gatto asciutto.",
+        "v27": "{pet} è salito in cima allo scaffale e non sapeva più scendere. Ci sono voluti una scala, del tonno e molta diplomazia.",
+        "v28": "{pet} è sparito per due giorni. È tornato più grasso di prima: da qualche parte ha un'altra famiglia.",
+        "v29": "{pet} ha fatto le fusa per tutta la riunione. È durata la metà del solito, e nessuno ha alzato la voce.",
+        "v30": "È uscita una foto tutti insieme. {pet} è l'unico che guarda l'obiettivo.",
+        "v31": "{pet} si è seduto sulla fotocopiatrice. La copia è venuta bene, e adesso è appesa al muro.",
+        "v32": "{pet} ha dormito su una felpa nera. Adesso è una felpa bianca.",
+        "v33": "{pet} ha seppellito un mazzo di chiavi nella lettiera. Per recuperarle hanno tirato a sorte.",
+        "v34": "Una signora ha chiesto se {pet} ha un padrone. Hanno risposto in sei, tutti insieme.",
+        "v35": "{pet} ha fatto cadere la pianta. Era finta, ma la terra era vera.",
+        "v36": "{pet} ha lasciato una palla di pelo su un volantino appena stampato. C'è chi l'ha presa come una critica al testo.",
+        "v37": "{pet} ha paura dell'aspirapolvere. Da allora nessuno lo passa più, e dicono tutti che è per il gatto.",
+        "v38": "Qualcuno ha scritto un coro per {pet}. Alla seconda strofa lui è uscito.",
+        "v39": "{pet} si è seduto sulla cartina, nel punto esatto che bisognava guardare. Si è andati a memoria.",
+        "v40": "{pet} ha imparato ad aprire la porta appendendosi alla maniglia. A chiuderla, invece, non ci pensa proprio.",
+        "v41": "{pet} è scivolato dal davanzale, è atterrato in piedi e si è guardato intorno. Nessuno ha riso, per rispetto.",
+        "v42": "{pet} ha disfatto mezza sciarpa di lana. Quello che resta è uno scaldacollo, il gomitolo è suo.",
+        "v43": "{pet} aveva il singhiozzo e hanno provato a spaventarlo. Si sono spaventati tutti gli altri.",
+        "v44": "{pet} ha mangiato un coriandolo. Sta bene. Il veterinario ha detto di chiudere meglio le buste.",
+        "v45": "Il veterinario ha messo {pet} a dieta. Gli davano già da mangiare in quattro, ognuno di nascosto dagli altri.",
+        "v46": "{pet} ha deciso una partita a briscola: era seduto sull'asso, e non si è mosso fino alla fine.",
+        "v47": "{pet} ha mandato un vocale di quattro minuti nella chat del gruppo. In molti l'hanno ascoltato tutto.",
+        "v48": "{pet} ha graffiato il poster di una vecchia formazione. Al portiere manca un occhio, ma para ancora.",
+        "v49": "È entrato un altro gatto bianco, senza punto grigio. {pet} l'ha guardato finché non è uscito.",
+        "v50": "{pet} ha spinto un bicchiere giù dal tavolo, guardando negli occhi chi gli stava dicendo di no."
+      }
+    }
   }
 }

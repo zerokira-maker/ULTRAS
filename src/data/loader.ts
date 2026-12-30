@@ -11,6 +11,7 @@ import {
   type ChoreographiesFile,
 } from './schemas/matchday';
 import { EQUIPMENT } from './schemas/equipmentBalance';
+import { petsFileSchema, type PetsFile } from './schemas/pets';
 import { eventsFileSchema, type EventDef } from './schemas/events';
 import { goalsFileSchema, type GoalDef } from './schemas/goals';
 import { rivalriesFileSchema, type RivalriesFile } from './schemas/rivalsBalance';
@@ -52,6 +53,7 @@ export interface GameData {
     chants: ChantsFile;
     choreographies: ChoreographiesFile;
     bannerFilter: BannerFilterFile;
+    pets: PetsFile;
   };
   /** All events of src/data/events/*.json, in file then array order. */
   events: EventDef[];
@@ -233,6 +235,7 @@ export function loadGameData(raw: RawGameData): GameData {
     issues,
   );
   const bannerFilter = check('content/banner-filter.json', bannerFilterFileSchema, raw.content.bannerFilter, issues);
+  const pets = check('content/pets.json', petsFileSchema, raw.content.pets, issues);
   const sortedFiles = (files: Record<string, unknown>) => Object.keys(files).sort();
   const events = sortedFiles(raw.events).flatMap(
     (file) => check(file, eventsFileSchema, raw.events[file], issues)?.events ?? [],
@@ -254,7 +257,7 @@ export function loadGameData(raw: RawGameData): GameData {
     balance,
     world: { leagues, clubs, groups, rivalries, neighbourhoods, outlets },
     names: { it, foreign },
-    content: { roles, chants, choreographies, bannerFilter },
+    content: { roles, chants, choreographies, bannerFilter, pets },
     events,
     tasks,
     goals,

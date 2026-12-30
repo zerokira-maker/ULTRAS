@@ -1,0 +1,5 @@
+{
+  "arrivesAfterDays": 10,
+  "daysBetweenNotes": { "min": 110, "max": 170 },
+  "pets": [{ "id": "puntino", "name": "Puntino" }]
+}

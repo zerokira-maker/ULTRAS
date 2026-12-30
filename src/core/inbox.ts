@@ -4,9 +4,11 @@
  * keeps the inbox within balance/inbox.json maxMessages.
  */
 import type { SimContext } from './system';
-import { newId, type InboxKind, type InboxMessage, type MessagePerson, type TextParams, type World } from './world';
+import { newId, type ID, type InboxKind, type InboxMessage, type MessagePerson, type TextParams, type World } from './world';
 
 export interface NewInboxMessage {
+  /** Only for messages that must not move the ids of the engine (sim/group/pet.ts). */
+  id?: ID;
   kind: InboxKind;
   titleKey: string;
   bodyKey: string;
@@ -24,7 +26,7 @@ export interface NewInboxMessage {
 export function pushMessage(ctx: SimContext, input: NewInboxMessage): InboxMessage {
   const { world } = ctx;
   const message: InboxMessage = {
-    id: newId(world, 'msg'),
+    id: input.id ?? newId(world, 'msg'),
     date: world.date,
     kind: input.kind,
     titleKey: input.titleKey,

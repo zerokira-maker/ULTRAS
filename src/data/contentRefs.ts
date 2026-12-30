@@ -186,6 +186,8 @@ export function contentTextKeys(data: GameData): string[] {
   for (const t of data.tasks) keys.push(...taskTextKeys(t));
   for (const g of data.goals) keys.push(...goalTextKeys(g));
   for (const r of data.content.roles.roles) keys.push(`role.${r.id}.name`);
+  for (const p of data.content.pets.pets)
+    keys.push(...['arrival.title', 'arrival.body', 'title', 'note'].map((text) => `pet.${p.id}.${text}`));
   keys.push(...matchdayTextKeys(data));
   return keys;
 }
