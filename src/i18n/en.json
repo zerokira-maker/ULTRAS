@@ -16518,7 +16518,7 @@
     "dueOn": "Due {date, day}",
     "approachChosen": "You chose: {approach}",
     "successChance": "Chance of success: {chance}",
-    "cost": "cost {cost}",
+    "cost": "Cost {cost}",
     "decline": "Decline the task",
     "apply": "Apply: $t(role.{roleId}.name)",
     "applied": "Application sent: $t(role.{roleId}.name). The answer comes within a few days."

@@ -102,7 +102,7 @@ export function VacancyPanel({ message }: { message: InboxMessage }) {
 
 /**
  * Approach choice of a task message (getTasks); a task no longer active shows its outcome.
- * The risk of an approach (riskHint) is left out on purpose, see DecisionPanel.
+ * The risk and the chance of an approach (riskHint, successHint) are left out on purpose, see DecisionPanel.
  */
 export function TaskPanel({ message }: { message: InboxMessage }) {
   const { t } = useTranslation();
@@ -170,10 +170,9 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
               onPress={() => void actions.dispatch({ type: 'chooseTaskApproach', taskId: task.id, approachId: a.id })}
             >
               <span>{t(a.textKey, task.params)}</span>
-              <span className={cstyles.risk}>
-                {t('inboxExt.successChance', { chance: t(`careerScreen.chanceLevel.${a.successHint}`) })}
-                {a.cost > 0 ? ` · ${t('inboxExt.cost', { cost: formatCurrency(a.cost, language) })}` : ''}
-              </span>
+              {a.cost > 0 && (
+                <span className={cstyles.risk}>{t('inboxExt.cost', { cost: formatCurrency(a.cost, language) })}</span>
+              )}
             </FocusButton>
           </li>
         ))}

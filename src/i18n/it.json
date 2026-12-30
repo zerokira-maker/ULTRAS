@@ -16518,7 +16518,7 @@
     "dueOn": "Entro {date, il_day}",
     "approachChosen": "Hai scelto: {approach}",
     "successChance": "Riuscita: {chance}",
-    "cost": "costo {cost}",
+    "cost": "Costo {cost}",
     "decline": "Rifiuta il compito",
     "apply": "Candidati: $t(role.{roleId}.name)",
     "applied": "Candidatura presentata: $t(role.{roleId}.name). La risposta arriva entro pochi giorni."
