@@ -46,7 +46,7 @@
     "stances": {
       "open": { "image": 2.5, "respect": -0.5, "reputation": -0.3, "heat": -1, "club": 2 },
       "firm": { "image": 0.8, "respect": 0.4, "reputation": 0.2, "heat": 0, "club": 0 },
-      "hard": { "image": -2, "respect": 0.3, "reputation": 0.5, "heat": 2, "club": -2.5 }
+      "hard": { "image": -2, "respect": 0.5, "reputation": 0.5, "heat": 2, "club": -2.5 }
     },
     "weights": { "clash": 1, "sanction": 1, "restrictions": 0.7, "club": 1, "crisis": 0.8 },
     "inflation": 0.5,

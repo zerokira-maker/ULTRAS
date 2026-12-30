@@ -171,7 +171,7 @@
     "other-sector": { "inCurva": false, "respect": 0, "relation": 0, "heat": 0, "practice": {} },
     "curva-side": {
       "inCurva": true,
-      "respect": 0.15,
+      "respect": 0.2,
       "relation": 0.5,
       "heat": 0,
       "practice": { "voice": 3, "chantKnowledge": 4, "stamina": 2 }

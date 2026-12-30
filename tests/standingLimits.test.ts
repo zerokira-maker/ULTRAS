@@ -70,6 +70,34 @@ describe('a group that fell very low', () => {
   });
 });
 
+describe('whose respect climbs back', () => {
+  it('nobody without a group; the group he frequents, and then the one he moves to', () => {
+    const { world, g } = setup();
+    const p = getProtagonist(world);
+    const other = activeGroups(world).find((x) => x.id !== g.id && x.clubId === world.followedClubId)!;
+    const lift = () => {
+      for (const x of [g, other]) {
+        x.stats.respect = 5;
+        liftFallen(world, real, x);
+      }
+      return [g.stats.respect > 5, other.stats.respect > 5];
+    };
+    p.groupId = null;
+    p.career.affiliatedGroupId = null;
+    expect(lift()).toEqual([false, false]);
+    p.career.affiliatedGroupId = g.id;
+    expect(lift()).toEqual([true, false]);
+    p.career.affiliatedGroupId = other.id;
+    expect(lift()).toEqual([false, true]);
+  });
+
+  it('an opinion that costs more is worth more: hard over firm, firm over open', () => {
+    const { open, firm, hard } = real.balance.media.statements.stances;
+    expect(hard.respect).toBeGreaterThan(firm.respect);
+    expect(firm.respect).toBeGreaterThan(open.respect);
+  });
+});
+
 describe('the respect of the protagonist over the threshold', () => {
   const { above, rate } = real.balance.career.respectDrift;
   const monthEnd = (value: number) => {

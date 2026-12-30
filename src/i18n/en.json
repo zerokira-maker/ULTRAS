@@ -22520,10 +22520,10 @@
     },
     "more-friends": {
       "name": "People to count on",
-      "body": "Get to {target} people in the group with whom you are on good terms, meaning a relationship of {min} or more.",
+      "body": "Get to {target} people in the group you get along with: a relationship of {min} or more.",
       "reached": {
-        "v1": "There are {target} people in the group who would turn out for you without being asked twice. That did not come together in a week.",
-        "v2": "The phone rings more often, and not only about tasks. You are on good terms with {target} people in the group."
+        "v1": "There are {target} people in the group you are glad to stop and talk to, and they feel the same. That did not come together in a week.",
+        "v2": "The phone rings more often, and not only about tasks. You get along with {target} people in the group by now."
       },
       "failed": {
         "v1": "You have fewer than {target} good relationships. The ones you do have are worth keeping: they loosen quickly when nobody calls.",

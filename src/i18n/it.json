@@ -22520,10 +22520,10 @@
     },
     "more-friends": {
       "name": "Gente su cui contare",
-      "body": "Arriva ad avere {target} persone del gruppo con cui il rapporto è buono, cioè da {min} in su.",
+      "body": "Arriva ad avere {target} persone del gruppo con cui vai d'accordo: un rapporto da {min} in su.",
       "reached": {
-        "v1": "Sono {target} le persone del gruppo che per te si muoverebbero senza farsi pregare. Non le hai messe insieme in una settimana.",
-        "v2": "Il telefono suona più spesso, e non solo per i compiti. Con {target} persone del gruppo il rapporto è buono."
+        "v1": "Sono {target} le persone del gruppo con cui ti fermi volentieri, e loro con te. Non le hai messe insieme in una settimana.",
+        "v2": "Il telefono suona più spesso, e non solo per i compiti. Con {target} persone del gruppo ormai vai d'accordo."
       },
       "failed": {
         "v1": "I rapporti buoni sono rimasti meno di {target}. Quelli che ci sono vanno tenuti: si allentano in fretta, se nessuno chiama.",

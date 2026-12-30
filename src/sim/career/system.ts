@@ -42,7 +42,7 @@ function recoverCondition(ctx: SimContext): void {
   p.status.condition = Math.min(100, Math.round((p.status.condition + ctx.data.balance.career.conditionPerDay) * 100) / 100);
 }
 
-/** Great respect has to be kept up: what is over the threshold fades month by month, like that of a group. */
+/** Great respect has to be kept up: what is over the threshold fades month by month (balance career.respectDrift). */
 function fadeRespect(ctx: SimContext): void {
   const { status } = getProtagonist(ctx.world);
   const { above, rate } = ctx.data.balance.career.respectDrift;

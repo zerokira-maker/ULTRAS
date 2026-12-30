@@ -129,7 +129,7 @@ export function usual(world: World, m: GoalMeasure): number | null {
 
 /**
  * There is still a chance: a rival has to come for a derby, the group must be big enough for the trip or the friends,
- * and shows are asked to who can prepare them (a board on its own makes very few).
+ * and shows are asked to who can prepare them (for everybody else it is the leader who decides).
  */
 export function possible(world: World, data: GameData, m: GoalMeasure, target: number): boolean {
   const group = affiliatedGroup(world);
