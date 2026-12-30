@@ -46,7 +46,7 @@
     },
     {
       "id": "more-friends", "scope": "personal", "weight": 9,
-      "measure": { "type": "friends", "min": 20 }, "target": { "plus": 2 }, "due": { "days": 300 },
+      "measure": { "type": "friends", "min": 10 }, "target": { "plus": 2 }, "due": { "days": 300 },
       "reward": [{ "type": "practice", "key": "sociability", "amount": 25 }, { "type": "practice", "key": "charisma", "amount": 10 }]
     },
     {
