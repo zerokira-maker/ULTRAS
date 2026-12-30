@@ -1,9 +1,9 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-29. Branch `main`.
+> Ultimo aggiornamento: 2026-12-30. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). È **in corso M9c** (0.16); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). **M9c** ha taratura e misure finite e resta «in corso» per quattro punti (0.16, «Cosa manca»); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -11,9 +11,9 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **Ultimo giro completo dei controlli:** fine di M10 (2026-12-29): typecheck e lint puliti, 1.641 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), Playwright 97 su 97, salvataggi 43 su 43 (25 di prova giocati 120 giorni, 18 del formato vecchio rifiutati).
+- **Ultimo giro completo dei controlli:** chiusura di M9c (2026-12-30): typecheck e lint puliti, 1.656 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), salvataggi 43 su 43, **Playwright 96 su 97** (il test caduto è un difetto del focus nato in M10: 0.16, «Cosa manca», punto 1).
 - **Pubblicato il 2026-12-24:** `f4916fb` è online su https://zerokira-maker.github.io/ULTRAS/ (controllato: 11 test su 11 contro il sito vero). Il push lo fa David.
-- **Prossimo passo:** **M9c, parte 3 in corso** (0.16, «Taratura»): David ha approvato tutte le voci; poi parte 4 senza fermarsi. la risposta di David alle proposte del blocco 11 (in fondo a 0.13; nessuna è nel gioco), la sua prova in gioco. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. **M9c** è in corso (0.16), M9b viene dopo. Resta una domanda di M7: i valori agli estremi per gli stili spinti si lasciano a M9c (proposta).
+- **Prossimo passo:** le risposte di David ai quattro punti di 0.16 («Cosa manca»), poi la sua prova in gioco. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. **Nessun push** dopo `f4916fb` per il gioco (`origin/main` è a `29f0ec9`, che cambia solo documenti e configurazione). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 **Da provare in gioco** (al 2026-12-26 David non ha riferito prove di queste voci, salvo il cambio di campo di P14). I salvataggi `m8-*` sono in `prove.local/`; quelli di M7 (`blocco3-*` … `blocco9-*`, `stadio-*`) sono in `prove.local/archivio/` e **non si aprono più**: per provare quelle voci serve una partita nuova, o un salvataggio rifatto su richiesta:
@@ -702,7 +702,7 @@ Non riusciti nella prova: la linea dura da capo resta a 92–97 di rispetto anch
 
 Proposto di lasciare com’è: politica, P10, frequenza degli scontri, `club-door`, cassa legale degli altri, multe. Rimandati perché chiedono codice e contenuti nuovi: composizione politica delle città, più di una coreografia al mese, conseguenze vere di una società ostile.
 
-**Parte 3: taratura** (in corso). Ordine: B, 5, 1, 2, 6, 3, 4, A, 8, 7, 9, 10: prima ciò da cui dipendono le altre; 8 e 7 dopo A perché nel voto conta il rispetto.
+**Parte 3: taratura** (finita: 11 voci nel gioco, la 8 ritirata). Ordine: B, 5, 1, 2, 6, 3, 4, A, 8, 7, 9, 10: prima ciò da cui dipendono le altre; 8 e 7 dopo A perché nel voto conta il rispetto.
 - Copia di lavoro: `prove.local/m9c-lav/src`, dove le voci accettate si sommano. Stessi semi: `venti`. Semi nuovi: `ventinuovi` (`romula:21`, `genuense:22` da capo; `romula:23`, `genuense:24` da tifoso; 5 stili, 20 stagioni, codice di partenza).
 - Una voce entra in `src` solo dopo la prova con gli stessi semi e quella con i semi nuovi; poi controlli e commit.
 
@@ -727,7 +727,38 @@ Proposto di lasciare com’è: politica, P10, frequenza degli scontri, `club-doo
 - Due numeri non erano quelli applicati, per l’arrotondamento a un decimale: `curva-side.respect` 0,15 → 0,2 e `talk.respect` −0,25 → −0,2 (l’effetto nel gioco è quello già misurato).
 - Testi di `more-friends` (it, en) ammorbiditi per la soglia 10; due commenti; test per chi è senza gruppo, lo frequenta o lo cambia.
 
-**Parte 4: chiusura** (in corso dal 2026-12-30, 02:37). Tutte le strategie su 20 stagioni col codice nuovo: `bash prove.local/strumenti/chiusura-m9c.sh dopo prove.local/m9c-lav/src` → `dopo` (semi di `venti`) e `doponuovi` (semi di `ventinuovi`), 40 carriere, circa 45 minuti. Confronto: `node prove.local/strumenti/prima-dopo.cjs venti dopo ventinuovi doponuovi`. Poi: specchio politico col codice nuovo, giro completo dei controlli, Playwright, salvataggi, CLAUDE.md sez. 30.
+**Parte 4: chiusura** (2026-12-30). Cinque stili, 80 carriere da 20 stagioni: 40 col codice di partenza (`venti`, `ventinuovi`) e 40 con quello finale (`dopo`, `doponuovi`), stessi semi. Si rifà con `bash prove.local/strumenti/chiusura-m9c.sh dopo prove.local/m9c-lav/src` (45 minuti); confronti: `prima-dopo.cjs venti dopo`, `prima-dopo.cjs ventinuovi doponuovi`, `salita.cjs` per i tempi di carriera.
+
+| Misura (stagioni 11–20 se non detto) | Traguardo | Stessi semi | Semi nuovi | Esito |
+|---|---|---|---|---|
+| Rispetto del gruppo, capo che concilia | 35–55 | 1,9 → 49,4 | 4,4 → 52,6 | raggiunto |
+| Rispetto del gruppo, capo normale | 70–85 | 93,8 → 81,1 | 90,1 → 76,1 | raggiunto |
+| Rispetto del gruppo, linea dura | sotto 90 | 94,5 → 86 | 98,5 → 88,7 | raggiunto |
+| Reputazione, da capo | 75–88 | 97,1 → 85,8 | 97,2 → 86,2 | raggiunto in media; gli apolitici e gli aggressivi restano a 91–94 |
+| Reputazione, da tifoso | 75–88 | 97 → 82,9 | 94,5 → 84,9 | raggiunto |
+| Persone al 10° anno | circa 210 | 245 → 184 | 247 → 224 | raggiunto (media 204) |
+| Persone al 20° anno | circa 270 | 361 → 242 | 374 → 291 | raggiunto (media 267) |
+| Cassa al 10° anno, da tifoso | sotto 8.000 € | 3.873 → 1.649 | 3.348 → 3.610 | raggiunto; al 20° anno 24.891 → 2.446 e 39.317 → 13.683 €, con scarti grandi fra una carriera e l’altra |
+| Rispetto suo, stagioni 6–20 | 75–95 | 99,5 → 87,1 | 99,7 → 89,6 | raggiunto |
+| Capo partendo dal basso | 7–12 anni | mediana 12,5 → 11 | oltre 20 → 14,5 | **al limite**: su 20 carriere mediana 16,8 → 12, fra 7 e 12 anni 6 → 8, ci arrivano 12 → 18 |
+| Incarichi vuoti degli altri gruppi, 10° anno | al massimo 5 | 5,9 → 5,7 | 5 → 5,3 | **mancato** (media 5,5): la voce 8 è stata ritirata |
+| Altri gruppi in curva, 20° anno | almeno 2 | 1,4 → 1,8 | 1,9 → 2,1 | **al limite** (media 1,95) |
+| Obiettivi personali riusciti | 50–75% | 52 → 59% | 57 → 62% | raggiunto; `more-friends` 20 → 43% (traguardo 35–60), `club-door` 54 → 48% |
+
+Uguali prima e dopo (differenze più piccole di quelle fra i semi): scontri 6,9 a stagione, arresti 1,4, DASPO 2,4, multe 3,9, coesione 76, attenzione 44, rapporto con la società.
+
+- **Politica: pari.** Sinistra e destra, stessi semi, 8 carriere per parte: rispetto 76,7 e 77,7, reputazione 81 e 81,1, immagine 28,8 e 29,8, società −50,4 e −48,6, persone 226 e 214; ogni differenza è più piccola dello scarto fra i semi. Lo specchio (`simmetria.measure.ts`, `bolognia` 1 e `atalanda` 2) è identico in tutti i 20 anni.
+- **Carriera più lenta a metà strada (effetto non voluto).** Partendo dal basso il livello 4 arriva dopo 6,8 anni invece di 3,7 (mediana di 20 carriere), il 3 dopo 4 invece di 2,6; poi da lì a capo ci vogliono 4,5 anni invece di 12,5. La voce 8 pesava ed è stata ritirata. La regola A non è la causa principale: tolta, sui semi nuovi il livello 4 arriva comunque dopo 8,1 anni (con la regola 9,2). I posti nel direttivo sono gli stessi (schedati circa 78 prima e dopo). **La causa del resto non è stata isolata**: sui semi nuovi le carriere partono da due soli mondi.
+- **Capo ultras è diventato raro (effetto non voluto).** Prima lo diventavano 7 capi su 20, ora 2. Il ruolo chiede rispetto 90 (`content/roles.json`, `capo-ultras`, `minRespect`): prima un capo ci stava in ogni stagione, ora tocca 90 almeno un mese nel 54% delle stagioni. **Proposta, non fatta:** 90 → 85, da misurare.
+- **Altre proposte, non fatte:** una società ostile che faccia male davvero (codice); più di una coreografia al mese; composizione politica delle città; un modo diverso di riempire gli incarichi degli altri gruppi, che non tocchi il nostro.
+
+**Controlli finali** (2026-12-30, codice di `7d6b8b2`): typecheck e lint puliti; 1.656 test veloci e 202 lenti; build; salvataggi 43 su 43; Playwright 96 su 97. Nessun test vecchio è stato cambiato.
+
+**Cosa manca per dire «completata»**
+1. **Difetto del focus (nato in M10, non in M9c: `src/ui` ed `e2e` non sono stati toccati).** In Home, dopo «Segui» su un obiettivo, se la risposta arriva tardi il focus salta sul primo pulsante della schermata invece di restare nel riquadro. È il test `goals.spec.ts:28`: caduto una volta nel giro intero, passato 4 volte su 4 da solo, caduto 4 su 30 con quattro pagine insieme. Causa probabile, non dimostrata: mentre il comando è in corso il pulsante è disattivato, la libreria di navigazione sposta il focus per conto suo, e `useKeptFocus` (`ui/screens/curva/useKeptFocus.ts`) crede che il giocatore se ne sia andato. Lo stesso aiuto è usato in altri 15 riquadri circa. Correzione proposta, da approvare: ricordare che il pulsante premuto era nel riquadro finché non arrivano i dati nuovi. Non toccare il test.
+2. **Capo ultras troppo raro:** proposta 90 → 85, da misurare e approvare.
+3. **Incarichi vuoti degli altri gruppi:** traguardo mancato (5,5 su 17, voluto al massimo 5). Serve codice, oppure si accetta così.
+4. **Tappe della carriera:** il direttivo arriva dopo circa 7 anni invece di 4, il vertice dopo 12 invece di 17. Da confermare giocando.
 
 ---
 
