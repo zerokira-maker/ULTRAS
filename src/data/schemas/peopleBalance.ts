@@ -225,6 +225,8 @@ export const careerBalanceSchema = z.object({
   }),
   standPositions: z.record(idSchema, standPositionSchema),
   defaultStandPosition: idSchema,
+  /** Every month the respect of the protagonist over `above` loses (respect - above) * rate; under it nothing fades. */
+  respectDrift: z.object({ above: z.number().min(0).max(100), rate: z.number().min(0).max(1) }),
   attendance: z.object({
     awayRespectBonus: z.number(),
     membersMet: minMax,

@@ -21,7 +21,7 @@ import type { Group } from './types';
 /** Smallest change that survives round1. */
 const ROUNDING_STEP = 0.1;
 
-function approach(value: number, target: number, rate: number): number {
+export function approach(value: number, target: number, rate: number): number {
   const gap = target - value;
   if (rate === 0 || gap === 0) return value;
   const step = Math.min(Math.abs(gap), Math.max(Math.abs(gap) * rate, ROUNDING_STEP));

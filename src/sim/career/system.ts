@@ -4,13 +4,14 @@
  *   onDayStart   vote of no confidence he has called; random task assignment; physical condition
  *   onDayEnd     followed-club match (attendance, lastMatch), due tasks
  *   onWeekEnd    role applications (votes for levels 3-5), weekly duty practice, partner
- *   onMonthEnd   salary and living costs, job standing, availability; partner; misconduct decay,
+ *   onMonthEnd   respect over the threshold fades; salary and living costs, job standing, availability; partner; misconduct decay,
  *                demotion/expulsion review, expired and new NPC proposals
  *   onSeasonEnd  season counters, aging (+1 year), expired season ticket
  */
 import type { SimContext, SimSystem } from '@/core/system';
 import { ATTRIBUTE_KEYS, type AttributeKey } from '@/data/schemas/people';
 import { ROLE } from '@/data/schemas/content';
+import { approach } from '@/sim/group/standing';
 import { practice } from '@/sim/members/growth';
 import { getProtagonist, isInjured } from '@/sim/members/people';
 import { processFollowedMatch } from './attendance';
@@ -39,6 +40,13 @@ function recoverCondition(ctx: SimContext): void {
   const p = getProtagonist(ctx.world);
   if (p.status.condition >= 100 || isInjured(p, ctx.world.date)) return;
   p.status.condition = Math.min(100, Math.round((p.status.condition + ctx.data.balance.career.conditionPerDay) * 100) / 100);
+}
+
+/** Great respect has to be kept up: what is over the threshold fades month by month, like that of a group. */
+function fadeRespect(ctx: SimContext): void {
+  const { status } = getProtagonist(ctx.world);
+  const { above, rate } = ctx.data.balance.career.respectDrift;
+  if (status.respect > above) status.respect = approach(status.respect, above, rate);
 }
 
 function seasonRollover(ctx: SimContext): void {
@@ -79,6 +87,7 @@ export const careerSystem: SimSystem = {
     weekForTwo(ctx.data, getProtagonist(ctx.world));
   },
   onMonthEnd(ctx) {
+    fadeRespect(ctx);
     processMonthlyJob(ctx, getProtagonist(ctx.world));
     monthForTwo(ctx.data, getProtagonist(ctx.world));
     decayMisconduct(ctx);

@@ -1,14 +1,17 @@
 /**
  * Respect that does not stay stuck at an end (M9c): a group that fell very low climbs back slowly to
- * `drift.respectFloor.below`. Numbers always come from the balance files.
+ * `drift.respectFloor.below`, and the respect of the protagonist over `career.respectDrift.above` fades. Numbers always come from the balance files.
  */
 import { describe, expect, it } from 'vitest';
 import type { World } from '@/core/world';
+import { ROLE } from '@/data/schemas/content';
+import { careerSystem } from '@/sim/career/system';
 import { round1 } from '@/sim/football/math';
 import { activeGroups, protagonistGroupId } from '@/sim/group/queries';
 import { liftFallen } from '@/sim/group/standing';
 import { groupSystem } from '@/sim/group/system';
 import type { Group } from '@/sim/group/types';
+import { getProtagonist } from '@/sim/members/people';
 import { dataWith, realData, testContext } from './helpers';
 
 const real = realData();
@@ -64,5 +67,31 @@ describe('a group that fell very low', () => {
     groupSystem.onMonthEnd!(ctx);
     expect(g.stats.respect).toBe(round1(5 + (floor.below - 5) * floor.rate));
     for (const x of others) expect(x.stats.respect, x.name).toBe(5);
+  });
+});
+
+describe('the respect of the protagonist over the threshold', () => {
+  const { above, rate } = real.balance.career.respectDrift;
+  const monthEnd = (value: number) => {
+    const ctx = testContext(real, 5);
+    getProtagonist(ctx.world).status.respect = value;
+    careerSystem.onMonthEnd!(ctx);
+    return getProtagonist(ctx.world).status.respect;
+  };
+
+  it('fades month by month, in proportion to what is over it', () => {
+    expect(monthEnd(100)).toBe(round1(100 - (100 - above) * rate));
+    expect(monthEnd(above + 1)).toBeLessThan(above + 1);
+    expect(monthEnd(above + 0.1)).toBe(above);
+  });
+
+  it('never takes anything from who has not got there', () => {
+    for (const value of [0, 25, above]) expect(monthEnd(value)).toBe(value);
+  });
+
+  it('leaves a leader who stops above what the role asks for a season at least', () => {
+    let value = 100;
+    for (let i = 0; i < 12; i++) value = monthEnd(value);
+    expect(value).toBeGreaterThanOrEqual(real.content.roles.roles.find((r) => r.id === ROLE.groupLeader)!.requires.minRespect);
   });
 });

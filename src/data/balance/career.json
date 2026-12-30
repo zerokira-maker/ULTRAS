@@ -171,22 +171,23 @@
     "other-sector": { "inCurva": false, "respect": 0, "relation": 0, "heat": 0, "practice": {} },
     "curva-side": {
       "inCurva": true,
-      "respect": 0.3,
+      "respect": 0.15,
       "relation": 0.5,
       "heat": 0,
       "practice": { "voice": 3, "chantKnowledge": 4, "stamina": 2 }
     },
     "curva-core": {
       "inCurva": true,
-      "respect": 0.6,
+      "respect": 0.3,
       "relation": 1.5,
       "heat": 0.3,
       "practice": { "voice": 5, "chantKnowledge": 6, "stamina": 4, "passion": 2 }
     }
   },
   "defaultStandPosition": "other-sector",
+  "respectDrift": { "above": 60, "rate": 0.06 },
   "attendance": {
-    "awayRespectBonus": 1,
+    "awayRespectBonus": 0.5,
     "membersMet": { "min": 1, "max": 3 },
     "morale": { "win": 6, "draw": 0, "loss": -6 },
     "absentMorale": { "win": 2, "draw": 0, "loss": -2 }
