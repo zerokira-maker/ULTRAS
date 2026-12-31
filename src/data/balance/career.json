@@ -104,6 +104,7 @@
     "thresholdByLevel": [0, 28, 45, 55, 65, 75],
     "noise": 5,
     "evaluationDelayDays": 3,
+    "weakBelow": 65,
     "reapplyCooldownDays": 30,
     "maxApplicableLevel": 5
   },
@@ -113,7 +114,8 @@
       "score": 1,
       "relation": 0.8,
       "faction": 0.3,
-      "ideology": 0.5
+      "ideology": 0.5,
+      "trust": 0.15
     },
     "noise": 0.15,
     "leaderWeight": 2,
@@ -203,7 +205,18 @@
     "maxActive": 1,
     "ignoredPenalty": { "respect": -3, "relation": -8 },
     "declinePenalty": { "respect": -1, "relation": -4 },
-    "historyLimit": 20
+    "historyLimit": 20,
+    "trust": {
+      "start": 50,
+      "success": 6,
+      "failure": -7,
+      "ignored": -14,
+      "declined": -4,
+      "levels": { "none": 25, "some": 45, "full": 70 },
+      "candidacy": 6
+    },
+    "stakes": { "minTrust": 62, "minStreak": 2, "factor": 1.5 },
+    "assign": { "important": 1.5, "distrust": 0.6 }
   },
   "growth": {
     "xpPerPoint": { "base": 40, "perPoint": 6 },

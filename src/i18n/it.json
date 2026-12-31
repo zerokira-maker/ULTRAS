@@ -16673,7 +16673,18 @@
     "cost": "Costo {cost}",
     "decline": "Rifiuta il compito",
     "apply": "Candidati: $t(role.{roleId}.name)",
-    "applied": "Candidatura presentata: $t(role.{roleId}.name). La risposta arriva entro pochi giorni."
+    "applied": "Candidatura presentata: $t(role.{roleId}.name). La risposta arriva entro pochi giorni.",
+    "trust": {
+      "none": "Non si fida di te.",
+      "little": "Si fida poco di te.",
+      "some": "Ha una certa fiducia in te.",
+      "full": "Conta su di te.",
+      "important": "Incarico importante: è arrivato a te perché te lo sei meritato. Nel bene e nel male pesa di più.",
+      "up": "La fiducia di {name} sale.",
+      "down": "La fiducia di {name} scende.",
+      "streak": "Compiti riusciti di fila: {count}.",
+      "missed": "Compiti andati male di fila: {count}."
+    }
   },
   "newsScreen": {
     "empty": "Nessuna notizia.",
@@ -16780,7 +16791,8 @@
       "size": "Membri",
       "strength": "Peso",
       "age": "Età media",
-      "yours": "tua"
+      "yours": "tua",
+      "mood": "Umore"
     },
     "votesTitle": "Ultime votazioni sulle tue candidature",
     "voteLine": "$t(role.{roleId}.name), {date}: {result} ({body})",
@@ -16794,7 +16806,13 @@
     },
     "cashMovements": "Movimenti di cassa",
     "cashMonth": "{month}: saldo {amount}",
-    "openEconomy": "Apri i conti"
+    "openEconomy": "Apri i conti",
+    "mood": {
+      "hostile": "Contro la linea",
+      "unhappy": "Scontenta",
+      "calm": "Tranquilla",
+      "pleased": "Soddisfatta"
+    }
   },
   "membersUi": {
     "clearFilters": "Togli i filtri",
@@ -20665,6 +20683,12 @@
       "youth": "Giovani",
       "ideological": "Corrente politica",
       "circle": "Gruppo di amici"
+    },
+    "the": {
+      "oldGuard": "la vecchia guardia",
+      "youth": "la fazione dei giovani",
+      "ideological": "la corrente politica",
+      "circle": "il gruppo di amici"
     }
   },
   "relationLabel": {
@@ -23989,7 +24013,9 @@
         "word": "Il ramo di chi parla per il gruppo: propaganda, foto, pagina, comunicati, nuovi ingressi.",
         "house": "Il ramo di chi tiene in piedi il gruppo: magazzino, banchetto, sede, cassa.",
         "road": "Il ramo di chi porta il gruppo in giro e tratta con gli altri: biglietti, trasferte, gemellaggi, società e avvocati.",
-        "guard": "Il ramo di chi tiene l'ordine, difende la pezza e segue le sezioni nei quartieri."
+        "guard": "Il ramo di chi tiene l'ordine, difende la pezza e segue le sezioni nei quartieri.",
+        "trust": "Quanto conta su di te chi ti affida i compiti. Sale con quelli riusciti, scende con quelli falliti e di più con quelli lasciati perdere. Con fiducia e una buona serie arrivano incarichi importanti; pesa anche nelle candidature.",
+        "verdict": "Chi ha deciso, da che parte stava e che cosa ha pesato di più per ciascuno. Sotto, quello che ti aiuterebbe la prossima volta."
       },
       "profile": {
         "mainRole": "L'incarico più alto che hai. Decide cosa puoi fare nel gruppo e il giorno della partita.",
@@ -24046,7 +24072,8 @@
         "motionAgainst": "Chi, molto probabilmente, voterebbe per chi guida oggi.",
         "equipment": "Servono a farsi vedere e sentire, ma non fanno niente da soli: ci vuole chi li usa. Uno in più del necessario non aggiunge nulla.",
         "hqPlace": "Un posto più grande tiene più materiale, accorcia la preparazione delle coreografie e unisce di più il gruppo. In cambio costa di più ogni mese.",
-        "store": "Quanti pezzi ci stanno. Quello che non entra finisce nelle case dei membri, dove una perquisizione lo trova più facilmente."
+        "store": "Quanti pezzi ci stanno. Quello che non entra finisce nelle case dei membri, dove una perquisizione lo trova più facilmente.",
+        "factionMood": "Come prende le decisioni di chi guida. Cambia con le risposte alle sue richieste e con gli scontri: i giovani non perdonano una ritirata, la vecchia guardia non perdona gli arresti. Una fazione scontenta abbassa il morale e può andarsene."
       },
       "finance": {
         "dues": "Quello che i membri versano ogni mese. Qualcuno non paga, e una parte va alla cassa legale.",
@@ -24438,6 +24465,91 @@
         "even": "Nessuno ha mollato fino alla fine.",
         "police": "La polizia ha chiuso la strada quando era quasi finita."
       }
+    }
+  },
+  "verdict": {
+    "title": "Chi ha deciso, e perché",
+    "last": "L'ultima volta",
+    "yes": "Per te ({count}):",
+    "no": "Non per te ({count}):",
+    "more": "e altri: {count}",
+    "lacks": "Cosa ti manca:",
+    "wouldHelp": "Cosa ti aiuterebbe:",
+    "lack": {
+      "respect": "Più rispetto in curva.",
+      "attributes": "Più mestiere nelle qualità che il ruolo chiede.",
+      "seniority": "Più anni nel gruppo.",
+      "relation": "Un rapporto migliore con chi decide.",
+      "attendance": "Più presenze in questa stagione."
+    },
+    "why": {
+      "score": {
+        "yes": "per quello che vali",
+        "no": "non basta ancora"
+      },
+      "relation": {
+        "yes": "per il vostro rapporto",
+        "no": "per i rapporti personali"
+      },
+      "faction": {
+        "yes": "state dalla stessa parte",
+        "no": "sta con un'altra fazione"
+      },
+      "ideology": {
+        "yes": "la pensate allo stesso modo",
+        "no": "la pensate diversamente"
+      },
+      "trust": {
+        "yes": "per i compiti portati a termine",
+        "no": "per i compiti andati male"
+      }
+    }
+  },
+  "factionMsg": {
+    "choice": {
+      "accept": "Dire di sì",
+      "half": "Venirsi incontro a metà",
+      "refuse": "Dire di no",
+      "back": "Sostenere la richiesta",
+      "stay": "Restarne fuori",
+      "against": "Parlare contro"
+    },
+    "ask": {
+      "voice": {
+        "title": "«Vogliamo contare di più»",
+        "leader": "{head} chiede di parlarti prima della riunione. Dietro c'è {faction}: vogliono essere ascoltati prima che si decida, non dopo. Le altre fazioni guardano cosa rispondi.",
+        "member": "In riunione prende la parola {head}. Dietro c'è {faction}: vogliono essere ascoltati prima che si decida. Risponderà chi guida il gruppo, ma adesso guardano anche te."
+      },
+      "calm": {
+        "title": "«Così ci chiudono tutti»",
+        "leader": "{head} non alza la voce. Dietro c'è {faction}: chiedono qualche mese più tranquillo, meno rischi, meno occhi addosso. Qualcuno in curva la prenderà per paura.",
+        "member": "{head} lo dice davanti a tutti: servono mesi più tranquilli. Dietro c'è {faction}. Decide chi guida il gruppo, ma una parola tua può spostare qualcosa."
+      },
+      "bold": {
+        "title": "«Siamo diventati troppo morbidi»",
+        "leader": "{head} ti aspetta fuori dalla sede. Dietro c'è {faction}: vogliono un gruppo che si faccia sentire di più, dentro e fuori lo stadio. La questura se ne accorgerebbe.",
+        "member": "{head} si alza in piedi a metà riunione: il gruppo si è ammorbidito. Dietro c'è {faction}. La risposta spetta a chi guida, ma il silenzio di ognuno si nota."
+      },
+      "funds": {
+        "title": "Una richiesta alla cassa",
+        "leader": "{head} arriva con un foglio e una cifra: {cost} €. Li chiede {faction}, per il materiale e per le trasferte di chi non ce la fa. Dirà lo stesso a chiunque chieda dove finiscono i soldi.",
+        "member": "{head} chiede {cost} € dalla cassa. Li vuole {faction}, per il materiale e per chi non può pagarsi le trasferte. Decide chi guida il gruppo, ma si discute davanti a tutti."
+      }
+    },
+    "accept": {
+      "title": "La richiesta passa",
+      "body": "La risposta è sì. {head} ringrazia senza tante parole e {faction} torna a lavorare con gli altri. Chi non ha avuto niente se lo segna.",
+      "hostile": "La risposta è sì, ma arriva tardi: {faction} ha ancora in mente i no di prima."
+    },
+    "half": {
+      "title": "Un accordo a metà",
+      "body": "Si trova una via di mezzo. {head} accetta, senza entusiasmo. Se ne riparlerà.",
+      "hostile": "Si trova una via di mezzo, ma a {head} non basta più."
+    },
+    "refuse": {
+      "title": "La richiesta è respinta",
+      "body": "La risposta è no. {head} non insiste, ma il malumore resta: {faction} non dimentica in fretta.",
+      "hostile": "La risposta è ancora no. {head} esce prima della fine, e altri vanno dietro: ormai {faction} si riunisce per conto suo."
     }
   }
 }

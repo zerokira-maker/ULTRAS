@@ -1,5 +1,6 @@
 /**
  * Group system (sez. 8.2, 11, 12). Order: football -> members -> GROUP -> curva -> ideology...
+ *   onDayStart   demands of the factions nobody answered (demands.ts)
  *   onMonthEnd   per active detailed group: drift of the standing (image, club relation,
  *                respect, reputation: standing.ts), factions (monthly, never daily), cohesion,
  *                split check, monthly fill of levels 1-2 (+ leader) vacancies, empty-group
@@ -18,6 +19,7 @@ import { seasonDepartures } from '@/sim/members/life';
 import { holdAssembly } from './assembly';
 import { updateCohesion } from './cohesion';
 import { registerGroupMessages } from './messages';
+import { expireDemands, monthOfFactions, reactToClash } from './demands';
 import { recomputeFactions } from './factions';
 import { dissolveIfEmpty } from './membership';
 import { activeGroups } from './queries';
@@ -29,6 +31,10 @@ export const groupSystem: SimSystem = {
   id: 'group',
   init(ctx) {
     registerGroupMessages(ctx);
+    ctx.bus.on('clash:resolved', ({ clashId }) => reactToClash(ctx, clashId));
+  },
+  onDayStart(ctx) {
+    expireDemands(ctx);
   },
   onDayEnd(ctx) {
     releaseSeats(ctx);
@@ -44,6 +50,7 @@ export const groupSystem: SimSystem = {
       liftFallen(world, data, group);
       recomputeFactions(world, data, group);
       updateCohesion(world, data, group);
+      monthOfFactions(ctx, group);
       checkSplit(ctx, group);
       if (hasVacancyFor(world, data, group, ROLE.groupLeader))
         fillVacancies(ctx, group, { maxFills: 1, minLevel: 5, maxLevel: 5 });

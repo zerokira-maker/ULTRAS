@@ -4,6 +4,7 @@ import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { Failure, Loading } from '../components/States';
+import { FactWord } from '../guide/Words';
 import { NamedText } from '../components/NamedText';
 import { formatCurrency, formatDate } from '../format';
 import { useLanguage } from './shared';
@@ -116,9 +117,18 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
   if (!task) {
     const record = q.data.history.find((h) => h.id === message.refId);
     return (
-      <p className={styles.notice} data-testid="task-closed">
-        {record ? t(`inboxExt.taskOutcome.${record.outcome}`) : t('inboxExt.taskClosed')}
-      </p>
+      <>
+        <p className={styles.notice} data-testid="task-closed">
+          {record ? t(`inboxExt.taskOutcome.${record.outcome}`) : t('inboxExt.taskClosed')}
+        </p>
+        {record?.by && record.trust ? (
+          <p data-testid="task-trust">
+            {t(`inboxExt.trust.${record.trust > 0 ? 'up' : 'down'}`, { name: record.by })}
+            {record.streak && record.streak >= 2 ? ` ${t('inboxExt.trust.streak', { count: record.streak })}` : ''}
+            {record.streak && record.streak <= -2 ? ` ${t('inboxExt.trust.missed', { count: -record.streak })}` : ''}
+          </p>
+        ) : null}
+      </>
     );
   }
   const chosen = task.approachId !== null;
@@ -147,6 +157,12 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
           {t('inboxExt.dueOn', { date: formatDate(task.dueOn, language, false) })}
         </p>
       )}
+      {task.trust && (
+        <p>
+          <FactWord topic="word.career.trust" label={t(`inboxExt.trust.${task.trust}`)} />
+        </p>
+      )}
+      {task.important && <p className={styles.notice} data-testid="task-important">{t('inboxExt.trust.important')}</p>}
       {chosen && (
         <NamedText
           slot="approach"

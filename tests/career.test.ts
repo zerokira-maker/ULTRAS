@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { recordTask, stakesOf, weigh } from '@/sim/career/trust';
 import { addDays } from '@/core/date';
 import { GameEngine } from '@/core/engine';
 import { createWorld, type World } from '@/core/world';
@@ -452,5 +453,21 @@ describe('growth and job', () => {
     }
     expect(p.job.kind).toBe('unemployed');
     expect(ctx.world.inbox.some((m) => m.titleKey === 'inbox.career.fired.title')).toBe(true);
+  });
+});
+
+describe('trust earned with the tasks', () => {
+  it('goes up and down, and an important assignment goes to who has earned it', () => {
+    const ctx = testContext();
+    const p = getProtagonist(ctx.world);
+    const by = Object.keys(ctx.world.members).find((id) => id !== p.id)!;
+    expect(stakesOf(ctx.world, ctx.data, by)).toBeNull();
+    recordTask(ctx.world, ctx.data, by, 'success', undefined);
+    recordTask(ctx.world, ctx.data, by, 'success', undefined);
+    expect(stakesOf(ctx.world, ctx.data, by)).toBe('high');
+    expect(recordTask(ctx.world, ctx.data, by, 'failure', 'high')).toMatchObject({ streak: -1 });
+    expect(stakesOf(ctx.world, ctx.data, by)).toBeNull();
+    const fx = [{ type: 'stat', key: 'respect', delta: 2 }] as const;
+    expect(weigh(ctx.data, [...fx], 'high')[0]).toMatchObject({ delta: 3 });
   });
 });

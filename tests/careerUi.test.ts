@@ -33,7 +33,7 @@ const role = (over: Partial<RoleOptionView>): RoleOptionView => ({
   past: false,
   applied: false,
   leaves: null,
-  blockers: [],
+  blockers: [], weak: [],
   chance: 'medium',
   ...over,
 });

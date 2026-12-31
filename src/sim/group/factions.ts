@@ -170,6 +170,7 @@ export function recomputeFactions(world: World, data: GameData, group: Group): F
       ideologyIntensity: round1(intensity / c.length),
       internalRelation: round1(relN > 0 ? relSum / relN : 0),
       formedOn: match ? match.f.formedOn : world.date,
+      ...(match?.f.mood ? { mood: match.f.mood } : {}),
     });
   }
   next.sort((a, b) => b.strength - a.strength);

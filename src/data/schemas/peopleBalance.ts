@@ -122,6 +122,8 @@ export const careerBalanceSchema = z.object({
     noise: z.number().min(0),
     /** Applications are evaluated at the first week end after this many days. */
     evaluationDelayDays: z.number().int().min(0),
+    /** A term of the score under this is among what he lacks (sim/career/verdict.ts). */
+    weakBelow: z.number().min(0).max(100),
     reapplyCooldownDays: z.number().int().min(0),
     /** Highest role level the protagonist can apply for (M2: 1, M3: 5). */
     maxApplicableLevel: z.number().int().min(0).max(5),
@@ -144,6 +146,8 @@ export const careerBalanceSchema = z.object({
       relation: z.number().min(0),
       faction: z.number().min(0),
       ideology: z.number().min(0),
+      /** Trust earned with the tasks (protagonist only). */
+      trust: z.number().min(0),
     }),
     noise: z.number().min(0),
     /** Ballot weights: the leader's vote, historic figures (sez. 10 "figure storiche"). */
@@ -245,6 +249,20 @@ export const careerBalanceSchema = z.object({
     ignoredPenalty: z.object({ respect: z.number(), relation: z.number() }),
     declinePenalty: z.object({ respect: z.number(), relation: z.number() }),
     historyLimit: z.number().int().min(0),
+    /** How much who gives the tasks counts on him, 0-100 (sim/career/trust.ts). candidacy: points of score at full trust. */
+    trust: z.object({
+      start: z.number().min(0).max(100),
+      success: z.number(),
+      failure: z.number(),
+      ignored: z.number(),
+      declined: z.number(),
+      levels: z.object({ none: z.number(), some: z.number(), full: z.number() }),
+      candidacy: z.number().min(0),
+    }),
+    /** An important assignment: who gets it, and how much more its respect and relations weigh. */
+    stakes: z.object({ minTrust: z.number(), minStreak: z.number().int().min(0), factor: z.number().min(1) }),
+    /** Weight of the tasks marked important at full trust, and how often who has no trust is asked. */
+    assign: z.object({ important: z.number().min(0), distrust: z.number().min(0).max(1) }),
   }),
   growth: z.object({
     /** xp needed for +1 = base + perPoint * current value. */

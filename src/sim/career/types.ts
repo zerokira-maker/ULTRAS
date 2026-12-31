@@ -59,6 +59,8 @@ export interface ActiveTask {
   approachId: string | null;
   agendaId: ID;
   messageId: ID;
+  /** An important assignment: it weighs more, for better and for worse (sim/career/trust.ts). */
+  stakes?: 'high';
 }
 
 export type TaskOutcome = 'success' | 'failure' | 'ignored' | 'declined';
@@ -69,6 +71,33 @@ export interface TaskRecord {
   dueOn: GameDate;
   approachId: string | null;
   outcome: TaskOutcome;
+  /** Who gave it, what it moved in his trust, and the streak it left (not in the older saves). */
+  assignedBy?: ID | null;
+  trust?: number;
+  streak?: number;
+}
+
+export type ScoreTerm = 'respect' | 'attributes' | 'seniority' | 'relation' | 'attendance';
+export type VoteReason = 'score' | 'relation' | 'faction' | 'ideology' | 'trust';
+
+export interface VerdictVoice {
+  id: ID;
+  name: string;
+  why: VoteReason;
+}
+
+/** How a candidacy went and why (sim/career/verdict.ts). */
+export interface CandidacyVerdict {
+  id: ID;
+  roleId: string;
+  date: GameDate;
+  body: VoteRecord['body'];
+  won: boolean;
+  /** Who got it instead. */
+  rival: string | null;
+  yes: VerdictVoice[];
+  no: VerdictVoice[];
+  lacks: ScoreTerm[];
 }
 
 export interface RoleSpell {
@@ -146,4 +175,9 @@ export interface CareerState {
   motion: Motion | null;
   /** Newest last, capped at 10. */
   motions: MotionRecord[];
+  /** memberId -> trust earned with the tasks, 0-100; and the tasks done (+) or missed (-) in a row. */
+  trust?: Record<ID, number>;
+  taskStreak?: number;
+  /** Newest last, capped. */
+  verdicts?: CandidacyVerdict[];
 }

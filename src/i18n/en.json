@@ -16673,7 +16673,18 @@
     "cost": "Cost {cost}",
     "decline": "Decline the task",
     "apply": "Apply: $t(role.{roleId}.name)",
-    "applied": "Application sent: $t(role.{roleId}.name). The answer comes within a few days."
+    "applied": "Application sent: $t(role.{roleId}.name). The answer comes within a few days.",
+    "trust": {
+      "none": "Does not trust you.",
+      "little": "Trusts you little.",
+      "some": "Has some trust in you.",
+      "full": "Counts on you.",
+      "important": "Important assignment: it came to you because you earned it. For better or worse, it weighs more.",
+      "up": "{name} trusts you more.",
+      "down": "{name} trusts you less.",
+      "streak": "Tasks done in a row: {count}.",
+      "missed": "Tasks gone wrong in a row: {count}."
+    }
   },
   "newsScreen": {
     "empty": "No news.",
@@ -16780,7 +16791,8 @@
       "size": "Members",
       "strength": "Weight",
       "age": "Mean age",
-      "yours": "yours"
+      "yours": "yours",
+      "mood": "Mood"
     },
     "votesTitle": "Latest votes on your candidacies",
     "voteLine": "$t(role.{roleId}.name), {date}: {result} ({body})",
@@ -16794,7 +16806,13 @@
     },
     "cashMovements": "Cash movements",
     "cashMonth": "{month}: balance {amount}",
-    "openEconomy": "Open the books"
+    "openEconomy": "Open the books",
+    "mood": {
+      "hostile": "Against the line",
+      "unhappy": "Unhappy",
+      "calm": "Calm",
+      "pleased": "Pleased"
+    }
   },
   "membersUi": {
     "clearFilters": "Clear the filters",
@@ -20665,6 +20683,12 @@
       "youth": "Youngsters",
       "ideological": "Political current",
       "circle": "Circle of friends"
+    },
+    "the": {
+      "oldGuard": "the old guard",
+      "youth": "the youngsters' faction",
+      "ideological": "the political current",
+      "circle": "the circle of friends"
     }
   },
   "relationLabel": {
@@ -23989,7 +24013,9 @@
         "word": "The branch of those who speak for the group: propaganda, photos, page, statements, newcomers.",
         "house": "The branch of those who keep the group standing: storeroom, stall, clubhouse, cash.",
         "road": "The branch of those who take the group around and deal with others: tickets, trips, twinnings, club and lawyers.",
-        "guard": "The branch of those who keep order, defend the pezza and look after the sections in the neighbourhoods."
+        "guard": "The branch of those who keep order, defend the pezza and look after the sections in the neighbourhoods.",
+        "trust": "How much whoever gives you tasks counts on you. It rises with the ones that go well, falls with the failed ones and more with those you let slide. With trust and a good streak come important assignments; it also weighs on applications.",
+        "verdict": "Who decided, which side they were on and what weighed most for each. Below, what would help you next time."
       },
       "profile": {
         "mainRole": "The highest office you hold. It decides what you can do in the group and on match day.",
@@ -24046,7 +24072,8 @@
         "motionAgainst": "Who would very probably vote for whoever leads today.",
         "equipment": "They make you seen and heard, but do nothing by themselves: somebody has to use them. One more than needed adds nothing.",
         "hqPlace": "A bigger place holds more material, shortens the preparation of choreographies and brings the group closer together. In return it costs more every month.",
-        "store": "How many pieces fit in. What does not goes to the members' homes, where a search finds it more easily."
+        "store": "How many pieces fit in. What does not goes to the members' homes, where a search finds it more easily.",
+        "factionMood": "How it takes the decisions of the leadership. It changes with the answers to its requests and with the clashes: the youngsters do not forgive a retreat, the old guard does not forgive arrests. An unhappy faction lowers morale and may walk out."
       },
       "finance": {
         "dues": "What the members pay every month. Some do not, and a share goes to the legal fund.",
@@ -24438,6 +24465,91 @@
         "even": "Nobody let go until the end.",
         "police": "The police closed the road when it was almost over."
       }
+    }
+  },
+  "verdict": {
+    "title": "Who decided, and why",
+    "last": "Last time",
+    "yes": "For you ({count}):",
+    "no": "Not for you ({count}):",
+    "more": "and others: {count}",
+    "lacks": "What you lack:",
+    "wouldHelp": "What would help you:",
+    "lack": {
+      "respect": "More respect in the curva.",
+      "attributes": "More skill in what the role asks for.",
+      "seniority": "More years in the group.",
+      "relation": "A better relationship with who decides.",
+      "attendance": "More matches attended this season."
+    },
+    "why": {
+      "score": {
+        "yes": "for what you are worth",
+        "no": "not enough yet"
+      },
+      "relation": {
+        "yes": "for the bond between you",
+        "no": "personal ties"
+      },
+      "faction": {
+        "yes": "you are on the same side",
+        "no": "with another faction"
+      },
+      "ideology": {
+        "yes": "you think alike",
+        "no": "you think differently"
+      },
+      "trust": {
+        "yes": "for the tasks you saw through",
+        "no": "for the tasks that went wrong"
+      }
+    }
+  },
+  "factionMsg": {
+    "choice": {
+      "accept": "Say yes",
+      "half": "Meet them halfway",
+      "refuse": "Say no",
+      "back": "Back the request",
+      "stay": "Stay out of it",
+      "against": "Speak against it"
+    },
+    "ask": {
+      "voice": {
+        "title": "\"We want more of a say\"",
+        "leader": "{head} asks to talk to you before the meeting. Behind this is {faction}: they want to be heard before things are decided, not after. The other factions are watching your answer.",
+        "member": "{head} speaks up at the meeting. Behind this is {faction}: they want to be heard before things are decided. The answer belongs to the leader, but now they are looking at you too."
+      },
+      "calm": {
+        "title": "\"They will shut us all down like this\"",
+        "leader": "{head} does not raise their voice. Behind this is {faction}: they ask for a few quieter months, fewer risks, fewer eyes on you. Some in the curva will take it for fear.",
+        "member": "{head} says it in front of everyone: quieter months are needed. Behind this is {faction}. The leader decides, but a word from you may tip it."
+      },
+      "bold": {
+        "title": "\"We have gone soft\"",
+        "leader": "{head} is waiting for you outside. Behind this is {faction}: they want a group that makes itself felt more, inside the ground and out. The police would notice.",
+        "member": "{head} stands up halfway through the meeting: the group has gone soft. Behind this is {faction}. The answer belongs to the leader, but everyone's silence is noticed."
+      },
+      "funds": {
+        "title": "A request to the cash box",
+        "leader": "{head} turns up with a sheet of paper and a figure: {cost} €. It is {faction} asking, for material and for the trips of those who cannot afford them. Anyone who asks where the money goes will hear the same.",
+        "member": "{head} asks for {cost} € from the cash box. It is {faction} that wants them, for material and for those who cannot pay for their trips. The leader decides, but it is discussed in front of everyone."
+      }
+    },
+    "accept": {
+      "title": "The request goes through",
+      "body": "The answer is yes. {head} says thanks in few words and {faction} goes back to working with the rest. Those who got nothing take note.",
+      "hostile": "The answer is yes, but it comes late: {faction} still remembers the earlier refusals."
+    },
+    "half": {
+      "title": "Half an agreement",
+      "body": "A middle way is found. {head} accepts, without enthusiasm. It will come up again.",
+      "hostile": "A middle way is found, but for {head} it is no longer enough."
+    },
+    "refuse": {
+      "title": "The request is turned down",
+      "body": "The answer is no. {head} does not insist, but the bad mood stays: {faction} does not forget quickly.",
+      "hostile": "The answer is no again. {head} walks out before the end, and not alone: by now {faction} holds its own meetings."
     }
   }
 }

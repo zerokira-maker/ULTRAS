@@ -235,6 +235,11 @@ function FactionsTable({ factions }: { factions: FactionRow[] }) {
             {header('size')}
             {header('strength', false, 'word.group.factionStrength')}
             {header('age')}
+            {factions.some((f) => f.mood) && (
+              <th scope="col" className={gstyles.left}>
+                <FactWord topic="word.group.factionMood" label={t('groupUi.faction.mood')} />
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -248,6 +253,7 @@ function FactionsTable({ factions }: { factions: FactionRow[] }) {
               <td>{f.size}</td>
               <td>{f.strength}%</td>
               <td>{f.meanAge}</td>
+              {f.mood && <td className={gstyles.left}>{t(`groupUi.mood.${f.mood}`)}</td>}
             </tr>
           ))}
         </tbody>

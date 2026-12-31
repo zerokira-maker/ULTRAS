@@ -108,6 +108,11 @@ describe('protagonist candidacies above level 2', () => {
     evaluateApplications(ctx);
     expect(p.roles[0]).toBe('choreo-head');
     expect(p.career.votes.at(-1)).toMatchObject({ roleId: 'choreo-head', body: 'board', winnerId: p.id });
+    // The answer says who was for him.
+    const verdict = p.career.verdicts!.at(-1)!;
+    expect(verdict).toMatchObject({ roleId: 'choreo-head', won: true });
+    expect(verdict.yes.length).toBeGreaterThan(0);
+    expect(ctx.world.inbox.some((m) => m.refId === verdict.id)).toBe(true);
   });
 
   it('a hostile board rejects him', () => {

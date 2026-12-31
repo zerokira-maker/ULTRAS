@@ -38,7 +38,10 @@ import { supervisorFor } from '@/sim/group/queries';
 import { ROLE, type RoleDef } from '@/data/schemas/content';
 import { hasVacancyFor, npcCandidates } from './appointments';
 import { assignRole, holdsOrImplies, isRole, officeLeftFor, removeRole, roleCapacity, roleDef } from './roles';
-import { runVote, voteBodyFor } from './votes';
+import { trustTerm } from './trust';
+import type { CandidacyVerdict } from './types';
+import { keepVerdict, voicesOf, weakTerms } from './verdict';
+import { runVote, voteBodyFor, type VoteResult } from './votes';
 
 /** world.flags key prefix set when a group expels the protagonist (blocks re-joining it). */
 export const EXPELLED_FLAG_PREFIX = 'expelledFrom.';
@@ -86,6 +89,11 @@ export function candidacyScore(
     w.relation * terms.relation +
     w.attendance * terms.attendance;
   return { ...terms, total: Math.round(total * 10) / 10 };
+}
+
+/** Points of the score earned with the tasks, for who decides alone. */
+export function trustPoints(world: World, data: GameData, deciderId: string | null): number {
+  return deciderId ? trustTerm(world, data, deciderId) * data.balance.career.tasks.trust.candidacy : 0;
 }
 
 /** Reasons that block an application; i18n label `error.career.<code>`. */
@@ -182,7 +190,7 @@ export function grantProtagonistRole(
 }
 
 /** An office won by candidacy, with the message that says so, and which one he had to leave for it. */
-export function grantWithNotice(ctx: SimContext, roleId: string, group: string): void {
+export function grantWithNotice(ctx: SimContext, roleId: string, group: string, verdictId?: string): void {
   const left = officeLeftFor(ctx.data, getProtagonist(ctx.world), roleId);
   grantProtagonistRole(ctx, roleId, 'candidacy');
   pushMessage(ctx, {
@@ -191,6 +199,7 @@ export function grantWithNotice(ctx: SimContext, roleId: string, group: string):
     bodyKey: `inbox.career.roleGranted.${left ? 'bodyLeft' : 'body'}`,
     params: { roleId, group, ...(left && { left }) },
     important: true,
+    ...(verdictId && { refId: verdictId }),
   });
 }
 
@@ -238,7 +247,7 @@ export function evaluateApplications(ctx: SimContext): void {
       (b) => b !== 'window' && b !== 'pending',
     );
     const params = { roleId, group: group?.name ?? '' };
-    const reject = (reason: string, extra: Record<string, string> = {}) => {
+    const reject = (reason: string, extra: Record<string, string> = {}, verdictId?: string) => {
       p.career.rejections[roleId] = world.date;
       pushMessage(ctx, {
         kind: 'info',
@@ -246,6 +255,7 @@ export function evaluateApplications(ctx: SimContext): void {
         bodyKey: `inbox.career.applicationRejected.body.${reason}`,
         params: { ...params, ...extra },
         important: true,
+        ...(verdictId && { refId: verdictId }),
       });
     };
     if (blockers.length > 0 || !group) {
@@ -255,13 +265,24 @@ export function evaluateApplications(ctx: SimContext): void {
     const def = roleDef(data, roleId);
     const body = voteBodyFor(data, roleId);
     const deciderId = body === 'supervisor' ? supervisorFor(data, group, roleId, [p.id]) : null;
-    const score =
-      candidacyScore(world, data, p.id, roleId, deciderId).total + ctx.rng.range(-cfg.noise, cfg.noise);
+    const mine = candidacyScore(world, data, p.id, roleId, deciderId);
+    const score = mine.total + trustPoints(world, data, deciderId) + ctx.rng.range(-cfg.noise, cfg.noise);
+    /** Who was for him, who was not, and what he lacks: with one decider, the voice is his. */
+    const verdict = (won: boolean, rival: string | null, vote?: VoteResult): string => {
+      const decider = deciderId ? world.members[deciderId] : undefined;
+      const good = decider && trustTerm(world, data, decider.id) >= 0.3;
+      const voice: CandidacyVerdict['yes'] = decider
+        ? [{ id: decider.id, name: `${decider.firstName} ${decider.lastName}`, why: won && good ? 'trust' : won && mine.relation >= 65 ? 'relation' : !won && mine.relation < 45 ? 'relation' : 'score' }]
+        : [];
+      const voices = vote ? voicesOf(world, data, vote) : { yes: won ? voice : [], no: won ? [] : voice };
+      return keepVerdict(world, { roleId, body, won, rival, ...voices, lacks: won ? [] : weakTerms(data, mine) });
+    };
     const threshold = cfg.thresholdByLevel[def.level] ?? 100;
     if (score < threshold) {
-      reject('score');
+      reject('score', {}, verdict(false, null));
       continue;
     }
+    let why: string;
     if (body !== 'supervisor') {
       const rivals = npcCandidates(world, data, group, roleId, {
         limit: data.balance.career.votes.competitors,
@@ -280,24 +301,28 @@ export function evaluateApplications(ctx: SimContext): void {
         winnerId: vote.winnerId,
       });
       if (p.career.votes.length > 10) p.career.votes.shift();
+      const m = vote.winnerId && vote.winnerId !== p.id ? world.members[vote.winnerId] : undefined;
+      why = verdict(vote.winnerId === p.id, m ? `${m.firstName} ${m.lastName}` : null, vote);
       if (vote.winnerId !== p.id) {
-        const m = vote.winnerId ? world.members[vote.winnerId] : undefined;
         if (m) {
           assignRole(world, data, m.id, roleId, group.id);
-          reject('outscored', { rival: `${m.firstName} ${m.lastName}` });
-        } else reject('vote');
+          reject('outscored', { rival: `${m.firstName} ${m.lastName}` }, why);
+        } else reject('vote', {}, why);
         continue;
       }
     } else {
       const rival = roleCapacity(def, group) !== null ? bestCompetitor(ctx, roleId, deciderId) : null;
       if (rival && rival[1] > score) {
         const m = world.members[rival[0]];
+        const name = m ? `${m.firstName} ${m.lastName}` : '';
+        why = verdict(false, name);
         if (m) assignRole(world, data, m.id, roleId, group.id);
-        reject('outscored', { rival: m ? `${m.firstName} ${m.lastName}` : '' });
+        reject('outscored', { rival: name }, why);
         continue;
       }
+      why = verdict(true, null);
     }
     movePurse(world, data, 'fees', -def.fee);
-    grantWithNotice(ctx, roleId, group.name);
+    grantWithNotice(ctx, roleId, group.name, why);
   }
 }

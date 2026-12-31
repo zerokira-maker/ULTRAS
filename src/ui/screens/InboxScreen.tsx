@@ -9,10 +9,12 @@ import { formatCurrency, formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel, VacancyPanel } from './InboxActions';
 import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
 import { ClashStory } from './inbox/ClashStory';
+import { VerdictPanel } from './career/Verdict';
 import { messageToRead } from './inbox/logic';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 
+const VERDICT = /^inbox\.career\.(applicationRejected|roleGranted)\./;
 const CLASH_RESULT = 'inbox.clash.result.';
 
 export function InboxScreen() {
@@ -113,6 +115,7 @@ export function InboxScreen() {
                   </p>
                 )}
                 {selected.refId && selected.titleKey.startsWith(CLASH_RESULT) && <ClashStory clashId={selected.refId} />}
+                {selected.refId && VERDICT.test(selected.titleKey) && <VerdictPanel id={selected.refId} />}
                 {selected.money && (
                   <p data-testid="message-money">
                     {(['group', 'personal'] as const)

@@ -27,7 +27,8 @@ import type { CurvaRelationType } from '@/sim/curva/types';
 import { DISCIPLINE_ACTIONS, MOTION_FLAG, SUSPENDED_FLAG_PREFIX, type DisciplineAction } from './commands';
 import { boardMemberIds, groupLeaderId, protagonistGroupId } from './queries';
 import type { FormerMember } from '@/sim/members/types';
-import type { CohesionTerms, FactionKind, Group, GroupStats, Headquarters } from './types';
+import { moodOf } from './demands';
+import type { CohesionTerms, FactionKind, FactionMood, Group, GroupStats, Headquarters } from './types';
 import { month as monthOf } from '@/core/date';
 
 function groupOf(world: World, groupId?: string): Group {
@@ -79,6 +80,8 @@ export interface BoardEntryView extends PersonRef {
 export interface FactionView {
   id: string;
   kind: FactionKind;
+  /** Only in his own group. */
+  mood: FactionMood | null;
   leader: PersonRef | null;
   size: number;
   /** 0-100 share of the group's influence. */
@@ -186,6 +189,7 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
         strength: Math.round(f.strength * 100),
         meanAge: Math.round(f.meanAge),
         withProtagonist: f.memberIds.includes(p.id),
+        mood: own ? moodOf(data, f) : null,
       })),
     factionTension: Math.round(group.factionTension),
     finance: {

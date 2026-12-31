@@ -31,6 +31,7 @@ import { matchCost, shutOutOf } from '@/sim/career/attendance';
 import { meetTwo } from '@/sim/career/partner';
 import { getProtagonist } from '@/sim/members/people';
 import { pendingClashOf, resolveClashDecision } from '@/sim/clashes/decision';
+import { answerDemand, pendingDemandOf } from '@/sim/group/demands';
 import { sectorClosedToday } from '@/sim/club/sector';
 import { tripBannedToday } from '@/sim/politics/events';
 import { withCashNotice } from '@/sim/economy/cashNotice';
@@ -414,6 +415,14 @@ export function resolveDecision(
     let result: CommandResult = { ok: true };
     withCashNotice(ctx, msg, () => {
       result = resolveClashDecision(ctx, msg, choiceId, auto);
+    });
+    return result;
+  }
+  // What a faction asks (sim/group/demands.ts).
+  if (!pending && pendingDemandOf(world, msg)) {
+    let result: CommandResult = { ok: true };
+    withCashNotice(ctx, msg, () => {
+      result = answerDemand(ctx, msg, choiceId, auto);
     });
     return result;
   }

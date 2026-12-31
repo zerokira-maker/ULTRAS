@@ -39,6 +39,7 @@ import { practice } from '@/sim/members/growth';
 import { canPay, getProtagonist } from '@/sim/members/people';
 import type { Protagonist } from '@/sim/members/types';
 import { holdsOrImplies, memberLevel, primaryRole } from './roles';
+import { recordTask, stakesOf, trustLevel, trustOf, weigh } from './trust';
 import type { ActiveTask, TaskOutcome } from './types';
 
 const cache = new WeakMap<GameData, Map<string, TaskDef>>();
@@ -166,6 +167,7 @@ export function assignTask(
     approachId: null,
     agendaId: agenda.id,
     messageId: msg.id,
+    ...(stakesOf(world, data, assignedBy) ? { stakes: 'high' as const } : {}),
   };
   p.career.tasks.push(task);
   p.career.taskLastAssigned[def.id] = world.date;
@@ -185,7 +187,11 @@ export function maybeAssignTask(ctx: SimContext): void {
   const { world, data } = ctx;
   const cfg = data.balance.career.tasks;
   const p = getProtagonist(world);
-  if (p.career.tasks.length >= cfg.maxActive || !ctx.rng.chance(cfg.assignChancePerDay)) return;
+  // Who usually gives him the tasks asks less often of somebody he does not count on.
+  const group = affiliatedGroup(world);
+  const usual = group && supervisorFor(data, group, memberLevel(data, p) >= 1 ? primaryRole(p) : null, [p.id]);
+  const level = trustLevel(data, usual ? trustOf(world, data, usual) : cfg.trust.start);
+  if (p.career.tasks.length >= cfg.maxActive || !ctx.rng.chance(cfg.assignChancePerDay * (level === 'none' ? cfg.assign.distrust : 1))) return;
   const candidates = data.tasks.filter((def) => {
     if (!isEligible(ctx, def, p)) return false;
     const assigner = assignerFor(ctx, def, p);
@@ -198,7 +204,7 @@ export function maybeAssignTask(ctx: SimContext): void {
     );
   });
   if (candidates.length === 0) return;
-  assignTask(ctx, ctx.rng.weighted(candidates, (t) => t.weight).id);
+  assignTask(ctx, ctx.rng.weighted(candidates, (t) => t.weight * (t.important && level === 'full' ? cfg.assign.important : 1)).id);
 }
 
 export function chooseTaskApproach(ctx: SimContext, taskId: string, approachId: string): CommandResult {
@@ -222,12 +228,16 @@ function closeTask(ctx: SimContext, task: ActiveTask, outcome: TaskOutcome): voi
   const p = getProtagonist(world);
   p.career.tasks = p.career.tasks.filter((t) => t.id !== task.id);
   world.agenda = world.agenda.filter((e) => e.id !== task.agendaId);
+  const { trust, streak } = recordTask(world, data, task.assignedBy, outcome, task.stakes);
   p.career.taskHistory.push({
     id: task.id,
     taskId: task.taskId,
     dueOn: task.dueOn,
     approachId: task.approachId,
     outcome,
+    assignedBy: task.assignedBy,
+    trust,
+    streak,
   });
   const limit = data.balance.career.tasks.historyLimit;
   if (p.career.taskHistory.length > limit)
@@ -276,7 +286,7 @@ export function declineTask(ctx: SimContext, taskId: string): CommandResult {
   if (!task) return { ok: false, errorKey: 'error.career.unknownTask' };
   const scope = scopeFor(ctx, task.taskId, task.assignedBy);
   closeTask(ctx, task, 'declined');
-  applyEffects(ctx, penaltyEffects(ctx.data.balance.career.tasks.declinePenalty), scope);
+  applyEffects(ctx, weigh(ctx.data, penaltyEffects(ctx.data.balance.career.tasks.declinePenalty), task.stakes), scope);
   return { ok: true };
 }
 
@@ -311,7 +321,7 @@ export function resolveDueTasks(ctx: SimContext): void {
             people: peopleNamed(world, scope),
           });
       withCashNotice(ctx, notice, () =>
-        applyEffects(ctx, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), scope),
+        applyEffects(ctx, weigh(data, def?.ignored ?? penaltyEffects(data.balance.career.tasks.ignoredPenalty), task.stakes), scope),
       );
       continue;
     }
@@ -324,6 +334,6 @@ export function resolveDueTasks(ctx: SimContext): void {
       success ? (def.successKey ?? `task.${def.id}.success`) : (def.failureKey ?? `task.${def.id}.failure`),
       scope,
     );
-    withCashNotice(ctx, notice, () => applyEffects(ctx, success ? approach.success : approach.failure, scope));
+    withCashNotice(ctx, notice, () => applyEffects(ctx, weigh(data, success ? approach.success : approach.failure, task.stakes), scope));
   }
 }

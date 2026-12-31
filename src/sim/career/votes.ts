@@ -8,6 +8,7 @@
  *               + relation * rel(voter, c) / 100
  *               + faction  * (+1 same faction | -1 c in another faction | 0)
  *               - ideology * personalFriction(voter, c)        (distance & intensity only)
+ *               + trust    * trust earned with the tasks (protagonist only)
  *               + U(-noise, noise)
  *   several candidates: ballot for argmax u (ties: candidate order)
  *   one candidate:      yes if u >= singleCandidateBar, else no
@@ -28,6 +29,8 @@ import { followedCurvaGroupIds } from '@/sim/curva/queries';
 import { getRelation } from '@/sim/members/relations';
 import { candidacyScore } from './promotion';
 import { memberLevel, roleDef } from './roles';
+import { trustTerm } from './trust';
+import type { VoteReason } from './types';
 
 export type VoteBody = 'supervisor' | 'board' | 'assembly' | 'curva';
 
@@ -116,27 +119,28 @@ export function votersFor(
   }
 }
 
-/** Utility of `candidateId` for `voterId` without noise (exported for UI hints and tests). */
-export function voterUtility(
-  world: World,
-  data: GameData,
-  voterId: string,
-  candidateId: string,
-  roleId: string,
-): number {
+export type VoteTerms = Record<VoteReason, number>;
+
+/** What `voterId` weighs of `candidateId`, term by term. */
+export function voterTerms(world: World, data: GameData, voterId: string, candidateId: string, roleId: string): VoteTerms {
   const w = data.balance.career.votes.weights;
   const v = world.members[voterId];
   const c = world.members[candidateId];
-  if (!v || !c) return 0;
-  const score = candidacyScore(world, data, candidateId, roleId, voterId).total / 100;
-  const rel = getRelation(world, voterId, candidateId) / 100;
+  if (!v || !c) return { score: 0, relation: 0, faction: 0, ideology: 0, trust: 0 };
   const faction = v.factionId === null || c.factionId === null ? 0 : v.factionId === c.factionId ? 1 : -1;
-  return (
-    w.score * score +
-    w.relation * rel +
-    w.faction * faction -
-    w.ideology * personalFriction(v.ideology, c.ideology)
-  );
+  return {
+    score: (w.score * candidacyScore(world, data, candidateId, roleId, voterId).total) / 100,
+    relation: (w.relation * getRelation(world, voterId, candidateId)) / 100,
+    faction: w.faction * faction,
+    ideology: -w.ideology * personalFriction(v.ideology, c.ideology),
+    trust: candidateId === world.protagonistId ? w.trust * trustTerm(world, data, voterId) : 0,
+  };
+}
+
+/** Utility of `candidateId` for `voterId` without noise (exported for UI hints and tests). */
+export function voterUtility(world: World, data: GameData, voterId: string, candidateId: string, roleId: string): number {
+  const t = voterTerms(world, data, voterId, candidateId, roleId);
+  return t.score + t.relation + t.faction + t.ideology + t.trust;
 }
 
 export function runVote(ctx: SimContext, req: VoteRequest): VoteResult {

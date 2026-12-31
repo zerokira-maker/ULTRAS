@@ -14,6 +14,7 @@ import { EventBus } from '@/core/eventBus';
 import type { TextParams } from '@/core/world';
 import { conditionsHold } from './conditions';
 import { choiceTextKey, eventDef } from './engine';
+import { demandChoices, pendingDemandOf } from '@/sim/group/demands';
 import { clashChoices, pendingClashOf } from '@/sim/clashes/decision';
 
 export interface DecisionChoiceView {
@@ -82,6 +83,22 @@ export function getDecision(world: World, data: GameData, messageId: string): De
       chosenTextKey: null,
       auto: false,
       choices: clashChoices(world, data, clash),
+    };
+  }
+  const asked = pending ? null : pendingDemandOf(world, msg);
+  if (asked) {
+    return {
+      messageId: msg.id,
+      eventId: `faction.${asked.demand.kind}`,
+      titleKey: msg.titleKey,
+      bodyKey: msg.bodyKey,
+      params: { ...msg.params },
+      expiresOn: asked.demand.expiresOn,
+      resolved: false,
+      chosenId: null,
+      chosenTextKey: null,
+      auto: false,
+      choices: demandChoices(world, asked.group),
     };
   }
   const eventId = pending?.eventId ?? null;

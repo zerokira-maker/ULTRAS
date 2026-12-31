@@ -3,7 +3,11 @@ import { CAREER_COMMAND_HANDLERS } from '@/sim/career/commands';
 import { grantProtagonistRole } from '@/sim/career/promotion';
 import { holdAssembly, leaderApproval } from '@/sim/group/assembly';
 import { cohesionTerms, updateCohesion } from '@/sim/group/cohesion';
+import { monthOfFactions } from '@/sim/group/demands';
 import { recomputeFactions } from '@/sim/group/factions';
+import { getDecision } from '@/sim/events/views';
+import { resolveDecision } from '@/sim/events/engine';
+import { moveMemberToGroup } from '@/sim/group/membership';
 import { groupLeaderId } from '@/sim/group/queries';
 import { runRecruitment } from '@/sim/group/recruitment';
 import { checkSplit, foundGroup } from '@/sim/group/split';
@@ -223,5 +227,37 @@ describe('curva', () => {
     expect(CAREER_COMMAND_HANDLERS.switchGroup(ctx, { type: 'switchGroup', groupId: back })).toMatchObject({
       errorKey: 'error.career.alreadyMember',
     });
+  });
+});
+
+describe('what the factions ask', () => {
+  it('a demand reaches the protagonist; the answer moves the mood, which lasts to the next month', () => {
+    const ctx = testContext(dataWith((d) => {
+      d.balance.group.demands.chancePerMonth = 1;
+      d.balance.group.demands.minStrength = 0;
+    }));
+    const { group, leader, members } = buildGroup(ctx, 8);
+    const p = getProtagonist(ctx.world);
+    grantProtagonistRole(ctx, 'card-holder');
+    moveMemberToGroup(ctx, p.id, group.id, 'switched');
+    p.career.affiliatedGroupId = group.id;
+    if (p.roles.length === 0) grantProtagonistRole(ctx, 'card-holder');
+    const clan = members.slice(0, 5);
+    for (const a of clan) for (const b of clan) if (a !== b) setRelation(ctx.world, a.id, b.id, 90);
+    for (const m of members) setRelation(ctx.world, m.id, leader.id, -60);
+    recomputeFactions(ctx.world, ctx.data, group);
+    monthOfFactions(ctx, group);
+    const demand = group.demand!;
+    expect(demand).toBeTruthy();
+    expect(getDecision(ctx.world, ctx.data, demand.messageId)!.choices.map((c) => c.id)).toEqual(['back', 'stay', 'against']);
+    expect(resolveDecision(ctx, demand.messageId, 'against').ok).toBe(true);
+    expect(group.demand).toBeNull();
+    const mood = ctx.world.factions[demand.factionId]!.mood!;
+    expect(mood).toBeLessThan(0);
+    recomputeFactions(ctx.world, ctx.data, group);
+    expect(ctx.world.factions[demand.factionId]!.mood).toBe(mood);
+    monthOfFactions(ctx, group);
+    // One at a time, and not again so soon.
+    expect(group.demand).toBeNull();
   });
 });

@@ -162,6 +162,12 @@ const commandsSchema = z.object({
   }),
 });
 
+const demandKind = z.enum(['calm', 'bold', 'voice', 'funds']);
+const demandSide = z.object({ faction: z.number(), leader: z.number(), push: z.number() });
+/** share: how much of what was asked is given. others: mood of the other factions. */
+const demandAnswer = z.object({ mood: z.number(), relation: z.number(), morale: z.number(), others: z.number(), share: z.number().min(0).max(1) });
+const demandEffect = z.object({ respect: z.number(), heat: z.number(), publicImage: z.number(), cohesion: z.number() });
+
 export const groupBalanceSchema = z.object({
   /** Decision A: only the followed curva has Member records, with these caps (extra recruits -> baseMembers). */
   /** Group bus messages: minimum role level / respect worth a message. */
@@ -255,6 +261,32 @@ export const groupBalanceSchema = z.object({
    * p = baseChance * (1 + (maxCohesion - cohesion) / maxCohesion).
    * Each faction member follows unless relation(member, leader) > relation(member, factionLeader) + followMargin.
    */
+  /** What the factions ask of who leads the group, and how they take the answer (sim/group/demands.ts). */
+  demands: z.object({
+    minStrength: z.number().min(0).max(1),
+    chancePerMonth: z.number().min(0).max(1),
+    cooldownDays: z.number().int().min(0),
+    answerDays: z.number().int().min(1),
+    minTreasury: z.number().min(0),
+    funds: z.object({ share: z.number().min(0).max(1), max: z.number().min(0) }),
+    kindsOf: z.object({
+      oldGuard: z.array(demandKind).min(1),
+      youth: z.array(demandKind).min(1),
+      ideological: z.array(demandKind).min(1),
+      circle: z.array(demandKind).min(1),
+    }),
+    /** Mood (-3..3) from which a faction is unhappy, and at war with the leader. */
+    moods: z.object({ bad: z.number().max(0), worst: z.number().max(0) }),
+    /** Per point of mood, every month; fade: how much it goes back. */
+    monthly: z.object({ morale: z.number(), relation: z.number(), fade: z.number().min(0) }),
+    side: z.object({ back: demandSide, stay: demandSide, against: demandSide }),
+    leader: z.object({ base: z.number(), strength: z.number(), relation: z.number(), noise: z.number().min(0), accept: z.number(), half: z.number() }),
+    answers: z.object({ accept: demandAnswer, half: demandAnswer, refuse: demandAnswer }),
+    effects: z.object({ calm: demandEffect, bold: demandEffect, voice: demandEffect, funds: demandEffect }),
+    clash: z.object({ won: z.number(), backedOff: z.number(), arrests: z.number().int().min(1), arrested: z.number() }),
+    /** Chance of a split x (1 + this) for every point of bad mood. */
+    splitWeight: z.number().min(0),
+  }),
   split: z.object({
     minFactionStrength: z.number().min(0).max(1),
     maxCohesion: percentSchema,

@@ -315,5 +315,40 @@
       },
       "unjustRelation": -2
     }
+  },
+  "demands": {
+    "minStrength": 0.05,
+    "chancePerMonth": 0.35,
+    "cooldownDays": 100,
+    "answerDays": 5,
+    "minTreasury": 300,
+    "funds": { "share": 0.1, "max": 400 },
+    "kindsOf": {
+      "oldGuard": ["calm", "voice"],
+      "youth": ["bold", "funds"],
+      "ideological": ["voice"],
+      "circle": ["funds", "voice"]
+    },
+    "moods": { "bad": -0.8, "worst": -2 },
+    "monthly": { "morale": 0.8, "relation": 0.5, "fade": 0.25 },
+    "side": {
+      "back": { "faction": 4, "leader": -4, "push": 0.15 },
+      "stay": { "faction": -1, "leader": 0, "push": 0 },
+      "against": { "faction": -4, "leader": 4, "push": -0.15 }
+    },
+    "leader": { "base": 0.35, "strength": 0.5, "relation": 0.4, "noise": 0.3, "accept": 0.55, "half": 0.35 },
+    "answers": {
+      "accept": { "mood": 1.5, "relation": 3, "morale": 4, "others": -0.4, "share": 1 },
+      "half": { "mood": 0.2, "relation": 0, "morale": 0, "others": -0.1, "share": 0.5 },
+      "refuse": { "mood": -1.3, "relation": -3, "morale": -4, "others": 0, "share": 0 }
+    },
+    "effects": {
+      "calm": { "respect": -1, "heat": -4, "publicImage": 1, "cohesion": 0 },
+      "bold": { "respect": 1.5, "heat": 5, "publicImage": -1, "cohesion": 0 },
+      "voice": { "respect": 0, "heat": 0, "publicImage": 0, "cohesion": 1 },
+      "funds": { "respect": 0, "heat": 0, "publicImage": 0, "cohesion": 0 }
+    },
+    "clash": { "won": 0.4, "backedOff": -0.5, "arrests": 3, "arrested": -0.5 },
+    "splitWeight": 0.2
   }
 }

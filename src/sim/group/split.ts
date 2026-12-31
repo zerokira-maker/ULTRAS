@@ -266,7 +266,9 @@ export function checkSplit(ctx: SimContext, group: Group): Group | null {
   const p = getProtagonist(world);
   if (p.career.splitOffer) return null;
   const pChance =
-    cfg.baseChance * (1 + (cfg.maxCohesion - group.stats.cohesion) / Math.max(1, cfg.maxCohesion));
+    cfg.baseChance *
+    (1 + Math.max(0, -(faction.mood ?? 0)) * data.balance.group.demands.splitWeight) *
+    (1 + (cfg.maxCohesion - group.stats.cohesion) / Math.max(1, cfg.maxCohesion));
   if (!rng.chance(pChance)) return null;
   if (faction.leaderId === p.id) {
     offerSplit(ctx, group, faction, null, true);

@@ -29,10 +29,12 @@ import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
 import { absenceRisk, matchSlot } from './job';
 import { seasonTicketPrice, seasonTicketTarget } from './level0';
-import { applicationBlockers, candidacyScore, pastOffices, type ApplicationBlocker } from './promotion';
+import { applicationBlockers, candidacyScore, pastOffices, trustPoints, type ApplicationBlocker } from './promotion';
 import { approachTextKey, taskDef } from './tasks';
 import { memberLevel, officeLeftFor } from './roles';
-import type { RoleApplication, RoleSpell, TaskRecord } from './types';
+import { trustLevel, trustOf, type TrustLevel } from './trust';
+import { weakTerms } from './verdict';
+import type { CandidacyVerdict, RoleApplication, RoleSpell, ScoreTerm, TaskRecord } from './types';
 
 type Chance = 'low' | 'medium' | 'high';
 
@@ -132,6 +134,8 @@ export interface RoleOptionView {
   blockers: ApplicationBlocker[];
   /** Qualitative chance vs the role threshold (null for level 0 / held roles). */
   chance: Chance | null;
+  /** What would help him most, when the chance is not high. */
+  weak: ScoreTerm[];
 }
 
 export interface CareerOptionsView {
@@ -143,6 +147,8 @@ export interface CareerOptionsView {
   hub: { available: boolean; visitedToday: boolean; cost: number };
   standPositions: string[];
   standPosition: string;
+  /** How the last candidacies went, newest first. */
+  verdicts: CandidacyVerdict[];
 }
 
 export function getCareerOptions(world: World, data: GameData): CareerOptionsView {
@@ -157,12 +163,15 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
       const blockers = applicationBlockers(world, data, def.id);
       const held = blockers.includes('alreadyHeld');
       let chance: Chance | null = null;
+      let weak: ScoreTerm[] = [];
       if (!held && !def.auto && group) {
         const decider = supervisorFor(data, group, def.id, [p.id]);
+        const score = candidacyScore(world, data, p.id, def.id, decider);
         const margin =
-          candidacyScore(world, data, p.id, def.id, decider).total -
+          score.total + trustPoints(world, data, decider) -
           (cfg.candidacy.thresholdByLevel[def.level] ?? 100);
         chance = margin >= cfg.candidacy.noise ? 'high' : margin >= -cfg.candidacy.noise ? 'medium' : 'low';
+        if (chance !== 'high') weak = weakTerms(data, score);
       }
       return {
         roleId: def.id,
@@ -175,6 +184,7 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
         applied: p.career.applications.some((a) => a.roleId === def.id),
         blockers,
         chance,
+        weak,
       };
     });
   const target = seasonTicketTarget(world, data);
@@ -195,6 +205,7 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
     },
     standPositions: Object.keys(cfg.standPositions),
     standPosition: p.career.standPosition,
+    verdicts: structuredClone(p.career.verdicts ?? []).reverse(),
   };
 }
 
@@ -265,13 +276,16 @@ export interface TaskView {
   assignedOn: GameDate;
   dueOn: GameDate;
   approachId: string | null;
+  /** How much who gave it counts on him. */
+  trust: TrustLevel | null;
+  important: boolean;
   approaches: TaskApproachView[];
 }
 
 export interface TasksView {
   active: TaskView[];
   /** Newest first. */
-  history: TaskRecord[];
+  history: (TaskRecord & { by: string | null })[];
 }
 
 export function getTasksView(world: World, data: GameData): TasksView {
@@ -292,6 +306,8 @@ export function getTasksView(world: World, data: GameData): TasksView {
       assignedOn: t.assignedOn,
       dueOn: t.dueOn,
       approachId: t.approachId,
+      trust: t.assignedBy ? trustLevel(data, trustOf(world, data, t.assignedBy)) : null,
+      important: t.stakes === 'high',
       approaches: (def?.approaches ?? []).map((a) => ({
         id: a.id,
         textKey: def ? approachTextKey(def, a.id) : '',
@@ -303,7 +319,7 @@ export function getTasksView(world: World, data: GameData): TasksView {
       })),
     };
   });
-  return { active, history: p.career.taskHistory.slice().reverse() };
+  return { active, history: p.career.taskHistory.map((h) => ({ ...h, by: personRef(world, h.assignedBy ?? null)?.name ?? null })).reverse() };
 }
 
 /* ------------------------------------------------------------ group, members */

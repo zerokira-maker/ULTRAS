@@ -9,6 +9,7 @@ import { opens, roleOf, ROLES } from '../../guide/rules';
 import { FactWord } from '../../guide/Words';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
+import { VerdictVoices } from './Verdict';
 import { canApply, lacks, stateOf, type RoleState } from './logic';
 import styles from '../screens.module.css';
 import tstyles from './tree.module.css';
@@ -92,6 +93,7 @@ function Detail({ role, view }: { role: RoleOptionView; view: CareerOptionsView 
       b !== 'notApplicable' &&
       !Object.values<string>(blockerOf).includes(b),
   );
+  const last = view.verdicts.find((v) => v.roleId === roleId);
   const next = opens(roleId);
   const action = actionOf(role, state);
   // The button may go with the answer: then the focus goes back to the role in the tree.
@@ -127,6 +129,17 @@ function Detail({ role, view }: { role: RoleOptionView; view: CareerOptionsView 
           </span>
         )}
       </div>
+      {role.weak.length > 0 && !role.applied && state !== 'below' && (
+        <p data-testid="role-weak">
+          {t('verdict.wouldHelp')} {role.weak.map((k) => t(`verdict.lack.${k}`)).join(' ')}
+        </p>
+      )}
+      {last && (
+        <>
+          <h3>{t('verdict.last')}</h3>
+          <VerdictVoices verdict={last} />
+        </>
+      )}
       {others.length > 0 && (
         <p className={styles.notice}>{others.map((b) => t(`error.career.${b}`)).join(' ')}</p>
       )}

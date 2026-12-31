@@ -222,6 +222,9 @@ export interface Group {
   accounts: Accounts;
   historicBanner: HistoricBanner;
   capturedBanners: CapturedBanner[];
+  /** What a faction asks, and the last day one did (not in the older saves). */
+  demand?: FactionDemand | null;
+  lastDemandOn?: GameDate;
 }
 
 /** Labels: faction.kind.<kind>. */
@@ -245,4 +248,24 @@ export interface Faction {
   /** Mean relation between members of the faction. */
   internalRelation: number;
   formedOn: GameDate;
+  /** How it takes the line of the group, -3..3 (sim/group/demands.ts). Missing = 0. */
+  mood?: number;
+}
+
+/** Labels: groupUi.mood.<mood>. */
+export type FactionMood = 'hostile' | 'unhappy' | 'calm' | 'pleased';
+
+export const DEMAND_KINDS = ['voice', 'calm', 'bold', 'funds'] as const;
+export type DemandKind = (typeof DEMAND_KINDS)[number];
+
+/** What a faction has asked, waiting for an answer in the inbox. */
+export interface FactionDemand {
+  id: ID;
+  factionId: ID;
+  kind: DemandKind;
+  /** Euro asked (funds only). */
+  cost: number;
+  askedOn: GameDate;
+  expiresOn: GameDate;
+  messageId: ID;
 }
