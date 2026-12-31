@@ -528,11 +528,31 @@ export class Stage implements Scene {
     for (const b of this.all) if (b.on) place(b, b.tx, b.ty, b.side === 'home' ? 0 : Math.PI);
   }
 
+  /** A substitution: whoever comes on takes the place of the man who goes off; hurt with no changes left, he just goes. */
+  swap(line: ChronicleLine): void {
+    if (!line.side || !line.footballerId) return;
+    const out = this.who(line.side, line.footballerId);
+    if (line.eventKind === 'injury') {
+      if (line.family.startsWith('injury.short')) this.sendOff(out);
+      return;
+    }
+    const on = line.inId ? this.view0[line.side].people[line.inId] : undefined;
+    const taken = this.sides[line.side].map((b) => b.number);
+    let number = on?.number ?? 12 + Math.floor(unit(`${this.view0.matchId}:${line.id}`) * 18);
+    while (!on && taken.includes(number)) number += 1;
+    Object.assign(out, { id: line.inId ?? null, number, name: on?.name ?? null });
+  }
+
   /** A line of a period already over, when the match is opened again. */
   skip(line: ChronicleLine): void {
     if (line.eventKind === 'periodStart' && line.period !== 'H1' && line.period !== 'PENS') this.taking = other(this.taking);
     if (!line.side || line.footballerId === undefined) return;
     this.line = line;
+    if (line.eventKind === 'sub' || line.eventKind === 'injury') {
+      this.swap(line);
+      this.line = null;
+      return;
+    }
     const body = this.who(line.side, line.footballerId, SENT_OFF);
     if (line.tab?.type === 'card' && line.tab.color !== 'yellow') this.sendOff(body);
     this.line = null;

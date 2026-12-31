@@ -8,9 +8,10 @@ import type { GameData } from '@/data/loader';
 import type { ChantType, ChoreographyKind } from '@/data/schemas/matchday';
 import { FORMATION_IDS, type FormationId, type Formations } from '@/data/schemas/presentation';
 import { supportTermsFor } from '@/sim/support';
+import { initialBench } from './bench';
 import { hash32 } from './chronicle';
 import { clamp } from './math';
-import { findMatch, tierOfClub } from './state';
+import { clubState, findMatch, tierOfClub } from './state';
 import type { Side } from './liveTypes';
 
 export interface StagePerson {
@@ -48,6 +49,8 @@ export function lineUp(
   squad: readonly { id: string; position: string; name: string }[],
   formation: FormationId,
   cfg: Formations,
+  /** Who starts on the bench (bench.ts). */
+  onBench: readonly string[] = [],
 ): Record<string, StagePerson> {
   const slots = cfg.formations[formation];
   const taken = new Set<number>();
@@ -59,8 +62,8 @@ export function lineUp(
     out[f.id] = { slot, number: (slots[slot] as (typeof slots)[number]).number, name: f.name };
     return true;
   };
-  const left = squad.filter((f) => !seat(f, (p) => p === f.position));
-  const bench = left.filter((f) => f.position === 'GK' || !seat(f, (p) => p !== 'GK'));
+  const left = squad.filter((f) => onBench.includes(f.id) || !seat(f, (p) => p === f.position));
+  const bench = left.filter((f) => f.position === 'GK' || onBench.includes(f.id) || !seat(f, (p) => p !== 'GK'));
   bench.forEach((f, i) => {
     const same = slots.map((s, slot) => ({ s, slot })).filter(({ s }) => s.position === f.position);
     const place = same[i % Math.max(1, same.length)]?.slot ?? 0;
@@ -80,13 +83,15 @@ export function getMatchStage(world: World, data: GameData, cfg: Formations, mat
   const side = (which: Side): StageSide => {
     const clubId = which === 'home' ? match.home : match.away;
     const formation = formationOf(clubId);
-    const squad = Object.values(world.footballers)
-      .filter((f) => f.clubId === clubId)
+    // Same order as the engine: the same men start.
+    const squad = clubState(world, clubId)
+      .footballerIds.map((fid) => world.footballers[fid])
+      .filter((f) => f !== undefined)
       .map((f) => ({ id: f.id, position: f.position, name: f.lastName }));
     // The sector is empty: closed to us, or closed to who travels.
     const empty = (live?.guestsOut && which === 'away') || (live?.curvaOut && which === followed);
     const people = empty ? 0 : supportTermsFor(world, data, match, which).present;
-    return { formation, people: lineUp(squad, formation, cfg), attendance: { people, fill: clamp(people / full, 0, 1) } };
+    return { formation, people: lineUp(squad, formation, cfg, initialBench(squad)), attendance: { people, fill: clamp(people / full, 0, 1) } };
   };
   const planned = world.matchdayPlans[match.id]?.choreographyId ?? null;
   return {

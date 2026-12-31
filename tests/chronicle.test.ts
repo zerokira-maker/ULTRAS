@@ -123,7 +123,8 @@ describe('chronicle lines', () => {
     for (let i = 0; i < 30; i++) {
       const { events, ctx } = chronicleOf(7, i);
       const lines = buildChronicle(events, ctx);
-      const c = lines.filter((l) => l.kind === 'colour').length;
+      // The second line of a goal is not one of them.
+      const c = lines.filter((l) => l.kind === 'colour' && !l.family.startsWith('story.')).length;
       expect(c).toBeLessThanOrEqual(ctx.cfg.colour.maxPerMatch);
       colour += c;
       const goals = events.filter((e) => e.kind === 'goal').length;
@@ -140,8 +141,15 @@ describe('chronicle lines', () => {
     const goal = (seq: number, minute: number, score: [number, number], side: 'home' | 'away', extra = {}): LiveEvent =>
       ({ ...base, seq, minute, score, kind: 'goal', side, scorerId: null, assistId: null, penalty: false, ownGoal: false, ...extra }) as LiveEvent;
     const key = (events: LiveEvent[]) => buildChronicle(events, ctx).find((l) => l.eventKind === 'goal')!.key;
-    expect(key([goal(1, 30, [1, 0], 'home')])).toMatch(/goal\.lead\.own\.v/);
-    expect(key([goal(1, 30, [0, 1], 'away')])).toMatch(/goal\.lead\.rival\.v/);
+    const last = (events: LiveEvent[]) => buildChronicle(events, ctx).filter((l) => l.eventKind === 'goal' || l.family.startsWith('story')).at(-1)!.key;
+    expect(key([goal(1, 30, [1, 0], 'home')])).toMatch(/goal\.opener\.own\.v/);
+    expect(key([goal(1, 30, [0, 1], 'away')])).toMatch(/goal\.opener\.rival\.v/);
+    expect(key([goal(1, 30, [2, 1], 'home')])).toMatch(/goal\.lead\.own\.v/);
+    expect(last([goal(1, 20, [0, 1], 'away'), goal(2, 30, [1, 1], 'home'), goal(3, 40, [2, 1], 'home')])).toMatch(/goal\.comeback\.own/);
+    expect(last([goal(1, 20, [0, 2], 'away'), goal(2, 30, [1, 2], 'home')])).toMatch(/goal\.reopen\.own/);
+    const scorerId = Object.keys(ctx.footballers)[0];
+    expect(last([goal(1, 20, [1, 0], 'home', { scorerId }), goal(2, 30, [2, 0], 'home', { scorerId })])).toMatch(/story\.brace\.own/);
+    expect(last([goal(1, 20, [1, 0], 'home', { against: true })])).toMatch(/story\.against\.own/);
     expect(key([goal(1, 85, [4, 0], 'home')])).toMatch(/goal\.late\.own\.v/);
     expect(key([goal(1, 40, [3, 0], 'home')])).toMatch(/goal\.normal\.own\.v/);
     expect(key([goal(1, 40, [1, 1], 'away')])).toMatch(/goal\.equalizer\.rival\.v/);

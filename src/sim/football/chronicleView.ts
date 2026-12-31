@@ -12,6 +12,7 @@ import { buildChronicle, type ChronicleContext, type ChronicleLine, type Chronic
 import { clubDef } from './defs';
 import { getMatchCentre, type MatchCentreView } from './liveViews';
 import type { MatchReport, Side } from './liveTypes';
+import { isDerby } from './matchNews';
 import { findReport } from './report';
 
 export interface MatchChronicleView {
@@ -58,6 +59,7 @@ export function getMatchChronicle(
     footballers: Object.fromEntries(Object.entries(full.footballers).map(([id, f]) => [id, { name: f.name }])),
     text: data.text,
     cfg: data.balance.chronicle,
+    derby: isDerby(data, own.id, rival.id),
     ...(record?.curvaOut && { curvaOut: record.curvaOut }),
     ...(record?.guestsOut && { guestsOut: true }),
   };

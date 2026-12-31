@@ -132,6 +132,48 @@
       { "end": "in", "post": "centre" },
       { "end": "out" }
     ],
+    "goal.opener.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.opener.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" },
+      { "from": "box", "end": "any" }
+    ],
+    "goal.comeback.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.comeback.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.reopen.own": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.reopen.rival": [
+      { "end": "any" },
+      { "end": "any" },
+      { "end": "any" }
+    ],
+    "goal.corner.own": [
+      { "from": "close", "end": "any" },
+      { "from": "close", "end": "any" },
+      { "from": "box", "end": "any" }
+    ],
+    "goal.corner.rival": [
+      { "from": "close", "end": "any" },
+      { "from": "box", "end": "any" },
+      { "from": "box", "end": "any" }
+    ],
     "goal.normal.own": [
       { "end": "any" },
       { "end": "any" },

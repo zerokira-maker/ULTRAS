@@ -40,6 +40,10 @@ export type EventWeight = 0 | 1 | 2 | 3;
 
 export type ShotOutcome = 'off' | 'blocked' | 'saved' | 'woodwork';
 export type CardColor = 'yellow' | 'secondYellow' | 'red';
+/** What a chance grew from: the minute before the same side won a corner or the ball. */
+export type ChainKind = 'corner' | 'recovery' | 'attack';
+/** Why the coach changes a man. */
+export type SubReason = 'attack' | 'cover' | 'fresh' | 'booked' | 'injury';
 
 interface EventBase {
   /** 1-based, unique within the match (UI: fetch events after a seq). */
@@ -61,7 +65,7 @@ export type LiveEvent = EventBase &
     | { kind: 'possession'; side: Side }
     | { kind: 'attack'; side: Side; footballerId: ID | null }
     | { kind: 'keyPass'; side: Side; footballerId: ID | null }
-    | { kind: 'shot'; side: Side; footballerId: ID | null; outcome: ShotOutcome; penalty: boolean }
+    | { kind: 'shot'; side: Side; footballerId: ID | null; outcome: ShotOutcome; penalty: boolean; from?: ChainKind }
     | {
         kind: 'goal';
         side: Side;
@@ -69,7 +73,18 @@ export type LiveEvent = EventBase &
         assistId: ID | null;
         penalty: boolean;
         ownGoal: boolean;
+        from?: ChainKind;
+        /** The other side had the match in hand. */
+        against?: true;
       }
+    /** The ball is won back: a chance may follow. */
+    | { kind: 'recovery'; side: Side; footballerId: ID | null }
+    /** Substitution: `footballerId` goes off, `inId` comes on (null = one of the unnamed, who plays as `role`). */
+    | { kind: 'sub'; side: Side; footballerId: ID | null; inId: ID | null; role: Position; why: SubReason }
+    /** `short` = no changes left: his side goes on with a man less. */
+    | { kind: 'injury'; side: Side; footballerId: ID | null; short: boolean }
+    /** Inertia (flow.ts): `side` takes the match in hand, or lets it go. */
+    | { kind: 'spell'; side: Side; phase: 'start' | 'end'; siege: boolean }
     /** `footballerId` = who takes it (absent in reports saved before it was recorded). */
     | { kind: 'corner'; side: Side; footballerId?: ID | null }
     | { kind: 'offside'; side: Side; footballerId: ID | null }
@@ -123,6 +138,13 @@ export interface LiveSideState {
   squad: SquadEntry[];
   booked: ID[];
   sentOff: ID[];
+  /** bench.ts; absent in matches saved before: nobody on the bench, nobody changed, full legs, no stance. */
+  bench?: ID[];
+  off?: ID[];
+  subs?: number;
+  short?: number;
+  legs?: number;
+  stance?: number;
   stats: TeamStats;
   /** Credited goals in order (null = unnamed footballer or own goal). */
   scorers: (ID | null)[];
@@ -154,6 +176,11 @@ export interface LiveMatchState {
   stoppage: { H1: number; H2: number; ET1: number; ET2: number };
   minutesPlayed: number;
   score: [number, number];
+  /** Inertia, -1 away ... +1 home, and who has the match in hand (flow.ts). Absent: level. */
+  flow?: number;
+  spell?: Side;
+  /** What the last minute left open for a side. */
+  chain?: { side: Side; kind: ChainKind };
   home: LiveSideState;
   away: LiveSideState;
   shootout: ShootoutState | null;

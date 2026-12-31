@@ -11,8 +11,11 @@
  *   last N picks of that family in the same match (balance chronicle.variantMemory).
  * - Colour lines ("vita della curva") are inserted after filler events from the same hash.
  *   Same seed + same events = same lines, whatever the pace of the playback.
+ * - Some goals bring a second line that tells the story so far (`chronicle.story.*`: a brace, a goal against the run
+ *   of play, a derby): it is read from the events before it, and never speaks of our curva.
  * - A family missing from the text catalog degrades to FALLBACK_KEY (never throws).
  */
+import type { Position } from '@/data/schemas/footballBalance';
 import type { TextParams } from '@/core/world';
 import type { ChronicleBalance } from '@/data/schemas/chronicleBalance';
 import type { ClosureChoice } from '@/sim/club/types';
@@ -51,7 +54,10 @@ export type WoodworkPart = (typeof WOODWORK_PARTS)[number];
 /** Tabellino entry carried by goal and card lines (names already resolved, null = unnamed). */
 export type TabEntry =
   | { type: 'goal'; side: Side; name: string | null; penalty: boolean; ownGoal: boolean }
-  | { type: 'card'; side: Side; name: string | null; color: 'yellow' | 'secondYellow' | 'red' };
+  | { type: 'card'; side: Side; name: string | null; color: 'yellow' | 'secondYellow' | 'red' }
+  /** `name` goes off, `on` comes on (null = unnamed, who plays as `role`). */
+  | { type: 'sub'; side: Side; name: string | null; on: string | null; role: Position; injury: boolean }
+  | { type: 'injury'; side: Side; name: string | null };
 
 export interface ChronicleLine {
   /** `${seq}.${sub}`: sub 0 = the event line, 1 = colour line after it. */
@@ -80,6 +86,8 @@ export interface ChronicleLine {
   footballerId?: string | null;
   /** Curva actions: the chant that starts. */
   chantId?: string;
+  /** Substitutions: who comes on (null = unnamed). */
+  inId?: string | null;
 }
 
 export interface ChronicleContext {
@@ -91,6 +99,8 @@ export interface ChronicleContext {
   opponent: string;
   /** Our sector is closed, and where the curva is (sim/club/sector.ts). */
   curvaOut?: ClosureChoice;
+  /** The two clubs share the city (matchNews.ts, isDerby). */
+  derby?: boolean;
   /** The away fans were kept out: theirs at home, ours when we play away (sim/politics/measures.ts). */
   guestsOut?: boolean;
   /** The weather of the match (sim/weather): opening line and colour lines. */
@@ -242,6 +252,23 @@ interface Pick1 {
 
 const SHOT_PENALTY_OUTCOME = { off: 'off', blocked: 'saved', saved: 'saved', woodwork: 'woodwork' } as const;
 
+/** What has happened before an event, from the lines already told. */
+export interface Story {
+  /** Goals of each footballer. */
+  goals: Record<string, number>;
+  /** Most goals each perspective has been behind. */
+  deficit: Record<Perspective, number>;
+}
+const newStory = (): Story => ({ goals: {}, deficit: { own: 0, rival: 0 } });
+
+/** The second line of a goal, or null: one story at a time, the rarest first. */
+function storyOf(ctx: ChronicleContext, e: Extract<LiveEvent, { kind: 'goal' }>, story: Story): string | null {
+  const p = perspective(ctx, e.side);
+  const mine = e.scorerId && !e.ownGoal ? (story.goals[e.scorerId] ?? 0) : 0;
+  const what = mine === 3 ? 'hatTrick' : mine === 2 ? 'brace' : e.against ? 'against' : ctx.derby ? 'derby' : null;
+  return what && `${CHRONICLE_NS}.story.${what}.${p}`;
+}
+
 /** Previous scoreboard (before the event), needed for equalizer / lead goals. */
 function scoreBefore(e: LiveEvent): [number, number] {
   if (e.kind !== 'goal') return e.score;
@@ -252,10 +279,11 @@ function scoreBefore(e: LiveEvent): [number, number] {
  * Template family and params of one event (null = the event has no line, e.g. the end
  * of the shoot-out, covered by the full-time line). Pure: needs only the event and context.
  */
-export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null {
+export function describeEvent(ctx: ChronicleContext, e: LiveEvent, story: Story = newStory()): Pick1 | null {
   const NS = CHRONICLE_NS;
   switch (e.kind) {
     case 'periodStart':
+      if (e.phase === 'H1' && ctx.derby) return { family: `${NS}.derby.start`, params: baseParams(ctx, e, null) };
       return { family: `${NS}.period.start.${e.phase}`, params: baseParams(ctx, e, null) };
     case 'periodEnd':
       return e.phase === 'PENS' ? null : { family: `${NS}.period.end.${e.phase}`, params: baseParams(ctx, e, null) };
@@ -289,8 +317,10 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
       if (e.ownGoal) kind = 'ownGoal';
       else if (e.penalty) kind = 'penalty';
       else if (mine + 1 === theirs) kind = 'equalizer';
-      else if (mine === theirs) kind = 'lead';
+      else if (mine === theirs) kind = mine === 0 ? 'opener' : story.deficit[p] > 0 ? 'comeback' : 'lead';
+      else if (mine < theirs) kind = 'reopen';
       else if (e.minute >= ctx.cfg.lateGoalMinute) kind = 'late';
+      else if (e.from === 'corner') kind = 'corner';
       else kind = 'normal';
       const family = `${NS}.goal.${kind}.${p}`;
       const scorer = who(ctx, e.scorerId);
@@ -315,6 +345,31 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
       return {
         family: `${NS}.corner.${perspective(ctx, e.side)}`,
         params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId) },
+      };
+    case 'recovery':
+      return {
+        family: `${NS}.recovery.${perspective(ctx, e.side)}`,
+        params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId) },
+      };
+    case 'sub': {
+      const out = e.footballerId ? (ctx.footballers[e.footballerId]?.name ?? null) : null;
+      const on = e.inId ? (ctx.footballers[e.inId]?.name ?? null) : null;
+      return {
+        family: `${NS}.sub.${e.why}.${perspective(ctx, e.side)}`,
+        params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId), on: on ?? `$t(${NS}.fresh.${e.role})` },
+        tab: { type: 'sub', side: e.side, name: out, on, role: e.role, injury: e.why === 'injury' },
+      };
+    }
+    case 'injury':
+      return {
+        family: `${NS}.injury.${e.short ? 'short' : 'off'}.${perspective(ctx, e.side)}`,
+        params: { ...baseParams(ctx, e, e.side), footballer: who(ctx, e.footballerId) },
+        tab: { type: 'injury', side: e.side, name: e.footballerId ? (ctx.footballers[e.footballerId]?.name ?? null) : null },
+      };
+    case 'spell':
+      return {
+        family: `${NS}.spell.${e.phase === 'end' ? 'end' : e.siege ? 'siege' : 'start'}.${perspective(ctx, e.side)}`,
+        params: baseParams(ctx, e, e.side),
       };
     case 'offside':
       return {
@@ -377,6 +432,10 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
       // Level on goals: a shoot-out / extra-time winner decides, otherwise it is a draw.
       const outcome =
         own !== rival ? (own > rival ? 'win' : 'loss') : e.winnerId === null ? 'draw' : e.winnerId === ctx.followedClubId ? 'win' : 'loss';
+      const turned =
+        outcome === 'win' && story.deficit.own > 0 ? 'comeback' : outcome === 'loss' && story.deficit.rival > 0 ? 'collapse' : null;
+      if (ctx.derby) return { family: `${NS}.derby.${outcome}`, params: baseParams(ctx, e, null) };
+      if (turned && own !== rival) return { family: `${NS}.fullTime.${turned}`, params: baseParams(ctx, e, null) };
       return { family: `${NS}.fullTime.${outcome}`, params: baseParams(ctx, e, null) };
     }
   }
@@ -444,6 +503,7 @@ function pickColour(ctx: ChronicleContext, st: ColourState, seq: number): Colour
 export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleContext): ChronicleLine[] {
   const lines: ChronicleLine[] = [];
   const memory: ChronicleMemory = {};
+  const story = newStory();
   const st: ColourState = { ownGoals: 0, rivalGoals: 0, ownLevel: 50, rivalLevel: 50, lastFamily: null };
   let sinceColour = ctx.cfg.colour.minGap;
   let colourCount = 0;
@@ -456,7 +516,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
       else st.rivalLevel = e.level;
     }
     sinceColour += 1;
-    const d = describeEvent(ctx, e);
+    const d = describeEvent(ctx, e, story);
     if (d) {
       const key = pickVariantKey(ctx, familyFor(ctx, d.family), e.seq, memory);
       const line: ChronicleLine = {
@@ -478,6 +538,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
       if (e.side !== null) line.side = e.side;
       const who = e.kind === 'goal' ? e.scorerId : 'footballerId' in e ? e.footballerId : undefined;
       if (who !== undefined) line.footballerId = who;
+      if (e.kind === 'sub') line.inId = e.inId;
       if (e.kind === 'curvaAction' && e.chantId) line.chantId = e.chantId;
       if (e.kind === 'shot')
         line.shot = {
@@ -490,9 +551,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
       lines.push(line);
     }
     const c = ctx.cfg.colour;
-    const colour = (family: string): void => {
-      sinceColour = 0;
-      colourCount += 1;
+    const second = (family: string, params: TextParams): void => {
       const key = pickVariantKey(ctx, family, e.seq, memory);
       lines.push({
         id: `${e.seq}.1`,
@@ -500,7 +559,7 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
         sub: 1,
         key,
         ...phraseOf(key),
-        params: baseParams(ctx, e, null),
+        params,
         weight: c.weight as EventWeight,
         kind: 'colour',
         eventKind: null,
@@ -510,6 +569,19 @@ export function buildChronicle(events: readonly LiveEvent[], ctx: ChronicleConte
         score: [e.score[0], e.score[1]],
       });
     };
+    const colour = (family: string): void => {
+      sinceColour = 0;
+      colourCount += 1;
+      second(family, baseParams(ctx, e, null));
+    };
+    if (e.kind === 'goal') {
+      if (e.scorerId && !e.ownGoal) story.goals[e.scorerId] = (story.goals[e.scorerId] ?? 0) + 1;
+      story.deficit.own = Math.max(story.deficit.own, st.rivalGoals - st.ownGoals);
+      story.deficit.rival = Math.max(story.deficit.rival, st.ownGoals - st.rivalGoals);
+      const family = storyOf(ctx, e, story);
+      if (family && d) second(family, d.params);
+      continue;
+    }
     // The match opens with the weather.
     if (e.kind === 'periodStart' && e.phase === 'H1') {
       colour(`${CHRONICLE_NS}.weather.${ctx.weather.opening}`);
@@ -538,7 +610,7 @@ export function chronicleFamilies(): string[] {
   const NS = CHRONICLE_NS;
   const sides = ['own', 'rival'];
   const out: string[] = [];
-  for (const k of ['normal', 'penalty', 'ownGoal', 'late', 'equalizer', 'lead'])
+  for (const k of ['normal', 'penalty', 'ownGoal', 'late', 'equalizer', 'lead', 'opener', 'comeback', 'reopen', 'corner'])
     for (const s of sides) out.push(`${NS}.goal.${k}.${s}`);
   for (const k of ['off', 'blocked', 'saved', ...WOODWORK_PARTS.map((p) => `woodwork.${p}`)])
     for (const s of sides) out.push(`${NS}.shot.${k}.${s}`);
@@ -548,10 +620,16 @@ export function chronicleFamilies(): string[] {
   for (const k of ['H1', 'H2', 'ET1', 'ET2', 'PENS']) out.push(`${NS}.period.start.${k}`);
   for (const k of ['H1', 'H2', 'ET1', 'ET2']) out.push(`${NS}.period.end.${k}`);
   out.push(`${NS}.stoppage`);
-  for (const k of ['possession', 'attack', 'keyPass', 'corner', 'offside', 'foul', 'penaltyAwarded'])
+  for (const k of ['possession', 'attack', 'keyPass', 'corner', 'recovery', 'offside', 'foul', 'penaltyAwarded'])
     for (const s of sides) out.push(`${NS}.${k}.${s}`);
   for (const k of ['scored', 'missed']) for (const s of sides) out.push(`${NS}.shootoutKick.${k}.${s}`);
-  for (const k of ['win', 'draw', 'loss']) out.push(`${NS}.fullTime.${k}`);
+  for (const k of ['hatTrick', 'brace', 'against', 'derby']) for (const s of sides) out.push(`${NS}.story.${k}.${s}`);
+  for (const k of ['attack', 'cover', 'fresh', 'booked', 'injury']) for (const s of sides) out.push(`${NS}.sub.${k}.${s}`);
+  for (const k of ['off', 'short']) for (const s of sides) out.push(`${NS}.injury.${k}.${s}`);
+  for (const k of ['start', 'siege', 'end']) for (const s of sides) out.push(`${NS}.spell.${k}.${s}`);
+  for (const k of ['start', 'win', 'draw', 'loss']) out.push(`${NS}.derby.${k}`);
+  for (const k of ['GK', 'DF', 'MF', 'FW']) out.push(`${NS}.fresh.${k}`);
+  for (const k of ['win', 'draw', 'loss', 'comeback', 'collapse']) out.push(`${NS}.fullTime.${k}`);
   for (const k of ['up', 'down']) for (const s of sides) out.push(`${NS}.crowd.${k}.${s}`);
   for (const w of OPENINGS) out.push(`${NS}.weather.${w}`);
   for (const f of COLOUR_FAMILIES) if (f !== OUTSIDE) out.push(`${NS}.curva.${f}`);

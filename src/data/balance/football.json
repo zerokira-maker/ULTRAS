@@ -3,7 +3,7 @@
   "attributeScale": { "min": 1, "max": 20 },
   "tiebreakers": ["headToHeadPoints", "headToHeadGoalDifference", "goalDifference", "goalsFor"],
   "match": {
-    "baseGoals": 1.0,
+    "baseGoals": 0.97,
     "strengthFactor": 2.4,
     "strengthNoise": 4,
     "coachEffectPerPoint": 0.4,
@@ -18,18 +18,19 @@
       "secondHalf": { "min": 2, "max": 7 },
       "extraTimeHalf": { "min": 0, "max": 3 }
     },
-    "shots": { "perTeamPerMatch": 11.5, "elasticity": 0.55, "maxConversion": 0.5 },
+    "shots": { "perTeamPerMatch": 10.8, "elasticity": 0.55, "maxConversion": 0.5 },
     "shotOutcome": { "saved": 0.27, "woodwork": 0.03, "blocked": 0.24, "off": 0.46 },
     "gameState": { "trailingBoost": 0.18, "leadingDamp": 0.12 },
     "lateGoalSlope": 0.2,
     "possession": { "perStrengthDiff": 0.6, "trailingShift": 0.04, "min": 0.3, "max": 0.7 },
     "perMatch": {
       "fouls": 24,
-      "corners": 9,
+      "corners": 6,
       "offsides": 4,
-      "attacks": 16,
+      "attacks": 11,
+      "recoveries": 8,
       "penalties": 0.3,
-      "possessionNotes": 10
+      "possessionNotes": 8
     },
     "foulTilt": 0.4,
     "penaltyScore": 0.78,
@@ -37,6 +38,62 @@
     "keyPassBeforeShot": 0.4,
     "keyPasserShare": 1,
     "assistWeights": { "GK": 0.1, "DF": 1, "MF": 3, "FW": 2 },
+    "recoveryWeights": { "GK": 0, "DF": 3, "MF": 4, "FW": 1 },
+    "chain": {
+      "boost": { "corner": 2, "recovery": 1.8, "attack": 1.5 },
+      "otherwise": 0.85,
+      "cornerAfterShot": 0.3
+    },
+    "flow": {
+      "keep": 0.9,
+      "push": {
+        "goal": 0.4,
+        "shot": 0.1,
+        "onTarget": 0.18,
+        "corner": 0.1,
+        "attack": 0.08,
+        "recovery": 0.08,
+        "red": 0.35,
+        "miss": 0.3
+      },
+      "goalRate": 0.35,
+      "possession": 0.1,
+      "spellAt": 0.35,
+      "spellOver": 0.12,
+      "siegeFrom": 78,
+      "againstAt": 0.25,
+      "curva": { "perPoint": 0.015, "perAction": 0.12, "cap": 0.35, "felt": 0.12 }
+    },
+    "bench": {
+      "legs": {
+        "perMinute": 0.42,
+        "chasing": 0.2,
+        "shortHanded": 0.35,
+        "relief": 3,
+        "strengthPerPoint": 0.12
+      },
+      "subs": {
+        "max": 5,
+        "from": 55,
+        "attackFrom": 58,
+        "coverFrom": 74,
+        "minTime": 4,
+        "pace": 0.55,
+        "maxChance": 0.4,
+        "hurry": 1.25,
+        "bookedFactor": 2,
+        "out": {
+          "attack": { "GK": 0, "DF": 2, "MF": 2, "FW": 0.4 },
+          "cover": { "GK": 0, "DF": 0, "MF": 1, "FW": 2 },
+          "fresh": { "GK": 0, "DF": 1, "MF": 3, "FW": 3 }
+        },
+        "stanceMax": 2,
+        "stanceOwn": 0.07,
+        "stanceAgainst": 0.06
+      },
+      "injuriesPerMatch": 0.22,
+      "keeperInjury": 0.3
+    },
     "ownGoalShare": 0.03,
     "cards": {
       "yellowPerFoul": 0.17,

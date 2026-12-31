@@ -224,16 +224,20 @@ export function clockOf(shown: readonly ChronicleLine[]): Clock {
 export type GoalEntry = Extract<TabEntry, { type: 'goal' }> & { minute: number; added: number };
 export type CardEntry = Extract<TabEntry, { type: 'card' }> & { minute: number; added: number };
 
-/** Goals and cards of the lines shown, in match order. */
-export function tabellinoOf(shown: readonly ChronicleLine[]): { goals: GoalEntry[]; cards: CardEntry[] } {
+export type ChangeEntry = Extract<TabEntry, { type: 'sub' | 'injury' }> & { minute: number; added: number };
+
+/** Goals, cards and changes of the lines shown, in match order. A man hurt and replaced is one line: the change. */
+export function tabellinoOf(shown: readonly ChronicleLine[]): { goals: GoalEntry[]; cards: CardEntry[]; changes: ChangeEntry[] } {
   const goals: GoalEntry[] = [];
   const cards: CardEntry[] = [];
+  const changes: ChangeEntry[] = [];
   for (const l of shown) {
     if (!l.tab) continue;
     if (l.tab.type === 'goal') goals.push({ ...l.tab, minute: l.minute, added: l.added });
-    else cards.push({ ...l.tab, minute: l.minute, added: l.added });
+    else if (l.tab.type === 'card') cards.push({ ...l.tab, minute: l.minute, added: l.added });
+    else if (l.tab.type === 'sub' || l.family.startsWith('injury.short')) changes.push({ ...l.tab, minute: l.minute, added: l.added });
   }
-  return { goals, cards };
+  return { goals, cards, changes };
 }
 
 export const minuteText = (minute: number, added: number): string => (added > 0 ? `${minute}+${added}` : `${minute}`);
@@ -246,7 +250,7 @@ export function playsToday(plan: { date: string } | undefined, today: string): b
 /** Every word that can appear over the pitch (i18n: liveMatch.sign). */
 export const SIGNS = [
   ...['goal', 'save', 'block', 'miss', 'foul', 'offside', 'penalty', 'corner'],
-  ...['post', 'bar', 'angle', 'yellow', 'secondYellow', 'red'],
+  ...['post', 'bar', 'angle', 'yellow', 'secondYellow', 'red', 'sub', 'injury'],
 ];
 
 /** The word for what has just happened on the pitch, and whose it is. */
@@ -265,6 +269,10 @@ export function signOf(cue: Cue): { name: string; side: Side } | null {
       return { name: cue.part, side: cue.side };
     case 'card':
       return { name: cue.color, side: cue.side };
+    case 'reveal': {
+      const tab = cue.line.tab?.type;
+      return tab === 'sub' || tab === 'injury' ? { name: tab, side: cue.line.side as Side } : null;
+    }
     default:
       return null;
   }

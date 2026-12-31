@@ -38,6 +38,8 @@ export interface MatchCentreSide {
   barometer: number;
   /** Curva energy 0-100 (live only, null in reports). */
   energy: number | null;
+  /** What is left in the legs of the eleven, 0-100 (live only). */
+  legs: number | null;
 }
 
 /** Tabellino lines. */
@@ -78,6 +80,8 @@ export interface MatchCentreView {
   minute: number;
   added: number;
   score: [number, number];
+  /** Inertia, -1 away ... +1 home (live only). */
+  flow: number | null;
   pens: [number, number] | null;
   result: MatchResult | null;
   home: MatchCentreSide;
@@ -146,6 +150,7 @@ function fromLive(world: World, data: GameData, s: LiveMatchState, sinceSeq: num
     support: s[k].curva.base,
     barometer: s[k].curva.level,
     energy: round1(s[k].curva.energy),
+    legs: Math.round(s[k].legs ?? 100),
   });
   return {
     matchId: s.matchId,
@@ -160,6 +165,7 @@ function fromLive(world: World, data: GameData, s: LiveMatchState, sinceSeq: num
     minute: s.minute,
     added: s.added,
     score: [s.score[0], s.score[1]],
+    flow: s.flow ?? 0,
     pens: s.shootout ? [s.shootout.score[0], s.shootout.score[1]] : null,
     result: s.result,
     home: side('home'),
@@ -181,6 +187,7 @@ function fromReport(world: World, data: GameData, r: MatchReport, sinceSeq: numb
     support: r.support[k],
     barometer: r.barometer[k],
     energy: null,
+    legs: null,
   });
   return {
     matchId: r.matchId,
@@ -195,6 +202,7 @@ function fromReport(world: World, data: GameData, r: MatchReport, sinceSeq: numb
     minute: last?.minute ?? 90,
     added: last?.added ?? 0,
     score: [r.result.home, r.result.away],
+    flow: null,
     pens: r.result.pens,
     result: r.result,
     home: side('home'),

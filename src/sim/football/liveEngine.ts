@@ -16,9 +16,14 @@
  *   xg         = expectedGoals(eff - reds * penalty, adv) per 90'
  *   goal rate  = xg / 90 * late-goal slope * game state (trailing pushes, leader sits back) * ET factor
  *   shots      = perTeamPerMatch / 90 * (rate / base rate)^elasticity;  P(goal|shot) = rate / shots
- *   then one secondary event (penalty, foul [+card], corner, offside, attack, possession note),
+ *   both rates also follow the inertia of the match (flow.ts), the legs and the coach's stance (bench.ts) and what
+ *   the minute before left open (`chain`: a corner, a ball won back, an attack)
+ *   then one secondary event (penalty, foul [+card], corner, recovery, offside, attack, possession note; after a
+ *   shot saved or blocked it may be the corner that comes from it), injuries, the two coaches,
  *   possession shares, barometer minute, crowd events.
  */
+import { active, coachMinute, initialBench, injuryMinute, missing, pickWith, stanceFactors, tire, tiredness } from './bench';
+import { flowMinute, flowOf, push } from './flow';
 import { cyrb53 } from '@/core/hash';
 import { Rng } from '@/core/rng';
 import type { FootballBalance, Position } from '@/data/schemas/footballBalance';
@@ -30,6 +35,7 @@ import { initPanel, panelMinute } from '@/sim/support/panel';
 import type { PanelSetup } from '@/sim/support/types';
 import type {
   CardColor,
+  ChainKind,
   EventWeight,
   LiveEvent,
   LiveMatchState,
@@ -85,7 +91,7 @@ export interface LiveMatchSetup {
 }
 
 /** Floats consumed by every simulated minute (see header). */
-const MINUTE_DRAWS = 12;
+const MINUTE_DRAWS = 18;
 /** Football rules, not balance. */
 const HALF = 45;
 const ET_HALF = 15;
@@ -127,6 +133,7 @@ export function createLiveMatch(cfg: EngineConfig, setup: LiveMatchSetup): LiveM
     squad: s.squad.map((f) => ({ ...f })),
     booked: [],
     sentOff: [],
+    bench: initialBench(s.squad),
     stats: emptyStats(),
     scorers: [],
     curva: initCurva(cfg.support.live, s.support, s.energy),
@@ -321,27 +328,6 @@ function finish(s: LiveMatchState): void {
 const other = (side: Side): Side => (side === 'home' ? 'away' : 'home');
 const idx = (side: Side): 0 | 1 => (side === 'home' ? 0 : 1);
 
-function active(side: LiveSideState): SquadEntry[] {
-  return side.sentOff.length === 0 ? side.squad : side.squad.filter((f) => !side.sentOff.includes(f.id));
-}
-
-/** Weighted pick with a given uniform in [0, 1). Null if no positive weight. */
-function pickWith<T>(items: readonly T[], weightOf: (t: T) => number, u: number): T | null {
-  let total = 0;
-  for (const it of items) total += Math.max(0, weightOf(it));
-  if (total <= 0) return null;
-  let roll = u * total;
-  let last: T | null = null;
-  for (const it of items) {
-    const w = Math.max(0, weightOf(it));
-    if (w <= 0) continue;
-    last = it;
-    if (roll < w) return it;
-    roll -= w;
-  }
-  return last;
-}
-
 function pickFootballer(
   squad: readonly SquadEntry[],
   weights: Partial<Record<Position, number>>,
@@ -363,8 +349,9 @@ interface MinuteRates {
 function minuteRates(cfg: EngineConfig, s: LiveMatchState, phase: PlayingPeriod): MinuteRates {
   const M = cfg.football.match;
   const L = cfg.football.liveMatch;
-  const effH = s.home.eff - s.home.stats.red * L.redCardStrengthPenalty;
-  const effA = s.away.eff - s.away.stats.red * L.redCardStrengthPenalty;
+  const eff = (side: LiveSideState) => side.eff - missing(side) * L.redCardStrengthPenalty - tiredness(L.bench, side);
+  const effH = eff(s.home);
+  const effA = eff(s.away);
   const adv = s.neutral
     ? 0
     : homeAdvantage(M.homeAdvantage, { home: s.home.curva.level, away: s.away.curva.level });
@@ -380,17 +367,25 @@ function minuteRates(cfg: EngineConfig, s: LiveMatchState, phase: PlayingPeriod)
   const base = M.baseGoals / (2 * HALF);
   const shotBase = L.shots.perTeamPerMatch / (2 * HALF);
   const rate = (xgTeam: number, gs: number) => (xgTeam / (2 * HALF)) * timeMult * etMult * gs;
-  const rH = rate(xg.home, gsH);
-  const rA = rate(xg.away, gsA);
-  const shH = shotBase * Math.pow(rH / base, L.shots.elasticity);
-  const shA = shotBase * Math.pow(rA / base, L.shots.elasticity);
+  const [ownH, againstH] = stanceFactors(L.bench, s.home);
+  const [ownA, againstA] = stanceFactors(L.bench, s.away);
+  const flow = s.flow ?? 0;
+  const tide = Math.exp(L.flow.goalRate * flow);
+  const chained = (side: Side) => (s.chain?.side === side ? L.chain.boost[s.chain.kind] : L.chain.otherwise);
+  const rH = rate(xg.home, gsH) * ownH * againstA * tide;
+  const rA = (rate(xg.away, gsA) * ownA * againstH) / tide;
+  // A chance left open means more shots, not better ones.
+  const plainH = shotBase * Math.pow(rH / base, L.shots.elasticity);
+  const plainA = shotBase * Math.pow(rA / base, L.shots.elasticity);
+  const shH = plainH * chained('home');
+  const shA = plainA * chained('away');
   const shift = d < 0 ? L.possession.trailingShift : d > 0 ? -L.possession.trailingShift : 0;
   return {
     shots: [shH, shA],
-    conversion: [Math.min(L.shots.maxConversion, rH / shH), Math.min(L.shots.maxConversion, rA / shA)],
-    attackHome: shH / (shH + shA),
+    conversion: [Math.min(L.shots.maxConversion, rH / plainH), Math.min(L.shots.maxConversion, rA / plainA)],
+    attackHome: plainH / (plainH + plainA),
     possessionHome: clamp(
-      0.5 + (L.possession.perStrengthDiff * (effH - effA)) / 100 + shift,
+      0.5 + (L.possession.perStrengthDiff * (effH - effA)) / 100 + shift + L.flow.possession * flow,
       L.possession.min,
       L.possession.max,
     ),
@@ -403,12 +398,35 @@ function playMinute(cfg: EngineConfig, s: LiveMatchState, rng: Rng, phase: Playi
   const r = minuteRates(cfg, s, phase);
 
   // Shots: u0/u1 happen, u2/u3 outcome, u4/u5 shooter, u6/u7 key pass.
-  if ((u[0] as number) < r.shots[0])
-    shot(cfg, s, 'home', r.conversion[0], u[2] as number, u[4] as number, u[6] as number);
-  if ((u[1] as number) < r.shots[1])
-    shot(cfg, s, 'away', r.conversion[1], u[3] as number, u[5] as number, u[7] as number);
+  const opened = s.chain;
+  delete s.chain;
+  const from = (side: Side): ChainKind | undefined => (opened?.side === side ? opened.kind : undefined);
+  let stopped: Side | null = null;
+  if (
+    (u[0] as number) < r.shots[0] &&
+    shot(cfg, s, 'home', r.conversion[0], u[2] as number, u[4] as number, u[6] as number, from('home'))
+  )
+    stopped = 'home';
+  if (
+    (u[1] as number) < r.shots[1] &&
+    shot(cfg, s, 'away', r.conversion[1], u[3] as number, u[5] as number, u[7] as number, from('away'))
+  )
+    stopped = 'away';
   // One secondary event: u8 type, u9 side, u10 detail, u11 footballer.
-  secondary(cfg, s, r, u[8] as number, u[9] as number, u[10] as number, u[11] as number);
+  // Instead of it, a shot sent out by the keeper or a defender may leave a corner: u12.
+  if (stopped && (u[12] as number) < cfg.football.liveMatch.chain.cornerAfterShot) corner(cfg, s, stopped, u[11] as number);
+  else secondary(cfg, s, r, u[8] as number, u[9] as number, u[10] as number, u[11] as number);
+  // Injuries: u13 whether and whose, u14 who. Coaches: u15 home, u16 away, u17 who comes off.
+  const bench = cfg.football.liveMatch.bench;
+  const say = (e: NewEvent) => emit(s, e);
+  injuryMinute(bench, s, u[13] as number, u[14] as number, say);
+  const end = phase === 'ET1' || phase === 'ET2' ? 2 * HALF + 2 * ET_HALF : 2 * HALF;
+  coachMinute(bench, s, 'home', end, u[15] as number, u[17] as number, say);
+  coachMinute(bench, s, 'away', end, u[16] as number, 1 - (u[17] as number), say);
+  const ahead = s.score[0] - s.score[1];
+  tire(bench, s.home, ahead);
+  tire(bench, s.away, -ahead);
+  flowMinute(cfg.football.liveMatch.flow, s, say);
 
   s.home.stats.possession += r.possessionHome;
   s.away.stats.possession += 1 - r.possessionHome;
@@ -435,6 +453,7 @@ function playMinute(cfg: EngineConfig, s: LiveMatchState, rng: Rng, phase: Playi
     s.trace.push([s.minute + s.added, s.home.curva.level, s.away.curva.level]);
 }
 
+/** Returns true when the ball stays there: the keeper or a defender sent it out. */
 function shot(
   cfg: EngineConfig,
   s: LiveMatchState,
@@ -443,7 +462,8 @@ function shot(
   uOut: number,
   uShooter: number,
   uPass: number,
-): void {
+  from: ChainKind | undefined,
+): boolean {
   const L = cfg.football.liveMatch;
   const squadCfg = cfg.football.squad;
   const team = s[side];
@@ -462,8 +482,8 @@ function shot(
   const capped = s.score[idx(side)] >= cfg.football.match.maxGoals;
   if (uOut < conversion && !capped) {
     const ownGoal = uShooter >= 1 - L.ownGoalShare;
-    goal(cfg, s, side, ownGoal ? null : shooter, ownGoal ? null : passer, false, ownGoal);
-    return;
+    goal(cfg, s, side, ownGoal ? null : shooter, ownGoal ? null : passer, false, ownGoal, from);
+    return false;
   }
   let outcome: ShotOutcome = 'saved';
   if (uOut >= conversion) {
@@ -474,7 +494,9 @@ function shot(
   if (outcome === 'saved') team.stats.onTarget += 1;
   if (outcome === 'woodwork') team.stats.woodwork += 1;
   const weight: EventWeight = outcome === 'saved' || outcome === 'woodwork' ? 2 : 1;
-  emit(s, { kind: 'shot', side, footballerId: shooter, outcome, penalty: false, weight });
+  emit(s, { kind: 'shot', side, footballerId: shooter, outcome, penalty: false, ...(from && { from }), weight });
+  push(L.flow, s, side, outcome === 'saved' || outcome === 'woodwork' ? 'onTarget' : 'shot');
+  return outcome === 'saved' || outcome === 'blocked';
 }
 
 function goal(
@@ -485,6 +507,7 @@ function goal(
   assist: string | null,
   penalty: boolean,
   ownGoal: boolean,
+  from?: ChainKind,
 ): void {
   const team = s[side];
   if (!ownGoal) team.stats.onTarget += 1;
@@ -492,7 +515,29 @@ function goal(
   s.score[idx(side)] += 1;
   if (!(s.guestsOut && side === 'away')) curvaGoal(cfg.support.live, team.curva, true);
   if (!(s.guestsOut && side === 'home')) curvaGoal(cfg.support.live, s[other(side)].curva, false);
-  emit(s, { kind: 'goal', side, scorerId: scorer, assistId: assist, penalty, ownGoal, weight: 3 });
+  const flow = cfg.football.liveMatch.flow;
+  const against = flowOf(s, side) <= -flow.againstAt;
+  emit(s, {
+    kind: 'goal',
+    side,
+    scorerId: scorer,
+    assistId: assist,
+    penalty,
+    ownGoal,
+    ...(from && { from }),
+    ...(against && { against }),
+    weight: 3,
+  });
+  push(flow, s, side, 'goal');
+}
+
+/** `side` takes a corner: the next minute may bring a shot from it. */
+function corner(cfg: EngineConfig, s: LiveMatchState, side: Side, uWho: number): void {
+  const L = cfg.football.liveMatch;
+  s[side].stats.corners += 1;
+  emit(s, { kind: 'corner', side, footballerId: pickFootballer(active(s[side]), L.assistWeights, uWho), weight: 1 });
+  push(L.flow, s, side, 'corner');
+  s.chain = { side, kind: 'corner' };
 }
 
 function secondary(
@@ -521,9 +566,14 @@ function secondary(
     return;
   }
   if ((p -= per.corners) < 0) {
-    s[attacking].stats.corners += 1;
-    const taker = pickFootballer(active(s[attacking]), L.assistWeights, uWho);
-    emit(s, { kind: 'corner', side: attacking, footballerId: taker, weight: 1 });
+    corner(cfg, s, attacking, uWho);
+    return;
+  }
+  if ((p -= per.recoveries) < 0) {
+    const who = pickFootballer(active(s[attacking]), L.recoveryWeights, uWho);
+    emit(s, { kind: 'recovery', side: attacking, footballerId: who, weight: 1 });
+    push(L.flow, s, attacking, 'recovery');
+    s.chain = { side: attacking, kind: 'recovery' };
     return;
   }
   const who = (side: Side) =>
@@ -535,6 +585,8 @@ function secondary(
   }
   if ((p -= per.attacks) < 0) {
     emit(s, { kind: 'attack', side: attacking, footballerId: who(attacking), weight: 1 });
+    push(L.flow, s, attacking, 'attack');
+    s.chain = { side: attacking, kind: 'attack' };
     return;
   }
   if (p - per.possessionNotes < 0) {
@@ -563,6 +615,7 @@ function penalty(cfg: EngineConfig, s: LiveMatchState, side: Side, uDetail: numb
   if (outcome === 'saved') team.stats.onTarget += 1;
   if (outcome === 'woodwork') team.stats.woodwork += 1;
   emit(s, { kind: 'shot', side, footballerId: taker, outcome, penalty: true, weight: 3 });
+  push(L.flow, s, other(side), 'miss');
 }
 
 function foul(cfg: EngineConfig, s: LiveMatchState, side: Side, uCard: number, uWho: number): void {
@@ -585,6 +638,7 @@ function foul(cfg: EngineConfig, s: LiveMatchState, side: Side, uCard: number, u
     if (who !== null) team.sentOff.push(who);
   }
   emit(s, { kind: 'card', side, footballerId: who, color, weight: color === 'yellow' ? 1 : 3 });
+  if (color !== 'yellow') push(cfg.football.liveMatch.flow, s, other(side), 'red');
 }
 
 /* -------------------------------------------------------------- shoot-out */

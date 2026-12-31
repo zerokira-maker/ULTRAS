@@ -41,7 +41,7 @@ const matches = Array.from({ length: 60 }, (_, i) => matchOf(i));
 const stageOf = (m: Match) => new Stage(m.view, 'home', PRESENTATION, pacing);
 const goalX = (side: Side) => (side === 'home' ? PITCH.length : 0);
 /** Metres of the ball in one tick: a hard shot at full pace. */
-const FASTEST = 3.8;
+const FASTEST = 3.9;
 /** Ticks the picture of a chance stays after its text, at least. */
 const TAIL = 12;
 const name = (l: ChronicleLine) => `${l.family}.${l.variant}`;

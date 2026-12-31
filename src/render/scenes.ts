@@ -43,6 +43,13 @@ export function sceneFor(s: Stage, line: ChronicleLine, next: ChronicleLine | nu
     case 'possession':
       if (side) gain(s, side);
       return s.reveal();
+    case 'recovery':
+      if (side) gain(s, side);
+      return s.reveal();
+    case 'sub':
+    case 'injury':
+      s.swap(line);
+      return;
     case 'attack':
       return side && attack(s, line, side);
     case 'keyPass':
@@ -217,8 +224,13 @@ function whistleAll(s: Stage, why: 'halfTime' | 'fullTime'): void {
     s.owner = null;
     s.dead = null;
     s.mode = 'break';
-    if (s.ball.z > 0) kick(s.ball, s.ball.vx * 0.3, s.ball.vy * 0.3, 0);
+    const near = Math.min(s.ball.x, L - s.ball.x, s.ball.y, W - s.ball.y) < 4;
+    if (s.ball.z > 0 && !near) kick(s.ball, s.ball.vx * 0.3, s.ball.vy * 0.3, 0);
     else stop(s.ball);
+    // Just gone out when it blows: it lies on the line.
+    s.ball.x = clamp(s.ball.x, 0, L);
+    s.ball.y = clamp(s.ball.y, 0, W);
+    if (near) s.ball.z = 0;
   });
   s.reveal();
 }
@@ -704,7 +716,7 @@ function corner(s: Stage, line: ChronicleLine, side: Side): void {
       s.calm();
     },
   );
-  const swing = p.how === 'short' ? 14 : ticks.cross;
+  const swing = p.how === 'short' ? 17 : ticks.cross;
   if (p.how === 'short') {
     s.add(12, () => {
       s.passTo(mate, s.x(side, L - 9), s.y(side, low ? 9 : W - 9));

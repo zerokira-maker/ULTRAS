@@ -10,6 +10,7 @@ import {
   simulateLiveMatch,
   type LiveMatchSetup,
 } from '@/sim/football/liveEngine';
+import { curvaFlow } from '@/sim/football/flow';
 import type { LiveEvent } from '@/sim/football/liveTypes';
 import { getMatchCentre } from '@/sim/football/liveViews';
 import { allMatches, type MatchLocation } from '@/sim/football/state';
@@ -328,5 +329,50 @@ describe('performance', () => {
     const t0 = performance.now();
     processFootballDay(w, data, date, Rng.fromSeed(1));
     expect(performance.now() - t0).toBeLessThan(100);
+  });
+});
+
+describe('inertia, changes and injuries', () => {
+  const world = createWorld(7, data);
+  const { flow, bench } = data.balance.football.liveMatch;
+
+  it('the match swings, coaches change men within the limit, and who has gone off does nothing more', () => {
+    const seen = new Set<string>();
+    for (const l of leagueLocs(world).slice(0, 60)) {
+      const s = simulateLiveMatch(cfg, liveSetupFor(world, data, l, true));
+      const gone = new Set<string>();
+      const changes = { home: 0, away: 0 };
+      for (const e of s.events) {
+        const who = e.kind === 'goal' ? e.scorerId : 'footballerId' in e ? e.footballerId : null;
+        if (who && !(e.kind === 'sub' && e.why === 'injury')) expect(gone.has(who), `${s.matchId} ${e.kind} ${who}`).toBe(false);
+        if (e.kind === 'sub') {
+          changes[e.side] += 1;
+          seen.add(e.why);
+        }
+        if (who && (e.kind === 'sub' || e.kind === 'injury')) gone.add(who);
+        if (e.kind === 'spell') seen.add(e.phase);
+      }
+      expect(Math.max(changes.home, changes.away)).toBeLessThanOrEqual(bench.subs.max);
+      expect(s.home.legs).toBeLessThan(80);
+    }
+    expect([...seen].sort()).toEqual(expect.arrayContaining(['attack', 'cover', 'end', 'fresh', 'injury', 'start']));
+  });
+
+  it('the curva breaks their moment or lights ours, never beyond its cap', () => {
+    const s = createLiveMatch(cfg, liveSetupFor(world, data, leagueLocs(world)[0] as MatchLocation, true));
+    s.flow = -0.5;
+    expect(curvaFlow(flow, s, 'home', 100)).toBe('broke');
+    expect(s.flow).toBeCloseTo(-0.5 + flow.curva.perAction);
+    for (let i = 0; i < 20; i++) curvaFlow(flow, s, 'home', 100);
+    expect(s.flow).toBeCloseTo(flow.curva.cap);
+  });
+
+  it('a match saved before all this goes on to its end', () => {
+    const s = createLiveMatch(cfg, liveSetupFor(world, data, leagueLocs(world)[0] as MatchLocation, true));
+    advanceLiveMatch(cfg, s, { minutes: 30 });
+    for (const k of ['flow', 'spell', 'chain'] as const) delete s[k];
+    for (const side of [s.home, s.away]) for (const k of ['bench', 'off', 'subs', 'short', 'legs', 'stance'] as const) delete side[k];
+    advanceLiveMatch(cfg, s, { minutes: Number.POSITIVE_INFINITY });
+    expect(s.result).not.toBeNull();
   });
 });

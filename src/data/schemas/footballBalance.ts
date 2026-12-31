@@ -122,6 +122,8 @@ export const footballBalanceSchema = z.object({
         corners: z.number().min(0),
         offsides: z.number().min(0),
         attacks: z.number().min(0),
+        /** Balls won back: like an attack, they leave a chance open for the next minute. */
+        recoveries: z.number().min(0),
         penalties: z.number().min(0),
         /** Filler "possession" notes for the chronicle (no effect on the result). */
         possessionNotes: z.number().min(0),
@@ -136,6 +138,76 @@ export const footballBalanceSchema = z.object({
     keyPassBeforeShot: prob,
     keyPasserShare: prob,
     assistWeights: z.record(positionSchema, z.number().min(0)),
+    recoveryWeights: z.record(positionSchema, z.number().min(0)),
+    /** What a minute leaves open for the next one: shot rate factors, and how often a stopped shot is a corner. */
+    chain: z.object({
+      boost: z.object({ corner: z.number().min(1), recovery: z.number().min(1), attack: z.number().min(1) }),
+      /** Shot rate factor when nothing was left open (keeps the total). */
+      otherwise: prob,
+      cornerAfterShot: prob,
+    }),
+    /** Inertia (flow.ts), on a scale from -1 to 1. */
+    flow: z.object({
+      /** Share left after a minute. */
+      keep: prob,
+      push: z.object({
+        goal: prob,
+        shot: prob,
+        onTarget: prob,
+        corner: prob,
+        attack: prob,
+        recovery: prob,
+        /** To the other side: a sending off, a missed penalty. */
+        red: prob,
+        miss: prob,
+      }),
+      /** Goal rate factor = exp(+-goalRate * flow); share of possession at full flow. */
+      goalRate: z.number().min(0).max(1),
+      possession: prob,
+      /** A spell of pressure starts and ends here; from `siegeFrom` on, for who needs a goal, it is a siege. */
+      spellAt: prob,
+      spellOver: prob,
+      siegeFrom: z.number().int().min(1),
+      /** A goal scored with this much flow against. */
+      againstAt: prob,
+      /** What the curva can do: per point of barometer, at most per action, and how far it gets alone. */
+      curva: z.object({ perPoint: prob, perAction: prob, cap: prob, felt: prob }),
+    }),
+    /** Legs, substitutions and injuries (bench.ts). */
+    bench: z.object({
+      legs: z.object({
+        perMinute: z.number().min(0),
+        /** Extra load of who is behind, and per man missing. */
+        chasing: z.number().min(0),
+        shortHanded: z.number().min(0),
+        /** Given back by a fresh footballer. */
+        relief: z.number().min(0),
+        strengthPerPoint: z.number().min(0),
+      }),
+      subs: z.object({
+        max: z.number().int().min(0),
+        from: z.number().int().min(1),
+        attackFrom: z.number().int().min(1),
+        coverFrom: z.number().int().min(1),
+        /** Chance per minute = changes left / minutes left (at least minTime) * pace, up to maxChance; behind, times hurry. */
+        minTime: z.number().int().min(1),
+        pace: z.number().min(0),
+        maxChance: prob,
+        hurry: z.number().min(1),
+        bookedFactor: z.number().min(1),
+        out: z.object({
+          attack: z.record(positionSchema, z.number().min(0)),
+          cover: z.record(positionSchema, z.number().min(0)),
+          fresh: z.record(positionSchema, z.number().min(0)),
+        }),
+        /** Goal rate per step of stance, own and against. */
+        stanceMax: z.number().int().min(0),
+        stanceOwn: prob,
+        stanceAgainst: prob,
+      }),
+      injuriesPerMatch: z.number().min(0),
+      keeperInjury: prob,
+    }),
     ownGoalShare: prob,
     cards: z.object({
       yellowPerFoul: prob,

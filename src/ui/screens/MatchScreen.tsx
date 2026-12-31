@@ -14,6 +14,7 @@ import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatShortDate } from '../format';
 import { forecastText, useLanguage, weatherText } from './shared';
+import football from '@/data/balance/football.json';
 import { PRESENTATION } from '@/data/presentation';
 import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type Restart, type Speed } from './match/logic';
 import { startPlay, startSimulate } from './match/actions';
@@ -25,6 +26,9 @@ import { useMatchPlayback } from './match/useMatchPlayback';
 import { toggleSound, useMatchSound } from './match/useMatchSound';
 import styles from './screens.module.css';
 import mstyles from './match/match.module.css';
+
+/** The inertia is put in words from here on (percent). */
+const FELT = Math.round(football.liveMatch.flow.spellOver * 100);
 
 /** Share of flash, shake and particles for each choice in the settings. */
 const EFFECTS: Record<EffectLevel, number> = { full: 1, reduced: PRESENTATION.stage.effects.reduced, none: 0 };
@@ -59,12 +63,37 @@ function Meter({ label, value, topic }: { label: string; value: number; topic?: 
   );
 }
 
-function StatRow({ label, home, away }: { label: string; home: number | string; away: number | string }) {
+function StatRow({ label, home, away, topic }: { label: string; home: number | string; away: number | string; topic?: Topic }) {
   return (
     <div className={mstyles.statRow}>
       <span>{home}</span>
-      <span className={styles.dim}>{label}</span>
+      <span className={styles.dim}>{topic ? <FactWord topic={topic} label={label} /> : label}</span>
       <span>{away}</span>
+    </div>
+  );
+}
+
+/** What stands out from the rest of the chronicle: goals, cards, penalties, changes and injuries have a tag. */
+function tagOf(line: ChronicleLine): string | null {
+  if (line.sub === 0 && line.tab) return line.tab.type === 'card' ? line.tab.color : line.tab.type;
+  return line.eventKind === 'penaltyAwarded' ? 'penalty' : null;
+}
+
+/** Who has the match in hand: a bar that grows from the middle towards the goal under pressure. */
+function Flow({ flow, home, away }: { flow: number; home: string; away: string }) {
+  const { t } = useTranslation();
+  const size = Math.round(Math.abs(flow) * 100);
+  const felt = size >= FELT;
+  const text = felt ? t('liveMatch.flowNow.own', { team: flow > 0 ? home : away }) : t('liveMatch.flowNow.level');
+  return (
+    <div className={mstyles.flow} data-testid="flow">
+      <FactWord topic="stat.flow" label={t('liveMatch.flowLabel')} />
+      <div className={mstyles.flowBar} role="img" aria-label={text}>
+        <div className={mstyles.flowFill} style={{ width: `${size / 2}%`, [flow > 0 ? 'left' : 'right']: '50%' }} />
+      </div>
+      <span className={felt ? mstyles.flowText : styles.dim} aria-hidden="true">
+        {text}
+      </span>
     </div>
   );
 }
@@ -72,18 +101,23 @@ function StatRow({ label, home, away }: { label: string; home: number | string; 
 /** One line of the chronicle: drawn once, however many come after it. */
 const Line = memo(function Line({ line }: { line: ChronicleLine }) {
   const { t } = useTranslation();
+  const tag = tagOf(line);
   return (
     <li
       className={[
         mstyles.line,
         line.kind === 'colour' ? mstyles.colour : '',
+        tag === 'goal' ? mstyles.goalLine : '',
         line.weight === 0 ? mstyles.w0 : line.weight === 2 ? mstyles.w2 : line.weight === 3 ? mstyles.w3 : '',
       ]
         .filter(Boolean)
         .join(' ')}
     >
       <span className={mstyles.lineMinute}>{line.minute > 0 ? `${minuteText(line.minute, line.added)}'` : ''}</span>
-      <span>{t(line.key, line.params)}</span>
+      <span>
+        {tag && <strong className={`${mstyles.tag} ${mstyles[`tag_${tag}`] ?? ''}`}>{t(`liveMatch.tag.${tag}`)}</strong>}
+        {t(line.key, line.params)}
+      </span>
     </li>
   );
 });
@@ -162,7 +196,7 @@ function MatchPlayer({
   const clock = clockOf(state.shown);
   const score = clock.score.join('-');
   const [opened] = useState(score);
-  const { goals, cards } = tabellinoOf(state.shown);
+  const { goals, cards, changes } = tabellinoOf(state.shown);
   const done = isDone(state);
   const periodLabel = t(`liveMatch.period.${done ? 'FT' : restart ? BREAK[restart] : clock.period}`);
   const lines = state.shown.slice().reverse();
@@ -237,6 +271,27 @@ function MatchPlayer({
     </div>
   );
 
+  const changesList = (
+    <div>
+      <h3>{t('liveMatch.changesTitle')}</h3>
+      {changes.length === 0 ? (
+        <p className={styles.dim}>{t('liveMatch.noChanges')}</p>
+      ) : (
+        <ul className={`${styles.list} ${mstyles.changes}`} data-testid="changes">
+          {changes.map((c, i) => (
+            <li key={i}>
+              {c.side === 'home' ? home.shortName : away.shortName} · {minuteText(c.minute, c.added)}&apos; ·{' '}
+              {c.type === 'injury'
+                ? t('liveMatch.hurtShort', { off: nameOf(c.name) })
+                : t('liveMatch.change', { on: c.on ?? t(`chronicle.fresh.${c.role}`), off: nameOf(c.name) })}
+              {c.type === 'sub' && c.injury ? ` ${t('liveMatch.hurtTag')}` : ''}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+
   const stats = (
     <div className={mstyles.columns}>
       <StatRow
@@ -247,6 +302,9 @@ function MatchPlayer({
       {(['shots', 'onTarget', 'woodwork', 'corners', 'fouls', 'offsides', 'yellow', 'red'] as const).map((k) => (
         <StatRow key={k} label={t(`liveMatch.stat.${k}`)} home={centre.home.stats[k]} away={centre.away.stats[k]} />
       ))}
+      {!done && centre.home.legs !== null && centre.away.legs !== null && (
+        <StatRow topic="stat.legs" label={t('liveMatch.stat.legs')} home={`${centre.home.legs}%`} away={`${centre.away.legs}%`} />
+      )}
     </div>
   );
 
@@ -300,6 +358,7 @@ function MatchPlayer({
           </div>
         )}
       </div>
+      {!done && centre.flow !== null && <Flow flow={centre.flow} home={home.name} away={away.name} />}
       {errorKey && (
         <p role="alert" className={styles.dim}>
           {t(errorKey)}
@@ -315,6 +374,7 @@ function MatchPlayer({
                 {tabellino}
                 <h2>{t('liveMatch.statsTitle')}</h2>
                 {stats}
+                {changesList}
               </>
             ) : textOnly ? (
               <>
@@ -350,7 +410,14 @@ function MatchPlayer({
               </div>
             )}
             <div className={mstyles.scroll}>
-              {done || tab === 'chronicle' ? chronicle : tab === 'tabellino' ? tabellino : stats}
+              {done || tab === 'chronicle' ? chronicle : tab === 'tabellino' ? (
+                <>
+                  {tabellino}
+                  {changesList}
+                </>
+              ) : (
+                stats
+              )}
             </div>
           </div>
         </div>
