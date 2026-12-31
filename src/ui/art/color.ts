@@ -40,3 +40,9 @@ export function legible(on: string, options: readonly string[], fallback: string
 
 /** Black or white, whichever reads on this colour. */
 export const inkOn = (on: string): string => (contrastRatio(PAPER, on) >= contrastRatio(INK, on) ? PAPER : INK);
+
+/** The path of the career in the colours of the club: the tile of now, those behind it and the line that joins them. */
+export function treeColors([first, second]: readonly [string, string]): Record<`--${'now' | 'now-ink' | 'done' | 'path' | 'path-ink'}`, string> {
+  const path = legible(SURFACE, [second, first], mix(first, '#ffffff', 0.45), 3.4);
+  return { '--now': first, '--now-ink': inkOn(first), '--done': mix(SURFACE, first, 0.42), '--path': path, '--path-ink': inkOn(path) };
+}

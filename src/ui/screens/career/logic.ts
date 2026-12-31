@@ -151,3 +151,14 @@ export type Lack = (typeof LACKS)[number];
 export function lacks(role: RoleOptionView): Lack[] {
   return LACKS.filter((b) => role.blockers.includes(b));
 }
+
+/** The states drawn in the tree: a closed role he is close to stands apart. */
+export type TreeState = RoleState | 'near';
+
+/** The way to it is open (he has a role that leads there) and only respect, time, money or a free place are missing. */
+export function isNear(role: RoleOptionView, requirements: number): boolean {
+  if (stateOf(role) !== 'locked') return false;
+  const missing = lacks(role);
+  const mendable: readonly Lack[] = ['respect', 'daysInGroup', 'window', 'money', 'noVacancy'];
+  return missing.length > 0 && missing.length < requirements && missing.every((b) => mendable.includes(b));
+}

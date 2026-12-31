@@ -16442,15 +16442,15 @@
     },
     "where": "You are {role}, level {level}.",
     "whereTwo": "You are {role} and {second}, level {level}.",
-    "rule": "Read the tree from top to bottom. You can hold two offices at most: if you win a third, you leave the lower one. An office held in the past still opens the next ones. Nobody applies for a lower step.",
+    "rule": "The tree reads from left to right: the lines say which role opens another. You can hold two offices at most: if you win a third, you leave the lower one. An office held in the past still opens the next ones. Nobody applies for a lower step.",
     "rows": {
       "0": "Outside the group",
-      "1": "In the group",
+      "1": "Membership",
       "4": "Board",
       "5": "Top",
-      "offices1": "Level 1",
-      "offices2": "Level 2",
-      "offices3": "Level 3"
+      "offices1": "Base",
+      "offices2": "Specialists",
+      "offices3": "Heads"
     },
     "area": {
       "voice": "Chants, drums, flags",
@@ -16468,7 +16468,8 @@
       "below": "Left behind",
       "locked": "You need: {what}",
       "ladder": "Comes by itself",
-      "lockedMany": "You need {count} things"
+      "lockedMany": "You need {count} things",
+      "near": "{met} of {total} needs"
     },
     "lack": {
       "requiresRole": "a role first",
@@ -16493,7 +16494,17 @@
     "leaves": "You already hold two offices: if you win this one you give up $t(role.{roleId}.name).",
     "opensTitle": "What opens next",
     "opensNothing": "It is the highest point of this branch.",
-    "treeLabel": "Role tree"
+    "treeLabel": "Role tree",
+    "legend": {
+      "label": "How to read it",
+      "held": "Your role",
+      "past": "Already done",
+      "below": "Behind you",
+      "open": "You can apply",
+      "applied": "Application sent",
+      "near": "Close: needs you meet",
+      "locked": "Closed"
+    }
   },
   "matchdayBar": {
     "home": "Match day: at home to {opponent}, {kickoff} kick-off.",

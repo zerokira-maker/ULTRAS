@@ -16442,15 +16442,15 @@
     },
     "where": "Sei {role}, livello {level}.",
     "whereTwo": "Sei {role} e {second}, livello {level}.",
-    "rule": "L'albero si legge dall'alto in basso. Puoi avere al massimo due incarichi: se ne vinci un terzo, lasci il più basso. Un incarico avuto in passato vale ancora per aprire i successivi. Non ci si candida per un gradino più basso.",
+    "rule": "L'albero si legge da sinistra a destra: le linee dicono quale ruolo ne apre un altro. Puoi avere al massimo due incarichi: se ne vinci un terzo, lasci il più basso. Un incarico avuto in passato vale ancora per aprire i successivi. Non ci si candida per un gradino più basso.",
     "rows": {
       "0": "Fuori dal gruppo",
-      "1": "Nel gruppo",
+      "1": "Tessera",
       "4": "Direttivo",
       "5": "Vertice",
-      "offices1": "Livello 1",
-      "offices2": "Livello 2",
-      "offices3": "Livello 3"
+      "offices1": "Base",
+      "offices2": "Specialisti",
+      "offices3": "Responsabili"
     },
     "area": {
       "voice": "Cori, tamburi, bandiere",
@@ -16468,7 +16468,8 @@
       "below": "Superato",
       "locked": "Ti manca: {what}",
       "ladder": "Arriva da solo",
-      "lockedMany": "Ti mancano {count} cose"
+      "lockedMany": "Ti mancano {count} cose",
+      "near": "{met} su {total} requisiti"
     },
     "lack": {
       "requiresRole": "un ruolo prima",
@@ -16493,7 +16494,17 @@
     "leaves": "Hai già due incarichi: se vinci questo lasci quello di $t(role.{roleId}.name).",
     "opensTitle": "Dopo si aprono",
     "opensNothing": "È il punto più alto di questo ramo.",
-    "treeLabel": "Albero dei ruoli"
+    "treeLabel": "Albero dei ruoli",
+    "legend": {
+      "label": "Come si legge",
+      "held": "Il tuo ruolo",
+      "past": "Già fatto",
+      "below": "Superato",
+      "open": "Puoi candidarti",
+      "applied": "Candidatura inviata",
+      "near": "Vicino: quanti requisiti hai",
+      "locked": "Chiuso"
+    }
   },
   "matchdayBar": {
     "home": "Oggi si gioca in casa contro {opponent, il}, ore {kickoff}.",

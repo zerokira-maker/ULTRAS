@@ -1,20 +1,330 @@
 /* The tree on the left, the picked role on the right: it stays in view while the tree scrolls. */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(17rem, 26%, 26rem);
+  grid-template-columns: minmax(0, 1fr) clamp(16rem, 25%, 26rem);
   gap: 0.75rem;
   align-items: start;
 }
 
-.tree {
-  gap: 0.5rem;
-  padding: 0.75rem;
+.panel.panel {
+  gap: 0;
+  padding: 0 0.25rem 0.75rem;
 }
 
-.tree h3 {
-  margin: 0;
+.heads,
+.tree {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* The names of the levels stay in sight. */
+.heads {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 0.5rem 0 0.375rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.panel h3 {
   color: var(--text-dim);
   font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.heads h3 {
+  align-self: end;
+  padding: 0 0.25rem;
+  text-align: center;
+}
+
+.tree {
+  position: relative;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line0 {
+  stroke: color-mix(in srgb, var(--border) 85%, var(--text-dim));
+  stroke-width: 1.5;
+}
+
+.line1 {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+}
+
+.line2 {
+  stroke: var(--path);
+  stroke-width: 3;
+}
+
+.drawn {
+  stroke-dasharray: 1;
+  animation: draw 700ms ease-out both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* The steps before the offices, and the board and the top after them, run beside all the branches. */
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.column[data-level] {
+  grid-row: 1 / span 6;
+  padding-top: 1.625rem;
+}
+
+.column[data-level='0'] {
+  grid-column: 1;
+}
+
+.column[data-level='1'] {
+  grid-column: 2;
+}
+
+.column[data-level='4'] {
+  grid-column: 6;
+}
+
+.column[data-level='5'] {
+  grid-column: 7;
+}
+
+.branch {
+  display: grid;
+  grid-column: 3 / span 3;
+  grid-template-columns: subgrid;
+  align-content: start;
+}
+
+.branch h3 {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-left: 0.375rem;
+  padding: 0.5rem 0.25rem 0.0625rem;
+  background: var(--bg-panel);
+  color: var(--text);
+}
+
+.node.node {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.125rem;
+  padding: 0.5rem 0 0.375rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.875rem;
+  line-height: 1.15;
+  text-align: center;
+  hyphens: auto;
+}
+
+/* The name covers the lines that pass behind it. */
+.node > strong {
+  max-width: calc(100% - 0.25rem);
+  padding: 0 0.0625rem;
+  background: var(--bg-panel);
+  overflow-wrap: break-word;
+  font-weight: 400;
+}
+
+.node > .picked {
+  border-radius: 2px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+.state {
+  position: relative;
+  max-width: 100%;
+  background: var(--bg-panel);
+  color: var(--text-dim);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.1875rem;
+  border: 2px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--bg-raised);
+  color: var(--text);
+}
+
+.node:hover .tile {
+  border-color: var(--text);
+}
+
+.mark {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.375rem;
+  display: grid;
+  place-items: center;
+  width: 1.1875rem;
+  height: 1.1875rem;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-raised);
+  color: var(--text-dim);
+}
+
+.mark svg {
+  stroke-width: 3;
+}
+
+.ring {
+  position: absolute;
+  inset: -0.5rem;
+  width: calc(100% + 1rem);
+  height: calc(100% + 1rem);
+  fill: none;
+  stroke-width: 3;
+}
+
+.ring rect {
+  stroke: var(--border);
+}
+
+.ring path {
+  stroke: var(--path);
+}
+
+.held.held {
+  border-color: var(--path);
+  background: var(--now);
+  color: var(--now-ink);
+  box-shadow:
+    0 0 0 3px var(--bg-panel),
+    0 0 0 5px var(--path);
+}
+
+.node[data-state='held'] > strong {
+  font-weight: 700;
+}
+
+.node[data-state='held'] .state {
+  color: var(--path);
+}
+
+.past {
+  border-color: var(--path);
+  background: var(--done);
+}
+
+.past .mark {
+  border-color: var(--path);
+  background: var(--path);
+  color: var(--path-ink);
+}
+
+.below,
+.locked,
+.ladder {
+  background: var(--bg-panel);
+  color: var(--text-dim);
+}
+
+.below {
+  border-style: dashed;
+}
+
+.node:is([data-state='below'], [data-state='locked'], [data-state='ladder']):not([data-near]) > strong:not(.picked) {
+  color: var(--text-dim);
+}
+
+.open {
+  border-color: var(--text);
+}
+
+.open .mark {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.node[data-state='open'] .state {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.applied {
+  border: 2px dotted var(--text);
+}
+
+.applied .mark {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.near {
+  border-color: transparent;
+}
+
+.lit .tile {
+  animation: light 900ms ease-out both;
+}
+
+@keyframes light {
+  0% {
+    transform: scale(0.8);
+    filter: brightness(0.5);
+  }
+
+  55% {
+    transform: scale(1.12);
+    filter: brightness(1.5);
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0.875rem 0.75rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.legend .tile {
+  margin: 0;
 }
 
 .detail {
@@ -28,94 +338,10 @@
   margin: 0;
 }
 
-.row,
-.level {
-  display: grid;
-  gap: 0.25rem 0.375rem;
-}
-
-.rowNodes {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 0.375rem;
-}
-
-.branches {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.375rem;
-  align-items: end;
-}
-
-.level {
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  align-items: start;
-}
-
-.level > h3 {
-  grid-column: 1 / -1;
-}
-
-.branches > h3 {
-  color: var(--text);
-}
-
-.cell {
+.title {
   display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  min-width: 0;
-}
-
-.node {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 0;
-  width: 100%;
-  padding: 0.25rem 0.375rem;
-  font-size: 0.875rem;
-  line-height: 1.2;
-  overflow-wrap: break-word;
-  hyphens: auto;
-}
-
-.state {
-  color: var(--text-dim);
-  font-size: 0.875rem;
-}
-
-.held {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-text);
-}
-
-.held .state {
-  color: inherit;
-}
-
-.open {
-  border-color: var(--accent);
-}
-
-.past,
-.below {
-  border-style: dashed;
-}
-
-/* Out of reach for now: still readable, and still a stop for the focus. */
-.locked,
-.ladder,
-.below {
-  background: transparent;
-}
-
-/* Leads to the picked role, or opens after it: the words say which. */
-.linked {
-  box-shadow: 0 0 0 2px var(--link);
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .srOnly {
