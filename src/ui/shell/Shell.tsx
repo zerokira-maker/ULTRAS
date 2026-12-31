@@ -46,6 +46,9 @@ import { Notice } from './Notice';
 import { useNotice, useShellData } from './useShell';
 import styles from './shell.module.css';
 import uiStyles from '../components/ui.module.css';
+import { ClubCrest } from '../art/ClubCrest';
+import { Icon } from '../art/icons';
+import { SCREEN_ICON } from '../art/iconMap';
 
 const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   home: HomeScreen,
@@ -140,7 +143,10 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
     <CashOwner.Provider value={cash}>
       <div className={styles.shell}>
         <FocusRegion focusKey="topbar" className={styles.topbar}>
-          <span className={styles.brand}>{t('app.title')}</span>
+          <span className={styles.brand}>
+            <ClubCrest id={snapshot.followedClub.id} size={32} />
+            {t('app.title')}
+          </span>
           <span className={styles.date} data-testid="game-date">
             {formatDate(snapshot.date, language)}
           </span>
@@ -169,6 +175,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
                 hint={{ topic: `screen.${s}`, name: t(`nav.${s}`), side: 'beside' }}
                 onPress={() => uiStore.getState().setScreen(s)}
               >
+                <Icon name={SCREEN_ICON[s]} />
                 {t(`nav.${s}`)}
                 {on && <span className={styles.badge} data-testid={`count-${s}`} data-count={counter.count} aria-hidden="true" />}
               </FocusButton>

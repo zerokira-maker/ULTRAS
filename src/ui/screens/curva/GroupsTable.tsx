@@ -12,6 +12,7 @@ import { uiStore } from '../../uiStore';
 import { TREND_ARROW, trendDelta } from './logic';
 import gstyles from '../group/group.module.css';
 import cstyles from './curva.module.css';
+import { GroupPatch } from '../../art/GroupPatch';
 
 export const openFocusKey = (groupId: string) => `curva-open-${groupId}`;
 
@@ -81,6 +82,7 @@ export function GroupsTable({
           {sorted.map((g) => (
             <tr key={g.id}>
               <td className={`${gstyles.left} ${cstyles.wrap}`}>
+                <GroupPatch id={g.id} name={g.name} inline />
                 {g.name} {g.hegemon && <span className={gstyles.badge}>{t('groupUi.hegemon')}</span>}{' '}
                 {g.own && <span className={gstyles.badge}>{t('curvaUi.yours')}</span>}
               </td>

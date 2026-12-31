@@ -78,3 +78,10 @@
   color: var(--text-dim);
   font-style: italic;
 }
+
+.withCrest {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}

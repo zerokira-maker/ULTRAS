@@ -9,6 +9,7 @@ import { relationBand } from './logic';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
 import gstyles from '../group/group.module.css';
+import { GroupPatch } from '../../art/GroupPatch';
 
 const COLUMNS: SortColumns<GroupStandingView, 'group' | 'value'> = {
   group: { value: (g) => g.name, dir: 'asc' },
@@ -36,7 +37,7 @@ export function GroupsTable({ groups }: { groups: GroupStandingView[] }) {
           <tbody>
             {sorted.map((g) => (
               <tr key={g.groupId}>
-                <td className={`${gstyles.left} ${cstyles.wrap}`}>{g.name}</td>
+                <td className={`${gstyles.left} ${cstyles.wrap}`}><GroupPatch id={g.groupId} name={g.name} inline />{g.name}</td>
                 <td>
                   <CellChange id={`club:${g.groupId}`} value={g.relation} better="neither">
                     <Tone value={g.relation} scale="relation" text={`${t(`clubUi.relation.band.${relationBand(g.relation)}`)} (${g.relation})`} />

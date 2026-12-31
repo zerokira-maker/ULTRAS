@@ -22,6 +22,7 @@ import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './career/career.module.css';
 import gstyles from './group/group.module.css';
+import { GroupPatch } from '../art/GroupPatch';
 
 const STAT_KEYS = ['respect', 'reputation', 'publicImage', 'cohesion', 'heat'] as const;
 /** Respect and attention of the group are not those of one person: they have their own box. */
@@ -419,7 +420,10 @@ export function GroupScreen() {
   const g = q.data;
   return (
     <section className={styles.screen} aria-labelledby="group-title">
-      <h1 id="group-title"><ScreenWord screen="group" label={g ? g.name : t('groupScreen.title')} /></h1>
+      <div className={styles.header}>
+        {g && <GroupPatch id={g.id} name={g.name} size={48} />}
+        <h1 id="group-title"><ScreenWord screen="group" label={g ? g.name : t('groupScreen.title')} /></h1>
+      </div>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null} retry={q.retry}>
         {g && !g.dissolved && !g.permissions.member && <JoinNotice group={g} />}
         {g && <Body g={g} />}

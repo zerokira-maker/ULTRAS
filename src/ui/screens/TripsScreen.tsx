@@ -16,6 +16,10 @@ import { PartAccess } from './matchplan/PartAccess';
 import { commitmentText, forecastText, useLanguage } from './shared';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
+import { ClubCrest } from '../art/ClubCrest';
+import { Icon } from '../art/icons';
+import { TRANSPORT_ICON } from '../art/iconMap';
+import { SkyIcon } from '../art/SkyIcon';
 
 const STEPS = [-10, -1, 1, 10] as const;
 
@@ -76,6 +80,7 @@ function OptionsTable({
                   disabled={!editable || o.block !== null}
                   onPress={() => onPick(o)}
                 >
+                  <Icon name={TRANSPORT_ICON[o.transport]} />
                   {t(`trip.transport.${o.transport}`)}
                 </FocusButton>
               </td>
@@ -129,10 +134,10 @@ function HistoryTable({ history }: { history: TripHistory[] }) {
             <FocusRow key={h.matchId}>
               <td className={gstyles.left}>{formatShortDate(h.date, language)}</td>
               <td className={gstyles.left}>
-                {h.opponentName}
+                <ClubCrest id={h.opponentId} /> {h.opponentName}
                 {h.status !== 'done' && <span className={gstyles.badge}>{t(tripKey('status', h.status, h.bannedBy))}</span>}
               </td>
-              <td className={gstyles.left}>{h.transport ? t(`trip.transport.${h.transport}`) : '—'}</td>
+              <td className={gstyles.left}>{h.transport ? <><Icon name={TRANSPORT_ICON[h.transport]} inline />{t(`trip.transport.${h.transport}`)}</> : '—'}</td>
               <td>{h.participants}</td>
               <td>{formatCurrency(h.paidByGroup, language)}</td>
               <td>{h.reputation}</td>
@@ -260,7 +265,7 @@ export function TripsScreen() {
             )}
             {match && (
               <div className={styles.panel} data-testid="trip-match">
-                <h2>{t('trips.matchTitle', { opponent: match.opponentName })}</h2>
+                <h2 className={gstyles.withCrest}><ClubCrest id={match.opponentId} size={32} />{t('trips.matchTitle', { opponent: match.opponentName })}</h2>
                 <p className={styles.dim}>
                   {t('trips.matchFacts', {
                     date: formatShortDate(match.date, language),
@@ -272,7 +277,7 @@ export function TripsScreen() {
                 </p>
                 <p>
                   <strong data-testid="trip-status">{t(tripKey('status', match.status, match.prescriptions.bannedBy))}</strong> ·{' '}
-                  <span data-testid="trip-weather">{forecastText(t, match.weather)}</span>
+                  <span data-testid="trip-weather"><SkyIcon weather={match.weather} />{forecastText(t, match.weather)}</span>
                 </p>
                 <OwnTrip match={match} money={view.personalMoney} onAnswered={() => setVersion((v) => v + 1)} />
                 {match.lockedReason && match.lockedReason !== 'role' && (

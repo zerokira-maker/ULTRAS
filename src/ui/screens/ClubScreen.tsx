@@ -18,6 +18,7 @@ import { ClubLink, FormChips, OutcomeChip, QueryView, roundText, scoreText } fro
 import { nextSort, outcomeFor, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
+import { ClubCrest } from '../art/ClubCrest';
 
 /** Only some sides of a character change how things go: the box of the others says so. */
 function Person({ role, npc, extra, telling = {} }: { role: string; npc: NpcView; extra: [string, number][]; telling?: Partial<Record<string, Topic>> }) {
@@ -87,6 +88,7 @@ export function ClubScreen() {
           <>
             <div className={fstyles.band} style={clubColorVars(d.club.colors) as CSSProperties}>
               <div className={styles.header}>
+                <ClubCrest id={d.club.id} size={64} />
                 <h1 id="club-title"><ScreenWord screen="club" label={d.club.name} /></h1>
                 <span className={styles.dim}>
                   {d.club.city} ({d.club.region}) · {d.club.leagueName}

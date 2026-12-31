@@ -13,6 +13,8 @@ import { VerdictPanel } from './career/Verdict';
 import { messageToRead } from './inbox/logic';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
+import { Icon } from '../art/icons';
+import { MESSAGE_ICON } from '../art/iconMap';
 
 const VERDICT = /^inbox\.career\.(applicationRejected|roleGranted)\./;
 const CLASH_RESULT = 'inbox.clash.result.';
@@ -80,10 +82,13 @@ export function InboxScreen() {
                   aria-current={m.id === selectedId ? 'true' : undefined}
                   onPress={() => setSelectedId(m.id)}
                 >
+                  <Icon name={MESSAGE_ICON[m.kind]} />
+                  <span className={styles.msgText}>
                   <span className={m.read ? undefined : styles.unread}>{t(m.titleKey, m.params)}</span>
                   <span className={styles.dim}>
                     {formatShortDate(m.date, language)} · {m.read ? t('inbox.readLabel') : t('inbox.unreadLabel')}
                     {m.important ? ` · ${t('inbox.important')}` : ''}
+                  </span>
                   </span>
                 </FocusButton>
               </li>
@@ -100,6 +105,7 @@ export function InboxScreen() {
                   messageId={selected.id}
                 />
                 <p className={styles.dim}>
+                  <Icon name={MESSAGE_ICON[selected.kind]} inline />
                   {formatDate(selected.date, language)} · {t(`inbox.kind.${selected.kind}`)}
                 </p>
                 <NamedText

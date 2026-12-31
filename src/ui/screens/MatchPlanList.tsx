@@ -12,6 +12,8 @@ import { startPlay, startSimulate } from './match/actions';
 import { commitmentText, forecastText, useLanguage, whenText } from './shared';
 import styles from './screens.module.css';
 import hstyles from './home/home.module.css';
+import { ClubCrest } from '../art/ClubCrest';
+import { SkyIcon } from '../art/SkyIcon';
 
 /** Upcoming followed-club matches with the attend / skip plan (planMatch). `featured`: the first one as a card. */
 export function MatchPlanList({ limit, featured = false }: { limit: number; featured?: boolean }) {
@@ -71,11 +73,7 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
           featured && i === 0 ? (
             <li key={m.matchId} className={hstyles.next} data-testid="next-match">
               <div className={hstyles.teams}>
-                <span
-                  className={hstyles.colours}
-                  style={{ background: `linear-gradient(${m.opponentColors[0]} 50%, ${m.opponentColors[1]} 50%)` }}
-                  aria-hidden="true"
-                />
+                <ClubCrest id={m.opponentId} size={44} />
                 {m.opponentName}
                 <span className={hstyles.where}>{t(m.home ? 'homeExt.home' : 'homeExt.away')}</span>
               </div>
@@ -93,12 +91,14 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
                   <dd>{commitmentText(t, m.commitment, gender)}</dd>
                 </div>
               </dl>
-              <p className={styles.dim}>{forecastText(t, m.weather)}</p>
+              <p className={styles.dim}><SkyIcon weather={m.weather} />{forecastText(t, m.weather)}</p>
               {buttons(m)}
             </li>
           ) : (
             <li key={m.matchId} className={styles.row}>
-              <span>
+              <span className={hstyles.withCrest}>
+                <ClubCrest id={m.opponentId} size={32} />
+                <span>
                 <strong>{m.home ? t('homeExt.vsHome', { opponent: m.opponentName }) : t('homeExt.vsAway', { opponent: m.opponentName })}</strong>
                 <br />
                 <span className={styles.dim}>
@@ -106,9 +106,11 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
                   {m.weather && (
                     <>
                       <br />
+                      <SkyIcon weather={m.weather} />
                       {forecastText(t, m.weather)}
                     </>
                   )}
+                </span>
                 </span>
               </span>
               {buttons(m)}

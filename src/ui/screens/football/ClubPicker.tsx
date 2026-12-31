@@ -6,7 +6,7 @@ import { FocusButton } from '../../components/FocusButton';
 import { Loading } from '../../components/States';
 import { FocusInput } from '../../components/FocusInput';
 import { OptionGroup } from '../../components/OptionGroup';
-import { Swatch } from './common';
+import { ClubCrest } from '../../art/ClubCrest';
 import { filterClubs, groupByLeague, tiersOf } from './logic';
 import styles from './football.module.css';
 import screenStyles from '../screens.module.css';
@@ -99,7 +99,7 @@ export function ClubPicker({
                 selected={c.id === selectedId}
                 onPress={() => onSelect(c)}
               >
-                <Swatch club={c} />
+                <ClubCrest id={c.id} size={32} />
                 {c.name}
                 <span className={styles.pickMeta}>
                   {c.city}

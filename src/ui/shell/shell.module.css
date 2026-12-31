@@ -18,7 +18,11 @@
   background: var(--bg-panel);
 }
 
+/* The crest of the club and the name of the game. */
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--accent);

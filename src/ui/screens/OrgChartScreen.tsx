@@ -10,12 +10,15 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
+import { Icon } from '../art/icons';
+import { roleIcon } from '../art/iconMap';
 
 function RoleRow({ r, groupId }: { r: OrgRoleView; groupId: string }) {
   const { t } = useTranslation();
   return (
     <li className={styles.row} data-testid="org-role">
       <span>
+        <Icon name={roleIcon(r.roleId)} size={24} inline />
         <strong>
           <RoleWord roleId={r.roleId} />
         </strong>

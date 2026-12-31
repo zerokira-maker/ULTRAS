@@ -50,6 +50,11 @@
   background: linear-gradient(90deg, var(--club-1) 50%, var(--club-2) 50%);
 }
 
+/* Next to a crest or a patch the stripe says nothing more. */
+.screen svg + h1::before {
+  display: none;
+}
+
 /* The title of a panel stands apart from what it holds. */
 .panel > h2:first-child {
   padding-bottom: 0.5rem;
@@ -122,10 +127,14 @@
 }
 
 .msgButton {
-  flex-direction: column;
   align-items: flex-start;
-  gap: 0;
   width: 100%;
+}
+
+.msgText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .unread {

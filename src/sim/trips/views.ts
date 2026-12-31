@@ -90,6 +90,7 @@ export interface TripMatchView {
 export interface TripHistoryView {
   matchId: string;
   date: string;
+  opponentId: string;
   opponentName: string;
   transport: Transport | null;
   participants: number;
@@ -195,6 +196,7 @@ export function getTripsView(world: World, data: GameData): TripsView {
   const history: TripHistoryView[] = [...world.trips.history].reverse().map((r) => ({
     matchId: r.matchId,
     date: r.date,
+    opponentId: r.destinationClubId,
     opponentName: clubDef(data, r.destinationClubId).name,
     // Of a banned trip the record keeps the plan, but nobody left.
     transport: r.status === 'banned' ? null : r.transport,

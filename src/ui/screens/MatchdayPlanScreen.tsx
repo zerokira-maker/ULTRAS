@@ -21,6 +21,7 @@ import { PartAccess } from './matchplan/PartAccess';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
 import styles from './screens.module.css';
 import pstyles from './matchplan/matchplan.module.css';
+import { SkyIcon } from '../art/SkyIcon';
 
 type Patch = Record<string, unknown>;
 
@@ -130,7 +131,7 @@ export function MatchdayPlanScreen() {
           <div className={styles.panel}>
             <h2><FactWord topic="word.plan.preview" label={t('matchday.previewTitle')} /></h2>
             <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>
-            <p data-testid="plan-weather">{forecastText(t, view.match.weather)}</p>
+            <p data-testid="plan-weather"><SkyIcon weather={view.match.weather} />{forecastText(t, view.match.weather)}</p>
             {impactText(t, view.match.impact) && (
               <p className={styles.dim} data-testid="plan-weather-effects">
                 {impactText(t, view.match.impact)}

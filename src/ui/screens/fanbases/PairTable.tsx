@@ -13,6 +13,7 @@ import { useLanguage } from '../shared';
 import { lastEpisode, type FanbasesScope } from './logic';
 import gstyles from '../group/group.module.css';
 import fstyles from './fanbases.module.css';
+import { ClubCrest } from '../../art/ClubCrest';
 
 export const rowFocusKey = (key: string) => `fanbase-${key}`;
 
@@ -82,6 +83,8 @@ export function PairTable({
                     aria-label={t('fanbasesUi.open', { name })}
                     onPress={() => onSelect(p.key)}
                   >
+                    {!own && <ClubCrest id={p.a.club.id} />}
+                    <ClubCrest id={p.b.club.id} />
                     <NameText>{name}</NameText>
                   </FocusButton>
                 </td>

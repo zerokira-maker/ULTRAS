@@ -8,20 +8,11 @@ import { NameText } from '../../components/NameLink';
 import { OptionGroup, type Option } from '../../components/OptionGroup';
 import { Failure, Loading } from '../../components/States';
 import { uiStore } from '../../uiStore';
+import { ClubCrest } from '../../art/ClubCrest';
 import styles from './football.module.css';
 
 export function roundText(t: TFunction, label: RoundLabel): string {
   return t(label.key, label.params);
-}
-
-export function Swatch({ club }: { club: ClubRef }) {
-  return (
-    <span
-      className={styles.swatch}
-      style={{ background: club.colors[0], borderColor: club.colors[1] }}
-      aria-hidden="true"
-    />
-  );
 }
 
 /** Club name as a button that opens the club screen. */
@@ -34,7 +25,7 @@ export function ClubLink({ club, className }: { club: ClubRef; className?: strin
       aria-label={t('club.open', { club: club.name })}
       onPress={() => uiStore.getState().openClub(club.id)}
     >
-      <Swatch club={club} />
+      <ClubCrest id={club.id} />
       <NameText>{club.name}</NameText>
     </FocusButton>
   );
@@ -46,7 +37,7 @@ export function ClubNames({ clubs, ownId }: { clubs: readonly ClubRef[]; ownId: 
     <ul className={styles.clubs}>
       {clubs.map((c) => (
         <li key={c.id} className={c.id === ownId ? styles.ours : undefined}>
-          <Swatch club={c} />
+          <ClubCrest id={c.id} />
           {c.name}
         </li>
       ))}

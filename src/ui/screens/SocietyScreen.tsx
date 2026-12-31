@@ -8,7 +8,7 @@ import { uiStore } from '../uiStore';
 import type { ClubAffairsView } from '@/sim/club/views';
 import { whoCan } from '../guide/rules';
 import { GROUP_CAN_KEY, GroupCan, type GroupPower } from './group/GroupCan';
-import { QueryView, Swatch } from './football/common';
+import { QueryView } from './football/common';
 import { Campaign } from './society/Campaign';
 import { CLOSURE_FOCUS_KEY, Closure } from './society/Closure';
 import { GroupsTable } from './society/GroupsTable';
@@ -20,6 +20,7 @@ import { splitStandings } from './society/logic';
 import styles from './screens.module.css';
 import cstyles from './curva/curva.module.css';
 import sstyles from './society/society.module.css';
+import { ClubCrest } from '../art/ClubCrest';
 
 /** The followed club as the curva deals with it (sez. 15): people, requests, campaign, closed sector, sanctions. */
 export function SocietyScreen() {
@@ -48,7 +49,7 @@ export function SocietyScreen() {
   return (
     <section className={styles.screen} aria-labelledby="society-title">
       <div className={styles.header}>
-        {view && <Swatch club={view.club} />}
+        {view && <ClubCrest id={view.club.id} size={44} />}
         <h1 id="society-title"><ScreenWord screen="society" label={t('clubUi.title')} /></h1>
         {view && <span className={styles.dim}>{view.club.name}</span>}
         <FocusButton focusKey="society-club" onPress={() => uiStore.getState().setScreen('club')}>

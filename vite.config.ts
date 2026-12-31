@@ -23,7 +23,7 @@ const SLOW_TESTS = [
   'trips',
 ].map((name) => `tests/${name}.test.ts`);
 
-// Minimal PWA setup. Icons, offline strategy and install polish are phase M9b.
+// Minimal PWA setup. Icons are drawn from public/icon.svg; offline strategy and install polish are phase M9b.
 export default defineConfig({
   plugins: [
     react(),
@@ -37,10 +37,15 @@ export default defineConfig({
         orientation: 'landscape',
         background_color: '#111318',
         theme_color: '#111318',
-        icons: [],
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
+        ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,json}'],
+        globPatterns: ['**/*.{js,css,html,json,svg,png,ico}'],
         // The main file holds every text in two languages: over the default of 2 MiB the build would fail.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },

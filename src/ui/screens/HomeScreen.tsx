@@ -13,6 +13,7 @@ import { FactWord, ScreenWord } from '../guide/Words';
 import { stopReasonLabel, useLanguage, weatherText } from './shared';
 import styles from './screens.module.css';
 import hstyles from './home/home.module.css';
+import { SkyIcon } from '../art/SkyIcon';
 
 /** What waits for him, the next match, then what happened: the most pressing things at the top (sez. 26.1). */
 export function HomeScreen() {
@@ -35,6 +36,7 @@ export function HomeScreen() {
         <span className={styles.dim}>
           {t('home.season', { season: formatSeason(snapshot.season) })} ·{' '}
           <span data-testid="todays-weather">
+            <SkyIcon weather={snapshot.weather} />
             {t('weatherUi.today', { city: snapshot.weather.city, weather: weatherText(t, snapshot.weather) })}
           </span>
         </span>
