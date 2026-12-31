@@ -8,6 +8,10 @@ import { SURFACE, contrast, hash, mix, pick, share } from './color';
 
 const SKINS = ['#f0cdb0', '#f0cdb0', '#e8bf9f', '#e8bf9f', '#e8bf9f', '#deb08c', '#deb08c', '#deb08c', '#d09c76', '#d09c76', '#b98560', '#80543b'] as const;
 const HAIRS = ['#1d1a1a', '#2b211d', '#2b211d', '#3c2a20', '#3c2a20', '#54392a', '#6e4c33', '#a57a4a', '#8a4527'] as const;
+/** West African footballers: their own range of skins, dark hair and eyes. Every other country shares the general one. */
+const DEEP = new Set(['NG', 'SN', 'CI', 'GH', 'CM', 'ML']);
+const DEEP_SKINS = ['#9a6643', '#80543b', '#80543b', '#6b4430', '#6b4430', '#573727'] as const;
+const DEEP_CUTS = ['buzz', 'buzz', 'crop', 'crop', 'curly'] as const;
 const EYES = ['#3a2a20', '#3a2a20', '#4c3826', '#4a5a48', '#4b6478'] as const;
 const CLOTHES = ['#2c313d', '#39404e', '#23272f', '#474b3d', '#2c3a52', '#4b3b3b', '#5a606c'] as const;
 
@@ -26,8 +30,10 @@ export interface FaceProps {
   gender: 'm' | 'f';
   colors: readonly [string, string];
   size: number;
-  /** What he wears: the people of the curva, the president, the coach. */
-  wear?: 'fan' | 'suit' | 'track' | undefined;
+  /** What he wears: the people of the curva, the president, the coach, a footballer. */
+  wear?: 'fan' | 'suit' | 'track' | 'kit' | undefined;
+  /** Country code, where the game knows it. */
+  nationality?: string | undefined;
   label?: string;
 }
 
@@ -69,16 +75,19 @@ function curls(l: number, r: number, full: boolean) {
   });
 }
 
-export const Face = memo(function Face({ id, age, gender, colors, size, wear = 'fan', label }: FaceProps) {
+export const Face = memo(function Face({ id, age, gender, colors, size, wear = 'fan', nationality, label }: FaceProps) {
   const clip = useId();
   const small = size < 48;
+  // Small, a footballer is framed lower: the shirt has to show.
+  const [bx, by, bs] = wear === 'kit' ? [11, 13, 74] : [15, 9, 66];
   const [c1, c2] = colors;
   const man = gender === 'm';
 
   // Traits: fixed for life.
-  const skin = pick(id, 'skin', SKINS);
-  const natural = pick(id, 'hair', HAIRS);
-  const cut: Cut = pick(id, 'cut', CUTS[man && wear !== 'fan' ? 'office' : gender]);
+  const deepSkin = nationality !== undefined && DEEP.has(nationality);
+  const skin = pick(id, 'skin', deepSkin ? DEEP_SKINS : SKINS);
+  const natural = deepSkin ? HAIRS[0] : pick(id, 'hair', HAIRS);
+  const cut: Cut = deepSkin && man ? pick(id, 'cut', DEEP_CUTS) : pick(id, 'cut', CUTS[man && (wear === 'suit' || wear === 'track') ? 'office' : gender]);
   const w = (man ? 16.5 : 15.5) + share(id, 'wide') * 2.2;
   const jaw = (man ? 10.5 : 8) + share(id, 'jaw') * 3.5;
   const chin = (man ? 63.5 : 62) + share(id, 'chin') * 3;
@@ -88,7 +97,7 @@ export const Face = memo(function Face({ id, age, gender, colors, size, wear = '
   const greysAt = 38 + share(id, 'grey') * 16;
   const balding = man && share(id, 'bald') < 0.42 ? 0.6 + share(id, 'baldness') * 0.5 : 0.15;
   const beardStyle = man ? pick(id, 'beard', ['none', 'none', 'stubble', 'stubble', 'full', 'full', 'moustache', 'goatee'] as const) : 'none';
-  const glasses = share(id, 'glasses') < (age > 50 ? 0.42 : 0.2);
+  const glasses = wear !== 'kit' && share(id, 'glasses') < (age > 50 ? 0.42 : 0.2);
 
   // Age.
   const grey = clamp((age - greysAt) / 20);
@@ -111,12 +120,12 @@ export const Face = memo(function Face({ id, age, gender, colors, size, wear = '
   const scarf = wear === 'fan' && hash(`scarf:${id}`) % 5 < 3;
   const beanie = wear === 'fan' && !small && man && hash(`beanie:${id}`) % 9 === 0;
   const clubCloth = contrast(c1, SURFACE) < 1.25 ? mix(c1, '#ffffff', 0.16) : c1;
-  const cloth = wear === 'track' || (outfit === 'hood' && share(id, 'clubhood') < 0.4) ? clubCloth : wear === 'suit' ? pick(id, 'suit', ['#252a35', '#2b3448', '#3b3e46'] as const) : pick(id, 'cloth', CLOTHES);
+  const cloth = wear === 'track' || wear === 'kit' || (outfit === 'hood' && share(id, 'clubhood') < 0.4) ? clubCloth : wear === 'suit' ? pick(id, 'suit', ['#252a35', '#2b3448', '#3b3e46'] as const) : pick(id, 'cloth', CLOTHES);
   const seam = mix(cloth, contrast(cloth, '#ffffff') < 3 ? '#000000' : '#ffffff', 0.25);
 
   return (
-    <svg width={size} height={size} viewBox={small ? '15 9 66 66' : '0 0 96 96'} style={{ flex: 'none' }} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
-      <clipPath id={clip}>{small ? <rect x="15" y="9" width="66" height="66" rx="10" /> : <rect width="96" height="96" rx="10" />}</clipPath>
+    <svg width={size} height={size} viewBox={small ? `${bx} ${by} ${bs} ${bs}` : '0 0 96 96'} style={{ flex: 'none' }} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+      <clipPath id={clip}>{small ? <rect x={bx} y={by} width={bs} height={bs} rx="10" /> : <rect width="96" height="96" rx="10" />}</clipPath>
       <g clipPath={`url(#${clip})`}>
         <path d="M0 0h96v96H0Z" fill={mix(mix(SURFACE, c1, 0.4), '#8c96aa', 0.18)} />
         <path d="M48 0h48v96H48Z" fill="#000" opacity=".12" />
@@ -137,6 +146,12 @@ export const Face = memo(function Face({ id, age, gender, colors, size, wear = '
         {outfit === 'hood' && <path d="M32 73.500C36 84 60 84 64 73.500M42 82v9M54 82v9" fill="none" stroke={seam} strokeWidth="2" strokeLinecap="round" />}
         {outfit === 'jacket' && <path d="M35 73l5 9 8 1 8-1 5-9M48 83v14" fill="none" stroke={seam} strokeWidth="2" strokeLinejoin="round" />}
         {outfit === 'track' && <><path d="M35 73l4 9 9 3 9-3 4-9M48 85v12" fill="none" stroke={c2} strokeWidth="2.5" strokeLinejoin="round" /><path d="M19 79l-6 19M77 79l6 19" stroke={c2} strokeWidth="2.5" /></>}
+        {outfit === 'kit' && (
+          <>
+            <path d="M34 73C38 84 58 84 62 73" fill="none" stroke={contrast(clubCloth, c2) < 1.3 ? seam : c2} strokeWidth="4" />
+            <path d="M19 78 11 98M77 78l8 20" stroke={contrast(clubCloth, c2) < 1.3 ? seam : c2} strokeWidth="4" />
+          </>
+        )}
         {outfit === 'suit' && (
           <>
             <path d="M37 73.5 48 98 59 73.5 56 72 48 79 40 72Z" fill="#e8eaee" />
@@ -172,7 +187,7 @@ export const Face = memo(function Face({ id, age, gender, colors, size, wear = '
           return (
             <g key={side}>
               {!small && <path d={`M${x - 3.6} 44.200Q${x} 40.8 ${x + 3.6} 44.200Q${x} 46.6 ${x - 3.6} 44.200Z`} fill="#f3efe9" />}
-              <circle cx={x} cy="43.8" r={small ? 2.1 : 1.7} fill={small ? '#2a1f1a' : pick(id, 'eye', EYES)} />
+              <circle cx={x} cy="43.8" r={small ? 2.1 : 1.7} fill={small ? '#2a1f1a' : deepSkin ? EYES[0] : pick(id, 'eye', EYES)} />
               {!small && <path d={`M${x - 3.8} 44Q${x} 40.6 ${x + 3.8} 44`} fill="none" stroke={man ? deep : '#2a1f1a'} strokeWidth={man ? 1.1 : 1.5} strokeLinecap="round" />}
               <path d={`M${x - side * 3.6} ${39.6 - brow * 0.6}Q${x + side * 1} ${37.6 - brow} ${x + side * 4.6} ${39.8}`} fill="none" stroke={mix(hair, '#000000', 0.2)} strokeWidth={(man ? 1.9 : 1.3) + brow * 0.7} strokeLinecap="round" />
             </g>

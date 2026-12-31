@@ -10,6 +10,7 @@ export interface FacePerson {
   age: number;
   /** The presidents and the coaches of the game are all men. */
   gender?: Gender;
+  nationality?: string;
 }
 
 /** The protagonist has the same id in every game: his face comes from the name, so that it can be seen while he is made. */
@@ -20,5 +21,5 @@ export function PersonFace({ person, size, wear, clubId }: { person: FacePerson;
   const followed = useGameStore((s) => s.snapshot?.followedClub.id ?? '');
   const me = useGameStore((s) => s.snapshot?.protagonist.id ?? null);
   const id = person.id === null ? `npc:${person.name}` : person.id === me ? ownFaceId(person.name) : person.id;
-  return <Face id={id} age={person.age} gender={person.gender ?? 'm'} colors={clubColors(clubId ?? followed)} size={size} wear={wear} />;
+  return <Face id={id} age={person.age} gender={person.gender ?? 'm'} colors={clubColors(clubId ?? followed)} size={size} wear={wear} nationality={person.nationality} />;
 }

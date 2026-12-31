@@ -503,3 +503,11 @@
   color: var(--text);
   font-size: 1.25rem;
 }
+
+/* A footballer: the face, then the name. */
+.withFace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  vertical-align: middle;
+}

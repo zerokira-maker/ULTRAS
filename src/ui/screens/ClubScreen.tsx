@@ -28,7 +28,7 @@ function Person({ role, npc, wear, clubId, extra, telling = {} }: { role: string
     <div className={styles.panel}>
       <h2>{role}</h2>
       <p className={fstyles.npc}>
-        <PersonFace person={{ id: null, name: `${npc.firstName} ${npc.lastName}`, age: npc.age }} size={64} wear={wear} clubId={clubId} />
+        <PersonFace person={{ id: null, name: `${npc.firstName} ${npc.lastName}`, age: npc.age, nationality: npc.nationality }} size={64} wear={wear} clubId={clubId} />
         <strong>
           {npc.firstName} {npc.lastName}
         </strong>{' '}
@@ -200,7 +200,17 @@ export function ClubScreen() {
                       <FocusRow key={f.id}>
                         <td>{t(`football.position.${f.position}`)}</td>
                         <td className={fstyles.left}>
-                          {f.firstName} {f.lastName} <span className={styles.dim}>({f.nationality})</span>
+                          <span className={fstyles.withFace}>
+                            <PersonFace
+                              person={{ id: f.id, name: `${f.firstName} ${f.lastName}`, age: f.age, nationality: f.nationality }}
+                              size={32}
+                              wear="kit"
+                              clubId={d.club.id}
+                            />
+                            <span>
+                              {f.firstName} {f.lastName} <span className={styles.dim}>({f.nationality})</span>
+                            </span>
+                          </span>
                         </td>
                         <td>{f.age}</td>
                         <td>
