@@ -956,7 +956,19 @@ Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9
 
 **Blocco 7:** typecheck, lint, test di i18n, testi e giorni; `m10-direttivo-da-anni` aperto in Inbox e Media. **Non riletti** nel gioco uno per uno, né in inglese.
 
-**Prima di pubblicare:** test completi (veloci e lenti), Playwright e la prova dei salvataggi. **Non fatti.** Da guardare: controller sul pannello della curva; con ruoli alti il pannello scorre a 1280×720.
+**Verifica finale (2026-12-31, commit `6ca085d`…`fcb6f8c`, non pubblicati).** Primo giro completo:
+- **Test veloci:** 1706 su 1710. Tre errori veri; il quarto era il test di velocità, che da solo passa.
+- **Test lenti:** 202 su 203. **Playwright:** 93 su 103.
+- **Salvataggi:** le 9 partite `m10-*` e `d4-*` si aprono, vanno avanti 60 giorni (100 per `m10-storia-a-meta`, che parte a giugno), si salvano e si ricaricano uguali. `partita-david` non c'era.
+- **Browser** (`m10-inizio-carriera`, `m10-direttivo-da-anni`): 25 schermate, una partita, salva e ricarica; giro in inglese e giro con la sola tastiera. Nessun errore in console, tranne `favicon.ico` che manca (404).
+
+Corretti nel gioco: sette articoli davanti ai club nella cronaca; un accenno al vento in `matchday-posters`; a 1280×720 metà dei comandi della curva era fuori dallo schermo (regole per schermi bassi in `match.module.css`); la parola «fiducia» copriva il nome di chi assegna il compito. Le altre prove sono state adattate ai testi e alle schermate nuove. `prove.local` è fuori da lint. `src/sim` non è stato toccato.
+
+Dopo le correzioni, le prove fallite sono passate rilanciate a gruppi. L'ultimo ritocco (`fcb6f8c`, solo CSS) è stato guardato nel browser. **Il giro completo dopo le correzioni è stato interrotto all'inizio: riprendere da qui** con typecheck, lint, `test:fast`, `test:slow` e `test:e2e`; se tutto è verde, aggiornare questa sezione e la 1, poi pubblicare (l'ultimo commit senza `[skip ci]`).
+
+Prova nel browser: `SAVES=<cartella con le copie> npx playwright test -c prove.local/finale/config.ts finale` con l'anteprima accesa sulla 4173. Salvataggi: `SAVES=<cartella> npx vitest run --config prove.local/strumenti/vitest.config.ts verifica-finale`.
+
+Da guardare ancora: controller sul pannello della curva.
 
 **Strumento:** `ACT="Canta a,Battimani" node prove.local/strumenti/foto-partita.cjs <salvataggio> <minuto> "" <nome>`, da lanciare da solo. `SAVE=<salvataggio> npx vitest run --config prove.local/strumenti/vitest.config.ts fazioni` (o `verdetto`): 500 giorni di una partita vecchia, con le richieste delle fazioni (o fino a una candidatura votata). Partite pronte in `prove.local/`: `d4-richiesta-fazione`, `d4-candidatura-votata`.
 
