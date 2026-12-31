@@ -998,7 +998,7 @@ Da guardare ancora: controller sul pannello della curva.
 
 **Manca:** foto con testo ingrandito e prova con un controller vero; presidenti, allenatori e SLO hanno solo volti maschili, perché il gioco non ne conosce il genere; file principale 3,15 MB (limite 4 MiB).
 
-### 0.21 Telecamera della partita e vista tiro (David, 2026-12-31; non pubblicata)
+### 0.21 Telecamera della partita e vista tiro (David, 2026-12-31; pubblicata lo stesso giorno, codice `711e164`)
 
 **Cosa c'è**
 - **Telecamera 2D** (`src/render/camera.ts`): possesso largo e fermo finché la palla resta al centro del quadro; attacco, passaggio e tiro inquadrano insieme palla, portatore e porta; dopo gol, parata o palo resta un attimo su chi l'ha fatto. Tagli netti solo a inizio tempo e all'uscita dalla vista tiro (`snap`).
@@ -1026,7 +1026,7 @@ David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md):
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `fcb6f8c`, 2026-12-31; prima `9d3afcd`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `711e164`, 2026-12-31; prima `e7797f8`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
 
 ---
 
