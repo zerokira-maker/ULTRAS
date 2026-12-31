@@ -13,6 +13,8 @@ import { FactWord } from '../../guide/Words';
 import { useBackHandler } from '../../input/back';
 import styles from '../screens.module.css';
 import mstyles from './match.module.css';
+import { Icon } from '../../art/icons';
+import { ACTION_ICON, DEED_ICON } from '../../art/iconMap';
 
 type Menu = 'chants' | 'banner';
 const TOGGLE_KEY: Record<Menu, string> = { chants: 'curva-chants', banner: 'curva-banner' };
@@ -117,11 +119,14 @@ export function CurvaPanel({
                   {...explained({ topic: `word.match.${d.deed}`, name: t(`matchday.panel.deed.${d.deed}`) })}
                   onPress={() => void doIt(d.deed)}
                 >
+                  <Icon name={DEED_ICON[d.deed]} size={18} />
+                  <span>
                   {[
                     t(`matchday.panel.deed.${d.deed}`),
                     ...(d.cooldown > 0 ? [t('matchday.panel.cooldown', { minutes: d.cooldown })] : []),
                     ...(d.left !== null ? [t('matchday.panel.times', { count: d.left })] : []),
                   ].join(' · ')}
+                  </span>
                 </FocusButton>
               ))}
             </div>
@@ -137,8 +142,11 @@ export function CurvaPanel({
                     {...explained({ topic: 'word.match.chant', name: t('matchday.panel.action.chant') })}
                     onPress={() => void act({ action: 'chant' })}
                   >
-                    {label(a)}
-                    {nextChant ? ` · ${t(`chant.${nextChant.id}.name`)}` : ''}
+                    <Icon name={ACTION_ICON.chant} size={18} />
+                    <span>
+                      {label(a)}
+                      {nextChant ? ` · ${t(`chant.${nextChant.id}.name`)}` : ''}
+                    </span>
                   </FocusButton>
                   <FocusButton
                     focusKey={TOGGLE_KEY.chants}
@@ -166,6 +174,7 @@ export function CurvaPanel({
                 {...explained({ topic: `word.match.${a.action}`, name: t(`matchday.panel.action.${a.action}`) })}
                 onPress={() => (banner ? setMenu('banner') : void act({ action: a.action }))}
               >
+                <Icon name={ACTION_ICON[a.action]} size={18} />
                 <span>
                   {label(a)}
                   {risk ? ` · ${risk}` : ''}

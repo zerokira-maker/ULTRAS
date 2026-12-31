@@ -6,6 +6,7 @@ import type { Sky } from '@/sim/weather/weather';
 import type { TodoKind } from '../screens/home/todo';
 import type { Screen } from '../uiStore';
 import type { IconName } from './icons';
+import type { Deed } from '@/data/schemas/powersBalance';
 
 export const SCREEN_ICON: Record<Screen, IconName> = {
   home: 'home', inbox: 'inbox', profile: 'person', career: 'tree', group: 'group', members: 'roster', orgchart: 'chart', curva: 'stand', fanbases: 'fanbases',
@@ -27,6 +28,25 @@ export const roleIcon = (roleId: string): IconName => ROLE_ICON[roleId] ?? 'pers
 export const ACTION_ICON: Record<PanelAction, IconName> = {
   chant: 'chant', choreography: 'choreo', flags: 'flags', clap: 'clap', silence: 'silence', protest: 'protest', answer: 'answer', pyro: 'smoke', banner: 'banner',
 };
+
+/** What he does himself in the stand. */
+export const DEED_ICON: Record<Deed, IconName> = {
+  sing: 'chant', lead: 'megaphone', wave: 'flag', drum: 'drum', hold: 'banner', handOut: 'box', film: 'camera', post: 'phone',
+  round: 'group', collect: 'coins', calm: 'silence', stewards: 'guard',
+};
+
+export const CHANT_ICON: Record<string, IconName> = { support: 'chant', against: 'answer', protest: 'protest', memory: 'heart', historic: 'medal' };
+
+const CURVA_ICON: Record<string, IconName> = { ownChant: 'chant', rivalChant: 'answer', whistles: 'whistle', silence: 'silence', steward: 'guard' };
+
+/** The mark of a line of the chronicle: what happened, or that it comes from the stands. */
+export function lineIcon(tag: string | null, family: string): IconName | null {
+  if (tag) return tag === 'goal' ? 'goal' : tag === 'sub' ? 'swap' : tag === 'injury' ? 'injury' : tag === 'penalty' ? 'whistle' : 'booking';
+  const [area = '', what = ''] = family.split('.');
+  if (area === 'crowd') return 'stand';
+  if (area !== 'curva' && area !== 'curvaAction' && area !== 'curvaIncident') return null;
+  return (ACTION_ICON as Record<string, IconName>)[what] ?? (DEED_ICON as Record<string, IconName>)[what] ?? CURVA_ICON[what] ?? 'stand';
+}
 
 export const SKY_ICON: Record<Sky, IconName> = { clear: 'clear', cloudy: 'cloudy', rain: 'rain', heavyRain: 'heavyRain' };
 

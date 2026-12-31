@@ -20,6 +20,9 @@ import { OthersPanel, hasPanel } from './matchplan/OthersPanel';
 import { PartAccess } from './matchplan/PartAccess';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
 import styles from './screens.module.css';
+import { ChoreoArt } from '../art/ChoreoArt';
+import { Icon } from '../art/icons';
+import { CHANT_ICON } from '../art/iconMap';
 import pstyles from './matchplan/matchplan.module.css';
 import { SkyIcon } from '../art/SkyIcon';
 
@@ -163,12 +166,14 @@ export function MatchdayPlanScreen() {
                   <FocusButton
                     key={c.id}
                     role="radio"
-                    className={pstyles.option}
+                    className={`${pstyles.option} ${pstyles.withArt}`}
                     aria-checked={plan.choreographyId === c.id}
                     selected={plan.choreographyId === c.id}
                     disabled={!can('choreography')}
                     onPress={() => void apply({ choreographyId: c.id })}
                   >
+                    <ChoreoArt id={c.id} kind={c.kind} clubId={snapshot?.followedClub.id ?? ''} />
+                    <span className={pstyles.words}>
                     <strong>{t(`choreography.${c.id}.name`)}</strong>
                     <span className={styles.dim}>{t(`choreography.${c.id}.description`)}</span>
                     <span className={styles.dim}>
@@ -189,6 +194,7 @@ export function MatchdayPlanScreen() {
                         {t(`weatherUi.choreography.${c.weatherRisk}`)}
                       </span>
                     )}
+                    </span>
                   </FocusButton>
                 ))}
               </div>
@@ -237,7 +243,10 @@ export function MatchdayPlanScreen() {
                       else actions.setError('error.matchday.plan.tooManyChants');
                     }}
                   >
-                    <strong>{t(`chant.${c.id}.name`)}</strong>
+                    <strong>
+                      <Icon name={CHANT_ICON[c.type] ?? 'chant'} size={18} inline />
+                      {t(`chant.${c.id}.name`)}
+                    </strong>
                     <span className={styles.dim}>
                       {t('matchday.setlist.facts', {
                         type: t(`matchday.chantType.${c.type}`),
@@ -269,13 +278,14 @@ export function MatchdayPlanScreen() {
                   })
                 }
               >
+                <Icon name="banner" size={18} inline />
                 {t('matchday.banners.group')}
               </FocusButton>
               <ul className={styles.list} data-testid="banners">
                 {messageBanners.map((b) => (
                   <li key={b.id} className={pstyles.inline}>
                     <span className={pstyles.grow}>
-                      “{b.text}” · {b.topic ? t(`matchday.topic.${b.topic}`) : ''}
+                      <Icon name="banner" size={18} inline />“{b.text}” · {b.topic ? t(`matchday.topic.${b.topic}`) : ''}
                     </span>
                     <FocusButton
                       disabled={!can('banners')}
@@ -334,6 +344,7 @@ export function MatchdayPlanScreen() {
                 return (
                   <div key={role}>
                     <h3>
+                      <Icon name={role === 'flagWavers' ? 'flag' : role === 'drummers' ? 'drum' : 'guard'} size={18} inline />
                       <FactWord
                         topic={`word.plan.${role}`}
                         label={t(`matchday.assignments.${role}`, { count: chosen.length, max: limits.assignments[role] })}

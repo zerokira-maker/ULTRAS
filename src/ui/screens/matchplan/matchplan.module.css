@@ -67,3 +67,17 @@
 .others > li > span {
   display: block;
 }
+
+/* A choreography: what it looks like, then the words. */
+.withArt {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}

@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { ChronicleLine } from '@/sim/football/chronicle';
@@ -26,6 +26,9 @@ import { useMatchPlayback } from './match/useMatchPlayback';
 import { toggleSound, useMatchSound } from './match/useMatchSound';
 import styles from './screens.module.css';
 import mstyles from './match/match.module.css';
+import { ClubCrest, clubColors } from '../art/ClubCrest';
+import { Icon } from '../art/icons';
+import { lineIcon } from '../art/iconMap';
 
 /** The inertia is put in words from here on (percent). */
 const FELT = Math.round(football.liveMatch.flow.spellOver * 100);
@@ -102,6 +105,7 @@ function Flow({ flow, home, away }: { flow: number; home: string; away: string }
 const Line = memo(function Line({ line }: { line: ChronicleLine }) {
   const { t } = useTranslation();
   const tag = tagOf(line);
+  const icon = lineIcon(tag, line.family);
   return (
     <li
       className={[
@@ -114,6 +118,7 @@ const Line = memo(function Line({ line }: { line: ChronicleLine }) {
         .join(' ')}
     >
       <span className={mstyles.lineMinute}>{line.minute > 0 ? `${minuteText(line.minute, line.added)}'` : ''}</span>
+      <span className={`${mstyles.lineIcon} ${tag ? (mstyles[`icon_${tag}`] ?? '') : ''}`}>{icon && <Icon name={icon} size={18} />}</span>
       <span>
         {tag && <strong className={`${mstyles.tag} ${mstyles[`tag_${tag}`] ?? ''}`}>{t(`liveMatch.tag.${tag}`)}</strong>}
         {t(line.key, line.params)}
@@ -121,6 +126,13 @@ const Line = memo(function Line({ line }: { line: ChronicleLine }) {
     </li>
   );
 });
+
+/** The colours of the two teams, for the band along the scoreboard. */
+const teamBand = (home: string, away: string): CSSProperties => {
+  const [h1, h2] = clubColors(home);
+  const [a1, a2] = clubColors(away);
+  return { '--h1': h1, '--h2': h2, '--a1': a1, '--a2': a2 } as CSSProperties;
+};
 
 /** Full name, or the short one where the row is narrow. */
 function TeamName({ club }: { club: ClubRef }) {
@@ -310,8 +322,9 @@ function MatchPlayer({
 
   return (
     <div className={mstyles.board}>
-      <div className={mstyles.scoreboard}>
+      <div className={mstyles.scoreboard} style={teamBand(home.id, away.id)}>
         <div className={mstyles.scoreLine} data-testid="scoreboard">
+          <ClubCrest id={home.id} size={36} />
           <TeamName club={home} />
           <span
             // A new score is a new element: it lights up once, not when the match is opened again.
@@ -321,6 +334,7 @@ function MatchPlayer({
             {clock.score[0]} - {clock.score[1]}
           </span>
           <TeamName club={away} />
+          <ClubCrest id={away.id} size={36} />
           <span className={`${mstyles.clock} ${styles.dim}`}>
             {!done && clock.minute > 0 && (
               <strong className={mstyles.minute}>
