@@ -42,6 +42,22 @@
   list-style: none;
 }
 
+/* A date and what happened, one under the other. */
+.dated {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dated > li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
 .big {
   font-size: 1.5rem;
   font-weight: 600;
@@ -110,6 +126,60 @@
   padding: 0.5rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
+}
+
+/* A panel that asks for something. */
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+/* Whose job the lines under it are. */
+.who {
+  margin-block: 0.25rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* What makes grow and what it costs, under a choice. */
+.gain {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.125rem 0.75rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.gain dt {
+  color: var(--text-dim);
+}
+
+.gain dd {
+  margin: 0;
+}
+
+.callout {
+  border-left: 4px solid var(--accent);
 }
 
 .notice {

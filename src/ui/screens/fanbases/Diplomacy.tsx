@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { formatDate, formatList } from '../../format';
 import { FactWord } from '../../guide/Words';
+import { whoCan } from '../../guide/rules';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { useLanguage } from '../shared';
 import {
@@ -24,6 +25,7 @@ import styles from '../screens.module.css';
 import fstyles from './fanbases.module.css';
 
 const SHARED_REASON_ID = 'tie-blocked';
+const NOT_HIS = ['error.rivals.role', 'error.rivals.notMember'];
 
 function Action({
   a,
@@ -112,6 +114,21 @@ export function Diplomacy({ pair, onAct }: { pair: FanbasePairView; onAct: () =>
   }, [tie, pair.key]);
 
   if (!showsTie(tie)) return null;
+  // Up to others in the group: what they could do, not a row of buttons that are off.
+  if (tie.pending === null && tie.actions.every((a) => a.blockedKey !== null && NOT_HIS.includes(a.blockedKey)))
+    return (
+      <section className={fstyles.tie} data-testid="fanbase-tie">
+        <h2><FactWord topic="word.group.can" label={t('groupCan.title')} /></h2>
+        <ul className={fstyles.reasons}>
+          {tie.actions.map((a) => (
+            <li key={a.action}>{t(`fanbasesUi.tie.action.${tieLabel(a.action, pair.type)}`)}</li>
+          ))}
+        </ul>
+        <p className={`${styles.dim} ${fstyles.small}`}>
+          {t('groupCan.who', { roles: formatList(whoCan('ties').map((r) => t(`role.${r}.name`)), language) })}
+        </p>
+      </section>
+    );
   const asked = tie.actions.find((a) => a.action === confirming);
   const blocked = sharedBlock(tie.actions);
   const askedLabel = asked && tieLabel(asked.action, pair.type);

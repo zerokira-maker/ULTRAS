@@ -6,7 +6,8 @@
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
-import { clubDistanceKm } from '@/sim/career/attendance';
+import { clubDistanceKm, matchCost, plansToAttend } from '@/sim/career/attendance';
+import { commitmentIn, matchSlot, type Commitment } from '@/sim/career/job';
 import { clubDef } from '@/sim/football/defs';
 import { groupSize } from '@/sim/clashes/power';
 import { getProtagonist } from '@/sim/members/people';
@@ -82,6 +83,8 @@ export interface TripMatchView {
   access: PartRight;
   owner: OwnerRef | null;
   daysLeft: number;
+  /** The protagonist himself: whether he goes, what it costs him, what could keep him away. */
+  own: { attend: boolean; cost: number; commitment: { kind: Commitment; risk: number } };
 }
 
 export interface TripHistoryView {
@@ -109,6 +112,7 @@ export interface TripsView {
 export function getTripsView(world: World, data: GameData): TripsView {
   const cfg = data.balance.trips;
   const group = plannerGroup(world);
+  const p = getProtagonist(world);
   const matches: TripMatchView[] = [];
   for (const { match, opponentId } of upcomingAway(world, 4)) {
     const travel = world.matchdayPlans[match.id]?.travel ?? null;
@@ -180,6 +184,11 @@ export function getTripsView(world: World, data: GameData): TripsView {
       access,
       owner: access === 'direct' ? null : ownerView(world, data, 'trip'),
       daysLeft,
+      own: {
+        attend: plansToAttend(world, p, match),
+        cost: matchCost(world, data, p, match),
+        commitment: commitmentIn(data, p, matchSlot(data, match.date, match.kickoff)),
+      },
     });
   }
   const resolutions = new Map(world.clashes.history.map((c) => [c.id, c.resolution]));

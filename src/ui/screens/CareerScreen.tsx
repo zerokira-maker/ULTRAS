@@ -22,6 +22,20 @@ const STAND_TOPIC: Readonly<Record<string, Topic>> = {
   'curva-core': 'word.career.standCore',
 };
 
+/** What a habit makes grow and what it costs, said before choosing it. */
+function GainCost({ gains, costs }: { gains: (string | false)[]; costs: (string | false)[] }) {
+  const { t } = useTranslation();
+  const text = (list: (string | false)[]) => list.filter(Boolean).join(', ') || t('gainUi.nothing');
+  return (
+    <dl className={styles.gain}>
+      <dt>{t('gainUi.up')}</dt>
+      <dd>{text(gains)}</dd>
+      <dt>{t('gainUi.cost')}</dt>
+      <dd>{text(costs)}</dd>
+    </dl>
+  );
+}
+
 /** What he can do these days, and the roles: where he is, what he can reach, what is missing (sez. 9). */
 export function CareerScreen() {
   const { t } = useTranslation();
@@ -80,16 +94,30 @@ export function CareerScreen() {
                   onChange={(position) => void actions.dispatch({ type: 'setStandPosition', position })}
                   options={o.standPositions.map((p) => ({ value: p, label: t(`career.stand.${p}`), topic: STAND_TOPIC[p] }))}
                 />
+                <ul className={styles.list} data-testid="stand-gain">
+                  {o.stands.map((s) => (
+                    <li key={s.position}>
+                      <strong>{t(`career.stand.${s.position}`)}</strong>
+                      <GainCost
+                        gains={[
+                          s.respect > 0 && t('gainUi.respect'),
+                          s.relation > 0 && t('gainUi.relation'),
+                          ...s.raises.map((a) => t(`attribute.${a}`)),
+                        ]}
+                        costs={[s.heat > 0 && t('gainUi.heat')]}
+                      />
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className={styles.panel}>
                 <h2><FactWord topic="word.career.hub" label={t('careerScreen.hub')} /></h2>
-                <p className={styles.dim}>
-                  {!o.hub.available
-                    ? t('error.career.noHub')
-                    : o.hub.visitedToday
-                      ? t('error.career.hubVisited')
-                      : t('careerScreen.hubCost', { cost: formatCurrency(o.hub.cost, language) })}
-                </p>
+                {(!o.hub.available || o.hub.visitedToday) && (
+                  <p className={styles.dim}>{t(o.hub.available ? 'error.career.hubVisited' : 'error.career.noHub')}</p>
+                )}
+                {o.joining && !o.joining.known && (
+                  <p>{t('joinUi.progress', { visits: o.joining.visits, needed: o.joining.visitsNeeded })}</p>
+                )}
                 <div className={styles.actions}>
                   <FocusButton
                     disabled={busy || !o.hub.available || o.hub.visitedToday}
@@ -98,6 +126,12 @@ export function CareerScreen() {
                     {t('careerScreen.visitHub')}
                   </FocusButton>
                 </div>
+                {o.hub.available && (
+                  <GainCost
+                    gains={[t('gainUi.relation'), ...o.hub.raises.map((a) => t(`attribute.${a}`))]}
+                    costs={[formatCurrency(o.hub.cost, language)]}
+                  />
+                )}
               </div>
             </div>
             <CareerGoals />

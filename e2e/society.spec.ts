@@ -148,14 +148,13 @@ test('without a say: everything to read, no buttons, one reason each', async ({ 
   await openSociety(page, withClub({ role: null, closed: true }).save);
   for (const id of ['society-president', 'society-coach', 'society-slo'])
     await expect(page.getByTestId(id)).toContainText(/\d+ anni/);
-  const requests = page.getByTestId('society-requests');
-  const campaign = page.getByTestId('society-campaign');
+  // What others can do is told once, with the roles it takes.
+  const can = page.getByTestId('group-can');
   const closure = page.getByTestId('society-closure');
-  await expect(requests.getByTestId('request-storage')).toContainText('spazio per il materiale');
-  await expect(requests.getByText(/Non fai parte di nessun gruppo|Il tuo ruolo non basta/)).toHaveCount(1);
-  await expect(campaign.getByText('Lo decide solo chi guida il gruppo.')).toHaveCount(1);
+  await expect(can.getByTestId('can-tickets')).toContainText('Chi può: Capo del gruppo, Vice capo');
+  await expect(can.getByTestId('can-campaign')).toContainText('Chi può: Capo del gruppo.');
   await expect(closure).toContainText('Il gruppo non ha ancora deciso');
-  for (const section of [requests, campaign, closure])
+  for (const section of [can, closure])
     await expect(actionsIn(section)).toHaveCount(0);
   const sanctions = page.getByTestId('society-sanctions');
   await expect(sanctions).toContainText(/Multa di 5\.?000/);
@@ -166,7 +165,7 @@ test('without a say: everything to read, no buttons, one reason each', async ({ 
   await page.getByRole('main').getByRole('button', { name: 'Scheda club' }).click();
   await expect(page.getByTestId('footballers-table')).toBeVisible();
   await page.getByRole('main').getByRole('button', { name: 'Società', exact: true }).click();
-  await expect(requests).toBeVisible();
+  await expect(can).toBeVisible();
 
   const overflow = await page.evaluate(() => {
     const main = document.querySelector('main')!;
@@ -181,7 +180,7 @@ test('the head of institutional relations asks for something and waits for the a
   await expect(page.getByTestId('society-relation')).toContainText('Teso (-30)');
   await expect(page.getByTestId('society-relation')).toContainText(mine);
   // The campaign is not up to this role.
-  await expect(actionsIn(page.getByTestId('society-campaign'))).toHaveCount(0);
+  await expect(page.getByTestId('can-campaign')).toBeVisible();
 
   const row = page.getByTestId('request-storage');
   await expect(row).toContainText(/Probabilità di un sì: (Bassa|Media|Alta)/);

@@ -10,6 +10,8 @@ import { formatCurrency, formatDate } from '../../format';
 import { FactWord } from '../../guide/Words';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
+import { whoCan } from '../../guide/rules';
+import { GroupCan, type GroupPower } from '../group/GroupCan';
 import { Measures } from './Measures';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -169,6 +171,20 @@ function Watched({ members }: Pick<JusticeView, 'members'>) {
 
 /** Where everybody stands with the questura today. */
 export function SituationTab({ view }: { view: JusticeView }) {
+  const { t } = useTranslation();
+  const powers: GroupPower[] = !view.group
+    ? []
+    : [
+        ...(view.security
+          ? []
+          : [
+              { id: 'lawyers', name: t('groupCan.lawyers.name'), hint: t('groupCan.lawyers.hint'), roles: whoCan('trials') },
+              { id: 'check', name: t('justiceUi.security.checkName'), hint: t('groupCan.check.hint'), roles: whoCan('trials') },
+            ]),
+        ...(view.fund
+          ? []
+          : [{ id: 'fund', name: t('justiceUi.fund.title'), hint: t('groupCan.fund.hint'), roles: whoCan('legalFund') }]),
+      ];
   return (
     <FocusRegion
       focusKey="justice-situation"
@@ -183,6 +199,7 @@ export function SituationTab({ view }: { view: JusticeView }) {
       </ul>
       <Measures politics={view.politics} />
       <Watched members={view.members} />
+      <GroupCan powers={powers} />
     </FocusRegion>
   );
 }

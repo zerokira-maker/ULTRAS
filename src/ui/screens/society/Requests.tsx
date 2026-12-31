@@ -65,7 +65,8 @@ export function Requests({ view }: { view: ClubAffairsView }) {
           </p>
         )}
         <ul className={styles.list}>
-          {requests.map((r) =>
+          {/* Without a say: only what the group already has, the rest is in GroupCan. */}
+          {requests.filter((r) => speaks || r.state !== null).map((r) =>
             speaks && r.state === null ? (
               <ActionRow
                 key={r.kind}
@@ -91,7 +92,7 @@ export function Requests({ view }: { view: ClubAffairsView }) {
               </FocusStop>
             ),
           )}
-          {speaks ? (
+          {speaks && (
             <ActionRow
               id={TALK_KEY}
               name={t('clubUi.talk.name')}
@@ -106,11 +107,6 @@ export function Requests({ view }: { view: ClubAffairsView }) {
                 </p>
               )}
             </ActionRow>
-          ) : (
-            <FocusStop focusKey={TALK_KEY} className={cstyles.item} data-testid={TALK_KEY}>
-              <strong className={cstyles.name}>{t('clubUi.talk.name')}</strong>
-              <p className={cstyles.sub}>{t('clubUi.talk.hint')}</p>
-            </FocusStop>
           )}
         </ul>
       </section>

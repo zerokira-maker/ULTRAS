@@ -15,6 +15,7 @@ import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
 import { GroupGoalsPanel } from './goals/GroupGoalsPanel';
+import { JoinNotice } from './group/JoinNotice';
 import { MotionPanel } from './group/MotionPanel';
 import { RoleProposalCard, SplitOfferCard } from './group/Offers';
 import { useLanguage } from './shared';
@@ -420,6 +421,7 @@ export function GroupScreen() {
     <section className={styles.screen} aria-labelledby="group-title">
       <h1 id="group-title"><ScreenWord screen="group" label={g ? g.name : t('groupScreen.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null} retry={q.retry}>
+        {g && !g.dissolved && !g.permissions.member && <JoinNotice group={g} />}
         {g && <Body g={g} />}
       </QueryView>
     </section>

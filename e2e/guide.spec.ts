@@ -170,7 +170,7 @@ test('the match plan says who is in charge, and he may offer once', async ({ pag
   await go(page, 'Piano partita');
   // Not his job and not his level: no button at all.
   const choreography = page.getByTestId('access-choreography');
-  await expect(choreography).toContainText('non ha voce in capitolo');
+  await expect(choreography).toContainText('Se ne occupa');
   await expect(choreography.getByRole('button')).toHaveCount(0);
 
   // The banners he can offer to see to, once the plan is open: one answer, whatever it is.

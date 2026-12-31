@@ -11,6 +11,7 @@ import { formatDate } from '../format';
 import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView } from './football/common';
 import { EquipmentPanel } from './group/EquipmentPanel';
+import { JoinNotice } from './group/JoinNotice';
 import { HqPanel } from './group/HqPanel';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
@@ -42,9 +43,11 @@ function StockTable({ view: v, run }: { view: InventoryView; run: (command: Reco
             <SortHeader label={t('inventory.column.quantity')} {...head('quantity')} />
             <SortHeader label={t('inventory.column.impact')} {...head('impact')} topic="word.inventory.impact" />
             <SortHeader label={t('inventory.column.risk')} {...head('risk')} topic="word.inventory.risk" className={gstyles.left} />
-            <th scope="col" className={gstyles.left}>
-              {t('inventory.column.actions')}
-            </th>
+            {v.canManage && (
+              <th scope="col" className={gstyles.left}>
+                {t('inventory.column.actions')}
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -63,6 +66,7 @@ function StockTable({ view: v, run }: { view: InventoryView; run: (command: Reco
                 <td>{s.quantity}</td>
                 <td>{s.impact}</td>
                 <td className={gstyles.left}>{s.illegal ? t(`matchday.hint.${s.searchRisk}`) : '—'}</td>
+                {v.canManage && (
                 <td className={gstyles.left}>
                   <FocusButton
                     disabled={!canMove}
@@ -95,6 +99,7 @@ function StockTable({ view: v, run }: { view: InventoryView; run: (command: Reco
                     {t('inventory.discardAllShort')}
                   </FocusButton>
                 </td>
+                )}
               </tr>
             );
           })}
@@ -124,6 +129,7 @@ export function InventoryScreen() {
         {v && (
           <>
             {!v.hasGroup && <p className={styles.notice}>{t('inventory.noGroup')}</p>}
+            <JoinNotice />
             {v.hq && <HqPanel hq={v.hq} />}
             {v.equipment && <EquipmentPanel equipment={v.equipment} />}
             <h2><FactWord topic="word.inventory.storage" label={t('inventory.stock')} /></h2>

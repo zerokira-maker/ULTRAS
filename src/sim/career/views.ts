@@ -13,6 +13,7 @@
 import { diffDays, type GameDate } from '@/core/date';
 import type { TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { ROLE } from '@/data/schemas/content';
 import type { AttributeKey, Gender, Ideology, MatchSlot, RiskHint } from '@/data/schemas/people';
 import { affiliatedGroup } from '@/sim/events/context';
 import { checkChance, chanceHint } from '@/sim/events/checks';
@@ -27,7 +28,7 @@ import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
 import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
-import { absenceRisk, matchSlot } from './job';
+import { commitmentIn, matchSlot, type Commitment } from './job';
 import { seasonTicketPrice, seasonTicketTarget } from './level0';
 import { applicationBlockers, candidacyScore, pastOffices, trustPoints, type ApplicationBlocker } from './promotion';
 import { approachTextKey, taskDef } from './tasks';
@@ -144,7 +145,12 @@ export interface CareerOptionsView {
   respect: number;
   daysInGroup: number;
   seasonTicket: { open: boolean; owned: boolean; price: number; season: number };
-  hub: { available: boolean; visitedToday: boolean; cost: number };
+  /** `raises`: attributes trained by a visit. */
+  hub: { available: boolean; visitedToday: boolean; cost: number; raises: string[] };
+  /** The group he frequents while he is in none, and how well they know him there. Null: he is in a group. */
+  joining: { groupId: string; groupName: string; visits: number; visitsNeeded: number; known: boolean } | null;
+  /** What each place in the stadium gives at every match, and whether it draws attention. */
+  stands: { position: string; respect: number; relation: number; heat: number; raises: string[] }[];
   standPositions: string[];
   standPosition: string;
   /** How the last candidacies went, newest first. */
@@ -202,7 +208,25 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
       available: group?.hq !== null && group !== null,
       visitedToday: p.career.hubVisits.lastOn === world.date,
       cost: cfg.hub.cost,
+      raises: Object.keys(cfg.hub.practice),
     },
+    joining:
+      group && p.groupId === null
+        ? {
+            groupId: group.id,
+            groupName: group.name,
+            visits: p.career.hubVisits.career,
+            visitsNeeded: cfg.level0.sympathizerMinHubVisits,
+            known: p.roles.includes(ROLE.sympathizer),
+          }
+        : null,
+    stands: Object.entries(cfg.standPositions).map(([position, s]) => ({
+      position,
+      respect: s.respect,
+      relation: s.relation,
+      heat: s.heat,
+      raises: Object.keys(s.practice),
+    })),
     standPositions: Object.keys(cfg.standPositions),
     standPosition: p.career.standPosition,
     verdicts: structuredClone(p.career.verdicts ?? []).reverse(),
@@ -223,8 +247,9 @@ export interface MatchPlanView {
   explicit: boolean;
   cost: number;
   slot: MatchSlot;
-  /** % chance of no clash with work/study. */
-  availability: number;
+  /** What could keep him away, and the chance of it. */
+  commitment: { kind: Commitment; risk: number };
+  opponentColors: [string, string];
   /** Null: too early for a forecast. */
   weather: WeatherView | null;
 }
@@ -243,12 +268,13 @@ export function getMatchPlans(world: World, data: GameData, limit = 10): MatchPl
       kickoff: m.kickoff,
       opponentId,
       opponentName: clubDef(data, opponentId).name,
+      opponentColors: clubDef(data, opponentId).colors,
       home: isHomeMatch(world, m),
       attend: plansToAttend(world, p, m),
       explicit: p.career.matchPlan[m.id] !== undefined,
       cost: matchCost(world, data, p, m),
       slot,
-      availability: Math.round(100 - absenceRisk(data, p, slot)),
+      commitment: commitmentIn(data, p, slot),
       weather: matchWeatherView(world, data, m),
     });
   }

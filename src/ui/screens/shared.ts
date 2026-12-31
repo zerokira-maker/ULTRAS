@@ -1,5 +1,7 @@
 import type { TFunction } from 'i18next';
 import type { StopReason } from '@/core/interrupts';
+import type { Gender } from '@/data/schemas/people';
+import type { MatchPlanView } from '@/sim/career/views';
 import type { WeatherImpact } from '@/sim/weather/effects';
 import type { WeatherView } from '@/sim/weather/views';
 import { usePrefs } from '../prefs';
@@ -27,6 +29,17 @@ export function forecastText(t: TFunction, w: WeatherView | null): string {
 export function impactText(t: TFunction, i: WeatherImpact): string {
   const parts = (['presence', 'energy', 'flags'] as const).filter((k) => i[k] !== 0).map((k) => t(`weatherUi.effect.${k}`, { value: i[k] }));
   return parts.length > 0 ? t('weatherUi.effect.line', { list: parts.join(', ') }) : '';
+}
+
+/** "Oggi", "Domani", "Tra 5 giorni". */
+export function whenText(t: TFunction, days: number): string {
+  if (days <= 0) return t('homeExt.in.today');
+  return days === 1 ? t('homeExt.in.tomorrow') : t('homeExt.in.days', { days });
+}
+
+/** "Sei libero", or what could keep him away from the match. */
+export function commitmentText(t: TFunction, c: MatchPlanView['commitment'], gender: Gender): string {
+  return t(`homeExt.commitment.${c.kind}`, { risk: c.risk, me: gender });
 }
 
 export function useLanguage() {

@@ -1346,7 +1346,6 @@
   "home": {
     "title": "Overview",
     "lastStop": "Last stop",
-    "noStop": "No stops yet.",
     "daysAdvanced": "Days advanced: {count}",
     "recentMessages": "Latest messages",
     "noMessages": "No messages.",
@@ -16429,7 +16428,6 @@
     "buyTicket": "Buy season ticket",
     "standPosition": "Place in the curva",
     "hub": "Clubhouse",
-    "hubCost": "Dropping by the clubhouse costs {cost}.",
     "visitHub": "Visit the clubhouse",
     "matches": "Upcoming matches",
     "levelLabel": "Level {level}",
@@ -16629,7 +16627,6 @@
     "noMatches": "No matches scheduled.",
     "vsHome": "vs {opponent} (home)",
     "vsAway": "vs {opponent} (away)",
-    "matchInfo": "Cost {cost} · {slot} · no clash with work or study in {availability}% of cases",
     "slot": {
       "weekend": "weekend",
       "midweekEvening": "midweek evening",
@@ -16638,15 +16635,26 @@
     "toggleAttend": "Attendance at the match against {opponent}",
     "attending": "Going",
     "skipping": "Not going",
-    "pendingDecisions": "Decisions to make",
-    "noDecisions": "No pending decisions.",
-    "upcomingMatches": "Upcoming matches",
-    "openTasks": "Open tasks",
-    "noTasks": "No open tasks.",
+    "openTasks": "Tasks in progress",
     "due": "by {date, day}",
     "latestNews": "Latest news",
     "allNews": "All news",
-    "personalMoney": "Personal money: {amount}"
+    "personalMoney": "Personal money: {amount}",
+    "nextMatch": "The next match",
+    "home": "Home",
+    "away": "Away",
+    "costLabel": "It costs you",
+    "paid": "Already paid",
+    "in": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "days": "In {days} days"
+    },
+    "commitment": {
+      "free": "You're {me, gender(m: free; f: free)}",
+      "work": "You may have to work ({risk}%)",
+      "study": "You may have classes ({risk}%)"
+    }
   },
   "inboxExt": {
     "clashFacts": {
@@ -23812,7 +23820,7 @@
   "powers": {
     "nobody": "whoever leads the group",
     "who": "{name} ({role})",
-    "none": "It is up to {who}. Your role has no say in this.",
+    "none": "It is up to {who}.",
     "ask": "It is up to {who}. You can offer to see to it yourself for this match: there is only one answer.",
     "askButton": "Offer to see to it",
     "granted": "It is up to you for this match: {who} said yes.",
@@ -23985,13 +23993,13 @@
         "continue": "Moves the days on to the next thing that concerns you. What stops it is chosen in Settings; a decision always does."
       },
       "home": {
-        "decisions": "The choices that are waiting for you. While there is one, Continue does not move on.",
         "matches": "Say match by match whether you go. Going can cost money, and if the match falls in working hours you risk an absence; but it is the main way to get known.",
         "tasks": "What somebody in charge has asked of you. If it works out you usually gain respect. Saying no costs little; letting it expire costs more, also with the person who asked.",
         "news": "The latest from papers, radio and websites. The rest is in Media.",
         "lastStop": "Why time stopped the last time you pressed Continue.",
         "messages": "The last ones to arrive. Read them in full in the Inbox.",
-        "upcoming": "The next dates that concern you: matches and deadlines."
+        "upcoming": "The next dates that concern you: matches and deadlines.",
+        "todo": "What waits for you, the most pressing first. Decisions stop time; the rest can be done whenever you like."
       },
       "career": {
         "ticket": "With a season ticket you get into every home match of the season without paying again. It is only on sale in summer. It is also the first step: from Occasional fan you become a Season ticket holder.",
@@ -24073,7 +24081,9 @@
         "equipment": "They make you seen and heard, but do nothing by themselves: somebody has to use them. One more than needed adds nothing.",
         "hqPlace": "A bigger place holds more material, shortens the preparation of choreographies and brings the group closer together. In return it costs more every month.",
         "store": "How many pieces fit in. What does not goes to the members' homes, where a search finds it more easily.",
-        "factionMood": "How it takes the decisions of the leadership. It changes with the answers to its requests and with the clashes: the youngsters do not forgive a retreat, the old guard does not forgive arrests. An unhappy faction lowers morale and may walk out."
+        "factionMood": "How it takes the decisions of the leadership. It changes with the answers to its requests and with the clashes: the youngsters do not forgive a retreat, the old guard does not forgive arrests. An unhappy faction lowers morale and may walk out.",
+        "can": "Things others decide in the group, with the roles that can do them. Once you have one, you will find the buttons here.",
+        "join": "Until you have the card you see the group from outside. You get in by visiting the headquarters, then with a candidacy."
       },
       "finance": {
         "dues": "What the members pay every month. Some do not, and a share goes to the legal fund.",
@@ -24254,7 +24264,8 @@
           "rival": "Against the opposing fanbase. Respect in the curva, but the image drops, the questura takes notice and a fine may follow.",
           "tribute": "In memory of somebody. Respect and image grow, with hardly any risk.",
           "political": "A partisan message. It is the one stopped most often at the gate, and the one that costs most in image and in attention from the questura. A fine may follow too."
-        }
+        },
+        "others": "The parts of the match you do not decide: who sees to them and what they chose. If your role allows it you can offer: the answer is good for this match."
       },
       "trips": {
         "transport": "How you travel. The train, and in part the plane, goes through stations, where meeting somebody is likelier; coaches, minivans and cars stop at service areas. Cars are checked less.",
@@ -24272,7 +24283,8 @@
         "plan": "How you travel and how many. If it is not up to you, whoever organises the trips sees to it.",
         "reputation": "How much the name of the group has grown. What counts is how many you were and how far you went.",
         "history": "The trips already made: how, how many, what they cost.",
-        "arrival": "The state you get there in. Coaches and trains keep the group together, cars split it: fewer of you are there if you run into somebody. The longer the journey, the more tired you arrive, and it tells in a clash."
+        "arrival": "The state you get there in. Coaches and trains keep the group together, cars split it: fewer of you are there if you run into somebody. The longer the journey, the more tired you arrive, and it tells in a clash.",
+        "own": "Your own seat on the trip: you decide it, whoever organizes. The price covers ticket and travel, and may change when the group chooses how to travel."
       },
       "economy": {
         "thisMonth": "Income minus expenses, from the first of the month to today.",
@@ -24551,5 +24563,87 @@
       "body": "The answer is no. {head} does not insist, but the bad mood stays: {faction} does not forget quickly.",
       "hostile": "The answer is no again. {head} walks out before the end, and not alone: by now {faction} holds its own meetings."
     }
+  },
+  "homeTodo": {
+    "title": "To do now",
+    "none": "Nothing pending: you can move on.",
+    "due": "Due: {when}.",
+    "cost": "It costs {cost}.",
+    "free": "It costs nothing.",
+    "more": "More decisions in the Inbox: {count}",
+    "decision": {
+      "note": "Until you answer, time stands still.",
+      "button": "Decide"
+    },
+    "task": {
+      "note": "A task to take in hand.",
+      "button": "Choose how"
+    },
+    "match": {
+      "title": "Are you going to the match against {opponent}?",
+      "note": "Being there is the main way to get known.",
+      "button": "I'm going"
+    },
+    "ticket": {
+      "title": "Season tickets are on sale",
+      "note": "Good for every home match of the season.",
+      "button": "Have a look"
+    },
+    "stand": {
+      "title": "Choose a place in the curva",
+      "note": "Where you stand now, nobody knows you.",
+      "button": "Choose"
+    },
+    "hub": {
+      "title": "Drop by the headquarters: {group}",
+      "note": "Every visit makes you known.",
+      "button": "Drop by"
+    }
+  },
+  "planOthers": {
+    "title": "Up to others",
+    "locked": "The plan",
+    "intro": "Your role has no say here, or only if you offer.",
+    "nothing": "Nothing, for now",
+    "more": "and {count} more",
+    "carried": "$t(item.type.{type}) × {count}"
+  },
+  "tripsOwn": {
+    "title": "Are you coming too?",
+    "short": "you have {money}: not enough"
+  },
+  "gainUi": {
+    "up": "Raises",
+    "cost": "Costs",
+    "nothing": "nothing",
+    "respect": "respect",
+    "relation": "relations with the group",
+    "heat": "a little police attention"
+  },
+  "groupCan": {
+    "title": "What the group can do",
+    "who": "Who can: {roles}.",
+    "lawyers": {
+      "name": "Choose the lawyer of whoever is on trial",
+      "hint": "A better defence costs money, and improves the outlook."
+    },
+    "check": {
+      "hint": "Questions to everyone, to find out if somebody talks to the police."
+    },
+    "fund": {
+      "hint": "Move money from the group funds to the legal fund."
+    }
+  },
+  "joinUi": {
+    "title": "You are not in this group: {group}",
+    "other": "You frequent another group now: {group}. If you move, you start from scratch here.",
+    "known": "They know you here: now you can apply for a membership card, from Career.",
+    "noHub": "The group has no headquarters to visit.",
+    "today": "Visits: {visits} of {needed}. Enough for today.",
+    "visit": "To get in you have to become known. Visits: {visits} of {needed}; you also need a good relation with someone.",
+    "progress": "Visits to get known: {visits} of {needed}.",
+    "button": "Drop by · {cost}",
+    "switch": "Frequent this group",
+    "openCareer": "Open Career"
   }
 }

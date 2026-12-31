@@ -60,7 +60,7 @@ const MemberRow = memo(function MemberRow({ r, selected, own }: { r: MemberRowVi
         </FocusButton>
       </td>
       <td>{r.age}</td>
-      <td className={gstyles.left}>
+      <td className={`${gstyles.left} ${gstyles.wrap}`}>
         {r.roleId ? t(`role.${r.roleId}.name`) : '—'}
         {r.suspended ? ` · ${t('membersUi.suspendedShort')}` : ''}
         {r.injured ? ` · ${t('membersUi.injuredShort')}` : ''}
@@ -90,7 +90,7 @@ const MemberRow = memo(function MemberRow({ r, selected, own }: { r: MemberRowVi
           </CellChange>
         )}
       </td>
-      <td className={gstyles.left}>{r.factionKind ? t(`faction.kind.${r.factionKind}`) : '—'}</td>
+      <td className={`${gstyles.left} ${gstyles.wrap}`}>{r.factionKind ? t(`faction.kind.${r.factionKind}`) : '—'}</td>
       <td>{r.yearsInGroup}</td>
     </tr>
   );
@@ -210,7 +210,7 @@ export function MembersScreen() {
             </div>
           ) : (
             <TableBox>
-              <table className={gstyles.dense} data-testid="members-table">
+              <table className={`${gstyles.dense} ${gstyles.members}`} data-testid="members-table">
                 <thead>
                   <tr>
                     {header('name', true)}

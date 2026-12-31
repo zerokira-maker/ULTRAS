@@ -40,3 +40,30 @@
 .hintHigh {
   color: var(--danger);
 }
+
+/* Part, choice, who: read across; the button under who, where there is one. */
+.others {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.others > li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 0.25rem 1rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.others > li > span::first-letter {
+  text-transform: uppercase;
+}
+
+.others > li > span {
+  display: block;
+}

@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { diffDays } from '@/core/date';
+import type { MatchPlanView } from '@/sim/career/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
@@ -7,11 +9,12 @@ import { Failure, Loading } from '../components/States';
 import { formatCurrency, formatShortDateWithDay } from '../format';
 import { uiStore } from '../uiStore';
 import { startPlay, startSimulate } from './match/actions';
-import { forecastText, useLanguage } from './shared';
+import { commitmentText, forecastText, useLanguage, whenText } from './shared';
 import styles from './screens.module.css';
+import hstyles from './home/home.module.css';
 
-/** Upcoming followed-club matches with the attend / skip plan (planMatch). */
-export function MatchPlanList({ limit }: { limit: number }) {
+/** Upcoming followed-club matches with the attend / skip plan (planMatch). `featured`: the first one as a card. */
+export function MatchPlanList({ limit, featured = false }: { limit: number; featured?: boolean }) {
   const { t } = useTranslation();
   const language = useLanguage();
   const actions = useGameActions();
@@ -26,66 +29,93 @@ export function MatchPlanList({ limit }: { limit: number }) {
   const q = useSimQuery((c) => c.getMatchPlans(limit), [snapshot, limit]);
   if (!q.data) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
   if (q.data.length === 0) return <p className={styles.dim}>{t('homeExt.noMatches')}</p>;
+
+  const buttons = (m: MatchPlanView) => (
+    <div className={styles.actions}>
+      {m.date === snapshot?.date && (
+        <>
+          <FocusButton variant="primary" disabled={busy} onPress={() => run(startPlay, m.matchId)}>
+            {t('liveMatch.play')}
+          </FocusButton>
+          <FocusButton disabled={busy} onPress={() => run(startSimulate, m.matchId)}>
+            {t('liveMatch.simulate')}
+          </FocusButton>
+        </>
+      )}
+      <FocusButton
+        disabled={busy}
+        aria-pressed={m.attend}
+        selected={m.attend}
+        aria-label={t('homeExt.toggleAttend', { opponent: m.opponentName })}
+        onPress={() => void actions.dispatch({ type: 'planMatch', matchId: m.matchId, attend: !m.attend })}
+      >
+        {m.attend ? t('homeExt.attending') : t('homeExt.skipping')}
+      </FocusButton>
+      <FocusButton
+        disabled={busy}
+        aria-label={t('matchday.openPlanFor', { opponent: m.opponentName })}
+        onPress={() => uiStore.getState().openMatchPlan(m.matchId)}
+      >
+        {t('matchday.openPlan')}
+      </FocusButton>
+    </div>
+  );
+  const gender = snapshot?.protagonist.gender ?? 'm';
+  const when = (m: MatchPlanView) => `${formatShortDateWithDay(m.date, language)} · ${m.kickoff}`;
+
   return (
     <>
-    {errorKey && <p role="alert">{t(errorKey)}</p>}
-    <ul className={styles.list} data-testid="match-plans">
-      {q.data.map((m) => (
-        <li key={m.matchId} className={styles.row}>
-          <span>
-            {formatShortDateWithDay(m.date, language)} · {m.kickoff} ·{' '}
-            {m.home ? t('homeExt.vsHome', { opponent: m.opponentName }) : t('homeExt.vsAway', { opponent: m.opponentName })}
-            <br />
-            <span className={styles.dim}>
-              {t('homeExt.matchInfo', {
-                cost: formatCurrency(m.cost, language),
-                availability: m.availability,
-                slot: t(`homeExt.slot.${m.slot}`),
-              })}
-              {m.weather && (
-                <>
-                  <br />
-                  {forecastText(t, m.weather)}
-                </>
-              )}
-            </span>
-          </span>
-          <FocusButton
-            disabled={busy}
-            aria-label={t('matchday.openPlanFor', { opponent: m.opponentName })}
-            onPress={() => uiStore.getState().openMatchPlan(m.matchId)}
-          >
-            {t('matchday.openPlan')}
-          </FocusButton>
-          {m.date === snapshot?.date && (
-            <>
-              <FocusButton
-                variant="primary"
-                disabled={busy}
-                onPress={() => run(startPlay, m.matchId)}
-              >
-                {t('liveMatch.play')}
-              </FocusButton>
-              <FocusButton
-                disabled={busy}
-                onPress={() => run(startSimulate, m.matchId)}
-              >
-                {t('liveMatch.simulate')}
-              </FocusButton>
-            </>
-          )}
-          <FocusButton
-            disabled={busy}
-            aria-pressed={m.attend}
-            selected={m.attend}
-            aria-label={t('homeExt.toggleAttend', { opponent: m.opponentName })}
-            onPress={() => void actions.dispatch({ type: 'planMatch', matchId: m.matchId, attend: !m.attend })}
-          >
-            {m.attend ? t('homeExt.attending') : t('homeExt.skipping')}
-          </FocusButton>
-        </li>
-      ))}
-    </ul>
+      {errorKey && <p role="alert">{t(errorKey)}</p>}
+      <ul className={styles.list} data-testid="match-plans">
+        {q.data.map((m, i) =>
+          featured && i === 0 ? (
+            <li key={m.matchId} className={hstyles.next} data-testid="next-match">
+              <div className={hstyles.teams}>
+                <span
+                  className={hstyles.colours}
+                  style={{ background: `linear-gradient(${m.opponentColors[0]} 50%, ${m.opponentColors[1]} 50%)` }}
+                  aria-hidden="true"
+                />
+                {m.opponentName}
+                <span className={hstyles.where}>{t(m.home ? 'homeExt.home' : 'homeExt.away')}</span>
+              </div>
+              <dl className={hstyles.facts}>
+                <div>
+                  <dt>{snapshot ? whenText(t, diffDays(snapshot.date, m.date)) : ''}</dt>
+                  <dd>{when(m)}</dd>
+                </div>
+                <div>
+                  <dt>{t('homeExt.costLabel')}</dt>
+                  <dd>{m.cost > 0 ? formatCurrency(m.cost, language) : t('homeExt.paid')}</dd>
+                </div>
+                <div>
+                  <dt>{t(`homeExt.slot.${m.slot}`)}</dt>
+                  <dd>{commitmentText(t, m.commitment, gender)}</dd>
+                </div>
+              </dl>
+              <p className={styles.dim}>{forecastText(t, m.weather)}</p>
+              {buttons(m)}
+            </li>
+          ) : (
+            <li key={m.matchId} className={styles.row}>
+              <span>
+                <strong>{m.home ? t('homeExt.vsHome', { opponent: m.opponentName }) : t('homeExt.vsAway', { opponent: m.opponentName })}</strong>
+                <br />
+                <span className={styles.dim}>
+                  {[when(m), m.cost > 0 ? formatCurrency(m.cost, language) : t('homeExt.paid'), commitmentText(t, m.commitment, gender)].join(' · ')}
+                  {m.weather && (
+                    <>
+                      <br />
+                      {forecastText(t, m.weather)}
+                    </>
+                  )}
+                </span>
+              </span>
+              {buttons(m)}
+            </li>
+          ),
+        )}
+      </ul>
     </>
   );
 }

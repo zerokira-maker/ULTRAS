@@ -13,7 +13,7 @@ import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView } from './football/common';
 import { FocusRow } from './justice/Parts';
 import { PartAccess } from './matchplan/PartAccess';
-import { forecastText, useLanguage } from './shared';
+import { commitmentText, forecastText, useLanguage } from './shared';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
 
@@ -150,6 +150,54 @@ function HistoryTable({ history }: { history: TripHistory[] }) {
   );
 }
 
+/** "Are you coming?": his own seat, whoever organizes the trip. */
+function OwnTrip({ match, money, onAnswered }: { match: TripMatchView; money: number; onAnswered: () => void }) {
+  const { t } = useTranslation();
+  const language = useLanguage();
+  const actions = useGameActions();
+  const busy = useGameStore((s) => s.busy);
+  const gender = useGameStore((s) => s.snapshot?.protagonist.gender ?? 'm');
+  const { attend, cost, commitment } = match.own;
+  // Nobody travels, or the trip has left already.
+  if (match.prescriptions.banned || ['departed', 'done', 'cancelled'].includes(match.status)) return null;
+  const answer = (value: boolean) => {
+    if (value !== attend) void actions.dispatch({ type: 'planMatch', matchId: match.matchId, attend: value }).then(onAnswered);
+  };
+  return (
+    <section className={styles.ask} aria-labelledby="trip-own-title" data-testid="trip-own">
+      <div>
+        <h3 id="trip-own-title"><FactWord topic="word.trips.own" label={t('tripsOwn.title')} /></h3>
+        <p>
+          <strong className={styles.big}>{cost > 0 ? formatCurrency(cost, language) : t('homeExt.paid')}</strong>{' '}
+          <span className={styles.dim}>
+            {[
+              commitmentText(t, commitment, gender),
+              cost > money && !attend ? t('tripsOwn.short', { money: formatCurrency(money, language) }) : '',
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+        </p>
+      </div>
+      <div className={styles.actions} role="radiogroup" aria-label={t('tripsOwn.title')}>
+        {[true, false].map((value) => (
+          <FocusButton
+            key={String(value)}
+            role="radio"
+            focusKey={`trip-own-${value ? 'yes' : 'no'}`}
+            aria-checked={attend === value}
+            selected={attend === value}
+            disabled={busy}
+            onPress={() => answer(value)}
+          >
+            {t(value ? 'homeExt.attending' : 'homeExt.skipping')}
+          </FocusButton>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /** Away trips (sez. 17): plan of the next away matches, questura prescriptions, history. */
 export function TripsScreen() {
   const { t } = useTranslation();
@@ -222,114 +270,128 @@ export function TripsScreen() {
                     rivalry: t(`rivalry.type.${match.rivalry}`),
                   })}
                 </p>
-                <p data-testid="trip-weather">{forecastText(t, match.weather)}</p>
-                <p data-testid="trip-status">{t(tripKey('status', match.status, match.prescriptions.bannedBy))}</p>
+                <p>
+                  <strong data-testid="trip-status">{t(tripKey('status', match.status, match.prescriptions.bannedBy))}</strong> ·{' '}
+                  <span data-testid="trip-weather">{forecastText(t, match.weather)}</span>
+                </p>
+                <OwnTrip match={match} money={view.personalMoney} onAnswered={() => setVersion((v) => v + 1)} />
                 {match.lockedReason && match.lockedReason !== 'role' && (
                   <p className={styles.notice} role="status">
                     {t(tripKey('locked', match.lockedReason, match.prescriptions.bannedBy))}
                   </p>
                 )}
-                {view.hasGroup && (match.lockedReason === null || match.lockedReason === 'role') && (
-                  <PartAccess
-                    key={match.matchId}
-                    part="trip"
-                    matchId={match.matchId}
-                    access={match.access}
-                    owner={match.owner}
-                    open
-                    onAsked={() => setVersion((v) => v + 1)}
-                  />
-                )}
-                <h3><FactWord topic="word.trips.prescriptions" label={t('trips.prescriptions.title')} /></h3>
-                <p className={styles.dim}>
-                  {match.prescriptions.decided ? t('trips.prescriptions.decided') : t('trips.prescriptions.provisional')}
-                </p>
-                <ul className={styles.list} data-testid="trip-prescriptions">
-                  {match.prescriptions.measures.map((m) => (
-                    <li key={m.kind}>
-                      {t('politics.ui.onMatch', {
-                        measure: t(`politics.kind.${m.kind}.name`),
-                        what: t(`politics.kind.${m.kind}.what`),
-                        until: m.until,
+                <div className={styles.halves}>
+                  <div className={styles.stack}>
+                    <h3><FactWord topic="word.trips.plan" label={t('trips.plan.title')} /></h3>
+                    {match.plan ? (
+                      <p data-testid="trip-plan">
+                        {match.plan.transport
+                          ? t('trips.plan.summary', {
+                              transport: t(`trip.transport.${match.plan.transport}`),
+                              participants: match.plan.participants,
+                              vehicles: match.plan.vehicles,
+                              cost: formatCurrency(match.plan.cost, language),
+                              group: formatCurrency(match.plan.groupPays, language),
+                              perHead: formatCurrency(match.plan.perHead, language),
+                            })
+                          : t('trips.plan.none')}
+                        {match.plan.auto ? ` · ${t('trips.plan.auto')}` : ''}
+                      </p>
+                    ) : (
+                      <p className={styles.dim}>{t('trips.plan.notYet')}</p>
+                    )}
+                    <p className={styles.dim}>
+                      {t('trips.sector', {
+                        seats: match.guestSeats,
+                        price: formatCurrency(match.ticketPrice, language),
+                        size: match.groupSize,
                       })}
-                    </li>
-                  ))}
-                  {match.prescriptions.bannedBy === 'questura' && <li><FactWord topic="word.trips.banned" label={t('trips.prescriptions.banned')} /></li>}
-                  {/* How to travel is of no use when nobody can. */}
-                  {!match.prescriptions.banned && (
-                    <>
-                      {match.prescriptions.residentsBan && <li><FactWord topic="word.trips.residentsBan" label={t('trips.prescriptions.residentsBan')} /></li>}
-                      {match.prescriptions.escort && <li><FactWord topic="word.trips.escort" label={t('trips.prescriptions.escort')} /></li>}
-                      {match.prescriptions.mandatoryRoute && <li><FactWord topic="word.trips.mandatoryRoute" label={t('trips.prescriptions.mandatoryRoute')} /></li>}
-                      {match.prescriptions.fixedSchedule && <li><FactWord topic="word.trips.fixedSchedule" label={t('trips.prescriptions.fixedSchedule')} /></li>}
-                    </>
-                  )}
-                  {!match.prescriptions.banned &&
-                    match.prescriptions.measures.length === 0 &&
-                    !match.prescriptions.residentsBan &&
-                    !match.prescriptions.escort &&
-                    !match.prescriptions.mandatoryRoute &&
-                    !match.prescriptions.fixedSchedule && <li className={styles.dim}>{t('trips.prescriptions.none')}</li>}
-                </ul>
-                <h3><FactWord topic="word.trips.plan" label={t('trips.plan.title')} /></h3>
-                {match.plan ? (
-                  <p data-testid="trip-plan">
-                    {match.plan.transport
-                      ? t('trips.plan.summary', {
-                          transport: t(`trip.transport.${match.plan.transport}`),
-                          participants: match.plan.participants,
-                          vehicles: match.plan.vehicles,
-                          cost: formatCurrency(match.plan.cost, language),
-                          group: formatCurrency(match.plan.groupPays, language),
-                          perHead: formatCurrency(match.plan.perHead, language),
-                        })
-                      : t('trips.plan.none')}
-                    {match.plan.auto ? ` · ${t('trips.plan.auto')}` : ''}
-                  </p>
-                ) : (
-                  <p className={styles.dim}>{t('trips.plan.notYet')}</p>
-                )}
-                <p className={styles.dim}>
-                  {t('trips.sector', {
-                    seats: match.guestSeats,
-                    price: formatCurrency(match.ticketPrice, language),
-                    size: match.groupSize,
-                  })}
-                </p>
-                <OptionsTable
-                  options={match.options}
-                  transport={transport}
-                  editable={editable}
-                  onPick={(o) => {
-                    setTransport(o.transport);
-                    setPeople((p) => Math.min(Math.max(1, p), Math.max(1, o.max)));
-                  }}
-                />
-                <div className={styles.actions} role="group" aria-label={t('trips.participants', { count: people })}>
-                  <span data-testid="trip-people">{t('trips.participants', { count: people })}</span>
-                  {STEPS.map((step) => (
+                    </p>
+                    {view.hasGroup && (match.lockedReason === null || match.lockedReason === 'role') && (
+                      <PartAccess
+                        key={match.matchId}
+                        part="trip"
+                        matchId={match.matchId}
+                        access={match.access}
+                        owner={match.owner}
+                        open
+                        onAsked={() => setVersion((v) => v + 1)}
+                      />
+                    )}
+                  </div>
+                  <div className={styles.stack}>
+                    <h3><FactWord topic="word.trips.prescriptions" label={t('trips.prescriptions.title')} /></h3>
+                    <p className={styles.dim}>
+                      {match.prescriptions.decided ? t('trips.prescriptions.decided') : t('trips.prescriptions.provisional')}
+                    </p>
+                    <ul className={styles.list} data-testid="trip-prescriptions">
+                      {match.prescriptions.measures.map((m) => (
+                        <li key={m.kind}>
+                          {t('politics.ui.onMatch', {
+                            measure: t(`politics.kind.${m.kind}.name`),
+                            what: t(`politics.kind.${m.kind}.what`),
+                            until: m.until,
+                          })}
+                        </li>
+                      ))}
+                      {match.prescriptions.bannedBy === 'questura' && <li><FactWord topic="word.trips.banned" label={t('trips.prescriptions.banned')} /></li>}
+                      {/* How to travel is of no use when nobody can. */}
+                      {!match.prescriptions.banned && (
+                        <>
+                          {match.prescriptions.residentsBan && <li><FactWord topic="word.trips.residentsBan" label={t('trips.prescriptions.residentsBan')} /></li>}
+                          {match.prescriptions.escort && <li><FactWord topic="word.trips.escort" label={t('trips.prescriptions.escort')} /></li>}
+                          {match.prescriptions.mandatoryRoute && <li><FactWord topic="word.trips.mandatoryRoute" label={t('trips.prescriptions.mandatoryRoute')} /></li>}
+                          {match.prescriptions.fixedSchedule && <li><FactWord topic="word.trips.fixedSchedule" label={t('trips.prescriptions.fixedSchedule')} /></li>}
+                        </>
+                      )}
+                      {!match.prescriptions.banned &&
+                        match.prescriptions.measures.length === 0 &&
+                        !match.prescriptions.residentsBan &&
+                        !match.prescriptions.escort &&
+                        !match.prescriptions.mandatoryRoute &&
+                        !match.prescriptions.fixedSchedule && <li className={styles.dim}>{t('trips.prescriptions.none')}</li>}
+                    </ul>
+                  </div>
+                </div>
+                {/* Who does not decide reads the plan: no table of ways to travel he cannot choose. */}
+                {match.lockedReason === null && (
+                  <>
+                  <OptionsTable
+                    options={match.options}
+                    transport={transport}
+                    editable={editable}
+                    onPick={(o) => {
+                      setTransport(o.transport);
+                      setPeople((p) => Math.min(Math.max(1, p), Math.max(1, o.max)));
+                    }}
+                  />
+                  <div className={styles.actions} role="group" aria-label={t('trips.participants', { count: people })}>
+                    <span data-testid="trip-people">{t('trips.participants', { count: people })}</span>
+                    {STEPS.map((step) => (
+                      <FocusButton
+                        key={step}
+                        disabled={!editable || transport === null}
+                        onPress={() => setPeople((p) => Math.min(Math.max(1, p + step), Math.max(1, maxPeople)))}
+                      >
+                        {step > 0 ? `+${step}` : `${step}`}
+                      </FocusButton>
+                    ))}
+                    <span className={styles.dim}>{t('trips.yourCost', { cost: formatCurrency(quoteCost, language) })}</span>
+                  </div>
+                  <div className={styles.actions}>
                     <FocusButton
-                      key={step}
-                      disabled={!editable || transport === null}
-                      onPress={() => setPeople((p) => Math.min(Math.max(1, p + step), Math.max(1, maxPeople)))}
+                      variant="primary"
+                      disabled={!editable || transport === null || people < 1}
+                      onPress={() => void save(transport, people)}
                     >
-                      {step > 0 ? `+${step}` : `${step}`}
+                      {t('trips.save')}
                     </FocusButton>
-                  ))}
-                  <span className={styles.dim}>{t('trips.yourCost', { cost: formatCurrency(quoteCost, language) })}</span>
-                </div>
-                <div className={styles.actions}>
-                  <FocusButton
-                    variant="primary"
-                    disabled={!editable || transport === null || people < 1}
-                    onPress={() => void save(transport, people)}
-                  >
-                    {t('trips.save')}
-                  </FocusButton>
-                  <FocusButton variant="danger" disabled={!editable} onPress={() => void save(null, 0)}>
-                    {t('trips.cancel')}
-                  </FocusButton>
-                </div>
+                    <FocusButton variant="danger" disabled={!editable} onPress={() => void save(null, 0)}>
+                      {t('trips.cancel')}
+                    </FocusButton>
+                  </div>
+                  </>
+                )}
               </div>
             )}
             <h2><FactWord topic="word.trips.history" label={t('trips.history.title')} /></h2>

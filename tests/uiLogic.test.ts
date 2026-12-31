@@ -20,6 +20,7 @@ import { formatCurrency, formatDate, formatMonth, formatSeason } from '@/ui/form
 import { MAX_SEED, parseSeed } from '@/ui/seed';
 import { uiStore } from '@/ui/uiStore';
 import it_ from '@/i18n/it.json';
+import { todoList } from '@/ui/screens/home/todo';
 
 describe('prefs', () => {
   it('falls back to defaults on bad input', () => {
@@ -115,3 +116,23 @@ describe('ui i18n keys', () => {
   });
 });
 
+describe('to do now', () => {
+  const next = { matchId: 'm', date: '2026-08-23', opponentName: 'X', cost: 20, explicit: false, attend: false };
+  const options = {
+    seasonTicket: { open: true, owned: false, price: 380, season: 2026 },
+    hub: { available: true, visitedToday: false, cost: 5, raises: [] },
+    joining: { groupId: 'g', groupName: 'G', visits: 1, visitsNeeded: 4, known: false },
+    stands: [{ position: 'far', respect: 0, relation: 0, heat: 0, raises: [] }],
+    standPosition: 'far',
+  };
+  const base = { today: '2026-08-20', money: 100, decisions: [], tasks: [], options, next };
+  const kinds = (over: Partial<Parameters<typeof todoList>[0]> = {}) => todoList({ ...base, ...over }).map((x) => x.kind);
+
+  it('puts decisions first and leaves out what he cannot pay, has done or is not near', () => {
+    expect(kinds({ decisions: [{ id: 'd', titleKey: 'k' }] })).toEqual(['decision', 'match', 'stand', 'hub']);
+    expect(kinds({ money: 400 })).toContain('ticket');
+    expect(kinds({ next: { ...next, explicit: true } })).toEqual(['stand', 'hub']);
+    expect(kinds({ today: '2026-07-08' })).toEqual(['stand', 'hub']);
+    expect(kinds({ options: { ...options, joining: null }, next: null })).toEqual([]);
+  });
+});

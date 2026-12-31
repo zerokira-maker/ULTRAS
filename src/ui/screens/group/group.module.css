@@ -23,6 +23,20 @@
   color: var(--text-dim);
 }
 
+.dense .wrap {
+  white-space: normal;
+}
+
+/* Ten columns at 1280px: less room between them, so that none is cut. */
+.members th,
+.members td {
+  padding-inline: 0.375rem;
+}
+
+.members .nameButton {
+  min-width: 9rem;
+}
+
 .nameButton {
   justify-content: flex-start;
   background: transparent;

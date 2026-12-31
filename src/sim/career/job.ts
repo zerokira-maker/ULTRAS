@@ -42,6 +42,15 @@ export function generalAvailability(data: GameData, p: Protagonist): number {
   return Math.round(slots.reduce((s, slot) => s + slotAvailability(data, p, slot), 0) / slots.length);
 }
 
+/** What could keep him away from a match in a slot. */
+export type Commitment = 'free' | 'work' | 'study';
+
+/** With the chance, 0-100, that it happens. */
+export function commitmentIn(data: GameData, p: Protagonist, slot: MatchSlot): { kind: Commitment; risk: number } {
+  const risk = Math.round(absenceRisk(data, p, slot));
+  return { kind: risk <= 0 ? 'free' : p.job?.kind === 'student' ? 'study' : 'work', risk };
+}
+
 /** % chance that going to a match in `slot` costs an absence from work/study. */
 export function absenceRisk(data: GameData, p: Protagonist, slot: MatchSlot): number {
   const occupation = occupationOf(data, p);

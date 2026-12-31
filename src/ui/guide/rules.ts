@@ -21,6 +21,7 @@ import {
   MATCH_PARTS,
   powersBalanceSchema,
   type Deed,
+  type GroupArea,
 } from '@/data/schemas/powersBalance';
 import { PANEL_ACTIONS } from '@/data/schemas/matchdayBalance';
 import { ANY_ATTRIBUTE_KEYS, type AnyAttributeKey } from '@/data/schemas/people';
@@ -79,6 +80,11 @@ export function workOf(id: string): RoleWork {
   };
   return { deeds, directs: having('direct'), asks: having('ask') };
 }
+
+/** Who can do something of an area of the group, from the top: the leader answers for everything. */
+export const whoCan = (area: GroupArea): string[] => [
+  ...new Set(['group-leader', ...powers.areas[area].direct, ...powers.areas[area].ask]),
+];
 
 /** The roles that ask for this attribute, and the deeds it makes better. */
 export function usesOf(key: AnyAttributeKey): { roles: string[]; deeds: Deed[] } {

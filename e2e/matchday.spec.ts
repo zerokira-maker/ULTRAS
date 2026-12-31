@@ -43,10 +43,11 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
   await expect(page.getByTestId('plan-it')).toContainText('Indice di tifo atteso');
   // A new protagonist (level 0) can read the plan but not edit it: every part says who sees to it.
   for (const part of ['setlist', 'banners', 'choreography', 'arrival'])
-    await expect(page.getByTestId(`access-${part}`)).toContainText('non ha voce in capitolo');
-  await expect(page.getByRole('button', { name: /^Non siamo mai soli/ })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'Aggiungi striscione' })).toBeDisabled();
-  await expect(page.getByRole('radio', { name: 'In anticipo' })).toBeDisabled();
+    await expect(page.getByTestId(`access-${part}`)).toContainText('Se ne occupa');
+  // No lists he cannot choose from.
+  await expect(page.getByRole('button', { name: /^Non siamo mai soli/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Aggiungi striscione' })).toHaveCount(0);
+  await expect(page.getByRole('radio', { name: 'In anticipo' })).toHaveCount(0);
 
   // Home -> matchday -> Gioca
   await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();

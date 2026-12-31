@@ -16,6 +16,7 @@ import { FactWord, ScreenWord } from '../guide/Words';
 import { forecastText, impactText, useLanguage } from './shared';
 import { CommonLine } from './curva/CommonLine';
 import { CarriedPanel } from './matchplan/CarriedPanel';
+import { OthersPanel, hasPanel } from './matchplan/OthersPanel';
 import { PartAccess } from './matchplan/PartAccess';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
 import styles from './screens.module.css';
@@ -64,6 +65,7 @@ export function MatchdayPlanScreen() {
         onAsked={() => setVersion((v) => v + 1)}
       />
     );
+  const roles = ASSIGNMENT_ROLES.filter((role) => hasPanel(view, role));
   const nameOf = (id: string) => view.candidates.find((c) => c.id === id)?.name ?? id;
   const messageBanners = plan.banners.filter((b) => b.kind === 'message');
   const hasGroupBanner = plan.banners.some((b) => b.kind === 'group');
@@ -139,7 +141,10 @@ export function MatchdayPlanScreen() {
             </p>
           </div>
 
+          {view.lockedReason !== 'noGroup' && <OthersPanel view={view} onAsked={() => setVersion((v) => v + 1)} />}
+
           <div className={pstyles.columns}>
+            {hasPanel(view, 'choreography') && (
             <div className={styles.panel}>
               <h2><FactWord topic="word.plan.choreography" label={t('matchday.choreography.title')} /></h2>
               {note('choreography')}
@@ -187,7 +192,9 @@ export function MatchdayPlanScreen() {
                 ))}
               </div>
             </div>
+            )}
 
+            {hasPanel(view, 'setlist') && (
             <div className={styles.panel}>
               <h2><FactWord topic="word.plan.setlist" label={t('matchday.setlist.title', { count: plan.chantSetlist.length, max: limits.setlist })} /></h2>
               {note('setlist')}
@@ -243,7 +250,9 @@ export function MatchdayPlanScreen() {
                 ))}
               </div>
             </div>
+            )}
 
+            {hasPanel(view, 'banners') && (
             <div className={styles.panel}>
               <h2><FactWord topic="word.plan.banners" label={t('matchday.banners.title', { count: plan.banners.length, max: limits.banners })} /></h2>
               {note('banners')}
@@ -313,10 +322,12 @@ export function MatchdayPlanScreen() {
                 {t('matchday.banners.add')}
               </FocusButton>
             </div>
+            )}
 
+            {roles.length > 0 && (
             <div className={styles.panel}>
               <h2><FactWord topic="word.plan.assignments" label={t('matchday.assignments.title')} /></h2>
-              {ASSIGNMENT_ROLES.map((role: AssignmentRole) => {
+              {roles.map((role: AssignmentRole) => {
                 const attr = slotAttribute(role);
                 const chosen = plan.assignments[role];
                 return (
@@ -352,8 +363,12 @@ export function MatchdayPlanScreen() {
                 );
               })}
             </div>
+            )}
 
+            {(hasPanel(view, 'protest') || hasPanel(view, 'arrival')) && (
             <div className={styles.panel}>
+              {hasPanel(view, 'protest') && (
+                <>
               <h2><FactWord topic="word.plan.protest" label={t('matchday.protest.title')} /></h2>
               {note('protest')}
               <div className={styles.list}>
@@ -368,6 +383,10 @@ export function MatchdayPlanScreen() {
                   onChange={(v) => void apply({ protest: v === 'none' ? null : v })}
                 />
               </div>
+                </>
+              )}
+              {hasPanel(view, 'arrival') && (
+                <>
               <h2><FactWord topic="word.plan.arrival" label={t('matchday.arrival.title')} /></h2>
               {note('arrival')}
               <OptionGroup<string>
@@ -377,8 +396,12 @@ export function MatchdayPlanScreen() {
                 disabled={!can('arrival')}
                 onChange={(v) => void apply({ arrival: v })}
               />
+                </>
+              )}
             </div>
+            )}
 
+            {hasPanel(view, 'carried') && (
             <CarriedPanel
               view={view}
               editable={can('carried')}
@@ -388,7 +411,9 @@ export function MatchdayPlanScreen() {
                 void actions.dispatch({ type: 'setCarried', matchId: view.match!.matchId, carried, equipmentChosen }).then(() => setVersion((v) => v + 1));
               }}
             />
-          </div>
+            )}
+
+            </div>
         </>
       )}
     </section>

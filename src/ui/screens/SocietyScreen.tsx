@@ -5,6 +5,9 @@ import { ScreenWord } from '../guide/Words';
 import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
+import type { ClubAffairsView } from '@/sim/club/views';
+import { whoCan } from '../guide/rules';
+import { GROUP_CAN_KEY, GroupCan, type GroupPower } from './group/GroupCan';
 import { QueryView, Swatch } from './football/common';
 import { Campaign } from './society/Campaign';
 import { CLOSURE_FOCUS_KEY, Closure } from './society/Closure';
@@ -24,6 +27,24 @@ export function SocietyScreen() {
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getClubAffairs(), [snapshot]);
   const view = q.data;
+  const powers = (v: ClubAffairsView): GroupPower[] => [
+    ...(v.speaks
+      ? []
+      : [
+          ...v.requests
+            .filter((r) => r.state === null)
+            .map((r) => ({
+              id: r.kind,
+              name: t(`society.request.${r.kind}.name`),
+              hint: t(`society.request.${r.kind}.hint`),
+              roles: whoCan('club'),
+            })),
+          { id: 'talk', name: t('clubUi.talk.name'), hint: t('clubUi.talk.hint'), roles: whoCan('club') },
+        ]),
+    ...(v.leads || v.campaign.current
+      ? []
+      : [{ id: 'campaign', name: t('clubUi.campaign.title'), hint: t('clubUi.campaign.about'), roles: ['group-leader'] }]),
+  ];
   return (
     <section className={styles.screen} aria-labelledby="society-title">
       <div className={styles.header}>
@@ -42,14 +63,15 @@ export function SocietyScreen() {
             <FocusRegion
               focusKey="society-life"
               className={cstyles.layout}
-              preferredChildFocusKey={view.closure ? CLOSURE_FOCUS_KEY : REQUESTS_FOCUS_KEY}
+              preferredChildFocusKey={view.closure ? CLOSURE_FOCUS_KEY : view.speaks ? REQUESTS_FOCUS_KEY : GROUP_CAN_KEY}
             >
               <div className={cstyles.column}>
                 {view.closure && (
                   <Closure closure={view.closure} leads={view.leads} today={snapshot?.date ?? ''} />
                 )}
-                <Requests view={view} />
-                <Campaign view={view} />
+                {(view.speaks || view.requests.some((r) => r.state !== null)) && <Requests view={view} />}
+                {(view.leads || view.campaign.current) && <Campaign view={view} />}
+                <GroupCan powers={powers(view)} />
               </div>
               <div className={sstyles.side}>
                 <GroupsTable groups={splitStandings(view.groups).others} />

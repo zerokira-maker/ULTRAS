@@ -1346,7 +1346,6 @@
   "home": {
     "title": "Riepilogo",
     "lastStop": "Ultima interruzione",
-    "noStop": "Nessuna interruzione finora.",
     "daysAdvanced": "Giorni avanzati: {count}",
     "recentMessages": "Ultimi messaggi",
     "noMessages": "Nessun messaggio.",
@@ -16429,7 +16428,6 @@
     "buyTicket": "Abbonati",
     "standPosition": "Posto in curva",
     "hub": "Sede",
-    "hubCost": "Un passaggio in sede costa {cost}.",
     "visitHub": "Passa in sede",
     "matches": "Prossime partite",
     "levelLabel": "Livello {level}",
@@ -16629,7 +16627,6 @@
     "noMatches": "Nessuna partita in programma.",
     "vsHome": "contro {opponent} (casa)",
     "vsAway": "contro {opponent} (trasferta)",
-    "matchInfo": "Costo {cost} · {slot} · nessun impegno nel {availability}% dei casi",
     "slot": {
       "weekend": "fine settimana",
       "midweekEvening": "sera infrasettimanale",
@@ -16638,15 +16635,26 @@
     "toggleAttend": "Presenza alla partita contro {opponent}",
     "attending": "Ci vado",
     "skipping": "Non ci vado",
-    "pendingDecisions": "Decisioni da prendere",
-    "noDecisions": "Nessuna decisione in sospeso.",
-    "upcomingMatches": "Prossime partite",
-    "openTasks": "Compiti aperti",
-    "noTasks": "Nessun compito aperto.",
+    "openTasks": "Compiti in corso",
     "due": "entro {date, il_day}",
     "latestNews": "Ultime notizie",
     "allNews": "Tutte le notizie",
-    "personalMoney": "Soldi personali: {amount}"
+    "personalMoney": "Soldi personali: {amount}",
+    "nextMatch": "La prossima partita",
+    "home": "In casa",
+    "away": "In trasferta",
+    "costLabel": "Ti costa",
+    "paid": "Già pagato",
+    "in": {
+      "today": "Oggi",
+      "tomorrow": "Domani",
+      "days": "Tra {days} giorni"
+    },
+    "commitment": {
+      "free": "Sei {me, gender(m: libero; f: libera)}",
+      "work": "Potresti lavorare ({risk}%)",
+      "study": "Potresti avere lezione ({risk}%)"
+    }
   },
   "inboxExt": {
     "clashFacts": {
@@ -23812,7 +23820,7 @@
   "powers": {
     "nobody": "chi guida il gruppo",
     "who": "{name} ({role})",
-    "none": "Se ne occupa {who}. Il tuo ruolo qui non ha voce in capitolo.",
+    "none": "Se ne occupa {who}.",
     "ask": "Decide {who}. Puoi offrirti di occupartene tu, per questa partita: la risposta è una sola.",
     "askButton": "Offriti di occupartene",
     "granted": "Per questa partita te ne occupi tu: {who} ha detto di sì.",
@@ -23985,13 +23993,13 @@
         "continue": "Manda avanti i giorni fino alla prossima cosa che ti riguarda. Cosa lo ferma si sceglie nelle Impostazioni; una decisione lo ferma sempre."
       },
       "home": {
-        "decisions": "Le scelte che aspettano te. Finché ce n'è una, il Continua non va avanti.",
         "matches": "Dì partita per partita se ci vai. Andarci può costare, e se si gioca in orario di lavoro rischi un'assenza; ma è il modo principale per farsi conoscere.",
         "tasks": "Quello che ti ha chiesto un responsabile. Se riesce, di solito guadagni rispetto. Dire di no costa poco; lasciarlo scadere costa di più, anche nel rapporto con chi te l'ha chiesto.",
         "news": "Le ultime uscite di giornali, radio e siti. Le altre sono in Media.",
         "lastStop": "Perché il tempo si è fermato l'ultima volta che hai premuto Continua.",
         "messages": "Gli ultimi arrivati. Si leggono per intero nell'Inbox.",
-        "upcoming": "Le prossime date che ti riguardano: partite e scadenze."
+        "upcoming": "Le prossime date che ti riguardano: partite e scadenze.",
+        "todo": "Le cose che aspettano te, dalla più urgente. Le decisioni fermano il tempo; il resto puoi farlo quando vuoi."
       },
       "career": {
         "ticket": "Con l'abbonamento entri a tutte le partite in casa della stagione senza più pagare il biglietto. Si compra solo d'estate. È anche il primo passo: da Tifoso occasionale si diventa Abbonato.",
@@ -24073,7 +24081,9 @@
         "equipment": "Servono a farsi vedere e sentire, ma non fanno niente da soli: ci vuole chi li usa. Uno in più del necessario non aggiunge nulla.",
         "hqPlace": "Un posto più grande tiene più materiale, accorcia la preparazione delle coreografie e unisce di più il gruppo. In cambio costa di più ogni mese.",
         "store": "Quanti pezzi ci stanno. Quello che non entra finisce nelle case dei membri, dove una perquisizione lo trova più facilmente.",
-        "factionMood": "Come prende le decisioni di chi guida. Cambia con le risposte alle sue richieste e con gli scontri: i giovani non perdonano una ritirata, la vecchia guardia non perdona gli arresti. Una fazione scontenta abbassa il morale e può andarsene."
+        "factionMood": "Come prende le decisioni di chi guida. Cambia con le risposte alle sue richieste e con gli scontri: i giovani non perdonano una ritirata, la vecchia guardia non perdona gli arresti. Una fazione scontenta abbassa il morale e può andarsene.",
+        "can": "Cose che nel gruppo decidono altri, con i ruoli che possono farle. Quando ne avrai uno, qui troverai i pulsanti.",
+        "join": "Finché non hai la tessera guardi il gruppo da fuori. Si entra frequentando la sede, poi con una candidatura."
       },
       "finance": {
         "dues": "Quello che i membri versano ogni mese. Qualcuno non paga, e una parte va alla cassa legale.",
@@ -24254,7 +24264,8 @@
           "rival": "Contro la tifoseria avversaria. Rispetto in curva, ma l'immagine cala, la questura guarda e può arrivare una multa.",
           "tribute": "In ricordo di qualcuno. Fa crescere rispetto e immagine, quasi senza rischi.",
           "political": "Un messaggio di parte. È quello che viene fermato più spesso all'ingresso, e quello che costa di più in immagine e attenzione della questura. Può arrivare anche una multa."
-        }
+        },
+        "others": "Le parti della partita che non decidi tu: chi se ne occupa e cosa ha scelto. Se il tuo ruolo lo permette, puoi offrirti: la risposta vale per questa partita."
       },
       "trips": {
         "transport": "Come si viaggia. Il treno, e in parte l'aereo, passa dalle stazioni, dove è più facile incontrare qualcuno; pullman, minivan e auto si fermano agli autogrill. In auto si viene controllati di meno.",
@@ -24272,7 +24283,8 @@
         "plan": "Con cosa si parte e in quanti. Se non tocca a te, ci pensa chi organizza le trasferte.",
         "reputation": "Quanto è cresciuto il nome del gruppo. Contano quanti eravate e quanta strada avete fatto.",
         "history": "Le trasferte già fatte: con cosa, in quanti, quanto sono costate.",
-        "arrival": "Con quale spirito si arriva. Pullman e treno tengono unito il gruppo, le auto lo dividono: ci si ritrova in meno, se capita un incontro. Più è lungo il viaggio, più si arriva stanchi, e nello scontro pesa."
+        "arrival": "Con quale spirito si arriva. Pullman e treno tengono unito il gruppo, le auto lo dividono: ci si ritrova in meno, se capita un incontro. Più è lungo il viaggio, più si arriva stanchi, e nello scontro pesa.",
+        "own": "Il tuo posto in trasferta: lo decidi tu, chiunque la organizzi. Il prezzo comprende biglietto e viaggio, e può cambiare quando il gruppo sceglie il mezzo."
       },
       "economy": {
         "thisMonth": "Entrate meno uscite, dal primo del mese a oggi.",
@@ -24551,5 +24563,87 @@
       "body": "La risposta è no. {head} non insiste, ma il malumore resta: {faction} non dimentica in fretta.",
       "hostile": "La risposta è ancora no. {head} esce prima della fine, e altri vanno dietro: ormai {faction} si riunisce per conto suo."
     }
+  },
+  "homeTodo": {
+    "title": "Da fare adesso",
+    "none": "Niente in sospeso: puoi andare avanti.",
+    "due": "Scade: {when}.",
+    "cost": "Costa {cost}.",
+    "free": "Non costa niente.",
+    "more": "Altre decisioni in Inbox: {count}",
+    "decision": {
+      "note": "Finché non rispondi, il tempo resta fermo.",
+      "button": "Decidi"
+    },
+    "task": {
+      "note": "Un compito da prendere in mano.",
+      "button": "Scegli come"
+    },
+    "match": {
+      "title": "Vai alla partita contro {opponent, il}?",
+      "note": "Esserci è il modo principale per farsi conoscere.",
+      "button": "Ci vado"
+    },
+    "ticket": {
+      "title": "La campagna abbonamenti è aperta",
+      "note": "Vale per tutte le partite in casa della stagione.",
+      "button": "Guarda"
+    },
+    "stand": {
+      "title": "Scegli un posto in curva",
+      "note": "Dove stai adesso non ti conosce nessuno.",
+      "button": "Scegli"
+    },
+    "hub": {
+      "title": "Passa in sede: {group}",
+      "note": "Ogni passaggio ti fa conoscere.",
+      "button": "Passa in sede"
+    }
+  },
+  "planOthers": {
+    "title": "Se ne occupano altri",
+    "locked": "Il piano",
+    "intro": "Il tuo ruolo qui non ha voce in capitolo, o ce l'ha solo se ti offri.",
+    "nothing": "Niente, per ora",
+    "more": "e altri {count}",
+    "carried": "$t(item.type.{type}) × {count}"
+  },
+  "tripsOwn": {
+    "title": "Vieni anche tu?",
+    "short": "hai {money}: non bastano"
+  },
+  "gainUi": {
+    "up": "Fa salire",
+    "cost": "Costa",
+    "nothing": "niente",
+    "respect": "rispetto",
+    "relation": "rapporti col gruppo",
+    "heat": "un po' di attenzione della questura"
+  },
+  "groupCan": {
+    "title": "Cosa può fare il gruppo",
+    "who": "Chi può: {roles}.",
+    "lawyers": {
+      "name": "Scegliere l'avvocato di chi è sotto processo",
+      "hint": "Una difesa migliore costa, e migliora le prospettive."
+    },
+    "check": {
+      "hint": "Domande a tutti per capire se qualcuno parla con la questura."
+    },
+    "fund": {
+      "hint": "Spostare soldi dalla cassa del gruppo a quella per le spese legali."
+    }
+  },
+  "joinUi": {
+    "title": "Non fai parte di questo gruppo: {group}",
+    "other": "Adesso frequenti un altro gruppo: {group}. Se cambi, qui si riparte da zero.",
+    "known": "Qui ti conoscono già: ora puoi candidarti a tesserarti, da Carriera.",
+    "noHub": "Il gruppo non ha una sede da frequentare.",
+    "today": "Passaggi in sede: {visits} su {needed}. Per oggi basta così.",
+    "visit": "Per entrare bisogna farsi conoscere. Passaggi in sede: {visits} su {needed}; serve anche un buon rapporto con qualcuno.",
+    "progress": "Passaggi per farti conoscere: {visits} su {needed}.",
+    "button": "Frequenta la sede · {cost}",
+    "switch": "Frequenta questo gruppo",
+    "openCareer": "Apri Carriera"
   }
 }
