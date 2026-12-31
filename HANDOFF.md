@@ -1019,7 +1019,7 @@ Da guardare ancora: controller sul pannello della curva.
 
 **Manca:** test completi e Playwright; prova con controller vero, su hardware modesto e su altri browser (Safari non sfoca la curva).
 
-### 0.22 «Continua» spento il giorno della partita (David, 2027-01-01; non pubblicata)
+### 0.22 «Continua» spento il giorno della partita (David, 2027-01-01; pubblicata lo stesso giorno, codice `d11c101`)
 
 - Finché la partita di oggi non è finita, «Continua» è spento (anche C, Spazio e Start): si va avanti solo con Gioca o Simula. Una decisione in sospeso viene prima («Devi decidere» resta attivo).
 - Lo dice `snapshot.flags.matchToPlay`; il blocco è in `gameStore.continueGame`, l'aspetto in `ContinueBox`. Il motore non cambia: il suo `continue()` gioca ancora la partita da solo (test lunghi e script).
@@ -1033,7 +1033,7 @@ David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md):
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `711e164`, 2026-12-31; prima `e7797f8`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `d11c101`, 2027-01-01; prima `711e164`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
 
 ---
 
