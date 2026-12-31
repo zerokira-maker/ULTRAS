@@ -17,16 +17,17 @@ async function liveTheCurva(page: Page): Promise<void> {
 /** Plays until a task is open, then shows its message in the inbox. */
 async function openTaskMessage(page: Page): Promise<void> {
   await playAFewStops(page);
-  const tasks = page.getByTestId('open-tasks');
+  // Still to be taken in hand: among the things to do now, at the top of the home.
+  const tasks = page.getByTestId('todo').locator('li[data-kind="task"]');
   for (let i = 0; i < 40; i++) {
     await goTo(page, 'Home');
     await expect(page.getByRole('heading', { name: 'Riepilogo' })).toBeVisible();
-    if (await tasks.isVisible()) break;
+    if ((await tasks.count()) > 0) break;
     await liveTheCurva(page);
     await answerPending(page);
     await pressContinue(page);
   }
-  await tasks.getByRole('button').first().click();
+  await tasks.first().getByRole('button').click();
   await expect(page.getByTestId('task-panel')).toBeVisible();
 }
 

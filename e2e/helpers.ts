@@ -51,8 +51,9 @@ export async function answerPending(page: Page): Promise<void> {
     await decide.click();
     const notice = page.getByTestId('decision-required');
     await expect(notice).toBeVisible();
+    // The choices are the rows of the list: the words with a box and the names above it are buttons too.
     const option = page
-      .locator('[data-testid="decision-choices"], [data-testid="task-panel"]')
+      .locator('[data-testid="decision-choices"] li, [data-testid="task-panel"] li')
       .getByRole('button', { disabled: false })
       .first();
     const refuse = page.locator('[data-testid="role-proposal"], [data-testid="split-offer"]').getByRole('button').last();

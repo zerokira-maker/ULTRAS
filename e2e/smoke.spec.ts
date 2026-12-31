@@ -186,9 +186,10 @@ test('new game: character and orientation steps, profile, career and home panels
   await expect(page.getByTestId('game-date')).toBeVisible();
 
   // Home panels
-  await expect(page.getByRole('heading', { name: 'Prossime partite' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Compiti aperti' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Decisioni da prendere' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'La prossima partita' })).toBeVisible();
+  // Decisions and tasks are among the things to do now.
+  await expect(page.getByRole('heading', { name: 'Da fare adesso' })).toBeVisible();
+  await expect(page.getByTestId('todo').getByRole('listitem').first().getByRole('button')).toBeEnabled();
 
   // Profile
   await page.getByRole('button', { name: 'Profilo' }).click();

@@ -127,7 +127,8 @@ function withClub({ role, relation = 0, closed = false }: Edit): {
 }
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
-async function openSociety(page: Page, save: Buffer): Promise<void> {
+/** Without a say and with nothing granted yet there are no requests to show: `speaks` false. */
+async function openSociety(page: Page, save: Buffer, speaks = true): Promise<void> {
   await page.goto('/');
   await page.getByRole('button', { name: 'Carica partita' }).click();
   await page.getByTestId('import-file').setInputFiles({
@@ -137,7 +138,8 @@ async function openSociety(page: Page, save: Buffer): Promise<void> {
   });
   await expect(page.getByTestId('game-date')).toBeVisible();
   await goTo(page, 'Società');
-  await expect(page.getByTestId('society-requests')).toBeVisible();
+  await expect(page.getByTestId('society-president')).toBeVisible();
+  await expect(page.getByTestId('society-requests')).toHaveCount(speaks ? 1 : 0);
 }
 
 const newest = (page: Page) => page.getByTestId('society-story').getByRole('listitem').first();
@@ -145,7 +147,7 @@ const focused = (button: Locator) => button.evaluate((b) => b === document.activ
 const confirm = (page: Page) => page.getByRole('dialog').getByRole('button', { name: 'Conferma' }).click();
 
 test('without a say: everything to read, no buttons, one reason each', async ({ page }) => {
-  await openSociety(page, withClub({ role: null, closed: true }).save);
+  await openSociety(page, withClub({ role: null, closed: true }).save, false);
   for (const id of ['society-president', 'society-coach', 'society-slo'])
     await expect(page.getByTestId(id)).toContainText(/\d+ anni/);
   // What others can do is told once, with the roles it takes.

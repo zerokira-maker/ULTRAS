@@ -423,7 +423,7 @@ function MatchPlayer({
         </div>
 
         <div className={mstyles.column}>
-          <div className={`${styles.panel} ${mstyles.box}`} data-testid="support">
+          <div className={`${styles.panel} ${mstyles.box} ${mstyles.support}`} data-testid="support">
             <h2>
               <FactWord topic="stat.barometer" label={t('liveMatch.barometerTitle')} />
             </h2>

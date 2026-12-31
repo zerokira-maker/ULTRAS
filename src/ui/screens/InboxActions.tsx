@@ -158,7 +158,7 @@ export function TaskPanel({ message }: { message: InboxMessage }) {
         </p>
       )}
       {task.trust && (
-        <p>
+        <p className={cstyles.trust}>
           <FactWord topic="word.career.trust" label={t(`inboxExt.trust.${task.trust}`)} />
         </p>
       )}

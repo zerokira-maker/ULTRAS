@@ -119,3 +119,8 @@
 .pickerWide {
   width: min(48rem, 94vw);
 }
+
+/* Away from the name above: the touch area of the word would cover it. */
+.trust {
+  margin-top: 0.5rem;
+}

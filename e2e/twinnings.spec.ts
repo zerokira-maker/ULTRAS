@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { answerPending, inboxRows, openInbox, pressContinue, moveTo } from './helpers';
+import { actionsIn, answerPending, inboxRows, openInbox, pressContinue, moveTo } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -211,17 +211,11 @@ test('the leader breaks a twinning', async ({ page }) => {
 
 test('an ordinary member reads how things stand, and nothing more', async ({ page }) => {
   const { section } = await openTie(page, withTie('card-holder', 65, 'friendly'));
-  const reason = section.getByText('Decide il capo del gruppo');
-  await expect(reason).toHaveCount(1);
-  const reasonId = await reason.getAttribute('id');
-  for (const button of [twin(section), breakFriendly(section)]) {
-    await expectBlocked(button, true);
-    await expect(button).toHaveAttribute('aria-describedby', reasonId!);
-    // Playwright waits for an aria-disabled button to be enabled: a user does not.
-    await button.click({ force: true });
-    await button.press('Enter');
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-  }
+  // What others can do is told once, with the roles it takes, and there is nothing to press.
+  await expect(section.getByRole('heading', { name: 'Cosa può fare il gruppo' })).toBeVisible();
+  await expect(section.getByRole('listitem')).toHaveText(['Proponi il gemellaggio', "Rompi l'amicizia"]);
+  await expect(section.getByText(/^Chi può: .*[Cc]apo del gruppo/)).toHaveCount(1);
+  await expect(actionsIn(section)).toHaveCount(0);
   await expect(section.getByTestId('tie-pending')).toHaveCount(0);
   await expect(page.getByRole('alert')).toHaveCount(0);
   await shoot(page, 'member');
