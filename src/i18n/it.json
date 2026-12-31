@@ -2808,7 +2808,7 @@
       "failure": {
         "title": "Manifesti staccati",
         "body": {
-          "v1": "Il giorno dopo metà sono strappati. Non è stato il vento: hanno lasciato solo gli angoli.",
+          "v1": "Il giorno dopo metà sono strappati. Li hanno tirati via a mano: restano solo gli angoli.",
           "v2": "Un negoziante se n'è trovati quattro sulla saracinesca. Li ha tolti lui, poi ha chiamato i vigili."
         }
       }
@@ -17434,7 +17434,7 @@
         "rival": {
           "v1": "Passa {opponent}: gol di {scorer}. {score}.",
           "v2": "La sblocca {scorer}, e adesso tocca a noi rincorrere.",
-          "v3": "Primo affondo vero di {opponent} e primo gol. {scorer}.",
+          "v3": "Primo affondo vero {opponent, del} e primo gol. {scorer}.",
           "v4": "Un buco in mezzo, {scorer} ci si infila. Sotto di uno."
         }
       },
@@ -17446,7 +17446,7 @@
         },
         "rival": {
           "v1": "Rimontati. {scorer} porta avanti {opponent}: {score}.",
-          "v2": "Avevamo la partita in mano, ora è di {opponent}. Segna {scorer}, {score}.",
+          "v2": "Avevamo la partita in mano, ora è {opponent, del}. Segna {scorer}, {score}.",
           "v3": "{scorer} chiude la loro rimonta. {score}."
         }
       },
@@ -17821,7 +17821,7 @@
         "v1": "Angolo per {opponent}.",
         "v2": "{opponent} dalla bandierina, i nostri prendono l'uomo.",
         "v3": "Batte {footballer}, svetta uno dei nostri.",
-        "v4": "Angolo di {opponent} che attraversa tutta l'area. Nessuno ci arriva, meno male.",
+        "v4": "Angolo {opponent, del} che attraversa tutta l'area. Nessuno ci arriva, meno male.",
         "v5": "Spinte, trattenute, poi le mani del portiere sopra a tutti.",
         "v6": "La mettiamo ancora sul fondo: {opponent} batte un altro angolo.",
         "v7": "Corner {opponent, del}, {footballer} la mette sul primo palo e {club, il} libera."
@@ -17871,7 +17871,7 @@
         "v4": "L'arbitro corre verso il dischetto senza voltarsi. È rigore, è nostro."
       },
       "rival": {
-        "v1": "Rigore a {opponent}. Dalla curva viene giù di tutto, a voce.",
+        "v1": "Rigore {opponent, al}. Dalla curva viene giù di tutto, a voce.",
         "v2": "Gamba lunga in area, l'arbitro non aspetta altro. Rigore contro.",
         "v3": "Giù {footballer}, il fischio è immediato: rigore per {opponent}.",
         "v4": "Rigore contro. La curva comincia a fischiare e non smette più."
@@ -17905,7 +17905,7 @@
     },
     "fullTime": {
       "win": {
-        "v1": "È finita: {score} su {opponent}. La squadra viene sotto la curva.",
+        "v1": "È finita: {score} {opponent, sul}. La squadra viene sotto la curva.",
         "v2": "{score} e a casa {opponent}. Vittoria guadagnata.",
         "v3": "{score} finale. {club, il_cap} batte {opponent} e saluta il settore.",
         "v4": "Finisce {score}. Mani alzate e cori, in curva nessuno ha fretta di uscire."
@@ -17928,7 +17928,7 @@
       },
       "collapse": {
         "v1": "{score}. Eravamo avanti noi, ed è la cosa che brucia di più.",
-        "v2": "Rimontati e battuti da {opponent}: {score}."
+        "v2": "Rimontati e battuti {opponent, dal}: {score}."
       }
     },
     "crowd": {
@@ -18778,7 +18778,7 @@
         },
         "rival": {
           "v1": "Ne siamo usciti: {opponent} rallenta.",
-          "v2": "La sfuriata di {opponent} è passata."
+          "v2": "La sfuriata {opponent, del} è passata."
         }
       }
     },

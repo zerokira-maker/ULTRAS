@@ -283,16 +283,16 @@ describe('match sound: the curva', () => {
     const told: string[] = [];
     const walk = (node: unknown, path: string) => {
       if (typeof node === 'string') {
-        if (/fisch|curva,? protesta|protestano in campo e in curva/i.test(node)) told.push(path);
+        if (/fisch|curva,? protesta|in campo protestano .* in curva tutti|dalla curva viene giù di tutto|in curva non la prendono bene/i.test(node)) told.push(path);
       } else for (const [k, v] of Object.entries(node as object)) walk(v, path ? `${path}.${k}` : k);
     };
     const { closed: _, ...open } = it_.chronicle;
     walk(open, '');
     const others = [
       // The referee.
-      ...['period.start.H1.v1', 'period.end.H2.v2', 'foul.own.v1', 'foul.own.v6', 'fullTime.win.v2', 'fullTime.draw.v2', 'fullTime.loss.v2'],
-      // Joy, and a silence.
-      ...['shot.penalty.off.rival.v2', 'curva.silence.v12'],
+      ...['period.start.H1.v3', 'period.end.H1.v2', 'period.end.ET2.v3', 'foul.own.v4', 'penaltyAwarded.rival.v3', 'derby.start.v3'],
+      // Silences: the whistles are over, or there are none.
+      ...['goal.penalty.rival.v2', 'curva.silence.v12'],
     ];
     expect(told.filter((k) => !k.startsWith('curva.whistles.') && !others.includes(k)).sort()).toEqual([...standsCfg.whistled].sort());
     expect(Object.keys(audio.crowd.moods).sort()).toEqual([...MOODS].sort());

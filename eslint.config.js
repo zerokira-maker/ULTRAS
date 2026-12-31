@@ -32,7 +32,7 @@ const determinismRules = {
 };
 
 export default tseslint.config(
-  { ignores: ['dist', 'dev-dist', 'node_modules', 'coverage'] },
+  { ignores: ['dist', 'dev-dist', 'node_modules', 'coverage', 'prove.local'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
