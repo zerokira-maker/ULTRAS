@@ -879,9 +879,9 @@ Richiesta: «vedere questo tipo di pop up più frequentemente … controlla tutt
 
 **Controlli (2026-12-31).** Revisione (`ultras-reviewer`): nessun segreto svelato; una trentina di frasi imprecise e quattro difetti dei riquadri, tutti corretti (fra questi l'etichetta «Tessere e quote» dei soldi personali, ora «Tessera del gruppo»: le quote mensili non le paga). Typecheck e lint puliti; test veloci 1.693 e lenti 202, verdi; Playwright 103 test: 101 verdi nell'ultimo giro intero, e due (`goals`, `twinnings`, percorso con le frecce) corretti e ripetuti da soli; salvataggi 43 su 43; file principale 2.993 KB su 4.096. Ogni riquadro delle 25 schermate aperto da uno script in italiano e in inglese (dentro lo schermo, col suo testo, console pulita): `npx playwright test -c prove.local/strumenti/ruoli/playwright.config.ts giro`. **Non provato:** un controller vero e uno schermo touch vero.
 
-### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo (David, 2026-12-31; blocchi 1-4 di 7, commit locali, **non pubblicati**)
+### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo, esperienza d'uso, interfaccia (David, 2026-12-31; blocchi 1-6 di 7, commit locali, **non pubblicati**)
 
-Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`) e 4 (`5fc97df`). Restano 5 (esperienza d'uso), 6 (interfaccia), 7 (altri testi). `determinism` passato dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
+Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`), 4 (`5fc97df`), 5 (`37a590e`) e 6 (il commit «Common styles and football screens»). Resta il 7 (altri testi). `determinism` passato dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
 
 **Blocco 1, partita** (`football.json` → `liveMatch.flow`, `chain`, `bench`)
 - **Inerzia** (`sim/football/flow.ts`; stato `LiveMatchState.flow` da −1 a +1, `spell`): attacchi, tiri e gol la spostano, cala ogni minuto. La curva la muove con `curvaFlow`, poco e con un tetto.
@@ -909,6 +909,18 @@ Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`) e 4 (`5fc97df`). Rest
 - `demands.minStrength` 0,1 → 0,05 durante le prove: con 0,1 un gruppo vecchio (fazione a 0,06) non riceveva mai richieste; ora 2 in 500 giorni.
 - Campi facoltativi: `career.trust`, `taskStreak`, `verdicts` (ultimi 6); `ActiveTask.stakes`; `TaskRecord.assignedBy/trust/streak`; `Faction.mood`; `Group.demand`, `lastDemandOn`. Estrazioni con `lot` (`core/lots.ts`): l'RNG del motore non si sposta.
 
+**Blocco 5, esperienza d'uso** (solo viste e schermate: nessun numero di bilanciamento, nessun campo nel salvataggio)
+- **Home:** «Da fare adesso» (`ui/screens/home/todo.ts`, `TodoPanel.tsx`), al massimo 3 cose col loro pulsante: decisione, compito, partita entro 7 giorni, biglietto, posto in curva, sede. La prossima partita è la scheda principale (`MatchPlanList`, prop `featured`).
+- **Piano partita:** le parti che spettano ad altri sono una riga ciascuna (`matchplan/OthersPanel.tsx`; `hasPanel`, `choiceOf` in `matchplan/logic.ts`).
+- **Trasferte:** «Vieni anche tu?» col prezzo in alto; tabella dei mezzi solo per chi decide. **Carriera:** cosa fa salire e quanto costa ogni posto e la visita in sede.
+- **Gruppo e Sede:** avviso e pulsante per frequentare (`group/JoinNotice.tsx`). **Società, Tifoserie, Questura:** «Cosa può fare il gruppo» coi ruoli (`group/GroupCan.tsx`, `whoCan(area)` in `guide/rules.ts`). **Membri:** la colonna della fazione non è più tagliata.
+- Campi delle viste: `MatchPlanView.commitment` (al posto di `availability`) e `opponentColors`; `CareerOptionsView.hub.raises`, `joining`, `stands`; `TripMatchView.own`; `commitmentIn` in `sim/career/job.ts`.
+
+**Blocco 6, interfaccia** (solo `src/ui` e i18n)
+- **Comuni:** `--success`, `--warning`, `--club-1`, `--club-2` in `global.css` (i colori veri del club, solo per strisce e fasce, mai sotto un testo; `applyClubColors`, `clubColorVars` in `accent.ts`); titolo di schermata con la striscia del club, titolo dei pannelli staccato; `.figures` (numeri importanti) in `screens.module.css`; `.facts` (una voce per riga) in `career.module.css`, usata nel Profilo.
+- **Classifiche:** legenda sopra la tabella con i posti di ogni zona, posizione nostra e punti dalle zone (`zoneRanges`, `zoneGaps` in `football/logic.ts`). **Risultati:** partite a coppie, divise per giorno (`groupByDate`). **Calendario:** «Prossima» (`nextMatchId`, `data-next`), risultato ed esito nella stessa colonna.
+- **Coppa:** griglia vera, la nostra partita per prima. **Albo d'oro:** club coi colori, il nostro evidenziato (`ClubNames`). **Scheda club:** fascia coi colori, posizione, forma, forza e obiettivo; ultime partite con l'esito (`OutcomeChip`).
+
 **Numeri, una stagione in due mondi** (`dinamiche.sh`; gli altri valori si muovono poco). Queste partite sono simulate: l'effetto di una curva guidata bene o male per una stagione **non è stato misurato**.
 
 | | Prima | Ora |
@@ -931,6 +943,8 @@ Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9
 **Fatto:** typecheck, lint, test veloci di partita, cronaca, campo, curva, poteri, testi e riquadri; `m10-direttivo-da-anni` aperto e giocato fino alla fine dopo il blocco 1; `m10-carriera-lunga` e `m10-inizio-carriera` aperti e giocati fino a metà primo tempo dopo il blocco 2. Il test sui tempi in `football.test` può fallire se il computer è carico: da solo passa.
 
 **Blocchi 3 e 4:** typecheck, lint, test veloci dei file toccati, `determinism`; tre partite `m10-*` aperte e simulate per 500 giorni senza errori. Da sistemare nel blocco 7: i testi dell'esito di uno scontro iniziano in minuscolo («al deflusso, …»).
+
+**Blocchi 5 e 6:** typecheck, lint, test veloci di schermate, testi e riquadri; foto a 1280×720 di `m10-inizio-carriera` e `m10-direttivo-da-anni` senza errori né scorrimento laterale. `dinamiche.sh` dopo il 5: numeri uguali a dopo il 4. Le prove `e2e/{guide,matchday,society}.spec.ts` sono state adattate alle schermate nuove ma **mai lanciate**. **Non visti:** le schermate nuove in inglese, col controller, una stagione passata in Classifiche, una giornata su più giorni.
 
 **Prima di pubblicare:** test completi (veloci e lenti), Playwright e la prova dei salvataggi. **Non fatti.** Da guardare: controller sul pannello della curva; con ruoli alti il pannello scorre a 1280×720.
 
