@@ -879,9 +879,9 @@ Richiesta: «vedere questo tipo di pop up più frequentemente … controlla tutt
 
 **Controlli (2026-12-31).** Revisione (`ultras-reviewer`): nessun segreto svelato; una trentina di frasi imprecise e quattro difetti dei riquadri, tutti corretti (fra questi l'etichetta «Tessere e quote» dei soldi personali, ora «Tessera del gruppo»: le quote mensili non le paga). Typecheck e lint puliti; test veloci 1.693 e lenti 202, verdi; Playwright 103 test: 101 verdi nell'ultimo giro intero, e due (`goals`, `twinnings`, percorso con le frecce) corretti e ripetuti da soli; salvataggi 43 su 43; file principale 2.993 KB su 4.096. Ogni riquadro delle 25 schermate aperto da uno script in italiano e in inglese (dentro lo schermo, col suo testo, console pulita): `npx playwright test -c prove.local/strumenti/ruoli/playwright.config.ts giro`. **Non provato:** un controller vero e uno schermo touch vero.
 
-### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo, esperienza d'uso, interfaccia (David, 2026-12-31; blocchi 1-6 di 7, commit locali, **non pubblicati**)
+### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo, esperienza d'uso, interfaccia, testi (David, 2026-12-31; blocchi 1-7, testi in parte, commit locali, **non pubblicati**)
 
-Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`), 4 (`5fc97df`), 5 (`37a590e`) e 6 (il commit «Common styles and football screens»). Resta il 7 (altri testi). `determinism` passato dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
+Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`), 4 (`5fc97df`), 5 (`37a590e`) e 6 (il commit «Common styles and football screens»). Il 7 (testi) è fatto in parte: vedi sotto. `determinism` passato dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
 
 **Blocco 1, partita** (`football.json` → `liveMatch.flow`, `chain`, `bench`)
 - **Inerzia** (`sim/football/flow.ts`; stato `LiveMatchState.flow` da −1 a +1, `spell`): attacchi, tiri e gol la spostano, cala ogni minuto. La curva la muove con `curvaFlow`, poco e con un tetto.
@@ -921,6 +921,14 @@ Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`), 4 (`5fc97df`), 5 (`3
 - **Classifiche:** legenda sopra la tabella con i posti di ogni zona, posizione nostra e punti dalle zone (`zoneRanges`, `zoneGaps` in `football/logic.ts`). **Risultati:** partite a coppie, divise per giorno (`groupByDate`). **Calendario:** «Prossima» (`nextMatchId`, `data-next`), risultato ed esito nella stessa colonna.
 - **Coppa:** griglia vera, la nostra partita per prima. **Albo d'oro:** club coi colori, il nostro evidenziato (`ClubNames`). **Scheda club:** fascia coi colori, posizione, forma, forza e obiettivo; ultime partite con l'esito (`OutcomeChip`).
 
+**Blocco 7, testi** (solo `it.json` ed `en.json`: 684 testi inglesi cambiati e gli italiani corrispondenti; nessuna chiave nuova, nessun numero, nessun campo)
+- **Riscritti:** notizie, compiti e inbox (scontri, questura, carriera, calcio); eventi `matchday`, `stadium-matchday`, `trips-travel`; le frasi più piatte di `group-life`, `hub-group`, `weather-rivalry`, `money-club`, `mistakes-consequences`. Fatti concreti al posto dei commenti generici. I testi già buoni e molti titoli sono rimasti com'erano.
+- **Corretti:** gli esiti degli scontri non iniziano più in minuscolo ({place} sta dentro la frase); articoli davanti ai club («contro il…», con `{opponent, il}`); frasi al maschile per il protagonista nei testi riscritti; notizie che davano per certi fatti non controllati (trasferta «infrasettimanale», «gruppo di casa» in trasferta).
+- **Regole per chi continua:** niente giorni della settimana (lo controlla `dayNames.test.ts`); in inglese virgolette dritte, «hub» per la sede, «the curva».
+- **Restano da riscrivere:** `group-ideology`, `inbox-recurring`, `inbox-group`, `group-factions`, `group-votes`, `group-splits`, `life-pressure`, `clashes-aftermath`, `law-police`, `trips-encounters`, `career-basics`; ruoli, cori e interfaccia (922 voci). `testi55.py elenco` conta ancora anche i testi già riscritti.
+- **Ancora al maschile:** qualche frase negli eventi non toccati o toccati in parte (`supervisor-reproach`, `club-new-sponsor`, `coach-under-fire`…): da cercare con «sei …ato/…ito».
+- **Strumento:** `python prove.local/strumenti/testi-scrivi.py <cartella> <nome>` scrive `<nome>.new` (righe «chiave o numero | italiano | english», i numeri secondo `<nome>.lst`, che deve esistere anche vuoto); a differenza di `testi55.py` accetta `{opponent, il}` al posto di `{opponent}`.
+
 **Numeri, una stagione in due mondi** (`dinamiche.sh`; gli altri valori si muovono poco). Queste partite sono simulate: l'effetto di una curva guidata bene o male per una stagione **non è stato misurato**.
 
 | | Prima | Ora |
@@ -942,9 +950,11 @@ Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9
 
 **Fatto:** typecheck, lint, test veloci di partita, cronaca, campo, curva, poteri, testi e riquadri; `m10-direttivo-da-anni` aperto e giocato fino alla fine dopo il blocco 1; `m10-carriera-lunga` e `m10-inizio-carriera` aperti e giocati fino a metà primo tempo dopo il blocco 2. Il test sui tempi in `football.test` può fallire se il computer è carico: da solo passa.
 
-**Blocchi 3 e 4:** typecheck, lint, test veloci dei file toccati, `determinism`; tre partite `m10-*` aperte e simulate per 500 giorni senza errori. Da sistemare nel blocco 7: i testi dell'esito di uno scontro iniziano in minuscolo («al deflusso, …»).
+**Blocchi 3 e 4:** typecheck, lint, test veloci dei file toccati, `determinism`; tre partite `m10-*` aperte e simulate per 500 giorni senza errori.
 
 **Blocchi 5 e 6:** typecheck, lint, test veloci di schermate, testi e riquadri; foto a 1280×720 di `m10-inizio-carriera` e `m10-direttivo-da-anni` senza errori né scorrimento laterale. `dinamiche.sh` dopo il 5: numeri uguali a dopo il 4. Le prove `e2e/{guide,matchday,society}.spec.ts` sono state adattate alle schermate nuove ma **mai lanciate**. **Non visti:** le schermate nuove in inglese, col controller, una stagione passata in Classifiche, una giornata su più giorni.
+
+**Blocco 7:** typecheck, lint, test di i18n, testi e giorni; `m10-direttivo-da-anni` aperto in Inbox e Media. **Non riletti** nel gioco uno per uno, né in inglese.
 
 **Prima di pubblicare:** test completi (veloci e lenti), Playwright e la prova dei salvataggi. **Non fatti.** Da guardare: controller sul pannello della curva; con ruoli alti il pannello scorre a 1280×720.
 
