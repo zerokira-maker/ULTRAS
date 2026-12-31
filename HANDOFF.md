@@ -879,9 +879,9 @@ Richiesta: «vedere questo tipo di pop up più frequentemente … controlla tutt
 
 **Controlli (2026-12-31).** Revisione (`ultras-reviewer`): nessun segreto svelato; una trentina di frasi imprecise e quattro difetti dei riquadri, tutti corretti (fra questi l'etichetta «Tessere e quote» dei soldi personali, ora «Tessera del gruppo»: le quote mensili non le paga). Typecheck e lint puliti; test veloci 1.693 e lenti 202, verdi; Playwright 103 test: 101 verdi nell'ultimo giro intero, e due (`goals`, `twinnings`, percorso con le frecce) corretti e ripetuti da soli; salvataggi 43 su 43; file principale 2.993 KB su 4.096. Ogni riquadro delle 25 schermate aperto da uno script in italiano e in inglese (dentro lo schermo, col suo testo, console pulita): `npx playwright test -c prove.local/strumenti/ruoli/playwright.config.ts giro`. **Non provato:** un controller vero e uno schermo touch vero.
 
-### 0.19 Dinamiche: motore partita e motore curva (David, 2026-12-31; blocchi 1 e 2 di 7, commit locali, **non pubblicati**)
+### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo (David, 2026-12-31; blocchi 1-4 di 7, commit locali, **non pubblicati**)
 
-Il prompt di David ha 7 blocchi: fatti solo l'1 e il 2. Restano 3 (scontri e trasferte), 4 (carriera e gruppo), 5 (esperienza d'uso), 6 (interfaccia), 7 (altri testi). `determinism` va lanciato una volta dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
+Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`) e 4 (`5fc97df`). Restano 5 (esperienza d'uso), 6 (interfaccia), 7 (altri testi). `determinism` passato dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
 
 **Blocco 1, partita** (`football.json` → `liveMatch.flow`, `chain`, `bench`)
 - **Inerzia** (`sim/football/flow.ts`; stato `LiveMatchState.flow` da −1 a +1, `spell`): attacchi, tiri e gol la spostano, cala ogni minuto. La curva la muove con `curvaFlow`, poco e con un tetto.
@@ -896,23 +896,45 @@ Il prompt di David ha 7 blocchi: fatti solo l'1 e il 2. Restano 3 (scontri e tra
 - Stato facoltativo in `PanelState`: `pace, done, goal, seen, last`. Nessun dado nuovo. I gesti di persona ora possono muovere un po' l'inerzia (mai i dadi).
 - **Pannello:** «Com'è andata» sotto il barometro (`LastAction`) dice dopo l'azione quanto ha reso e fino a due motivi; energia e tensione anche a parole; nella libreria, da quanto un coro è stato cantato. Durante la partita prende il posto della riga dell'indice di tifo prepartita, che resta nel riepilogo e per chi non è allo stadio.
 
+**Blocco 3, scontri e trasferte** (`clashes.json` → `phases`; `trips.json` → `transports`, `journey`)
+- **Tre fasi** (`sim/clashes/phases.ts`): avvicinamento, contatto, tenuta. Ogni fattore della potenza pesa soprattutto in una fase, le quote sommano a 1, quindi le probabilità restano quelle della potenza. Chi crolla presto non gioca l'ultima fase; la polizia chiude nella fase in cui arriva. `resolution.noiseSd` (0,9) tolto: ora il rumore è 0,5 per fase.
+- **«Com'è andata»** nel messaggio dell'esito (`sim/clashes/story.ts`, query `getClashStory`, `ui/screens/inbox/ClashStory.tsx`): le fasi e il motivo di ognuna. Solo dopo, mai prima. `refId` del messaggio = id dello scontro.
+- **Trasferte** (`sim/trips/character.ts`): stanchezza secondo mezzo e distanza, le auto sparpagliano il gruppo, gli ostili si incontrano più spesso per strada; partenza e rientro raccontati secondo mezzo, distanza e risultato. Schermata Trasferte: «Come si arriva».
+- Campi facoltativi: `ClashRecord.phases`, `ClashContext.travel`.
+
+**Blocco 4, carriera e gruppo** (`career.json` → `tasks.trust`, `tasks.stakes`, `tasks.assign`, `candidacy.weakBelow`, `votes.weights.trust`; `group.json` → `demands`)
+- **Fiducia** (`sim/career/trust.ts`): parte da 50; compito riuscito +6, fallito −7, ignorato −14, rifiutato −4. Fiducia da 62 e due compiti riusciti di fila portano compiti importanti, che valgono ×1,5 nel bene e nel male. Conta nelle candidature e nei voti.
+- **Verdetto** (`sim/career/verdict.ts`, `ui/screens/career/Verdict.tsx`): dopo una candidatura, chi era per te, chi no, perché, e cosa ti manca. Nel messaggio della risposta e in Carriera → Ruoli.
+- **Fazioni** (`sim/group/demands.ts`): umore da −3 a 3 (colonna «Umore» in Gruppo) e richieste (`voice`, `calm`, `bold`, `funds`): il capo accetta, media o rifiuta; gli altri sostengono, restano fuori o parlano contro, e decide il capo. 5 giorni per rispondere, almeno 100 fra una richiesta e l'altra. Una fazione scontenta aumenta il rischio di scissione; gli scontri muovono gli umori.
+- `demands.minStrength` 0,1 → 0,05 durante le prove: con 0,1 un gruppo vecchio (fazione a 0,06) non riceveva mai richieste; ora 2 in 500 giorni.
+- Campi facoltativi: `career.trust`, `taskStreak`, `verdicts` (ultimi 6); `ActiveTask.stakes`; `TaskRecord.assignedBy/trust/streak`; `Faction.mood`; `Group.demand`, `lastDemandOn`. Estrazioni con `lot` (`core/lots.ts`): l'RNG del motore non si sposta.
+
 **Numeri, una stagione in due mondi** (`dinamiche.sh`; gli altri valori si muovono poco). Queste partite sono simulate: l'effetto di una curva guidata bene o male per una stagione **non è stato misurato**.
 
 | | Prima | Ora |
 |---|---|---|
-| Gol a partita | 2,59 / 2,55 | 2,57 / 2,54 |
-| Vittorie in casa | 45,2 / 44,3% | 45,5 / 45,4% |
-| Pareggi | 26,4 / 27,4% | 24,7 / 26,5% |
-| 0-0 | 7,1 / 8,7% | 7,9 / 8,1% |
-| 5 gol o più | 12,6 / 12% | 12,1 / 11,6% |
+| Gol a partita | 2,59 / 2,55 | 2,57 / 2,55 |
+| Vittorie in casa | 45,2 / 44,3% | 45,5 / 45,5% |
+| Pareggi | 26,4 / 27,4% | 24,8 / 26,5% |
+| 0-0 | 7,1 / 8,7% | 7,9 / 8% |
+| 5 gol o più | 12,6 / 12% | 12,1 / 11,7% |
+| Rispetto del gruppo | 63 / 79 | 68 / 73 |
+| Coesione | 71 / 67 | 80 / 70 |
+| Cassa (€) | 3058 / 1383 | 3018 / 1785 |
+| Persone | 181 / 154 | 178 / 152 |
+| Scontri | 8 / 6 | 9 / 6 |
+
+`dinamiche.sh` dà gli stessi numeri dopo il blocco 3 e dopo il 4: non mostra gli effetti del blocco 4. Quelli sono stati guardati solo su salvataggi vecchi (500 giorni), prima di abbassare la soglia su tre, dopo su uno (`m10-direttivo-da-anni`). **Non misurati:** quanti compiti diventano importanti, quanto la fiducia sposta le candidature, quante scissioni in più.
 
 Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9 → 6; attacchi 16 → 11; recuperi 8 (nuovi). In `tests/pitch.test.ts` la velocità massima della palla è passata da 3,8 a 3,9: due passaggi affrettati arrivano a 3,86.
 
 **Fatto:** typecheck, lint, test veloci di partita, cronaca, campo, curva, poteri, testi e riquadri; `m10-direttivo-da-anni` aperto e giocato fino alla fine dopo il blocco 1; `m10-carriera-lunga` e `m10-inizio-carriera` aperti e giocati fino a metà primo tempo dopo il blocco 2. Il test sui tempi in `football.test` può fallire se il computer è carico: da solo passa.
 
-**Prima di pubblicare:** test completi (veloci e lenti, `determinism` compreso), Playwright e la prova dei salvataggi. **Non fatti.** Da guardare: controller sul pannello della curva; con ruoli alti il pannello scorre a 1280×720.
+**Blocchi 3 e 4:** typecheck, lint, test veloci dei file toccati, `determinism`; tre partite `m10-*` aperte e simulate per 500 giorni senza errori. Da sistemare nel blocco 7: i testi dell'esito di uno scontro iniziano in minuscolo («al deflusso, …»).
 
-**Strumento:** `ACT="Canta a,Battimani" node prove.local/strumenti/foto-partita.cjs <salvataggio> <minuto> "" <nome>`, da lanciare da solo.
+**Prima di pubblicare:** test completi (veloci e lenti), Playwright e la prova dei salvataggi. **Non fatti.** Da guardare: controller sul pannello della curva; con ruoli alti il pannello scorre a 1280×720.
+
+**Strumento:** `ACT="Canta a,Battimani" node prove.local/strumenti/foto-partita.cjs <salvataggio> <minuto> "" <nome>`, da lanciare da solo. `SAVE=<salvataggio> npx vitest run --config prove.local/strumenti/vitest.config.ts fazioni` (o `verdetto`): 500 giorni di una partita vecchia, con le richieste delle fazioni (o fino a una candidatura votata). Partite pronte in `prove.local/`: `d4-richiesta-fazione`, `d4-candidatura-votata`.
 
 ---
 
