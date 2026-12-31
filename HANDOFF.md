@@ -11,8 +11,8 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **Ultimo giro completo dei controlli:** 2026-12-31, sulle modifiche della 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
-- **Online su https://zerokira-maker.github.io/ULTRAS/:** `9d3afcd` (2026-12-31, su richiesta di David; prima `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
+- **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
+- **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
 - **Prossimo passo:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c restano in attesa finché non li chiede: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Riquadri ovunque in `9d3afcd`. Pubblicato tutto fino a `9d3afcd` (2026-12-31). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
@@ -879,7 +879,7 @@ Richiesta: «vedere questo tipo di pop up più frequentemente … controlla tutt
 
 **Controlli (2026-12-31).** Revisione (`ultras-reviewer`): nessun segreto svelato; una trentina di frasi imprecise e quattro difetti dei riquadri, tutti corretti (fra questi l'etichetta «Tessere e quote» dei soldi personali, ora «Tessera del gruppo»: le quote mensili non le paga). Typecheck e lint puliti; test veloci 1.693 e lenti 202, verdi; Playwright 103 test: 101 verdi nell'ultimo giro intero, e due (`goals`, `twinnings`, percorso con le frecce) corretti e ripetuti da soli; salvataggi 43 su 43; file principale 2.993 KB su 4.096. Ogni riquadro delle 25 schermate aperto da uno script in italiano e in inglese (dentro lo schermo, col suo testo, console pulita): `npx playwright test -c prove.local/strumenti/ruoli/playwright.config.ts giro`. **Non provato:** un controller vero e uno schermo touch vero.
 
-### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo, esperienza d'uso, interfaccia, testi (David, 2026-12-31; blocchi 1-7, testi in parte, commit locali, **non pubblicati**)
+### 0.19 Dinamiche: partita, curva, scontri e trasferte, carriera e gruppo, esperienza d'uso, interfaccia, testi (David, 2026-12-31; blocchi 1-7, testi in parte; pubblicati lo stesso giorno, codice `fcb6f8c`)
 
 Il prompt di David ha 7 blocchi: fatti 1, 2, 3 (`ee58890`), 4 (`5fc97df`), 5 (`37a590e`) e 6 (il commit «Common styles and football screens»). Il 7 (testi) è fatto in parte: vedi sotto. `determinism` passato dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
 
@@ -956,7 +956,7 @@ Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9
 
 **Blocco 7:** typecheck, lint, test di i18n, testi e giorni; `m10-direttivo-da-anni` aperto in Inbox e Media. **Non riletti** nel gioco uno per uno, né in inglese.
 
-**Verifica finale (2026-12-31, commit `6ca085d`…`fcb6f8c`, non pubblicati).** Primo giro completo:
+**Verifica finale (2026-12-31, commit `6ca085d`…`fcb6f8c`).** Primo giro completo:
 - **Test veloci:** 1706 su 1710. Tre errori veri; il quarto era il test di velocità, che da solo passa.
 - **Test lenti:** 202 su 203. **Playwright:** 93 su 103.
 - **Salvataggi:** le 9 partite `m10-*` e `d4-*` si aprono, vanno avanti 60 giorni (100 per `m10-storia-a-meta`, che parte a giugno), si salvano e si ricaricano uguali. `partita-david` non c'era.
@@ -964,7 +964,7 @@ Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9
 
 Corretti nel gioco: sette articoli davanti ai club nella cronaca; un accenno al vento in `matchday-posters`; a 1280×720 metà dei comandi della curva era fuori dallo schermo (regole per schermi bassi in `match.module.css`); la parola «fiducia» copriva il nome di chi assegna il compito. Le altre prove sono state adattate ai testi e alle schermate nuove. `prove.local` è fuori da lint. `src/sim` non è stato toccato.
 
-Dopo le correzioni, le prove fallite sono passate rilanciate a gruppi. L'ultimo ritocco (`fcb6f8c`, solo CSS) è stato guardato nel browser. **Il giro completo dopo le correzioni è stato interrotto all'inizio: riprendere da qui** con typecheck, lint, `test:fast`, `test:slow` e `test:e2e`; se tutto è verde, aggiornare questa sezione e la 1, poi pubblicare (l'ultimo commit senza `[skip ci]`).
+Dopo le correzioni, le prove fallite sono passate rilanciate a gruppi. L'ultimo ritocco (`fcb6f8c`, solo CSS) è stato guardato nel browser. **Giro completo dopo le correzioni:** typecheck e lint puliti, Playwright 103 su 103, test lenti 203 su 203, veloci 1709 su 1710: mancava solo il test di velocità (216 ms a computer carico), che da solo passa tre volte su tre (circa 123 ms).
 
 Prova nel browser: `SAVES=<cartella con le copie> npx playwright test -c prove.local/finale/config.ts finale` con l'anteprima accesa sulla 4173. Salvataggi: `SAVES=<cartella> npx vitest run --config prove.local/strumenti/vitest.config.ts verifica-finale`.
 
@@ -981,7 +981,7 @@ David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md):
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: `9d3afcd`, 2026-12-31; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `fcb6f8c`, 2026-12-31; prima `9d3afcd`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
 
 ---
 
