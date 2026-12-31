@@ -6,6 +6,7 @@ import type { CurvaRelationView } from '@/sim/group/views';
 import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusStop } from '../../components/FocusStop';
+import { FactWord } from '../../guide/Words';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { mediationAccess, mediationOf } from './logic';
 import { useKeptFocus } from './useKeptFocus';
@@ -38,7 +39,9 @@ export function Relations({
   return (
     <>
       <section {...kept} className={styles.panel} aria-labelledby="curva-relations-title">
-        <h2 id="curva-relations-title">{t('curvaUi.relationsTitle')}</h2>
+        <h2 id="curva-relations-title">
+          <FactWord topic="word.curva.relations" label={t('curvaUi.relationsTitle')} />
+        </h2>
         {reason && (
           <p id={SHARED_REASON_ID} className={cstyles.sub}>
             {t(reason)}
@@ -83,6 +86,7 @@ export function Relations({
                     focusKey={rowKey(r)}
                     className={cstyles.action}
                     aria-label={`${t('curvaUi.mediate.button')}: ${group} – ${other}`}
+                    hint={{ topic: 'word.curva.mediate', name: t('curvaUi.mediate.button') }}
                     aria-disabled={m.blockedKey !== null}
                     aria-describedby={m.blockedKey ? reasonId : undefined}
                     onPress={() => {

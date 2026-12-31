@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { HqPlaceView, HqView } from '@/sim/group/hqViews';
 import { ConfirmDialog } from '../../components/Dialog';
 import { FocusStop } from '../../components/FocusStop';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { formatCurrency } from '../../format';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -58,18 +59,18 @@ export function HqPanel({ hq }: { hq: HqView }) {
   return (
     <>
       <section {...kept} className={styles.panel} aria-labelledby="hq-title" data-testid="hq-panel">
-        <h2 id="hq-title">{t('hqUi.title')}</h2>
+        <h2 id="hq-title"><FactWord topic="word.group.hqPlace" label={t('hqUi.title')} /></h2>
         <dl className={cstyles.stats}>
           <div>
             <dt>{t('hqUi.today')}</dt>
             <dd data-testid="hq-today">{t(`groupUi.hq.${hq.place}`)}</dd>
           </div>
           <div>
-            <dt>{t('hqUi.rent')}</dt>
+            <dt><FactWord topic="word.finance.rent" label={t('hqUi.rent')} /></dt>
             <dd>{euro(hq.rent)}</dd>
           </div>
           <div>
-            <dt>{t('hqUi.store')}</dt>
+            <dt><FactWord topic="word.group.store" label={t('hqUi.store')} /></dt>
             <dd data-testid="hq-store">{t('hqUi.used', { used: hq.used, capacity: hq.capacity })}</dd>
           </div>
         </dl>

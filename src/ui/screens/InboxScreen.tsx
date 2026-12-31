@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ScreenWord } from '../guide/Words';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
@@ -59,7 +60,7 @@ export function InboxScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="inbox-title">
-      <h1 id="inbox-title">{t('inbox.title')}</h1>
+      <h1 id="inbox-title"><ScreenWord screen="inbox" label={t('inbox.title')} /></h1>
       {inbox.length === 0 ? (
         <p className={styles.dim}>{t('inbox.empty')}</p>
       ) : (

@@ -6,6 +6,7 @@ import { FocusButton } from '../components/FocusButton';
 import { NameText } from '../components/NameLink';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatDate } from '../format';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
@@ -42,7 +43,7 @@ function Changes({
   const language = useLanguage();
   return (
     <div className={styles.panel} data-testid="fanbase-changes">
-      <h2>{t('fanbasesUi.changesTitle')}</h2>
+      <h2><FactWord topic="word.fanbases.changes" label={t('fanbasesUi.changesTitle')} /></h2>
       {changes.length === 0 ? (
         <p className={styles.dim}>{t('fanbasesUi.noChanges')}</p>
       ) : (
@@ -121,6 +122,7 @@ function Fanbases({ data }: { data: FanbasesView }) {
             ...typesIn(data.pairs, view.scope).map((type) => ({
               value: type,
               label: t(`rivalry.type.${type}`),
+              topic: `word.fanbases.${type}` as const,
             })),
           ]}
         />
@@ -166,7 +168,7 @@ export function FanbasesScreen() {
   const q = useSimQuery((c) => c.getFanbases(), [snapshot]);
   return (
     <section className={styles.screen} aria-labelledby="fanbases-title">
-      <h1 id="fanbases-title">{t('fanbasesUi.title')}</h1>
+      <h1 id="fanbases-title"><ScreenWord screen="fanbases" label={t('fanbasesUi.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {q.data && <Fanbases data={q.data} />}
       </QueryView>

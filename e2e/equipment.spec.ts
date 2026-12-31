@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { playAFewStops } from './helpers';
+import { playAFewStops, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -152,7 +152,7 @@ test('without money the button says why; a member only looks, in English too', a
   await open(page, withStock('card-holder', 9000));
   await goTo(page, 'Sede');
   await expect(panel.getByTestId('equipment-flag')).toBeVisible();
-  await expect(panel.getByRole('button')).toHaveCount(0);
+  await expect(actionsIn(panel)).toHaveCount(0);
   await expect(panel).toContainText('Se ne occupa chi guida il gruppo');
   await goTo(page, 'Impostazioni');
   await page.getByRole('radio', { name: 'English' }).click();

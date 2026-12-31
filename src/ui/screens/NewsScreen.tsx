@@ -14,6 +14,12 @@ import { MEDIA_TABS, type MediaTab, type MediaUiState, type NewsFilter } from '.
 import styles from './screens.module.css';
 import mstyles from './media/media.module.css';
 
+const TAB_TOPIC = {
+  news: 'word.media.press',
+  social: 'word.media.page',
+  statements: 'word.media.statement',
+} as const;
+
 const update = (change: Partial<MediaUiState>) =>
   uiStore.setState((s) => ({ media: { ...s.media, ...change } }));
 
@@ -45,7 +51,7 @@ export function NewsScreen() {
                 label={t('mediaUi.tabs')}
                 value={tab}
                 onChange={(next) => update({ tab: next })}
-                options={MEDIA_TABS.map((value) => ({ value, label: t(`mediaUi.tab.${value}`) }))}
+                options={MEDIA_TABS.map((value) => ({ value, label: t(`mediaUi.tab.${value}`), topic: TAB_TOPIC[value] }))}
               />
               {tab === 'news' && (
                 <OptionGroup<NewsFilter>

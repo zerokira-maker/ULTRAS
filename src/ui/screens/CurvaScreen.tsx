@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
+import { ScreenWord } from '../guide/Words';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusRegion } from '../components/FocusRegion';
 import { QueryView } from './football/common';
@@ -23,7 +24,7 @@ export function CurvaScreen() {
   const openKeys = (curva?.groups ?? []).map((g) => openFocusKey(g.id));
   return (
     <section className={styles.screen} aria-labelledby="curva-title">
-      <h1 id="curva-title">{t('curvaUi.title')}</h1>
+      <h1 id="curva-title"><ScreenWord screen="curva" label={t('curvaUi.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {curva && life && (
           <>

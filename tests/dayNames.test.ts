@@ -43,6 +43,8 @@ const ALLOWED: Record<string, string[]> = {
     'event.yr-only-one.outcome.saturdays.body',
     'goal.good-worker.reached.v2',
     'goal.time-for-two',
+    'guide.word.newGame.shift-worker',
+    'guide.word.newGame.worker',
     'news.daspo-wave.body',
     'news.stadium-works.title',
     'news.transport-strike',

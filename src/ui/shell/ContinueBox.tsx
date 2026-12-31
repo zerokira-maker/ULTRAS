@@ -60,6 +60,7 @@ export function ContinueBox({
         data-state={state}
         aria-disabled={busy}
         aria-describedby={NOTE_ID}
+        hint={{ topic: 'word.top.continue', name: t('app.continue') }}
         onArrow={leaveContinue}
         onPress={() => {
           if (!busy) void actions.continueGame();

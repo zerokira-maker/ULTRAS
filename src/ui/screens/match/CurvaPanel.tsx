@@ -5,10 +5,11 @@ import type { PanelAction } from '@/data/schemas/matchdayBalance';
 import type { Deed } from '@/data/schemas/powersBalance';
 import type { CurvaPanelView } from '@/sim/support/views';
 import { useGameActions } from '../../store/gameStore';
-import { FocusButton } from '../../components/FocusButton';
+import { FocusButton, type HintText } from '../../components/FocusButton';
 import { FocusInput } from '../../components/FocusInput';
 import { FocusRegion } from '../../components/FocusRegion';
 import { OptionGroup } from '../../components/OptionGroup';
+import { FactWord } from '../../guide/Words';
 import { useBackHandler } from '../../input/back';
 import styles from '../screens.module.css';
 import mstyles from './match.module.css';
@@ -63,6 +64,9 @@ export function CurvaPanel({
     void act(input);
   };
 
+  /** Under an open menu the commands are only there to keep the place: nothing to stop on. */
+  const explained = (hint: HintText) => (menu === null ? { hint } : {});
+
   const doIt = async (deed: Deed) => {
     await actions.dispatch({ type: 'matchDeed', deed });
     onActed();
@@ -79,7 +83,7 @@ export function CurvaPanel({
 
   return (
     <div className={`${styles.panel} ${mstyles.box} ${mstyles.commands}`} data-testid="curva-panel">
-      <h2>{t('matchday.panel.title')}</h2>
+      <h2><FactWord topic="word.match.panel" label={t('matchday.panel.title')} /></h2>
       {!view.there && <p className={styles.dim}>{t(view.actions.some((a) => a.right === 'direct') ? 'matchday.panel.fromHome' : 'matchday.panel.idle')}</p>}
       {(view.there || view.actions.some((a) => a.right === 'direct')) && (
         // Hidden, not removed, under an open menu: the focus can come back to where it was.
@@ -91,6 +95,7 @@ export function CurvaPanel({
                   key={d.deed}
                   className={mstyles.command}
                   disabled={menu !== null || d.blocked !== null}
+                  {...explained({ topic: `word.match.${d.deed}`, name: t(`matchday.panel.deed.${d.deed}`) })}
                   onPress={() => void doIt(d.deed)}
                 >
                   {[
@@ -110,6 +115,7 @@ export function CurvaPanel({
                     variant="primary"
                     className={mstyles.command}
                     disabled={menu !== null || a.blocked !== null || !nextChant}
+                    {...explained({ topic: 'word.match.chant', name: t('matchday.panel.action.chant') })}
                     onPress={() => void act({ action: 'chant' })}
                   >
                     {label(a)}
@@ -121,6 +127,7 @@ export function CurvaPanel({
                     aria-expanded={menu === 'chants'}
                     // Time stands still in the menu: opening it with nothing to pick would be a dead end.
                     disabled={menu !== null || view.chants.every((c) => c.blocked !== null)}
+                    {...explained({ topic: 'word.plan.library', name: t('matchday.panel.library') })}
                     onPress={() => setMenu('chants')}
                   >
                     {t('matchday.panel.library')} <span aria-hidden="true">▾</span>
@@ -137,6 +144,7 @@ export function CurvaPanel({
                 className={mstyles.command}
                 variant={a.action === 'pyro' ? 'danger' : 'default'}
                 disabled={menu !== null || a.blocked !== null}
+                {...explained({ topic: `word.match.${a.action}`, name: t(`matchday.panel.action.${a.action}`) })}
                 onPress={() => (banner ? setMenu('banner') : void act({ action: a.action }))}
               >
                 <span>
@@ -192,6 +200,7 @@ export function CurvaPanel({
               options={view.topics.map((x) => ({
                 value: x.topic,
                 label: `${t(`matchday.topic.${x.topic}`)} (${t(`matchday.hint.${x.risk}`)})`,
+                topic: `word.plan.topic.${x.topic}` as const,
               }))}
               value={topic}
               onChange={setTopic}

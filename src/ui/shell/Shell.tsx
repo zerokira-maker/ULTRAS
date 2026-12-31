@@ -1,15 +1,18 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { Snapshot } from '@/core/snapshot';
 import { useGameStore } from '../store/gameStore';
 import { SCREENS, uiStore, useUiStore, type Screen } from '../uiStore';
-import { FocusButton } from '../components/FocusButton';
+import { Hint } from '../components/Explain';
+import { FocusButton, type HintText } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
 import { CashOwner, GroupCash, OwnMoney } from '../components/Money';
 import { Enter } from '../components/Enter';
 import { formatDate } from '../format';
-import { useLanguage } from '../screens/shared';
+import { FactBox } from '../guide/RoleSheet';
+import { closeBoxes } from '../input/explain';
+import { FIRST_DECISION_KEY, useLanguage } from '../screens/shared';
 import { CareerScreen } from '../screens/CareerScreen';
 import { CurvaScreen } from '../screens/CurvaScreen';
 import { FanbasesScreen } from '../screens/FanbasesScreen';
@@ -78,6 +81,17 @@ interface Counter {
   text: string;
 }
 
+/** One of the two sums at the top, with its box. The same words are in the Group and Profile screens for the focus. */
+function Sum({ hint, children }: { hint: HintText; children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  return (
+    <span ref={ref}>
+      {children}
+      <Hint anchor={ref} side="beside" box={() => <FactBox topic={hint.topic} name={hint.name} />} />
+    </span>
+  );
+}
+
 export function Shell() {
   const snapshot = useGameStore((s) => s.snapshot);
   return snapshot && <Frame snapshot={snapshot} />;
@@ -111,6 +125,8 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
     );
   }, [screen]);
 
+  useEffect(closeBoxes, [screen, snapshot.date]);
+
   // Keep focus inside the app when the focused control disappears with its screen, its bar or the notice.
   const bars = `${today !== null} ${due.length > 0} ${shown !== null}`;
   useEffect(() => {
@@ -129,8 +145,12 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
             {formatDate(snapshot.date, language)}
           </span>
           <div className={styles.sums}>
-            <GroupCash testId="treasury" text={(amount) => t('app.treasury', { amount })} />
-            <OwnMoney testId="personal-money" text={(amount) => t('app.personalMoney', { amount })} />
+            <Sum hint={{ topic: 'stat.treasury', name: t('groupUi.treasury') }}>
+              <GroupCash testId="treasury" text={(amount) => t('app.treasury', { amount })} />
+            </Sum>
+            <Sum hint={{ topic: 'word.top.money', name: t('profile.money') }}>
+              <OwnMoney testId="personal-money" text={(amount) => t('app.personalMoney', { amount })} />
+            </Sum>
           </div>
           <ContinueBox snapshot={snapshot} state={state} today={today} next={appointment} />
         </FocusRegion>
@@ -146,6 +166,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
                 selected={s === screen}
                 aria-current={s === screen ? 'page' : undefined}
                 aria-describedby={on ? `nav-count-${s}` : undefined}
+                hint={{ topic: `screen.${s}`, name: t(`nav.${s}`), side: 'beside' }}
                 onPress={() => uiStore.getState().setScreen(s)}
               >
                 {t(`nav.${s}`)}
@@ -167,7 +188,12 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
           <AutosaveWarning />
           {today && !onMatch && <MatchDayBar plan={today} live={snapshot.liveMatchId === today.matchId} />}
           {!onMatch && screen !== 'inbox' && <DeadlineBar due={due} />}
-          <FocusRegion focusKey="content" className={styles.content} autoFocus={screen === 'home'}>
+          <FocusRegion
+            focusKey="content"
+            className={styles.content}
+            autoFocus={screen === 'home'}
+            preferredChildFocusKey={FIRST_DECISION_KEY}
+          >
             {view}
           </FocusRegion>
         </main>

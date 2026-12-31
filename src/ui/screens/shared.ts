@@ -4,6 +4,9 @@ import type { WeatherImpact } from '@/sim/weather/effects';
 import type { WeatherView } from '@/sim/weather/views';
 import { usePrefs } from '../prefs';
 
+/** Home: a decision to take has the focus before anything else. */
+export const FIRST_DECISION_KEY = 'home-first-decision';
+
 export function stopReasonLabel(t: TFunction, reason: StopReason): string {
   return reason === 'maxDays' ? t('stop.maxDays') : t(`interrupt.${reason}`);
 }

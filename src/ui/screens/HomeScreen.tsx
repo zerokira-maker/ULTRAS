@@ -8,7 +8,8 @@ import { Failure, Loading } from '../components/States';
 import { MatchPlanList } from './MatchPlanList';
 import { HomeGoals } from './goals/HomeGoals';
 import { formatDate, formatSeason, formatShortDate } from '../format';
-import { stopReasonLabel, useLanguage, weatherText } from './shared';
+import { FactWord, ScreenWord } from '../guide/Words';
+import { FIRST_DECISION_KEY, stopReasonLabel, useLanguage, weatherText } from './shared';
 import styles from './screens.module.css';
 
 export function HomeScreen() {
@@ -25,19 +26,19 @@ export function HomeScreen() {
   return (
     <section className={styles.screen} aria-labelledby="home-title">
       <div className={styles.header}>
-        <h1 id="home-title">{t('home.title')}</h1>
+        <h1 id="home-title"><ScreenWord screen="home" label={t('home.title')} /></h1>
         <span className={styles.dim}>{t('home.season', { season: formatSeason(snapshot.season) })}</span>
       </div>
       <div className={styles.grid}>
         <div className={styles.panel}>
-          <h2>{t('homeExt.pendingDecisions')}</h2>
+          <h2><FactWord topic="word.home.decisions" label={t('homeExt.pendingDecisions')} /></h2>
           {pending.length === 0 ? (
             <p className={styles.dim}>{t('homeExt.noDecisions')}</p>
           ) : (
             <ul className={styles.list} data-testid="pending-decisions">
-              {pending.map((m) => (
+              {pending.map((m, i) => (
                 <li key={m.id}>
-                  <FocusButton variant="nav" onPress={() => uiStore.getState().openMessage(m.id)}>
+                  <FocusButton variant="nav" {...(i === 0 ? { focusKey: FIRST_DECISION_KEY } : {})} onPress={() => uiStore.getState().openMessage(m.id)}>
                     {t(m.titleKey, m.params)}
                   </FocusButton>
                 </li>
@@ -46,12 +47,12 @@ export function HomeScreen() {
           )}
         </div>
         <div className={styles.panel}>
-          <h2>{t('homeExt.upcomingMatches')}</h2>
+          <h2><FactWord topic="word.home.matches" label={t('homeExt.upcomingMatches')} /></h2>
           <MatchPlanList limit={3} />
         </div>
         <HomeGoals />
         <div className={styles.panel}>
-          <h2>{t('homeExt.openTasks')}</h2>
+          <h2><FactWord topic="word.home.tasks" label={t('homeExt.openTasks')} /></h2>
           {!tasks.data ? (
             tasks.errorKey ? <Failure errorKey={tasks.errorKey} onRetry={tasks.retry} /> : <Loading />
           ) : tasks.data.active.length === 0 ? (
@@ -76,7 +77,7 @@ export function HomeScreen() {
           )}
         </div>
         <div className={styles.panel}>
-          <h2>{t('homeExt.latestNews')}</h2>
+          <h2><FactWord topic="word.home.news" label={t('homeExt.latestNews')} /></h2>
           {!news.data ? (
             news.errorKey ? <Failure errorKey={news.errorKey} onRetry={news.retry} /> : <Loading />
           ) : news.data.length === 0 ? (
@@ -111,7 +112,7 @@ export function HomeScreen() {
           </p>
         </div>
         <div className={styles.panel}>
-          <h2>{t('home.lastStop')}</h2>
+          <h2><FactWord topic="word.home.lastStop" label={t('home.lastStop')} /></h2>
           {lastContinue ? (
             <>
               <p>{lastContinue.stoppedBy.map((r) => stopReasonLabel(t, r)).join(', ')}</p>
@@ -122,7 +123,7 @@ export function HomeScreen() {
           )}
         </div>
         <div className={styles.panel}>
-          <h2>{t('home.recentMessages')}</h2>
+          <h2><FactWord topic="word.home.messages" label={t('home.recentMessages')} /></h2>
           {recent.length === 0 ? (
             <p className={styles.dim}>{t('home.noMessages')}</p>
           ) : (
@@ -139,7 +140,7 @@ export function HomeScreen() {
           </div>
         </div>
         <div className={styles.panel}>
-          <h2>{t('home.upcoming')}</h2>
+          <h2><FactWord topic="word.home.upcoming" label={t('home.upcoming')} /></h2>
           {snapshot.agenda.length === 0 ? (
             <p className={styles.dim}>{t('home.noUpcoming')}</p>
           ) : (

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { OrgRoleView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
 import { NameText } from '../components/NameLink';
-import { RoleWord } from '../guide/Words';
+import { FactWord, RoleWord, ScreenWord } from '../guide/Words';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
@@ -47,12 +47,16 @@ export function OrgChartScreen() {
   const levels = chart ? [...new Set(chart.roles.map((r) => r.level))].sort((a, b) => b - a) : [];
   return (
     <section className={styles.screen} aria-labelledby="org-title">
-      <h1 id="org-title">{chart ? t('orgUi.title', { group: chart.groupName }) : t('nav.orgchart')}</h1>
+      <h1 id="org-title">
+        <ScreenWord screen="orgchart" label={chart ? t('orgUi.title', { group: chart.groupName }) : t('nav.orgchart')} />
+      </h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={chart !== null} retry={q.retry}>
         {chart &&
           levels.map((level) => (
             <Fragment key={level}>
-              <h2 className={gstyles.levelHeading}>{t('orgUi.level', { level })}</h2>
+              <h2 className={gstyles.levelHeading}>
+                <FactWord topic={`level.${level}`} label={t('orgUi.level', { level })} />
+              </h2>
               <ul className={styles.list}>
                 {chart.roles
                   .filter((r) => r.level === level)

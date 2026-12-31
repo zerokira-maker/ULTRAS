@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
+import { ScreenWord } from '../guide/Words';
 import { useSimQuery } from '../sim/useSimQuery';
 import { TableBox } from '../components/Table';
 import { MatchDayActions } from './MatchDayActions';
@@ -27,7 +28,7 @@ export function FixturesScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="fixtures-title">
-      <h1 id="fixtures-title">{t('fixtures.title')}</h1>
+      <h1 id="fixtures-title"><ScreenWord screen="fixtures" label={t('fixtures.title')} /></h1>
       <Tabs
         label={t('fixtures.filter')}
         value={filter}

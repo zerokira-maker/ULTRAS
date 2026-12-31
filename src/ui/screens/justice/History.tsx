@@ -5,6 +5,7 @@ import type { ClosedTrialView, JusticeView } from '@/sim/law/views';
 import { SortHeader, TableBox, useSort } from '../../components/Table';
 import type { SortColumns } from '../../components/sorting';
 import { formatCurrency, formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import { sortClosed } from './logic';
 import { Cap, FocusRow } from './Parts';
@@ -46,7 +47,7 @@ export function ClosedTrials({ trials }: { trials: readonly ClosedTrialView[] })
                 <SortHeader label={t('justice.record.date')} {...head('date')} className={gstyles.left} />
                 <SortHeader label={t('justiceUi.closed.who')} {...head('who')} className={gstyles.left} />
                 <SortHeader label={t('justiceUi.closed.charge')} {...head('charge')} className={gstyles.left} />
-                <SortHeader label={t('justiceUi.closed.outcome')} {...head('outcome')} className={gstyles.left} />
+                <SortHeader label={t('justiceUi.closed.outcome')} {...head('outcome')} topic="word.justice.outcome" className={gstyles.left} />
                 <SortHeader label={t('justiceUi.closed.fine')} {...head('fine')} />
                 <SortHeader label={t('justiceUi.closed.months')} {...head('months')} />
               </tr>
@@ -84,7 +85,9 @@ export function Record({ record }: Pick<JusticeView['protagonist'], 'record'>) {
   const { sorted, head } = useSort(rows, useMemo(() => recordColumns(t), [t]), { key: 'date', dir: 'desc' });
   return (
     <section className={styles.panel} aria-labelledby="justice-record-title">
-      <h2 id="justice-record-title">{t('justiceUi.record')}</h2>
+      <h2 id="justice-record-title">
+        <FactWord topic="word.justice.record" label={t('justiceUi.record')} />
+      </h2>
       {record.length === 0 ? (
         <p className={styles.dim}>{t('justice.record.empty')}</p>
       ) : (

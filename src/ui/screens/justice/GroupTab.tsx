@@ -7,6 +7,7 @@ import { FocusRegion } from '../../components/FocusRegion';
 import { FocusStop } from '../../components/FocusStop';
 import { GroupCash, LegalFund } from '../../components/Money';
 import { formatCurrency, formatList } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
 import { Tag } from '../media/Parts';
@@ -39,7 +40,9 @@ function Security({ security }: { security: SecurityView }) {
         aria-labelledby="justice-security-title"
         data-testid="justice-security"
       >
-        <h2 id="justice-security-title">{t('justiceUi.security.title')}</h2>
+        <h2 id="justice-security-title">
+          <FactWord topic="word.justice.leaks" label={t('justiceUi.security.title')} />
+        </h2>
         <ul className={styles.list}>
           <FocusStop focusKey={SUSPICION_KEY} className={sstyles.info} data-testid={SUSPICION_KEY}>
             <p>
@@ -110,7 +113,9 @@ function Fund({
   const notes = fundNotes(steps);
   return (
     <section className={styles.panel} aria-labelledby="justice-fund-title" data-testid="justice-fund">
-      <h2 id="justice-fund-title">{t('justiceUi.fund.title')}</h2>
+      <h2 id="justice-fund-title">
+        <FactWord topic="stat.legalFund" label={t('justiceUi.fund.title')} />
+      </h2>
       {group && (
         <div className={jstyles.sums} role="status">
           <p>

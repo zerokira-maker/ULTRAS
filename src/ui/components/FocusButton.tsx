@@ -6,7 +6,17 @@
  */
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { useFocusable } from '@noriginmedia/norigin-spatial-navigation';
+import { Hint, type Side } from './Explain';
+import { FactBox } from '../guide/RoleSheet';
+import type { Topic } from '../guide/rules';
 import styles from './ui.module.css';
+
+/** A box about the button (Explain.tsx): what it says (guide.<topic>) and its name. */
+export interface HintText {
+  topic: Topic;
+  name: string;
+  side?: Side;
+}
 
 export interface FocusButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'className'> {
   onPress?: () => void;
@@ -16,6 +26,7 @@ export interface FocusButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
   variant?: 'default' | 'primary' | 'danger' | 'nav';
   selected?: boolean;
   className?: string;
+  hint?: HintText;
   children?: ReactNode;
 }
 
@@ -26,14 +37,17 @@ export function FocusButton({
   variant = 'default',
   selected = false,
   className,
+  hint,
   disabled,
   children,
   type = 'button',
   ...rest
 }: FocusButtonProps) {
+  // Off, but it can say what it is for: the focus still gets here, so that key H and button Y explain it too.
+  const told = disabled === true && hint !== undefined;
   const { ref, focused, focusSelf } = useFocusable<object, HTMLButtonElement>({
     ...(focusKey ? { focusKey } : {}),
-    focusable: !disabled,
+    focusable: !disabled || told,
     ...(onArrow ? { onArrowPress: onArrow } : {}),
     onEnterPress: () => ref.current?.click(),
   });
@@ -51,14 +65,16 @@ export function FocusButton({
       {...rest}
       ref={ref}
       type={type}
-      disabled={disabled}
+      disabled={disabled && !told}
+      {...(told ? { 'aria-disabled': true } : {})}
       className={classes}
       onClick={() => {
         focusSelf();
-        onPress?.();
+        if (!told) onPress?.();
       }}
     >
       {children}
+      {hint && <Hint anchor={ref} side={hint.side} box={() => <FactBox {...hint} />} />}
     </button>
   );
 }

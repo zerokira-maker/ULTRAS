@@ -9,6 +9,8 @@ import { FocusButton } from '../components/FocusButton';
 import { SortHeader, TableBox } from '../components/Table';
 import { Tone } from '../components/Tone';
 import { formatSeason, formatShortDate } from '../format';
+import type { Topic } from '../guide/rules';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { useLanguage } from './shared';
 import { FocusRow } from './justice/Parts';
 import { ClubLink, QueryView, Swatch, roundText, scoreText } from './football/common';
@@ -16,7 +18,8 @@ import { nextSort, sortFootballers, type FootballerSortKey, type SortState } fro
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
 
-function Person({ role, npc, extra }: { role: string; npc: NpcView; extra: [string, number][] }) {
+/** Only some sides of a character change how things go: the box of the others says so. */
+function Person({ role, npc, extra, telling = {} }: { role: string; npc: NpcView; extra: [string, number][]; telling?: Partial<Record<string, Topic>> }) {
   const { t } = useTranslation();
   return (
     <div className={styles.panel}>
@@ -32,7 +35,9 @@ function Person({ role, npc, extra }: { role: string; npc: NpcView; extra: [stri
       <dl className={fstyles.kv}>
         {extra.map(([label, value]) => (
           <div key={label} style={{ display: 'contents' }}>
-            <dt>{t(label)}</dt>
+            <dt>
+              <FactWord topic={telling[label] ?? 'word.club.trait'} label={t(label)} />
+            </dt>
             <dd>
               <Tone value={value} scale="attribute" />
             </dd>
@@ -40,7 +45,9 @@ function Person({ role, npc, extra }: { role: string; npc: NpcView; extra: [stri
         ))}
         {(['ambition', 'patience', 'temper', 'integrity'] as const).map((k) => (
           <div key={k} style={{ display: 'contents' }}>
-            <dt>{t(`club.character.${k}`)}</dt>
+            <dt>
+              <FactWord topic={telling[k] ?? 'word.club.trait'} label={t(`club.character.${k}`)} />
+            </dt>
             <dd>
               <Tone value={npc.character[k]} scale="attribute" />
             </dd>
@@ -62,9 +69,10 @@ export function ClubScreen() {
   const footballers = useMemo(() => (d ? sortFootballers(d.footballers, sort) : []), [d, sort]);
   const isOther = useUiStore((s) => s.clubId) !== null;
 
-  const sortHeader = (key: FootballerSortKey, label: string, dir: 'asc' | 'desc' = 'desc', left = false) => (
+  const sortHeader = (key: FootballerSortKey, label: string, dir: 'asc' | 'desc' = 'desc', left = false, topic?: Topic) => (
     <SortHeader
       label={label}
+      topic={topic}
       dir={sort.key === key ? sort.dir : null}
       onSort={() => setSort((s) => nextSort(s, key, dir))}
       className={left ? fstyles.left : undefined}
@@ -78,7 +86,7 @@ export function ClubScreen() {
           <>
             <div className={styles.header}>
               <Swatch club={d.club} />
-              <h1 id="club-title">{d.club.name}</h1>
+              <h1 id="club-title"><ScreenWord screen="club" label={d.club.name} /></h1>
               <span className={styles.dim}>
                 {d.club.city} · {d.club.leagueName}
                 {d.club.poolLabel ? ` ${t('league.pool', { label: d.club.poolLabel })}` : ''}
@@ -104,9 +112,9 @@ export function ClubScreen() {
               <div className={styles.panel}>
                 <h2>{t('club.overview')}</h2>
                 <dl className={fstyles.kv}>
-                  <dt>{t('club.objective')}</dt>
+                  <dt><FactWord topic="word.club.objective" label={t('club.objective')} /></dt>
                   <dd>{t(d.objectiveKey)}</dd>
-                  <dt>{t('club.strength')}</dt>
+                  <dt><FactWord topic="word.club.strength" label={t('club.strength')} /></dt>
                   <dd>{d.club.strength}</dd>
                   <dt>{t('club.region')}</dt>
                   <dd>{d.club.region}</dd>
@@ -124,19 +132,27 @@ export function ClubScreen() {
                 role={t('club.president')}
                 npc={d.president}
                 extra={[['club.wealth', d.president.wealth]]}
+                telling={{ patience: 'word.club.patience', temper: 'word.club.temper' }}
               />
-              <Person role={t('club.coach')} npc={d.coach} extra={[['club.quality', d.coach.quality]]} />
+              <Person
+                role={t('club.coach')}
+                npc={d.coach}
+                extra={[['club.quality', d.coach.quality]]}
+                telling={{ 'club.quality': 'word.club.quality' }}
+              />
             </div>
 
             <div className={styles.panel} data-testid="club-relations">
-              <h2>{t('club.relations')}</h2>
+              <h2><FactWord topic="word.club.relations" label={t('club.relations')} /></h2>
               {d.relations.length === 0 ? (
                 <p className={styles.dim}>{t('club.none')}</p>
               ) : (
                 <dl className={`${fstyles.kv} ${fstyles.relations}`}>
                   {RIVALRY_TYPES.filter((type) => d.relations.some((r) => r.type === type)).map((type) => (
                     <div key={type} style={{ display: 'contents' }}>
-                      <dt>{t(`rivalry.type.${type}`)}</dt>
+                      <dt>
+                        <FactWord topic={`word.fanbases.${type}`} label={t(`rivalry.type.${type}`)} />
+                      </dt>
                       <dd>
                         {d.relations
                           .filter((r) => r.type === type)
@@ -151,7 +167,7 @@ export function ClubScreen() {
             </div>
 
             <div className={styles.panel}>
-              <h2>{t('club.footballers')}</h2>
+              <h2><FactWord topic="word.club.footballers" label={t('club.footballers')} /></h2>
               <TableBox>
                 <table className={fstyles.dense} data-testid="footballers-table">
                   <thead>
@@ -159,7 +175,7 @@ export function ClubScreen() {
                       {sortHeader('position', t('club.column.position'), 'asc')}
                       {sortHeader('name', t('club.column.name'), 'asc', true)}
                       {sortHeader('age', t('club.column.age'), 'asc')}
-                      {sortHeader('rating', t('club.column.rating'))}
+                      {sortHeader('rating', t('club.column.rating'), 'desc', false, 'word.club.rating')}
                       {sortHeader('apps', t('club.column.apps'))}
                       {sortHeader('goals', t('club.column.goals'))}
                     </tr>

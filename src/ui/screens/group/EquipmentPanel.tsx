@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { EquipmentRow, EquipmentView } from '@/sim/group/equipmentViews';
 import { FocusStop } from '../../components/FocusStop';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { formatCurrency } from '../../format';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -36,7 +37,7 @@ export function EquipmentPanel({ equipment }: { equipment: EquipmentView }) {
   );
   return (
     <section {...kept} className={styles.panel} aria-labelledby="equipment-title" data-testid="equipment-panel">
-      <h2 id="equipment-title">{t('equipUi.title')}</h2>
+      <h2 id="equipment-title"><FactWord topic="word.group.equipment" label={t('equipUi.title')} /></h2>
       <p className={styles.dim}>{t('equipUi.hint')}</p>
       <p className={styles.dim}>{t(`equipUi.access.${access ?? 'none'}`)}</p>
       <ul className={styles.list}>

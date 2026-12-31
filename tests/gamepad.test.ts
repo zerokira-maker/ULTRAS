@@ -51,6 +51,7 @@ describe('performAction', () => {
       navigate: vi.fn(),
       confirm: vi.fn(),
       back: vi.fn(),
+      explain: vi.fn(),
       cycleSection: vi.fn(),
       continueGame: vi.fn(),
     };
@@ -60,11 +61,17 @@ describe('performAction', () => {
     performAction('tabPrev', deps);
     performAction('tabNext', deps);
     performAction('continue', deps);
+    performAction('explain', deps);
     expect(deps.navigate).toHaveBeenCalledWith('left');
     expect(deps.confirm).toHaveBeenCalledOnce();
     expect(deps.back).toHaveBeenCalledOnce();
     expect(deps.cycleSection).toHaveBeenNthCalledWith(1, -1);
     expect(deps.cycleSection).toHaveBeenNthCalledWith(2, 1);
     expect(deps.continueGame).toHaveBeenCalledOnce();
+    expect(deps.explain).toHaveBeenCalledOnce();
+  });
+
+  it('Y asks for an explanation', () => {
+    expect([...readPad(pad([3]))]).toEqual(['explain']);
   });
 });

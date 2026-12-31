@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FocusButton } from './FocusButton';
+import type { Topic } from '../guide/rules';
 import { nextSort, sortRows, type SortColumns, type SortState } from './sorting';
 import styles from './ui.module.css';
 
@@ -44,13 +45,20 @@ export interface SortHeaderProps {
   dir: 'asc' | 'desc' | null;
   onSort: () => void;
   className?: string;
+  /** What the column is, when its name does not say it (guide.<topic>). */
+  topic?: Topic;
 }
 
-export function SortHeader({ label, name, dir, onSort, className }: SortHeaderProps) {
+export function SortHeader({ label, name, dir, onSort, className, topic }: SortHeaderProps) {
   const { t } = useTranslation();
   return (
     <th scope="col" className={className} aria-sort={dir === null ? 'none' : dir === 'asc' ? 'ascending' : 'descending'}>
-      <FocusButton className={styles.sortButton} aria-label={t('standings.sortBy', { column: name ?? label })} onPress={onSort}>
+      <FocusButton
+        className={styles.sortButton}
+        aria-label={t('standings.sortBy', { column: name ?? label })}
+        hint={topic && { topic, name: name ?? label }}
+        onPress={onSort}
+      >
         {label}
         <span className={styles.sortMark} aria-hidden="true">
           {dir === 'asc' ? '▲' : dir === 'desc' ? '▼' : ''}

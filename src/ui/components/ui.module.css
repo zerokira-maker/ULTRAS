@@ -355,7 +355,7 @@
 .explain::after {
   content: '';
   position: absolute;
-  inset: -0.8rem -0.25rem;
+  inset: -0.8rem 0;
 }
 
 .explainRow {
@@ -402,4 +402,9 @@
 
 .explainBox p {
   margin: 0;
+}
+
+/* The box of a button: what is under it can still be pressed. */
+.explainThrough {
+  pointer-events: none;
 }

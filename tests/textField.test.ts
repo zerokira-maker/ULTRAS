@@ -36,7 +36,7 @@ describe('gamepad on text fields', () => {
   });
 
   it('fake gamepad A/B route through performAction to confirm/back', () => {
-    const deps = { navigate: vi.fn(), confirm: vi.fn(), back: vi.fn(), cycleSection: vi.fn(), continueGame: vi.fn() } satisfies ControlDeps;
+    const deps = { navigate: vi.fn(), confirm: vi.fn(), back: vi.fn(), explain: vi.fn(), cycleSection: vi.fn(), continueGame: vi.fn() } satisfies ControlDeps;
     for (const a of readPad(fakePad([0]))) performAction(a, deps);
     for (const a of readPad(fakePad([1]))) performAction(a, deps);
     expect(deps.confirm).toHaveBeenCalledOnce();

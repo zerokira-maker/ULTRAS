@@ -3,6 +3,7 @@ import type { MediaView, NewsView } from '@/sim/media/views';
 import { FocusRegion } from '../../components/FocusRegion';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import { filterNews, pressTotal, toneTag, type NewsFilter } from './logic';
 import { Tag } from './Parts';
@@ -38,7 +39,9 @@ function Press({ press }: { press: MediaView['press'] }) {
   const { t } = useTranslation();
   return (
     <section className={styles.panel} aria-labelledby="media-press-title">
-      <h2 id="media-press-title">{t('mediaUi.press.title')}</h2>
+      <h2 id="media-press-title">
+        <FactWord topic="word.media.press" label={t('mediaUi.press.title')} />
+      </h2>
       <p className={cstyles.sub}>{t('mediaUi.press.about')}</p>
       <ul className={styles.list} data-testid="media-press">
         {press.map((o) => (

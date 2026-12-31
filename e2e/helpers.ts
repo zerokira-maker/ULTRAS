@@ -162,6 +162,9 @@ export async function openSave(page: Page, buffer: Buffer): Promise<void> {
 }
 
 /** Moves the focus there with the arrows alone, as with a controller. */
+/** The buttons that do something: the words with a box are buttons too, and they are everywhere. */
+export const actionsIn = (scope: Locator): Locator => scope.locator('button:not([data-word])');
+
 export async function moveTo(page: Page, target: Locator): Promise<void> {
   for (let i = 0; i < 40 && !(await target.evaluate((el) => el === document.activeElement)); i++) {
     const key = await target.evaluate((el) => {

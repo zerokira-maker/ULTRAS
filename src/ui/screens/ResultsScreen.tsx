@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
+import { ScreenWord } from '../guide/Words';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { formatDate } from '../format';
@@ -33,7 +34,7 @@ export function ResultsScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="results-title">
-      <h1 id="results-title">{t('results.title')}</h1>
+      <h1 id="results-title"><ScreenWord screen="results" label={t('results.title')} /></h1>
       <QueryView loading={index.loading} errorKey={index.errorKey} hasData={index.data !== null} retry={index.retry}>
         {index.data && (
           <TableSelector

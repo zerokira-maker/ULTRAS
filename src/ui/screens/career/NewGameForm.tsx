@@ -6,6 +6,7 @@ import { Dropdown } from '../../components/Dropdown';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusInput } from '../../components/FocusInput';
 import { OptionGroup } from '../../components/OptionGroup';
+import { FactWord } from '../../guide/Words';
 import { parseSeed, randomSeed } from '../../seed';
 import { ClubPicker } from '../football/ClubPicker';
 import {
@@ -164,6 +165,7 @@ export function NewGameForm() {
             onChange={(v) => set('occupation', v)}
             options={occupationIds().map((id) => ({
               value: id,
+              topic: `word.newGame.${id}` as const,
               label:
                 age !== null && !occupationFitsAge(id, age)
                   ? `${t(`career.occupation.${id}`)} ${t('newGame.occupationUnfit')}`
@@ -178,6 +180,7 @@ export function NewGameForm() {
           {hoods && (
             <Dropdown
               label={t('newGame.neighbourhood')}
+              topic="word.newGame.neighbourhood"
               focusKey="hood-toggle"
               value={form.neighbourhood}
               onChange={(v) => set('neighbourhood', v)}
@@ -196,7 +199,11 @@ export function NewGameForm() {
                 label={t('newGame.partner')}
                 value={form.partner}
                 onChange={(v) => set('partner', v)}
-                options={(['none', 'f', 'm'] as const).map((v) => ({ value: v, label: t(`newGame.partnerOption.${v}`) }))}
+                options={(['none', 'f', 'm'] as const).map((v) => ({
+                  value: v,
+                  label: t(`newGame.partnerOption.${v}`),
+                  ...(v === 'none' ? {} : { topic: 'word.newGame.partner' as const }),
+                }))}
               />
               <p className={styles.dim}>{t('newGame.partnerHint')}</p>
             </div>
@@ -212,7 +219,7 @@ export function NewGameForm() {
 
       {step === 'orientation' && (
         <div className={styles.formRow}>
-          <h2>{t('newGame.orientationTitle')}</h2>
+          <h2><FactWord topic="word.newGame.orientation" label={t('newGame.orientationTitle')} stop={false} /></h2>
           <p>{t('newGame.orientationExplain')}</p>
           <OptionGroup
             label={t('newGame.orientation')}

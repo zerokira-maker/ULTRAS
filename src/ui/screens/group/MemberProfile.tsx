@@ -31,13 +31,14 @@ function Actions({ m }: { m: MemberProfileView }) {
   const run = (command: unknown) => void actions.dispatch(command);
   return (
     <section aria-label={t('membersUi.actionsTitle')} data-testid="member-actions">
-      <h3>{t('membersUi.actionsTitle')}</h3>
+      <h3><FactWord topic="word.members.actions" label={t('membersUi.actionsTitle')} /></h3>
       {discipline.length > 0 && (
         <div className={styles.actions}>
           {discipline.map((a) => (
             <FocusButton
               key={a}
               variant={a === 'expel' ? 'danger' : 'default'}
+              hint={{ topic: `word.members.${a}`, name: t(`membersUi.discipline.${a}`) }}
               disabled={busy}
               onPress={() =>
                 a === 'expel' ? setConfirmExpel(true) : run({ type: 'discipline', memberId: m.id, action: a })
@@ -173,7 +174,7 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
                 <dd>{m.condition}</dd>
               </div>
               <div>
-                <dt>{t('membersUi.faction')}</dt>
+                <dt><FactWord topic="word.members.faction" label={t('membersUi.faction')} /></dt>
                 <dd>{m.faction ? t(`faction.kind.${m.faction.kind}`) : t('membersUi.noFaction')}</dd>
               </div>
               <div>
@@ -187,14 +188,14 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
               </div>
               {m.suspendedDays > 0 && (
                 <div>
-                  <dt>{t('membersUi.suspended')}</dt>
+                  <dt><FactWord topic="word.members.suspended" label={t('membersUi.suspended')} /></dt>
                   <dd>{t('membersUi.days', { days: m.suspendedDays })}</dd>
                 </div>
               )}
             </dl>
             <Actions m={m} />
             <section aria-label={t('membersUi.relationsTitle')}>
-              <h3>{t('membersUi.relationsTitle')}</h3>
+              <h3><FactWord topic="word.members.relations" label={t('membersUi.relationsTitle')} /></h3>
               {m.relations.length === 0 ? (
                 <p className={styles.dim}>{t('membersUi.noRelations')}</p>
               ) : (

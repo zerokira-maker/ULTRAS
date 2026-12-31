@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { playAFewStops } from './helpers';
+import { playAFewStops, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -149,7 +149,7 @@ test('without money the buttons say why; a member only looks, in English too', a
   await goTo(page, 'Finances');
   await page.getByRole('radio', { name: 'Merchandise' }).click();
   await expect(page.getByTestId('merch-panel')).toContainText('Whoever leads the group sees to it');
-  await expect(page.getByTestId('merch-panel').getByRole('button')).toHaveCount(0);
+  await expect(actionsIn(page.getByTestId('merch-panel'))).toHaveCount(0);
   await expect(page.getByTestId('fund-party')).toContainText('runs the clubhouse');
   await expectTidy(page);
   await page.screenshot({ path: 'test-results/merch-english.png', fullPage: true });

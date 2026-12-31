@@ -6,6 +6,7 @@ import { Failure, Loading } from '../../components/States';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { useSimQuery } from '../../sim/useSimQuery';
+import { FactWord } from '../../guide/Words';
 import { useKeptFocus } from '../curva/useKeptFocus';
 import styles from '../screens.module.css';
 import gstyles from './goals.module.css';
@@ -42,7 +43,7 @@ export function HomeGoals() {
   const decide = v?.group && v.group.options.length > 0 && (v.group.part === 'leader' || (v.group.part === 'voter' && !v.group.ballot));
   return (
     <section {...kept} className={styles.panel} data-testid="home-goals">
-      <h2>{t('goalsUi.title')}</h2>
+      <h2><FactWord topic="word.career.goals" label={t('goalsUi.title')} /></h2>
       {!v ? (
         q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />
       ) : (
@@ -64,7 +65,7 @@ export function HomeGoals() {
           )}
           {!full && v.offered.length > 0 && (
             <>
-              <h3>{t('goalsUi.offered')}</h3>
+              <h3><FactWord topic="word.career.goalsOffered" label={t('goalsUi.offered')} /></h3>
               <ul className={gstyles.goals} data-testid="offered-goals">
                 {v.offered.map((g) => (
                   <GoalCard key={g.id} goal={g}>

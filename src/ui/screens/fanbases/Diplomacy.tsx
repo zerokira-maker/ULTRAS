@@ -6,6 +6,7 @@ import type { TieAction } from '@/sim/rivals/types';
 import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { formatDate, formatList } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { useLanguage } from '../shared';
 import {
@@ -48,12 +49,12 @@ function Action({
     <div className={fstyles.tieAction} data-testid={`tie-${a.action}`}>
       <dl className={fstyles.moods}>
         <div>
-          <dt>{t('fanbasesUi.tie.board')}</dt>
+          <dt><FactWord topic="word.fanbases.board" label={t('fanbasesUi.tie.board')} /></dt>
           <dd>{t(`fanbasesUi.tie.boardMood.${a.board}`)}</dd>
         </div>
         {a.answer && (
           <div>
-            <dt>{t('fanbasesUi.tie.answer')}</dt>
+            <dt><FactWord topic="word.fanbases.answer" label={t('fanbasesUi.tie.answer')} /></dt>
             <dd>{t(`fanbasesUi.tie.answerMood.${a.answer}`)}</dd>
           </div>
         )}
@@ -124,7 +125,7 @@ export function Diplomacy({ pair, onAct }: { pair: FanbasePairView; onAct: () =>
         onFocus={() => (held.current = true)}
         onBlur={() => (held.current = false)}
       >
-        <h2>{t('fanbasesUi.tie.title')}</h2>
+        <h2><FactWord topic="word.fanbases.diplomacy" label={t('fanbasesUi.tie.title')} /></h2>
         {tie.pending && (
           <p className={styles.notice} data-testid="tie-pending">
             {t(tiePendingKey(tie.pending.stage), { date: formatDate(tie.pending.dueOn, language, false) })}

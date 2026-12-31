@@ -46,7 +46,7 @@ test('new game, continue, save, reload, load', async ({ page }) => {
   await expect(page.getByText('Messaggio importante')).toBeVisible();
 
   // Save to a new slot
-  await page.getByRole('button', { name: 'Salvataggi' }).click();
+  await page.getByRole('navigation').getByRole('button', { name: 'Salvataggi' }).click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
   await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
   await expect(
@@ -123,7 +123,7 @@ test('spatial navigation with arrows and Enter, dialog focus trap', async ({ pag
   await expect(page.getByRole('heading', { name: 'Inbox', level: 1 })).toBeVisible();
 
   // Save, then open the delete confirmation: focus stays trapped, Escape closes it.
-  await page.getByRole('button', { name: 'Salvataggi' }).click();
+  await page.getByRole('navigation').getByRole('button', { name: 'Salvataggi' }).click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
   await page.getByRole('button', { name: 'Elimina' }).first().click();
   const dialog = page.getByRole('dialog');

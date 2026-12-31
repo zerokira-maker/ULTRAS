@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { FocusButton } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
+import { ScreenWord } from '../guide/Words';
 import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
@@ -27,7 +28,7 @@ export function SocietyScreen() {
     <section className={styles.screen} aria-labelledby="society-title">
       <div className={styles.header}>
         {view && <Swatch club={view.club} />}
-        <h1 id="society-title">{t('clubUi.title')}</h1>
+        <h1 id="society-title"><ScreenWord screen="society" label={t('clubUi.title')} /></h1>
         {view && <span className={styles.dim}>{view.club.name}</span>}
         <FocusButton focusKey="society-club" onPress={() => uiStore.getState().setScreen('club')}>
           {t('clubUi.clubPage')}

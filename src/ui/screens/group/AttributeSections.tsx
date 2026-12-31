@@ -21,7 +21,9 @@ export function AttributeSections({
     <>
       {(Object.keys(ATTRIBUTE_GROUPS) as Array<keyof typeof ATTRIBUTE_GROUPS>).map((g) => (
         <section key={g} aria-label={t(`profile.group.${g}`)}>
-          <h3>{t(`profile.group.${g}`)}</h3>
+          <h3>
+            <FactWord topic={`word.profile.${g}`} label={t(`profile.group.${g}`)} />
+          </h3>
           <ul className={cstyles.attrGrid}>
             {ATTRIBUTE_GROUPS[g].map((k) => (
               <AttributeCell key={k} t={t} attribute={k} value={attributes[k]} />
@@ -30,7 +32,7 @@ export function AttributeSections({
         </section>
       ))}
       <section aria-label={t('profile.group.hidden')}>
-        <h3>{t('profile.group.hidden')}</h3>
+        <h3><FactWord topic="word.profile.hidden" label={t('profile.group.hidden')} /></h3>
         <p className={styles.dim}>{t('profile.hiddenHint')}</p>
         <ul className={cstyles.attrGrid} data-testid="hidden-attributes">
           {HIDDEN_KEYS.map((k) => {

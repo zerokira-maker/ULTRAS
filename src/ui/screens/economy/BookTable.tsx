@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 import type { BookView } from '@/sim/economy/views';
 import { TableBox } from '../../components/Table';
 import { formatNumber, formatSigned } from '../../format';
+import type { Topic } from '../../guide/rules';
+import { FactWord } from '../../guide/Words';
 import { FocusRow } from '../justice/Parts';
 import { useLanguage } from '../shared';
 import gstyles from '../group/group.module.css';
@@ -13,6 +15,7 @@ export function BookTable({
   label,
   heading,
   kindLabel,
+  kindTopic,
   total = false,
   inAndOut = true,
   closingLabel,
@@ -24,6 +27,7 @@ export function BookTable({
   /** Of the column of a period. */
   heading: (period: string) => string;
   kindLabel: (kind: string) => string;
+  kindTopic: (kind: string) => Topic;
   /** Last column with the sum of the periods. */
   total?: boolean;
   /** Rows with everything that came in and went out. */
@@ -36,10 +40,11 @@ export function BookTable({
   const language = useLanguage();
   const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
   const signed = (n: number) => formatSigned(n, language);
-  const row = (name: string, cells: number[], last: number, className = '', show = signed) => (
+  // The row takes the focus, and its word is explained from there.
+  const row = (name: string, cells: number[], last: number, className = '', show = signed, topic?: Topic) => (
     <FocusRow key={name}>
       <th scope="row" className={`${gstyles.left} ${estyles.kind} ${className}`}>
-        {name}
+        {topic ? <FactWord topic={topic} label={name} stop={false} /> : name}
       </th>
       {[...cells, ...(total ? [last] : [])].map((n, i) => (
         <td key={i} className={`${className} ${i === cells.length ? estyles.total : ''} ${n === 0 ? estyles.zero : ''}`}>
@@ -69,7 +74,7 @@ export function BookTable({
           </tr>
         </thead>
         <tbody>
-          {book.rows.map((r) => row(kindLabel(r.kind), r.cells, r.total))}
+          {book.rows.map((r) => row(kindLabel(r.kind), r.cells, r.total, '', signed, kindTopic(r.kind)))}
           {inAndOut && row(t('economyUi.income'), book.income, sum(book.income), estyles.first)}
           {inAndOut && row(t('economyUi.expenses'), book.expenses, sum(book.expenses))}
           {row(t('groupUi.finance.net'), book.net, sum(book.net), inAndOut ? estyles.strong : `${estyles.strong} ${estyles.first}`)}

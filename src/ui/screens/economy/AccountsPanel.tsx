@@ -3,6 +3,7 @@ import type { AccountsView } from '@/sim/economy/accountsViews';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusStop } from '../../components/FocusStop';
 import { formatCurrency } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -20,7 +21,9 @@ function OwnCashBox({ view, own }: { view: AccountsView; own: NonNullable<Accoun
   const euro = (amount: number) => formatCurrency(amount, language);
   return (
     <section {...kept} className={styles.panel} aria-labelledby="cashbox-title" data-testid="cashbox-panel">
-      <h2 id="cashbox-title">{t('accountsUi.ownTitle')}</h2>
+      <h2 id="cashbox-title">
+        <FactWord topic="word.economy.own" label={t('accountsUi.ownTitle')} />
+      </h2>
       <p className={styles.dim}>{t('accountsUi.ownHint')}</p>
       <p data-testid="cashbox-taken">{own.taken > 0 ? t('accountsUi.taken', { amount: euro(own.taken) }) : t('accountsUi.takenNone')}</p>
       <ul className={styles.list}>
@@ -73,7 +76,9 @@ export function AccountsPanel({ accounts }: { accounts: AccountsView }) {
   return (
     <>
       <section {...kept} className={styles.panel} aria-labelledby="accounts-title" data-testid="accounts-panel">
-        <h2 id="accounts-title">{t('accountsUi.title')}</h2>
+        <h2 id="accounts-title">
+          <FactWord topic="word.economy.accounts" label={t('accountsUi.title')} />
+        </h2>
         <p className={styles.dim}>{t('accountsUi.hint')}</p>
         {(own || !treasurer) && <p data-testid="accounts-treasurer">{t(own ? 'accountsUi.ownTreasurer' : 'accountsUi.noTreasurer')}</p>}
         <ul className={styles.list}>

@@ -5,7 +5,8 @@ import { FocusButton } from '../components/FocusButton';
 import { Figure } from '../components/Figure';
 import { GroupCash, LegalFund } from '../components/Money';
 import { NameText } from '../components/NameLink';
-import { FactWord } from '../guide/Words';
+import { FactWord, ScreenWord } from '../guide/Words';
+import type { Topic } from '../guide/rules';
 import { SortHeader, TableBox, useSort } from '../components/Table';
 import type { SortColumns } from '../components/sorting';
 import { formatCurrency, formatDate } from '../format';
@@ -27,6 +28,13 @@ const TOPIC = { respect: 'groupRespect', reputation: 'reputation', publicImage: 
 /** The numbers that count up or down to the new value. */
 const COUNTED: ReadonlySet<string> = new Set(['respect', 'cohesion', 'heat']);
 const TERM_KEYS = ['relations', 'results', 'morale', 'factions', 'ideology'] as const;
+const TERM_TOPIC = {
+  relations: 'word.group.relations',
+  results: 'word.group.results',
+  morale: 'word.group.morale',
+  factions: 'word.group.factionsTerm',
+  ideology: 'word.group.ideologyTerm',
+} as const;
 
 function Stats({ g }: { g: GroupDetailView }) {
   const { t } = useTranslation();
@@ -64,17 +72,17 @@ function Stats({ g }: { g: GroupDetailView }) {
       )}
       {g.cohesionTerms && (
         <>
-          <h3>{t('groupUi.cohesionTerms')}</h3>
+          <h3><FactWord topic="word.group.cohesionTerms" label={t('groupUi.cohesionTerms')} /></h3>
           <dl className={cstyles.stats}>
             {TERM_KEYS.map((k) => (
               <div key={k}>
-                <dt>{t(`groupUi.term.${k}`)}</dt>
+                <dt><FactWord topic={TERM_TOPIC[k]} label={t(`groupUi.term.${k}`)} /></dt>
                 <dd>{Math.round(g.cohesionTerms![k])}</dd>
               </div>
             ))}
             {g.cohesionTerms.meetingRoom > 0 && (
               <div>
-                <dt>{t('groupUi.meetingRoom')}</dt>
+                <dt><FactWord topic="word.group.meetingRoom" label={t('groupUi.meetingRoom')} /></dt>
                 <dd>+{g.cohesionTerms.meetingRoom}</dd>
               </div>
             )}
@@ -110,16 +118,16 @@ function Finance({ g }: { g: GroupDetailView }) {
           <dd>{g.ours ? <LegalFund group={g.name} value={g.finance.legalFund} /> : money(g.finance.legalFund)}</dd>
         </div>
       </dl>
-      <h3>{t('groupUi.monthlyProjection')}</h3>
+      <h3><FactWord topic="word.group.projection" label={t('groupUi.monthlyProjection')} /></h3>
       <dl className={cstyles.stats}>
         {lines.map(([k, v]) => (
           <div key={k}>
-            <dt>{t(`groupUi.finance.${k}`)}</dt>
+            <dt><FactWord topic={`word.finance.${k}`} label={t(`groupUi.finance.${k}`)} /></dt>
             <dd>{money(v)}</dd>
           </div>
         ))}
         <div>
-          <dt>{t('groupUi.finance.net')}</dt>
+          <dt><FactWord topic="word.finance.net" label={t('groupUi.finance.net')} /></dt>
           <dd>{money(m.net)}</dd>
         </div>
       </dl>
@@ -142,7 +150,7 @@ function CashMovements({ months }: { months: GroupDetailView['finance']['ledger'
   const signed = (n: number) => `${n > 0 ? '+' : ''}${formatCurrency(n, language)}`;
   return (
     <div data-testid="cash-movements">
-      <h3>{t('groupUi.cashMovements')}</h3>
+      <h3><FactWord topic="word.group.movements" label={t('groupUi.cashMovements')} /></h3>
       {months.map((entry) => {
         const total = CASH_KINDS.reduce((sum, k) => sum + (entry.lines[k] ?? 0), 0);
         const [year, month] = entry.month.split('-');
@@ -152,7 +160,7 @@ function CashMovements({ months }: { months: GroupDetailView['finance']['ledger'
             <dl className={cstyles.stats}>
               {CASH_KINDS.filter((k) => entry.lines[k]).map((k) => (
                 <div key={k}>
-                  <dt>{t(`groupUi.finance.${k}`)}</dt>
+                  <dt><FactWord topic={`word.finance.${k}`} label={t(`groupUi.finance.${k}`)} /></dt>
                   <dd>{signed(entry.lines[k] ?? 0)}</dd>
                 </div>
               ))}
@@ -173,7 +181,7 @@ function LineControl({ g }: { g: GroupDetailView }) {
   const disabled = busy || g.push.onCooldown;
   return (
     <div className={styles.panel} data-testid="group-line">
-      <h2>{t('groupUi.lineTitle')}</h2>
+      <h2><FactWord topic="word.group.line" label={t('groupUi.lineTitle')} /></h2>
       <p>
         {t('groupUi.ideology', {
           axis: t(`ideology.axis.${g.ideology.axis}`),
@@ -212,8 +220,8 @@ const FACTION_COLUMNS: SortColumns<FactionRow, FactionKey> = {
 function FactionsTable({ factions }: { factions: FactionRow[] }) {
   const { t } = useTranslation();
   const { sorted, head } = useSort(factions, FACTION_COLUMNS);
-  const header = (key: FactionKey, left = false) => (
-    <SortHeader label={t(`groupUi.faction.${key}`)} {...head(key)} className={left ? gstyles.left : undefined} />
+  const header = (key: FactionKey, left = false, topic?: Topic) => (
+    <SortHeader label={t(`groupUi.faction.${key}`)} {...head(key)} topic={topic} className={left ? gstyles.left : undefined} />
   );
   return (
     <TableBox>
@@ -221,11 +229,11 @@ function FactionsTable({ factions }: { factions: FactionRow[] }) {
         <thead>
           <tr>
             <th scope="col" className={gstyles.left}>
-              {t('groupUi.faction.kind')}
+              <FactWord topic="word.group.factionKind" label={t('groupUi.faction.kind')} />
             </th>
-            {header('leader', true)}
+            {header('leader', true, 'word.group.factionLeader')}
             {header('size')}
-            {header('strength')}
+            {header('strength', false, 'word.group.factionStrength')}
             {header('age')}
           </tr>
         </thead>
@@ -269,19 +277,19 @@ function Body({ g }: { g: GroupDetailView }) {
             <dd>{g.founded}</dd>
           </div>
           <div>
-            <dt>{t('groupScreen.leader')}</dt>
+            <dt><FactWord topic="word.group.leader" label={t('groupScreen.leader')} /></dt>
             <dd>{g.leader ? g.leader.name : '—'}</dd>
           </div>
           <div>
-            <dt>{t('groupScreen.membersCount')}</dt>
+            <dt><FactWord topic="word.group.size" label={t('groupScreen.membersCount')} /></dt>
             <dd>{t('groupUi.size', { detailed: g.size.detailed, base: g.size.base, total: g.size.total })}</dd>
           </div>
           <div>
-            <dt>{t('groupScreen.hq')}</dt>
+            <dt><FactWord topic="word.group.hq" label={t('groupScreen.hq')} /></dt>
             <dd>{t(`groupUi.hq.${g.hq?.level ?? 'none'}`)}</dd>
           </div>
           <div>
-            <dt>{t('groupUi.ideologyLabel')}</dt>
+            <dt><FactWord topic="word.group.orientation" label={t('groupUi.ideologyLabel')} /></dt>
             <dd>
               {t('groupUi.ideology', {
                 axis: t(`ideology.axis.${g.ideology.axis}`),
@@ -290,7 +298,13 @@ function Body({ g }: { g: GroupDetailView }) {
             </dd>
           </div>
           <div>
-            <dt>{t('groupUi.yourLevel')}</dt>
+            <dt>
+              {g.permissions.member ? (
+                <FactWord topic={`level.${g.permissions.level}`} label={t('groupUi.yourLevel')} />
+              ) : (
+                t('groupUi.yourLevel')
+              )}
+            </dt>
             <dd>{g.permissions.member ? g.permissions.level : t('groupUi.notMember')}</dd>
           </div>
         </dl>
@@ -314,7 +328,7 @@ function Body({ g }: { g: GroupDetailView }) {
 
       {(g.proposals.length > 0 || g.splitOffer) && (
         <div className={styles.panel}>
-          <h2>{t('groupUi.offersTitle')}</h2>
+          <h2><FactWord topic="word.group.offers" label={t('groupUi.offersTitle')} /></h2>
           {g.proposals.map((p) => (
             <RoleProposalCard key={p.id} proposal={p} />
           ))}
@@ -331,7 +345,7 @@ function Body({ g }: { g: GroupDetailView }) {
       </div>
 
       <div className={styles.panel}>
-        <h2>{t('groupUi.boardTitle')}</h2>
+        <h2><FactWord topic="word.group.board" label={t('groupUi.boardTitle')} /></h2>
         {g.board.length === 0 ? (
           <p className={styles.dim}>{t('groupUi.boardEmpty')}</p>
         ) : (
@@ -355,7 +369,7 @@ function Body({ g }: { g: GroupDetailView }) {
       </div>
 
       <div className={styles.panel}>
-        <h2>{t('groupUi.factionsTitle')}</h2>
+        <h2><FactWord topic="word.group.factions" label={t('groupUi.factionsTitle')} /></h2>
         {g.factions.length === 0 ? (
           <p className={styles.dim}>{t('groupUi.factionsEmpty')}</p>
         ) : (
@@ -367,7 +381,7 @@ function Body({ g }: { g: GroupDetailView }) {
 
       {g.votes.length > 0 && (
         <div className={styles.panel}>
-          <h2>{t('groupUi.votesTitle')}</h2>
+          <h2><FactWord topic="word.group.votes" label={t('groupUi.votesTitle')} /></h2>
           <ul className={styles.list}>
             {g.votes
               .slice()
@@ -398,7 +412,7 @@ export function GroupScreen() {
   const g = q.data;
   return (
     <section className={styles.screen} aria-labelledby="group-title">
-      <h1 id="group-title">{g ? g.name : t('groupScreen.title')}</h1>
+      <h1 id="group-title"><ScreenWord screen="group" label={g ? g.name : t('groupScreen.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null} retry={q.retry}>
         {g && <Body g={g} />}
       </QueryView>

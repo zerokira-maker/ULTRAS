@@ -14,6 +14,8 @@ import { OptionGroup } from '../components/OptionGroup';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore, type MembersTab } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
+import type { Topic } from '../guide/rules';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView } from './football/common';
 import { FormerMembers } from './group/FormerMembers';
 import { MemberProfile } from './group/MemberProfile';
@@ -30,6 +32,16 @@ import {
 } from './group/logic';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
+
+const COLUMN_TOPIC: Partial<Record<MemberSortKey, Topic>> = {
+  role: 'word.members.role',
+  respect: 'stat.respect',
+  morale: 'stat.morale',
+  attachment: 'stat.attachment',
+  availability: 'stat.availability',
+  relation: 'stat.relation',
+  years: 'word.members.years',
+};
 
 /** Dozens of them: drawn again only when its member changes, not with the filters or the card next to them. */
 const MemberRow = memo(function MemberRow({ r, selected, own }: { r: MemberRowView2; selected: boolean; own: boolean }) {
@@ -112,6 +124,7 @@ export function MembersScreen() {
   const header = (key: MemberSortKey, left = false) => (
     <SortHeader
       label={t(`membersUi.column.${key}`)}
+      topic={COLUMN_TOPIC[key]}
       dir={sort.key === key ? sort.dir : null}
       onSort={() => setSort((s) => nextSort(s, key, MEMBER_SORT_DEFAULT_DIR[key]))}
       className={left ? gstyles.left : undefined}
@@ -120,7 +133,9 @@ export function MembersScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="members-title">
-      <h1 id="members-title">{data ? t('membersUi.title', { group: data.groupName }) : t('nav.members')}</h1>
+      <h1 id="members-title">
+        <ScreenWord screen="members" label={data ? t('membersUi.title', { group: data.groupName }) : t('nav.members')} />
+      </h1>
       {former.data?.own && (
         <OptionGroup<MembersTab>
           label={t('membersUi.former.show')}
@@ -207,7 +222,7 @@ export function MembersScreen() {
                     {header('availability')}
                     {header('relation')}
                     <th scope="col" className={gstyles.left}>
-                      {t('membersUi.faction')}
+                      <FactWord topic="word.members.faction" label={t('membersUi.faction')} />
                     </th>
                     {header('years')}
                   </tr>

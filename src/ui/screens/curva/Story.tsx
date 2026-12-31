@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { CurvaEpisode } from '@/sim/curva/types';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import { episodeText } from './logic';
 import styles from '../screens.module.css';
@@ -13,7 +14,9 @@ export function Story({ story }: { story: CurvaEpisode[] }) {
   const language = useLanguage();
   return (
     <section className={styles.panel} aria-labelledby="curva-story-title">
-      <h2 id="curva-story-title">{t('curvaUi.story.title')}</h2>
+      <h2 id="curva-story-title">
+        <FactWord topic="word.curva.story" label={t('curvaUi.story.title')} />
+      </h2>
       {story.length === 0 ? (
         <p className={styles.dim}>{t('curvaUi.story.empty')}</p>
       ) : (

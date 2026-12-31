@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { ClubEpisode } from '@/sim/club/types';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import { episodeText } from './logic';
 import styles from '../screens.module.css';
@@ -13,7 +14,9 @@ export function Story({ story }: { story: ClubEpisode[] }) {
   const language = useLanguage();
   return (
     <section className={styles.panel} aria-labelledby="society-story-title">
-      <h2 id="society-story-title">{t('clubUi.story.title')}</h2>
+      <h2 id="society-story-title">
+        <FactWord topic="word.society.story" label={t('clubUi.story.title')} />
+      </h2>
       {story.length === 0 ? (
         <p className={styles.dim}>{t('clubUi.story.empty')}</p>
       ) : (

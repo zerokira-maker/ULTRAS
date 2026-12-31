@@ -5,6 +5,8 @@ import type { BookView } from '@/sim/economy/views';
 import { FocusButton } from '../../components/FocusButton';
 import { OwnMoney } from '../../components/Money';
 import { formatCurrency, formatList, formatSeason, formatShortMonth } from '../../format';
+import type { Topic } from '../../guide/rules';
+import { FactWord } from '../../guide/Words';
 import { useSimQuery } from '../../sim/useSimQuery';
 import { gameStore, useGameActions, useGameStore } from '../../store/gameStore';
 import { BookTable } from '../economy/BookTable';
@@ -26,24 +28,26 @@ function Summary({ purse }: { purse: PurseView }) {
   const euro = (n: number) => formatCurrency(n, language);
   const signed = (n: number) => `${n > 0 ? '+' : ''}${euro(n)}`;
   const { net } = purse.months;
-  const facts: [string, string, string][] = [
-    ['month', t('economyUi.thisMonth'), signed(net.at(-1) ?? 0)],
-    ['season', t('economyUi.thisSeason'), signed(net.reduce((a, b) => a + b, 0))],
-    ['salary', t('purseUi.salary'), euro(purse.salary)],
-    ['living', t('purseUi.living'), euro(purse.living)],
+  const facts: [string, Topic, string, string][] = [
+    ['month', 'word.economy.thisMonth', t('economyUi.thisMonth'), signed(net.at(-1) ?? 0)],
+    ['season', 'word.economy.thisSeason', t('economyUi.thisSeason'), signed(net.reduce((a, b) => a + b, 0))],
+    ['salary', 'word.purse.salary', t('purseUi.salary'), euro(purse.salary)],
+    ['living', 'word.purse.living', t('purseUi.living'), euro(purse.living)],
   ];
   return (
     <div className={styles.panel}>
       <dl className={`${cstyles.stats} ${estyles.summary}`}>
         <div>
-          <dt>{t('purseUi.pocket')}</dt>
+          <dt><FactWord topic="word.top.money" label={t('purseUi.pocket')} /></dt>
           <dd>
             <OwnMoney testId="purse-pocket" />
           </dd>
         </div>
-        {facts.map(([id, label, value]) => (
+        {facts.map(([id, topic, label, value]) => (
           <div key={id}>
-            <dt>{label}</dt>
+            <dt>
+              <FactWord topic={topic} label={label} />
+            </dt>
             <dd data-testid={`purse-${id}`}>{value}</dd>
           </div>
         ))}
@@ -61,7 +65,7 @@ function Give({ give }: { give: PurseView['give'] }) {
   const notes = fundNotes(give.steps.map(({ amount, blockedKey }) => ({ amount, blockKey: blockedKey })));
   return (
     <section className={styles.panel} aria-labelledby="purse-give-title" data-testid="purse-give">
-      <h2 id="purse-give-title">{t('purseUi.giveTitle')}</h2>
+      <h2 id="purse-give-title"><FactWord topic="word.profile.give" label={t('purseUi.giveTitle')} /></h2>
       {give.groupName === null ? (
         <p className={styles.dim}>{t('purseUi.giveNoGroup')}</p>
       ) : (
@@ -116,7 +120,7 @@ function OddJobs({ jobs }: { jobs: PurseView['jobs'] }) {
   const actions = useGameActions();
   return (
     <section className={styles.panel} aria-labelledby="purse-jobs-title" data-testid="purse-jobs">
-      <h2 id="purse-jobs-title">{t('purseUi.jobsTitle')}</h2>
+      <h2 id="purse-jobs-title"><FactWord topic="word.profile.jobs" label={t('purseUi.jobsTitle')} /></h2>
       <p className={styles.dim}>{t('purseUi.jobsHint')}</p>
       <p data-testid="purse-jobs-left">{t('purseUi.jobsLeft', { count: jobs.left })}</p>
       {jobs.restsUntil && <p className={vstyles.sub}>{t('purseUi.jobsRest', { date: jobs.restsUntil })}</p>}
@@ -148,7 +152,9 @@ function Register({ book, id, season }: { book: BookView; id: 'months' | 'season
   const title = t(`economyUi.${id}Title`, { season: formatSeason(season) });
   return (
     <section className={styles.panel} aria-labelledby={`purse-${id}-title`}>
-      <h2 id={`purse-${id}-title`}>{title}</h2>
+      <h2 id={`purse-${id}-title`}>
+        <FactWord topic={`word.profile.${id}`} label={title} />
+      </h2>
       {id === 'months' && <p className={styles.dim}>{t('purseUi.opening', { amount: formatCurrency(book.opening, language) })}</p>}
       {book.rows.length === 0 ? (
         <p className={styles.dim}>{t('economyUi.empty')}</p>
@@ -158,6 +164,7 @@ function Register({ book, id, season }: { book: BookView; id: 'months' | 'season
           label={title}
           heading={(p) => (id === 'seasons' ? formatSeason(Number(p)) : formatShortMonth(Number(p.slice(5, 7)), language))}
           kindLabel={(kind) => t(`purseUi.kind.${kind}`)}
+          kindTopic={(kind) => `word.purse.${kind}`}
           closingLabel={t('purseUi.closing')}
           total={id === 'months'}
           testId={`purse-book-${id}`}

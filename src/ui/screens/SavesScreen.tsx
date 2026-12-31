@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SaveSlotMeta } from '@/save/db';
 import { isOldSave } from '@/save/version';
+import { ScreenWord } from '../guide/Words';
 import { gameStore, useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { FocusButton } from '../components/FocusButton';
@@ -125,7 +126,7 @@ export function SavesScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="saves-title">
-      <h1 id="saves-title">{t('saves.title')}</h1>
+      <h1 id="saves-title"><ScreenWord screen="saves" label={t('saves.title')} /></h1>
       <div className={styles.actions}>
         {inGame && (
           <>

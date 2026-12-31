@@ -22,20 +22,29 @@ import {
 } from '../prefs';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
+import type { Topic } from '../guide/rules';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { useSpeakerPrefs } from './match/useMatchSound';
 import styles from './screens.module.css';
 
 const AUTOSAVE_OPTIONS: AutosaveFrequency[] = ['off', 'weekly', 'monthly'];
-const CONTROL_ROWS = ['move', 'confirm', 'back', 'tabs', 'continue', 'inbox', 'mute'] as const;
+const CONTROL_ROWS = ['move', 'confirm', 'back', 'explain', 'tabs', 'continue', 'inbox', 'mute'] as const;
+
+const PREF_TOPIC: Partial<Record<keyof ChoicePrefs, Topic>> = {
+  motion: 'word.settings.motion',
+  quality: 'word.settings.quality',
+  effects: 'word.settings.effects',
+};
 
 /** One preference of the interface: its name and the choices. */
 function PrefRow<K extends keyof ChoicePrefs>({ name, options }: { name: K; options: readonly ChoicePrefs[K][] }) {
   const { t } = useTranslation();
   const value = usePrefs((s) => s[name]);
   const label = t(`settings.${name as string}`);
+  const topic = PREF_TOPIC[name];
   return (
     <div className={styles.row}>
-      <span>{label}</span>
+      <span>{topic ? <FactWord topic={topic} label={label} /> : label}</span>
       <OptionGroup<ChoicePrefs[K]>
         label={label}
         value={value}
@@ -125,7 +134,7 @@ export function SettingsScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="settings-title">
-      <h1 id="settings-title">{t('settings.title')}</h1>
+      <h1 id="settings-title"><ScreenWord screen="settings" label={t('settings.title')} /></h1>
 
       <div className={styles.panel}>
         <h2>{t('settings.interface')}</h2>
@@ -164,7 +173,7 @@ export function SettingsScreen() {
         <div className={styles.panel}>
           <h2>{t('settings.game')}</h2>
           <div className={styles.row}>
-            <span>{t('settings.autosaveLabel')}</span>
+            <span><FactWord topic="word.settings.autosave" label={t('settings.autosaveLabel')} /></span>
             <OptionGroup
               label={t('settings.autosaveLabel')}
               value={settings.autosave}
@@ -172,13 +181,13 @@ export function SettingsScreen() {
               options={AUTOSAVE_OPTIONS.map((f) => ({ value: f, label: t(`settings.autosave.${f}`) }))}
             />
           </div>
-          <h3>{t('settings.interrupts')}</h3>
+          <h3><FactWord topic="word.settings.interrupts" label={t('settings.interrupts')} /></h3>
           {/* Decisions always stop Continue (core/pending.ts): no switch for them. */}
           {Object.entries(settings.interrupts)
             .filter(([reason]) => reason !== 'decision')
             .map(([reason, enabled]) => (
             <div key={reason} className={styles.row}>
-              <span>{t(`interrupt.${reason}`)}</span>
+              <span><FactWord topic={`word.settings.${reason}`} label={t(`interrupt.${reason}`)} /></span>
               <FocusButton
                 role="switch"
                 aria-checked={enabled}

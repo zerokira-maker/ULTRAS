@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { playAFewStops } from './helpers';
+import { playAFewStops, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -107,7 +107,7 @@ test('a member gives to both funds and takes an odd job with the arrows only', a
   await expect(page.getByTestId('purse-give')).toContainText('Oltre quello che puoi dare questo mese.');
   await expect(page.getByTestId('purse-book-months')).toContainText('Versati al gruppo');
 
-  const job = page.getByTestId('purse-jobs').getByRole('button').first();
+  const job = actionsIn(page.getByTestId('purse-jobs')).first();
   await moveTo(page, job);
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('purse-book-months')).toContainText('Lavoretti');
@@ -130,8 +130,8 @@ test('who is in no group only has his register and the odd jobs, in English too'
   await goTo(page, 'Profile');
   await page.getByRole('radio', { name: 'Money' }).click();
   await expect(page.getByTestId('purse-give')).toContainText('You are not a member of a group.');
-  await expect(page.getByTestId('purse-give').getByRole('button')).toHaveCount(0);
-  const job = page.getByTestId('purse-jobs').getByRole('button').first();
+  await expect(actionsIn(page.getByTestId('purse-give'))).toHaveCount(0);
+  const job = actionsIn(page.getByTestId('purse-jobs')).first();
   await expect(job).toHaveAttribute('aria-disabled', 'true');
   await expect(page.getByTestId('purse-jobs')).toContainText('you have enough in your pocket');
   await expect(page.getByRole('main')).toContainText('No movements yet.');

@@ -7,6 +7,7 @@ import { FocusStop } from '../../components/FocusStop';
 import { NameText } from '../../components/NameLink';
 import { LegalFund } from '../../components/Money';
 import { formatCurrency, formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
 import { Measures } from './Measures';
@@ -22,7 +23,9 @@ function You({ view }: { view: JusticeView }) {
   const { heat, daspo, personalMoney } = view.protagonist;
   return (
     <FocusStop focusKey="justice-you" className={card} data-testid="justice-protagonist">
-      <h2>{t('justice.you.title')}</h2>
+      <h2>
+        <FactWord topic="word.justice.you" label={t('justice.you.title')} stop={false} />
+      </h2>
       <p>
         <Figure id="me:heat" value={Math.round(heat)} better="lower" count show={(n) => t('justice.heat', { heat: n })} />
       </p>
@@ -55,7 +58,9 @@ function OurGroup({ view }: { view: JusticeView }) {
   const { group, thresholds } = view;
   return (
     <FocusStop className={card} data-testid="justice-group">
-      <h2>{t('justice.group.title')}</h2>
+      <h2>
+        <FactWord topic="word.justice.group" label={t('justice.group.title')} stop={false} />
+      </h2>
       {group ? (
         <>
           <p>
@@ -94,7 +99,9 @@ function Home({ home }: { home: HomeStockView }) {
   const { keeper, units, lastOwnSearch } = home;
   return (
     <FocusStop className={card} data-testid="justice-home">
-      <h2>{t('justiceUi.home.title')}</h2>
+      <h2>
+        <FactWord topic="word.justice.home" label={t('justiceUi.home.title')} stop={false} />
+      </h2>
       <p>
         {!keeper
           ? t('justiceUi.home.noKeeper')
@@ -117,7 +124,9 @@ function Questore({ questore }: Pick<JusticeView, 'questore'>) {
   const { severity, min, max, since } = questore;
   return (
     <FocusStop className={card} data-testid="justice-questore">
-      <h2>{t('justice.questore.title')}</h2>
+      <h2>
+        <FactWord topic="word.justice.questore" label={t('justice.questore.title')} stop={false} />
+      </h2>
       <p>{t('justice.questore.severity', { value: severity, min, max })}</p>
       <p className={cstyles.sub}>{t('justice.questore.since', { date: since })}</p>
     </FocusStop>
@@ -129,7 +138,9 @@ function Watched({ members }: Pick<JusticeView, 'members'>) {
   const { t } = useTranslation();
   return (
     <section className={styles.panel} aria-labelledby="justice-members-title">
-      <h2 id="justice-members-title">{t('justice.members.title')}</h2>
+      <h2 id="justice-members-title">
+        <FactWord topic="word.justice.members" label={t('justice.members.title')} />
+      </h2>
       {members.length === 0 ? (
         <p className={styles.dim}>{t('justice.members.empty')}</p>
       ) : (

@@ -5,6 +5,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { formatSeason } from '../format';
+import { ScreenWord } from '../guide/Words';
 import { QueryView, TableSelector } from './football/common';
 import { StandingsTable } from './football/StandingsTable';
 import styles from './screens.module.css';
@@ -61,7 +62,7 @@ export function StandingsScreen() {
   return (
     <section className={styles.screen} aria-labelledby="standings-title">
       <div className={styles.header}>
-        <h1 id="standings-title">{t('standings.title')}</h1>
+        <h1 id="standings-title"><ScreenWord screen="standings" label={t('standings.title')} /></h1>
         <span className={styles.dim}>
           {pastSeason === null ? t('standings.currentSeason') : t('standings.pastSeason')} ·{' '}
           {formatSeason(pastSeason ?? index.data?.season ?? 0)}

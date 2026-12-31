@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { answerPending, inboxRows, openInbox, pressContinue } from './helpers';
+import { answerPending, inboxRows, openInbox, pressContinue, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -132,7 +132,7 @@ test('without a voice: what the curva can decide, no buttons and one reason', as
   await expect(section.getByTestId('common-support')).toContainText('Un solo lanciacori');
   await expect(section.getByTestId('common-protest')).toBeVisible();
   // The only button leads to the match plan.
-  await expect(section.getByRole('button')).toHaveCount(1);
+  await expect(actionsIn(section)).toHaveCount(1);
   await expect(planButton(section)).toBeVisible();
   await expect(page.getByRole('main').getByText(/Non fai parte di nessun gruppo|Il tuo ruolo non basta/)).toHaveCount(0);
   await expect(page.getByTestId('curva-relations')).toContainText('Tensione (-15)');

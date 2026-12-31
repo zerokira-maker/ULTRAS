@@ -5,6 +5,7 @@ import { gameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { goBack } from './back';
 import { performAction, type ControlDeps } from './controls';
+import { closeBoxes, explainFocused } from './explain';
 import { GamepadPoller } from './gamepad';
 import { confirmElement, exitTextField } from './textField';
 
@@ -12,6 +13,7 @@ import { confirmElement, exitTextField } from './textField';
 export function triggerContinue(): void {
   const { snapshot, busy, actions } = gameStore.getState();
   if (!snapshot || busy || uiStore.getState().modalCount > 0) return;
+  closeBoxes();
   void actions.continueGame();
 }
 
@@ -32,6 +34,9 @@ export const controlDeps: ControlDeps = {
   },
   back() {
     if (!exitTextField(document.activeElement as HTMLElement | null)) void goBack();
+  },
+  explain() {
+    explainFocused(uiStore.getState().modalCount === 0);
   },
   cycleSection(step) {
     if (gameStore.getState().snapshot && uiStore.getState().modalCount === 0) uiStore.getState().cycleScreen(step);
@@ -54,6 +59,8 @@ export function useInput(): void {
         if (!e.repeat) triggerContinue();
       } else if ((e.key === 'c' || e.key === 'C') && !typing) {
         if (!e.repeat) triggerContinue();
+      } else if ((e.key === 'h' || e.key === 'H') && !typing) {
+        if (!e.repeat) controlDeps.explain();
       } else if ((e.key === 'i' || e.key === 'I') && !typing) {
         if (gameStore.getState().snapshot && uiStore.getState().modalCount === 0) {
           uiStore.getState().setScreen('inbox');

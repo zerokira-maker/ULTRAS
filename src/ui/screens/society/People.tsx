@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClubAffairsView, ClubPersonView } from '@/sim/club/views';
 import { Figure } from '../../components/Figure';
+import type { Topic } from '../../guide/rules';
 import { FactWord } from '../../guide/Words';
 import { relationBand, splitStandings } from './logic';
 import styles from '../screens.module.css';
@@ -9,11 +10,13 @@ import cstyles from '../curva/curva.module.css';
 import sstyles from './society.module.css';
 
 function Person({
+  topic,
   title,
   person,
   testId,
   children,
 }: {
+  topic: Topic;
   title: string;
   person: ClubPersonView;
   testId: string;
@@ -22,7 +25,9 @@ function Person({
   const { t } = useTranslation();
   return (
     <div className={`${styles.panel} ${sstyles.card}`} data-testid={testId}>
-      <h2>{title}</h2>
+      <h2>
+        <FactWord topic={topic} label={title} />
+      </h2>
       <p>
         <strong>{person.name}</strong>{' '}
         <span className={styles.dim}>{t('club.age', { age: person.age })}</span>
@@ -40,11 +45,11 @@ export function People({ view }: { view: ClubAffairsView }) {
   const { effects, slo } = view;
   return (
     <div className={sstyles.cards}>
-      <Person title={t('society.target.president')} person={view.president} testId="society-president" />
-      <Person title={t('society.target.coach')} person={view.coach} testId="society-coach" />
-      <Person title={t('clubUi.people.slo')} person={slo} testId="society-slo">
+      <Person topic="word.society.president" title={t('society.target.president')} person={view.president} testId="society-president" />
+      <Person topic="word.society.coach" title={t('society.target.coach')} person={view.coach} testId="society-coach" />
+      <Person topic="word.society.slo" title={t('clubUi.people.slo')} person={slo} testId="society-slo">
         <p className={cstyles.small}>
-          {t('clubUi.people.openness')}: <strong>{t(`clubUi.people.opennessLevel.${slo.openness}`)}</strong>
+          <FactWord topic="word.society.openness" label={t('clubUi.people.openness')} />: <strong>{t(`clubUi.people.opennessLevel.${slo.openness}`)}</strong>
         </p>
       </Person>
       <div className={`${styles.panel} ${sstyles.card}`} data-testid="society-relation">
@@ -63,11 +68,11 @@ export function People({ view }: { view: ClubAffairsView }) {
         {effects && (
           <>
             <p className={cstyles.small}>
-              {t('clubUi.relation.permits')}:{' '}
+              <FactWord topic="word.society.permits" label={t('clubUi.relation.permits')} />:{' '}
               <strong>{t(`clubUi.relation.permitsLevel.${effects.permits}`)}</strong>
             </p>
             <p className={cstyles.small}>
-              {t('clubUi.relation.gate')}: <strong>{t(`clubUi.relation.gateLevel.${effects.gate}`)}</strong>
+              <FactWord topic="word.society.gate" label={t('clubUi.relation.gate')} />: <strong>{t(`clubUi.relation.gateLevel.${effects.gate}`)}</strong>
             </p>
           </>
         )}

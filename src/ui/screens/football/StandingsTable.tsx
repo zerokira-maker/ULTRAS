@@ -4,6 +4,7 @@ import type { StandingRowView } from '@/sim/football/views';
 import { CellChange } from '../../components/Figure';
 import { SortHeader, TableBox } from '../../components/Table';
 import { changeOf } from '../../changes';
+import { FactWord } from '../../guide/Words';
 import { ClubLink, FormChips } from './common';
 import { nextSort, sortStandings, type SortState, type StandingSortKey } from './logic';
 import styles from './football.module.css';
@@ -45,6 +46,7 @@ export function StandingsTable({
       key={key}
       label={t(`standings.column.${key}.short`)}
       name={t(`standings.column.${key}.long`)}
+      topic={key === 'pos' || key === 'club' ? undefined : `word.table.${key}`}
       dir={sort.key === key ? sort.dir : null}
       onSort={() => setSort((s) => nextSort(s, key, dir))}
       className={left ? styles.left : undefined}
@@ -60,7 +62,11 @@ export function StandingsTable({
               {header('pos', 'asc')}
               {header('club', 'asc', true)}
               {COLUMNS.map((c) => header(c.key, c.dir))}
-              {showForm && <th scope="col">{t('standings.column.form.short')}</th>}
+              {showForm && (
+                <th scope="col">
+                  <FactWord topic="word.table.form" label={t('standings.column.form.short')} />
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>

@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusRegion } from '../../components/FocusRegion';
 import { formatCurrency } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { uiStore, useUiStore } from '../../uiStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -157,7 +158,9 @@ function Lawyers({ trial, onAsk }: { trial: TrialView; onAsk: (lawyer: Lawyer) =
       aria-labelledby="justice-lawyers-title"
       data-testid="justice-lawyers"
     >
-      <h2 id="justice-lawyers-title">{t('justiceUi.trials.lawyerOf', { name: trial.name })}</h2>
+      <h2 id="justice-lawyers-title">
+        <FactWord topic="word.justice.lawyer" label={t('justiceUi.trials.lawyerOf', { name: trial.name })} />
+      </h2>
       <p className={cstyles.small}>
         <Cap>{t(`justiceUi.charge.${trial.charge}`)}</Cap> · {nextDate(trial)}
       </p>
@@ -242,7 +245,9 @@ export function TrialsTab({ view }: { view: JusticeView }) {
       {...(trial ? { preferredChildFocusKey: trialFocusKey(trial.id) } : {})}
     >
       <section {...kept} className={jstyles.open} aria-labelledby="justice-trials-title">
-        <h2 id="justice-trials-title">{t('justiceUi.trials.title')}</h2>
+        <h2 id="justice-trials-title">
+          <FactWord topic="word.justice.trials" label={t('justiceUi.trials.title')} />
+        </h2>
         {trial ? (
           <div className={jstyles.trials}>
             <OpenTrials trials={trials} selected={trial} />

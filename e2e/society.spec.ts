@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import clubsFile from '../src/data/world/clubs.json' with { type: 'json' };
-import { answerPending, CONTINUE, pressContinue } from './helpers';
+import { answerPending, CONTINUE, pressContinue, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -156,7 +156,7 @@ test('without a say: everything to read, no buttons, one reason each', async ({ 
   await expect(campaign.getByText('Lo decide solo chi guida il gruppo.')).toHaveCount(1);
   await expect(closure).toContainText('Il gruppo non ha ancora deciso');
   for (const section of [requests, campaign, closure])
-    await expect(section.getByRole('button')).toHaveCount(0);
+    await expect(actionsIn(section)).toHaveCount(0);
   const sanctions = page.getByTestId('society-sanctions');
   await expect(sanctions).toContainText(/Multa di 5\.?000/);
   await expect(sanctions.getByRole('listitem')).toHaveCount(2);
@@ -181,7 +181,7 @@ test('the head of institutional relations asks for something and waits for the a
   await expect(page.getByTestId('society-relation')).toContainText('Teso (-30)');
   await expect(page.getByTestId('society-relation')).toContainText(mine);
   // The campaign is not up to this role.
-  await expect(page.getByTestId('society-campaign').getByRole('button')).toHaveCount(0);
+  await expect(actionsIn(page.getByTestId('society-campaign'))).toHaveCount(0);
 
   const row = page.getByTestId('request-storage');
   await expect(row).toContainText(/Probabilità di un sì: (Bassa|Media|Alta)/);

@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusRegion } from '../../components/FocusRegion';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { uiStore, useUiStore } from '../../uiStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -70,7 +71,9 @@ function Composer({ view }: { view: MediaView }) {
         aria-labelledby="media-statement-title"
         data-testid="statement-compose"
       >
-        <h2 id="media-statement-title">{t('mediaUi.statements.composeTitle')}</h2>
+        <h2 id="media-statement-title">
+          <FactWord topic="word.media.statement" label={t('mediaUi.statements.composeTitle')} />
+        </h2>
         {worth !== 'high' && (
           <p className={styles.notice} data-testid="statement-worth">
             {t(`mediaUi.statements.worth.${worth}`)}

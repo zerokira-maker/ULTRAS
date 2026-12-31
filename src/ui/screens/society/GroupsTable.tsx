@@ -4,6 +4,7 @@ import { CellChange } from '../../components/Figure';
 import { SortHeader, TableBox, useSort } from '../../components/Table';
 import type { SortColumns } from '../../components/sorting';
 import { Tone } from '../../components/Tone';
+import { FactWord } from '../../guide/Words';
 import { relationBand } from './logic';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -21,7 +22,9 @@ export function GroupsTable({ groups }: { groups: GroupStandingView[] }) {
   if (groups.length === 0) return null;
   return (
     <section className={styles.panel} aria-labelledby="society-groups-title">
-      <h2 id="society-groups-title">{t('clubUi.relation.groupsTitle')}</h2>
+      <h2 id="society-groups-title">
+        <FactWord topic="word.society.groups" label={t('clubUi.relation.groupsTitle')} />
+      </h2>
       <TableBox>
         <table className={gstyles.dense} data-testid="society-groups">
           <thead>

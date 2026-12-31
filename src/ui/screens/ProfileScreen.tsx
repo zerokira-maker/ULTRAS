@@ -8,7 +8,8 @@ import { bandOf } from '../components/bands';
 import { Enter } from '../components/Enter';
 import { CellChange, Figure } from '../components/Figure';
 import { OwnMoney } from '../components/Money';
-import { FactWord, RoleWord } from '../guide/Words';
+import type { Topic } from '../guide/rules';
+import { FactWord, RoleWord, ScreenWord } from '../guide/Words';
 import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { formatCurrency, formatDate } from '../format';
@@ -23,10 +24,10 @@ import mstyles from './media/media.module.css';
 const TABS = ['card', 'money'] as const;
 type Tab = (typeof TABS)[number];
 
-function Stat({ label, value, topic }: { label: string; value: ReactNode; topic?: string }) {
+function Stat({ label, value, topic }: { label: string; value: ReactNode; topic?: Topic }) {
   return (
     <>
-      <dt>{topic ? <FactWord topic={`stat.${topic}`} label={label} /> : label}</dt>
+      <dt>{topic ? <FactWord topic={topic} label={label} /> : label}</dt>
       <dd>{value}</dd>
     </>
   );
@@ -83,38 +84,41 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         <div className={styles.panel}>
           <h2>{t('profile.career')}</h2>
           <dl className={cstyles.stats}>
-            <Stat label={t('profile.mainRole')} value={<RoleWord roleId={p.roles[0] ?? 'occasional-fan'} />} />
-            {p.roles[1] && <Stat label={t('profile.secondRole')} value={<RoleWord roleId={p.roles[1]} />} />}
-            <Stat label={t('profile.level')} value={p.level} />
-            <Stat topic="respect" label={t('profile.respect')} value={<Figure id="me:respect" value={Math.round(status.respect)} better="higher" count />} />
-            <Stat label={t('profile.joinedOn')} value={p.joinedOn ? formatDate(p.joinedOn, language, false) : '—'} />
-            <Stat label={t('profile.attendance')} value={t('profile.attendanceValue', { home: p.attendance.home, away: p.attendance.away })} />
+            <Stat topic="word.profile.mainRole" label={t('profile.mainRole')} value={<RoleWord roleId={p.roles[0] ?? 'occasional-fan'} />} />
+            {p.roles[1] && <Stat topic="word.profile.secondRole" label={t('profile.secondRole')} value={<RoleWord roleId={p.roles[1]} />} />}
+            <Stat topic={`level.${p.level}`} label={t('profile.level')} value={p.level} />
+            <Stat topic="stat.respect" label={t('profile.respect')} value={<Figure id="me:respect" value={Math.round(status.respect)} better="higher" count />} />
+            <Stat topic="word.profile.joinedOn" label={t('profile.joinedOn')} value={p.joinedOn ? formatDate(p.joinedOn, language, false) : '—'} />
+            <Stat topic="word.profile.attendance" label={t('profile.attendance')} value={t('profile.attendanceValue', { home: p.attendance.home, away: p.attendance.away })} />
             <Stat
+              topic="word.profile.tasks"
               label={t('profile.tasks')}
               value={t('profile.tasksValue', { done: p.career.taskStats.completed, failed: p.career.taskStats.failed })}
             />
-            <Stat topic="orientation" label={t('profile.orientation')} value={`${t(`ideology.axis.${p.ideology.axis}`)} (${p.ideology.intensity})`} />
+            <Stat topic="stat.orientation" label={t('profile.orientation')} value={`${t(`ideology.axis.${p.ideology.axis}`)} (${p.ideology.intensity})`} />
           </dl>
         </div>
         <div className={styles.panel}>
           <h2>{t('profile.condition')}</h2>
           <dl className={cstyles.stats}>
-            <Stat topic="morale" label={t('profile.morale')} value={<Figure id="me:morale" value={Math.round(status.morale)} better="higher" />} />
-            <Stat topic="condition" label={t('profile.fitness')} value={<Figure id="me:condition" value={Math.round(status.condition)} better="higher" />} />
-            <Stat topic="availability" label={t('profile.availability')} value={<Figure id="me:availability" value={Math.round(status.availability)} better="higher" show={(n) => `${n}%`} />} />
+            <Stat topic="stat.morale" label={t('profile.morale')} value={<Figure id="me:morale" value={Math.round(status.morale)} better="higher" />} />
+            <Stat topic="stat.condition" label={t('profile.fitness')} value={<Figure id="me:condition" value={Math.round(status.condition)} better="higher" />} />
+            <Stat topic="stat.availability" label={t('profile.availability')} value={<Figure id="me:availability" value={Math.round(status.availability)} better="higher" show={(n) => `${n}%`} />} />
             <Stat
+              topic="word.profile.injury"
               label={t('profile.injury')}
               value={status.injuryUntil ? t('profile.injuredUntil', { date: formatDate(status.injuryUntil, language, false) }) : t('profile.fit')}
             />
           </dl>
         </div>
         <div className={styles.panel}>
-          <h2>{t('profile.job')}</h2>
+          <h2><FactWord topic="word.profile.job" label={t('profile.job')} /></h2>
           <dl className={cstyles.stats}>
-            <Stat label={t('profile.occupation')} value={t(`career.occupation.${p.job.kind}`)} />
-            <Stat label={t('profile.salary')} value={money(p.job.monthlySalary)} />
-            <Stat topic="standing" label={t('profile.standing')} value={<Figure id={`me:standing:${p.job.kind}`} value={Math.round(p.job.standing)} better="higher" />} />
+            <Stat topic="word.profile.occupation" label={t('profile.occupation')} value={t(`career.occupation.${p.job.kind}`)} />
+            <Stat topic="word.profile.salary" label={t('profile.salary')} value={money(p.job.monthlySalary)} />
+            <Stat topic="stat.standing" label={t('profile.standing')} value={<Figure id={`me:standing:${p.job.kind}`} value={Math.round(p.job.standing)} better="higher" />} />
             <Stat
+              topic="word.profile.absences"
               label={t('profile.absences')}
               value={
                 p.job.absences > 0 && p.job.lastAbsenceOn
@@ -122,26 +126,27 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
                   : p.job.absences
               }
             />
-            <Stat label={t('profile.money')} value={<OwnMoney />} />
-            <Stat label={t('profile.residence')} value={[hoodLabel, p.residence.city].filter(Boolean).join(', ')} />
+            <Stat topic="word.top.money" label={t('profile.money')} value={<OwnMoney />} />
+            <Stat topic="word.profile.residence" label={t('profile.residence')} value={[hoodLabel, p.residence.city].filter(Boolean).join(', ')} />
           </dl>
         </div>
         <div className={styles.panel}>
-          <h2>{t('profile.privateLife')}</h2>
+          <h2><FactWord topic="word.profile.privateLife" label={t('profile.privateLife')} /></h2>
           <dl className={cstyles.stats}>
             <Stat label={t('profile.partner')} value={t(`profile.partnerState.${partner}`, loved ?? {})} />
             {person && since && <Stat label={t(`profile.partnerSince.${partner}`)} value={formatDate(since, language, false)} />}
             {person && (
-              <Stat topic="partner" label={t('profile.partnerSatisfaction', { name: person.firstName })} value={<Figure id={`me:partner:${since ?? person.firstName}`} value={Math.round(p.personalLife.partnerSatisfaction)} better="higher" />} />
+              <Stat topic="stat.partner" label={t('profile.partnerSatisfaction', { name: person.firstName })} value={<Figure id={`me:partner:${since ?? person.firstName}`} value={Math.round(p.personalLife.partnerSatisfaction)} better="higher" />} />
             )}
-            <Stat topic="familyPressure" label={t('profile.familyPressure')} value={<Figure id="me:family" value={Math.round(p.personalLife.familyPressure)} better="lower" />} />
+            <Stat topic="stat.familyPressure" label={t('profile.familyPressure')} value={<Figure id="me:family" value={Math.round(p.personalLife.familyPressure)} better="lower" />} />
             <Stat label={t('profile.children')} value={p.personalLife.children} />
           </dl>
         </div>
         <div className={styles.panel}>
-          <h2>{t('profile.legal')}</h2>
+          <h2><FactWord topic="word.profile.legal" label={t('profile.legal')} /></h2>
           <dl className={cstyles.stats}>
             <Stat
+              topic="word.profile.daspo"
               label={t('profile.daspo')}
               value={
                 status.daspo
@@ -149,8 +154,9 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
                   : t('profile.none')
               }
             />
-            <Stat topic="heat" label={t('profile.heat')} value={<Figure id="me:heat" value={Math.round(status.heat)} better="lower" count />} />
+            <Stat topic="stat.heat" label={t('profile.heat')} value={<Figure id="me:heat" value={Math.round(status.heat)} better="lower" count />} />
             <Stat
+              topic="word.profile.cases"
               label={t('profile.cases')}
               value={p.legalRecord.length === 0 ? t('profile.none') : p.legalRecord.length}
             />
@@ -159,7 +165,9 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
       </div>
       {(Object.keys(ATTRIBUTE_GROUPS) as Array<keyof typeof ATTRIBUTE_GROUPS>).map((g) => (
         <div key={g} className={styles.panel}>
-          <h2>{t(`profile.group.${g}`)}</h2>
+          <h2>
+            <FactWord topic={`word.profile.${g}`} label={t(`profile.group.${g}`)} />
+          </h2>
           <ul className={cstyles.attrGrid}>
             {ATTRIBUTE_GROUPS[g].map((k) => (
               <AttributeCell key={k} t={t} attribute={k} value={p.attributes[k]} changeId={`me:${k}`} />
@@ -168,7 +176,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         </div>
       ))}
       <div className={styles.panel}>
-        <h2>{t('profile.group.hidden')}</h2>
+        <h2><FactWord topic="word.profile.hidden" label={t('profile.group.hidden')} /></h2>
         <p className={styles.dim}>{t('profile.hiddenHint')}</p>
         <ul className={cstyles.attrGrid}>
           {HIDDEN_KEYS.map((k) => (
@@ -188,13 +196,13 @@ export function ProfileScreen() {
   const q = useSimQuery((c) => c.getProtagonist(), [snapshot]);
   return (
     <section className={styles.screen} aria-labelledby="profile-title">
-      {!q.data && <h1 id="profile-title">{t('profile.title')}</h1>}
+      {!q.data && <h1 id="profile-title"><ScreenWord screen="profile" label={t('profile.title')} /></h1>}
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
         {q.data && (
           <>
             <div className={mstyles.header}>
               <div className={styles.header}>
-                <h1 id="profile-title">{`${q.data.firstName} ${q.data.lastName}`}</h1>
+                <h1 id="profile-title"><ScreenWord screen="profile" label={`${q.data.firstName} ${q.data.lastName}`} /></h1>
                 <span className={styles.dim}>
                   {t('profile.ageLine', { age: q.data.age })} · {q.data.group ? q.data.group.name : t('profile.noGroup')}
                 </span>

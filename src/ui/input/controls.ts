@@ -6,6 +6,8 @@ export interface ControlDeps {
   /** Presses the currently focused element. */
   confirm(): void;
   back(): void;
+  /** Opens or closes the box of what has the focus. */
+  explain(): void;
   cycleSection(step: 1 | -1): void;
   continueGame(): void;
 }
@@ -23,6 +25,9 @@ export function performAction(action: GamepadAction, deps: ControlDeps): void {
       break;
     case 'back':
       deps.back();
+      break;
+    case 'explain':
+      deps.explain();
       break;
     case 'tabPrev':
       deps.cycleSection(-1);

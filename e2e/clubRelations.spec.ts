@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { actionsIn } from './helpers';
 
 /** The club page lists who the fanbase gets on with, and each name opens that club. */
 test('club: fanbase relations, with clickable names', async ({ page }) => {
@@ -18,7 +19,7 @@ test('club: fanbase relations, with clickable names', async ({ page }) => {
 
   const title = page.locator('#club-title');
   const mine = (await title.innerText()).trim();
-  const other = panel.getByRole('button').first();
+  const other = actionsIn(panel).first();
   const name = (await other.innerText()).trim();
   await other.click();
   await expect(title).toHaveText(name);

@@ -3,7 +3,15 @@
  * the boxes and the tree of the career never say something the rules do not. Nothing here depends on the game in progress.
  */
 import careerBalance from '@/data/balance/career.json';
+import goalsBalance from '@/data/balance/goals.json';
+import groupBalance from '@/data/balance/group.json';
+import hqBalance from '@/data/balance/hq.json';
+import lawBalance from '@/data/balance/law.json';
+import matchdayBalance from '@/data/balance/matchday.json';
+import politicsBalance from '@/data/balance/politics.json';
 import powersJson from '@/data/balance/powers.json';
+import purseBalance from '@/data/balance/purse.json';
+import rivalsBalance from '@/data/balance/rivals.json';
 import rolesJson from '@/data/content/roles.json';
 import type { GameData } from '@/data/loader';
 import { rolesFileSchema, type RoleDef } from '@/data/schemas/content';
@@ -83,8 +91,26 @@ export function usesOf(key: AnyAttributeKey): { roles: string[]; deeds: Deed[] }
 export const isAttribute = (key: string): key is AnyAttributeKey =>
   (ANY_ATTRIBUTE_KEYS as readonly string[]).includes(key);
 
-/** Numbers of the steps outside the group (balance career.level0), for their texts. */
-export const LADDER = {
+/** What a box can be about: its text is guide.<topic>. */
+export type Topic = `${'attribute' | 'stat' | 'word' | 'screen' | 'level'}.${string}`;
+
+/** Numbers of the balance the texts name, so that they never say an old one. */
+export const NUMBERS = {
   matches: careerBalance.level0.curvaFanMinCurvaMatches,
   visits: careerBalance.level0.sympathizerMinHubVisits,
+  goalsFollowed: goalsBalance.maxActive,
+  groupGoals: goalsBalance.group.perSeason,
+  oddJobsBelow: purseBalance.oddJobs.below,
+  boardLevel: powers.boardLevel,
+  evictionMonths: hqBalance.evictionMonths,
+  suspendDays: groupBalance.commands.discipline.suspend.days,
+  maxTwins: rivalsBalance.twinning.maxOwn,
+  silence: matchdayBalance.protests.silence.minutes,
+  strike: matchdayBalance.protests.strike.minutes,
+  walkout: matchdayBalance.protests.walkout.minutes,
+  stewards: matchdayBalance.plan.assignmentNeeded.stewards,
+  strict: lawBalance.thresholds.strictChecks,
+  search: lawBalance.thresholds.search,
+  convocation: lawBalance.thresholds.convocation,
+  measures: politicsBalance.limits.perSeason,
 };

@@ -6,6 +6,7 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate, formatList } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { gameStore, useGameActions } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
@@ -41,7 +42,7 @@ function Option({
         <strong className={cstyles.name}>{name}</strong>
         <p className={cstyles.sub}>{t(`curva.common.${kind}.hint`)}</p>
         <p>
-          {t('curvaUi.table.mood')}: <strong>{t(`curvaUi.table.moods.${mood}`)}</strong>
+          <FactWord topic="word.curva.mood" label={t('curvaUi.table.mood')} />: <strong>{t(`curvaUi.table.moods.${mood}`)}</strong>
         </p>
         {against.length > 0 && (
           <p className={cstyles.small}>
@@ -104,7 +105,9 @@ export function CommonDecisions({ table, fallback }: { table: CurvaTableView; fa
   return (
     <>
       <section {...kept} className={styles.panel} aria-labelledby="curva-common-title" data-testid="curva-common">
-        <h2 id="curva-common-title">{t('curvaUi.table.title')}</h2>
+        <h2 id="curva-common-title">
+          <FactWord topic="word.curva.common" label={t('curvaUi.table.title')} />
+        </h2>
         <p className={voice ? undefined : styles.dim}>
           {t(voice ? `curvaUi.table.voice.${voice}` : 'curvaUi.table.noVoice')}
         </p>

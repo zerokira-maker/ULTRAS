@@ -6,6 +6,7 @@ import { FocusButton } from '../../components/FocusButton';
 import { FocusStop } from '../../components/FocusStop';
 import { RoleWorkList, roleNames, roleSkills, useRequirements } from '../../guide/RoleSheet';
 import { opens, roleOf, ROLES } from '../../guide/rules';
+import { FactWord } from '../../guide/Words';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
 import { canApply, lacks, stateOf, type RoleState } from './logic';
@@ -131,7 +132,7 @@ function Detail({ role, view }: { role: RoleOptionView; view: CareerOptionsView 
       )}
       {!role.held && state !== 'below' && needs.length > 0 && (
         <>
-          <h3>{t('careerScreen.needsTitle')}</h3>
+          <h3><FactWord topic="word.career.needs" label={t('careerScreen.needsTitle')} /></h3>
           <ul className={styles.list} data-testid="role-needs">
             {needs.map(({ key, text }) => {
               if (key === 'ladder') return <FocusStop key={key}>{text}</FocusStop>;
@@ -194,7 +195,9 @@ export function RoleTree({ view }: { view: CareerOptionsView }) {
   };
   const row = (level: number) => (
     <section className={tstyles.row} aria-label={t(`careerScreen.rows.${level}`)}>
-      <h3>{t(`careerScreen.rows.${level}`)}</h3>
+      <h3>
+        <FactWord topic={`level.${level}`} label={t(`careerScreen.rows.${level}`)} />
+      </h3>
       <div className={tstyles.rowNodes}>
         {ROLES.filter((r) => r.level === level && r.area === null).map((r) => node(r.id))}
       </div>
@@ -214,7 +217,9 @@ export function RoleTree({ view }: { view: CareerOptionsView }) {
           {row(1)}
           <div className={tstyles.branches}>
             {ROLE_AREAS.map((a) => (
-              <h3 key={a}>{t(`careerScreen.area.${a}`)}</h3>
+              <h3 key={a}>
+                <FactWord topic={`word.career.${a}`} label={t(`careerScreen.area.${a}`)} />
+              </h3>
             ))}
             {([1, 2, 3] as const).map((level) => (
               <div
@@ -223,7 +228,9 @@ export function RoleTree({ view }: { view: CareerOptionsView }) {
                 role="group"
                 aria-label={t(`careerScreen.rows.offices${level}`)}
               >
-                <h3>{t(`careerScreen.rows.offices${level}`)}</h3>
+                <h3>
+                  <FactWord topic={`level.${level}`} label={t(`careerScreen.rows.offices${level}`)} />
+                </h3>
                 {ROLE_AREAS.map((a) => (
                   <div key={a} className={tstyles.cell}>
                     {ROLES.filter((r) => r.level === level && r.area === a).map((r) => node(r.id))}

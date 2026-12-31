@@ -3,6 +3,7 @@ import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { TableBox } from '../components/Table';
 import { formatSeason } from '../format';
+import { ScreenWord } from '../guide/Words';
 import { ClubLink, QueryView } from './football/common';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
@@ -15,7 +16,7 @@ export function HonoursScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="honours-title">
-      <h1 id="honours-title">{t('honours.title')}</h1>
+      <h1 id="honours-title"><ScreenWord screen="honours" label={t('honours.title')} /></h1>
       <QueryView loading={honours.loading} errorKey={honours.errorKey} hasData={data !== null} retry={honours.retry}>
         {data && data.cup.length === 0 && <p className={styles.dim}>{t('honours.empty')}</p>}
         {data?.leagues.map((league) =>

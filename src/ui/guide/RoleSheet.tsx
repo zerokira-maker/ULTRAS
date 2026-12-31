@@ -2,7 +2,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency, formatList, formatMonth } from '../format';
 import { useLanguage } from '../screens/shared';
-import { LADDER, opens, roleOf, usesOf, workOf, isAttribute } from './rules';
+import { NUMBERS, opens, roleOf, usesOf, workOf, isAttribute, type Topic } from './rules';
 import styles from './guide.module.css';
 
 export const roleNames = (t: TFunction, ids: readonly string[]): string =>
@@ -44,7 +44,7 @@ export function useRequirements(
   const { t } = useTranslation();
   const language = useLanguage();
   const def = roleOf(roleId);
-  if (def.auto) return [{ key: 'ladder', text: t(`guide.ladder.${roleId}`, LADDER) }];
+  if (def.auto) return [{ key: 'ladder', text: t(`guide.ladder.${roleId}`, NUMBERS) }];
   const { anyRole, minRespect, minDaysInGroup } = def.requires;
   return [
     ...(anyRole.length > 0
@@ -117,14 +117,14 @@ export function RoleBox({ roleId }: { roleId: string }) {
 }
 
 /** An attribute or a statistic: what it is and where it counts. The value of a hidden one is never said here. */
-export function FactBox({ topic, name }: { topic: string; name: string }) {
+export function FactBox({ topic, name }: { topic: Topic; name: string }) {
   const { t } = useTranslation();
   const key = topic.split('.').at(-1)!;
   const uses = topic.startsWith('attribute.') && isAttribute(key) ? usesOf(key) : null;
   return (
     <>
       <strong>{name}</strong>
-      <p>{t(`guide.${topic}`)}</p>
+      <p>{t(`guide.${topic}`, NUMBERS)}</p>
       {uses && uses.deeds.length > 0 && (
         <p>
           <b>{t('guide.usedBy')}</b> {uses.deeds.map((d) => t(`matchday.panel.deed.${d}`)).join(', ')}

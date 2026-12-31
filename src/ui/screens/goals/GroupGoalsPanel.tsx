@@ -6,6 +6,7 @@ import { Failure, Loading } from '../../components/States';
 import { formatShortDate } from '../../format';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { useSimQuery } from '../../sim/useSimQuery';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import { useKeptFocus } from '../curva/useKeptFocus';
 import styles from '../screens.module.css';
@@ -30,7 +31,7 @@ export function GroupGoalsPanel() {
   const date = formatShortDate(group.decideOn, language);
   return (
     <section {...kept} className={styles.panel} data-testid="group-goals">
-      <h2>{t('goalsUi.group.title')}</h2>
+      <h2><FactWord topic="word.group.goals" label={t('goalsUi.group.title')} /></h2>
       {group.options.length > 0 && (
         <>
           <p>{t(`goalsUi.group.${group.part}`, { count: group.pick, date })}</p>
@@ -82,7 +83,7 @@ export function GroupGoalsPanel() {
       <p className={styles.dim}>{t(group.part === 'leader' ? 'goalsUi.group.approvalOwn' : 'goalsUi.group.approval')}</p>
       {group.history.length > 0 && (
         <>
-          <h3>{t('goalsUi.closed')}</h3>
+          <h3><FactWord topic="word.career.goalsClosed" label={t('goalsUi.closed')} /></h3>
           <ClosedGoals list={group.history} limit={4} />
         </>
       )}

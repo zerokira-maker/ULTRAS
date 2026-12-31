@@ -5,6 +5,8 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency } from '../format';
+import type { Topic } from '../guide/rules';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView, Tabs } from './football/common';
 import { RoleTree } from './career/RoleTree';
 import { MatchPlanList } from './MatchPlanList';
@@ -14,6 +16,11 @@ import styles from './screens.module.css';
 
 const TABS = ['now', 'roles'] as const;
 type Tab = (typeof TABS)[number];
+const STAND_TOPIC: Readonly<Record<string, Topic>> = {
+  'other-sector': 'word.career.standOther',
+  'curva-side': 'word.career.standSide',
+  'curva-core': 'word.career.standCore',
+};
 
 /** What he can do these days, and the roles: where he is, what he can reach, what is missing (sez. 9). */
 export function CareerScreen() {
@@ -31,7 +38,7 @@ export function CareerScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="career-title">
-      <h1 id="career-title">{t('careerScreen.title')}</h1>
+      <h1 id="career-title"><ScreenWord screen="career" label={t('careerScreen.title')} /></h1>
       {o && <p>{where}</p>}
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={o !== null} retry={q.retry}>
         {o && (
@@ -39,7 +46,7 @@ export function CareerScreen() {
             label={t('careerScreen.tabs.label')}
             value={tab}
             onChange={setTab}
-            options={TABS.map((v) => ({ value: v, label: t(`careerScreen.tabs.${v}`) }))}
+            options={TABS.map((v) => ({ value: v, label: t(`careerScreen.tabs.${v}`), topic: `word.career.${v}` }))}
           />
         )}
         {o && tab === 'roles' && <RoleTree view={o} />}
@@ -47,7 +54,7 @@ export function CareerScreen() {
           <>
             <div className={styles.grid}>
               <div className={styles.panel}>
-                <h2>{t('careerScreen.seasonTicket')}</h2>
+                <h2><FactWord topic="word.career.ticket" label={t('careerScreen.seasonTicket')} /></h2>
                 <p>
                   {o.seasonTicket.owned
                     ? t('careerScreen.ticketOwned', { season: o.seasonTicket.season })
@@ -66,16 +73,16 @@ export function CareerScreen() {
                 </div>
               </div>
               <div className={styles.panel}>
-                <h2>{t('careerScreen.standPosition')}</h2>
+                <h2><FactWord topic="word.career.stand" label={t('careerScreen.standPosition')} /></h2>
                 <OptionGroup
                   label={t('careerScreen.standPosition')}
                   value={o.standPosition}
                   onChange={(position) => void actions.dispatch({ type: 'setStandPosition', position })}
-                  options={o.standPositions.map((p) => ({ value: p, label: t(`career.stand.${p}`) }))}
+                  options={o.standPositions.map((p) => ({ value: p, label: t(`career.stand.${p}`), topic: STAND_TOPIC[p] }))}
                 />
               </div>
               <div className={styles.panel}>
-                <h2>{t('careerScreen.hub')}</h2>
+                <h2><FactWord topic="word.career.hub" label={t('careerScreen.hub')} /></h2>
                 <p className={styles.dim}>
                   {!o.hub.available
                     ? t('error.career.noHub')
@@ -95,7 +102,7 @@ export function CareerScreen() {
             </div>
             <CareerGoals />
             <div className={styles.panel}>
-              <h2>{t('careerScreen.matches')}</h2>
+              <h2><FactWord topic="word.home.matches" label={t('careerScreen.matches')} /></h2>
               <MatchPlanList limit={6} />
             </div>
           </>

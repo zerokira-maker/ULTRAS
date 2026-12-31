@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../store/gameStore';
+import { ScreenWord } from '../guide/Words';
 import { useSimQuery } from '../sim/useSimQuery';
 import { Bracket } from './football/Bracket';
 import { ClubLink, QueryView, Tabs } from './football/common';
@@ -28,7 +29,9 @@ export function CupScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="cup-title">
-      <h1 id="cup-title">{playoffLeague ? t('cup.playoffTitle') : (cup.data?.name ?? t('cup.title'))}</h1>
+      <h1 id="cup-title">
+        <ScreenWord screen="cup" label={playoffLeague ? t('cup.playoffTitle') : (cup.data?.name ?? t('cup.title'))} />
+      </h1>
       <Tabs label={t('cup.competition')} options={options} value={competition} onChange={setCompetition} />
       {playoffLeague === null ? (
         <QueryView loading={cup.loading} errorKey={cup.errorKey} hasData={cup.data !== null} retry={cup.retry}>

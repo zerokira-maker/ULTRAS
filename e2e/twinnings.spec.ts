@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { answerPending, inboxRows, openInbox, pressContinue } from './helpers';
+import { answerPending, inboxRows, openInbox, pressContinue, moveTo } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -232,10 +232,7 @@ test('keyboard only: reach the action, open it, cancel', async ({ page }) => {
   const { section, row } = await openTie(page, withTie('group-leader', 65, 'friendly'));
   await row.getByRole('button').focus();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('ArrowRight');
-  for (let i = 0; i < 4 && !(await twin(section).evaluate((b) => b === document.activeElement)); i++)
-    await page.keyboard.press('ArrowDown');
-  await expect(twin(section)).toBeFocused();
+  await moveTo(page, twin(section));
   await expect(twin(section)).toBeInViewport({ ratio: 1 });
 
   const dialog = page.getByRole('dialog');
@@ -247,8 +244,7 @@ test('keyboard only: reach the action, open it, cancel', async ({ page }) => {
     await page.waitForTimeout(FOCUS_SETTLED);
     await expect(twin(section)).toBeFocused();
   }
-  await page.keyboard.press('ArrowDown');
-  await expect(breakFriendly(section)).toBeFocused();
+  await moveTo(page, breakFriendly(section));
   await expect(breakFriendly(section)).toBeInViewport({ ratio: 1 });
 
   const overflow = await page.evaluate(() =>

@@ -5,6 +5,7 @@ import { CAMPAIGN_TARGETS, type CampaignTarget } from '@/data/schemas/clubBalanc
 import type { CampaignView, ClubAffairsView } from '@/sim/club/views';
 import { ConfirmDialog } from '../../components/Dialog';
 import { FocusStop } from '../../components/FocusStop';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
 import { ActionRow } from './ActionRow';
@@ -113,7 +114,9 @@ export function Campaign({ view }: { view: ClubAffairsView }) {
         aria-labelledby="society-campaign-title"
         data-testid="society-campaign"
       >
-        <h2 id="society-campaign-title">{t('clubUi.campaign.title')}</h2>
+        <h2 id="society-campaign-title">
+          <FactWord topic="word.society.campaign" label={t('clubUi.campaign.title')} />
+        </h2>
         <ul className={styles.list}>
           <FocusStop focusKey={INFO_KEY} className={sstyles.info} data-testid="campaign-info">
             {current ? (

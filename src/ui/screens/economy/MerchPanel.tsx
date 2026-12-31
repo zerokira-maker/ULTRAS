@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { FundraiserView, MerchRow, MerchView } from '@/sim/economy/merchViews';
 import { ConfirmDialog } from '../../components/Dialog';
 import { FocusStop } from '../../components/FocusStop';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { formatCurrency, formatNumber } from '../../format';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -87,7 +88,9 @@ export function MerchPanel({ merch }: { merch: MerchView }) {
   return (
     <>
       <section {...kept} className={styles.panel} aria-labelledby="merch-title" data-testid="merch-panel">
-        <h2 id="merch-title">{t('merchUi.title')}</h2>
+        <h2 id="merch-title">
+          <FactWord topic="word.economy.merch" label={t('merchUi.title')} />
+        </h2>
         <p className={styles.dim}>{t('merchUi.hint', { days: merch.deliveryDays })}</p>
         <p className={styles.dim}>{t(`merchUi.access.${access ?? 'none'}`)}</p>
         <p data-testid="merch-state">
@@ -120,7 +123,9 @@ export function MerchPanel({ merch }: { merch: MerchView }) {
         </ul>
       </section>
       <section {...keptFund} className={styles.panel} aria-labelledby="fund-title" data-testid="fund-panel">
-        <h2 id="fund-title">{t('merchUi.fundTitle')}</h2>
+        <h2 id="fund-title">
+          <FactWord topic="word.economy.fund" label={t('merchUi.fundTitle')} />
+        </h2>
         <p className={styles.dim}>{t('merchUi.fundHint')}</p>
         <ul className={styles.list}>
           <FundraiserRow what="collection" view={merch.collection} onPress={() => void actions.dispatch({ type: 'holdCollection' })} />

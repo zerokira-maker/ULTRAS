@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { CONTINUE } from './helpers';
 
 async function saveNewSlot(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Salvataggi' }).click();
+  await page.getByRole('navigation').getByRole('button', { name: 'Salvataggi' }).click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
   await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
 }

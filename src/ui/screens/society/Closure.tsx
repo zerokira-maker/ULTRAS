@@ -3,6 +3,7 @@ import type { GameDate } from '@/core/date';
 import type { ClosureChoice } from '@/sim/club/types';
 import type { ClosureView } from '@/sim/club/views';
 import { FocusStop } from '../../components/FocusStop';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
 import { ActionRow } from './ActionRow';
@@ -36,7 +37,9 @@ export function Closure({
       aria-labelledby="society-closure-title"
       data-testid="society-closure"
     >
-      <h2 id="society-closure-title">{t('clubUi.closure.title')}</h2>
+      <h2 id="society-closure-title">
+        <FactWord topic="word.society.closure" label={t('clubUi.closure.title')} />
+      </h2>
       <ul className={styles.list}>
         <FocusStop focusKey={CLOSURE_FOCUS_KEY} className={sstyles.info}>
           <p className={styles.notice}>

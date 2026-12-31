@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { build } from 'vite';
 import type { ProbeResult, ProbeScene } from './audioProbe';
-import { playAsChantLeader } from './helpers';
+import { playAsChantLeader, actionsIn } from './helpers';
 
 // A button that cannot be pressed is found out at once, not when the time of the test is over.
 test.use({ actionTimeout: 10_000 });
@@ -188,7 +188,7 @@ test('in the game: only after a gesture, silent when the match waits, with M, in
   await page.getByRole('button', { name: 'Prova', exact: true }).click();
   await expect(page.getByTestId('sound-check')).toContainText('L’arbitro', { timeout: 10_000 });
   expect(await state(page)).toBe('running');
-  await page.getByRole('button', { name: 'Ferma' }).click();
+  await page.getByRole('button', { name: 'Ferma', exact: true }).click();
   await expect.poll(() => state(page)).toBe('suspended');
 
   // The chronicle alone has the same sounds, though there is no pitch.
@@ -219,7 +219,7 @@ test('a match played to its end: it waits at half-time, three whistles, then the
   await expect(second).toBeFocused({ timeout: 100_000 });
   await expect(board).toContainText('Intervallo');
   await expect(page.getByRole('button', { name: 'Pausa' })).toHaveCount(0);
-  await expect(page.getByTestId('curva-panel').getByRole('button', { disabled: false })).toHaveCount(0);
+  await expect(actionsIn(page.getByTestId('curva-panel')).and(page.getByRole('button', { disabled: false }))).toHaveCount(0);
   await expect.poll(() => state(page), { timeout: 10_000 }).toBe('suspended');
   const told = await lines.count();
   await page.waitForTimeout(1500);

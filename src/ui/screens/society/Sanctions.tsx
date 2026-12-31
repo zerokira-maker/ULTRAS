@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { ClubAffairsView } from '@/sim/club/views';
 import { FocusStop } from '../../components/FocusStop';
 import { formatCurrency, formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -18,7 +19,9 @@ export function Sanctions({ sanctions }: { sanctions: ClubAffairsView['sanctions
       aria-labelledby="society-sanctions-title"
       data-testid="society-sanctions"
     >
-      <h2 id="society-sanctions-title">{t('clubUi.sanctions.title')}</h2>
+      <h2 id="society-sanctions-title">
+        <FactWord topic="word.society.sanctions" label={t('clubUi.sanctions.title')} />
+      </h2>
       {list.length === 0 ? (
         <p className={styles.dim}>{t('clubUi.sanctions.empty')}</p>
       ) : (

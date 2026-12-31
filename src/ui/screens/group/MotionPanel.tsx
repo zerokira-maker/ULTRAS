@@ -6,6 +6,8 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { NameLink } from '../../components/NameLink';
 import { formatSeason } from '../../format';
+import type { Topic } from '../../guide/rules';
+import { FactWord } from '../../guide/Words';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { useSimQuery } from '../../sim/useSimQuery';
 import { uiStore } from '../../uiStore';
@@ -13,11 +15,13 @@ import { useKeptFocus } from '../curva/useKeptFocus';
 import styles from '../screens.module.css';
 import cstyles from '../career/career.module.css';
 
-function People({ label, list }: { label: string; list: PersonRef[] }) {
+function People({ topic, label, list }: { topic: Topic; label: string; list: PersonRef[] }) {
   const { t } = useTranslation();
   return (
     <div>
-      <dt>{label}</dt>
+      <dt>
+        <FactWord topic={topic} label={label} />
+      </dt>
       <dd>
         {list.length === 0
           ? t('motionUi.nobody')
@@ -45,15 +49,15 @@ export function MotionPanel() {
   const reason = v.blockers[0];
   return (
     <section {...kept} className={styles.panel} data-testid="motion">
-      <h2>{t('motionUi.title')}</h2>
+      <h2><FactWord topic="word.group.motion" label={t('motionUi.title')} /></h2>
       <p>{v.voteOn ? t('motionUi.called', { boss: v.leader.name, date: v.voteOn }) : t('motionUi.intro', { boss: v.leader.name, days: v.voteAfterDays })}</p>
       <dl className={cstyles.stats}>
         <div>
-          <dt>{t('motionUi.chance')}</dt>
+          <dt><FactWord topic="word.group.motionChance" label={t('motionUi.chance')} /></dt>
           <dd>{t(`motionUi.chanceOf.${v.chance}`)}</dd>
         </div>
-        <People label={t('motionUi.withYou')} list={v.withYou} />
-        <People label={t('motionUi.against')} list={v.against} />
+        <People topic="word.group.motionWith" label={t('motionUi.withYou')} list={v.withYou} />
+        <People topic="word.group.motionAgainst" label={t('motionUi.against')} list={v.against} />
       </dl>
       {!v.voteOn && (
         <>

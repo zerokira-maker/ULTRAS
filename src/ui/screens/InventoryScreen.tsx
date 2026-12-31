@@ -8,6 +8,7 @@ import { FocusButton } from '../components/FocusButton';
 import { SortHeader, TableBox, useSort } from '../components/Table';
 import type { SortColumns } from '../components/sorting';
 import { formatDate } from '../format';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView } from './football/common';
 import { EquipmentPanel } from './group/EquipmentPanel';
 import { HqPanel } from './group/HqPanel';
@@ -37,10 +38,10 @@ function StockTable({ view: v, run }: { view: InventoryView; run: (command: Reco
         <thead>
           <tr>
             <SortHeader label={t('inventory.column.item')} {...head('item')} className={gstyles.left} />
-            <SortHeader label={t('inventory.column.storage')} {...head('storage')} className={gstyles.left} />
+            <SortHeader label={t('inventory.column.storage')} {...head('storage')} topic="word.inventory.storage" className={gstyles.left} />
             <SortHeader label={t('inventory.column.quantity')} {...head('quantity')} />
-            <SortHeader label={t('inventory.column.impact')} {...head('impact')} />
-            <SortHeader label={t('inventory.column.risk')} {...head('risk')} className={gstyles.left} />
+            <SortHeader label={t('inventory.column.impact')} {...head('impact')} topic="word.inventory.impact" />
+            <SortHeader label={t('inventory.column.risk')} {...head('risk')} topic="word.inventory.risk" className={gstyles.left} />
             <th scope="col" className={gstyles.left}>
               {t('inventory.column.actions')}
             </th>
@@ -118,14 +119,14 @@ export function InventoryScreen() {
   };
   return (
     <section className={styles.screen} aria-labelledby="inventory-title">
-      <h1 id="inventory-title">{t('inventory.title')}</h1>
+      <h1 id="inventory-title"><ScreenWord screen="inventory" label={t('inventory.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={v !== null} retry={q.retry}>
         {v && (
           <>
             {!v.hasGroup && <p className={styles.notice}>{t('inventory.noGroup')}</p>}
             {v.hq && <HqPanel hq={v.hq} />}
             {v.equipment && <EquipmentPanel equipment={v.equipment} />}
-            <h2>{t('inventory.stock')}</h2>
+            <h2><FactWord topic="word.inventory.storage" label={t('inventory.stock')} /></h2>
             <p className={styles.dim}>{t('inventory.totals', { legal: v.legalUnits, illegal: v.illegalUnits })}</p>
             <p className={styles.dim}>
               {t('inventory.searchInfo', { heat: v.groupHeat, threshold: v.searchThreshold })}

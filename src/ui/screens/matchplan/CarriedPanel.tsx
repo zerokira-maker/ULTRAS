@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MatchdayPlanView } from '@/sim/support/views';
 import { FocusButton } from '../../components/FocusButton';
+import { FactWord } from '../../guide/Words';
 import styles from '../screens.module.css';
 import pstyles from './matchplan.module.css';
 
@@ -41,7 +42,7 @@ export function CarriedPanel({
   };
   return (
     <div className={styles.panel} data-testid="carried-panel">
-      <h2>{t('inventory.carried.title')}</h2>
+      <h2><FactWord topic="word.plan.carried" label={t('inventory.carried.title')} /></h2>
       {note}
       <p className={styles.dim}>{t('inventory.carried.hint', { max: maxCarried })}</p>
       {hasEquipment && <p className={styles.dim}>{t(equipmentChosen ? 'inventory.carried.chosen' : 'inventory.carried.auto')}</p>}
@@ -100,7 +101,7 @@ export function CarriedPanel({
       )}
       {view.prematch && view.prematch.carried.length > 0 && (
         <>
-          <h3>{t('inventory.carried.gateTitle')}</h3>
+          <h3><FactWord topic="word.plan.gate" label={t('inventory.carried.gateTitle')} /></h3>
           <ul className={styles.list} data-testid="carried-gate">
             {view.prematch.carried.map((c) => (
               <li key={c.itemId} className={c.confiscated ? pstyles.hintHigh : ''}>

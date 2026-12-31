@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
+import { actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -46,7 +47,7 @@ test('fanbases: our relations, the whole country, the history of a pair', async 
   const changes = page.getByTestId('fanbase-changes');
   await expect(card).toBeVisible();
   await expect(page.getByTestId('fanbase-history')).toHaveCount(0);
-  await expect(changes.getByRole('button')).toHaveCount(0);
+  await expect(actionsIn(changes)).toHaveCount(0);
 
   await goTo(page, 'Salvataggi');
   const download = page.waitForEvent('download');
@@ -85,14 +86,14 @@ test('fanbases: our relations, the whole country, the history of a pair', async 
 
   // A club page and back: the same pair is still open, with the focus on its row.
   const other = (await row.getByRole('button').innerText()).trim();
-  await card.getByRole('button').last().click();
+  await actionsIn(card).last().click();
   await expect(page.locator('#club-title')).toHaveText(other);
   await page.getByRole('main').getByRole('button', { name: 'Indietro' }).click();
   await expect(row).toHaveAttribute('aria-selected', 'true');
   await expect(row.getByRole('button')).toBeFocused();
 
   // What happened between the two has nothing to press: the arrows go through it all the same.
-  await card.getByRole('button').last().focus();
+  await actionsIn(card).last().focus();
   for (let i = 0; i < 8 && !(await history.last().evaluate((el) => el === document.activeElement)); i++)
     await page.keyboard.press('ArrowDown');
   await expect(history.last()).toBeFocused();
@@ -100,16 +101,16 @@ test('fanbases: our relations, the whole country, the history of a pair', async 
   // Latest changes, newest first: the pair of others opens in the whole country.
   await filter.getByRole('radio').first().click();
   await expect(rows).toHaveCount(ours);
-  await expect(changes.getByRole('button')).toHaveCount(2);
-  const pair = (await changes.getByRole('button').first().innerText()).trim();
-  await changes.getByRole('button').first().click();
+  await expect(actionsIn(changes)).toHaveCount(2);
+  const pair = (await actionsIn(changes).first().innerText()).trim();
+  await actionsIn(changes).first().click();
   await expect(page.getByRole('radio', { name: 'Tutta Italia' })).toBeChecked();
   expect(await rows.count()).toBeGreaterThan(ours);
   const picked = table.locator('tr[aria-selected="true"]');
   await expect(picked).toContainText(pair);
   await expect(picked.getByRole('button')).toBeFocused();
   await expect(picked).toBeInViewport({ ratio: 1 });
-  await expect(card.getByRole('button').first()).toBeInViewport({ ratio: 1 });
+  await expect(actionsIn(card).first()).toBeInViewport({ ratio: 1 });
   await expect(page.getByTestId('fanbase-history')).toContainText('Favore reso (+9)');
   await page.screenshot({ path: 'test-results/fanbases-all.png' });
 

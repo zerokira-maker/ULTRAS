@@ -12,6 +12,7 @@ import { Failure, Loading } from '../components/States';
 import { FocusInput } from '../components/FocusInput';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency, formatShortDate } from '../format';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { forecastText, impactText, useLanguage } from './shared';
 import { CommonLine } from './curva/CommonLine';
 import { CarriedPanel } from './matchplan/CarriedPanel';
@@ -74,7 +75,7 @@ export function MatchdayPlanScreen() {
   return (
     <section className={styles.screen} aria-labelledby="matchplan-title">
       <div className={styles.header}>
-        <h1 id="matchplan-title">{t('matchday.title')}</h1>
+        <h1 id="matchplan-title"><ScreenWord screen="matchplan" label={t('matchday.title')} /></h1>
         {view.match && (
           <span className={styles.dim}>
             {formatShortDate(view.match.date, language)} · {view.match.kickoff} ·{' '}
@@ -125,7 +126,7 @@ export function MatchdayPlanScreen() {
           )}
           <CommonLine matchId={view.match.matchId} />
           <div className={styles.panel}>
-            <h2>{t('matchday.previewTitle')}</h2>
+            <h2><FactWord topic="word.plan.preview" label={t('matchday.previewTitle')} /></h2>
             <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>
             <p data-testid="plan-weather">{forecastText(t, view.match.weather)}</p>
             {impactText(t, view.match.impact) && (
@@ -140,7 +141,7 @@ export function MatchdayPlanScreen() {
 
           <div className={pstyles.columns}>
             <div className={styles.panel}>
-              <h2>{t('matchday.choreography.title')}</h2>
+              <h2><FactWord topic="word.plan.choreography" label={t('matchday.choreography.title')} /></h2>
               {note('choreography')}
               <div role="radiogroup" aria-label={t('matchday.choreography.title')} className={styles.list}>
                 <FocusButton
@@ -188,7 +189,7 @@ export function MatchdayPlanScreen() {
             </div>
 
             <div className={styles.panel}>
-              <h2>{t('matchday.setlist.title', { count: plan.chantSetlist.length, max: limits.setlist })}</h2>
+              <h2><FactWord topic="word.plan.setlist" label={t('matchday.setlist.title', { count: plan.chantSetlist.length, max: limits.setlist })} /></h2>
               {note('setlist')}
               <ol className={styles.list} data-testid="setlist">
                 {plan.chantSetlist.map((id, i) => (
@@ -213,7 +214,7 @@ export function MatchdayPlanScreen() {
                   </li>
                 ))}
               </ol>
-              <h3>{t('matchday.setlist.library')}</h3>
+              <h3><FactWord topic="word.plan.library" label={t('matchday.setlist.library')} /></h3>
               <div className={styles.list}>
                 {view.chants.map((c) => (
                   <FocusButton
@@ -244,7 +245,7 @@ export function MatchdayPlanScreen() {
             </div>
 
             <div className={styles.panel}>
-              <h2>{t('matchday.banners.title', { count: plan.banners.length, max: limits.banners })}</h2>
+              <h2><FactWord topic="word.plan.banners" label={t('matchday.banners.title', { count: plan.banners.length, max: limits.banners })} /></h2>
               {note('banners')}
               <FocusButton
                 aria-pressed={hasGroupBanner}
@@ -291,6 +292,7 @@ export function MatchdayPlanScreen() {
                 options={view.topics.map((x) => ({
                   value: x.topic,
                   label: `${t(`matchday.topic.${x.topic}`)} (${t(`matchday.hint.${x.risk}`)})`,
+                  topic: `word.plan.topic.${x.topic}` as const,
                 }))}
                 value={bannerTopic}
                 onChange={setBannerTopic}
@@ -313,14 +315,17 @@ export function MatchdayPlanScreen() {
             </div>
 
             <div className={styles.panel}>
-              <h2>{t('matchday.assignments.title')}</h2>
+              <h2><FactWord topic="word.plan.assignments" label={t('matchday.assignments.title')} /></h2>
               {ASSIGNMENT_ROLES.map((role: AssignmentRole) => {
                 const attr = slotAttribute(role);
                 const chosen = plan.assignments[role];
                 return (
                   <div key={role}>
                     <h3>
-                      {t(`matchday.assignments.${role}`, { count: chosen.length, max: limits.assignments[role] })}
+                      <FactWord
+                        topic={`word.plan.${role}`}
+                        label={t(`matchday.assignments.${role}`, { count: chosen.length, max: limits.assignments[role] })}
+                      />
                     </h3>
                     {note(role)}
                     <div className={pstyles.candidates} role="group" aria-label={t(`matchday.assignments.${role}Label`)}>
@@ -349,25 +354,25 @@ export function MatchdayPlanScreen() {
             </div>
 
             <div className={styles.panel}>
-              <h2>{t('matchday.protest.title')}</h2>
+              <h2><FactWord topic="word.plan.protest" label={t('matchday.protest.title')} /></h2>
               {note('protest')}
               <div className={styles.list}>
                 <OptionGroup<string>
                   label={t('matchday.protest.title')}
                   options={[
-                    { value: 'none', label: t('matchday.protest.none') },
-                    ...view.protests.map((p) => ({ value: p, label: t(`matchday.protest.${p}`) })),
+                    { value: 'none', label: t('matchday.protest.none'), topic: 'word.plan.protestNone' },
+                    ...view.protests.map((p) => ({ value: p, label: t(`matchday.protest.${p}`), topic: `word.plan.${p}` as const })),
                   ]}
                   value={plan.protest ?? 'none'}
                   disabled={!can('protest')}
                   onChange={(v) => void apply({ protest: v === 'none' ? null : v })}
                 />
               </div>
-              <h2>{t('matchday.arrival.title')}</h2>
+              <h2><FactWord topic="word.plan.arrival" label={t('matchday.arrival.title')} /></h2>
               {note('arrival')}
               <OptionGroup<string>
                 label={t('matchday.arrival.title')}
-                options={view.arrivals.map((a) => ({ value: a, label: t(`matchday.arrival.${a}`) }))}
+                options={view.arrivals.map((a) => ({ value: a, label: t(`matchday.arrival.${a}`), topic: `word.plan.${a}` as const }))}
                 value={plan.arrival}
                 disabled={!can('arrival')}
                 onChange={(v) => void apply({ arrival: v })}

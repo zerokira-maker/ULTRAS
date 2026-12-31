@@ -8,6 +8,7 @@ import { SortHeader, TableBox, useSort } from '../../components/Table';
 import type { SortColumns } from '../../components/sorting';
 import { Tone } from '../../components/Tone';
 import { formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import { lastEpisode, type FanbasesScope } from './logic';
 import gstyles from '../group/group.module.css';
@@ -50,13 +51,13 @@ export function PairTable({
         <thead>
           <tr>
             <SortHeader label={t(own ? 'fanbasesUi.column.fanbase' : 'fanbasesUi.column.pair')} {...head('name')} className={gstyles.left} />
-            <SortHeader label={t('fanbasesUi.column.type')} {...head('type')} className={gstyles.left} />
-            <SortHeader label={t('fanbasesUi.column.value')} {...head('value')} />
+            <SortHeader label={t('fanbasesUi.column.type')} {...head('type')} topic="word.fanbases.type" className={gstyles.left} />
+            <SortHeader label={t('fanbasesUi.column.value')} {...head('value')} topic="word.fanbases.value" />
             {own && (
               <>
-                <SortHeader label={t('fanbasesUi.column.members')} {...head('members')} />
+                <SortHeader label={t('fanbasesUi.column.members')} {...head('members')} topic="word.fanbases.members" />
                 <th scope="col" className={`${gstyles.left} ${fstyles.wrap}`}>
-                  {t('fanbasesUi.column.ideology')}
+                  <FactWord topic="word.fanbases.orientation" label={t('fanbasesUi.column.ideology')} />
                 </th>
               </>
             )}

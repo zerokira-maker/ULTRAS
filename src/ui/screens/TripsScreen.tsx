@@ -9,6 +9,7 @@ import { OptionGroup } from '../components/OptionGroup';
 import { SortHeader, TableBox, useSort } from '../components/Table';
 import type { SortColumns } from '../components/sorting';
 import { formatCurrency, formatShortDate } from '../format';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView } from './football/common';
 import { FocusRow } from './justice/Parts';
 import { PartAccess } from './matchplan/PartAccess';
@@ -53,12 +54,12 @@ function OptionsTable({
       <table className={gstyles.dense} data-testid="trip-options">
         <thead>
           <tr>
-            <SortHeader label={t('trips.column.transport')} {...head('transport')} className={gstyles.left} />
-            <SortHeader label={t('trips.column.capacity')} {...head('capacity')} />
-            <SortHeader label={t('trips.column.max')} {...head('max')} />
-            <SortHeader label={t('trips.column.cost')} {...head('cost')} />
-            <SortHeader label={t('trips.column.group')} {...head('group')} />
-            <SortHeader label={t('trips.column.perHead')} {...head('perHead')} />
+            <SortHeader label={t('trips.column.transport')} {...head('transport')} topic="word.trips.transport" className={gstyles.left} />
+            <SortHeader label={t('trips.column.capacity')} {...head('capacity')} topic="word.trips.capacity" />
+            <SortHeader label={t('trips.column.max')} {...head('max')} topic="word.trips.max" />
+            <SortHeader label={t('trips.column.cost')} {...head('cost')} topic="word.trips.cost" />
+            <SortHeader label={t('trips.column.group')} {...head('group')} topic="word.trips.group" />
+            <SortHeader label={t('trips.column.perHead')} {...head('perHead')} topic="word.trips.perHead" />
             <th scope="col" className={gstyles.left}>
               {t('trips.column.note')}
             </th>
@@ -117,7 +118,7 @@ function HistoryTable({ history }: { history: TripHistory[] }) {
             <SortHeader label={t('trips.column.transport')} {...head('transport')} className={gstyles.left} />
             <SortHeader label={t('trips.history.participants')} {...head('participants')} />
             <SortHeader label={t('trips.history.paid')} {...head('paid')} />
-            <SortHeader label={t('trips.history.reputation')} {...head('reputation')} />
+            <SortHeader label={t('trips.history.reputation')} {...head('reputation')} topic="word.trips.reputation" />
             <th scope="col" className={gstyles.left}>
               {t('trips.history.events')}
             </th>
@@ -186,7 +187,7 @@ export function TripsScreen() {
 
   return (
     <section className={styles.screen} aria-labelledby="trips-title">
-      <h1 id="trips-title">{t('trips.title')}</h1>
+      <h1 id="trips-title"><ScreenWord screen="trips" label={t('trips.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null} retry={q.retry}>
         {view && (
           <>
@@ -239,7 +240,7 @@ export function TripsScreen() {
                     onAsked={() => setVersion((v) => v + 1)}
                   />
                 )}
-                <h3>{t('trips.prescriptions.title')}</h3>
+                <h3><FactWord topic="word.trips.prescriptions" label={t('trips.prescriptions.title')} /></h3>
                 <p className={styles.dim}>
                   {match.prescriptions.decided ? t('trips.prescriptions.decided') : t('trips.prescriptions.provisional')}
                 </p>
@@ -253,14 +254,14 @@ export function TripsScreen() {
                       })}
                     </li>
                   ))}
-                  {match.prescriptions.bannedBy === 'questura' && <li>{t('trips.prescriptions.banned')}</li>}
+                  {match.prescriptions.bannedBy === 'questura' && <li><FactWord topic="word.trips.banned" label={t('trips.prescriptions.banned')} /></li>}
                   {/* How to travel is of no use when nobody can. */}
                   {!match.prescriptions.banned && (
                     <>
-                      {match.prescriptions.residentsBan && <li>{t('trips.prescriptions.residentsBan')}</li>}
-                      {match.prescriptions.escort && <li>{t('trips.prescriptions.escort')}</li>}
-                      {match.prescriptions.mandatoryRoute && <li>{t('trips.prescriptions.mandatoryRoute')}</li>}
-                      {match.prescriptions.fixedSchedule && <li>{t('trips.prescriptions.fixedSchedule')}</li>}
+                      {match.prescriptions.residentsBan && <li><FactWord topic="word.trips.residentsBan" label={t('trips.prescriptions.residentsBan')} /></li>}
+                      {match.prescriptions.escort && <li><FactWord topic="word.trips.escort" label={t('trips.prescriptions.escort')} /></li>}
+                      {match.prescriptions.mandatoryRoute && <li><FactWord topic="word.trips.mandatoryRoute" label={t('trips.prescriptions.mandatoryRoute')} /></li>}
+                      {match.prescriptions.fixedSchedule && <li><FactWord topic="word.trips.fixedSchedule" label={t('trips.prescriptions.fixedSchedule')} /></li>}
                     </>
                   )}
                   {!match.prescriptions.banned &&
@@ -270,7 +271,7 @@ export function TripsScreen() {
                     !match.prescriptions.mandatoryRoute &&
                     !match.prescriptions.fixedSchedule && <li className={styles.dim}>{t('trips.prescriptions.none')}</li>}
                 </ul>
-                <h3>{t('trips.plan.title')}</h3>
+                <h3><FactWord topic="word.trips.plan" label={t('trips.plan.title')} /></h3>
                 {match.plan ? (
                   <p data-testid="trip-plan">
                     {match.plan.transport
@@ -331,7 +332,7 @@ export function TripsScreen() {
                 </div>
               </div>
             )}
-            <h2>{t('trips.history.title')}</h2>
+            <h2><FactWord topic="word.trips.history" label={t('trips.history.title')} /></h2>
             {view.history.length === 0 ? (
               <p className={styles.dim}>{t('trips.history.empty')}</p>
             ) : (

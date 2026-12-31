@@ -1,6 +1,6 @@
 /**
  * Gamepad mapping (standard layout): pure logic, testable with fake pads.
- * A = confirm, B = back, LB/RB = previous/next section, Start = Continue,
+ * A = confirm, B = back, Y = explain, LB/RB = previous/next section, Start = Continue,
  * D-pad or left stick = move (with dead zone and repeat).
  */
 export type GamepadAction =
@@ -10,6 +10,7 @@ export type GamepadAction =
   | 'right'
   | 'confirm'
   | 'back'
+  | 'explain'
   | 'tabPrev'
   | 'tabNext'
   | 'continue';
@@ -22,6 +23,7 @@ export interface GamepadLike {
 export const BUTTON_ACTIONS: Readonly<Record<number, GamepadAction>> = {
   0: 'confirm',
   1: 'back',
+  3: 'explain',
   4: 'tabPrev',
   5: 'tabNext',
   9: 'continue',

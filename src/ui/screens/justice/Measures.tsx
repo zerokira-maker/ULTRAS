@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { MeasureView, PoliticsView } from '@/sim/politics/views';
 import { FocusStop } from '../../components/FocusStop';
 import { formatShortDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useLanguage } from '../shared';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -44,7 +45,9 @@ export function Measures({ politics }: { politics: PoliticsView }) {
   const { measures, outlook, past } = politics;
   return (
     <section className={styles.panel} aria-labelledby="justice-measures-title" data-testid="justice-measures">
-      <h2 id="justice-measures-title">{t('politics.ui.title')}</h2>
+      <h2 id="justice-measures-title">
+        <FactWord topic="word.justice.measures" label={t('politics.ui.title')} />
+      </h2>
       {measures.length === 0 ? (
         <p className={styles.dim}>{t('politics.ui.none')}</p>
       ) : (

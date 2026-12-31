@@ -32,10 +32,10 @@ test('a proposal is followed with the keyboard, and given up only after a questi
   const offers = panel.getByTestId('offered-goals').getByTestId('goal');
   await expect(offers).toHaveCount(3);
   const first = offers.first().getByRole('button', { name: /^Segui/ });
-  // With the arrows alone, as with a controller: across to the panel, then up to the first one.
+  // With the arrows alone, as with a controller: across to the panel, then down to the first one.
   const inside = () => panel.evaluate((el) => el.contains(document.activeElement));
   for (let i = 0; i < 6 && !(await inside()); i++) await page.keyboard.press('ArrowRight');
-  for (let i = 0; i < 12 && !(await first.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('ArrowUp');
+  for (let i = 0; i < 6 && !(await first.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('ArrowDown');
   await expect(first).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(panel.getByTestId('active-goals').getByTestId('goal')).toHaveCount(1);

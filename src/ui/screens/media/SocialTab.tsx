@@ -7,6 +7,7 @@ import { ConfirmDialog } from '../../components/Dialog';
 import { FocusRegion } from '../../components/FocusRegion';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate, formatNumber, formatShortDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { useGameActions } from '../../store/gameStore';
 import { uiStore, useUiStore } from '../../uiStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
@@ -28,7 +29,9 @@ function Page({ social }: { social: Social }) {
   const bars = historyBars(social.history);
   return (
     <section className={styles.panel} aria-labelledby="media-page-title" data-testid="media-page">
-      <h2 id="media-page-title">{t('mediaUi.social.pageTitle')}</h2>
+      <h2 id="media-page-title">
+        <FactWord topic="word.media.page" label={t('mediaUi.social.pageTitle')} />
+      </h2>
       <ul className={styles.list}>
         <FocusStop focusKey={FIGURES_KEY} className={sstyles.info}>
           <p>
@@ -87,7 +90,9 @@ function Composer({ view }: { view: MediaView }) {
         aria-labelledby="media-compose-title"
         data-testid="media-compose"
       >
-        <h2 id="media-compose-title">{t('mediaUi.social.composeTitle')}</h2>
+        <h2 id="media-compose-title">
+          <FactWord topic="word.media.compose" label={t('mediaUi.social.composeTitle')} />
+        </h2>
         <Picker
           id="post-topic"
           label={t('mediaUi.social.topicLabel')}

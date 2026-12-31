@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerPending, asRole, exportGame, moveTo, openSave, pressContinue } from './helpers';
+import { answerPending, asRole, CONTINUE, exportGame, moveTo, openSave, pressContinue } from './helpers';
 
 /** The boxes that explain the game, the tree of the roles, and what each role may do on match day. */
 test.setTimeout(120_000);
@@ -41,7 +41,7 @@ test.describe('boxes', () => {
     // Touch: a tap opens, a tap elsewhere closes.
     await voice.tap();
     await expect(box).toBeVisible();
-    await page.getByRole('heading', { level: 1 }).tap();
+    await page.getByText('ULTRAS', { exact: true }).tap();
     await expect(box).toHaveCount(0);
   });
 
@@ -54,6 +54,85 @@ test.describe('boxes', () => {
     await expect(box).toBeVisible();
     expect(await box.innerText()).not.toMatch(/\d/);
   });
+});
+
+test('the fixed words and the buttons explain themselves', async ({ page }) => {
+  await openSave(page, asRole(exported, 'group-leader'));
+  const box = page.getByRole('tooltip');
+  const away = () => page.mouse.move(2, 2);
+
+  // The titles of the boxes, by the mouse.
+  await go(page, 'Carriera');
+  for (const word of ['Abbonamento', 'Posto in curva', 'Sede', 'Obiettivi']) {
+    await page.getByRole('main').getByRole('button', { name: word, exact: true }).hover();
+    await expect(box).toHaveCount(1);
+    await expect(box).toContainText(word);
+    await expect(box).toBeInViewport({ ratio: 1 });
+    await away();
+    await expect(box).toHaveCount(0);
+  }
+
+  // A choice says what it means before it is pressed, and pressing it still chooses.
+  const heart = page.getByRole('radio', { name: 'Cuore della curva' });
+  await heart.hover();
+  await expect(box).toContainText('dove si canta');
+  await heart.click();
+  await expect(heart).toBeChecked();
+  await expect(box).toHaveCount(0);
+
+  // A voice of the menu, and the heading of a column: resting explains, pressing opens or sorts.
+  const table = page.getByRole('navigation').getByRole('button', { name: 'Classifiche', exact: true });
+  await table.hover();
+  await expect(box).toContainText('Classifiche');
+  await table.click();
+  const difference = page.getByRole('main').getByRole('button', { name: 'Differenza reti' }).first();
+  await difference.hover();
+  await expect(box).toContainText('Gol fatti meno gol subiti');
+  await difference.click();
+  await expect(page.getByRole('columnheader', { name: 'Differenza reti' })).toHaveAttribute(
+    'aria-sort',
+    /ending/,
+  );
+});
+
+test('the key H explains where the focus is', async ({ page }) => {
+  await openSave(page, asRole(exported, 'group-leader'));
+  const box = page.getByRole('tooltip');
+  const screen = page.getByRole('heading', { level: 1 });
+
+  // A row that takes the focus as a whole: the word inside it.
+  await go(page, 'Economia');
+  const row = page.getByRole('main').getByRole('row').filter({ hasText: 'Quote' });
+  await moveTo(page, row);
+  await page.keyboard.press('h');
+  await expect(box).toContainText('Quote');
+  await page.keyboard.press('Escape');
+  await expect(box).toHaveCount(0);
+  await expect(screen).toHaveText('Economia');
+
+  // Nothing to say about the button itself: the screen.
+  await go(page, 'Trasferte');
+  await moveTo(page, page.getByRole('main').getByRole('radio').first());
+  await page.keyboard.press('h');
+  await expect(box).toContainText('Trasferte');
+  await page.keyboard.press('Escape');
+
+  // Continue stays where it is when the days go by: its box does not.
+  const next = page.getByRole('button', { name: CONTINUE });
+  await next.focus();
+  await page.keyboard.press('h');
+  await expect(box).toContainText('Manda avanti i giorni');
+  await page.keyboard.press('c');
+  await expect(box).toHaveCount(0);
+  await expect(next).toBeEnabled();
+
+  // While writing it is a letter.
+  await go(page, 'Membri');
+  const search = page.getByRole('main').getByRole('searchbox');
+  await search.click();
+  await page.keyboard.press('h');
+  await expect(search).toHaveValue('h');
+  await expect(box).toHaveCount(0);
 });
 
 test('the tree says where he is, what is missing, and lets him apply', async ({ page }) => {

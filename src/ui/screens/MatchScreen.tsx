@@ -17,7 +17,8 @@ import { forecastText, useLanguage, weatherText } from './shared';
 import { PRESENTATION } from '@/data/presentation';
 import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type Restart, type Speed } from './match/logic';
 import { startPlay, startSimulate } from './match/actions';
-import { FactWord } from '../guide/Words';
+import type { Topic } from '../guide/rules';
+import { FactWord, ScreenWord } from '../guide/Words';
 import { CurvaPanel } from './match/CurvaPanel';
 import { PitchView } from './match/PitchView';
 import { useMatchPlayback } from './match/useMatchPlayback';
@@ -36,12 +37,12 @@ function useTodayPlan() {
   return playsToday(plan, snapshot?.date ?? '') ? (plan ?? null) : null;
 }
 
-function Meter({ label, value, topic }: { label: string; value: number; topic?: string }) {
+function Meter({ label, value, topic }: { label: string; value: number; topic?: Topic }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div>
       <div className={mstyles.meterHead}>
-        <span>{topic ? <FactWord topic={`stat.${topic}`} label={label} /> : label}</span>
+        <span>{topic ? <FactWord topic={topic} label={label} /> : label}</span>
         <span>{v}</span>
       </div>
       <div
@@ -167,7 +168,11 @@ function MatchPlayer({
   const lines = state.shown.slice().reverse();
   const nameOf = (name: string | null) => name ?? t('liveMatch.unnamed');
   const pens = done ? centre.pens : null;
-  const speedOptions = PLAY_SPEEDS.map((s) => ({ value: s, label: t(`liveMatch.speedOption.${s}`) }));
+  const speedOptions = PLAY_SPEEDS.map((s) => ({
+    value: s,
+    label: t(`liveMatch.speedOption.${s}`),
+    ...(s === 'chances' ? { topic: 'word.match.chances' as const } : {}),
+  }));
   const simulateRest = useCallback(() => {
     apply({ type: 'setSpeed', speed: 'instant' });
     apply({ type: 'setPaused', paused: false });
@@ -357,8 +362,8 @@ function MatchPlayer({
             </h2>
             <Meter label={side('home', home.name)} value={centre.home.barometer} />
             <Meter label={side('away', away.name)} value={centre.away.barometer} />
-            {live && !absent && ownEnergy !== null && <Meter topic="energy" label={t('liveMatch.energyLabel')} value={ownEnergy} />}
-            {curva && <Meter label={t('liveMatch.tensionLabel')} value={curva.tension} />}
+            {live && !absent && ownEnergy !== null && <Meter topic="stat.energy" label={t('liveMatch.energyLabel')} value={ownEnergy} />}
+            {curva && <Meter topic="word.match.tension" label={t('liveMatch.tensionLabel')} value={curva.tension} />}
             {/* The line is always there: an away chant must not push the commands down. */}
             <p className={curva?.rivalChantActive ? mstyles.alert : styles.dim} role="status">
               {curva?.rivalChantActive
@@ -381,7 +386,7 @@ function MatchPlayer({
           )}
           {absent && (
             <div className={`${styles.panel} ${mstyles.box}`} data-testid="curva-closed">
-              <h2>{t('matchday.panel.title')}</h2>
+              <h2><FactWord topic="word.match.panel" label={t('matchday.panel.title')} /></h2>
               <p>{t(`matchday.panel.${absent}`)}</p>
             </div>
           )}
@@ -465,7 +470,7 @@ export function MatchScreen() {
   return (
     <section className={styles.screen} aria-labelledby="match-title">
       <div className={styles.header}>
-        <h1 id="match-title">{t('liveMatch.title')}</h1>
+        <h1 id="match-title"><ScreenWord screen="match" label={t('liveMatch.title')} /></h1>
       </div>
       <div className={styles.panel}>
         {plan ? (

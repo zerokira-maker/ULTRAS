@@ -5,6 +5,7 @@
  */
 import { useState } from 'react';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import type { Topic } from '../guide/rules';
 import { useBackHandler } from '../input/back';
 import { FocusButton } from './FocusButton';
 import { OptionGroup, type Option } from './OptionGroup';
@@ -16,12 +17,15 @@ export function Dropdown<T extends string>({
   options,
   value,
   onChange,
+  topic,
 }: {
   label: string;
   focusKey: string;
   options: ReadonlyArray<Option<T>>;
   value: T;
   onChange: (value: T) => void;
+  /** What it is for (guide.<topic>). */
+  topic?: Topic;
 }) {
   const [open, setOpen] = useState(false);
   const close = () => {
@@ -32,7 +36,7 @@ export function Dropdown<T extends string>({
 
   return (
     <div className={styles.dropdown}>
-      <FocusButton focusKey={focusKey} aria-expanded={open} onPress={() => setOpen(!open)}>
+      <FocusButton focusKey={focusKey} aria-expanded={open} hint={topic && { topic, name: label }} onPress={() => setOpen(!open)}>
         {label}: {current} <span aria-hidden="true">{open ? '▴' : '▾'}</span>
       </FocusButton>
       {open && (

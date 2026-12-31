@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { MediaView } from '@/sim/media/views';
 import { FocusButton } from '../../components/FocusButton';
 import { Figure } from '../../components/Figure';
+import { FactWord, ScreenWord } from '../../guide/Words';
 import { uiStore } from '../../uiStore';
 import styles from '../screens.module.css';
 import sstyles from '../society/society.module.css';
@@ -14,13 +15,15 @@ export function MediaHeader({ view }: { view: MediaView | null }) {
   return (
     <div className={mstyles.header}>
       <div className={styles.header}>
-        <h1 id="news-title">{t('nav.news')}</h1>
+        <h1 id="news-title"><ScreenWord screen="news" label={t('nav.news')} /></h1>
         {view?.group && <span className={styles.dim}>{view.group.name}</span>}
       </div>
       {view?.group && (
         <div className={mstyles.image} data-testid="media-image">
           <div className={sstyles.meterHead}>
-            <span>{label}</span>
+            <span>
+              <FactWord topic="stat.publicImage" label={label} />
+            </span>
             <strong>
               <Figure id={`media:${view.group.id}:image`} value={view.image} better="higher" show={(value) => t('mediaUi.image.value', { value })} />
             </strong>
@@ -37,11 +40,11 @@ export function MediaHeader({ view }: { view: MediaView | null }) {
           </div>
           <div className={mstyles.effects}>
             <span>
-              {t('mediaUi.image.police')}:{' '}
+              <FactWord topic="word.media.police" label={t('mediaUi.image.police')} />:{' '}
               <strong>{t(`mediaUi.image.policeIs.${view.imageEffects.police}`)}</strong>
             </span>
             <span>
-              {t('mediaUi.image.club')}:{' '}
+              <FactWord topic="word.media.club" label={t('mediaUi.image.club')} />:{' '}
               <strong>{t(`mediaUi.image.clubIs.${view.imageEffects.club}`)}</strong>
             </span>
           </div>

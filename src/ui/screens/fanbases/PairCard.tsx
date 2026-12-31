@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { FanbasePairView } from '@/sim/rivals/views';
 import { FocusStop } from '../../components/FocusStop';
 import { formatDate } from '../../format';
+import { FactWord } from '../../guide/Words';
 import { ClubLink } from '../football/common';
 import { useLanguage } from '../shared';
 import { Diplomacy } from './Diplomacy';
@@ -37,10 +38,13 @@ export function PairCard({
         <ClubLink club={pair.b.club} />
       </div>
       <p>
-        <strong>{t(`rivalry.type.${pair.type}`)}</strong> ({pair.value})
+        <strong>
+          <FactWord topic={`word.fanbases.${pair.type}`} label={t(`rivalry.type.${pair.type}`)} />
+        </strong>{' '}
+        ({pair.value})
       </p>
       <Diplomacy pair={pair} onAct={onAct} />
-      <h2>{t('fanbasesUi.historyTitle')}</h2>
+      <h2><FactWord topic="word.fanbases.history" label={t('fanbasesUi.historyTitle')} /></h2>
       {pair.history.length === 0 ? (
         <p className={styles.dim}>{t('fanbasesUi.noEpisodes')}</p>
       ) : (

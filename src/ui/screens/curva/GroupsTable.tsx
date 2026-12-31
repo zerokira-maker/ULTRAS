@@ -6,6 +6,7 @@ import { CellChange } from '../../components/Figure';
 import { SortHeader, TableBox, useSort } from '../../components/Table';
 import type { SortColumns } from '../../components/sorting';
 import { Tone } from '../../components/Tone';
+import { FactWord } from '../../guide/Words';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { TREND_ARROW, trendDelta } from './logic';
@@ -62,14 +63,14 @@ export function GroupsTable({
         <thead>
           <tr>
             <SortHeader label={t('curvaUi.column.group')} {...head('group')} className={gstyles.left} />
-            <SortHeader label={t('curvaUi.column.leader')} {...head('leader')} className={gstyles.left} />
-            <SortHeader label={t('curvaUi.column.size')} {...head('size')} />
-            <SortHeader label={t('curvaUi.column.respect')} {...head('respect')} />
+            <SortHeader label={t('curvaUi.column.leader')} {...head('leader')} topic="word.curva.leader" className={gstyles.left} />
+            <SortHeader label={t('curvaUi.column.size')} {...head('size')} topic="word.curva.size" />
+            <SortHeader label={t('curvaUi.column.respect')} {...head('respect')} topic="stat.groupRespect" />
             <th scope="col" className={gstyles.left}>
-              {t('curvaUi.column.trend')}
+              <FactWord topic="word.curva.trend" label={t('curvaUi.column.trend')} />
             </th>
             <th scope="col" className={gstyles.left}>
-              {t('curvaUi.column.ideology')}
+              <FactWord topic="word.group.orientation" label={t('curvaUi.column.ideology')} />
             </th>
             <th scope="col" className={gstyles.left}>
               {t('curvaUi.column.actions')}
