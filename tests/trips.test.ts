@@ -41,7 +41,7 @@ const real = realData();
 const quiet = (mutate: (d: GameData) => void = () => undefined): GameData =>
   dataWith((d) => {
     const t = d.balance.trips;
-    t.plan.minLevel = 0;
+    d.balance.powers.boardLevel = 0;
     for (const k of Object.keys(t.prescriptions) as (keyof typeof t.prescriptions)[]) {
       const rule = t.prescriptions[k];
       if (typeof rule === 'object' && 'base' in rule) {
@@ -159,11 +159,10 @@ describe('setTripPlan command', () => {
     expect(stored).toMatchObject({ transport: 'car', participants: 12, vehicles: 3, auto: false, status: 'planned' });
     expect(dispatch(null, 0)).toEqual({ ok: true });
     expect(ctx.world.matchdayPlans[next.match.id]!.travel!.status).toBe('cancelled');
-    // A low level cannot organise.
+    // Without the role he cannot organise.
     const strict = testContext(real, 6);
     const m = upcomingAway(strict.world, 1)[0]!.match;
     strict.world.date = next.match.date;
-    expect(real.balance.trips.plan.minLevel).toBeGreaterThan(0);
     expect(executeCommand(strict, { type: 'setTripPlan', matchId: m.id, transport: 'coach', participants: 10 })).toEqual({
       ok: false,
       errorKey: 'error.trips.forbidden',
@@ -291,7 +290,7 @@ describe('trip flow on the calendar', () => {
   it('is deterministic: same seed, same trips, clashes and messages', () => {
     const run = (): string => {
       const data = dataWith((d) => {
-        d.balance.trips.plan.minLevel = 0;
+        d.balance.powers.boardLevel = 0;
       });
       const engine = GameEngine.newGame(31, data);
       const world = engine.world as World;
@@ -431,7 +430,7 @@ describe('inventory commands and views', () => {
 
   it('carrying: the plan view offers the stock with the gate risk and keeps the selection', () => {
     const data = dataWith((d) => {
-      for (const k of Object.keys(d.balance.matchday.access) as (keyof typeof d.balance.matchday.access)[]) d.balance.matchday.access[k] = 0;
+      d.balance.powers.boardLevel = 0;
     });
     const engine = GameEngine.newGame(8, data);
     const world = engine.world as World;
@@ -510,7 +509,7 @@ describe('clash outcomes at scale (sez. 18.3)', () => {
 describe('long run', () => {
   it('runs 20 seasons with trips, clashes and law without errors and with bounded state', () => {
     const data = dataWith((d) => {
-      d.balance.trips.plan.minLevel = 0;
+      d.balance.powers.boardLevel = 0;
     });
     const engine = GameEngine.newGame(2026, data);
     const world = engine.world as World;

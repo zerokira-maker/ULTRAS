@@ -55,6 +55,7 @@
     },
     {
       "id": "flag-waver",
+      "area": "voice",
       "order": 7,
       "level": 1,
       "keyAttributes": ["flagWaving", "stamina"],
@@ -64,6 +65,7 @@
     },
     {
       "id": "drummer",
+      "area": "voice",
       "order": 8,
       "level": 1,
       "keyAttributes": ["rhythm", "stamina"],
@@ -73,6 +75,7 @@
     },
     {
       "id": "banner-keeper",
+      "area": "colour",
       "order": 9,
       "level": 1,
       "keyAttributes": ["reliability", "physique"],
@@ -82,6 +85,7 @@
     },
     {
       "id": "banner-painter",
+      "area": "colour",
       "order": 10,
       "level": 1,
       "keyAttributes": ["craft", "creativity"],
@@ -91,6 +95,7 @@
     },
     {
       "id": "materials-keeper",
+      "area": "house",
       "order": 11,
       "level": 1,
       "keyAttributes": ["organization", "reliability"],
@@ -100,6 +105,7 @@
     },
     {
       "id": "propaganda",
+      "area": "word",
       "order": 12,
       "level": 1,
       "keyAttributes": ["sociability", "discretion"],
@@ -109,6 +115,7 @@
     },
     {
       "id": "photographer",
+      "area": "word",
       "order": 13,
       "level": 1,
       "keyAttributes": ["creativity", "technology"],
@@ -119,6 +126,7 @@
 
     {
       "id": "social-media-manager",
+      "area": "word",
       "order": 14,
       "level": 2,
       "keyAttributes": ["communication", "technology"],
@@ -132,6 +140,7 @@
     },
     {
       "id": "merchandising",
+      "area": "house",
       "order": 15,
       "level": 2,
       "keyAttributes": ["moneyManagement", "creativity"],
@@ -145,6 +154,7 @@
     },
     {
       "id": "tickets-officer",
+      "area": "road",
       "order": 16,
       "level": 2,
       "keyAttributes": ["organization", "contacts"],
@@ -158,6 +168,7 @@
     },
     {
       "id": "trip-organizer",
+      "area": "road",
       "order": 17,
       "level": 2,
       "keyAttributes": ["organization", "negotiation"],
@@ -171,6 +182,7 @@
     },
     {
       "id": "hq-manager",
+      "area": "house",
       "order": 18,
       "level": 2,
       "keyAttributes": ["organization", "sociability"],
@@ -184,6 +196,7 @@
     },
     {
       "id": "security-team",
+      "area": "guard",
       "order": 19,
       "level": 2,
       "keyAttributes": ["physique", "discipline", "composure"],
@@ -193,6 +206,7 @@
     },
     {
       "id": "choreo-officer",
+      "area": "colour",
       "order": 20,
       "level": 2,
       "keyAttributes": ["craft", "organization"],
@@ -206,6 +220,7 @@
     },
     {
       "id": "sector-chant-leader",
+      "area": "voice",
       "order": 21,
       "level": 2,
       "keyAttributes": ["voice", "charisma"],
@@ -220,6 +235,7 @@
 
     {
       "id": "pezza-keeper",
+      "area": "guard",
       "order": 22,
       "level": 3,
       "keyAttributes": ["loyalty", "courage", "reliability"],
@@ -233,6 +249,7 @@
     },
     {
       "id": "treasurer",
+      "area": "house",
       "order": 23,
       "level": 3,
       "keyAttributes": ["moneyManagement", "honesty"],
@@ -246,6 +263,7 @@
     },
     {
       "id": "choreo-head",
+      "area": "colour",
       "order": 24,
       "level": 3,
       "keyAttributes": ["creativity", "leadership"],
@@ -255,6 +273,7 @@
     },
     {
       "id": "recruitment-head",
+      "area": "word",
       "order": 25,
       "level": 3,
       "keyAttributes": ["charisma", "sociability"],
@@ -268,6 +287,7 @@
     },
     {
       "id": "external-relations-head",
+      "area": "road",
       "order": 26,
       "level": 3,
       "keyAttributes": ["negotiation", "contacts"],
@@ -277,6 +297,7 @@
     },
     {
       "id": "institutional-relations-head",
+      "area": "road",
       "order": 27,
       "level": 3,
       "keyAttributes": ["negotiation", "communication", "composure"],
@@ -290,6 +311,7 @@
     },
     {
       "id": "legal-head",
+      "area": "road",
       "order": 28,
       "level": 3,
       "keyAttributes": ["organization", "contacts"],
@@ -299,6 +321,7 @@
     },
     {
       "id": "section-head",
+      "area": "guard",
       "order": 29,
       "level": 3,
       "keyAttributes": ["leadership", "organization"],
@@ -312,6 +335,7 @@
     },
     {
       "id": "communications-head",
+      "area": "word",
       "order": 30,
       "level": 3,
       "keyAttributes": ["communication", "discretion"],

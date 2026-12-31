@@ -7,7 +7,6 @@
 import { diffDays } from '@/core/date';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { ROLE } from '@/data/schemas/content';
 import { HQ_LEVELS, type HqLevel } from '@/data/schemas/hqBalance';
 import { financeBreakdown } from '@/sim/economy/groupFinance';
 import { clamp, round1 } from '@/sim/football/math';
@@ -95,7 +94,7 @@ export function cheaperPlace(data: GameData, group: Group): Place | undefined {
 
 /** The protagonist's group and whether he decides alone or asks the leader; else why it is not up to him. */
 export function hqAuthority(world: World, data: GameData): { group: Group; alone: boolean } | HqError {
-  const group = groupRunBy(world, data, [ROLE.hqManager]);
+  const group = groupRunBy(world, data, 'hq');
   if (typeof group === 'string') return group;
   const alone = protagonistLeads(world, data, group.id);
   // Nobody to ask: he waits for a leader.

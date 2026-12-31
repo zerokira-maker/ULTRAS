@@ -11,6 +11,7 @@ import groupBalance from './balance/group.json';
 import supportBalance from './balance/support.json';
 import chronicleBalance from './balance/chronicle.json';
 import matchdayBalance from './balance/matchday.json';
+import powersBalance from './balance/powers.json';
 import itemsBalance from './balance/items.json';
 import hqBalance from './balance/hq.json';
 import equipmentBalance from './balance/equipment.json';
@@ -65,6 +66,7 @@ export const rawGameData: RawGameData = {
     support: supportBalance,
     chronicle: chronicleBalance,
     matchday: matchdayBalance,
+    powers: powersBalance,
     items: itemsBalance,
     hq: hqBalance,
     equipment: equipmentBalance,

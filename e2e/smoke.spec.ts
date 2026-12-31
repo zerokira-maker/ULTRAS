@@ -204,7 +204,9 @@ test('new game: character and orientation steps, profile, career and home panels
     'aria-checked',
     'true',
   );
-  await expect(page.getByTestId('role-row').first()).toBeVisible();
+  await page.getByRole('radio', { name: 'Ruoli', exact: true }).click();
+  await expect(page.getByTestId('role-node')).toHaveCount(36);
+  await expect(page.locator('[data-testid=role-node][data-state=held]')).toHaveCount(1);
 
   // News and group screens open
   await page.getByRole('button', { name: 'Media', exact: true }).click();

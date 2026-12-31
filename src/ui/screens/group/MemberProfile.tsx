@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MemberProfileView } from '@/sim/group/views';
 import { Dialog } from '../../components/Dialog';
 import { FocusButton } from '../../components/FocusButton';
 import { NameText } from '../../components/NameLink';
 import { OptionGroup } from '../../components/OptionGroup';
+import { FactWord, RoleWord } from '../../guide/Words';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
 import { useSimQuery } from '../../sim/useSimQuery';
@@ -143,32 +144,32 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
             <h2>{m.name}</h2>
             <p className={styles.dim}>
               {t('profile.ageLine', { age: m.age })} ·{' '}
-              {m.roles.length > 0 ? m.roles.map((r) => t(`role.${r}.name`)).join(', ') : '—'}
+              {m.roles.length > 0 ? m.roles.map((r, i) => <Fragment key={r}>{i > 0 && ', '}<RoleWord roleId={r} /></Fragment>) : '—'}
               {m.historic ? ` · ${t('membersUi.historic')}` : ''}
             </p>
             <dl className={cstyles.stats}>
               <div>
-                <dt>{t('profile.respect')}</dt>
+                <dt><FactWord topic="stat.respect" label={t('profile.respect')} /></dt>
                 <dd>{m.respect}</dd>
               </div>
               <div>
-                <dt>{t('groupScreen.relation')}</dt>
+                <dt><FactWord topic="stat.relation" label={t('groupScreen.relation')} /></dt>
                 <dd>{m.relation}</dd>
               </div>
               <div>
-                <dt>{t('profile.morale')}</dt>
+                <dt><FactWord topic="stat.morale" label={t('profile.morale')} /></dt>
                 <dd>{m.morale}</dd>
               </div>
               <div>
-                <dt>{t('membersUi.attachment')}</dt>
+                <dt><FactWord topic="stat.attachment" label={t('membersUi.attachment')} /></dt>
                 <dd>{m.attachment}</dd>
               </div>
               <div>
-                <dt>{t('membersUi.availability')}</dt>
+                <dt><FactWord topic="stat.availability" label={t('membersUi.availability')} /></dt>
                 <dd>{m.availability}</dd>
               </div>
               <div>
-                <dt>{t('profile.fitness')}</dt>
+                <dt><FactWord topic="stat.condition" label={t('profile.fitness')} /></dt>
                 <dd>{m.condition}</dd>
               </div>
               <div>
@@ -176,7 +177,7 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
                 <dd>{m.faction ? t(`faction.kind.${m.faction.kind}`) : t('membersUi.noFaction')}</dd>
               </div>
               <div>
-                <dt>{t('groupUi.ideologyLabel')}</dt>
+                <dt><FactWord topic="stat.orientation" label={t('groupUi.ideologyLabel')} /></dt>
                 <dd>
                   {t('groupUi.ideology', {
                     axis: t(`ideology.axis.${m.ideology.axis}`),

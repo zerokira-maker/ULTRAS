@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MatchdayPlanView } from '@/sim/support/views';
 import { FocusButton } from '../../components/FocusButton';
@@ -11,11 +12,14 @@ import pstyles from './matchplan.module.css';
 export function CarriedPanel({
   view,
   editable,
+  note,
   maxCarried,
   onSet,
 }: {
   view: MatchdayPlanView;
   editable: boolean;
+  /** Whose job it is, when it is not the protagonist's. */
+  note: ReactNode;
   maxCarried: number;
   /** Replaces the whole selection (setCarried). `equipmentChosen`: flags, drums and megaphones are his call. */
   onSet: (carried: Record<string, number>, equipmentChosen: boolean) => void;
@@ -38,7 +42,7 @@ export function CarriedPanel({
   return (
     <div className={styles.panel} data-testid="carried-panel">
       <h2>{t('inventory.carried.title')}</h2>
-      {!view.access.carried && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+      {note}
       <p className={styles.dim}>{t('inventory.carried.hint', { max: maxCarried })}</p>
       {hasEquipment && <p className={styles.dim}>{t(equipmentChosen ? 'inventory.carried.chosen' : 'inventory.carried.auto')}</p>}
       {view.stock.length === 0 ? (

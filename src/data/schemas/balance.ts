@@ -6,6 +6,7 @@ import { groupBalanceSchema } from './groupBalance';
 import { supportBalanceSchema } from './supportBalance';
 import { chronicleBalanceSchema } from './chronicleBalance';
 import { matchdayBalanceSchema } from './matchdayBalance';
+import { powersBalanceSchema } from './powersBalance';
 import { itemsBalanceSchema } from './itemsBalance';
 import { hqBalanceSchema } from './hqBalance';
 import { equipmentBalanceSchema } from './equipmentBalance';
@@ -155,6 +156,7 @@ export const balanceSchema = z.object({
   support: supportBalanceSchema,
   chronicle: chronicleBalanceSchema,
   matchday: matchdayBalanceSchema,
+  powers: powersBalanceSchema,
   items: itemsBalanceSchema,
   hq: hqBalanceSchema,
   equipment: equipmentBalanceSchema,

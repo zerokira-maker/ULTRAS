@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { ChronicleLine } from '@/sim/football/chronicle';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
+import type { LivePeriod } from '@/sim/football/liveTypes';
 import type { ClubRef } from '@/sim/football/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
@@ -14,8 +15,9 @@ import { OptionGroup } from '../components/OptionGroup';
 import { formatShortDate } from '../format';
 import { forecastText, useLanguage, weatherText } from './shared';
 import { PRESENTATION } from '@/data/presentation';
-import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type Speed } from './match/logic';
+import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type Restart, type Speed } from './match/logic';
 import { startPlay, startSimulate } from './match/actions';
+import { FactWord } from '../guide/Words';
 import { CurvaPanel } from './match/CurvaPanel';
 import { PitchView } from './match/PitchView';
 import { useMatchPlayback } from './match/useMatchPlayback';
@@ -34,12 +36,12 @@ function useTodayPlan() {
   return playsToday(plan, snapshot?.date ?? '') ? (plan ?? null) : null;
 }
 
-function Meter({ label, value }: { label: string; value: number }) {
+function Meter({ label, value, topic }: { label: string; value: number; topic?: string }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div>
       <div className={mstyles.meterHead}>
-        <span>{label}</span>
+        <span>{topic ? <FactWord topic={`stat.${topic}`} label={label} /> : label}</span>
         <span>{v}</span>
       </div>
       <div
@@ -97,6 +99,9 @@ function TeamName({ club }: { club: ClubRef }) {
   );
 }
 
+/** What the scoreboard says while the match waits. */
+const BREAK: Record<Restart, LivePeriod> = { H2: 'HT', ET1: 'ETB', PENS: 'PENS' };
+
 type Tab = 'chronicle' | 'tabellino' | 'stats';
 const TABS: readonly Tab[] = ['chronicle', 'tabellino', 'stats'];
 
@@ -130,12 +135,16 @@ function MatchPlayer({
     effects: EFFECTS[prefs.effects],
     speed: prefs.matchSpeed,
   });
-  const { state, apply, centre, errorKey, fetchActionLines } = playback;
+  const { state, apply, centre, errorKey, restart, fetchActionLines } = playback;
   useMatchSound(playback);
   // Keyboard and controller start from the pause button.
   useEffect(() => {
     if (initial.centre.live) void setFocus('match-pause');
   }, [initial.centre.live]);
+  // At a break the same button starts what comes next, and the commands of the curva are off: the focus goes there.
+  useEffect(() => {
+    if (restart) void setFocus('match-pause');
+  }, [restart]);
   const finishedNotified = useRef(!initial.centre.live);
   const home = centre.home.club;
   const away = centre.away.club;
@@ -154,7 +163,7 @@ function MatchPlayer({
   const [opened] = useState(score);
   const { goals, cards } = tabellinoOf(state.shown);
   const done = isDone(state);
-  const periodLabel = t(`liveMatch.period.${done ? 'FT' : clock.period}`);
+  const periodLabel = t(`liveMatch.period.${done ? 'FT' : restart ? BREAK[restart] : clock.period}`);
   const lines = state.shown.slice().reverse();
   const nameOf = (name: string | null) => name ?? t('liveMatch.unnamed');
   const pens = done ? centre.pens : null;
@@ -258,7 +267,7 @@ function MatchPlayer({
             <span>
               {periodLabel}
               {pens ? ` · ${t('liveMatch.pens', { home: pens[0], away: pens[1] })}` : ''}
-              {!done && centre.weather && <span className={mstyles.long}> · {weatherText(t, centre.weather)}</span>}
+              {!done && !restart && centre.weather && <span className={mstyles.long}> · {weatherText(t, centre.weather)}</span>}
               {done && centre.result?.aet && !pens ? ` · ${t('liveMatch.aet')}` : ''}
             </span>
           </span>
@@ -271,10 +280,10 @@ function MatchPlayer({
               focusKey="match-pause"
               variant="primary"
               className={mstyles.pause}
-              onPress={() => apply({ type: 'setPaused', paused: !state.paused })}
-              aria-pressed={state.paused}
+              onPress={() => apply(restart ? { type: 'goOn' } : { type: 'setPaused', paused: !state.paused })}
+              aria-pressed={restart ? undefined : state.paused}
             >
-              {state.paused ? t('liveMatch.resume') : t('liveMatch.pause')}
+              {t(restart ? `liveMatch.restart.${restart}` : state.paused ? 'liveMatch.resume' : 'liveMatch.pause')}
             </FocusButton>
             <OptionGroup<Speed>
               label={t('liveMatch.speed')}
@@ -343,10 +352,12 @@ function MatchPlayer({
 
         <div className={mstyles.column}>
           <div className={`${styles.panel} ${mstyles.box}`} data-testid="support">
-            <h2>{t('liveMatch.barometerTitle')}</h2>
+            <h2>
+              <FactWord topic="stat.barometer" label={t('liveMatch.barometerTitle')} />
+            </h2>
             <Meter label={side('home', home.name)} value={centre.home.barometer} />
             <Meter label={side('away', away.name)} value={centre.away.barometer} />
-            {live && !absent && ownEnergy !== null && <Meter label={t('liveMatch.energyLabel')} value={ownEnergy} />}
+            {live && !absent && ownEnergy !== null && <Meter topic="energy" label={t('liveMatch.energyLabel')} value={ownEnergy} />}
             {curva && <Meter label={t('liveMatch.tensionLabel')} value={curva.tension} />}
             {/* The line is always there: an away chant must not push the commands down. */}
             <p className={curva?.rivalChantActive ? mstyles.alert : styles.dim} role="status">

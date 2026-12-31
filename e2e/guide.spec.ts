@@ -1,0 +1,108 @@
+import { expect, test, type Page } from '@playwright/test';
+import { answerPending, asRole, exportGame, moveTo, openSave, pressContinue } from './helpers';
+
+/** The boxes that explain the game, the tree of the roles, and what each role may do on match day. */
+test.setTimeout(120_000);
+let exported: string;
+test.beforeAll(async ({ browser }) => {
+  exported = await exportGame(browser);
+});
+
+const go = (page: Page, name: string) =>
+  page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
+const node = (page: Page, name: string) => page.getByTestId('role-node').filter({ hasText: name });
+
+test.describe('boxes', () => {
+  test.use({ hasTouch: true });
+
+  test('open with the mouse, the keys and a tap, and never change the screen', async ({ page }) => {
+    await openSave(page, asRole(exported, 'social-media-manager'));
+    await go(page, 'Profilo');
+    const box = page.getByRole('tooltip');
+
+    // Mouse: resting on the word is enough, leaving it closes.
+    await page.getByRole('button', { name: 'Social media manager' }).hover();
+    await expect(box).toContainText('Filma la curva');
+    await expect(box).toContainText('Può solo proporre');
+    await expect(box).toBeInViewport({ ratio: 1 });
+    await page.mouse.move(2, 2);
+    await expect(box).toHaveCount(0);
+
+    // Keys: the arrows alone reach a word, Enter opens, Back closes the box and not the screen.
+    const voice = page.getByRole('button', { name: 'Voce', exact: true });
+    await moveTo(page, voice);
+    await expect(voice).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(box).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(box).toHaveCount(0);
+    await expect(voice).toBeVisible();
+
+    // Touch: a tap opens, a tap elsewhere closes.
+    await voice.tap();
+    await expect(box).toBeVisible();
+    await page.getByRole('heading', { level: 1 }).tap();
+    await expect(box).toHaveCount(0);
+  });
+
+  test('explain a hidden attribute without telling its value', async ({ page }) => {
+    await openSave(page, asRole(exported, 'social-media-manager'));
+    await go(page, 'Profilo');
+    const honesty = page.getByRole('button', { name: 'Onestà', exact: true });
+    await honesty.click();
+    const box = page.getByRole('tooltip');
+    await expect(box).toBeVisible();
+    expect(await box.innerText()).not.toMatch(/\d/);
+  });
+});
+
+test('the tree says where he is, what is missing, and lets him apply', async ({ page }) => {
+  const save = asRole(exported, 'materials-keeper', (world, me, group) => {
+    me.career.roleHistory = [{ roleId: 'materials-keeper', from: '2024-01-01', to: null }];
+    // A free office of the next level.
+    for (const id of group.roles['hq-manager'] ?? [])
+      world.members[id].roles = world.members[id].roles.filter((r: string) => r !== 'hq-manager');
+    group.roles['hq-manager'] = [];
+  });
+  await openSave(page, save);
+  await go(page, 'Carriera');
+  await page.getByRole('radio', { name: 'Ruoli', exact: true }).click();
+  await expect(page.getByTestId('role-node')).toHaveCount(36);
+  await expect(node(page, 'Addetto materiale')).toHaveAttribute('data-state', 'held');
+  await expect(node(page, 'Membro del direttivo')).toHaveAttribute('data-state', 'locked');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+
+  const detail = page.getByTestId('role-detail');
+  await node(page, 'Membro del direttivo').click();
+  await expect(detail.getByTestId('role-needs')).toContainText('✗');
+
+  await node(page, 'Responsabile sede').click();
+  // With the keys alone: the focus stays on the button while it changes.
+  await moveTo(page, detail.getByRole('button', { name: /^Candidati/ }));
+  await page.keyboard.press('Enter');
+  await expect(node(page, 'Responsabile sede')).toHaveAttribute('data-state', 'applied');
+  await expect(detail.getByRole('button', { name: /^Ritira/ })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(node(page, 'Responsabile sede')).toHaveAttribute('data-state', 'open');
+});
+
+test('the match plan says who is in charge, and he may offer once', async ({ page }) => {
+  await openSave(page, asRole(exported, 'social-media-manager'));
+  await go(page, 'Piano partita');
+  // Not his job and not his level: no button at all.
+  const choreography = page.getByTestId('access-choreography');
+  await expect(choreography).toContainText('non ha voce in capitolo');
+  await expect(choreography.getByRole('button')).toHaveCount(0);
+
+  // The banners he can offer to see to, once the plan is open: one answer, whatever it is.
+  const banners = page.getByTestId('access-banners');
+  const offer = banners.getByRole('button', { name: 'Offriti di occupartene' });
+  for (let i = 0; i < 20 && (await offer.count()) === 0; i++) {
+    await answerPending(page);
+    await pressContinue(page);
+  }
+  await answerPending(page);
+  await offer.click();
+  await expect(banners).toContainText(/ha detto di (sì|no)/);
+  await expect(offer).toHaveAttribute('aria-disabled', 'true');
+});

@@ -1,73 +1,21 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { RoleOptionView } from '@/sim/career/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
 import { OptionGroup } from '../components/OptionGroup';
 import { formatCurrency } from '../format';
-import { QueryView } from './football/common';
-import { canApply, groupRolesByLevel, visibleRoles } from './career/logic';
+import { QueryView, Tabs } from './football/common';
+import { RoleTree } from './career/RoleTree';
 import { MatchPlanList } from './MatchPlanList';
 import { CareerGoals } from './goals/CareerGoals';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
-import cstyles from './career/career.module.css';
 
-function RoleRow({ role }: { role: RoleOptionView }) {
-  const { t } = useTranslation();
-  const actions = useGameActions();
-  const busy = useGameStore((s) => s.busy);
-  const name = t(`role.${role.roleId}.name`);
-  const blocked = role.blockers.filter((b) => b !== 'alreadyHeld' && b !== 'pending');
-  return (
-    <li className={cstyles.roleRow} data-testid="role-row">
-      <div className={cstyles.roleInfo}>
-        <strong>{name}</strong>
-        {role.held && <span className={styles.dim}>{t('careerScreen.held')}</span>}
-        {role.applied && <span className={styles.dim}>{t('careerScreen.applied')}</span>}
-        {!role.held && !role.applied && role.chance && (
-          <span className={styles.dim}>{t('careerScreen.chance', { chance: t(`careerScreen.chanceLevel.${role.chance}`) })}</span>
-        )}
-        {!role.held && blocked.length > 0 && (
-          <span className={styles.dim}>{blocked.map((b) => t(`error.career.${b}`)).join(' ')}</span>
-        )}
-      </div>
-      <div className={styles.actions}>
-        {role.held && (
-          <FocusButton
-            variant="danger"
-            disabled={busy}
-            aria-label={t('careerScreen.resignFor', { role: name })}
-            onPress={() => void actions.dispatch({ type: 'resignRole', roleId: role.roleId })}
-          >
-            {t('careerScreen.resign')}
-          </FocusButton>
-        )}
-        {role.applied && (
-          <FocusButton
-            disabled={busy}
-            aria-label={t('careerScreen.withdrawFor', { role: name })}
-            onPress={() => void actions.dispatch({ type: 'withdrawApplication', roleId: role.roleId })}
-          >
-            {t('careerScreen.withdraw')}
-          </FocusButton>
-        )}
-        {!role.held && !role.applied && (
-          <FocusButton
-            variant="primary"
-            disabled={busy || !canApply(role)}
-            aria-label={t('careerScreen.applyFor', { role: name })}
-            onPress={() => void actions.dispatch({ type: 'applyForRole', roleId: role.roleId })}
-          >
-            {t('careerScreen.apply')}
-          </FocusButton>
-        )}
-      </div>
-    </li>
-  );
-}
+const TABS = ['now', 'roles'] as const;
+type Tab = (typeof TABS)[number];
 
+/** What he can do these days, and the roles: where he is, what he can reach, what is missing (sez. 9). */
 export function CareerScreen() {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -75,14 +23,27 @@ export function CareerScreen() {
   const snapshot = useGameStore((s) => s.snapshot);
   const busy = useGameStore((s) => s.busy);
   const q = useSimQuery((c) => c.getCareerOptions(), [snapshot]);
-  const [showAll, setShowAll] = useState(false);
+  const [tab, setTab] = useState<Tab>('now');
   const o = q.data;
+  const held = o?.roles.filter((r) => r.current).reverse() ?? [];
+  const [role = '', second] = held.map((r) => t(`role.${r.roleId}.name`));
+  const where = t(second ? 'careerScreen.whereTwo' : 'careerScreen.where', { role, second, level: held[0]?.level ?? 0 });
 
   return (
     <section className={styles.screen} aria-labelledby="career-title">
       <h1 id="career-title">{t('careerScreen.title')}</h1>
+      {o && <p>{where}</p>}
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={o !== null} retry={q.retry}>
         {o && (
+          <Tabs
+            label={t('careerScreen.tabs.label')}
+            value={tab}
+            onChange={setTab}
+            options={TABS.map((v) => ({ value: v, label: t(`careerScreen.tabs.${v}`) }))}
+          />
+        )}
+        {o && tab === 'roles' && <RoleTree view={o} />}
+        {o && tab === 'now' && (
           <>
             <div className={styles.grid}>
               <div className={styles.panel}>
@@ -136,24 +97,6 @@ export function CareerScreen() {
             <div className={styles.panel}>
               <h2>{t('careerScreen.matches')}</h2>
               <MatchPlanList limit={6} />
-            </div>
-            <div className={styles.panel}>
-              <div className={styles.header}>
-                <h2>{t('careerScreen.roles')}</h2>
-                <FocusButton aria-pressed={showAll} selected={showAll} onPress={() => setShowAll(!showAll)}>
-                  {t('careerScreen.showAll')}
-                </FocusButton>
-              </div>
-              {groupRolesByLevel(visibleRoles(o.roles, showAll)).map((g) => (
-                <section key={g.level} aria-label={t('careerScreen.levelLabel', { level: g.level })}>
-                  <h3>{t('careerScreen.levelLabel', { level: g.level })}</h3>
-                  <ul className={styles.list}>
-                    {g.roles.map((r) => (
-                      <RoleRow key={r.roleId} role={r} />
-                    ))}
-                  </ul>
-                </section>
-              ))}
             </div>
           </>
         )}

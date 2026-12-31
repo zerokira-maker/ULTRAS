@@ -52,7 +52,8 @@ test('away trip: the screen shows the next trip and it goes through to departure
   await nav(page, 'Trasferte').click();
   await expect(page.getByRole('heading', { name: 'Trasferte', level: 1 })).toBeVisible();
   // A new protagonist (level 0) cannot organize the trip, but reads the plan and the questura prescriptions.
-  await expect(page.getByText(/^Le trasferte le organizza chi ha un ruolo di livello/)).toBeVisible();
+  await expect(page.getByText(/^Il gruppo organizza la trasferta nei giorni precedenti/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Offriti di occupartene' })).toHaveCount(0);
   await expect(page.getByTestId('trip-match')).toBeVisible();
   await expect(page.getByTestId('trip-prescriptions')).toBeVisible();
 

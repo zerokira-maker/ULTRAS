@@ -12,7 +12,6 @@
   },
   "plan": {
     "horizonDays": 10,
-    "minLevel": 2,
     "baseTurnout": 0.45,
     "turnoutFalloffKm": 900,
     "minDistanceFactor": 0.35,

@@ -346,7 +346,8 @@
       },
       "roleGranted": {
         "title": "New role",
-        "body": "From today you are $t(role.{roleId}.name) of {group}."
+        "body": "From today you are $t(role.{roleId}.name) of {group}.",
+        "bodyLeft": "From today you are $t(role.{roleId}.name) of {group}. Two offices are the most you can hold: you have left $t(role.{left}.name), which stays in your record."
       },
       "missedMatch": {
         "title": "Match missed",
@@ -650,7 +651,6 @@
       "invalidAge": "Invalid age.",
       "unknownOccupation": "Invalid occupation.",
       "occupationAge": "Occupation not compatible with the age.",
-      "slotsFull": "You already hold a primary and a secondary role: give one up first.",
       "cannotResign": "You cannot give up this role.",
       "noProposal": "The proposal is no longer valid.",
       "expelled": "That group expelled you.",
@@ -658,7 +658,8 @@
       "alreadyMember": "You are a card holder: you cannot switch group.",
       "unknownGroup": "This group is not in the curva.",
       "sameGroup": "You already frequent this group.",
-      "partnerAge": "You must be at least 18 to start in a relationship."
+      "partnerAge": "You must be at least 18 to start in a relationship.",
+      "below": "It is a step below where you are: nobody applies downwards."
     },
     "events": {
       "decisionNotFound": "Decision not found.",
@@ -702,7 +703,8 @@
         "tooManyChants": "The setlist is already full.",
         "duplicate": "Repeated item.",
         "unknownMember": "Person not found in the group.",
-        "tooManyAssigned": "Too many people assigned to this task."
+        "tooManyAssigned": "Too many people assigned to this task.",
+        "asked": "You have already asked: for this match that is the answer."
       },
       "banner": {
         "empty": "Write the banner text.",
@@ -725,7 +727,10 @@
         "nothingToAnswer": "No rival chant to answer.",
         "noChant": "The setlist is empty: pick a chant from the library.",
         "forbidden": "With your role you do not lead the curva.",
-        "noFlags": "You brought no flags to the stadium."
+        "noFlags": "You brought no flags to the stadium.",
+        "absent": "You are not at the stadium.",
+        "enough": "You have done enough of that for this match.",
+        "noDrums": "There are no drums in the stand today."
       }
     },
     "rivals": {
@@ -890,7 +895,6 @@
     "title": "Away trips",
     "funds": "Group treasury: {treasury} · Personal money: {money}",
     "noGroup": "You do not follow any group: there is no trip to organise.",
-    "noAccess": "Trips are organised by someone with a role of level {level} or higher. You can still read the plan.",
     "noMatch": "No away match scheduled.",
     "matchSelect": "Match",
     "matchTitle": "Away at {opponent}",
@@ -16340,8 +16344,6 @@
   },
   "careerScreen": {
     "title": "Career",
-    "held": "Current role",
-    "applied": "Application pending",
     "chance": "Chances: {chance}",
     "chanceLevel": {
       "low": "low",
@@ -16359,14 +16361,71 @@
     "ticketOpen": "Campaign open: {price}.",
     "ticketClosed": "Season ticket campaign closed.",
     "buyTicket": "Buy season ticket",
-    "standPosition": "Place in the stand",
+    "standPosition": "Place in the curva",
     "hub": "Clubhouse",
     "hubCost": "Dropping by the clubhouse costs {cost}.",
     "visitHub": "Visit the clubhouse",
     "matches": "Upcoming matches",
-    "roles": "Roles",
-    "showAll": "Show all",
-    "levelLabel": "Level {level}"
+    "levelLabel": "Level {level}",
+    "tabs": {
+      "now": "Right now",
+      "roles": "Roles",
+      "label": "Parts of the career"
+    },
+    "where": "You are {role}, level {level}.",
+    "whereTwo": "You are {role} and {second}, level {level}.",
+    "rule": "Read the tree from top to bottom. You can hold two offices at most: if you win a third, you leave the lower one. An office held in the past still opens the next ones. Nobody applies for a lower step.",
+    "rows": {
+      "0": "Outside the group",
+      "1": "In the group",
+      "4": "Board",
+      "5": "Top",
+      "offices1": "Level 1",
+      "offices2": "Level 2",
+      "offices3": "Level 3"
+    },
+    "area": {
+      "voice": "Chants, drums, flags",
+      "colour": "Banners and choreographies",
+      "word": "Group voice and youth",
+      "house": "Clubhouse, cash, gear",
+      "road": "Trips and relations",
+      "guard": "Security and districts"
+    },
+    "state": {
+      "held": "Your role",
+      "past": "Already done",
+      "applied": "Applied",
+      "open": "You can apply",
+      "below": "Left behind",
+      "locked": "You need: {what}",
+      "ladder": "Comes by itself",
+      "lockedMany": "You need {count} things"
+    },
+    "lack": {
+      "requiresRole": "a role first",
+      "respect": "respect",
+      "daysInGroup": "time",
+      "window": "the right months",
+      "money": "money",
+      "cooldown": "to wait",
+      "noVacancy": "a free place",
+      "noGroup": "a group",
+      "expelled": "the group",
+      "barred": "trust"
+    },
+    "link": {
+      "from": "leads here",
+      "to": "opens next"
+    },
+    "needsTitle": "What it takes",
+    "now": "{text} (now {now})",
+    "ok": "done",
+    "missing": "missing",
+    "leaves": "You already hold two offices: if you win this one you give up $t(role.{roleId}.name).",
+    "opensTitle": "What opens next",
+    "opensNothing": "It is the highest point of this branch.",
+    "treeLabel": "Role tree"
   },
   "matchdayBar": {
     "home": "Match day: at home to {opponent}, {kickoff} kick-off.",
@@ -16384,6 +16443,11 @@
     "simulate": "Simulate",
     "pause": "Pause",
     "resume": "Resume",
+    "restart": {
+      "H2": "Start second half",
+      "ET1": "Start extra time",
+      "PENS": "Start the shoot-out"
+    },
     "speed": "Speed",
     "speedOption": {
       "1": "1×",
@@ -16609,7 +16673,8 @@
       "anonymous": "People are talking about you as $t(role.{roleId}.name).",
       "expires": "Expires on {date, day}",
       "accept": "Accept",
-      "decline": "Decline"
+      "decline": "Decline",
+      "leaves": "You already hold two offices: if you accept you give up $t(role.{roleId}.name)."
     },
     "split": {
       "asLeader": "Your faction is ready to leave the group and wants you to lead the new one.",
@@ -17902,6 +17967,84 @@
       "banner": {
         "ok": "A banner appears in the curva, the message can be read from the pitch.",
         "failed": "The stewards have the banner taken down before it can be read."
+      },
+      "refused": {
+        "v1": "You suggest it to the people running the stand: they shake their heads.",
+        "v2": "You try to have your say, but the megaphone waves you to wait.",
+        "v3": "Your idea gets as far as the railing and stops there: not now."
+      },
+      "sing": {
+        "ok": {
+          "v1": "You sing your heart out: the people next to you pick it up.",
+          "v2": "Your throat is raw, but you keep going: your row does not let up.",
+          "v3": "You start the chant on your own, three rows down they join in."
+        }
+      },
+      "lead": {
+        "ok": {
+          "v1": "You take the megaphone and turn to the terraces: the stand gets louder.",
+          "v2": "From the railing you call for hands: they answer right up to the top."
+        }
+      },
+      "wave": {
+        "ok": {
+          "v1": "You wave until your arms give in: the cloth can be seen from across the ground.",
+          "v2": "Your flag goes up and sweeps wide over the heads."
+        }
+      },
+      "drum": {
+        "ok": {
+          "v1": "You beat time on the drum: the chants stop rushing and pull together.",
+          "v2": "Your drum starts again and the stand follows it."
+        }
+      },
+      "hold": {
+        "ok": {
+          "v1": "You pull the banner tight: the creases go, it can be read from the pitch.",
+          "v2": "You set the cloth straight and stay there to watch over it."
+        }
+      },
+      "handOut": {
+        "ok": {
+          "v1": "You pass flags and poles from hand to hand: those standing still get moving.",
+          "v2": "You send the gear along the rows: the stand gets its breath and colour back."
+        }
+      },
+      "film": {
+        "ok": {
+          "v1": "You film the stand from below: it is the video everyone will share tomorrow.",
+          "v2": "You record the terraces as they sing. You keep the faces out of the frame."
+        }
+      },
+      "post": {
+        "ok": {
+          "v1": "You cover the match on the group's page: those at home follow it from there.",
+          "v2": "Two lines and a photo on the page: the shares start at once."
+        }
+      },
+      "round": {
+        "ok": {
+          "v1": "You walk the terraces, shake hands, listen: someone asks you about the group.",
+          "v2": "You go along the rows to greet those who come on their own."
+        }
+      },
+      "collect": {
+        "ok": {
+          "v1": "You take the tin along the rows: coins, a few notes, a couple of jokes.",
+          "v2": "The tin goes round the stand and comes back heavier."
+        }
+      },
+      "calm": {
+        "ok": {
+          "v1": "You step in and lower your hands: those heating up go back to watching the pitch.",
+          "v2": "A couple of words to those shouting at the glass: that will do for now."
+        }
+      },
+      "stewards": {
+        "ok": {
+          "v1": "You talk to the head steward: this time they look the other way.",
+          "v2": "You go down to talk to the stewards and it blows over."
+        }
       }
     },
     "curvaIncident": {
@@ -20266,7 +20409,6 @@
     "previewTitle": "Forecast",
     "preview": "Expected support index: {base} without a plan, {planned} with the current plan.",
     "standing": "Relation with the club: {relation} · Heat on the group: {heat}",
-    "noAccess": "With your current role you cannot change this part.",
     "openPlan": "Plan",
     "openPlanFor": "Match plan against {opponent}",
     "hint": {
@@ -20365,7 +20507,26 @@
       "bannerSend": "Display",
       "risk": "{risk} risk",
       "closed": "Sector closed: today the curva is not in the stadium.",
-      "banned": "Trip banned: today the curva is not in the stadium."
+      "banned": "Trip banned: today the curva is not in the stadium.",
+      "propose": "Suggest: {action}",
+      "times": "{count} left",
+      "fromHome": "You are not at the stadium: from home only the orders of those in charge get through.",
+      "idle": "From where you are, there is nothing you can do in the curva today.",
+      "deed": {
+        "sing": "Sing your heart out",
+        "lead": "Take the megaphone",
+        "wave": "Wave your flag",
+        "drum": "Beat the drum",
+        "hold": "Hold the banner tight",
+        "handOut": "Hand out flags and gear",
+        "film": "Film the curva",
+        "post": "Cover the match live",
+        "round": "Walk the terraces",
+        "collect": "Take the tin round",
+        "calm": "Calm people down",
+        "stewards": "Talk to the stewards"
+      },
+      "inPerson": "In person"
     },
     "noGuests": "The away sector will be empty: the {opponent} fans are banned from travelling."
   },
@@ -23159,6 +23320,148 @@
         "v49": "Another white cat came in, without the grey spot. {pet} stared at him until he left.",
         "v50": "{pet} pushed a glass off the table while looking straight at the person telling him not to."
       }
+    }
+  },
+  "powers": {
+    "nobody": "whoever leads the group",
+    "who": "{name} ({role})",
+    "none": "It is up to {who}. Your role has no say in this.",
+    "ask": "It is up to {who}. You can offer to see to it yourself for this match: there is only one answer.",
+    "askButton": "Offer to see to it",
+    "granted": "It is up to you for this match: {who} said yes.",
+    "refused": "It is not up to you for this match: {who} said no."
+  },
+  "guide": {
+    "inPerson": "In person",
+    "directs": "Directs",
+    "asks": "Can only suggest",
+    "needsTitle": "To get there:",
+    "skills": "They look at:",
+    "opens": "Leads to:",
+    "usedBy": "During the match:",
+    "askedBy": "Counts towards becoming:",
+    "wholeMatch": "the whole match and the away trip",
+    "wholeGroup": "everything else in the group",
+    "restOfMatch": "any other part of the match",
+    "needs": {
+      "anyRole": "one of these roles, now or in the past: {roles}",
+      "oneRole": "to be, or to have been, {roles}",
+      "respect": "respect {respect}",
+      "days": "{days} days in the group",
+      "fee": "a {fee} fee",
+      "months": "applications only in {months}",
+      "vacancy": "a free place"
+    },
+    "ladder": {
+      "occasional-fan": "It is where everyone starts.",
+      "season-ticket-holder": "Buy the season ticket, when they are on sale.",
+      "curva-fan": "Go to the curva {matches} times in the same season.",
+      "sympathizer": "Besides the curva, drop by the clubhouse {visits} times and get on well with someone in the group."
+    },
+    "level": {
+      "0": "You decide only for yourself: where to stand, when to go, who to be close to.",
+      "1": "You get tasks from those in charge and can have a say in what to take into the stadium.",
+      "2": "You can put people forward for a role.",
+      "3": "You can warn a member and suggest any part of the match.",
+      "4": "You vote on the board, decide whether to face a clash, can suspend or demote a member and call a vote of no confidence in the leader.",
+      "5": "You decide: appointments, expulsions, the line of the group."
+    },
+    "part": {
+      "choreography": "the choreography",
+      "setlist": "the chant setlist",
+      "banners": "the banners",
+      "flagWavers": "who waves the flags",
+      "drummers": "who plays the drums",
+      "stewards": "the security team",
+      "protest": "the protest",
+      "arrival": "the arrival at the stadium",
+      "carried": "what to take in",
+      "trip": "the away trip"
+    },
+    "command": {
+      "chant": "the chants",
+      "choreography": "the start of the choreography",
+      "flags": "the flag waving",
+      "clap": "the clapping",
+      "silence": "the silent protest",
+      "protest": "the protest chants",
+      "answer": "the answer to the away chants",
+      "pyro": "the pyrotechnics",
+      "banner": "the improvised banner"
+    },
+    "area": {
+      "page": "the group's page",
+      "statements": "the statements",
+      "club": "relations with the club",
+      "trials": "the trials",
+      "legalFund": "the legal fund",
+      "accounts": "the check on the accounts",
+      "collection": "the collection",
+      "party": "the parties at the clubhouse",
+      "merch": "the merchandise",
+      "equipment": "the equipment",
+      "hq": "the move to another clubhouse",
+      "ties": "the twinnings"
+    },
+    "attribute": {
+      "voice": "How far the voice carries. With Stamina it makes the volume of the curva, with Chant knowledge it decides how a chant comes out, with Leadership how good the chant leader is. It grows by standing with the group; past forty it may drop.",
+      "stamina": "How long one can keep singing over ninety minutes. In the volume of the curva it counts as much as Voice. It grows by standing with the group; past forty it may drop.",
+      "rhythm": "Keeping time on the drum. The higher it is in the drummers, the better the chants hold together.",
+      "flagWaving": "A good hand with the flag. The higher it is in the flag wavers, the more the curva is seen.",
+      "craft": "Good hands with paint, cloth and tools. It counts in painting and setting-up tasks and in a few events.",
+      "creativity": "Ideas and a good eye. It counts in tasks about banners, photos and choreographies. In whoever runs the merchandise, with Money management, it makes more sales.",
+      "chantKnowledge": "How many chants one knows, and how well. With Voice it decides how a hard chant comes out. It grows by standing with the group and dropping by the clubhouse.",
+      "passion": "How much one cares about the team. In other members it decides how often they come to the stadium. Yours grows by standing in the heart of the curva.",
+      "loyalty": "How much one feels part of the group. Those who join with more loyalty start out more attached, and are less likely to leave.",
+      "courage": "How well one stands up to danger. After Physique it weighs most in the strength of the group in a clash, and it says who steps forward.",
+      "discipline": "How well one keeps to the rules of the group. It counts in quite a few tasks and events.",
+      "determination": "How hard one keeps at it when things go wrong. It counts in some tasks and events.",
+      "composure": "How clear-headed one stays under pressure. It is among those that count in most events; it also helps to find out who talks to the police. It grows with the years.",
+      "aggression": "How much one looks for a fight. Those with a lot of it step forward first and quarrel more with the others; an aggressive leader takes on clashes another would avoid.",
+      "temperament": "How quickly one flares up. It shows in the words: harsher posts from whoever runs the page, harsher statements from the leader.",
+      "leadership": "How much the others follow you. It counts in the chant leader, in the leader (their group grows more in the curva), in finding out who talks to the police, and in many events. It grows with the years.",
+      "charisma": "How much one draws and convinces people. It counts in the collection, in mediating between the groups of the curva, in the weight of the leader, and in many events.",
+      "ambition": "How high one wants to get. It says what kind of person someone is: today it weighs next to nothing in the game.",
+      "physique": "Strength and build. It weighs most in the strength of the group in a clash, and it is needed for some odd jobs. Past thirty it may drop.",
+      "pace": "How fast one runs. It counts in few tasks and events. Past thirty it may drop.",
+      "fitness": "How well the body copes with long days. It counts in few tasks and events. Past thirty it may drop.",
+      "organization": "How well one can line up people, money and times. It is among the most needed in tasks. It counts in the strength of the group in a clash, in the books of the treasurer, in parties and when you suggest a new clubhouse.",
+      "negotiation": "How much one gets by talking. It counts in requests to the club, in twinnings, in mediating in the curva, when you suggest a new clubhouse, and when a clash can be avoided by talking.",
+      "communication": "How well one puts things. It counts in how posts and statements turn out, in requests to the club, and in a great many events.",
+      "sociability": "How easily one gets close to people. It counts in the collection and in parties, in tasks with new people and in many events. It grows by dropping by the clubhouse.",
+      "contacts": "Who one knows outside the group. It counts in twinnings, with Negotiation, and in some tasks.",
+      "moneyManagement": "How well one makes the books balance. It counts in selling the merchandise, in checking the accounts and in tasks with money in hand.",
+      "technology": "How well one gets around phones, videos and pages. It counts in how posts turn out and in a few tasks.",
+      "discretion": "How well one can go unnoticed and keep a secret. It counts in tasks and events where it is better not to be seen.",
+      "honesty": "How far one can be trusted with money. A treasurer who is not very honest may take from the cash.",
+      "reliability": "How far one does what they said, when they said it. It counts in quite a few tasks.",
+      "informantRisk": "How easily one would talk to the police when cornered: a trial, a banning order, very low morale. Those with little of it do not talk.",
+      "consistency": "Whether one always performs the same or has good and bad days. It says what kind of person someone is: today it carries no weight in the game.",
+      "pressureResistance": "How well one holds when pushed to talk or to give up. It counts in few events."
+    },
+    "stat": {
+      "groupRespect": "How much the group weighs in the curva. The group with the most respect leads it. The more there is, the more you grow and the more you sell. It goes up and down with matches, choreographies and clashes.",
+      "reputation": "How the fans in the rest of Italy see you. It rises above all with away trips. It counts in twinnings, in the followers of the page and in how strong the others think you are.",
+      "publicImage": "What the city and the papers think of you. If it is low, the police get suspicious sooner, the papers are harsher and the club trusts you less.",
+      "cohesion": "How united the group is. It comes from relations, results, morale, factions and the distance between ideas. If it is high you hold together better in a clash, raise more and grow; if it is low the group may split.",
+      "groupHeat": "How closely the police watch the group. The higher it is, the more checks at the gates, searches and banned away trips. If nothing happens it goes down by itself, slowly.",
+      "tension": "How far apart the factions of the group are. It lowers cohesion, and if it is high it may lead to a split.",
+      "treasury": "The money of the group, not yours. It pays for rent, equipment, choreographies and transport to away matches.",
+      "legalFund": "The money put aside for lawyers. When it is not enough, the cash of the group pays for the members, as far as it can; for you, your own pocket does.",
+      "clubRelation": "How much the club listens to you. It counts when you ask for something, and in what they let you take into the stadium.",
+      "respect": "How respected one is in the curva. It opens roles, weighs in applications and when you suggest something. When it is very high it drops by itself, unless it is kept alive.",
+      "morale": "How one feels in the group. It moves cohesion and the strength in a clash up or down; a member with very low morale may leave.",
+      "condition": "How fit one is. If it is low, it is easier to get hurt in a clash. It comes back by itself, a little a day.",
+      "availability": "How much time work and family leave free. In other members it decides how often they come to the stadium.",
+      "attachment": "How tied to the group one feels. If it drops too far, they leave.",
+      "relation": "How the two of you get on, from -100 to 100. It counts when you apply, in votes and when you suggest something to them. It grows by spending time together.",
+      "heat": "How closely the police watch you. If it rises they may call you in or search your home. If nothing happens it goes down by itself, slowly.",
+      "orientation": "Which side one is on and, next to it, how much it matters. If you are far from the others it is harder to get on and to have their votes.",
+      "standing": "How highly they think of you at work. It drops with absences: if it falls too far, you lose the job.",
+      "partner": "How well things are going between you. If they go well your morale is kept up, if they go badly it is taken from you, and it may end.",
+      "familyPressure": "How hard your family pushes you to stop. It takes availability away from you.",
+      "energy": "How much breath the curva has left. It goes down with the minutes and with almost every order; silence brings it back. When it is low the support drops too. With heat, rain or cold you start with less.",
+      "barometer": "How loud each of the two curvas is right now. It helps its team, but only a little: it does not decide a match by itself."
     }
   }
 }

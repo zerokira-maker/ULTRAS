@@ -21,8 +21,8 @@ import { affiliatedGroup } from '@/sim/events/context';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import { supervisorFor } from '@/sim/group/queries';
-import { applicationBlockers, candidacyScore, grantProtagonistRole } from './promotion';
-import { memberLevel, roleDef } from './roles';
+import { applicationBlockers, candidacyScore, grantProtagonistRole, grantWithNotice } from './promotion';
+import { memberLevel, officeLeftFor, roleDef } from './roles';
 import { voteBodyFor } from './votes';
 
 /** Drops expired proposals (no penalty). */
@@ -90,7 +90,9 @@ export function answerRoleProposal(ctx: SimContext, proposalId: string, accept: 
   if (blockers.length > 0) return { ok: false, errorKey: `error.career.${blockers[0]}` };
   if (voteBodyFor(data, pr.roleId) === 'supervisor') {
     movePurse(world, data, 'fees', -roleDef(data, pr.roleId).fee);
-    grantProtagonistRole(ctx, pr.roleId, 'candidacy');
+    // He has just said yes: only an office left behind is news.
+    if (officeLeftFor(data, p, pr.roleId)) grantWithNotice(ctx, pr.roleId, world.groups[pr.groupId]?.name ?? '');
+    else grantProtagonistRole(ctx, pr.roleId, 'candidacy');
   } else {
     p.career.applications.push({ roleId: pr.roleId, appliedOn: world.date });
   }

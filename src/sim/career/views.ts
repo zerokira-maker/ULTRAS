@@ -10,7 +10,7 @@
  *   getMemberView(world, data, memberId)   one member (visible attributes, relation with protagonist)
  * Hidden attributes are never exposed (sez. 10: revealed over time, M3).
  */
-import type { GameDate } from '@/core/date';
+import { diffDays, type GameDate } from '@/core/date';
 import type { TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { AttributeKey, Gender, Ideology, MatchSlot, RiskHint } from '@/data/schemas/people';
@@ -29,9 +29,9 @@ import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
 import { absenceRisk, matchSlot } from './job';
 import { seasonTicketPrice, seasonTicketTarget } from './level0';
-import { applicationBlockers, candidacyScore, type ApplicationBlocker } from './promotion';
+import { applicationBlockers, candidacyScore, pastOffices, type ApplicationBlocker } from './promotion';
 import { approachTextKey, taskDef } from './tasks';
-import { memberLevel } from './roles';
+import { memberLevel, officeLeftFor } from './roles';
 import type { RoleApplication, RoleSpell, TaskRecord } from './types';
 
 type Chance = 'low' | 'medium' | 'high';
@@ -121,7 +121,13 @@ export interface RoleOptionView {
   level: number;
   order: number;
   held: boolean;
+  /** Held by name, not only implied by a higher one. */
+  current: boolean;
+  /** Held once, not now: it still opens the roles that ask for it. */
+  past: boolean;
   applied: boolean;
+  /** The office he would have to leave for it (two at most). */
+  leaves: string | null;
   /** Empty = the protagonist can apply now. Labels: error.career.<code>. */
   blockers: ApplicationBlocker[];
   /** Qualitative chance vs the role threshold (null for level 0 / held roles). */
@@ -130,6 +136,9 @@ export interface RoleOptionView {
 
 export interface CareerOptionsView {
   roles: RoleOptionView[];
+  /** Where he stands against what the roles ask for. */
+  respect: number;
+  daysInGroup: number;
   seasonTicket: { open: boolean; owned: boolean; price: number; season: number };
   hub: { available: boolean; visitedToday: boolean; cost: number };
   standPositions: string[];
@@ -140,6 +149,7 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
   const p = getProtagonist(world);
   const group = affiliatedGroup(world);
   const cfg = data.balance.career;
+  const past = pastOffices(world, data);
   const roles = data.content.roles.roles
     .slice()
     .sort((a, b) => a.order - b.order)
@@ -159,6 +169,9 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
         level: def.level,
         order: def.order,
         held,
+        current: p.roles.includes(def.id),
+        past: past.has(def.id) && !p.roles.includes(def.id),
+        leaves: held || def.auto ? null : officeLeftFor(data, p, def.id),
         applied: p.career.applications.some((a) => a.roleId === def.id),
         blockers,
         chance,
@@ -167,6 +180,8 @@ export function getCareerOptions(world: World, data: GameData): CareerOptionsVie
   const target = seasonTicketTarget(world, data);
   return {
     roles,
+    respect: Math.round(p.status.respect),
+    daysInGroup: p.joinedOn ? diffDays(p.joinedOn, world.date) : 0,
     seasonTicket: {
       open: cfg.seasonTicket.months.includes(Number(world.date.slice(5, 7))),
       owned: p.career.seasonTicketSeason === target,

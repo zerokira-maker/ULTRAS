@@ -42,7 +42,10 @@ import { weatherFlags } from '@/sim/weather/effects';
 import { baseSupportTerms } from './index';
 import { topicEffects, confiscationChance } from './banners';
 import { learnChant } from './chants';
+import { settleDeeds } from './deeds';
 import { equipmentAt } from './brought';
+import { OTHERS_ORDERS } from './panel';
+import { panelRight } from '@/sim/career/powers';
 import { checkCarried, panelItems } from './carried';
 import { removeItems } from '@/sim/group/inventory';
 import { choreographyDef, choreographyOdds, resolveOutcome } from './choreography';
@@ -150,6 +153,7 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     items: panelItems(data, group, plan.prematch.carried ?? []),
     pyroFactor: rulesFor(world, data, match).pyro,
     ...(guestsOut(world, data, match) && { alone: true }),
+    ...(group && { byOthers: OTHERS_ORDERS.filter((a) => panelRight(world, data, a) !== 'direct') }),
   };
 }
 
@@ -302,6 +306,9 @@ export function settleMatchday(ctx: SimContext, matchId: string): void {
   if (live) {
     heat += live.heat;
     risks.push(...live.sanctionRisks);
+    const own = settleDeeds(world, data, group, live);
+    dImage += own.image;
+    moraleDelta += own.morale;
   }
 
   // Carried material: confiscated at the gate (already out of the stock), used in the stand.

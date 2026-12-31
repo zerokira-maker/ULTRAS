@@ -1,5 +1,4 @@
 {
-  "access": { "choreography": 3, "setlist": 2, "banners": 2, "assignments": 2, "protest": 3, "panel": 2, "carried": 1 },
   "plan": {
     "horizonDays": 21,
     "maxSetlist": 8,
@@ -7,7 +6,8 @@
     "maxMessageBanners": 2,
     "bannerMaxLength": 60,
     "assignmentLimits": { "flagWavers": 8, "drummers": 4, "stewards": 8 },
-    "assignmentNeeded": { "flagWavers": 4, "stewards": 4 }
+    "assignmentNeeded": { "flagWavers": 4, "stewards": 4 },
+    "byOthers": { "days": 2, "setlist": 4, "variety": 0.3 }
   },
   "choreography": {
     "baseSuccess": 0.75,
@@ -94,6 +94,7 @@
     "tensionScale": 60,
     "losingFactor": 1.5,
     "lowEnergyFactor": 2,
+    "byOthers": { "choreographyMinute": 5, "answerAfter": 2 },
     "rivalChantMinutes": 3,
     "rivalChantPenalty": 1.5,
     "answerBonus": 2,

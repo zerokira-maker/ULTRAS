@@ -12,6 +12,8 @@ import { anyAttributeKeySchema, ideologySchema } from './people';
 
 /* -------------------------------------------------------------------- roles */
 
+export const ROLE_AREAS = ['voice', 'colour', 'word', 'house', 'road', 'guard'] as const;
+
 /**
  * Example:
  * { "id": "flag-waver", "order": 7, "level": 1, "keyAttributes": ["flagWaving", "stamina"],
@@ -24,6 +26,8 @@ export const roleDefSchema = z.object({
   order: z.number().int().min(1),
   /** 0 outside the group, 1 base ... 5 top (sez. 9). */
   level: z.number().int().min(0).max(5),
+  /** Branch of the career tree (offices of levels 1-3); the board and the top are for all of them. */
+  area: z.enum(ROLE_AREAS).nullable().default(null),
   /**
    * Status role (level 0 ladder, card-holder, active-member): replaced by any
    * specialization and never kept as a secondary role.

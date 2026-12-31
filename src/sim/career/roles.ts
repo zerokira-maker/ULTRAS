@@ -2,9 +2,9 @@
  * Role rules (sez. 9): definitions from src/data/content/roles.json, levels,
  * capacity, implied roles and role assignment (keeps Group.roles in sync).
  *
- * Slots: a member holds [primary, secondary?]. A specialization (non-base role)
- * becomes primary, the previous specialization becomes secondary, base roles are
- * dropped. Base roles (level 0 ladder, card-holder, active-member) are kept only
+ * Slots: a member holds [primary, secondary?], the higher of the two first (the new
+ * one on equal terms). A third specialization (non-base role) takes the place of the
+ * lower one (an office of the curva goes before one of the group); base roles are dropped. Base roles (level 0 ladder, card-holder, active-member) are kept only
  * while no specialization or higher role is held: they are then IMPLIED
  * (holdsOrImplies), so requirements like "card-holder" stay satisfied.
  */
@@ -86,8 +86,23 @@ function nextRoles(data: GameData, current: string[], roleId: string): string[] 
     });
     return outranked ? current : [roleId];
   }
-  const specializations = others.filter((r) => !roleDef(data, r).base);
-  return [roleId, ...specializations].slice(0, 2);
+  const own = (r: string): number => (roleDef(data, r).scope === 'group' ? 0 : 1);
+  const specializations = highestFirst(
+    data,
+    others.filter((r) => !roleDef(data, r).base).sort((a, b) => own(a) - own(b)),
+  );
+  return highestFirst(data, [roleId, ...specializations.slice(0, 1)]);
+}
+
+/** Stable: on equal terms the order given is kept. */
+export function highestFirst(data: GameData, roles: string[]): string[] {
+  return [...roles].sort((a, b) => roleDef(data, b).level - roleDef(data, a).level);
+}
+
+/** The office a member with two of them would leave for `roleId` (null = there is room). */
+export function officeLeftFor(data: GameData, m: Pick<Member, 'roles'>, roleId: string): string | null {
+  const after = nextRoles(data, m.roles, roleId);
+  return m.roles.find((r) => !roleDef(data, r).base && !after.includes(r)) ?? null;
 }
 
 /**

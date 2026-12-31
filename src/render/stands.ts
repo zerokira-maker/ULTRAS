@@ -153,9 +153,12 @@ export class Stands {
         this.set(ours, 'chant', r.chant, cfg.bpm.against);
         break;
       case 'clap':
+      case 'lead':
+      case 'drum':
         this.set(ours, 'clap', r.clap, cfg.clapBpm);
         break;
       case 'flags':
+      case 'wave':
         this.set(ours, 'flags', r.flags);
         break;
       case 'silence':

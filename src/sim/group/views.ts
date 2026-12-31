@@ -16,7 +16,7 @@ import type { GameData } from '@/data/loader';
 import { HIDDEN_KEYS, type HiddenKey, type Ideology, type RelationLabel } from '@/data/schemas/people';
 import { isEligible, hasVacancyFor } from '@/sim/career/appointments';
 import { getMemberView, personRef, type MemberView, type PersonRef } from '@/sim/career/views';
-import { memberLevel, roleCapacity, roleDef, roleHolders } from '@/sim/career/roles';
+import { memberLevel, officeLeftFor, roleCapacity, roleDef, roleHolders } from '@/sim/career/roles';
 import { affiliatedGroup } from '@/sim/events/context';
 import { financeBreakdown, groupSize, type FinanceBreakdown } from '@/sim/economy/groupFinance';
 import { curvaGroups, getFanbase } from '@/sim/curva/queries';
@@ -92,6 +92,8 @@ export interface RoleProposalView {
   roleId: string;
   proposedBy: PersonRef | null;
   expiresOn: GameDate;
+  /** The office he would have to leave for it. */
+  leaves: string | null;
 }
 
 export interface SplitOfferView {
@@ -201,6 +203,7 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
             roleId: x.roleId,
             proposedBy: personRef(world, x.proposedBy),
             expiresOn: x.expiresOn,
+            leaves: officeLeftFor(data, p, x.roleId),
           }))
       : [],
     splitOffer: offer

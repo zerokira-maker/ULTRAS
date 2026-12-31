@@ -8,16 +8,21 @@
  *        chantId library chant for 'chant' (default: next of the setlist)
  *        text, topic   'banner' only (filtered like a plan banner)
  *        itemId  'pyro' only: carried stack to light (default: first with units left)
- *   Errors: error.matchday.panel.{unavailable|notPlaying|cooldown|noEnergy|noChoreography|
+ *        Who directs it does it; who can only propose it may be told no (sim/career/powers.ts).
+ *   { type: 'matchDeed', deed }   what he does himself in the stand (deeds.ts)
+ *   Errors: error.matchday.panel.{absent|enough|unavailable|notPlaying|cooldown|noEnergy|noChoreography|
  *           alreadyLaunched|nothingToAnswer|noChant|forbidden|noPyro}, error.matchday.banner.*, error.football.live.noLiveMatch
  */
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
 import { BANNER_TOPICS, PANEL_ACTIONS } from '@/data/schemas/matchdayBalance';
+import { DEEDS } from '@/data/schemas/powersBalance';
+import { askChance, panelRight } from '@/sim/career/powers';
 import { emit } from '@/sim/football/liveEngine';
+import { atStadium, performDeed } from './deeds';
 import { performPanelAction } from './panel';
-import { protagonistLevel, MATCHDAY_COMMAND_HANDLERS, MATCHDAY_COMMAND_SCHEMAS } from './plan';
+import { MATCHDAY_COMMAND_HANDLERS, MATCHDAY_COMMAND_SCHEMAS } from './plan';
 import { CARRIED_COMMAND_HANDLERS, setCarriedSchema } from './carried';
 
 export const curvaActionSchema = z.object({
@@ -30,22 +35,34 @@ export const curvaActionSchema = z.object({
   itemId: z.string().min(1).optional(),
 });
 
-export const SUPPORT_COMMAND_SCHEMAS = [...MATCHDAY_COMMAND_SCHEMAS, curvaActionSchema, setCarriedSchema] as const;
+export const matchDeedSchema = z.object({ type: z.literal('matchDeed'), deed: z.enum(DEEDS) });
+
+export const SUPPORT_COMMAND_SCHEMAS = [...MATCHDAY_COMMAND_SCHEMAS, curvaActionSchema, matchDeedSchema, setCarriedSchema] as const;
+
+const NO_MATCH: CommandResult = { ok: false, errorKey: 'error.football.live.noLiveMatch' };
 
 export const SUPPORT_COMMAND_HANDLERS = {
   ...MATCHDAY_COMMAND_HANDLERS,
   ...CARRIED_COMMAND_HANDLERS,
   curvaAction(ctx: SimContext, cmd: z.infer<typeof curvaActionSchema>): CommandResult {
-    const s = ctx.world.liveMatch;
-    if (!s) return { ok: false, errorKey: 'error.football.live.noLiveMatch' };
-    if (protagonistLevel(ctx) < ctx.data.balance.matchday.access.panel)
-      return { ok: false, errorKey: 'error.matchday.panel.forbidden' };
+    const { world, data } = ctx;
+    const s = world.liveMatch;
+    if (!s) return NO_MATCH;
+    const right = panelRight(world, data, cmd.action);
+    if (right === 'none') return { ok: false, errorKey: 'error.matchday.panel.forbidden' };
+    // An order gets there by phone; a proposal is made to somebody's face.
+    if (right === 'ask' && !atStadium(world, data)) return { ok: false, errorKey: 'error.matchday.panel.absent' };
     return performPanelAction(
-      ctx.world,
-      ctx.data,
+      world,
+      data,
       s,
       { action: cmd.action, chantId: cmd.chantId, text: cmd.text, topic: cmd.topic, itemId: cmd.itemId },
       (e) => emit(s, e),
+      right === 'ask' ? askChance(world, data, data.balance.powers.panel[cmd.action]) : undefined,
     );
+  },
+  matchDeed(ctx: SimContext, cmd: z.infer<typeof matchDeedSchema>): CommandResult {
+    const s = ctx.world.liveMatch;
+    return s ? performDeed(ctx.world, ctx.data, s, cmd.deed, (e) => emit(s, e)) : NO_MATCH;
   },
 };

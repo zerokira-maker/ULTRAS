@@ -36,7 +36,7 @@ function tell(ctx: SimContext, match: Match, leader: Member, { def, cost }: Chor
   pushMessage(ctx, {
     kind: 'info',
     titleKey: resolveText(ctx, `${MSG}.title`),
-    bodyKey: resolveText(ctx, `${MSG}.${canEditPart(ctx, 'choreography') ? 'bodyOpen' : 'body'}`),
+    bodyKey: resolveText(ctx, `${MSG}.${canEditPart(ctx, 'choreography', match.id) ? 'bodyOpen' : 'body'}`),
     params: {
       leader: name,
       opponent: clubDef(ctx.data, match.away).name,
@@ -61,8 +61,9 @@ export function leaderChoreography(ctx: SimContext): void {
     if (left > data.balance.matchday.plan.horizonDays) break;
     if (sectorClosed(world, match) || !wantsChoreography(world, data, match.id, group)) continue;
     const plan = world.matchdayPlans[match.id];
-    // Once a match: never over what the protagonist sets or takes away.
-    if (plan && (plan.choreographyId || plan.choreographyBy || plan.protest || plan.prematch)) continue;
+    // Once a match: never over what the protagonist sets, takes away or has been left to see to.
+    if (plan && (plan.choreographyId || plan.choreographyBy || plan.asked?.choreography || plan.protest || plan.prematch))
+      continue;
     if (monthTaken(world, match)) continue;
     const pick = pickChoreography(
       world,

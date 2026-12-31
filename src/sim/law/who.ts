@@ -24,11 +24,11 @@ const JUDGES = [ROLE.legalHead, ROLE.viceLeader];
 
 /** The group the protagonist judges for (lawyers of the members, checks, suspects), or why he does not. */
 export const judgedGroup = (world: World, data: GameData): Group | LawError =>
-  groupRunBy(world, data, JUDGES);
+  groupRunBy(world, data, 'trials');
 
 /** The group whose legal fund he can fill from the treasury, or why he cannot. */
 export const fundedGroup = (world: World, data: GameData): Group | LawError =>
-  groupRunBy(world, data, [...JUDGES, ROLE.treasurer]);
+  groupRunBy(world, data, 'legalFund');
 
 export function protagonistJudges(world: World, data: GameData, group: Group): boolean {
   const judged = judgedGroup(world, data);

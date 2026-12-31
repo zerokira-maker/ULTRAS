@@ -16,7 +16,7 @@ import { ROLE } from '@/data/schemas/content';
 import { votersFor } from '@/sim/career/votes';
 import { curvaGroups } from '@/sim/curva/queries';
 import { hasClub } from '@/sim/football/defs';
-import { activeGroup, findRoleHolder, groupLeaderId, protagonistLeads } from '@/sim/group/queries';
+import { activeGroup, findRoleHolder, groupLeaderId, groupRunBy, protagonistLeads } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { axisPosition, ideologyDistance, MAX_DISTANCE } from '@/sim/ideology/math';
 import { getProtagonist } from '@/sim/members/people';
@@ -70,11 +70,8 @@ export function tieProposer(group: Group): string | null {
 
 /** Can the protagonist propose: his group and whether he decides alone, or the reason why not. */
 export function tieAuthority(world: World, data: GameData): { group: Group; alone: boolean } | TieError {
-  const p = getProtagonist(world);
-  const group = activeGroup(world, p.groupId);
-  if (!group) return 'notMember';
-  if (protagonistLeads(world, data, group.id)) return { group, alone: true };
-  return p.roles.includes(ROLE.externalRelationsHead) ? { group, alone: false } : 'role';
+  const group = groupRunBy(world, data, 'ties');
+  return typeof group === 'string' ? group : { group, alone: protagonistLeads(world, data, group.id) };
 }
 
 /* ----------------------------------------------------------------- when */

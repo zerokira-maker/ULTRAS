@@ -20,6 +20,7 @@ import type { GameDate } from '@/core/date';
 import type { Position } from '@/data/schemas/footballBalance';
 import type { ClosureChoice } from '@/sim/club/types';
 import type { CurvaLive } from '@/sim/support/barometer';
+import type { Deed } from '@/data/schemas/powersBalance';
 import type { PanelAction, PanelIncident, PanelState } from '@/sim/support/types';
 import type { ShootoutTally } from './matchEngine';
 import type { CompetitionKind } from './state';
@@ -82,9 +83,10 @@ export type LiveEvent = EventBase &
     /**
      * M4b curva panel (followed side only): an action of the protagonist's curva. outcome 'failed' =
      * stopped or fizzled (choreography that failed, pyro stopped by the stewards, banner removed).
-     * chantId only for 'chant' (the chronicle names it).
+     * chantId only for 'chant' (the chronicle names it). 'refused' = he proposed it, and they said no. Also
+     * what he does himself (Deed): always 'ok'.
      */
-    | { kind: 'curvaAction'; side: Side; action: PanelAction; chantId: string | null; outcome: 'ok' | 'failed' }
+    | { kind: 'curvaAction'; side: Side; action: PanelAction | Deed; chantId: string | null; outcome: 'ok' | 'failed' | 'refused' }
     /** M4b: something happens in the stand (tension with the away sector, objects, stewards, malaise, rival chant). */
     | { kind: 'curvaIncident'; side: Side; incident: PanelIncident }
     | { kind: 'shootoutKick'; side: Side; footballerId: ID | null; scored: boolean; pens: [number, number] }

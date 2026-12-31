@@ -9,7 +9,7 @@
  * Roller salts end with '-' and get an id appended (law/chance.ts lotRoller).
  */
 export const LOT_SALTS = {
-  support: { carried: 'carried' },
+  support: { carried: 'carried', asked: 'support.asked', othersSetlist: 'support.othersSetlist' },
   trips: { draw: 'trip', prescription: 'prescription', searchRoller: 'trip-' },
   law: {
     search: 'search',

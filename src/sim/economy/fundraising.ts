@@ -98,7 +98,7 @@ export function fundraisingBlock(world: World, data: GameData, group: Group, wha
 
 /** The protagonist's group and whether he decides alone or for his leader; else why it is not up to him. */
 export function fundraisingRunner(world: World, data: GameData, what: Fundraiser): { group: Group; alone: boolean } | FundraisingError {
-  const group = groupRunBy(world, data, [RUN_BY[what]]);
+  const group = groupRunBy(world, data, what);
   if (group === 'role') return what === 'collection' ? 'roleCollection' : 'roleParty';
   return typeof group === 'string' ? group : { group, alone: protagonistLeads(world, data, group.id) };
 }

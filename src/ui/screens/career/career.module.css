@@ -83,21 +83,7 @@
   color: var(--text-dim);
 }
 
-.roleRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
 
-.roleInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
 
 .pickerWide {
   width: min(48rem, 94vw);

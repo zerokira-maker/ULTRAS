@@ -173,8 +173,7 @@ describe('inventory and carried material', () => {
   /** Opens every plan part and the panel; flare gate risk set by the caller. */
   const matchData = (gateRisk: number) =>
     dataWith((d) => {
-      for (const k of Object.keys(d.balance.matchday.access) as (keyof typeof d.balance.matchday.access)[])
-        d.balance.matchday.access[k] = 0;
+      d.balance.powers.boardLevel = 0;
       d.balance.items.types.flare!.gateRisk = gateRisk;
       d.balance.items.gate.max = 1;
       d.balance.matchday.panel.pyroStewardChance = 0;

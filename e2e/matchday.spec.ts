@@ -41,13 +41,12 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
     await expect(button).toBeEnabled();
   }
   await expect(page.getByTestId('plan-it')).toContainText('Indice di tifo atteso');
-  // A new protagonist (level 0) can read the plan but not edit chants, banners or choreographies.
-  await expect(page.getByText('Con il tuo ruolo attuale non puoi modificare questa parte.').first()).toBeVisible();
+  // A new protagonist (level 0) can read the plan but not edit it: every part says who sees to it.
+  for (const part of ['setlist', 'banners', 'choreography', 'arrival'])
+    await expect(page.getByTestId(`access-${part}`)).toContainText('non ha voce in capitolo');
   await expect(page.getByRole('button', { name: /^Non siamo mai soli/ })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Aggiungi striscione' })).toBeDisabled();
-  // Arrival is open to everyone.
-  await page.getByRole('radio', { name: 'In anticipo' }).click();
-  await expect(page.getByRole('radio', { name: 'In anticipo' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('radio', { name: 'In anticipo' })).toBeDisabled();
 
   // Home -> matchday -> Gioca
   await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
@@ -58,7 +57,9 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
   // The curva panel is there, but a level 0 protagonist does not lead the curva.
   const panel = page.getByTestId('curva-panel');
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText('Con il tuo ruolo attuale non puoi modificare questa parte.');
+  // His own voice if he is there, nothing from home; no orders and nothing to propose.
+  await expect(panel).toContainText(/Canta a squarciagola|Non sei allo stadio/);
+  await expect(panel.getByRole('button', { name: /Lancia coro/ })).toHaveCount(0);
   await expect(page.getByTestId('chronicle')).toContainText(/./, { timeout: 15_000 });
 
   // Simulate the rest: the match ends (full time on the scoreboard, the curva panel goes away).

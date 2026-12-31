@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { MatchPart } from '@/data/schemas/powersBalance';
+import { canEdit } from '@/sim/career/powers';
 import { ASSIGNMENT_ROLES, type AssignmentRole } from '@/sim/support/types';
 import type { MatchdayPlanView } from '@/sim/support/views';
 import { useGameActions, useGameStore } from '../store/gameStore';
@@ -13,6 +15,7 @@ import { formatCurrency, formatShortDate } from '../format';
 import { forecastText, impactText, useLanguage } from './shared';
 import { CommonLine } from './curva/CommonLine';
 import { CarriedPanel } from './matchplan/CarriedPanel';
+import { PartAccess } from './matchplan/PartAccess';
 import { moveId, slotAttribute, sortCandidates, toggleId } from './matchplan/logic';
 import styles from './screens.module.css';
 import pstyles from './matchplan/matchplan.module.css';
@@ -46,7 +49,20 @@ export function MatchdayPlanScreen() {
   if (!view) return q.errorKey ? <Failure errorKey={q.errorKey} onRetry={q.retry} /> : <Loading />;
   const { plan, access, limits } = view;
   const editable = view.lockedReason === null && !busy;
-  const can = (part: keyof typeof access) => editable && access[part];
+  const can = (part: MatchPart) => editable && canEdit(access[part]);
+  const note = (part: MatchPart) =>
+    view.match && (
+      <PartAccess
+        // The answer is for one match: another one starts anew.
+        key={`${view.match.matchId}-${part}`}
+        part={part}
+        matchId={view.match.matchId}
+        access={access[part]}
+        owner={view.owners[part]}
+        open={view.lockedReason === null}
+        onAsked={() => setVersion((v) => v + 1)}
+      />
+    );
   const nameOf = (id: string) => view.candidates.find((c) => c.id === id)?.name ?? id;
   const messageBanners = plan.banners.filter((b) => b.kind === 'message');
   const hasGroupBanner = plan.banners.some((b) => b.kind === 'group');
@@ -125,7 +141,7 @@ export function MatchdayPlanScreen() {
           <div className={pstyles.columns}>
             <div className={styles.panel}>
               <h2>{t('matchday.choreography.title')}</h2>
-              {!access.choreography && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              {note('choreography')}
               <div role="radiogroup" aria-label={t('matchday.choreography.title')} className={styles.list}>
                 <FocusButton
                   role="radio"
@@ -173,7 +189,7 @@ export function MatchdayPlanScreen() {
 
             <div className={styles.panel}>
               <h2>{t('matchday.setlist.title', { count: plan.chantSetlist.length, max: limits.setlist })}</h2>
-              {!access.setlist && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              {note('setlist')}
               <ol className={styles.list} data-testid="setlist">
                 {plan.chantSetlist.map((id, i) => (
                   <li key={id} className={pstyles.inline}>
@@ -229,7 +245,7 @@ export function MatchdayPlanScreen() {
 
             <div className={styles.panel}>
               <h2>{t('matchday.banners.title', { count: plan.banners.length, max: limits.banners })}</h2>
-              {!access.banners && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              {note('banners')}
               <FocusButton
                 aria-pressed={hasGroupBanner}
                 selected={hasGroupBanner}
@@ -298,7 +314,6 @@ export function MatchdayPlanScreen() {
 
             <div className={styles.panel}>
               <h2>{t('matchday.assignments.title')}</h2>
-              {!access.assignments && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
               {ASSIGNMENT_ROLES.map((role: AssignmentRole) => {
                 const attr = slotAttribute(role);
                 const chosen = plan.assignments[role];
@@ -307,13 +322,14 @@ export function MatchdayPlanScreen() {
                     <h3>
                       {t(`matchday.assignments.${role}`, { count: chosen.length, max: limits.assignments[role] })}
                     </h3>
+                    {note(role)}
                     <div className={pstyles.candidates} role="group" aria-label={t(`matchday.assignments.${role}Label`)}>
                       {sortCandidates(view.candidates, role).map((c) => (
                         <FocusButton
                           key={c.id}
                           aria-pressed={chosen.includes(c.id)}
                           selected={chosen.includes(c.id)}
-                          disabled={!can('assignments')}
+                          disabled={!can(role)}
                           onPress={() => {
                             const next = toggleId(chosen, c.id, limits.assignments[role]);
                             if (next) void apply({ assignments: { [role]: next } });
@@ -334,7 +350,7 @@ export function MatchdayPlanScreen() {
 
             <div className={styles.panel}>
               <h2>{t('matchday.protest.title')}</h2>
-              {!access.protest && <p className={styles.dim}>{t('matchday.noAccess')}</p>}
+              {note('protest')}
               <div className={styles.list}>
                 <OptionGroup<string>
                   label={t('matchday.protest.title')}
@@ -343,25 +359,25 @@ export function MatchdayPlanScreen() {
                     ...view.protests.map((p) => ({ value: p, label: t(`matchday.protest.${p}`) })),
                   ]}
                   value={plan.protest ?? 'none'}
-                  onChange={(v) => {
-                    if (can('protest')) void apply({ protest: v === 'none' ? null : v });
-                  }}
+                  disabled={!can('protest')}
+                  onChange={(v) => void apply({ protest: v === 'none' ? null : v })}
                 />
               </div>
               <h2>{t('matchday.arrival.title')}</h2>
+              {note('arrival')}
               <OptionGroup<string>
                 label={t('matchday.arrival.title')}
                 options={view.arrivals.map((a) => ({ value: a, label: t(`matchday.arrival.${a}`) }))}
                 value={plan.arrival}
-                onChange={(v) => {
-                  if (editable) void apply({ arrival: v });
-                }}
+                disabled={!can('arrival')}
+                onChange={(v) => void apply({ arrival: v })}
               />
             </div>
 
             <CarriedPanel
               view={view}
               editable={can('carried')}
+              note={note('carried')}
               maxCarried={limits.maxCarried}
               onSet={(carried, equipmentChosen) => {
                 void actions.dispatch({ type: 'setCarried', matchId: view.match!.matchId, carried, equipmentChosen }).then(() => setVersion((v) => v + 1));

@@ -1,7 +1,7 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-30. Branch `main`.
+> Ultimo aggiornamento: 2026-12-31. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
 > **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). **M9c** ha taratura e misure finite e resta «in corso» per quattro punti (0.16, «Cosa manca»); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
@@ -11,9 +11,10 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **Ultimo giro completo dei controlli:** chiusura di M9c (2026-12-30): typecheck e lint puliti, 1.656 test veloci e 202 lenti, build (file principale 2.828 KB su 4.096), salvataggi 43 su 43, **Playwright 96 su 97** (il test caduto è un difetto del focus nato in M10: 0.16, «Cosa manca», punto 1).
+- **Ultimo giro completo dei controlli:** 2026-12-31, sulle modifiche della 0.17: typecheck e lint puliti, 1.689 test veloci e 202 lenti, build (file principale 2.896 KB su 4.096), salvataggi 43 su 43, Playwright 101 test (99 al primo giro, due aggiornati alle regole nuove e ripetuti).
 - **Pubblicato il 2026-12-30, su richiesta di David:** `7f0c0f8` (M7, M8, M9a, M10 e taratura di M9c) è online su https://zerokira-maker.github.io/ULTRAS/. Controllato contro il sito vero: 15 test su 15 (`smoke`, `m6`, `resume`, `matchLayout`), più uno per chi ha una partita della versione prima (`f4916fb`): viene rifiutata con un messaggio e se ne inizia una nuova. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
-- **Prossimo passo:** **nella prossima chat il focus e gli incarichi vuoti** (0.16, «Cosa manca», punti 1 e 3); restano da decidere capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
+- **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17).
+- **Prossimo passo:** David prova le quattro voci della 0.17 e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c restano in attesa finché non li chiede: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Pubblicato tutto fino a `7f0c0f8` (2026-12-30). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 - **L'animale del gruppo** (David, 2026-12-30, pubblicato lo stesso giorno su sua richiesta): Puntino, gatto bianco con un punto grigio. Arriva l'11 luglio della prima stagione, poi 2–3 messaggi all'anno nell'inbox (50 frasi, nessuna si ripete finché non sono uscite tutte). Solo colore: dadi e id suoi (`src/sim/group/pet.ts`), il resto della partita è identico con e senza. Per aggiungerne un altro: una voce in `data/content/pets.json` e i testi `pet.<id>`; si pesca a caso all'arrivo. Domande con scelte e altri animali: rimandati da David.
@@ -52,6 +53,7 @@
 | M8, blocco 11 | il protagonista tesoriere scoperto con 600 € in meno (`m8-blocco11-scoperto`); cosa dice il gruppo su una misura (`m8-blocco11-comunicato`); il nome sul biglietto (`m8-blocco11-biglietto`, misura messa a mano: da sola è rara); una partita in casa senza ospiti (`m8-blocco11-senza-ospiti`) |
 | M10, obiettivi e mozione | Home e «Carriera» all'inizio (`m10-inizio-carriera`), le proposte (`m10-obiettivi-proposti`), un obiettivo quasi raggiunto (`m10-obiettivo-quasi`), la sfiducia al capo (`m10-mozione-possibile`), una storia a metà (`m10-storia-a-meta`) |
 | M10, decisioni nuove | da capo dopo sette stagioni (`m10-carriera-lunga`) e nel direttivo con una storia aperta (`m10-direttivo-da-anni`): rispondere, poi giocare qualche mese e vedere se le decisioni si ripetono e se il ritmo piace |
+| Voci del 2026-12-31 (0.17) | «Gioca»: la partita si ferma all’intervallo; mouse fermo o pressione su un ruolo, un attributo, una statistica; «Carriera» → «Ruoli»; «Piano partita» con «Offriti di occupartene»; in partita i gesti di persona e le proposte |
 | M7, blocco 9 | un gruppo chiede di entrare nel nostro: accoglierlo e guardare messaggio, «Gruppo» → Cassa e Inventario (`blocco9-fusione`) |
 
 **Aperto, senza decisione di David:**
@@ -762,6 +764,90 @@ Uguali prima e dopo (differenze più piccole di quelle fra i semi): scontri 6,9 
 2. **Capo ultras troppo raro:** proposta 90 → 85, da misurare e approvare.
 3. **Incarichi vuoti degli altri gruppi:** traguardo mancato (5,5 su 17, voluto al massimo 5). Serve codice che tocchi solo gli altri gruppi: da proporre nella prossima chat.
 4. **Tappe della carriera:** il direttivo arriva dopo circa 7 anni invece di 4, il vertice dopo 12 invece di 17. Da confermare giocando.
+
+### 0.17 Intervallo, riquadri, albero dei ruoli, chi fa cosa (David, 2026-12-31; pubblicato lo stesso giorno su sua richiesta)
+
+Quattro richieste di David dopo la prova della versione pubblicata. Per la 1 ha scelto «A»; per 2, 3 e 4 ha detto «esegui da solo». I punti aperti di M9c (0.16) restano in attesa per sua scelta. **Formato dei salvataggi invariato** (stessa versione): ci sono solo due campi facoltativi, `MatchdayPlan.asked` (le parti del piano per cui si è offerto) e `PanelSetup.byOthers` (gli ordini che in partita danno gli altri).
+
+**1. Intervallo.** In «Gioca» la partita si ferma a fine primo tempo, prima dei supplementari e prima dei rigori; riparte col pulsante. Non si ferma fra i due tempi supplementari, né in «Simula», né con «Simula il resto». Solo presentazione (`ui/screens/match/logic.ts`, `useMatchPlayback.ts`): il risultato è lo stesso (`tests/matchBreaks.test.ts`).
+
+**2. Riquadri.** `ui/components/Explain.tsx`: mouse fermo sulla parola, oppure clic, tocco, Invio, A; si chiude con Esc, B, un'altra pressione, uscendo. Se la pagina scorre il riquadro aperto con una pressione segue la parola. Si usa con `<RoleWord roleId>` e `<FactWord topic label>` (`ui/guide/Words.tsx`); testi in `guide.*` (it, en). Cosa fa un ruolo, cosa serve e dove conta un attributo vengono dai file di dati (`ui/guide/rules.ts`), non dai testi: cambiando `powers.json` o `roles.json` i riquadri si aggiornano. I testi dei livelli (`guide.level.*`) sono scritti a mano e legati ai numeri da `tests/guide.test.ts`. **Mai nei riquadri:** rischio e riuscita delle scelte, valori nascosti.
+
+**3. Ruoli: «ciò che hai fatto resta»** (`sim/career/roles.ts`, `promotion.ts`). Il ruolo principale è il più alto. Al massimo due incarichi, ma ci si può candidare anche con due: vincendo il terzo si lascia il più basso, detto prima. Non ci si candida più in basso (`below`). Un incarico avuto in passato apre ancora i successivi. Le regole dei membri non cambiano, salvo l'ordine degli incarichi. In «Carriera» → «Ruoli» c'è l'albero (`ui/screens/career/RoleTree.tsx`; ramo di ogni ruolo in `roles.json`, campo `area`). Soluzioni scartate: solo il divieto di scendere (non risolve il «cosa mi manca»); albero con punti e rami esclusivi (cambia il formato e rallenta la carriera).
+
+**4. Chi fa cosa.** Una sola fonte, `data/balance/powers.json`, letta da `sim/career/powers.ts`. *Di persona:* un gesto suo, serve essere allo stadio (`sim/support/deeds.ts`; tutti possono cantare). *Dirige:* ordina, anche da casa. *Può solo proporre:* prima della partita si offre una volta per parte e la risposta vale per quella partita; durante, la proposta passa o no, e dopo un no si aspetta 10 minuti.
+
+*Ciò che non tocca a lui lo fanno gli altri* (aggiunto dopo la revisione): due giorni prima della partita chi ne ha il ruolo riempie scaletta, striscione del gruppo e steward, se sono vuoti (`sim/support/othersPlan.ts`, `matchday.json` → `plan.byOthers`); in partita la curva apre da sola la coreografia al 5' e risponde ai cori ospiti dopo 2 minuti (`panel.ts`, `othersOrder`; `panel.byOthers`). Dal direttivo in su tocca a lui: se non lo fa, resta vuoto, come prima. La coreografia di chi non è capo né responsabile coreografie la prepara sempre il capo (`leaderPlan.ts`, da M8); chi sta nel direttivo la può cambiare.
+
+| Liv. | Ruolo | Di persona (oltre a cantare) | Dirige | Può solo proporre |
+|---|---|---|---|---|
+| 0 | Tifoso occasionale | — | — | — |
+| 0 | Abbonato | — | — | — |
+| 0 | Tifoso di curva | — | — | — |
+| 0 | Simpatizzante | — | — | — |
+| 1 | Tesserato | — | — | cosa portare dentro |
+| 1 | Membro attivo | — | — | cosa portare dentro |
+| 1 | Sbandieratore | Sbandiera | — | chi sbandiera, cosa portare dentro, le sbandierate |
+| 1 | Tamburino | Batti il tamburo | — | la scaletta dei cori, chi suona i tamburi, cosa portare dentro, i cori, i battimani, la risposta ai cori ospiti |
+| 1 | Addetto striscioni | Tieni teso lo striscione | — | gli striscioni, cosa portare dentro, lo striscione estemporaneo |
+| 1 | Pittore di striscioni | Tieni teso lo striscione | — | la coreografia, gli striscioni, cosa portare dentro, lo striscione estemporaneo |
+| 1 | Addetto materiale | Passa bandiere e materiale | cosa portare dentro, l'attrezzatura | le sbandierate |
+| 1 | Addetto propaganda | Gira fra i gradoni | — | gli striscioni, cosa portare dentro, lo striscione estemporaneo |
+| 1 | Fotografo / videomaker | Filma la curva | — | cosa portare dentro, il via alla coreografia |
+| 2 | Social media manager | Filma la curva, Racconta la partita in diretta | la pagina del gruppo | gli striscioni, cosa portare dentro, lo striscione estemporaneo |
+| 2 | Addetto merchandising | Passa col barattolo | il materiale in vendita | cosa portare dentro |
+| 2 | Addetto biglietti e tessere | Gira fra i gradoni | — | l'arrivo allo stadio, cosa portare dentro, la trasferta |
+| 2 | Organizzatore trasferte | Gira fra i gradoni | l'arrivo allo stadio, la trasferta | il servizio d'ordine, cosa portare dentro |
+| 2 | Responsabile sede | Gira fra i gradoni | le feste in sede | l'arrivo allo stadio, cosa portare dentro, il cambio di sede |
+| 2 | Servizio d'ordine | Calma gli animi | il servizio d'ordine, l'arrivo allo stadio, cosa portare dentro | la trasferta, il silenzio di protesta, la pirotecnica |
+| 2 | Addetto coreografie | Passa bandiere e materiale | chi sbandiera, il via alla coreografia, le sbandierate | la coreografia, gli striscioni, cosa portare dentro, la pirotecnica |
+| 2 | Lanciacori di settore | Prendi il megafono | la scaletta dei cori, chi suona i tamburi, i cori, i battimani, la risposta ai cori ospiti | la contestazione, cosa portare dentro, il via alla coreografia, le sbandierate, il silenzio di protesta, i cori di protesta |
+| 3 | Custode della pezza | Tieni teso lo striscione | gli striscioni, lo striscione estemporaneo | ogni altra parte della partita |
+| 3 | Tesoriere | Passa col barattolo | la cassa legale, la colletta | ogni altra parte della partita |
+| 3 | Responsabile coreografie | Passa bandiere e materiale | la coreografia, gli striscioni, chi sbandiera, cosa portare dentro, il via alla coreografia, le sbandierate, la pirotecnica, lo striscione estemporaneo | ogni altra parte della partita |
+| 3 | Responsabile reclutamento | Gira fra i gradoni | — | ogni altra parte della partita |
+| 3 | Responsabile relazioni esterne | Calma gli animi | — | ogni altra parte della partita, i gemellaggi |
+| 3 | Responsabile rapporti istituzionali | Parla con gli steward | i rapporti con la società | ogni altra parte della partita |
+| 3 | Responsabile legale | Parla con gli steward | i processi, la cassa legale | ogni altra parte della partita |
+| 3 | Responsabile di sezione | Gira fra i gradoni, Calma gli animi | l'arrivo allo stadio | ogni altra parte della partita |
+| 3 | Responsabile comunicazione | Filma la curva, Racconta la partita in diretta | gli striscioni, lo striscione estemporaneo, la pagina del gruppo, i comunicati | ogni altra parte della partita |
+| 4 | Membro del direttivo | Prendi il megafono | tutta la partita e la trasferta | — |
+| 4 | Lanciacori principale | Prendi il megafono | tutta la partita e la trasferta | — |
+| 4 | Vice capo | Prendi il megafono, Calma gli animi | tutta la partita e la trasferta, la pagina del gruppo, i comunicati, i rapporti con la società, i processi, la cassa legale, il controllo dei conti | — |
+| 5 | Capo del gruppo | Prendi il megafono, Calma gli animi | tutta la partita e la trasferta, tutto il resto del gruppo | — |
+| 5 | Portavoce di curva | Prendi il megafono, Calma gli animi | tutta la partita e la trasferta, tutto il resto del gruppo | — |
+| 5 | Capo ultras | Prendi il megafono, Calma gli animi | tutta la partita e la trasferta, tutto il resto del gruppo | — |
+
+**Limiti noti:** responsabile reclutamento e relazioni esterne non dirigono niente, il responsabile di sezione solo l'arrivo. Con due incarichi pieni di gesti (vice capo e comunicazione) il pannello della curva a 1280×720 scorre al suo interno di poco; con uno solo ci sta tutto. **Attributi che contano poco o niente, trovati scrivendo i riquadri:** Costanza non è usata da nessuna parte; Ambizione in un solo evento; Temperamento solo nel tono di post e dichiarazioni dei membri; Velocità e Resistenza fisica solo in pochi compiti ed eventi; Manualità non incide sulla riuscita delle coreografie.
+
+**Misure prima e dopo** (8 carriere dal basso, 13 stagioni, stessi semi; `strategie.sh` con etichette `ruoliprima` e `ruolidopo2`; `node prove.local/strumenti/salita.cjs ruoliprima ruolidopo2`, `prima-dopo.cjs` per il resto). `ruolidopo` è un giro intermedio, prima che gli altri preparassero ciò che non tocca a lui.
+
+| | Prima | Dopo (giro intermedio) |
+|---|---|---|
+| Livello 3 (mediana, anni) | 3,8 | 4,3 (4,0) |
+| Livello 4 (mediana, anni) | 5,2 | 5,1 (5,8) |
+| Capo entro 13 stagioni | 4 su 8 | 5 su 8 (6) |
+| Incarichi vuoti nostri, stagioni 3–6 | 3,4 | 2,7 (3,1) |
+| Incarichi vuoti degli altri, 10° anno | 5,5 | 6,0 (4,4) |
+| Persone al 10° anno | 220 | 219 (226) |
+| Multe a stagione | 3,5 | 2,9 |
+
+I due giri «dopo» distano fra loro quanto dal «prima»: con otto carriere si può dire solo che la carriera non rallenta in modo visibile e che gli incarichi vuoti (0.16, punto 3) restano com'erano. L'unica differenza che ha una causa sono le **multe**: gli steward ora ci sono anche quando non li sceglie lui.
+
+**Schermate poco chiare: proposte, nessuna fatta**
+
+| Schermata | Cosa non si capisce | Proposta |
+|---|---|---|
+| Piano partita, primi livelli | mesi prima della partita mostra l'elenco intero delle coreografie, tutto spento | se non dirige e non può offrirsi, solo una riga: chi se ne occupa e cosa ha scelto |
+| Trasferte, primi livelli | tabella dei mezzi non premibile, senza dire perché | in alto «Vieni anche tu?» col prezzo; i mezzi solo a chi li decide |
+| Home | «nessun impegno nel 100% dei casi» si capisce male; non dice cosa conviene fare oggi | «Sei libero» / «Potresti lavorare»; riga «Da fare adesso» con al massimo tre voci e il collegamento |
+| Carriera → Adesso | non dice a cosa servono posto in curva e passaggi in sede | una riga sotto ognuno: cosa fa salire e cosa costa |
+| Gruppo e Sede, senza gruppo | sembrano il tuo gruppo; «Frequenta» sta solo in Curva | avviso in alto «Non sei di questo gruppo» col pulsante «Frequenta» |
+| Società, Tifoserie, Questura | elenchi di azioni spente per chi non ha voce | raccolte sotto «Cosa può fare il gruppo», con il ruolo che serve |
+| Membri | colonne «Legame» e «Rapporto» senza spiegazione; la colonna Fazione è tagliata a 1280 | riquadri anche sulle intestazioni; «Rapporto con te» e «Legame col gruppo» |
+| Partita, senza partite | pagina vuota | la prossima partita e il pulsante per il piano |
+
+**Controlli.** Revisione (`ultras-reviewer`): nessun errore bloccante, dieci segnalazioni, tutte corrette. Typecheck e lint puliti; test veloci 1.689 e lenti 202, verdi (due di `groupSpending.test.ts` aspettavano le regole di prima: aggiornati); Playwright 101 test, 99 verdi al primo giro e due (`m6`, `matchday`) aggiornati alle regole nuove e ripetuti; 25 salvataggi di `prove.local/` aperti e giocati 120 giorni, i 18 di formato vecchio rifiutati come previsto. File principale 2.896 KB. Guardati nel gioco in italiano e in inglese: albero, riquadri, piano, partita, organigramma, membri, gruppo. **Non provato:** un controller vero e uno schermo touch vero (solo i loro eventi nei test).
 
 ---
 

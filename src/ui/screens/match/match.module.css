@@ -353,6 +353,22 @@
   gap: 0.375rem;
 }
 
+/* What he does himself, set apart from the orders. */
+.deedRow {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Three on one line; more than four are two offices with much to do. */
+.deedRow:has(> :nth-child(3):last-child),
+.deedRow:has(> :nth-child(5)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .command {
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;

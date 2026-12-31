@@ -432,7 +432,7 @@ describe('the leader of our group prepares a choreography', () => {
 
   it('who can still change it is told so, and his choice stays', () => {
     for (const choice of [null, 'scarf-wall']) {
-      const { ctx, match, plan } = ours(ROLE.treasurer);
+      const { ctx, match, plan } = ours(ROLE.boardMember);
       start(ctx);
       expect(plan().choreographyId).not.toBeNull();
       expect(messages(ctx)[0]!.bodyKey).toMatch(/\.bodyOpen(\.v\d+)?$/);
@@ -444,9 +444,18 @@ describe('the leader of our group prepares a choreography', () => {
     }
   });
 
+  it('who has no say in it is only told', () => {
+    const { ctx, match, plan } = ours(ROLE.treasurer);
+    start(ctx);
+    const chosen = plan().choreographyId;
+    expect(messages(ctx)[0]!.bodyKey).toMatch(/\.body(\.v\d+)?$/);
+    expect(choose(ctx, match, null).ok).toBe(false);
+    expect(plan().choreographyId).toBe(chosen);
+  });
+
   it('never over what the protagonist had chosen, or taken away, before him', () => {
     for (const choice of [null, 'scarf-wall']) {
-      const { ctx, match, plan } = ours(ROLE.treasurer);
+      const { ctx, match, plan } = ours(ROLE.boardMember);
       expect(choose(ctx, match, 'scarf-wall')).toEqual({ ok: true });
       if (choice === null) expect(choose(ctx, match, null)).toEqual({ ok: true });
       start(ctx);

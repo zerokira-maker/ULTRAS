@@ -1,0 +1,146 @@
+{
+  "boardLevel": 4,
+  "askFromLevel": 3,
+  "match": {
+    "choreography": { "direct": ["choreo-head"], "ask": ["choreo-officer", "banner-painter"] },
+    "setlist": { "direct": ["sector-chant-leader"], "ask": ["drummer"] },
+    "banners": {
+      "direct": ["pezza-keeper", "communications-head", "choreo-head"],
+      "ask": ["banner-keeper", "banner-painter", "propaganda", "social-media-manager", "choreo-officer"]
+    },
+    "flagWavers": { "direct": ["choreo-officer", "choreo-head"], "ask": ["flag-waver"] },
+    "drummers": { "direct": ["sector-chant-leader"], "ask": ["drummer"] },
+    "stewards": { "direct": ["security-team"], "ask": ["trip-organizer"] },
+    "protest": { "direct": [], "ask": ["sector-chant-leader"] },
+    "arrival": {
+      "direct": ["trip-organizer", "security-team", "section-head"],
+      "ask": ["tickets-officer", "hq-manager"]
+    },
+    "carried": { "direct": ["materials-keeper", "security-team", "choreo-head"], "ask": [], "askLevel": 1 },
+    "trip": { "direct": ["trip-organizer"], "ask": ["tickets-officer", "security-team"] }
+  },
+  "panel": {
+    "chant": { "direct": ["sector-chant-leader"], "ask": ["drummer"] },
+    "choreography": {
+      "direct": ["choreo-officer", "choreo-head"],
+      "ask": ["sector-chant-leader", "photographer"]
+    },
+    "flags": {
+      "direct": ["choreo-officer", "choreo-head"],
+      "ask": ["flag-waver", "materials-keeper", "sector-chant-leader"]
+    },
+    "clap": { "direct": ["sector-chant-leader"], "ask": ["drummer"] },
+    "silence": { "direct": [], "ask": ["sector-chant-leader", "security-team"] },
+    "protest": { "direct": [], "ask": ["sector-chant-leader"] },
+    "answer": { "direct": ["sector-chant-leader"], "ask": ["drummer"] },
+    "pyro": { "direct": ["choreo-head"], "ask": ["choreo-officer", "security-team"] },
+    "banner": {
+      "direct": ["pezza-keeper", "communications-head", "choreo-head"],
+      "ask": ["banner-keeper", "banner-painter", "propaganda", "social-media-manager"]
+    }
+  },
+  "areas": {
+    "page": { "direct": ["social-media-manager", "communications-head", "vice-leader"] },
+    "statements": { "direct": ["communications-head", "vice-leader"] },
+    "club": { "direct": ["vice-leader", "institutional-relations-head"] },
+    "trials": { "direct": ["legal-head", "vice-leader"] },
+    "legalFund": { "direct": ["legal-head", "vice-leader", "treasurer"] },
+    "accounts": { "direct": ["vice-leader"] },
+    "collection": { "direct": ["treasurer"] },
+    "party": { "direct": ["hq-manager"] },
+    "merch": { "direct": ["merchandising"] },
+    "equipment": { "direct": ["materials-keeper"] },
+    "hq": { "ask": ["hq-manager"] },
+    "ties": { "ask": ["external-relations-head"] }
+  },
+  "ask": { "base": 0.4, "relation": 0.35, "respect": 0.3, "min": 0.15, "max": 0.95, "refusedCooldown": 10 },
+  "deeds": {
+    "sing": { "level": 0, "attribute": "voice", "cooldown": 4, "delta": 1 },
+    "lead": {
+      "level": 4,
+      "roles": ["sector-chant-leader"],
+      "attribute": "charisma",
+      "cooldown": 10,
+      "delta": 3
+    },
+    "wave": {
+      "roles": ["flag-waver"],
+      "attribute": "flagWaving",
+      "cooldown": 6,
+      "needs": "flag",
+      "delta": 2.5
+    },
+    "drum": { "roles": ["drummer"], "attribute": "rhythm", "cooldown": 6, "needs": "drum", "delta": 2.5 },
+    "hold": {
+      "roles": ["banner-keeper", "banner-painter", "pezza-keeper"],
+      "attribute": "craft",
+      "cooldown": 10,
+      "delta": 1.5,
+      "tension": -4
+    },
+    "handOut": {
+      "roles": ["materials-keeper", "choreo-officer", "choreo-head"],
+      "attribute": "organization",
+      "cooldown": 15,
+      "energy": -8
+    },
+    "film": {
+      "roles": ["photographer", "social-media-manager", "communications-head"],
+      "attribute": "creativity",
+      "cooldown": 15,
+      "perMatch": 3,
+      "followers": 0.001,
+      "image": 0.05
+    },
+    "post": {
+      "roles": ["social-media-manager", "communications-head"],
+      "attribute": "communication",
+      "cooldown": 15,
+      "perMatch": 3,
+      "followers": 0.002
+    },
+    "round": {
+      "roles": [
+        "propaganda",
+        "tickets-officer",
+        "trip-organizer",
+        "hq-manager",
+        "recruitment-head",
+        "section-head"
+      ],
+      "attribute": "sociability",
+      "cooldown": 20,
+      "perMatch": 3,
+      "morale": 0.4,
+      "image": 0.05
+    },
+    "collect": {
+      "roles": ["merchandising", "treasurer"],
+      "attribute": "moneyManagement",
+      "cooldown": 45,
+      "perMatch": 1,
+      "cash": 8
+    },
+    "calm": {
+      "roles": [
+        "security-team",
+        "section-head",
+        "external-relations-head",
+        "vice-leader",
+        "group-leader",
+        "curva-spokesperson",
+        "capo-ultras"
+      ],
+      "attribute": "composure",
+      "cooldown": 10,
+      "tension": -12
+    },
+    "stewards": {
+      "roles": ["institutional-relations-head", "legal-head"],
+      "attribute": "negotiation",
+      "cooldown": 15,
+      "tension": -6,
+      "riskCut": 0.4
+    }
+  }
+}

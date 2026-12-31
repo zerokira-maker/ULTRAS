@@ -15,7 +15,7 @@ import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { memberLevel } from '@/sim/career/roles';
-import { fullName } from '@/sim/members/people';
+import { fullName, getProtagonist } from '@/sim/members/people';
 import { guestsOut, measuresFor } from '@/sim/politics/measures';
 import { prepDays } from '@/sim/club/agreements';
 import { sectorClosed } from '@/sim/club/sector';
@@ -31,7 +31,10 @@ import { strictChecks } from '@/sim/law/heat';
 import { weatherImpact, type WeatherImpact } from '@/sim/weather/effects';
 import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { daysBetween, clubRelation, followedSideOf, isFollowedClub, plannerGroup } from './planBase';
-import { canEditPart, isPlanLocked, type PlanPart } from './plan';
+import { isPlanLocked } from './plan';
+import { deedsOf, ownerOf, panelRight, partRight, type PartRight, type Right } from '@/sim/career/powers';
+import { MATCH_PARTS, type Deed, type MatchPart } from '@/data/schemas/powersBalance';
+import { atStadium, deedBlock } from './deeds';
 import { ARRIVALS, type Arrival, type AssignmentRole, type BannerEntry, type PrematchOutcome } from './types';
 
 type Hint = 'low' | 'medium' | 'high';
@@ -108,14 +111,28 @@ export interface StockOption {
   risk: Hint;
 }
 
+/** Who is in charge of something (label role.<roleId>.name). */
+export interface OwnerRef {
+  id: string;
+  name: string;
+  roleId: string;
+}
+
+export function ownerView(world: World, data: GameData, part: MatchPart): OwnerRef | null {
+  const owner = ownerOf(world, data.balance.powers.match[part]);
+  const m = owner && world.members[owner.id];
+  return m ? { ...owner, name: fullName(m) } : null;
+}
+
 export interface MatchdayPlanView {
   /** Matches that can be planned (followed club, unplayed, within the horizon), soonest first. */
   matches: PlanMatchRef[];
   match: PlanMatchRef | null;
   /** Why the plan cannot be edited, null = editable. */
   lockedReason: 'locked' | 'sectorClosed' | 'tripBanned' | 'noGroup' | 'tooFar' | null;
-  /** Which parts the protagonist may edit (balance matchday.access). */
-  access: Record<PlanPart, boolean>;
+  /** What the protagonist may do with each part (balance powers.match), and who sees to it when it is not him. */
+  access: Record<MatchPart, PartRight>;
+  owners: Record<MatchPart, OwnerRef | null>;
   plan: {
     choreographyId: string | null;
     chantSetlist: string[];
@@ -180,14 +197,9 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
   const target = (matchId ? found.find((m) => m.id === matchId) : undefined) ?? horizon[0] ?? found[0];
   const group = plannerGroup(world);
   const ctx = { world, data };
-  const access = {
-    choreography: canEditPart(ctx, 'choreography'),
-    setlist: canEditPart(ctx, 'setlist'),
-    banners: canEditPart(ctx, 'banners'),
-    assignments: canEditPart(ctx, 'assignments'),
-    protest: canEditPart(ctx, 'protest'),
-    carried: canEditPart(ctx, 'carried'),
-  };
+  const byPart = <T,>(pick: (part: MatchPart) => T) => Object.fromEntries(MATCH_PARTS.map((part) => [part, pick(part)])) as Record<MatchPart, T>;
+  const access = byPart((part) => partRight(world, data, part, target?.id ?? ''));
+  const owners = byPart((part) => (access[part] === 'direct' ? null : ownerView(world, data, part)));
   const plan = target ? world.matchdayPlans[target.id] : undefined;
   const empty = {
     choreographyId: null,
@@ -300,6 +312,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     match: target ? matchRef(world, data, target) : null,
     lockedReason,
     access,
+    owners,
     plan: plan
       ? {
           choreographyId: plan.choreographyId,
@@ -351,6 +364,8 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
 
 export interface PanelActionView {
   action: PanelAction;
+  /** He orders it, or he can only propose it. What is not up to him is not in the list. */
+  right: Exclude<Right, 'none'>;
   energy: number;
   /** Minutes before it can be used again (0 = ready). */
   cooldown: number;
@@ -359,11 +374,21 @@ export interface PanelActionView {
   risk: Hint;
 }
 
+/** What he does himself. */
+export interface DeedView {
+  deed: Deed;
+  cooldown: number;
+  /** Times left in this match, null = no limit. */
+  left: number | null;
+  blocked: string | null;
+}
+
 export interface CurvaPanelView {
   /** False when there is no live match or the panel is not available for it (no plan group). */
   available: boolean;
-  /** Protagonist level too low (balance matchday.access.panel). */
-  forbidden: boolean;
+  /** Is he in the stadium: from home he can only give the orders he is entitled to. */
+  there: boolean;
+  deeds: DeedView[];
   /** M7: the sector is closed, the curva is not there to do anything. */
   closed: boolean;
   /** M8: our trip was forbidden, nobody of ours is there. */
@@ -391,11 +416,12 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
   const cfg = data.balance.matchday;
   const s = world.liveMatch;
   const p = s?.panel;
-  const forbidden = memberLevel(data, world.members[world.protagonistId] ?? { roles: [] }) < cfg.access.panel;
+  const there = atStadium(world, data);
   if (!s || !p) {
     return {
       available: false,
-      forbidden,
+      there,
+      deeds: [],
       closed: s?.curvaOut !== undefined,
       banned: s?.guestsOut === true && s.away.clubId === world.followedClubId,
       side: 'home',
@@ -413,7 +439,9 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     };
   }
   const own = s[p.side].curva;
-  const actions: PanelActionView[] = PANEL_ACTIONS.map((action) => {
+  const actions: PanelActionView[] = PANEL_ACTIONS.flatMap((action) => {
+    const right = panelRight(world, data, action);
+    if (right === 'none') return [];
     const a = cfg.panel.actions[action];
     const cd = Math.max(0, (p.cooldowns[action] ?? 0) - s.minutesPlayed);
     const energy =
@@ -422,10 +450,20 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
         : a.energy;
     return {
       action,
+      right,
       energy,
       cooldown: cd,
-      blocked: actionBlock(cfg, s, action, energy),
+      blocked: right === 'ask' && !there ? 'panel.absent' : actionBlock(cfg, s, action, energy),
       risk: cfg.panel.actionRisk[action],
+    };
+  });
+  const deeds: DeedView[] = deedsOf(data, getProtagonist(world)).map((deed) => {
+    const { perMatch } = data.balance.powers.deeds[deed];
+    return {
+      deed,
+      cooldown: Math.max(0, (p.cooldowns[deed] ?? 0) - s.minutesPlayed),
+      left: perMatch === null ? null : Math.max(0, perMatch - (p.summary.actions[deed] ?? 0)),
+      blocked: deedBlock(world, data, s, deed),
     };
   });
   const nextId = p.setup.setlist.length > 0 ? p.setup.setlist[p.setlistIndex % p.setup.setlist.length] : null;
@@ -444,7 +482,8 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
   options.sort((a, b) => (a.position ?? 999) - (b.position ?? 999));
   return {
     available: true,
-    forbidden,
+    there,
+    deeds,
     closed: false,
     banned: false,
     side: p.side,

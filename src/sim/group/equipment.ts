@@ -6,7 +6,6 @@
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { ROLE } from '@/data/schemas/content';
 import { EQUIPMENT, type Equipment } from '@/data/schemas/equipmentBalance';
 import { cashOverRent } from '@/sim/economy/spending';
 import { roomInHq, stockOf } from './inventory';
@@ -98,7 +97,7 @@ export function shoppingList(data: GameData, group: Group, money: number, share 
 
 /** The protagonist's group and whether he decides alone or for his leader; else why it is not up to him. */
 export function equipmentBuyer(world: World, data: GameData): { group: Group; alone: boolean } | EquipmentError {
-  const group = groupRunBy(world, data, [ROLE.materialsKeeper]);
+  const group = groupRunBy(world, data, 'equipment');
   return typeof group === 'string' ? group : { group, alone: protagonistLeads(world, data, group.id) };
 }
 

@@ -1,8 +1,7 @@
 /** Who deals with the club for our curva, and why somebody cannot (error.club.<key>). Pure reads. */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { ROLE } from '@/data/schemas/content';
-import { activeGroup, protagonistGroupId, protagonistLeads } from '@/sim/group/queries';
+import { activeGroup, groupRunBy, protagonistGroupId, protagonistLeads } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { getProtagonist } from '@/sim/members/people';
 
@@ -39,14 +38,7 @@ export function clubGroup(world: World): Group | null {
 
 /** The group he speaks for with the SLO, or why he does not. */
 export function speakerOf(world: World, data: GameData): Group | ClubError {
-  const p = getProtagonist(world);
-  const group = activeGroup(world, p.groupId);
-  if (!group) return 'notMember';
-  const speaks =
-    protagonistLeads(world, data, group.id) ||
-    p.roles.includes(ROLE.viceLeader) ||
-    p.roles.includes(ROLE.institutionalRelationsHead);
-  return speaks ? group : 'role';
+  return groupRunBy(world, data, 'club');
 }
 
 /** The group he decides for (campaign, picket, closed sector), or why he does not. */

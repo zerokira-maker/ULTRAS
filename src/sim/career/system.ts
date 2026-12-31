@@ -18,7 +18,7 @@ import { processFollowedMatch } from './attendance';
 import { processMonthlyJob } from './job';
 import { advanceMotion } from './motion';
 import { evaluateApplications, grantProtagonistRole } from './promotion';
-import { memberLevel, primaryRole, roleDef } from './roles';
+import { highestFirst, memberLevel, primaryRole, roleDef } from './roles';
 import { cancelTasksOfLeader, maybeAssignTask, resolveDueTasks } from './tasks';
 import { decayMisconduct, reviewProtagonist } from './discipline';
 import { considerProposals, expireProposals } from './proposals';
@@ -72,6 +72,9 @@ export const careerSystem: SimSystem = {
     listenForTrouble(ctx);
   },
   onDayStart(ctx) {
+    // Games begun when the last office taken came first, whatever its level.
+    const me = getProtagonist(ctx.world);
+    if (me.roles.length > 1) me.roles = highestFirst(ctx.data, me.roles);
     advanceMotion(ctx);
     cancelTasksOfLeader(ctx);
     maybeAssignTask(ctx);

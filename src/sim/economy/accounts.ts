@@ -123,7 +123,7 @@ export function voiceLevel(data: GameData, group: Group): VoiceLevel {
 
 /** The group whose accounts the protagonist can have checked; else why he cannot. */
 export function checkRunner(world: World, data: GameData): Group | AccountsError {
-  const group = groupRunBy(world, data, [ROLE.viceLeader]);
+  const group = groupRunBy(world, data, 'accounts');
   if (typeof group === 'string') return group;
   return treasurerOf(world, group)?.id === world.protagonistId ? 'own' : group;
 }

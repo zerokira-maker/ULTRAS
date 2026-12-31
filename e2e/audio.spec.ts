@@ -205,13 +205,37 @@ test('in the game: only after a gesture, silent when the match waits, with M, in
   expect(errors).toEqual([]);
 });
 
-test('a match played to its end: three whistles, then the crowd goes home', async ({ page }) => {
+test('a match played to its end: it waits at half-time, three whistles, then the crowd goes home', async ({ page }) => {
   test.setTimeout(240_000);
   await page.addInitScript(spy);
   await playAsChantLeader(page);
+  const board = page.getByTestId('scoreboard');
+  const lines = page.getByTestId('chronicle').getByRole('listitem');
   // The fastest way through a whole match that is still being played.
   await page.getByRole('radio', { name: '4×' }).click();
-  await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 200_000 });
+
+  // Half-time: nothing moves, nothing is heard, the curva waits too; the button is ready for keyboard and controller.
+  const second = page.getByRole('button', { name: 'Inizia secondo tempo' });
+  await expect(second).toBeFocused({ timeout: 100_000 });
+  await expect(board).toContainText('Intervallo');
+  await expect(page.getByRole('button', { name: 'Pausa' })).toHaveCount(0);
+  await expect(page.getByTestId('curva-panel').getByRole('button', { disabled: false })).toHaveCount(0);
+  await expect.poll(() => state(page), { timeout: 10_000 }).toBe('suspended');
+  const told = await lines.count();
+  await page.waitForTimeout(1500);
+  expect(await lines.count()).toBe(told);
+  // Who looks at something else finds the match there.
+  await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
+  await page.getByRole('button', { name: 'Torna alla partita' }).click();
+  await expect(second).toBeFocused();
+  await page.waitForTimeout(1500);
+  expect(await lines.count()).toBe(told);
+  await page.keyboard.press('Enter');
+  await expect(board).toContainText('Secondo tempo');
+  await expect(page.getByRole('button', { name: 'Pausa' })).toBeVisible();
+  await page.getByRole('radio', { name: '4×' }).click();
+
+  await expect(board).toContainText('Finale', { timeout: 100_000 });
   // The last sounds are still there, and end by themselves.
   expect(await state(page)).toBe('running');
   await expect.poll(() => state(page), { timeout: 10_000 }).toBe('suspended');

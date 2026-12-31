@@ -56,8 +56,6 @@ export const tripsBalanceSchema = z.object({
   plan: z.object({
     /** Days before the match from which the group organises the trip (default plan created). */
     horizonDays: z.number().int().min(1),
-    /** Minimum career level to change the plan (sez. 9.1 level 2: an area). */
-    minLevel: z.number().int().min(0),
     /** Default turnout: share of the group at 0 km, falling with distance down to minDistanceFactor. */
     baseTurnout: prob,
     turnoutFalloffKm: z.number().min(1),

@@ -20,6 +20,7 @@ export function RoleProposalCard({ proposal }: { proposal: RoleProposalView }) {
           ? t('groupUi.proposal.from', { name: proposal.proposedBy.name, roleId: proposal.roleId })
           : t('groupUi.proposal.anonymous', { roleId: proposal.roleId })}
       </p>
+      {proposal.leaves && <p className={styles.notice}>{t('groupUi.proposal.leaves', { roleId: proposal.leaves })}</p>}
       <div className={styles.actions}>
         <FocusButton variant="primary" disabled={busy} onPress={() => answer(true)}>
           {t('groupUi.proposal.accept')}

@@ -137,6 +137,10 @@ export interface PlaybackState {
   finished: boolean;
   paused: boolean;
   speed: Speed;
+  /** The line of the break on the screen has run its length: the match stands still until the user goes on. */
+  resting: boolean;
+  /** Line of the last break the user has gone past. */
+  passed: string | null;
 }
 
 export type PlaybackAction =
@@ -144,10 +148,12 @@ export type PlaybackAction =
   | { type: 'next' }
   | { type: 'drain' }
   | { type: 'setSpeed'; speed: Speed }
-  | { type: 'setPaused'; paused: boolean };
+  | { type: 'setPaused'; paused: boolean }
+  | { type: 'rest' }
+  | { type: 'goOn' };
 
 export function initialPlayback(paused = false, speed: Speed = '1'): PlaybackState {
-  return { shown: [], queue: [], lastSeq: 0, finished: false, paused, speed };
+  return { shown: [], queue: [], lastSeq: 0, finished: false, paused, speed, resting: false, passed: null };
 }
 
 export function playbackReducer(state: PlaybackState, action: PlaybackAction): PlaybackState {
@@ -172,7 +178,28 @@ export function playbackReducer(state: PlaybackState, action: PlaybackAction): P
       return { ...state, speed: action.speed };
     case 'setPaused':
       return { ...state, paused: action.paused };
+    case 'rest':
+      return breakOf(state) && !state.resting ? { ...state, resting: true } : state;
+    case 'goOn':
+      return { ...state, paused: false, resting: false, passed: state.shown.at(-1)?.id ?? null };
   }
+}
+
+/** What starts when the user says so: the second half, extra time, the shoot-out. */
+export type Restart = 'H2' | 'ET1' | 'PENS';
+
+/**
+ * The break the match is at, by what it waits for, or null. It is read from the lines on the screen, so whoever
+ * leaves the match and comes back finds it where it was. The rest of the match, simulated all together, never waits.
+ */
+export function breakOf(s: Pick<PlaybackState, 'shown' | 'queue' | 'finished' | 'speed' | 'passed'>): Restart | null {
+  const last = s.shown.at(-1);
+  if (!last || s.speed === 'instant' || last.id === s.passed) return null;
+  if (last.eventKind === 'periodStart') return last.period === 'PENS' ? 'PENS' : null;
+  if (last.eventKind !== 'periodEnd') return null;
+  if (last.period === 'H1') return 'H2';
+  // The ninety minutes are over: extra time, unless the match is.
+  return last.period === 'H2' && !s.finished && s.queue.length === 0 ? 'ET1' : null;
 }
 
 /** Playback needs more events from the worker. */

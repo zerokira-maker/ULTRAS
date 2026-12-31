@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClubAffairsView, ClubPersonView } from '@/sim/club/views';
 import { Figure } from '../../components/Figure';
+import { FactWord } from '../../guide/Words';
 import { relationBand, splitStandings } from './logic';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -47,7 +48,9 @@ export function People({ view }: { view: ClubAffairsView }) {
         </p>
       </Person>
       <div className={`${styles.panel} ${sstyles.card}`} data-testid="society-relation">
-        <h2>{t('clubUi.relation.title')}</h2>
+        <h2>
+          <FactWord topic="stat.clubRelation" label={t('clubUi.relation.title')} />
+        </h2>
         {own ? (
           <p>
             <strong>{t(`clubUi.relation.band.${relationBand(own.relation)}`)}</strong> (

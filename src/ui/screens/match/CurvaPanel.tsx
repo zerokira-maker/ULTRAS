@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { PanelAction } from '@/data/schemas/matchdayBalance';
+import type { Deed } from '@/data/schemas/powersBalance';
 import type { CurvaPanelView } from '@/sim/support/views';
 import { useGameActions } from '../../store/gameStore';
 import { FocusButton } from '../../components/FocusButton';
@@ -21,6 +22,8 @@ const MENU_CLOSE = 'curva-menu-close';
  * commands; the outcome shows up as chronicle lines (`onActed` asks the match player
  * to fetch them even when the playback is paused). Chants and the banner are picked
  * in a menu opened over the commands: the match waits while it is open (`onMenu`).
+ * First what he does himself (`matchDeed`), then what he orders, or can only propose:
+ * what is not up to his role is not there (sim/career/powers.ts).
  */
 export function CurvaPanel({
   view,
@@ -60,8 +63,13 @@ export function CurvaPanel({
     void act(input);
   };
 
+  const doIt = async (deed: Deed) => {
+    await actions.dispatch({ type: 'matchDeed', deed });
+    onActed();
+  };
   const label = (a: CurvaPanelView['actions'][number]): string => {
-    const parts = [t(`matchday.panel.action.${a.action}`)];
+    const name = t(`matchday.panel.action.${a.action}`);
+    const parts = [a.right === 'ask' ? t('matchday.panel.propose', { action: name }) : name];
     if (a.energy > 0) parts.push(t('matchday.panel.energyCost', { value: Math.round(a.energy) }));
     if (a.cooldown > 0) parts.push(t('matchday.panel.cooldown', { minutes: a.cooldown }));
     return parts.join(' · ');
@@ -72,11 +80,28 @@ export function CurvaPanel({
   return (
     <div className={`${styles.panel} ${mstyles.box} ${mstyles.commands}`} data-testid="curva-panel">
       <h2>{t('matchday.panel.title')}</h2>
-      {view.forbidden ? (
-        <p className={styles.dim}>{t('matchday.noAccess')}</p>
-      ) : (
+      {!view.there && <p className={styles.dim}>{t(view.actions.some((a) => a.right === 'direct') ? 'matchday.panel.fromHome' : 'matchday.panel.idle')}</p>}
+      {(view.there || view.actions.some((a) => a.right === 'direct')) && (
         // Hidden, not removed, under an open menu: the focus can come back to where it was.
         <div className={mstyles.commandGrid} style={menu ? { visibility: 'hidden' } : undefined}>
+          {view.there && (
+            <div className={mstyles.deedRow} role="group" aria-label={t('matchday.panel.inPerson')}>
+              {view.deeds.map((d) => (
+                <FocusButton
+                  key={d.deed}
+                  className={mstyles.command}
+                  disabled={menu !== null || d.blocked !== null}
+                  onPress={() => void doIt(d.deed)}
+                >
+                  {[
+                    t(`matchday.panel.deed.${d.deed}`),
+                    ...(d.cooldown > 0 ? [t('matchday.panel.cooldown', { minutes: d.cooldown })] : []),
+                    ...(d.left !== null ? [t('matchday.panel.times', { count: d.left })] : []),
+                  ].join(' · ')}
+                </FocusButton>
+              ))}
+            </div>
+          )}
           {view.actions.map((a) => {
             if (a.action === 'chant') {
               return (

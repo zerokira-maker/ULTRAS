@@ -128,24 +128,26 @@ export function buildSetup(form: NewGameForm): NewGameSetup {
 
 /* -------------------------------------------------------------- role options */
 
-/** Roles worth showing: held, applied, or applicable (not blocked by 'notApplicable'/'unknownRole'). */
-export function visibleRoles(roles: readonly RoleOptionView[], showAll: boolean): RoleOptionView[] {
-  return roles.filter(
-    (r) => showAll || r.held || r.applied || !r.blockers.some((b) => b === 'notApplicable' || b === 'unknownRole'),
-  );
-}
-
 export function canApply(role: RoleOptionView): boolean {
   return role.blockers.length === 0 && !role.applied && !role.held;
 }
 
-/** Groups roles by level, keeping the order given. */
-export function groupRolesByLevel(roles: readonly RoleOptionView[]): Array<{ level: number; roles: RoleOptionView[] }> {
-  const out: Array<{ level: number; roles: RoleOptionView[] }> = [];
-  for (const r of roles) {
-    const last = out[out.length - 1];
-    if (last && last.level === r.level) last.roles.push(r);
-    else out.push({ level: r.level, roles: [r] });
-  }
-  return out;
+export type RoleState = 'held' | 'past' | 'applied' | 'open' | 'below' | 'locked' | 'ladder';
+
+/** Where a role of the tree stands for him. A step he is past, or an office he has had, is done. */
+export function stateOf(role: RoleOptionView): RoleState {
+  if (role.current) return 'held';
+  if (role.applied) return 'applied';
+  if (canApply(role)) return 'open';
+  if (role.past || role.held) return 'past';
+  if (role.blockers.includes('below')) return 'below';
+  return role.blockers.includes('notApplicable') ? 'ladder' : 'locked';
+}
+
+const LACKS = ['requiresRole', 'respect', 'daysInGroup', 'window', 'money', 'cooldown', 'noVacancy', 'noGroup', 'expelled', 'barred'] as const;
+export type Lack = (typeof LACKS)[number];
+
+/** What is missing to apply, the hardest things first. */
+export function lacks(role: RoleOptionView): Lack[] {
+  return LACKS.filter((b) => role.blockers.includes(b));
 }

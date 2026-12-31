@@ -9,8 +9,9 @@ import {
   candidacyScore,
   evaluateApplications,
   grantProtagonistRole,
+  grantWithNotice,
 } from '@/sim/career/promotion';
-import { memberLevel } from '@/sim/career/roles';
+import { memberLevel, officeLeftFor } from '@/sim/career/roles';
 import { validateProtagonistSetup } from '@/sim/career/setup';
 import { careerSystem } from '@/sim/career/system';
 import {
@@ -21,7 +22,7 @@ import {
   resolveDueTasks,
 } from '@/sim/career/tasks';
 import { processMonthlyJob, rollAbsence } from '@/sim/career/job';
-import { getMatchPlans } from '@/sim/career/views';
+import { getCareerOptions, getMatchPlans } from '@/sim/career/views';
 import { affiliatedGroup } from '@/sim/events/context';
 import { footballSystem } from '@/sim/football/system';
 import { groupLeaderId, supervisorFor } from '@/sim/group/queries';
@@ -231,7 +232,7 @@ describe('candidacy and promotion', () => {
     expect(ctx.world.inbox.at(-1)?.bodyKey).toBe('inbox.career.applicationRejected.body.outscored');
   });
 
-  it('specializations take the primary slot and keep base roles implied', () => {
+  it('two offices at most: a third one takes the place of the lower, base roles stay implied', () => {
     const ctx = testContext();
     const p = getProtagonist(ctx.world);
     grantProtagonistRole(ctx, 'card-holder');
@@ -243,16 +244,90 @@ describe('candidacy and promotion', () => {
     expect(p.roles).toEqual(['photographer', 'drummer']);
     expect(applicationBlockers(ctx.world, ctx.data, 'card-holder')).toContain('alreadyHeld');
     p.status.respect = 50;
-    expect(applicationBlockers(ctx.world, ctx.data, 'flag-waver')).toContain('slotsFull');
+    expect(applicationBlockers(ctx.world, ctx.data, 'flag-waver')).toEqual([]);
+    expect(officeLeftFor(ctx.data, p, 'flag-waver')).toBe('drummer');
     expect(CAREER_COMMAND_HANDLERS.resignRole(ctx, { type: 'resignRole', roleId: 'drummer' })).toEqual({
       ok: true,
     });
-    expect(applicationBlockers(ctx.world, ctx.data, 'flag-waver')).not.toContain('slotsFull');
+    expect(officeLeftFor(ctx.data, p, 'flag-waver')).toBeNull();
     CAREER_COMMAND_HANDLERS.resignRole(ctx, { type: 'resignRole', roleId: 'photographer' });
     expect(p.roles).toEqual(['card-holder']);
     expect(
       CAREER_COMMAND_HANDLERS.resignRole(ctx, { type: 'resignRole', roleId: 'card-holder' }),
     ).toMatchObject({ ok: false });
+  });
+
+  /** In the group for years, with these offices one after the other. */
+  function inOffice(...roles: string[]) {
+    const ctx = testContext();
+    const p = getProtagonist(ctx.world);
+    grantProtagonistRole(ctx, 'card-holder');
+    for (const r of roles) grantProtagonistRole(ctx, r);
+    p.joinedOn = '2010-01-01';
+    p.status.respect = 100;
+    p.personalMoney = 1000;
+    return { ctx, p, blockers: (r: string) => applicationBlockers(ctx.world, ctx.data, r) };
+  }
+
+  it('the higher office is the main one, whatever order they came in', () => {
+    const { ctx, p } = inOffice('treasurer', 'drummer');
+    expect(p.roles).toEqual(['treasurer', 'drummer']);
+    // A game begun before the rule: put right the first day.
+    p.roles = ['drummer', 'treasurer'];
+    careerSystem.onDayStart!(ctx);
+    expect(p.roles).toEqual(['treasurer', 'drummer']);
+  });
+
+  it('nobody applies downwards, on the same level he can change branch', () => {
+    expect(inOffice('treasurer').blockers('drummer')).toContain('below');
+    expect(inOffice('treasurer').blockers('merchandising')).toContain('below');
+    expect(inOffice('choreo-officer').blockers('security-team')).not.toContain('below');
+    // The only step that leads to what he is already, on the same level.
+    expect(inOffice('vice-leader').blockers('board-member')).toContain('below');
+    expect(inOffice('chief-chant-leader').blockers('board-member')).not.toContain('below');
+    // Whoever speaks for the curva can still lead his group.
+    expect(inOffice('curva-spokesperson').blockers('group-leader')).not.toContain('below');
+    // The reference of the whole curva would lose his place for the one that leads to it.
+    expect(inOffice('capo-ultras', 'group-leader').blockers('curva-spokesperson')).toContain('below');
+    // The card and the active membership are not offices: they are what comes before.
+    expect(inOffice('drummer').blockers('active-member')).toEqual(['alreadyHeld']);
+  });
+
+  it('an office held in the past opens the next ones, a step of every member does not', () => {
+    const { ctx, p, blockers } = inOffice('choreo-officer');
+    expect(blockers('choreo-head')).not.toContain('requiresRole');
+    CAREER_COMMAND_HANDLERS.resignRole(ctx, { type: 'resignRole', roleId: 'choreo-officer' });
+    expect(p.roles).toEqual(['card-holder']);
+    expect(blockers('choreo-head')).not.toContain('requiresRole');
+    expect(blockers('treasurer')).toContain('requiresRole');
+    // Active member once, now with the card alone.
+    p.career.roleHistory.push({ roleId: 'active-member', from: '2020-01-01', to: '2021-01-01' });
+    expect(blockers('trip-organizer')).toContain('requiresRole');
+    const options = getCareerOptions(ctx.world, ctx.data).roles;
+    expect(options.filter((r) => r.past).map((r) => r.roleId)).toEqual(['choreo-officer']);
+  });
+
+  it('winning a third office leaves the lower one, and the message says which', () => {
+    const { ctx, p } = inOffice('drummer', 'choreo-officer');
+    expect(getCareerOptions(ctx.world, ctx.data).roles.find((r) => r.roleId === 'choreo-head')!.leaves).toBe('drummer');
+    grantWithNotice(ctx, 'choreo-head', 'X');
+    expect(p.roles).toEqual(['choreo-head', 'choreo-officer']);
+    expect(ctx.world.inbox.at(-1)).toMatchObject({ bodyKey: 'inbox.career.roleGranted.bodyLeft', params: { left: 'drummer' } });
+    expect(p.career.roleHistory.find((s) => s.roleId === 'drummer')!.to).toBe(ctx.world.date);
+  });
+
+  it('nobody loses the lead of the group for an office of the curva', () => {
+    const { p, ctx } = inOffice('group-leader', 'curva-spokesperson');
+    expect([...p.roles].sort()).toEqual(['curva-spokesperson', 'group-leader']);
+    grantProtagonistRole(ctx, 'capo-ultras');
+    expect(p.roles).toEqual(['capo-ultras', 'group-leader']);
+  });
+
+  it('a candidacy overtaken by a higher office is dropped', () => {
+    const { ctx, p } = inOffice('choreo-officer');
+    p.career.applications.push({ roleId: 'security-team', appliedOn: ctx.world.date });
+    grantProtagonistRole(ctx, 'choreo-head');
+    expect(p.career.applications).toEqual([]);
   });
 });
 

@@ -63,7 +63,7 @@ export async function answerPending(page: Page): Promise<void> {
   if (!screen.startsWith('Inbox')) await nav.getByRole('button', { name: screen, exact: true }).click();
 }
 
-/** The protagonist leads the chants of the sector: level 2, enough to use the curva panel. */
+/** The protagonist is the main chant leader: the first role with the whole curva panel in its hands. */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function asChantLeader(save: any): void {
   const world = save.world;
@@ -74,11 +74,12 @@ function asChantLeader(save: any): void {
   me.groupId = group.id;
   me.career.affiliatedGroupId = group.id;
   me.career.seasonTicketSeason = world.season;
-  me.roles = ['sector-chant-leader'];
+  me.roles = ['chief-chant-leader'];
   me.joinedOn = '2020-01-01';
   me.status.respect = 60;
   group.memberIds.push(me.id);
-  group.roles['sector-chant-leader'] = [me.id];
+  for (const id of group.roles['chief-chant-leader'] ?? []) world.members[id].roles = ['active-member'];
+  group.roles['chief-chant-leader'] = [me.id];
 }
 
 /** A match being played, with the curva panel in the protagonist's hands. */

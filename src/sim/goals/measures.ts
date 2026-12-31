@@ -11,6 +11,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { GoalDef, GoalMeasure, GoalMeasureType } from '@/data/schemas/goals';
 import { shutOutOf } from '@/sim/career/attendance';
+import { rightOf } from '@/sim/career/powers';
 import { holdsOrImplies, memberLevel } from '@/sim/career/roles';
 import { homeSchedule, sectorClosed } from '@/sim/club/sector';
 import { affiliatedGroup, statValue } from '@/sim/events/context';
@@ -129,7 +130,7 @@ export function usual(world: World, m: GoalMeasure): number | null {
 
 /**
  * There is still a chance: a rival has to come for a derby, the group must be big enough for the trip or the friends,
- * and shows are asked to who can prepare them (for everybody else it is the leader who decides).
+ * and shows are asked to who decides them (the others can only offer, match by match).
  */
 export function possible(world: World, data: GameData, m: GoalMeasure, target: number): boolean {
   const group = affiliatedGroup(world);
@@ -139,7 +140,7 @@ export function possible(world: World, data: GameData, m: GoalMeasure, target: n
   if (m.type === 'awayPeople') return target <= travellers;
   if (m.type === 'friends') return group !== null && target <= group.memberIds.length * cfg.friendsShare;
   if (m.type !== 'choreographies') return true;
-  if (memberLevel(data, getProtagonist(world)) < data.balance.matchday.access.choreography) return false;
+  if (rightOf(data, getProtagonist(world), data.balance.powers.match.choreography) !== 'direct') return false;
   return !m.derby || homeSchedule(world).some((x) => x.result === null && x.away && isRival(world, data, x.away));
 }
 

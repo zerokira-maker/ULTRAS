@@ -127,7 +127,7 @@ export function expectedSales(world: World, data: GameData, group: Group, type: 
 
 /** The protagonist's group and whether he decides alone or for his leader; else why it is not up to him. */
 export function merchRunner(world: World, data: GameData): { group: Group; alone: boolean } | MerchError {
-  const group = groupRunBy(world, data, [ROLE.merchandising]);
+  const group = groupRunBy(world, data, 'merch');
   return typeof group === 'string' ? group : { group, alone: protagonistLeads(world, data, group.id) };
 }
 

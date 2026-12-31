@@ -16,6 +16,7 @@ import type { MatchStageView } from '@/sim/football/stageView';
 import type { MatchView } from '../../prefs';
 import { getSimClient } from '../../sim/simClient';
 import {
+  breakOf,
   initialPlayback,
   isDone,
   needsFetch,
@@ -27,6 +28,7 @@ import {
   type LinePlayer,
   type PlaybackAction,
   type PlaybackState,
+  type Restart,
   type Speed,
 } from './logic';
 
@@ -59,6 +61,8 @@ export interface MatchPlayback {
   show: Show | null;
   still: boolean;
   running: boolean;
+  /** The break on the screen and what comes after it: the match waits for the user, once its line is over. */
+  restart: Restart | null;
   listener: MutableRefObject<PitchListener | null>;
   /** Fetches the lines of a curva action: no minute is simulated, also while paused. */
   fetchActionLines: () => void;
@@ -134,7 +138,9 @@ export function useMatchPlayback(
     }
   }, [matchId, apply]);
 
-  const running = player !== null && !state.paused && !held && !errorKey && !isDone(state);
+  const restart = breakOf(state);
+  const resting = restart !== null && state.resting;
+  const running = player !== null && !state.paused && !held && !errorKey && !isDone(state) && !resting;
   useEffect(() => {
     if (!player || !running) return;
     player.onCue = (cue, spot) => {
@@ -144,6 +150,7 @@ export function useMatchPlayback(
     };
     const rate = (line: Parameters<typeof rateOf>[1]) => rateOf(pacing, line, now.current.speed);
     const next = () => {
+      if (breakOf(now.current)) return null;
       const [line, after] = now.current.queue;
       return line ? ([line, after ?? null] as const) : null;
     };
@@ -177,8 +184,9 @@ export function useMatchPlayback(
         speaker.play(score);
         score.sounds.length = 0;
       }
+      const waits = breakOf(now.current) !== null;
       const ahead = player.over || !player.line ? 0 : ((player.duration - player.t) * TICK) / rate(player.line);
-      if (needsFetch(now.current) && ahead <= LEAD) void fetchMore();
+      if (!waits && needsFetch(now.current) && ahead <= LEAD) void fetchMore();
       // Nothing to play: the time spent waiting is not made up for.
       if (player.over) budget = 0;
       // Nobody is looking: nothing to draw, and slow timers are not lost frames.
@@ -192,6 +200,7 @@ export function useMatchPlayback(
         if (player.fresh) listener.current?.frame(1, since, false);
         player.fresh = false;
       } else listener.current?.frame(player.over || !player.line ? 1 : Math.min(1, (budget * rate(player.line)) / TICK), since, false);
+      if (waits && player.over) return apply({ type: 'rest' });
       schedule();
     };
     const schedule = () => {
@@ -241,5 +250,5 @@ export function useMatchPlayback(
       .catch(() => undefined);
   }, [matchId, apply]);
 
-  return { state, apply, centre, errorKey, show, still, running, listener, fetchActionLines };
+  return { state, apply, centre, errorKey, show, still, running, restart, listener, fetchActionLines };
 }

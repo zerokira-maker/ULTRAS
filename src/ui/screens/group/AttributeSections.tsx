@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { HIDDEN_KEYS, type AttributeKey, type HiddenKey } from '@/data/schemas/people';
 import type { HiddenAttributeView } from '@/sim/members/knowledge';
 import { ATTRIBUTE_GROUPS } from '../career/logic';
+import { FactWord } from '../../guide/Words';
 import { AttributeCell } from '../ProfileScreen';
 import { hiddenText } from './logic';
 import styles from '../screens.module.css';
@@ -23,7 +24,7 @@ export function AttributeSections({
           <h3>{t(`profile.group.${g}`)}</h3>
           <ul className={cstyles.attrGrid}>
             {ATTRIBUTE_GROUPS[g].map((k) => (
-              <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={attributes[k]} />
+              <AttributeCell key={k} t={t} attribute={k} value={attributes[k]} />
             ))}
           </ul>
         </section>
@@ -35,10 +36,10 @@ export function AttributeSections({
           {HIDDEN_KEYS.map((k) => {
             const h = hidden[k];
             return h.value !== null ? (
-              <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={h.value} />
+              <AttributeCell key={k} t={t} attribute={k} value={h.value} />
             ) : (
               <li key={k} className={cstyles.attr}>
-                <span>{t(`attribute.${k}`)}</span>
+                <FactWord row topic={`attribute.${k}`} label={t(`attribute.${k}`)} />
                 <span className={`${cstyles.attrValue} ${cstyles.unknown}`} aria-label={t('profile.hiddenValue')}>
                   {hiddenText(h)}
                 </span>

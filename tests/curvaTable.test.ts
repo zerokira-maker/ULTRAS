@@ -56,7 +56,7 @@ const MSG = ['curvaMsg'].join('');
 const quiet = (mutate: (d: GameData) => void = () => undefined): GameData =>
   dataWith((d) => {
     d.balance.curva.common.vote.noise = 0;
-    d.balance.trips.plan.minLevel = 0;
+    d.balance.powers.boardLevel = 0;
     d.balance.events.noEventsDays = 0;
     mutate(d);
   });

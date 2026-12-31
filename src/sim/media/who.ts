@@ -20,16 +20,13 @@ export const MEDIA_ERRORS = [
 export type MediaError = (typeof MEDIA_ERRORS)[number];
 export const mediaErrorKey = (e: MediaError): string => `error.media.${e}`;
 
-const SPEAKERS = [ROLE.communicationsHead, ROLE.viceLeader];
-const MANAGERS = [ROLE.socialMediaManager, ...SPEAKERS];
-
 /** The group whose page the protagonist can post on, or why he cannot. */
 export const managedGroup = (world: World, data: GameData): Group | MediaError =>
-  groupRunBy(world, data, MANAGERS);
+  groupRunBy(world, data, 'page');
 
 /** The group he issues statements for, or why he does not. */
 export const spokenGroup = (world: World, data: GameData): Group | MediaError =>
-  groupRunBy(world, data, SPEAKERS);
+  groupRunBy(world, data, 'statements');
 
 const isFor = (who: Group | MediaError, group: Group): boolean =>
   typeof who !== 'string' && who.id === group.id;

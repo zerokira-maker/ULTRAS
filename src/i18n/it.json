@@ -346,7 +346,8 @@
       },
       "roleGranted": {
         "title": "Nuovo ruolo",
-        "body": "Da oggi sei $t(role.{roleId}.name) del gruppo {group}."
+        "body": "Da oggi sei $t(role.{roleId}.name) del gruppo {group}.",
+        "bodyLeft": "Da oggi sei $t(role.{roleId}.name) del gruppo {group}. Due incarichi sono il massimo: hai lasciato quello di $t(role.{left}.name), che resta nella tua storia."
       },
       "missedMatch": {
         "title": "Partita saltata",
@@ -650,7 +651,6 @@
       "invalidAge": "Età non valida.",
       "unknownOccupation": "Occupazione non valida.",
       "occupationAge": "Occupazione non compatibile con l'età.",
-      "slotsFull": "Hai già un ruolo principale e uno secondario: lasciane uno prima.",
       "cannotResign": "Non puoi lasciare questo ruolo.",
       "noProposal": "Proposta non più valida.",
       "expelled": "Quel gruppo ti ha espulso.",
@@ -658,7 +658,8 @@
       "alreadyMember": "Sei già tesserato: non puoi cambiare gruppo.",
       "unknownGroup": "Gruppo non presente in curva.",
       "sameGroup": "Frequenti già questo gruppo.",
-      "partnerAge": "Per avere già una relazione servono almeno 18 anni."
+      "partnerAge": "Per avere già una relazione servono almeno 18 anni.",
+      "below": "È un gradino più in basso di dove sei: non ci si candida all'indietro."
     },
     "events": {
       "decisionNotFound": "Decisione non trovata.",
@@ -702,7 +703,8 @@
         "tooManyChants": "La scaletta è già al massimo.",
         "duplicate": "Elemento ripetuto.",
         "unknownMember": "Persona non trovata nel gruppo.",
-        "tooManyAssigned": "Troppe persone assegnate a questo compito."
+        "tooManyAssigned": "Troppe persone assegnate a questo compito.",
+        "asked": "Hai già chiesto: per questa partita la risposta è quella."
       },
       "banner": {
         "empty": "Scrivi il testo dello striscione.",
@@ -725,7 +727,10 @@
         "nothingToAnswer": "Nessun coro avversario a cui rispondere.",
         "noChant": "La scaletta è vuota: scegli un coro dalla libreria.",
         "forbidden": "Con il tuo ruolo non guidi la curva.",
-        "noFlags": "Non avete portato bandiere allo stadio."
+        "noFlags": "Non avete portato bandiere allo stadio.",
+        "absent": "Non sei allo stadio.",
+        "enough": "Per questa partita hai già fatto abbastanza.",
+        "noDrums": "Oggi in curva non ci sono tamburi."
       }
     },
     "rivals": {
@@ -890,7 +895,6 @@
     "title": "Trasferte",
     "funds": "Cassa del gruppo: {treasury} · Soldi personali: {money}",
     "noGroup": "Non frequenti nessun gruppo: non c'è una trasferta da organizzare.",
-    "noAccess": "Le trasferte le organizza chi ha un ruolo di livello {level} o superiore. Puoi comunque consultare il piano.",
     "noMatch": "Nessuna trasferta in calendario.",
     "matchSelect": "Partita",
     "matchTitle": "Trasferta contro {opponent, il}",
@@ -16340,8 +16344,6 @@
   },
   "careerScreen": {
     "title": "Carriera",
-    "held": "Ruolo attuale",
-    "applied": "Candidatura in corso",
     "chance": "Possibilità: {chance}",
     "chanceLevel": {
       "low": "basse",
@@ -16364,9 +16366,66 @@
     "hubCost": "Un passaggio in sede costa {cost}.",
     "visitHub": "Passa in sede",
     "matches": "Prossime partite",
-    "roles": "Ruoli",
-    "showAll": "Mostra tutti",
-    "levelLabel": "Livello {level}"
+    "levelLabel": "Livello {level}",
+    "tabs": {
+      "now": "Adesso",
+      "roles": "Ruoli",
+      "label": "Parti della carriera"
+    },
+    "where": "Sei {role}, livello {level}.",
+    "whereTwo": "Sei {role} e {second}, livello {level}.",
+    "rule": "L'albero si legge dall'alto in basso. Puoi avere al massimo due incarichi: se ne vinci un terzo, lasci il più basso. Un incarico avuto in passato vale ancora per aprire i successivi. Non ci si candida per un gradino più basso.",
+    "rows": {
+      "0": "Fuori dal gruppo",
+      "1": "Nel gruppo",
+      "4": "Direttivo",
+      "5": "Vertice",
+      "offices1": "Livello 1",
+      "offices2": "Livello 2",
+      "offices3": "Livello 3"
+    },
+    "area": {
+      "voice": "Cori, tamburi, bandiere",
+      "colour": "Striscioni e coreografie",
+      "word": "Voce del gruppo e giovani",
+      "house": "Sede, cassa, materiale",
+      "road": "Trasferte e rapporti",
+      "guard": "Sicurezza e quartieri"
+    },
+    "state": {
+      "held": "Il tuo ruolo",
+      "past": "Già fatto",
+      "applied": "Candidatura in corso",
+      "open": "Puoi candidarti",
+      "below": "Superato",
+      "locked": "Ti manca: {what}",
+      "ladder": "Arriva da solo",
+      "lockedMany": "Ti mancano {count} cose"
+    },
+    "lack": {
+      "requiresRole": "un ruolo prima",
+      "respect": "rispetto",
+      "daysInGroup": "tempo",
+      "window": "il periodo",
+      "money": "soldi",
+      "cooldown": "aspettare",
+      "noVacancy": "un posto",
+      "noGroup": "un gruppo",
+      "expelled": "il gruppo",
+      "barred": "fiducia"
+    },
+    "link": {
+      "from": "porta qui",
+      "to": "si apre dopo"
+    },
+    "needsTitle": "Cosa serve",
+    "now": "{text} (ora {now})",
+    "ok": "fatto",
+    "missing": "manca",
+    "leaves": "Hai già due incarichi: se vinci questo lasci quello di $t(role.{roleId}.name).",
+    "opensTitle": "Dopo si aprono",
+    "opensNothing": "È il punto più alto di questo ramo.",
+    "treeLabel": "Albero dei ruoli"
   },
   "matchdayBar": {
     "home": "Oggi si gioca in casa contro {opponent, il}, ore {kickoff}.",
@@ -16384,6 +16443,11 @@
     "simulate": "Simula",
     "pause": "Pausa",
     "resume": "Riprendi",
+    "restart": {
+      "H2": "Inizia secondo tempo",
+      "ET1": "Inizia i supplementari",
+      "PENS": "Inizia i rigori"
+    },
     "speed": "Velocità",
     "speedOption": {
       "1": "1×",
@@ -16609,7 +16673,8 @@
       "anonymous": "Si parla di te come $t(role.{roleId}.name).",
       "expires": "Scade {date, il_day}",
       "accept": "Accetta",
-      "decline": "Rifiuta"
+      "decline": "Rifiuta",
+      "leaves": "Hai già due incarichi: se accetti lasci quello di $t(role.{roleId}.name)."
     },
     "split": {
       "asLeader": "La tua fazione è pronta a lasciare il gruppo e ti vuole alla guida del nuovo.",
@@ -17902,6 +17967,84 @@
       "banner": {
         "ok": "Compare uno striscione in curva, il messaggio si legge dal campo.",
         "failed": "Gli steward fanno togliere lo striscione prima che si legga."
+      },
+      "refused": {
+        "v1": "Lo proponi a chi comanda in balaustra: fa di no con la testa.",
+        "v2": "Provi a dire la tua, ma dal megafono ti fanno segno di aspettare.",
+        "v3": "La tua idea arriva fino in balaustra e lì si ferma: non adesso."
+      },
+      "sing": {
+        "ok": {
+          "v1": "Canti a squarciagola: chi ti sta accanto ti viene dietro.",
+          "v2": "La voce ti gratta, ma continui: la tua fila non molla.",
+          "v3": "Attacchi il coro da solo, tre file più giù lo riprendono."
+        }
+      },
+      "lead": {
+        "ok": {
+          "v1": "Prendi il megafono e ti giri verso i gradoni: la curva alza il volume.",
+          "v2": "Dalla balaustra chiami le mani: rispondono fino in cima."
+        }
+      },
+      "wave": {
+        "ok": {
+          "v1": "Sbandieri finché le braccia tengono: il telo si vede dall'altra parte dello stadio.",
+          "v2": "La tua bandiera sale e gira larga sopra le teste."
+        }
+      },
+      "drum": {
+        "ok": {
+          "v1": "Batti il tempo sul tamburo: i cori smettono di correre e vanno insieme.",
+          "v2": "Il tuo tamburo riparte e il settore gli va dietro."
+        }
+      },
+      "hold": {
+        "ok": {
+          "v1": "Tieni teso lo striscione: le pieghe spariscono, dal campo si legge.",
+          "v2": "Rimetti a posto il telo e resti lì a guardarlo."
+        }
+      },
+      "handOut": {
+        "ok": {
+          "v1": "Passi bandiere e aste di mano in mano: chi era fermo si rimette in moto.",
+          "v2": "Fai girare il materiale fra le file: la curva riprende fiato e colore."
+        }
+      },
+      "film": {
+        "ok": {
+          "v1": "Filmi la curva dal basso: è il video che domani gireranno in tanti.",
+          "v2": "Riprendi i gradoni mentre cantano. Le facce restano fuori dall'inquadratura."
+        }
+      },
+      "post": {
+        "ok": {
+          "v1": "Racconti la partita sulla pagina del gruppo: chi è rimasto a casa segue da lì.",
+          "v2": "Due righe e una foto sulla pagina: le condivisioni partono subito."
+        }
+      },
+      "round": {
+        "ok": {
+          "v1": "Giri fra i gradoni, stringi mani, ascolti: qualcuno ti chiede del gruppo.",
+          "v2": "Passi fra le file a salutare chi viene da solo."
+        }
+      },
+      "collect": {
+        "ok": {
+          "v1": "Passi col barattolo fra le file: monete, qualche biglietto, due battute.",
+          "v2": "Il barattolo fa il giro del settore e torna più pesante."
+        }
+      },
+      "calm": {
+        "ok": {
+          "v1": "Ti metti in mezzo e abbassi le mani: chi si scaldava torna a guardare il campo.",
+          "v2": "Due parole a chi urlava verso la vetrata: per ora basta così."
+        }
+      },
+      "stewards": {
+        "ok": {
+          "v1": "Parli con il capo degli steward: per stavolta chiudono un occhio.",
+          "v2": "Scendi a parlare con gli steward e la cosa si sgonfia."
+        }
       }
     },
     "curvaIncident": {
@@ -20266,7 +20409,6 @@
     "previewTitle": "Previsione",
     "preview": "Indice di tifo atteso: {base} senza piano, {planned} con il piano attuale.",
     "standing": "Rapporto con la società: {relation} · Attenzione sul gruppo: {heat}",
-    "noAccess": "Con il tuo ruolo attuale non puoi modificare questa parte.",
     "openPlan": "Piano",
     "openPlanFor": "Piano partita contro {opponent}",
     "hint": {
@@ -20365,7 +20507,26 @@
       "bannerSend": "Esponi",
       "risk": "rischio {risk}",
       "closed": "Settore chiuso: oggi la curva non è allo stadio.",
-      "banned": "Trasferta vietata: oggi la curva non è allo stadio."
+      "banned": "Trasferta vietata: oggi la curva non è allo stadio.",
+      "propose": "Proponi: {action}",
+      "times": "ancora {count}",
+      "fromHome": "Non sei allo stadio: da casa arrivano solo gli ordini di chi comanda.",
+      "idle": "Oggi, da dove sei, in curva non puoi fare niente.",
+      "deed": {
+        "sing": "Canta a squarciagola",
+        "lead": "Prendi il megafono",
+        "wave": "Sbandiera",
+        "drum": "Batti il tamburo",
+        "hold": "Tieni teso lo striscione",
+        "handOut": "Passa bandiere e materiale",
+        "film": "Filma la curva",
+        "post": "Racconta la partita in diretta",
+        "round": "Gira fra i gradoni",
+        "collect": "Passa col barattolo",
+        "calm": "Calma gli animi",
+        "stewards": "Parla con gli steward"
+      },
+      "inPerson": "Di persona"
     },
     "noGuests": "Il settore ospiti sarà vuoto: ai tifosi {opponent, del} la trasferta è vietata."
   },
@@ -23159,6 +23320,148 @@
         "v49": "È entrato un altro gatto bianco, senza punto grigio. {pet} l'ha guardato finché non è uscito.",
         "v50": "{pet} ha spinto un bicchiere giù dal tavolo, guardando negli occhi chi gli stava dicendo di no."
       }
+    }
+  },
+  "powers": {
+    "nobody": "chi guida il gruppo",
+    "who": "{name} ({role})",
+    "none": "Se ne occupa {who}. Il tuo ruolo qui non ha voce in capitolo.",
+    "ask": "Decide {who}. Puoi offrirti di occupartene tu, per questa partita: la risposta è una sola.",
+    "askButton": "Offriti di occupartene",
+    "granted": "Per questa partita te ne occupi tu: {who} ha detto di sì.",
+    "refused": "Per questa partita non tocca a te: {who} ha detto di no."
+  },
+  "guide": {
+    "inPerson": "Di persona",
+    "directs": "Dirige",
+    "asks": "Può solo proporre",
+    "needsTitle": "Per arrivarci:",
+    "skills": "Si guarda a:",
+    "opens": "Apre la strada a:",
+    "usedBy": "In partita:",
+    "askedBy": "Conta per diventare:",
+    "wholeMatch": "tutta la partita e la trasferta",
+    "wholeGroup": "tutto il resto del gruppo",
+    "restOfMatch": "ogni altra parte della partita",
+    "needs": {
+      "anyRole": "uno di questi ruoli, ora o in passato: {roles}",
+      "oneRole": "essere, o essere stato, {roles}",
+      "respect": "rispetto {respect}",
+      "days": "{days} giorni nel gruppo",
+      "fee": "{fee} di quota",
+      "months": "candidature solo in {months}",
+      "vacancy": "un posto libero"
+    },
+    "ladder": {
+      "occasional-fan": "È il punto di partenza.",
+      "season-ticket-holder": "Compra l'abbonamento, quando la campagna è aperta.",
+      "curva-fan": "Vai in curva {matches} volte nella stessa stagione.",
+      "sympathizer": "Oltre alla curva, passa {visits} volte in sede e fatti ben volere da qualcuno del gruppo."
+    },
+    "level": {
+      "0": "Decidi solo per te: dove stare, quando andare, con chi legare.",
+      "1": "Ricevi compiti dai responsabili e puoi dire la tua su cosa portare dentro lo stadio.",
+      "2": "Puoi proporre nomine al direttivo.",
+      "3": "Puoi richiamare un membro e proporre qualunque parte della partita.",
+      "4": "Voti in direttivo, decidi se affrontare uno scontro, puoi sospendere o degradare un membro e chiedere la sfiducia del capo.",
+      "5": "Decidi tu: nomine, espulsioni, linea del gruppo."
+    },
+    "part": {
+      "choreography": "la coreografia",
+      "setlist": "la scaletta dei cori",
+      "banners": "gli striscioni",
+      "flagWavers": "chi sbandiera",
+      "drummers": "chi suona i tamburi",
+      "stewards": "il servizio d'ordine",
+      "protest": "la contestazione",
+      "arrival": "l'arrivo allo stadio",
+      "carried": "cosa portare dentro",
+      "trip": "la trasferta"
+    },
+    "command": {
+      "chant": "i cori",
+      "choreography": "il via alla coreografia",
+      "flags": "le sbandierate",
+      "clap": "i battimani",
+      "silence": "il silenzio di protesta",
+      "protest": "i cori di protesta",
+      "answer": "la risposta ai cori ospiti",
+      "pyro": "la pirotecnica",
+      "banner": "lo striscione estemporaneo"
+    },
+    "area": {
+      "page": "la pagina del gruppo",
+      "statements": "i comunicati",
+      "club": "i rapporti con la società",
+      "trials": "i processi",
+      "legalFund": "la cassa legale",
+      "accounts": "il controllo dei conti",
+      "collection": "la colletta",
+      "party": "le feste in sede",
+      "merch": "il materiale in vendita",
+      "equipment": "l'attrezzatura",
+      "hq": "il cambio di sede",
+      "ties": "i gemellaggi"
+    },
+    "attribute": {
+      "voice": "Quanto arriva lontano la voce. Con la Resistenza fa il volume della curva, con la Conoscenza cori decide come esce un coro, con la Leadership quanto vale il lanciacori. Cresce stando in curva; passati i quarant'anni può calare.",
+      "stamina": "Quanto si regge a cantare per novanta minuti. Nel volume della curva vale quanto la Voce. Cresce stando in curva; passati i quarant'anni può calare.",
+      "rhythm": "Il tempo sul tamburo. Dei tamburini, più è alto e più i cori vanno insieme.",
+      "flagWaving": "La mano con la bandiera. Di chi sbandiera, più è alto e più la curva si vede.",
+      "craft": "Mani buone con vernice, stoffa e attrezzi. Conta nei compiti di pittura e di montaggio e in qualche evento.",
+      "creativity": "Idee e occhio. Conta nei compiti su striscioni, foto e coreografie. In chi cura il materiale in vendita, con la Gestione denaro, fa vendere di più.",
+      "chantKnowledge": "Quanti cori si conoscono, e quanto bene. Con la Voce decide come esce un coro difficile. Cresce stando in curva e passando in sede.",
+      "passion": "Quanto si tiene alla squadra. Negli altri membri decide quanto spesso vengono allo stadio. La tua cresce stando nel cuore della curva.",
+      "loyalty": "Quanto ci si sente parte del gruppo. Chi entra con più lealtà parte più attaccato, ed è più difficile che se ne vada.",
+      "courage": "Quanto si regge davanti al pericolo. Dopo la Fisicità è ciò che pesa di più nella forza del gruppo in uno scontro, e dice chi si fa avanti.",
+      "discipline": "Quanto si sta alle regole del gruppo. Conta in parecchi compiti ed eventi.",
+      "determination": "Quanto si insiste quando le cose vanno storte. Conta in alcuni compiti ed eventi.",
+      "composure": "Quanto si resta lucidi sotto pressione. È fra quelle che contano in più eventi; serve anche per scoprire chi parla con la questura. Cresce con gli anni.",
+      "aggression": "Quanto si cerca lo scontro. Chi ne ha tanta si fa avanti per primo e litiga di più con gli altri; un capo aggressivo accetta scontri che un altro eviterebbe.",
+      "temperament": "Quanto ci si scalda in fretta. Si vede nelle parole: post più duri da chi tiene la pagina, comunicati più duri dal capo.",
+      "leadership": "Quanto gli altri ti seguono. Conta nel lanciacori, nel capo (il suo gruppo cresce di più in curva), nel cercare chi parla con la questura, e in molti eventi. Cresce con gli anni.",
+      "charisma": "Quanto si attira e si convince. Conta nella colletta, nel mediare fra i gruppi della curva, nel peso del capo, e in molti eventi.",
+      "ambition": "Quanto si vuole arrivare in alto. Dice che tipo è una persona: nei conti del gioco oggi pesa quasi niente.",
+      "physique": "Forza e stazza. È ciò che pesa di più nella forza del gruppo in uno scontro, e serve per certi lavoretti. Dopo i trent'anni può calare.",
+      "pace": "Quanto si corre. Conta in pochi compiti ed eventi. Dopo i trent'anni può calare.",
+      "fitness": "Quanto regge il corpo nelle giornate lunghe. Conta in pochi compiti ed eventi. Dopo i trent'anni può calare.",
+      "organization": "Quanto si sanno mettere in fila persone, soldi e orari. È fra le più richieste nei compiti. Conta nella forza del gruppo in uno scontro, nei conti del tesoriere, nelle feste e quando proponi una sede nuova.",
+      "negotiation": "Quanto si ottiene parlando. Conta nelle richieste alla società, nei gemellaggi, nel mediare in curva, quando proponi una sede nuova, e quando uno scontro si può evitare trattando.",
+      "communication": "Quanto si sanno dire le cose. Conta nella riuscita dei post e dei comunicati, nelle richieste alla società, e in moltissimi eventi.",
+      "sociability": "Quanto si lega con le persone. Conta nella colletta e nelle feste, nei compiti con gente nuova e in molti eventi. Cresce passando in sede.",
+      "contacts": "Chi si conosce fuori dal gruppo. Conta nei gemellaggi, con la Negoziazione, e in alcuni compiti.",
+      "moneyManagement": "Quanto si sanno far tornare i conti. Conta nella vendita del materiale, nel controllo della cassa e nei compiti con i soldi in mano.",
+      "technology": "Quanto ci si muove fra telefoni, video e pagine. Conta nella riuscita dei post e in qualche compito.",
+      "discretion": "Quanto si sa passare inosservati e tenere un segreto. Conta nei compiti e negli eventi dove è meglio non farsi notare.",
+      "honesty": "Quanto ci si può fidare con i soldi in mano. Un tesoriere poco onesto può prendere dalla cassa.",
+      "reliability": "Quanto uno fa quello che ha detto, quando lo ha detto. Conta in parecchi compiti.",
+      "informantRisk": "Quanto è facile che uno parli con la questura, se lo mettono alle strette: un processo, un DASPO, il morale a terra. Chi ne ha poca non parla.",
+      "consistency": "Se uno rende sempre uguale o va a giornate. Dice che tipo è: nei conti del gioco oggi non pesa.",
+      "pressureResistance": "Quanto uno regge quando lo spingono a parlare o a mollare. Conta in pochi eventi."
+    },
+    "stat": {
+      "groupRespect": "Quanto il gruppo pesa in curva. Il gruppo con più rispetto la guida. Più ce n'è, più si cresce e più si vende. Sale e scende con le partite, le coreografie e gli scontri.",
+      "reputation": "Come vi vedono le tifoserie del resto d'Italia. Sale soprattutto con le trasferte. Conta nei gemellaggi, nei seguaci della pagina e in quanto forti vi credono gli altri.",
+      "publicImage": "Cosa pensano di voi la città e i giornali. Se è bassa, la questura si insospettisce prima, i giornali sono più duri e la società si fida meno.",
+      "cohesion": "Quanto il gruppo è unito. Viene dalle relazioni, dai risultati, dal morale, dalle fazioni e dalla distanza fra le idee. Se è alta ci si batte meglio, si raccoglie di più e si cresce; se è bassa il gruppo può spaccarsi.",
+      "groupHeat": "Quanto la questura guarda il gruppo. Più è alta, più controlli ai cancelli, perquisizioni e trasferte vietate. Se non succede niente cala da sola, piano.",
+      "tension": "Quanto sono lontane fra loro le fazioni del gruppo. Abbassa la coesione, e se è alta può portare a una scissione.",
+      "treasury": "I soldi del gruppo, non i tuoi. Pagano l'affitto, il materiale, le coreografie e i mezzi per le trasferte.",
+      "legalFund": "I soldi messi da parte per gli avvocati. Quando non bastano, per i membri paga la cassa del gruppo, finché può; per te, le tue tasche.",
+      "clubRelation": "Quanto la società vi ascolta. Conta quando chiedete qualcosa, e in quello che vi lasciano portare dentro lo stadio.",
+      "respect": "Quanto si è rispettati in curva. Apre i ruoli, pesa nelle candidature e quando si propone qualcosa. Quando è molto alto cala da solo, se non lo si tiene vivo.",
+      "morale": "Come uno sta con il gruppo. Fa salire o scendere la coesione e la forza in uno scontro; un membro con il morale a terra può andarsene.",
+      "condition": "Quanto si è a posto fisicamente. Se è bassa, in uno scontro è più facile farsi male. Torna da sola, un po' al giorno.",
+      "availability": "Quanto tempo lasciano libero il lavoro e la famiglia. Negli altri membri decide quanto spesso vengono allo stadio.",
+      "attachment": "Quanto uno si sente legato al gruppo. Se scende troppo, se ne va.",
+      "relation": "Che rapporto avete, da -100 a 100. Conta quando ti candidi, nei voti e quando gli proponi qualcosa. Cresce frequentandosi.",
+      "heat": "Quanto la questura guarda te. Se sale possono convocarti in questura o perquisirti casa. Se non succede niente cala da sola, piano.",
+      "orientation": "Da che parte si sta e, accanto, quanto conta. Se sei lontano dagli altri è più difficile andare d'accordo e avere i loro voti.",
+      "standing": "Quanto ti tengono in considerazione al lavoro. Cala con le assenze: se scende troppo, il posto lo perdi.",
+      "partner": "Quanto va bene fra voi. Se va bene ti tiene su il morale, se va male te lo toglie, e la storia può finire.",
+      "familyPressure": "Quanto la famiglia spinge perché tu smetta. Ti toglie disponibilità.",
+      "energy": "Quanto fiato ha ancora la curva. Scende con i minuti e con quasi tutti i comandi; il silenzio la fa risalire. Quando è bassa cala anche il tifo. Con caldo, pioggia o freddo si parte con meno.",
+      "barometer": "Quanto si fa sentire ognuna delle due curve in questo momento. Aiuta la sua squadra, ma poco: non decide da solo una partita."
     }
   }
 }

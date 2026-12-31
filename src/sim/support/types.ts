@@ -11,6 +11,7 @@
 import type { GameDate } from '@/core/date';
 import type { RngState } from '@/core/rng';
 import type { ClosureChoice } from '@/sim/club/types';
+import type { Deed, MatchPart } from '@/data/schemas/powersBalance';
 import type { TripPlan } from '@/sim/trips/types';
 import type {
   BannerTopic,
@@ -96,7 +97,8 @@ export interface PrematchOutcome {
 
 /** What the panel did during the match, kept after it ends. */
 export interface LivePanelSummary {
-  actions: Partial<Record<PanelAction, number>>;
+  /** How many times, orders of the curva and what the protagonist did himself. */
+  actions: Partial<Record<PanelAction | Deed, number>>;
   incidents: Partial<Record<PanelIncident, number>>;
   chantsUsed: ID[];
   /** Improvised banners that reached the pitch side. */
@@ -134,6 +136,8 @@ export interface MatchdayPlan {
   protest: ProtestType | null;
   /** M7: the leader who wrote `protest` for a campaign (sim/club/npc.ts): he does it once a match. */
   protestBy?: ID;
+  /** What the protagonist asked to see to for this match, and the answer (sim/career/powers.ts). Missing: nothing. */
+  asked?: Partial<Record<MatchPart, boolean>>;
   arrival: Arrival;
   /** M5: material brought to the match (item id of the group stock -> units). setCarried command. */
   carried: Record<ID, number>;
@@ -171,6 +175,8 @@ export interface PanelSetup {
   pyroFactor: number;
   /** M8: the away fans are kept out: nobody to answer or to provoke. */
   alone?: true;
+  /** Orders that are not his to give: the others give them. Missing: none. */
+  byOthers?: PanelAction[];
 }
 
 /** A pyro-usable stack available to the live panel (copied stats: the stock may change later). */
@@ -191,7 +197,7 @@ export interface PanelState {
   /** Next setlist position. */
   setlistIndex: number;
   /** minutesPlayed at which each action is available again. */
-  cooldowns: Partial<Record<PanelAction, number>>;
+  cooldowns: Partial<Record<PanelAction | Deed, number>>;
   /** 0-100. */
   tension: number;
   choreographyLaunched: boolean;

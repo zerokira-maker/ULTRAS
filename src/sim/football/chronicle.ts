@@ -349,7 +349,7 @@ export function describeEvent(ctx: ChronicleContext, e: LiveEvent): Pick1 | null
       };
     case 'curvaAction':
       return {
-        family: `${NS}.curvaAction.${e.action}.${e.outcome}`,
+        family: e.outcome === 'refused' ? `${NS}.curvaAction.refused` : `${NS}.curvaAction.${e.action}.${e.outcome}`,
         params: {
           ...baseParams(ctx, e, e.side),
           chant: e.chantId ? `$t(chant.${e.chantId}.name)` : '',

@@ -13,8 +13,8 @@ import { getProtagonist } from '@/sim/members/people';
 import { getRivalry } from '@/sim/rivals/relations';
 import type { RivalryType } from '@/sim/rivals/types';
 import { daysBetween, plannerGroup } from '@/sim/support/planBase';
-import { protagonistLevel } from '@/sim/support/plan';
-import { canEditTrips } from './access';
+import { canEdit, partRight, type PartRight } from '@/sim/career/powers';
+import { ownerView, type OwnerRef } from '@/sim/support/views';
 import { computePrescriptions } from './prescriptions';
 import {
   crossesSea,
@@ -74,7 +74,10 @@ export interface TripMatchView {
   /** Headcount proposed for a new plan. */
   suggested: number;
   /** Why the plan cannot be edited, null = editable. */
-  lockedReason: 'level' | 'banned' | 'departed' | 'tooFar' | 'locked' | null;
+  lockedReason: 'role' | 'banned' | 'departed' | 'tooFar' | 'locked' | null;
+  /** What he may do with the plan of this trip, and who sees to it when it is not him. */
+  access: PartRight;
+  owner: OwnerRef | null;
   daysLeft: number;
 }
 
@@ -95,9 +98,6 @@ export interface TripHistoryView {
 export interface TripsView {
   matches: TripMatchView[];
   history: TripHistoryView[];
-  level: number;
-  minLevel: number;
-  canEdit: boolean;
   treasury: number;
   personalMoney: number;
   hasGroup: boolean;
@@ -106,8 +106,6 @@ export interface TripsView {
 export function getTripsView(world: World, data: GameData): TripsView {
   const cfg = data.balance.trips;
   const group = plannerGroup(world);
-  const level = protagonistLevel({ world, data });
-  const canEdit = canEditTrips({ world, data });
   const matches: TripMatchView[] = [];
   for (const { match, opponentId } of upcomingAway(world, 4)) {
     const travel = world.matchdayPlans[match.id]?.travel ?? null;
@@ -133,12 +131,13 @@ export function getTripsView(world: World, data: GameData): TripsView {
     });
     const daysLeft = daysBetween(world.date, match.date);
     const status: TripMatchView['status'] = travel ? travel.status : 'unplanned';
+    const access = partRight(world, data, 'trip', match.id);
     let lockedReason: TripMatchView['lockedReason'] = null;
     if (travel?.status === 'banned') lockedReason = 'banned';
     else if (travel?.status === 'departed' || travel?.status === 'done') lockedReason = 'departed';
     else if (world.matchdayPlans[match.id]?.prematch) lockedReason = 'locked';
-    else if (!canEdit) lockedReason = 'level';
     else if (!travel || daysLeft > cfg.plan.horizonDays) lockedReason = 'tooFar';
+    else if (!canEdit(access)) lockedReason = 'role';
     matches.push({
       matchId: match.id,
       date: match.date,
@@ -174,6 +173,8 @@ export function getTripsView(world: World, data: GameData): TripsView {
       groupSize: group ? groupSize(group) : 0,
       suggested,
       lockedReason,
+      access,
+      owner: access === 'direct' ? null : ownerView(world, data, 'trip'),
       daysLeft,
     });
   }
@@ -198,9 +199,6 @@ export function getTripsView(world: World, data: GameData): TripsView {
   return {
     matches,
     history,
-    level,
-    minLevel: cfg.plan.minLevel,
-    canEdit,
     treasury: group ? Math.round(group.treasury) : 0,
     personalMoney: Math.round(getProtagonist(world).personalMoney),
     hasGroup: group !== null,

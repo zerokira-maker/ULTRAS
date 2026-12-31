@@ -7,21 +7,7 @@ import { z } from 'zod';
  */
 
 const prob = z.number().min(0).max(1);
-const level = z.number().int().min(0).max(5);
 const num = z.number();
-
-/** Who may do what. Levels of sez. 9.1; all 0 until the owner decides (open point). */
-const accessSchema = z.object({
-  choreography: level,
-  setlist: level,
-  banners: level,
-  assignments: level,
-  protest: level,
-  /** Curva panel during the match. */
-  panel: level,
-  /** Material carried to the match (setCarried command, M5). */
-  carried: level,
-});
 
 export const PROTEST_TYPES = ['silence', 'strike', 'walkout'] as const;
 export type ProtestType = (typeof PROTEST_TYPES)[number];
@@ -97,7 +83,6 @@ const incidentSchema = z.object({
 });
 
 export const matchdayBalanceSchema = z.object({
-  access: accessSchema,
   plan: z.object({
     /** Plans can be edited for matches within this many days. */
     horizonDays: z.number().int().min(1),
@@ -115,6 +100,12 @@ export const matchdayBalanceSchema = z.object({
     assignmentNeeded: z.object({
       flagWavers: z.number().int().min(1),
       stewards: z.number().int().min(1),
+    }),
+    /** What is not up to the protagonist, done by the others: days before the match, chants, how much they change. */
+    byOthers: z.object({
+      days: z.number().int().min(0),
+      setlist: z.number().int().min(1),
+      variety: z.number().min(0).max(1),
     }),
   }),
   choreography: z.object({
@@ -225,6 +216,11 @@ export const matchdayBalanceSchema = z.object({
       steward: incidentSchema,
       malaise: incidentSchema,
       rivalChant: incidentSchema,
+    }),
+    /** Not his to order: from which minute the curva unveils the choreography, how long it takes to answer. */
+    byOthers: z.object({
+      choreographyMinute: z.number().int().min(1),
+      answerAfter: z.number().int().min(1),
     }),
     /** Effect of each protest point (silence / protest actions) on the club and the group at the end. */
     protestPoint: z.object({ clubRelation: num, respect: num, reputation: num }),

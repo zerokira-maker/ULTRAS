@@ -12,11 +12,11 @@ import {
   canApply,
   characterError,
   defaultForm,
-  groupRolesByLevel,
   occupationFitsAge,
   occupationIds,
   parseAge,
-  visibleRoles,
+  stateOf,
+  lacks,
 } from '@/ui/screens/career/logic';
 import { SCREENS } from '@/ui/uiStore';
 import { createSimService } from '@/worker/simService';
@@ -29,7 +29,10 @@ const role = (over: Partial<RoleOptionView>): RoleOptionView => ({
   level: 1,
   order: 1,
   held: false,
+  current: false,
+  past: false,
   applied: false,
+  leaves: null,
   blockers: [],
   chance: 'medium',
   ...over,
@@ -124,16 +127,18 @@ describe('career UI logic', () => {
       role({ roleId: 'd', level: 2, blockers: ['respect'] }),
       role({ roleId: 'e', level: 2, applied: true, blockers: ['pending'] }),
     ];
-    expect(visibleRoles(roles, false).map((r) => r.roleId)).toEqual(['b', 'c', 'd', 'e']);
-    expect(visibleRoles(roles, true)).toHaveLength(5);
     expect(canApply(roles[1] as RoleOptionView)).toBe(true);
     expect(canApply(roles[2] as RoleOptionView)).toBe(false);
     expect(canApply(roles[3] as RoleOptionView)).toBe(false);
     expect(canApply(roles[4] as RoleOptionView)).toBe(false);
-    expect(groupRolesByLevel(visibleRoles(roles, false)).map((g) => [g.level, g.roles.length])).toEqual([
-      [1, 2],
-      [2, 2],
-    ]);
+    // "c" is held only because a higher one implies it: a step already done.
+    expect(roles.map(stateOf)).toEqual(['ladder', 'open', 'past', 'locked', 'applied']);
+    expect(stateOf(role({ held: true, current: true, blockers: ['alreadyHeld'] }))).toBe('held');
+    expect(stateOf(role({ blockers: ['below'] }))).toBe('below');
+    expect(stateOf(role({ past: true, blockers: ['below'] }))).toBe('past');
+    // Had once, and open again: what counts is that he can apply.
+    expect(stateOf(role({ past: true }))).toBe('open');
+    expect(lacks(role({ blockers: ['noVacancy', 'respect', 'pending', 'requiresRole'] }))).toEqual(['requiresRole', 'respect', 'noVacancy']);
   });
 });
 

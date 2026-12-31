@@ -12,8 +12,11 @@
  *   error.matchday.plan.{notFound|notFollowed|alreadyPlayed|locked|tooFar|noGroup|forbidden}
  *   error.matchday.plan.{unknownChoreography|unknownChant|tooManyChants|duplicate|unknownMember|tooManyAssigned}
  *   error.matchday.banner.{empty|tooLong|vulgar|insult|discriminatory|tooMany|tooManyMessages|duplicateGroup}
- * `locked`: the match started (the plan is sealed at kick-off). `forbidden`: the
- * protagonist's career level is below balance matchday.access for that part.
+ * `locked`: the match started (the plan is sealed at kick-off). `forbidden`: that part
+ * is not up to the protagonist (sim/career/powers.ts).
+ *
+ *   { type: 'askPlanPart', matchId, part }   he offers to see to a part he can only propose: a yes leaves it
+ *       to him for this match, a no is final. error.matchday.plan.{forbidden|asked} + those above.
  */
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
@@ -21,13 +24,18 @@ import type { SimContext } from '@/core/system';
 import { idSchema } from '@/data/schemas/common';
 import { BANNER_TOPICS, PROTEST_TYPES } from '@/data/schemas/matchdayBalance';
 import { sectorClosed } from '@/sim/club/sector';
+import { lot } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
+import { askChance, canEdit, partRight } from '@/sim/career/powers';
 import { memberLevel } from '@/sim/career/roles';
+import { lotKey } from '@/core/lots';
+import { MATCH_PARTS, type MatchPart } from '@/data/schemas/powersBalance';
+import type { Group } from '@/sim/group/types';
 import { getProtagonist } from '@/sim/members/people';
 import { checkBannerText } from './banners';
 import { chantDef } from './chants';
 import { choreographyDef } from './choreography';
-import { daysBetween, isFollowedClub, planOf, plannerGroup } from './planBase';
+import { daysBetween, followedSideOf, isFollowedClub, planOf, plannerGroup } from './planBase';
 import { ARRIVALS, ASSIGNMENT_ROLES, type BannerEntry, type MatchdayPlan } from './types';
 
 const bannerInputSchema = z.object({
@@ -58,7 +66,13 @@ export const updateMatchdayPlanSchema = z.object({
 
 type Patch = z.infer<typeof updateMatchdayPlanSchema>['patch'];
 
-export const MATCHDAY_COMMAND_SCHEMAS = [updateMatchdayPlanSchema] as const;
+export const askPlanPartSchema = z.object({
+  type: z.literal('askPlanPart'),
+  matchId: z.string().min(1),
+  part: z.enum(MATCH_PARTS),
+});
+
+export const MATCHDAY_COMMAND_SCHEMAS = [updateMatchdayPlanSchema, askPlanPartSchema] as const;
 
 const fail = (key: string): CommandResult => ({ ok: false, errorKey: `error.matchday.${key}` });
 
@@ -76,10 +90,35 @@ export function protagonistLevel(ctx: Pick<SimContext, 'world' | 'data'>): numbe
   return memberLevel(ctx.data, getProtagonist(ctx.world));
 }
 
-export type PlanPart = 'choreography' | 'setlist' | 'banners' | 'assignments' | 'protest' | 'carried';
+export const canEditPart = (ctx: Pick<SimContext, 'world' | 'data'>, part: MatchPart, matchId: string): boolean =>
+  canEdit(partRight(ctx.world, ctx.data, part, matchId));
 
-export function canEditPart(ctx: Pick<SimContext, 'world' | 'data'>, part: PlanPart): boolean {
-  return protagonistLevel(ctx) >= ctx.data.balance.matchday.access[part];
+/** The group whose plan for this match can still be changed today, or why it cannot. */
+export function openPlan(ctx: Pick<SimContext, 'world' | 'data'>, matchId: string): Group | CommandResult {
+  const { world, data } = ctx;
+  const loc = findMatch(world, matchId);
+  if (!loc) return fail('plan.notFound');
+  if (!isFollowedClub(world, loc.match)) return fail('plan.notFollowed');
+  if (loc.match.result !== null) return fail('plan.alreadyPlayed');
+  if (sectorClosed(world, loc.match)) return { ok: false, errorKey: SECTOR_CLOSED };
+  if (isPlanLocked(ctx, matchId)) return fail('plan.locked');
+  if (daysBetween(world.date, loc.match.date) > data.balance.matchday.plan.horizonDays) return fail('plan.tooFar');
+  return plannerGroup(world) ?? fail('plan.noGroup');
+}
+
+/** Once a match for each part: the answer does not change by asking again. */
+export function askPart(ctx: SimContext, matchId: string, part: MatchPart): CommandResult {
+  const { world, data } = ctx;
+  const group = openPlan(ctx, matchId);
+  if ('ok' in group) return group;
+  const match = findMatch(world, matchId)?.match;
+  if (part === 'trip' && match && followedSideOf(world, match) === 'home') return fail('plan.forbidden');
+  const right = partRight(world, data, part, matchId);
+  if (right !== 'ask') return fail(right === 'none' ? 'plan.forbidden' : 'plan.asked');
+  const plan = planOf(world, matchId);
+  const yes = lot(world.seed, matchId, lotKey('support', 'asked'), part) < askChance(world, data, data.balance.powers.match[part]);
+  plan.asked = { ...plan.asked, [part]: yes };
+  return { ok: true };
 }
 
 function buildBanners(
@@ -112,24 +151,18 @@ function buildBanners(
 export function updatePlan(ctx: SimContext, matchId: string, patch: Patch): CommandResult {
   const { world, data } = ctx;
   const cfg = data.balance.matchday;
-  const loc = findMatch(world, matchId);
-  if (!loc) return fail('plan.notFound');
-  if (!isFollowedClub(world, loc.match)) return fail('plan.notFollowed');
-  if (loc.match.result !== null) return fail('plan.alreadyPlayed');
-  if (sectorClosed(world, loc.match)) return { ok: false, errorKey: SECTOR_CLOSED };
-  if (isPlanLocked(ctx, matchId)) return fail('plan.locked');
-  if (daysBetween(world.date, loc.match.date) > cfg.plan.horizonDays) return fail('plan.tooFar');
-  const group = plannerGroup(world);
-  if (!group) return fail('plan.noGroup');
+  const group = openPlan(ctx, matchId);
+  if ('ok' in group) return group;
 
-  const parts: [PlanPart, boolean][] = [
+  const parts: [MatchPart, boolean][] = [
     ['choreography', patch.choreographyId !== undefined || patch.choreographyCustom !== undefined],
     ['setlist', patch.chantSetlist !== undefined],
     ['banners', patch.banners !== undefined],
-    ['assignments', patch.assignments !== undefined],
+    ...ASSIGNMENT_ROLES.map((r): [MatchPart, boolean] => [r, patch.assignments?.[r] !== undefined]),
     ['protest', patch.protest !== undefined],
+    ['arrival', patch.arrival !== undefined],
   ];
-  for (const [part, touched] of parts) if (touched && !canEditPart(ctx, part)) return fail('plan.forbidden');
+  for (const [part, touched] of parts) if (touched && !canEditPart(ctx, part, matchId)) return fail('plan.forbidden');
 
   // Validate everything before touching the plan.
   if (patch.choreographyId && !choreographyDef(data, patch.choreographyId)) return fail('plan.unknownChoreography');
@@ -188,5 +221,8 @@ export function updatePlan(ctx: SimContext, matchId: string, patch: Patch): Comm
 export const MATCHDAY_COMMAND_HANDLERS = {
   updateMatchdayPlan(ctx: SimContext, cmd: z.infer<typeof updateMatchdayPlanSchema>): CommandResult {
     return updatePlan(ctx, cmd.matchId, cmd.patch);
+  },
+  askPlanPart(ctx: SimContext, cmd: z.infer<typeof askPlanPartSchema>): CommandResult {
+    return askPart(ctx, cmd.matchId, cmd.part);
   },
 };

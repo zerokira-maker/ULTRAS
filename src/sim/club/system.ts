@@ -10,6 +10,7 @@
 import type { SimSystem } from '@/core/system';
 import { clubState } from '@/sim/football/state';
 import { leaderChoreography } from '@/sim/support/leaderPlan';
+import { othersPrepare } from '@/sim/support/othersPlan';
 import { endAgreements, seasonStart } from './agreements';
 import { closeCampaign, decayPressure, payCampaign, settleCampaign } from './campaign';
 import { settleClosure } from './closure';
@@ -35,6 +36,7 @@ export const clubSystem: SimSystem = {
     settleClosure(ctx);
     npcDay(ctx);
     leaderChoreography(ctx);
+    othersPrepare(ctx);
   },
 
   onWeekEnd(ctx) {

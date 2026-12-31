@@ -21,6 +21,10 @@
  *   banner        improvised message banner (same filter as the plan)
  * Every action costs energy (nudgeCurva), has a cooldown in match minutes and leaves a
  * `curvaAction` event; incidents leave `curvaIncident` events.
+ *
+ * The choreography and the answers do not wait for him when he does not direct them (othersOrder).
+ * Who may order them, who can only propose them (`chance`: a die of the panel stream, a no costs only a
+ * pause) and what the protagonist does himself (deeds.ts): sim/career/powers.ts.
  */
 import { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
@@ -74,7 +78,7 @@ export function initPanel(cfg: MatchdayBalance, seed: number, setup: PanelSetup)
   return panel;
 }
 
-const PLAYING = new Set(['H1', 'H2', 'ET1', 'ET2']);
+export const PLAYING: ReadonlySet<string> = new Set(['H1', 'H2', 'ET1', 'ET2']);
 
 const addRisk = (p: PanelState, risk: number): void => {
   if (risk > 0) p.summary.sanctionRisks.push(risk);
@@ -86,6 +90,52 @@ function bump(p: PanelState, key: PanelIncident, cfgHeat: number, tension: numbe
   p.summary.heat += cfgHeat;
   addRisk(p, risk);
   p.summary.incidents[key] = (p.summary.incidents[key] ?? 0) + 1;
+}
+
+/** The orders a match cannot go without: the others give them when they are not up to the protagonist. */
+export const OTHERS_ORDERS = ['choreography', 'answer'] as const satisfies readonly PanelAction[];
+
+/** What the planned choreography, or an answer to the rival chant, gives to the barometer. */
+const choreographyDelta = (cfg: MatchdayBalance, strength: number): number =>
+  strength <= 0
+    ? cfg.choreography.failedLaunchDelta
+    : cfg.panel.actions.choreography.delta * cfg.choreography.launchBoost * strength;
+const answerDelta = (cfg: MatchdayBalance): number => cfg.panel.actions.answer.delta + cfg.panel.answerBonus;
+
+/** Pause, tension, attention and the line in the chronicle of an action that has been done. */
+function register(
+  cfg: MatchdayBalance,
+  s: LiveMatchState,
+  p: PanelState,
+  { action, chantId, outcome, heat }: { action: PanelAction; chantId: string | null; outcome: 'ok' | 'failed'; heat: number },
+  emit: PanelEmit,
+): void {
+  const a = cfg.panel.actions[action];
+  p.cooldowns[action] = s.minutesPlayed + a.cooldown;
+  p.tension = clamp(p.tension + a.tension, 0, 100);
+  p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
+  p.summary.heat += heat;
+  p.summary.actions[action] = (p.summary.actions[action] ?? 0) + 1;
+  emit({ kind: 'curvaAction', side: p.side, action, chantId, outcome, weight: 2 });
+}
+
+/** No dice: the same minute whether the match is watched or simulated. He can still propose it before them. */
+function othersOrder(cfg: MatchdayBalance, s: LiveMatchState, p: PanelState, emit: PanelEmit): void {
+  const { choreographyMinute, answerAfter } = cfg.panel.byOthers;
+  for (const action of p.setup.byOthers ?? []) {
+    const show = action === 'choreography';
+    const since = show ? choreographyMinute : (p.rivalChantUntil ?? Infinity) - cfg.panel.rivalChantMinutes + answerAfter;
+    // A pause left by a "no" to him does not hold the others.
+    if (s.minutesPlayed < since || actionBlock(cfg, { ...s, panel: { ...p, cooldowns: {} } }, action)) continue;
+    const { strength, delta } = show
+      ? { strength: p.setup.choreographyStrength, delta: choreographyDelta(cfg, p.setup.choreographyStrength) }
+      : { strength: 1, delta: answerDelta(cfg) };
+    const { energy, heat } = cfg.panel.actions[action];
+    if (!nudgeCurva(s[p.side].curva, delta, energy)) continue;
+    if (show) p.choreographyLaunched = true;
+    else p.answered = true;
+    register(cfg, s, p, { action, chantId: null, outcome: strength > 0 ? 'ok' : 'failed', heat }, emit);
+  }
 }
 
 /** One minute of life in the stand. Called by the match engine after the barometer minute. */
@@ -110,6 +160,7 @@ export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: Panel
     own.level = clamp(own.level + fx.levelPerMinute * depth, 0, 100);
     if (now >= p.protest.until) p.protest = null;
   }
+  othersOrder(cfg, s, p, emit);
   // A rival chant nobody answers costs the barometer; after it ends the state resets.
   if (p.rivalChantUntil !== null) {
     if (now > p.rivalChantUntil) {
@@ -200,6 +251,8 @@ export function performPanelAction(
   s: LiveMatchState,
   input: PanelActionInput,
   emit: PanelEmit,
+  /** He only proposes it: chance that they do it. Missing: he directs it. */
+  chance?: number,
 ): PanelActionResult {
   const cfg = data.balance.matchday;
   const preBlock = actionBlock(cfg, s, input.action, 0);
@@ -240,10 +293,8 @@ export function performPanelAction(
     }
     case 'choreography': {
       const strength = p.setup.choreographyStrength;
-      if (strength <= 0) {
-        outcome = 'failed';
-        delta = cfg.choreography.failedLaunchDelta;
-      } else delta = a.delta * cfg.choreography.launchBoost * strength;
+      if (strength <= 0) outcome = 'failed';
+      delta = choreographyDelta(cfg, strength);
       commit.push(() => {
         p.choreographyLaunched = true;
       });
@@ -255,7 +306,7 @@ export function performPanelAction(
       break;
     }
     case 'answer':
-      delta = a.delta + cfg.panel.answerBonus;
+      delta = answerDelta(cfg);
       commit.push(() => {
         p.answered = true;
       });
@@ -302,16 +353,17 @@ export function performPanelAction(
   // Real cost known: check it before touching anything.
   const block = actionBlock(cfg, s, input.action, energy);
   if (block) return fail(block);
+  if (chance !== undefined && rng.float() >= chance) {
+    p.rng = rng.getState();
+    p.cooldowns[input.action] = s.minutesPlayed + data.balance.powers.ask.refusedCooldown;
+    emit({ kind: 'curvaAction', side: p.side, action: input.action, chantId, outcome: 'refused', weight: 1 });
+    return { ok: true };
+  }
   if (!nudgeCurva(own, delta, energy)) return fail('panel.noEnergy');
   for (const apply of commit) apply();
   p.rng = rng.getState();
-  p.cooldowns[input.action] = s.minutesPlayed + a.cooldown;
-  p.tension = clamp(p.tension + a.tension, 0, 100);
-  p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
-  p.summary.heat += heat;
   p.summary.protestPoints += protestPoints;
   for (const r of risks) addRisk(p, input.action === 'pyro' ? r * p.setup.pyroFactor : r);
-  p.summary.actions[input.action] = (p.summary.actions[input.action] ?? 0) + 1;
-  emit({ kind: 'curvaAction', side: p.side, action: input.action, chantId, outcome, weight: 2 });
+  register(cfg, s, p, { action: input.action, chantId, outcome, heat }, emit);
   return { ok: true };
 }

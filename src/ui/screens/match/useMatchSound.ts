@@ -20,17 +20,19 @@ export function useSpeakerPrefs(): void {
   useEffect(() => speaker.set(on, { general, effects, ambience }), [on, general, effects, ambience]);
 }
 
-export function useMatchSound({ running, state }: Pick<MatchPlayback, 'running' | 'state'>): void {
+export function useMatchSound({ running, restart, state }: Pick<MatchPlayback, 'running' | 'restart' | 'state'>): void {
   useSpeakerPrefs();
   const done = isDone(state);
   const instant = state.speed === 'instant';
+  const resting = restart !== null && state.resting;
   useEffect(() => {
-    if (done) speaker.finish();
+    // At a break as at the end: the last whistles are heard, then the stadium goes quiet.
+    if (done || resting) speaker.finish();
     // The rest is simulated all together: there is nothing to listen to.
     else if (instant) speaker.leave();
     else if (running) speaker.wake();
     else speaker.pause();
-  }, [done, instant, running]);
+  }, [done, resting, instant, running]);
   useEffect(() => () => speaker.leave(), []);
 
   useEffect(() => {

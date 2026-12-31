@@ -17,11 +17,10 @@ import { FALLBACK_KEY, type ChronicleLine } from '@/sim/football/chronicle';
 import { realData, dataWith } from './helpers';
 
 const real = realData();
-/** Copy of the real data with every access level at 0 (the real thresholds are the owner's call). */
+/** Copy of the real data where everybody directs everything (who does what: tests/powers.test.ts). */
 function open(mutate: (d: ReturnType<typeof realData>) => void = () => undefined): ReturnType<typeof realData> {
   return dataWith((d) => {
-    for (const k of Object.keys(d.balance.matchday.access) as (keyof typeof d.balance.matchday.access)[])
-      d.balance.matchday.access[k] = 0;
+    d.balance.powers.boardLevel = 0;
     mutate(d);
   });
 }
@@ -148,13 +147,14 @@ describe('plan command', () => {
     expect(engine.world.matchdayPlans[matchId]!.choreographySetOn).toBe(engine.world.date);
   });
 
-  it('is too early before the horizon, locked at kick-off, forbidden below the access level', () => {
+  it('is too early before the horizon, locked at kick-off, forbidden when it is not up to him', () => {
     const engine = GameEngine.newGame(12, data);
     const first = engine.world.agenda.find((a) => a.kind === 'match' && a.refId)!.refId!;
     expect(plan(engine, first, { arrival: 'early' })).toMatchObject({ errorKey: 'error.matchday.plan.tooFar' });
 
     const strict = open((d) => {
-      d.balance.matchday.access.setlist = 3;
+      d.balance.powers.boardLevel = 4;
+      d.balance.powers.match.arrival.direct = ['occasional-fan'];
     });
     const e2 = GameEngine.newGame(12, strict);
     const m2 = nearMatch(e2);
@@ -474,15 +474,6 @@ describe('panel rules (review)', () => {
     expect(view.chants.find((c) => c.id === 'all-the-way')!.blocked).toBe('panel.noEnergy');
   });
 
-  it('the panel is forbidden below the access level', () => {
-    const strict = open((d) => {
-      d.balance.matchday.access.panel = 3;
-    });
-    const { engine } = started(strict, 82);
-    expect(act(engine, { action: 'clap' })).toMatchObject({ errorKey: 'error.matchday.panel.forbidden' });
-    expect(getCurvaPanelView(engine.world, strict).forbidden).toBe(true);
-  });
-
   it('an illegal choreography that goes ahead brings heat and a sanction', () => {
     const illegal = open((d) => {
       const base = d.content.choreographies.choreographies[0]!;
@@ -507,23 +498,21 @@ describe('panel rules (review)', () => {
   });
 });
 
-describe('real access levels', () => {
+describe('real powers', () => {
   it('a level 0 protagonist is forbidden on the plan and on the panel', () => {
-    expect(real.balance.matchday.access.setlist).toBeGreaterThan(0);
-    expect(real.balance.matchday.access.panel).toBeGreaterThan(0);
     const engine = GameEngine.newGame(91, real);
     const matchId = nearMatch(engine, 14);
     expect(plan(engine, matchId, { chantSetlist: [] })).toMatchObject({ errorKey: 'error.matchday.plan.forbidden' });
     expect(plan(engine, matchId, { choreographyId: null })).toMatchObject({ errorKey: 'error.matchday.plan.forbidden' });
     expect(plan(engine, matchId, { banners: [] })).toMatchObject({ errorKey: 'error.matchday.plan.forbidden' });
     expect(plan(engine, matchId, { protest: null })).toMatchObject({ errorKey: 'error.matchday.plan.forbidden' });
-    expect(plan(engine, matchId, { arrival: 'early' })).toEqual({ ok: true });
+    expect(plan(engine, matchId, { arrival: 'early' })).toMatchObject({ errorKey: 'error.matchday.plan.forbidden' });
     const view = getMatchdayPlanView(engine.world, real, matchId);
-    expect(view.access).toMatchObject({ choreography: false, setlist: false, banners: false });
+    expect(view.access).toMatchObject({ choreography: 'none', setlist: 'none', banners: 'none', arrival: 'none' });
     toKickoff(engine, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 5 });
     expect(act(engine, { action: 'clap' })).toMatchObject({ errorKey: 'error.matchday.panel.forbidden' });
-    expect(getCurvaPanelView(engine.world, real).forbidden).toBe(true);
+    expect(getCurvaPanelView(engine.world, real).actions).toEqual([]);
   });
 });

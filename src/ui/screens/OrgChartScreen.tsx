@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { OrgRoleView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
 import { NameText } from '../components/NameLink';
+import { RoleWord } from '../guide/Words';
 import { useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
@@ -15,7 +16,9 @@ function RoleRow({ r, groupId }: { r: OrgRoleView; groupId: string }) {
   return (
     <li className={styles.row} data-testid="org-role">
       <span>
-        <strong>{t(`role.${r.roleId}.name`)}</strong>
+        <strong>
+          <RoleWord roleId={r.roleId} />
+        </strong>
         <span className={styles.dim}>
           {' '}
           · {r.capacity === null ? t('orgUi.unlimited') : t('orgUi.slots', { held: r.holders.length, capacity: r.capacity })}

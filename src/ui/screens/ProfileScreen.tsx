@@ -1,13 +1,14 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { HIDDEN_KEYS } from '@/data/schemas/people';
+import { HIDDEN_KEYS, type AnyAttributeKey } from '@/data/schemas/people';
 import type { ProtagonistView } from '@/sim/career/views';
 import { OptionGroup } from '../components/OptionGroup';
 import { bandOf } from '../components/bands';
 import { Enter } from '../components/Enter';
 import { CellChange, Figure } from '../components/Figure';
 import { OwnMoney } from '../components/Money';
+import { FactWord, RoleWord } from '../guide/Words';
 import { useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { formatCurrency, formatDate } from '../format';
@@ -22,10 +23,10 @@ import mstyles from './media/media.module.css';
 const TABS = ['card', 'money'] as const;
 type Tab = (typeof TABS)[number];
 
-function Stat({ label, value }: { label: string; value: ReactNode }) {
+function Stat({ label, value, topic }: { label: string; value: ReactNode; topic?: string }) {
   return (
     <>
-      <dt>{label}</dt>
+      <dt>{topic ? <FactWord topic={`stat.${topic}`} label={label} /> : label}</dt>
       <dd>{value}</dd>
     </>
   );
@@ -38,19 +39,19 @@ const Attribute = ({ value }: { value: number }) => (
 /** One attribute cell: the number is always shown, the colour is a second cue. */
 export function AttributeCell({
   t,
-  name,
+  attribute,
   value,
   changeId,
 }: {
   t: TFunction;
-  name: string;
+  attribute: AnyAttributeKey;
   value: number | null;
   /** Says how it has grown: the protagonist's own. */
   changeId?: string;
 }) {
   return (
     <li className={cstyles.attr}>
-      <span>{name}</span>
+      <FactWord row topic={`attribute.${attribute}`} label={t(`attribute.${attribute}`)} />
       {value === null ? (
         <span className={`${cstyles.attrValue} ${cstyles.unknown}`} aria-label={t('profile.hiddenValue')}>
           ?
@@ -82,25 +83,25 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         <div className={styles.panel}>
           <h2>{t('profile.career')}</h2>
           <dl className={cstyles.stats}>
-            <Stat label={t('profile.mainRole')} value={t(`role.${p.roles[0] ?? 'occasional-fan'}.name`)} />
-            {p.roles[1] && <Stat label={t('profile.secondRole')} value={t(`role.${p.roles[1]}.name`)} />}
+            <Stat label={t('profile.mainRole')} value={<RoleWord roleId={p.roles[0] ?? 'occasional-fan'} />} />
+            {p.roles[1] && <Stat label={t('profile.secondRole')} value={<RoleWord roleId={p.roles[1]} />} />}
             <Stat label={t('profile.level')} value={p.level} />
-            <Stat label={t('profile.respect')} value={<Figure id="me:respect" value={Math.round(status.respect)} better="higher" count />} />
+            <Stat topic="respect" label={t('profile.respect')} value={<Figure id="me:respect" value={Math.round(status.respect)} better="higher" count />} />
             <Stat label={t('profile.joinedOn')} value={p.joinedOn ? formatDate(p.joinedOn, language, false) : '—'} />
             <Stat label={t('profile.attendance')} value={t('profile.attendanceValue', { home: p.attendance.home, away: p.attendance.away })} />
             <Stat
               label={t('profile.tasks')}
               value={t('profile.tasksValue', { done: p.career.taskStats.completed, failed: p.career.taskStats.failed })}
             />
-            <Stat label={t('profile.orientation')} value={`${t(`ideology.axis.${p.ideology.axis}`)} (${p.ideology.intensity})`} />
+            <Stat topic="orientation" label={t('profile.orientation')} value={`${t(`ideology.axis.${p.ideology.axis}`)} (${p.ideology.intensity})`} />
           </dl>
         </div>
         <div className={styles.panel}>
           <h2>{t('profile.condition')}</h2>
           <dl className={cstyles.stats}>
-            <Stat label={t('profile.morale')} value={<Figure id="me:morale" value={Math.round(status.morale)} better="higher" />} />
-            <Stat label={t('profile.fitness')} value={<Figure id="me:condition" value={Math.round(status.condition)} better="higher" />} />
-            <Stat label={t('profile.availability')} value={<Figure id="me:availability" value={Math.round(status.availability)} better="higher" show={(n) => `${n}%`} />} />
+            <Stat topic="morale" label={t('profile.morale')} value={<Figure id="me:morale" value={Math.round(status.morale)} better="higher" />} />
+            <Stat topic="condition" label={t('profile.fitness')} value={<Figure id="me:condition" value={Math.round(status.condition)} better="higher" />} />
+            <Stat topic="availability" label={t('profile.availability')} value={<Figure id="me:availability" value={Math.round(status.availability)} better="higher" show={(n) => `${n}%`} />} />
             <Stat
               label={t('profile.injury')}
               value={status.injuryUntil ? t('profile.injuredUntil', { date: formatDate(status.injuryUntil, language, false) }) : t('profile.fit')}
@@ -112,7 +113,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
           <dl className={cstyles.stats}>
             <Stat label={t('profile.occupation')} value={t(`career.occupation.${p.job.kind}`)} />
             <Stat label={t('profile.salary')} value={money(p.job.monthlySalary)} />
-            <Stat label={t('profile.standing')} value={<Figure id={`me:standing:${p.job.kind}`} value={Math.round(p.job.standing)} better="higher" />} />
+            <Stat topic="standing" label={t('profile.standing')} value={<Figure id={`me:standing:${p.job.kind}`} value={Math.round(p.job.standing)} better="higher" />} />
             <Stat
               label={t('profile.absences')}
               value={
@@ -131,9 +132,9 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
             <Stat label={t('profile.partner')} value={t(`profile.partnerState.${partner}`, loved ?? {})} />
             {person && since && <Stat label={t(`profile.partnerSince.${partner}`)} value={formatDate(since, language, false)} />}
             {person && (
-              <Stat label={t('profile.partnerSatisfaction', { name: person.firstName })} value={<Figure id={`me:partner:${since ?? person.firstName}`} value={Math.round(p.personalLife.partnerSatisfaction)} better="higher" />} />
+              <Stat topic="partner" label={t('profile.partnerSatisfaction', { name: person.firstName })} value={<Figure id={`me:partner:${since ?? person.firstName}`} value={Math.round(p.personalLife.partnerSatisfaction)} better="higher" />} />
             )}
-            <Stat label={t('profile.familyPressure')} value={<Figure id="me:family" value={Math.round(p.personalLife.familyPressure)} better="lower" />} />
+            <Stat topic="familyPressure" label={t('profile.familyPressure')} value={<Figure id="me:family" value={Math.round(p.personalLife.familyPressure)} better="lower" />} />
             <Stat label={t('profile.children')} value={p.personalLife.children} />
           </dl>
         </div>
@@ -148,7 +149,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
                   : t('profile.none')
               }
             />
-            <Stat label={t('profile.heat')} value={<Figure id="me:heat" value={Math.round(status.heat)} better="lower" count />} />
+            <Stat topic="heat" label={t('profile.heat')} value={<Figure id="me:heat" value={Math.round(status.heat)} better="lower" count />} />
             <Stat
               label={t('profile.cases')}
               value={p.legalRecord.length === 0 ? t('profile.none') : p.legalRecord.length}
@@ -161,7 +162,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
           <h2>{t(`profile.group.${g}`)}</h2>
           <ul className={cstyles.attrGrid}>
             {ATTRIBUTE_GROUPS[g].map((k) => (
-              <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={p.attributes[k]} changeId={`me:${k}`} />
+              <AttributeCell key={k} t={t} attribute={k} value={p.attributes[k]} changeId={`me:${k}`} />
             ))}
           </ul>
         </div>
@@ -171,7 +172,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         <p className={styles.dim}>{t('profile.hiddenHint')}</p>
         <ul className={cstyles.attrGrid}>
           {HIDDEN_KEYS.map((k) => (
-            <AttributeCell key={k} t={t} name={t(`attribute.${k}`)} value={null} />
+            <AttributeCell key={k} t={t} attribute={k} value={null} />
           ))}
         </ul>
       </div>

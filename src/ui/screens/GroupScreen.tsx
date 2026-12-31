@@ -5,6 +5,7 @@ import { FocusButton } from '../components/FocusButton';
 import { Figure } from '../components/Figure';
 import { GroupCash, LegalFund } from '../components/Money';
 import { NameText } from '../components/NameLink';
+import { FactWord } from '../guide/Words';
 import { SortHeader, TableBox, useSort } from '../components/Table';
 import type { SortColumns } from '../components/sorting';
 import { formatCurrency, formatDate } from '../format';
@@ -21,6 +22,8 @@ import cstyles from './career/career.module.css';
 import gstyles from './group/group.module.css';
 
 const STAT_KEYS = ['respect', 'reputation', 'publicImage', 'cohesion', 'heat'] as const;
+/** Respect and attention of the group are not those of one person: they have their own box. */
+const TOPIC = { respect: 'groupRespect', reputation: 'reputation', publicImage: 'publicImage', cohesion: 'cohesion', heat: 'groupHeat' } as const;
 /** The numbers that count up or down to the new value. */
 const COUNTED: ReadonlySet<string> = new Set(['respect', 'cohesion', 'heat']);
 const TERM_KEYS = ['relations', 'results', 'morale', 'factions', 'ideology'] as const;
@@ -33,7 +36,7 @@ function Stats({ g }: { g: GroupDetailView }) {
       <dl className={cstyles.stats}>
         {STAT_KEYS.map((k) => (
           <div key={k}>
-            <dt>{t(`groupUi.stat.${k}`)}</dt>
+            <dt><FactWord topic={`stat.${TOPIC[k]}`} label={t(`groupUi.stat.${k}`)} /></dt>
             <dd>
               <Figure
                 id={`group:${g.id}:${k}`}
@@ -45,7 +48,7 @@ function Stats({ g }: { g: GroupDetailView }) {
           </div>
         ))}
         <div>
-          <dt>{t('groupUi.factionTension')}</dt>
+          <dt><FactWord topic="stat.tension" label={t('groupUi.factionTension')} /></dt>
           <dd>
             <Figure id={`group:${g.id}:tension`} value={g.factionTension} better={g.ours ? 'lower' : 'neither'} />
           </dd>
@@ -99,11 +102,11 @@ function Finance({ g }: { g: GroupDetailView }) {
       <h2>{t('groupUi.financeTitle')}</h2>
       <dl className={cstyles.stats}>
         <div>
-          <dt>{t('groupUi.treasury')}</dt>
+          <dt><FactWord topic="stat.treasury" label={t('groupUi.treasury')} /></dt>
           <dd>{g.ours ? <GroupCash /> : money(g.finance.treasury)}</dd>
         </div>
         <div>
-          <dt>{t('groupUi.legalFund')}</dt>
+          <dt><FactWord topic="stat.legalFund" label={t('groupUi.legalFund')} /></dt>
           <dd>{g.ours ? <LegalFund group={g.name} value={g.finance.legalFund} /> : money(g.finance.legalFund)}</dd>
         </div>
       </dl>

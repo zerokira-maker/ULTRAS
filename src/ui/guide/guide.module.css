@@ -1,0 +1,20 @@
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.work dt {
+  display: inline;
+  font-weight: 700;
+}
+
+.work dt::after {
+  content: ': ';
+}
+
+.work dd {
+  display: inline;
+  margin: 0;
+}

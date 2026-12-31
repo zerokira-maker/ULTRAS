@@ -7,6 +7,8 @@
  *   'board' / 'assembly' (levels 3-5) and 'curva' (curva roles): score threshold as
  *       eligibility gate, then runVote among the protagonist and the best
  *       votes.competitors NPCs. The tally is kept in career.votes.
+ * One never applies downwards ('below'), and an office held in the past opens the next ones
+ * like a present one (roleHistory). With two offices a new one takes the place of the lower.
  * NPC proposals: sim/career/proposals.ts. Demotions/expulsions: sim/career/discipline.ts.
  * NPC offices (assembly, vacancies): sim/career/appointments.ts.
  *
@@ -33,9 +35,9 @@ import type { Member } from '@/sim/members/types';
 import { affiliatedGroup } from '@/sim/events/context';
 import { dropLeaderDecisions } from '@/sim/events/engine';
 import { supervisorFor } from '@/sim/group/queries';
-import { ROLE } from '@/data/schemas/content';
+import { ROLE, type RoleDef } from '@/data/schemas/content';
 import { hasVacancyFor, npcCandidates } from './appointments';
-import { assignRole, holdsOrImplies, isRole, removeRole, roleCapacity, roleDef } from './roles';
+import { assignRole, holdsOrImplies, isRole, officeLeftFor, removeRole, roleCapacity, roleDef } from './roles';
 import { runVote, voteBodyFor } from './votes';
 
 /** world.flags key prefix set when a group expels the protagonist (blocks re-joining it). */
@@ -100,11 +102,31 @@ export const APPLICATION_BLOCKERS = [
   'pending',
   'cooldown',
   'noVacancy',
-  'slotsFull',
+  'below',
   'expelled',
   'barred',
 ] as const;
 export type ApplicationBlocker = (typeof APPLICATION_BLOCKERS)[number];
+
+/** The offices (not the steps every member goes through) the protagonist has had, the present ones included. */
+export function pastOffices(world: World, data: GameData): Set<string> {
+  const p = getProtagonist(world);
+  const all = [...p.roles, ...p.career.roleHistory.map((s) => s.roleId)];
+  return new Set(all.filter((r) => isRole(data, r) && !roleDef(data, r).base));
+}
+
+/**
+ * `def` lies below what he is now: a lower level, or a step that leads to a role he holds (the only one, or the
+ * spokesperson for who is already the reference of the whole curva).
+ */
+function isBelow(data: GameData, roles: string[], def: RoleDef): boolean {
+  return roles.some((r) => {
+    const held = roleDef(data, r);
+    if (held.level !== def.level) return !held.base && held.level > def.level;
+    const { anyRole } = held.requires;
+    return held.scope === def.scope && anyRole.includes(def.id) && (anyRole.length === 1 || def.scope === 'curva');
+  });
+}
 
 /** Why the protagonist cannot apply for `roleId` now (empty = can apply). */
 export function applicationBlockers(world: World, data: GameData, roleId: string): ApplicationBlocker[] {
@@ -117,8 +139,11 @@ export function applicationBlockers(world: World, data: GameData, roleId: string
   if (def.auto || def.level > cfg.maxApplicableLevel) out.push('notApplicable');
   if (!group) out.push('noGroup');
   if (holdsOrImplies(data, p, roleId)) out.push('alreadyHeld');
-  if (def.requires.anyRole.length > 0 && !def.requires.anyRole.some((r) => holdsOrImplies(data, p, r)))
-    out.push('requiresRole');
+  else if (isBelow(data, p.roles, def)) out.push('below');
+  if (def.requires.anyRole.length > 0) {
+    const past = pastOffices(world, data);
+    if (!def.requires.anyRole.some((r) => past.has(r) || holdsOrImplies(data, p, r))) out.push('requiresRole');
+  }
   if (p.status.respect < def.requires.minRespect) out.push('respect');
   const days = p.joinedOn ? diffDays(p.joinedOn, world.date) : 0;
   if (days < def.requires.minDaysInGroup) out.push('daysInGroup');
@@ -132,8 +157,6 @@ export function applicationBlockers(world: World, data: GameData, roleId: string
   if (group && world.flags[EXPELLED_FLAG_PREFIX + group.id] !== undefined && p.groupId === null)
     out.push('expelled');
   if (group && roleId === ROLE.treasurer && isBarred(group, p.id)) out.push('barred');
-  // sez. 9: one primary + one secondary role. A third specialization needs a resignation first.
-  if (!def.base && p.roles.filter((r) => !roleDef(data, r).base).length >= 2) out.push('slotsFull');
   return out;
 }
 
@@ -152,8 +175,23 @@ export function grantProtagonistRole(
     if (spell.to === null && change.removed.includes(spell.roleId)) spell.to = world.date;
   }
   for (const r of change.added) p.career.roleHistory.push({ roleId: r, from: world.date, to: null });
+  // What now lies below him is no longer worth waiting for.
+  p.career.applications = p.career.applications.filter((a) => !isBelow(data, p.roles, roleDef(data, a.roleId)));
   ctx.bus.emit('career:roleGranted', { roleId, source });
   return true;
+}
+
+/** An office won by candidacy, with the message that says so, and which one he had to leave for it. */
+export function grantWithNotice(ctx: SimContext, roleId: string, group: string): void {
+  const left = officeLeftFor(ctx.data, getProtagonist(ctx.world), roleId);
+  grantProtagonistRole(ctx, roleId, 'candidacy');
+  pushMessage(ctx, {
+    kind: 'info',
+    titleKey: 'inbox.career.roleGranted.title',
+    bodyKey: `inbox.career.roleGranted.${left ? 'bodyLeft' : 'body'}`,
+    params: { roleId, group, ...(left && { left }) },
+    important: true,
+  });
 }
 
 /**
@@ -193,6 +231,8 @@ export function evaluateApplications(ctx: SimContext): void {
 
   for (const app of due) {
     const roleId = app.roleId;
+    // Overtaken by a higher office given a moment ago.
+    if (isBelow(data, p.roles, roleDef(data, roleId))) continue;
     const group = affiliatedGroup(world);
     const blockers = applicationBlockers(world, data, roleId).filter(
       (b) => b !== 'window' && b !== 'pending',
@@ -258,13 +298,6 @@ export function evaluateApplications(ctx: SimContext): void {
       }
     }
     movePurse(world, data, 'fees', -def.fee);
-    grantProtagonistRole(ctx, roleId, 'candidacy');
-    pushMessage(ctx, {
-      kind: 'info',
-      titleKey: 'inbox.career.roleGranted.title',
-      bodyKey: 'inbox.career.roleGranted.body',
-      params,
-      important: true,
-    });
+    grantWithNotice(ctx, roleId, group.name);
   }
 }

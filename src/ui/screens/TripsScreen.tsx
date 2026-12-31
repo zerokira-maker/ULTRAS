@@ -11,6 +11,7 @@ import type { SortColumns } from '../components/sorting';
 import { formatCurrency, formatShortDate } from '../format';
 import { QueryView } from './football/common';
 import { FocusRow } from './justice/Parts';
+import { PartAccess } from './matchplan/PartAccess';
 import { forecastText, useLanguage } from './shared';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
@@ -196,11 +197,6 @@ export function TripsScreen() {
               })}
             </p>
             {!view.hasGroup && <p className={styles.notice}>{t('trips.noGroup')}</p>}
-            {view.hasGroup && !view.canEdit && (
-              <p className={styles.notice} role="status">
-                {t('trips.noAccess', { level: view.minLevel })}
-              </p>
-            )}
             {view.matches.length === 0 && <p className={styles.dim}>{t('trips.noMatch')}</p>}
             {view.matches.length > 1 && match && (
               <OptionGroup<string>
@@ -227,10 +223,21 @@ export function TripsScreen() {
                 </p>
                 <p data-testid="trip-weather">{forecastText(t, match.weather)}</p>
                 <p data-testid="trip-status">{t(tripKey('status', match.status, match.prescriptions.bannedBy))}</p>
-                {match.lockedReason && match.lockedReason !== 'level' && (
+                {match.lockedReason && match.lockedReason !== 'role' && (
                   <p className={styles.notice} role="status">
                     {t(tripKey('locked', match.lockedReason, match.prescriptions.bannedBy))}
                   </p>
+                )}
+                {view.hasGroup && (match.lockedReason === null || match.lockedReason === 'role') && (
+                  <PartAccess
+                    key={match.matchId}
+                    part="trip"
+                    matchId={match.matchId}
+                    access={match.access}
+                    owner={match.owner}
+                    open
+                    onAsked={() => setVersion((v) => v + 1)}
+                  />
                 )}
                 <h3>{t('trips.prescriptions.title')}</h3>
                 <p className={styles.dim}>

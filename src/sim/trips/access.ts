@@ -1,7 +1,6 @@
 import type { SimContext } from '@/core/system';
-import { protagonistLevel } from '@/sim/support/plan';
+import { canEditPart } from '@/sim/support/plan';
 
-/** Who may change the trip plan: career level >= balance trips.plan.minLevel (sez. 9.1). */
-export function canEditTrips(ctx: Pick<SimContext, 'world' | 'data'>): boolean {
-  return protagonistLevel(ctx) >= ctx.data.balance.trips.plan.minLevel;
-}
+/** Is the plan of this trip up to the protagonist (sim/career/powers.ts). */
+export const canEditTrip = (ctx: Pick<SimContext, 'world' | 'data'>, matchId: string): boolean =>
+  canEditPart(ctx, 'trip', matchId);

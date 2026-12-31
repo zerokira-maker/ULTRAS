@@ -28,7 +28,7 @@ import type { Match } from '@/sim/football/types';
 import { groupSize } from '@/sim/clashes/power';
 import type { Group } from '@/sim/group/types';
 import { daysBetween, planOf, plannerGroup } from '@/sim/support/planBase';
-import { canEditTrips } from './access';
+import { canEditTrip } from './access';
 import { computePrescriptions } from './prescriptions';
 import { TRANSPORTS, type Transport, type TripPlan, type TripPrescriptions } from './types';
 import { pushMessage } from '@/core/inbox';
@@ -306,7 +306,7 @@ export function setTripPlan(ctx: SimContext, matchId: string, transport: Transpo
   if (f.match.result !== null) return fail('alreadyPlayed');
   const group = plannerGroup(world);
   if (!group) return fail('noGroup');
-  if (!canEditTrips(ctx)) return fail('forbidden');
+  if (!canEditTrip(ctx, matchId)) return fail('forbidden');
   if (daysBetween(world.date, f.match.date) > data.balance.trips.plan.horizonDays) return fail('tooFar');
   const existing = ensureTripPlan(ctx, matchId);
   if (!existing) return fail('tooFar');
