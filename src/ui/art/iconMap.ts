@@ -3,6 +3,7 @@ import type { PanelAction } from '@/data/schemas/matchdayBalance';
 import type { InboxKind } from '@/core/world';
 import type { Transport } from '@/sim/trips/types';
 import type { Sky } from '@/sim/weather/weather';
+import type { TodoKind } from '../screens/home/todo';
 import type { Screen } from '../uiStore';
 import type { IconName } from './icons';
 
@@ -32,3 +33,5 @@ export const SKY_ICON: Record<Sky, IconName> = { clear: 'clear', cloudy: 'cloudy
 export const TRANSPORT_ICON: Record<Transport, IconName> = { coach: 'bus', minivan: 'minivan', car: 'car', train: 'train', plane: 'plane' };
 
 export const MESSAGE_ICON: Record<InboxKind, IconName> = { info: 'info', news: 'news', decision: 'decision', task: 'task' };
+
+export const TODO_ICON: Record<TodoKind, IconName> = { decision: 'decision', task: 'task', match: 'ball', ticket: 'card', stand: 'seat', hub: 'key' };

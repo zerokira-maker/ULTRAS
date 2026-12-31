@@ -7,49 +7,19 @@ import { FocusButton } from '../../components/FocusButton';
 import { FocusStop } from '../../components/FocusStop';
 import { RoleWorkList, roleNames, roleSkills, useRequirements } from '../../guide/RoleSheet';
 import { clubColors } from '../../art/ClubCrest';
-import { Icon, type IconName } from '../../art/icons';
+import { Icon } from '../../art/icons';
 import { roleIcon } from '../../art/iconMap';
 import { treeColors } from '../../art/color';
 import { roleOf, ROLES } from '../../guide/rules';
 import { FactWord } from '../../guide/Words';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { useKeptFocus } from '../curva/useKeptFocus';
+import { RoleTile } from './RoleTile';
 import { VerdictVoices } from './Verdict';
 import { canApply, isNear, lacks, stateOf, type RoleState, type TreeState } from './logic';
 import { columnOf, EDGES, leadsTo, linePath, neighbour, opensFrom, type Edge, type Tile } from './treeLines';
 import styles from '../screens.module.css';
 import tstyles from './tree.module.css';
-
-const BADGE: Partial<Record<TreeState, IconName>> = { past: 'check', below: 'skip', open: 'arrow', applied: 'clock', locked: 'lock' };
-
-/** The ring of the requirements he already meets, out of all of them. */
-function Ring({ met, total }: { met: number; total: number }) {
-  return (
-    <svg className={tstyles.ring} viewBox="0 0 56 56" aria-hidden="true">
-      <rect x="3" y="3" width="50" height="50" rx="14" />
-      <path
-        d="M28 3h11a14 14 0 0 1 14 14v22a14 14 0 0 1-14 14H17A14 14 0 0 1 3 39V17A14 14 0 0 1 17 3Z"
-        pathLength={total}
-        strokeDasharray={`${met} ${total}`}
-      />
-    </svg>
-  );
-}
-
-function RoleTile({ roleId, state, met = 0, total = 0 }: { roleId: string; state: TreeState; met?: number; total?: number }) {
-  const badge = BADGE[state];
-  return (
-    <span className={`${tstyles.tile} ${tstyles[state]}`} data-tile={roleId}>
-      {state === 'near' && <Ring met={met} total={total} />}
-      <Icon name={roleIcon(roleId)} size={26} />
-      {badge && (
-        <i className={tstyles.mark}>
-          <Icon name={badge} size={12} />
-        </i>
-      )}
-    </span>
-  );
-}
 
 function Node({
   role,
@@ -94,7 +64,7 @@ function Node({
       onArrow={onArrow}
       onPress={onPick}
     >
-      <RoleTile roleId={role.roleId} state={shown} met={met} total={total} />
+      <RoleTile roleId={role.roleId} state={shown} met={met} total={total} inTree />
       <strong className={selected ? tstyles.picked : undefined}>{t(`role.${role.roleId}.name`)}</strong>
       <span className={said ? tstyles.srOnly : tstyles.state}>{words}</span>
       {link && <span className={tstyles.srOnly}> · {t(`careerScreen.link.${link}`)}</span>}
@@ -402,7 +372,7 @@ export function RoleTree({ view }: { view: CareerOptionsView }) {
           <ul className={tstyles.legend} aria-label={t('careerScreen.legend.label')}>
             {LEGEND.map(([state, roleId]) => (
               <li key={state}>
-                <RoleSample roleId={roleId} state={state} />
+                <RoleTile roleId={roleId} state={state} met={2} total={3} />
                 {t(`careerScreen.legend.${state}`)}
               </li>
             ))}
@@ -411,21 +381,5 @@ export function RoleTree({ view }: { view: CareerOptionsView }) {
         <Detail key={current.roleId} role={current} view={view} />
       </div>
     </>
-  );
-}
-
-/** A tile of the legend: not one of the tree, so the lines do not look for it. */
-function RoleSample({ roleId, state }: { roleId: string; state: TreeState }) {
-  const badge = BADGE[state];
-  return (
-    <span className={`${tstyles.tile} ${tstyles[state]}`} aria-hidden="true">
-      {state === 'near' && <Ring met={2} total={3} />}
-      <Icon name={roleIcon(roleId)} size={26} />
-      {badge && (
-        <i className={tstyles.mark}>
-          <Icon name={badge} size={12} />
-        </i>
-      )}
-    </span>
   );
 }

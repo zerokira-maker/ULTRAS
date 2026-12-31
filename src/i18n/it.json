@@ -16670,7 +16670,9 @@
       "free": "Sei {me, gender(m: libero; f: libera)}",
       "work": "Potresti lavorare ({risk}%)",
       "study": "Potresti avere lezione ({risk}%)"
-    }
+    },
+    "nextStep": "Il prossimo passo",
+    "openTree": "Apri l'albero dei ruoli"
   },
   "inboxExt": {
     "clashFacts": {

@@ -162,3 +162,14 @@ export function isNear(role: RoleOptionView, requirements: number): boolean {
   const mendable: readonly Lack[] = ['respect', 'daysInGroup', 'window', 'money', 'noVacancy'];
   return missing.length > 0 && missing.length < requirements && missing.every((b) => mendable.includes(b));
 }
+
+/** The next step from his role: what he has asked for, then what he can ask for, then what is closest. Null at the top. */
+export function nextStep(roles: readonly RoleOptionView[], after: readonly string[]): RoleOptionView | null {
+  const order: readonly RoleState[] = ['applied', 'open', 'ladder', 'locked'];
+  const rank = (r: RoleOptionView) => order.indexOf(stateOf(r)) * 100 + lacks(r).length;
+  return (
+    roles
+      .filter((r) => stateOf(r) === 'applied' || (after.includes(r.roleId) && order.includes(stateOf(r))))
+      .sort((a, b) => rank(a) - rank(b) || a.level - b.level || a.order - b.order)[0] ?? null
+  );
+}

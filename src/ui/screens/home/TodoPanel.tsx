@@ -12,6 +12,8 @@ import { FIRST_DECISION_KEY, useLanguage, whenText } from '../shared';
 import { TODO_LIMIT, todoList, type Todo } from './todo';
 import styles from '../screens.module.css';
 import hstyles from './home.module.css';
+import { Icon } from '../../art/icons';
+import { TODO_ICON } from '../../art/iconMap';
 
 /** The three most pressing things that wait for him, each with its button. */
 export function TodoPanel({ tasks }: { tasks: readonly TaskView[] }) {
@@ -67,6 +69,9 @@ export function TodoPanel({ tasks }: { tasks: readonly TaskView[] }) {
             const title = t(x.titleKey, x.params);
             return (
               <li key={`${x.kind}-${x.id}`} className={hstyles.todoRow} data-kind={x.kind}>
+                <span className={hstyles.todoIcon}>
+                  <Icon name={TODO_ICON[x.kind]} size={24} />
+                </span>
                 <div className={hstyles.todoText}>
                   <strong>{title}</strong>
                   <span className={styles.dim}>{note(x)}</span>

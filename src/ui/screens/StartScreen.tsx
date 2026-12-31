@@ -13,6 +13,7 @@ import { NewGameForm } from './career/NewGameForm';
 import { SavesScreen } from './SavesScreen';
 import { SettingsScreen } from './SettingsScreen';
 import styles from './screens.module.css';
+import { StadiumHero } from '../art/StadiumHero';
 
 function BackButton() {
   const { t } = useTranslation();
@@ -56,7 +57,8 @@ function Menu() {
   };
 
   return (
-    <div className={styles.center}>
+    <div className={`${styles.center} ${styles.hero}`}>
+      <StadiumHero className={styles.heroArt} />
       <h1>{t('app.title')}</h1>
       <p className={styles.dim}>{t('start.subtitle')}</p>
       {!latest && slots.length > 0 && (

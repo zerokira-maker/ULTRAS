@@ -107,6 +107,8 @@ export function NewGameForm() {
 
       {step === 'club' && (
         <>
+          <ClubPicker selectedId={form.clubId} onSelect={(c) => setForm((f) => ({ ...f, clubId: c.id, neighbourhood: '' }))}
+            aside={
           <div className={styles.formRow}>
             <label htmlFor="seed-input">{t('start.seed')}</label>
             <FocusInput
@@ -126,7 +128,8 @@ export function NewGameForm() {
               {t('start.randomSeed')}
             </FocusButton>
           </div>
-          <ClubPicker selectedId={form.clubId} onSelect={(c) => setForm((f) => ({ ...f, clubId: c.id, neighbourhood: '' }))}>
+            }
+          >
             {nav}
           </ClubPicker>
         </>

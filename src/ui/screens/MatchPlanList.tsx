@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { diffDays } from '@/core/date';
 import type { MatchPlanView } from '@/sim/career/views';
@@ -62,6 +62,8 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
       </FocusButton>
     </div>
   );
+  const own = { id: snapshot?.followedClub.id ?? '', name: snapshot?.followedClub.name ?? '' };
+  const them = (m: MatchPlanView) => ({ id: m.opponentId, name: m.opponentName });
   const gender = snapshot?.protagonist.gender ?? 'm';
   const when = (m: MatchPlanView) => `${formatShortDateWithDay(m.date, language)} · ${m.kickoff}`;
 
@@ -73,8 +75,15 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
           featured && i === 0 ? (
             <li key={m.matchId} className={hstyles.next} data-testid="next-match">
               <div className={hstyles.teams}>
-                <ClubCrest id={m.opponentId} size={44} />
-                {m.opponentName}
+                {(m.home ? [own, them(m)] : [them(m), own]).map((club, k) => (
+                  <Fragment key={club.id}>
+                    {k === 1 && <span className={hstyles.versus} aria-hidden="true">–</span>}
+                    <span className={hstyles.team}>
+                      <ClubCrest id={club.id} size={72} />
+                      {club.name}
+                    </span>
+                  </Fragment>
+                ))}
                 <span className={hstyles.where}>{t(m.home ? 'homeExt.home' : 'homeExt.away')}</span>
               </div>
               <dl className={hstyles.facts}>

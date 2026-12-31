@@ -37,6 +37,8 @@ export type MembersTab = 'current' | 'former';
 
 export interface UiState {
   screen: Screen;
+  /** Part of the career screen to open on; taken once. */
+  careerTab: 'now' | 'roles';
   startView: StartView;
   /** Number of open dialogs (shortcuts such as Continue are paused while > 0). */
   modalCount: number;
@@ -87,6 +89,7 @@ export interface UiState {
 
 export const uiStore = createStore<UiState>()((set, get) => ({
   screen: 'home',
+  careerTab: 'now',
   startView: 'menu',
   modalCount: 0,
   clubId: null,

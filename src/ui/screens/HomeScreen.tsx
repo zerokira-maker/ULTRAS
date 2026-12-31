@@ -3,7 +3,6 @@ import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { FocusButton } from '../components/FocusButton';
-import { GroupCash, OwnMoney } from '../components/Money';
 import { Failure, Loading } from '../components/States';
 import { MatchPlanList } from './MatchPlanList';
 import { HomeGoals } from './goals/HomeGoals';
@@ -13,6 +12,7 @@ import { FactWord, ScreenWord } from '../guide/Words';
 import { stopReasonLabel, useLanguage, weatherText } from './shared';
 import styles from './screens.module.css';
 import hstyles from './home/home.module.css';
+import { MePanel } from './home/MePanel';
 import { SkyIcon } from '../art/SkyIcon';
 
 /** What waits for him, the next match, then what happened: the most pressing things at the top (sez. 26.1). */
@@ -90,6 +90,7 @@ export function HomeScreen() {
           </div>
         </div>
         <div className={hstyles.column}>
+          <MePanel snapshot={snapshot} />
           <HomeGoals />
           {tasks.errorKey && !tasks.data && <Failure errorKey={tasks.errorKey} onRetry={tasks.retry} />}
           {running.length > 0 && (
@@ -113,16 +114,6 @@ export function HomeScreen() {
               </ul>
             </div>
           )}
-          <div className={styles.panel}>
-            <h2>{snapshot.protagonist.name}</h2>
-            <p>{t(`role.${snapshot.protagonist.roleId ?? 'occasional-fan'}.name`)}</p>
-            <p>
-              <OwnMoney text={(amount) => t('homeExt.personalMoney', { amount })} />
-            </p>
-            <p>
-              <GroupCash text={(amount) => t('app.treasury', { amount })} />
-            </p>
-          </div>
           <div className={styles.panel}>
             <h2><FactWord topic="word.home.upcoming" label={t('home.upcoming')} /></h2>
             {snapshot.agenda.length === 0 ? (

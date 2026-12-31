@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { useSimQuery } from '../sim/useSimQuery';
@@ -12,6 +12,7 @@ import { RoleTree } from './career/RoleTree';
 import { MatchPlanList } from './MatchPlanList';
 import { CareerGoals } from './goals/CareerGoals';
 import { useLanguage } from './shared';
+import { uiStore } from '../uiStore';
 import styles from './screens.module.css';
 
 const TABS = ['now', 'roles'] as const;
@@ -44,7 +45,9 @@ export function CareerScreen() {
   const snapshot = useGameStore((s) => s.snapshot);
   const busy = useGameStore((s) => s.busy);
   const q = useSimQuery((c) => c.getCareerOptions(), [snapshot]);
-  const [tab, setTab] = useState<Tab>('now');
+  const [tab, setTab] = useState<Tab>(() => uiStore.getState().careerTab);
+  // Asked for once: the next time the screen opens on what he can do now.
+  useEffect(() => uiStore.setState({ careerTab: 'now' }), []);
   const o = q.data;
   const held = o?.roles.filter((r) => r.current).reverse() ?? [];
   const [role = '', second] = held.map((r) => t(`role.${r.roleId}.name`));

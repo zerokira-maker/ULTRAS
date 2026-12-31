@@ -457,3 +457,49 @@
   align-items: center;
   gap: 0.25rem 0.75rem;
 }
+
+/* The list on the left; the club looked at, big and in its colours, on the right. */
+.pickerLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) 20rem;
+  gap: 1.5rem;
+  align-items: start;
+  width: min(62rem, 94vw);
+}
+
+.pickerLayout .picker {
+  width: auto;
+}
+
+.pickerSide {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pickerLayout .pickerSide > div {
+  width: 100%;
+}
+
+.showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 16.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-top: 0.5rem solid var(--club-1);
+  border-bottom: 0.5rem solid var(--club-2);
+  border-radius: 0.5rem;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--club-1) 45%, var(--bg-panel)), var(--bg-panel) 75%);
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.showcase strong {
+  margin-top: 0.5rem;
+  color: var(--text);
+  font-size: 1.25rem;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ClubListItem } from '@/sim/football/views';
 import { getSimClient } from '../../sim/simClient';
@@ -7,6 +7,8 @@ import { Loading } from '../../components/States';
 import { FocusInput } from '../../components/FocusInput';
 import { OptionGroup } from '../../components/OptionGroup';
 import { ClubCrest } from '../../art/ClubCrest';
+import { Icon } from '../../art/icons';
+import { clubColorVars } from '../../accent';
 import { filterClubs, groupByLeague, tiersOf } from './logic';
 import styles from './football.module.css';
 import screenStyles from '../screens.module.css';
@@ -15,10 +17,13 @@ import screenStyles from '../screens.module.css';
 export function ClubPicker({
   selectedId,
   onSelect,
+  aside,
   children,
 }: {
   selectedId: string | null;
   onSelect: (club: ClubListItem) => void;
+  /** Under the big crest. */
+  aside?: React.ReactNode;
   /** Rendered between the selection status and the list (action buttons). */
   children?: React.ReactNode;
 }) {
@@ -45,6 +50,9 @@ export function ClubPicker({
     [clubs, query, tier],
   );
   const selected = clubs?.find((c) => c.id === selectedId) ?? null;
+  /** The one the focus or the pointer is on: its crest and colours are shown while the list goes by. */
+  const [seenId, setSeenId] = useState<string | null>(null);
+  const shown = clubs?.find((c) => c.id === seenId) ?? selected;
 
   if (failed || !clubs) {
     return (
@@ -60,6 +68,7 @@ export function ClubPicker({
   }
 
   return (
+    <div className={styles.pickerLayout}>
     <div className={styles.picker}>
       <h2>{t('start.chooseClub')}</h2>
       <label htmlFor="club-search">{t('start.searchClub')}</label>
@@ -97,6 +106,8 @@ export function ClubPicker({
                 role="radio"
                 aria-checked={c.id === selectedId}
                 selected={c.id === selectedId}
+                onFocus={() => setSeenId(c.id)}
+                onMouseEnter={() => setSeenId(c.id)}
                 onPress={() => onSelect(c)}
               >
                 <ClubCrest id={c.id} size={32} />
@@ -111,6 +122,23 @@ export function ClubPicker({
           </section>
         ))}
       </div>
+    </div>
+    <aside className={styles.pickerSide}>
+      <div className={styles.showcase} style={shown ? (clubColorVars(shown.colors) as CSSProperties) : undefined} aria-hidden="true">
+        {shown ? (
+          <>
+            <ClubCrest id={shown.id} size={168} />
+            <strong>{shown.name}</strong>
+            <span className={screenStyles.dim}>
+              {shown.city} · {shown.leagueName}
+            </span>
+          </>
+        ) : (
+          <Icon name="badge" size={120} />
+        )}
+      </div>
+      {aside}
+    </aside>
     </div>
   );
 }
