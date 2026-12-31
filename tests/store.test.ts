@@ -35,6 +35,36 @@ describe('game store (zustand) over the sim service', () => {
   });
 });
 
+describe('game store: match day', () => {
+  // The C key, Space and Start of the controller all come through here.
+  it('does not go on while the match of today is still to be played', async () => {
+    const service = createSimService({ loadData: realData, store: new SaveStore(new UltrasDb('store-matchday')) });
+    let calls = 0;
+    let toPlay = true;
+    const store = createGameStore(() => ({
+      ...service,
+      async newGame(seed, setup) {
+        const snapshot = await service.newGame(seed, setup);
+        return { ...snapshot, flags: { ...snapshot.flags, matchToPlay: toPlay } };
+      },
+      continue() {
+        calls++;
+        return service.continue();
+      },
+    }));
+    const { actions } = store.getState();
+    await actions.newGame(4);
+    await actions.continueGame();
+    expect(calls).toBe(0);
+    expect(store.getState().snapshot?.date).toBe('2026-07-01');
+
+    toPlay = false;
+    await actions.newGame(4);
+    await actions.continueGame();
+    expect(calls).toBe(1);
+  });
+});
+
 describe('game store: reading a message', () => {
   // A busy game drops Continue presses and greys the button out: reading must not do that.
   it('marks it read without making the game busy', async () => {

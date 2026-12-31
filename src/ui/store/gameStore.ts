@@ -103,6 +103,8 @@ export function createGameStore(getClient: () => SimWorkerApi) {
             uiStore.getState().openMessage(waiting);
             return;
           }
+          // Today's match is played or simulated by choice, never by going on.
+          if (get().snapshot?.flags.matchToPlay) return;
           const res = await run((c) => c.continue());
           if (res) {
             const { snapshot, daysAdvanced, stoppedBy, interrupts, autosaveFailed } = res;

@@ -16516,8 +16516,8 @@
   "matchdayBar": {
     "home": "Match day: at home to {opponent}, {kickoff} kick-off.",
     "away": "Match day: away at {opponent}, {kickoff} kick-off.",
-    "hint": "If you press Continue, the match is simulated.",
-    "live": "The match is under way.",
+    "hint": "To go on, choose Play or Simulate.",
+    "live": "The match is under way: finish it to go on.",
     "back": "Back to the match"
   },
   "liveMatch": {
@@ -24015,7 +24015,7 @@
     "word": {
       "top": {
         "money": "Your own money, not the group's. The salary comes in; everyday expenses, tickets, away trips and lawyers go out.",
-        "continue": "Moves the days on to the next thing that concerns you. What stops it is chosen in Settings; a decision always does."
+        "continue": "Moves the days on to the next thing that concerns you. What stops it is chosen in Settings; a decision always does. On match day it is off until you play or simulate the match."
       },
       "home": {
         "matches": "Say match by match whether you go. Going can cost money, and if the match falls in working hours you risk an absence; but it is the main way to get known.",

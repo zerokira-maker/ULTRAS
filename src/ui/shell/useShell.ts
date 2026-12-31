@@ -29,7 +29,7 @@ export function useShellData(snapshot: Snapshot) {
   return {
     /** Today's match, still to be played or being played. */
     today,
-    state: continueState(snapshot, today !== null),
+    state: continueState(snapshot),
     due: due.map((d) => ({ ...d, messageId: messageOf(d.task.id)?.id ?? null })),
     appointment: nextAppointment(snapshot, open),
     cash: cash ?? null,

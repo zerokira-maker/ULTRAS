@@ -5,12 +5,12 @@ import type { Snapshot } from '@/core/snapshot';
 import type { AgendaEntry, AgendaKind, InboxMessage } from '@/core/world';
 import type { TaskView } from '@/sim/career/views';
 
-/** Ready to go on, a choice comes first, or today's match is still to be played. */
+/** Ready to go on, a choice comes first, or today's match is still to be played: then only Play or Simulate lead on. */
 export type ContinueState = 'ready' | 'decide' | 'match';
 
-export function continueState(snapshot: Pick<Snapshot, 'blockedBy'>, matchToPlay: boolean): ContinueState {
+export function continueState(snapshot: Pick<Snapshot, 'blockedBy' | 'flags'>): ContinueState {
   if (snapshot.blockedBy !== null) return 'decide';
-  return matchToPlay ? 'match' : 'ready';
+  return snapshot.flags.matchToPlay ? 'match' : 'ready';
 }
 
 const STOPS: Record<AgendaKind, InterruptReason> = { match: 'matchday', deadline: 'deadline' };

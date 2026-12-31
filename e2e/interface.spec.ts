@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
-import { CONTINUE, answerPending, pressContinue } from './helpers';
+import { CONTINUE, answerPending, pressContinue, simulateToday } from './helpers';
 
 const nav = (page: Page, name: string) => page.getByRole('navigation').getByRole('button', { name, exact: true });
 const focusVisible = (page: Page) =>
@@ -195,6 +195,7 @@ test('Continue keeps the focus and says what comes next; the notice never takes 
   let noticed = false;
   for (let i = 0; i < 12; i++) {
     await answerPending(page);
+    await simulateToday(page);
     await expect(note).not.toHaveAttribute('data-state', 'decide');
     await expect(note).not.toBeEmpty();
     // The arrows alone reach Continue from the menu.

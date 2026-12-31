@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerPending, CONTINUE } from './helpers';
+import { answerPending, CONTINUE, pressContinue, settled, simulateToday } from './helpers';
 
 /** Steps through the new game form: club (first one) -> character (defaults) -> orientation -> start. */
 async function finishCreation(page: Page): Promise<void> {
@@ -21,9 +21,10 @@ async function continueUntilDate(page: Page, target: string, press?: () => Promi
   for (let i = 0; i < 40 && (await date.innerText()).trim() !== target; i++) {
     await answerPending(page);
     const before = (await date.innerText()).trim();
+    await simulateToday(page);
     await (press ? press() : button.click());
     await expect(date).not.toHaveText(before);
-    await expect(button).toBeEnabled();
+    await settled(page);
   }
   await expect(date).toHaveText(target);
 }
@@ -230,8 +231,7 @@ test('a decision in the inbox can be answered', async ({ page }) => {
   const button = page.getByRole('button', { name: CONTINUE });
   for (let i = 0; i < 80 && (await page.getByTestId('pending-decisions').count()) === 0; i++) {
     await answerPending(page);
-    await button.click();
-    await expect(button).toBeEnabled();
+    await pressContinue(page);
   }
   await expect(page.getByTestId('pending-decisions')).toBeVisible();
 

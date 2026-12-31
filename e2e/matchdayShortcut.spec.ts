@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerPending, CONTINUE } from './helpers';
+import { CONTINUE, continueToMatchday, onMatchday } from './helpers';
 
 /** New game, then Continue from Home until a match is played today (bounded). */
 async function newGameOnMatchday(page: Page): Promise<void> {
@@ -12,14 +12,7 @@ async function newGameOnMatchday(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Inizia' }).click();
   await expect(page.getByTestId('game-date')).toBeVisible();
 
-  const play = page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' });
-  const button = page.getByRole('button', { name: CONTINUE });
-  for (let i = 0; i < 120 && (await play.count()) === 0; i++) {
-    await answerPending(page);
-    await button.click();
-    await expect(button).toBeEnabled();
-  }
-  await expect(play.first()).toBeVisible();
+  await continueToMatchday(page);
 }
 
 function goTo(page: Page, screen: string): Promise<void> {
@@ -50,6 +43,37 @@ test('on match day Play and Simulate can be reached from any screen', async ({ p
   await expect(table).toBeVisible();
   await expect(table.getByRole('button', { name: 'Gioca' })).toHaveCount(0);
   await expect(bar).toHaveCount(0);
+});
+
+test('Continue is off until the match is over: only Play or Simulate lead on', async ({ page }) => {
+  await newGameOnMatchday(page);
+  const button = page.getByRole('button', { name: CONTINUE });
+  const date = page.getByTestId('game-date');
+  const today = await date.innerText();
+  const stillToday = async () => {
+    await expect(button).toBeDisabled();
+    await button.click({ force: true });
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('c');
+    await page.waitForTimeout(300);
+    await expect(date).toHaveText(today);
+    expect(await onMatchday(page)).toBe(true);
+  };
+  await stillToday();
+  await expect(page.getByTestId('scoreboard')).toHaveCount(0);
+
+  // Left half way it is still to be finished.
+  const bar = page.getByTestId('matchday-bar');
+  await bar.getByRole('button', { name: 'Gioca' }).click();
+  await expect(page.getByTestId('scoreboard')).toBeVisible();
+  await goTo(page, 'Gruppo');
+  await stillToday();
+  await page.screenshot({ path: 'test-results/continue-off.png' });
+
+  await bar.getByRole('button', { name: 'Torna alla partita' }).click();
+  await page.getByRole('button', { name: 'Simula il resto' }).click();
+  await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
+  await expect(button).toBeEnabled();
 });
 
 test('a match left half way is offered again, and only that', async ({ page }) => {

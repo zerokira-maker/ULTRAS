@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerPending, asRole, CONTINUE, exportGame, moveTo, openSave, pressContinue } from './helpers';
+import { answerPending, asRole, CONTINUE, exportGame, moveTo, openSave, pressContinue, settled, simulateToday } from './helpers';
 
 /** The boxes that explain the game, the tree of the roles, and what each role may do on match day. */
 test.setTimeout(120_000);
@@ -119,12 +119,13 @@ test('the key H explains where the focus is', async ({ page }) => {
 
   // Continue stays where it is when the days go by: its box does not.
   const next = page.getByRole('button', { name: CONTINUE });
+  await simulateToday(page);
   await next.focus();
   await page.keyboard.press('h');
   await expect(box).toContainText('Manda avanti i giorni');
   await page.keyboard.press('c');
   await expect(box).toHaveCount(0);
-  await expect(next).toBeEnabled();
+  await settled(page);
 
   // While writing it is a letter.
   await go(page, 'Membri');

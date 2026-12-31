@@ -1019,6 +1019,13 @@ Da guardare ancora: controller sul pannello della curva.
 
 **Manca:** test completi e Playwright; prova con controller vero, su hardware modesto e su altri browser (Safari non sfoca la curva).
 
+### 0.22 «Continua» spento il giorno della partita (David, 2027-01-01; non pubblicata)
+
+- Finché la partita di oggi non è finita, «Continua» è spento (anche C, Spazio e Start): si va avanti solo con Gioca o Simula. Una decisione in sospeso viene prima («Devi decidere» resta attivo).
+- Lo dice `snapshot.flags.matchToPlay`; il blocco è in `gameStore.continueGame`, l'aspetto in `ContinueBox`. Il motore non cambia: il suo `continue()` gioca ancora la partita da solo (test lunghi e script).
+- Se nelle Impostazioni si toglie «Giorno di partita» da ciò che ferma il tempo, le partite vengono ancora saltate e simulate.
+- Nei test Playwright: `pressContinue` simula da solo la partita di oggi; `continueToMatchday` si ferma lì.
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.

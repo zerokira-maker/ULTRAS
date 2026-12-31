@@ -16516,8 +16516,8 @@
   "matchdayBar": {
     "home": "Oggi si gioca in casa contro {opponent, il}, ore {kickoff}.",
     "away": "Oggi si gioca in trasferta contro {opponent, il}, ore {kickoff}.",
-    "hint": "Se premi Continua, la partita viene simulata.",
-    "live": "La partita è in corso.",
+    "hint": "Per andare avanti scegli Gioca o Simula.",
+    "live": "La partita è in corso: finiscila per andare avanti.",
     "back": "Torna alla partita"
   },
   "liveMatch": {
@@ -24015,7 +24015,7 @@
     "word": {
       "top": {
         "money": "I soldi tuoi, non quelli del gruppo. Entra lo stipendio; escono le spese di tutti i giorni, i biglietti, le trasferte e gli avvocati.",
-        "continue": "Manda avanti i giorni fino alla prossima cosa che ti riguarda. Cosa lo ferma si sceglie nelle Impostazioni; una decisione lo ferma sempre."
+        "continue": "Manda avanti i giorni fino alla prossima cosa che ti riguarda. Cosa lo ferma si sceglie nelle Impostazioni; una decisione lo ferma sempre. Il giorno della partita è spento finché non la giochi o la simuli."
       },
       "home": {
         "matches": "Dì partita per partita se ci vai. Andarci può costare, e se si gioca in orario di lavoro rischi un'assenza; ma è il modo principale per farsi conoscere.",

@@ -12,14 +12,48 @@ export const inboxRows = (page: Page) => page.locator('[aria-labelledby="inbox-t
 export const openInbox = (page: Page) =>
   page.getByRole('navigation').getByRole('button', { name: /^Inbox/ }).click();
 
-/** Presses Continue and waits for the game to move on. */
+/** The engine has answered: Continue is free again, or off because the match is today. */
+export const settled = (page: Page) =>
+  expect(page.getByRole('button', { name: CONTINUE })).toHaveAttribute('aria-busy', 'false');
+
+/** Today's match is still to be played: Continue is off. */
+export const onMatchday = async (page: Page): Promise<boolean> =>
+  (await page.getByTestId('continue-note').getAttribute('data-state')) === 'match';
+
+/** Continue is off on the day of a match: simulates it, answers what comes of it, and goes back to the same screen. */
+export async function simulateToday(page: Page): Promise<void> {
+  if (!(await onMatchday(page))) return;
+  const nav = page.getByRole('navigation');
+  const screen = nav.locator('[aria-current="page"]');
+  const index = await nav.getByRole('button').evaluateAll((all) => all.findIndex((el) => el.getAttribute('aria-current') === 'page'));
+  await expect(screen).toHaveCount(1);
+  await page.getByTestId('matchday-bar').getByRole('button', { name: 'Simula' }).click();
+  await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
+  await nav.getByRole('button').nth(index).click();
+  await answerPending(page);
+}
+
+/** Presses Continue from Home until today's match can be played (bounded). */
+export async function continueToMatchday(page: Page): Promise<void> {
+  const button = page.getByRole('button', { name: CONTINUE });
+  for (let i = 0; i < 120; i++) {
+    await answerPending(page);
+    if (await onMatchday(page)) break;
+    await button.click();
+    await settled(page);
+  }
+  await expect(page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' }).first()).toBeVisible();
+}
+
+/** Presses Continue and waits for the game to move on. A match still to be played today is simulated first. */
 export async function pressContinue(page: Page): Promise<void> {
   const date = page.getByTestId('game-date');
   const button = page.getByRole('button', { name: CONTINUE });
+  await simulateToday(page);
   const before = (await date.innerText()).trim();
   await button.click();
   await expect(date).not.toHaveText(before);
-  await expect(button).toBeEnabled();
+  await settled(page);
 }
 
 /** New game, then a few Continues so that several unread messages pile up. */
@@ -109,12 +143,7 @@ export async function playAsChantLeader(page: Page): Promise<void> {
   await nav.getByRole('button', { name: 'Home', exact: true }).click();
 
   const play = page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' });
-  const button = page.getByRole('button', { name: CONTINUE });
-  for (let i = 0; i < 120 && (await play.count()) === 0; i++) {
-    await answerPending(page);
-    await button.click();
-    await expect(button).toBeEnabled();
-  }
+  await continueToMatchday(page);
   await play.first().click();
   await expect(page.getByTestId('curva-panel')).toContainText('Lancia coro');
 }

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerPending, CONTINUE } from './helpers';
+import { answerPending, pressContinue } from './helpers';
 
 /** New game with the first club and default character, fixed seed. */
 async function newGame(page: Page, seed: string): Promise<void> {
@@ -16,12 +16,10 @@ async function newGame(page: Page, seed: string): Promise<void> {
 /** Presses Continue until `done(dateText)` is true (bounded). Returns the final date text. */
 async function continueWhile(page: Page, done: (date: string) => boolean, max: number): Promise<string> {
   const date = page.getByTestId('game-date');
-  const button = page.getByRole('button', { name: CONTINUE });
   let current = (await date.innerText()).trim();
   for (let i = 0; i < max && !done(current); i++) {
     await answerPending(page);
-    await button.click();
-    await expect(button).toBeEnabled();
+    await pressContinue(page);
     current = (await date.innerText()).trim();
   }
   expect(done(current), `date stopped at "${current}"`).toBe(true);
@@ -59,13 +57,11 @@ test('away trip: the screen shows the next trip and it goes through to departure
 
   // The group organizes it by itself and leaves: the status goes past "not yet organized".
   const status = page.getByTestId('trip-status');
-  const button = page.getByRole('button', { name: CONTINUE });
   for (let i = 0; i < 150; i++) {
     const text = (await status.innerText()).trim();
     if (['Organizzata', 'In viaggio', 'Conclusa', 'Vietata dalla questura'].includes(text)) break;
     await answerPending(page);
-    await button.click();
-    await expect(button).toBeEnabled();
+    await pressContinue(page);
   }
   await expect(status).toHaveText(/^(Organizzata|In viaggio|Conclusa|Vietata dalla questura)$/);
   await expect(page.getByTestId('trip-plan')).toBeVisible();
@@ -106,6 +102,6 @@ test('save after a month, reload, load: the date and the state are restored', as
 
   // The loaded game keeps running.
   await answerPending(page);
-  await page.getByRole('button', { name: CONTINUE }).click();
+  await pressContinue(page);
   await expect(page.getByTestId('game-date')).not.toHaveText(saved);
 });

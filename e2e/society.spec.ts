@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import clubsFile from '../src/data/world/clubs.json' with { type: 'json' };
-import { answerPending, CONTINUE, pressContinue, actionsIn } from './helpers';
+import { answerPending, onMatchday, pressContinue, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -272,11 +272,13 @@ test('the leader chooses for the closed sector, and the match plan and the match
 
   // On the day, the match centre says why there is nothing to command.
   const today = page.getByTestId('matchday-bar').filter({ hasText: opponent });
-  const button = page.getByRole('button', { name: CONTINUE });
   for (let i = 0; i < 25 && (await today.count()) === 0; i++) {
     await answerPending(page);
-    await button.click();
-    await expect(button).toBeEnabled();
+    if (await onMatchday(page)) {
+      await expect(page.getByTestId('matchday-bar')).toBeVisible();
+      if ((await today.count()) > 0) break;
+    }
+    await pressContinue(page);
     await page.waitForTimeout(300);
   }
   await today.getByRole('button', { name: 'Gioca' }).click();

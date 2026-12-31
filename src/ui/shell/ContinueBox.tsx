@@ -29,6 +29,8 @@ export function ContinueBox({
   const busy = useGameStore((s) => s.busy);
   const slow = useLate(busy);
   const actions = useGameActions();
+  // Today's match goes on from Play or Simulate only (the store refuses too: C, Space and Start).
+  const off = busy || state === 'match';
   const lines = (): [string, string] => {
     if (slow) return [t('shell.busy'), ''];
     if (state === 'decide') {
@@ -58,12 +60,13 @@ export function ContinueBox({
         variant="primary"
         className={styles.continue}
         data-state={state}
-        aria-disabled={busy}
+        aria-disabled={off}
+        aria-busy={busy}
         aria-describedby={NOTE_ID}
         hint={{ topic: 'word.top.continue', name: t('app.continue') }}
         onArrow={leaveContinue}
         onPress={() => {
-          if (!busy) void actions.continueGame();
+          if (!off) void actions.continueGame();
         }}
       >
         {t(snapshot.blockedBy ? 'app.decide' : 'app.continue')}

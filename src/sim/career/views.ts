@@ -255,6 +255,12 @@ export interface MatchPlanView {
   weather: WeatherView | null;
 }
 
+/** The followed club plays today and the match has no result yet: time waits for Play or Simulate. */
+export function matchToPlay(world: World): boolean {
+  const { followedClubId: club, date } = world;
+  return allMatches(world).some(({ match: m }) => m.date === date && m.result === null && (m.home === club || m.away === club));
+}
+
 export function getMatchPlans(world: World, data: GameData, limit = 10): MatchPlanView[] {
   const p = getProtagonist(world);
   const out: MatchPlanView[] = [];

@@ -122,9 +122,10 @@ const message = (id: string, extra: Partial<InboxMessage> = {}) => ({ id, read: 
 
 describe('Continue', () => {
   it('has three states, and a choice comes before the match', () => {
-    expect(continueState({ blockedBy: null }, false)).toBe('ready');
-    expect(continueState({ blockedBy: null }, true)).toBe('match');
-    expect(continueState({ blockedBy: 'm1' }, true)).toBe('decide');
+    const flags = (matchToPlay: boolean) => ({ isMatchday: true, matchToPlay, hasPendingDecision: false, hasImportantUnread: false });
+    expect(continueState({ blockedBy: null, flags: flags(false) })).toBe('ready');
+    expect(continueState({ blockedBy: null, flags: flags(true) })).toBe('match');
+    expect(continueState({ blockedBy: 'm1', flags: flags(true) })).toBe('decide');
   });
 
   const interrupts = { importantMessage: true, decision: true, matchday: true, deadline: true };
