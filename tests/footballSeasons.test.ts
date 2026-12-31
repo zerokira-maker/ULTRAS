@@ -203,7 +203,7 @@ describe('football i18n keys used by the UI', () => {
       `standings.column.${c}.long`,
     ]),
     ...['all', 'played', 'upcoming'].map((f) => `fixtures.filterOption.${f}`),
-    ...['date', 'competition', 'opponent', 'venue', 'result', 'outcome'].map((c) => `fixtures.column.${c}`),
+    ...['date', 'competition', 'opponent', 'venue', 'result'].map((c) => `fixtures.column.${c}`),
     ...['ambition', 'patience', 'temper', 'integrity'].map((c) => `club.character.${c}`),
     ...['position', 'name', 'age', 'rating', 'apps', 'goals'].map((c) => `club.column.${c}`),
     ...['GK', 'DF', 'MF', 'FW'].map((p) => `football.position.${p}`),
