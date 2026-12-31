@@ -879,6 +879,41 @@ Richiesta: «vedere questo tipo di pop up più frequentemente … controlla tutt
 
 **Controlli (2026-12-31).** Revisione (`ultras-reviewer`): nessun segreto svelato; una trentina di frasi imprecise e quattro difetti dei riquadri, tutti corretti (fra questi l'etichetta «Tessere e quote» dei soldi personali, ora «Tessera del gruppo»: le quote mensili non le paga). Typecheck e lint puliti; test veloci 1.693 e lenti 202, verdi; Playwright 103 test: 101 verdi nell'ultimo giro intero, e due (`goals`, `twinnings`, percorso con le frecce) corretti e ripetuti da soli; salvataggi 43 su 43; file principale 2.993 KB su 4.096. Ogni riquadro delle 25 schermate aperto da uno script in italiano e in inglese (dentro lo schermo, col suo testo, console pulita): `npx playwright test -c prove.local/strumenti/ruoli/playwright.config.ts giro`. **Non provato:** un controller vero e uno schermo touch vero.
 
+### 0.19 Dinamiche: motore partita e motore curva (David, 2026-12-31; blocchi 1 e 2 di 7, commit locali, **non pubblicati**)
+
+Il prompt di David ha 7 blocchi: fatti solo l'1 e il 2. Restano 3 (scontri e trasferte), 4 (carriera e gruppo), 5 (esperienza d'uso), 6 (interfaccia), 7 (altri testi). `determinism` va lanciato una volta dopo il blocco 4. Versione dei salvataggi invariata: solo campi facoltativi. I punti aperti di 0.16 restano in attesa.
+
+**Blocco 1, partita** (`football.json` → `liveMatch.flow`, `chain`, `bench`)
+- **Inerzia** (`sim/football/flow.ts`; stato `LiveMatchState.flow` da −1 a +1, `spell`): attacchi, tiri e gol la spostano, cala ogni minuto. La curva la muove con `curvaFlow`, poco e con un tetto.
+- **Gambe, cambi, infortuni** (`bench.ts`; stato `bench/off/subs/short/legs/stance` di ogni squadra): l'allenatore decide su punteggio e minuto, dal 55', al massimo 5 cambi.
+- **Azioni collegate** (`chain`): corner o palla recuperata rendono più pericoloso il minuto dopo. Eventi nuovi: `recovery`, `sub`, `injury`, `spell`. Estrazioni fisse per minuto: 18 (prima 12).
+- **Cronaca:** i 355 testi segnalati riscritti in italiano e inglese, circa 110 nuovi (doppietta, tripletta, rimonta, assedio, derby, cambi, infortuni). `variantMemory` 3 → 4.
+- **Schermata:** barra dell'inerzia, etichette sulle righe della cronaca, «Cambi e infortuni», «Gambe» nelle statistiche.
+
+**Blocco 2, curva** (`sim/support/stand.ts`; numeri in `matchday.json` → `panel.stand`)
+- I punti di un'azione si moltiplicano per: ripetizione (stesso coro entro 20 minuti, −60% subito e poi sempre meno; altri gesti 10 minuti, −40%), momento (gol subito, gol fatto, finale in bilico, squadra sotto pressione, squadra che spinge, calma), voci + ritmo + colori entro 4 minuti (+20% ciascuno), fiato (sotto 45 ×0,85, sotto 22 ×0,6, risparmiato fino all'80' ×1,25), tensione (da 20 ×1,1, da 50 ×0,75). Il totale resta fra 0,25 e 2,2.
+- **Ritmo della curva:** comando nuovo `curvaPace` (`push` | `save` | `null`), solo per chi può ordinare i cori. Spingere: resa ×1,25, costo ×1,35. Tenere il fiato: resa ×0,7, costo ×0,6, e l'energia risale.
+- Stato facoltativo in `PanelState`: `pace, done, goal, seen, last`. Nessun dado nuovo. I gesti di persona ora possono muovere un po' l'inerzia (mai i dadi).
+- **Pannello:** «Com'è andata» sotto il barometro (`LastAction`) dice dopo l'azione quanto ha reso e fino a due motivi; energia e tensione anche a parole; nella libreria, da quanto un coro è stato cantato. Durante la partita prende il posto della riga dell'indice di tifo prepartita, che resta nel riepilogo e per chi non è allo stadio.
+
+**Numeri, una stagione in due mondi** (`dinamiche.sh`; gli altri valori si muovono poco). Queste partite sono simulate: l'effetto di una curva guidata bene o male per una stagione **non è stato misurato**.
+
+| | Prima | Ora |
+|---|---|---|
+| Gol a partita | 2,59 / 2,55 | 2,57 / 2,54 |
+| Vittorie in casa | 45,2 / 44,3% | 45,5 / 45,4% |
+| Pareggi | 26,4 / 27,4% | 24,7 / 26,5% |
+| 0-0 | 7,1 / 8,7% | 7,9 / 8,1% |
+| 5 gol o più | 12,6 / 12% | 12,1 / 11,6% |
+
+Cambiati per tenerli lì: `baseGoals` 1,0 → 0,97; tiri 11,5 → 10,8; corner 9 → 6; attacchi 16 → 11; recuperi 8 (nuovi). In `tests/pitch.test.ts` la velocità massima della palla è passata da 3,8 a 3,9: due passaggi affrettati arrivano a 3,86.
+
+**Fatto:** typecheck, lint, test veloci di partita, cronaca, campo, curva, poteri, testi e riquadri; `m10-direttivo-da-anni` aperto e giocato fino alla fine dopo il blocco 1; `m10-carriera-lunga` e `m10-inizio-carriera` aperti e giocati fino a metà primo tempo dopo il blocco 2. Il test sui tempi in `football.test` può fallire se il computer è carico: da solo passa.
+
+**Prima di pubblicare:** test completi (veloci e lenti, `determinism` compreso), Playwright e la prova dei salvataggi. **Non fatti.** Da guardare: controller sul pannello della curva; con ruoli alti il pannello scorre a 1280×720.
+
+**Strumento:** `ACT="Canta a,Battimani" node prove.local/strumenti/foto-partita.cjs <salvataggio> <minuto> "" <nome>`, da lanciare da solo.
+
 ---
 
 ## 1. Stato del progetto
