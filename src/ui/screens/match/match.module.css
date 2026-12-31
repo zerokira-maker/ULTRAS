@@ -538,8 +538,8 @@
 
   .support {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.375rem 0.75rem;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    gap: 0.375rem 0.5rem;
   }
 
   .support > :not(:has(> .meter)) {
@@ -572,7 +572,7 @@
   }
 
   /* On the line of the title. */
-  .last > p:nth-of-type(1) {
+  .last > button + p {
     display: inline;
     margin-left: 0.5rem;
   }
