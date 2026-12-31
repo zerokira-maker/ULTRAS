@@ -20811,7 +20811,124 @@
         "calm": "Calma gli animi",
         "stewards": "Parla con gli steward"
       },
-      "inPerson": "Di persona"
+      "inPerson": "Di persona",
+      "breath": {
+        "fresh": "ha fiato",
+        "tired": "è stanca",
+        "spent": "è senza fiato"
+      },
+      "heat": {
+        "calm": "clima calmo",
+        "warm": "clima caldo",
+        "hot": "clima teso"
+      },
+      "paceTitle": "Ritmo della curva",
+      "pace": {
+        "push": "Spingi",
+        "normal": "Normale",
+        "save": "Tieni il fiato"
+      },
+      "ago": "cantato {minutes}′ fa",
+      "last": {
+        "title": "Com'è andata",
+        "points": "tifo {value}",
+        "verdict": {
+          "good": "ha preso bene",
+          "fair": "ha reso il solito",
+          "poor": "ha reso poco"
+        },
+        "team": {
+          "lit": "La squadra ha sentito la spinta.",
+          "broke": "Ha spezzato il momento degli avversari."
+        },
+        "none": "Dopo ogni azione qui si legge quanto ha reso, e perché.",
+        "reason": {
+          "conceded": {
+            "good": "Dopo il gol subito serviva proprio questo.",
+            "bad": "Dopo il gol subito serviva altro."
+          },
+          "scored": {
+            "good": "Sull'onda del gol è venuto giù il settore.",
+            "bad": "Dopo il gol la curva voleva festeggiare."
+          },
+          "finale": {
+            "good": "Nel finale in bilico cantano tutti.",
+            "bad": "Con la partita in bilico il finale chiedeva altro."
+          },
+          "under": {
+            "good": "La squadra soffriva e la curva ha risposto.",
+            "bad": "La squadra soffriva: serviva sostegno."
+          },
+          "pushing": {
+            "good": "La squadra attaccava e il settore le è andato dietro.",
+            "bad": "La squadra attaccava: la curva guardava il campo."
+          },
+          "calm": {
+            "good": "In un momento tranquillo la gente ha ascoltato.",
+            "bad": "In un momento così piatto ha preso poco."
+          },
+          "again": {
+            "bad": "Ripetuto troppo presto: la gente si è stancata."
+          },
+          "together": {
+            "good": "Si è unito a quello che la curva stava già facendo."
+          },
+          "allTogether": {
+            "good": "Voci, ritmo e colori insieme."
+          },
+          "tired": {
+            "bad": "La curva è stanca."
+          },
+          "spent": {
+            "bad": "La curva è senza fiato."
+          },
+          "kept": {
+            "good": "Il fiato risparmiato si è sentito nel finale."
+          },
+          "warm": {
+            "good": "Il clima caldo ha dato una spinta."
+          },
+          "hot": {
+            "bad": "C'è troppa tensione: molti pensano ad altro."
+          },
+          "push": {
+            "good": "Stavate spingendo al massimo."
+          },
+          "save": {
+            "bad": "Stavate tenendo il fiato."
+          },
+          "known": {
+            "good": "Lo sanno tutti."
+          },
+          "unknown": {
+            "bad": "In troppi non lo sanno ancora bene."
+          },
+          "fewFlags": {
+            "bad": "Poche mani capaci alle bandiere."
+          },
+          "stopped": {
+            "bad": "Gli steward lo hanno fermato."
+          },
+          "failed": {
+            "bad": "La preparazione non era riuscita."
+          },
+          "refused": {
+            "bad": "Chi guida la curva ha detto di no."
+          },
+          "rested": {
+            "good": "La curva ha ripreso fiato."
+          },
+          "calmed": {
+            "good": "Gli animi si sono calmati."
+          },
+          "protested": {
+            "good": "La società ha sentito la protesta."
+          },
+          "full": {
+            "good": "Più di così la curva non può dare."
+          }
+        }
+      }
     },
     "noGuests": "Il settore ospiti sarà vuoto: ai tifosi {opponent, del} la trasferta è vietata."
   },
@@ -23993,10 +24110,10 @@
         "quality": "Quanto è bravo. Sposta un po' la forza della squadra in campo."
       },
       "match": {
-        "tension": "Quanto è caldo il clima intorno alla curva. Sale con la pirotecnica, la contestazione e gli incidenti, poi cala da sola. Quando è alta è più facile che succeda qualcosa, anche all'uscita.",
+        "tension": "Quanto è caldo il clima intorno alla curva. Sale con la pirotecnica, la contestazione e gli incidenti, poi cala da sola. Quando è alta è più facile che succeda qualcosa, anche all'uscita. Un clima caldo spinge i cori; quando è troppo teso rendono meno.",
         "panel": "Prima quello che fai di persona, poi gli ordini per tutta la curva. Quello che non spetta al tuo ruolo non c'è, oppure si può solo proporre.",
         "chances": "Corre nei momenti morti e rallenta quando arriva un'occasione.",
-        "chant": "Parte il prossimo coro della scaletta. Rende di più se la curva lo conosce e se non è troppo difficile per chi c'è.",
+        "chant": "Parte il prossimo coro della scaletta. Rende di più se la curva lo conosce e se non è troppo difficile per chi c'è. Ripeterlo a breve rende meno.",
         "choreography": "Si apre una volta sola. Quanto si vede dipende da com'è riuscita la preparazione.",
         "flags": "Tutte le bandiere insieme. Conta chi sventola, e quante ne avete portate.",
         "clap": "Costa poco e dà poco: buono quando la curva è stanca.",
@@ -24016,7 +24133,11 @@
         "round": "Parli con la gente: a fine partita il morale del gruppo sale un po', e anche l'immagine. Conta la Socialità.",
         "collect": "Una colletta fra i gradoni per la cassa del gruppo, una volta a partita. Conta la Gestione denaro.",
         "calm": "La tensione cala parecchio. Conta il Sangue freddo.",
-        "stewards": "La tensione cala, e per quello che è successo prima è meno probabile una sanzione. Conta la Negoziazione."
+        "stewards": "La tensione cala, e per quello che è successo prima è meno probabile una sanzione. Conta la Negoziazione.",
+        "last": "Quanto ha mosso il tifo l'ultima azione, e perché. Contano il momento della partita, quanto è passato dall'ultima volta, voci, ritmo e colori insieme, il fiato e la tensione. Se la spinta è forte la sente anche la squadra.",
+        "push": "Ogni azione rende di più e costa più fiato. Il tifo sale, l'energia scende minuto dopo minuto.",
+        "save": "Ogni azione rende di meno e costa meno fiato. L'energia risale piano.",
+        "normal": "Spingere rende di più ma consuma il fiato in fretta. Tenerlo rende meno adesso, e lascia forza per il finale."
       },
       "plan": {
         "preview": "Quanto ci si aspetta dalla curva, da 0 a 100: quanti siete, come cantate, chi guida, coreografia, bandiere, morale e tempo. Il primo numero è senza piano, il secondo con le scelte fatte qui.",

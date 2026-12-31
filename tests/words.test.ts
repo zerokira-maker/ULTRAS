@@ -40,6 +40,7 @@ const VARIABLE: Record<string, readonly string[]> = {
   'word.purse.${kind}': PURSE_KINDS,
   'word.match.${d.deed}': DEEDS,
   'word.match.${a.action}': PANEL_ACTIONS,
+  'word.match.${pace}': ['save', 'normal', 'push'],
   'word.members.${a}': Object.keys(balance.group.commands.discipline.minLevel),
   'word.newGame.${id}': occupationIds(),
   'word.plan.${role}': ASSIGNMENT_ROLES,

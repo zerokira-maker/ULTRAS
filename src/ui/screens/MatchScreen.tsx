@@ -20,7 +20,7 @@ import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type
 import { startPlay, startSimulate } from './match/actions';
 import type { Topic } from '../guide/rules';
 import { FactWord, ScreenWord } from '../guide/Words';
-import { CurvaPanel } from './match/CurvaPanel';
+import { CurvaPanel, LastAction } from './match/CurvaPanel';
 import { PitchView } from './match/PitchView';
 import { useMatchPlayback } from './match/useMatchPlayback';
 import { toggleSound, useMatchSound } from './match/useMatchSound';
@@ -41,13 +41,13 @@ function useTodayPlan() {
   return playsToday(plan, snapshot?.date ?? '') ? (plan ?? null) : null;
 }
 
-function Meter({ label, value, topic }: { label: string; value: number; topic?: Topic }) {
+function Meter({ label, value, topic, word }: { label: string; value: number; topic?: Topic; word?: string | undefined }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div>
       <div className={mstyles.meterHead}>
         <span>{topic ? <FactWord topic={topic} label={label} /> : label}</span>
-        <span>{v}</span>
+        <span>{word ? `${word} · ${v}` : v}</span>
       </div>
       <div
         className={mstyles.meter}
@@ -429,17 +429,18 @@ function MatchPlayer({
             </h2>
             <Meter label={side('home', home.name)} value={centre.home.barometer} />
             <Meter label={side('away', away.name)} value={centre.away.barometer} />
-            {live && !absent && ownEnergy !== null && <Meter topic="stat.energy" label={t('liveMatch.energyLabel')} value={ownEnergy} />}
-            {curva && <Meter topic="word.match.tension" label={t('liveMatch.tensionLabel')} value={curva.tension} />}
-            {/* The line is always there: an away chant must not push the commands down. */}
-            <p className={curva?.rivalChantActive ? mstyles.alert : styles.dim} role="status">
-              {curva?.rivalChantActive
-                ? t('matchday.panel.rivalChant')
-                : t('liveMatch.support', {
-                    home: Math.round(centre.home.support),
-                    away: Math.round(centre.away.support),
-                  })}
-            </p>
+            {live && !absent && ownEnergy !== null && <Meter topic="stat.energy" label={t('liveMatch.energyLabel')} value={ownEnergy} word={curva ? t(`matchday.panel.breath.${curva.breath}`) : undefined} />}
+            {curva && <Meter topic="word.match.tension" label={t('liveMatch.tensionLabel')} value={curva.tension} word={t(`matchday.panel.heat.${curva.heat}`)} />}
+            {curva && (curva.there || curva.actions.some((a) => a.right === 'direct')) ? (
+              <LastAction last={curva.last} rivals={curva.rivalChantActive} />
+            ) : (
+              <p className={styles.dim} role="status">
+                {t('liveMatch.support', {
+                  home: Math.round(centre.home.support),
+                  away: Math.round(centre.away.support),
+                })}
+              </p>
+            )}
             {centre.guestsOut && !absent && (
               <p className={styles.dim} data-testid="no-guests">
                 {t('liveMatch.noGuests')}

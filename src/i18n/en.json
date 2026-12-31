@@ -20811,7 +20811,124 @@
         "calm": "Calm people down",
         "stewards": "Talk to the stewards"
       },
-      "inPerson": "In person"
+      "inPerson": "In person",
+      "breath": {
+        "fresh": "plenty of breath",
+        "tired": "tired",
+        "spent": "out of breath"
+      },
+      "heat": {
+        "calm": "calm",
+        "warm": "heated",
+        "hot": "on edge"
+      },
+      "paceTitle": "Pace of the curva",
+      "pace": {
+        "push": "Push",
+        "normal": "Normal",
+        "save": "Save breath"
+      },
+      "ago": "sung {minutes}′ ago",
+      "last": {
+        "title": "How it went",
+        "points": "support {value}",
+        "verdict": {
+          "good": "it caught on",
+          "fair": "the usual",
+          "poor": "it gave little"
+        },
+        "team": {
+          "lit": "The team felt the push.",
+          "broke": "It broke the momentum of the others."
+        },
+        "none": "After every action you can read here how much it gave, and why.",
+        "reason": {
+          "conceded": {
+            "good": "After the goal conceded it was just what was needed.",
+            "bad": "After the goal conceded something else was needed."
+          },
+          "scored": {
+            "good": "On the wave of the goal the whole stand came down.",
+            "bad": "After the goal the curva wanted to celebrate."
+          },
+          "finale": {
+            "good": "With the match in the balance at the end, everybody sings.",
+            "bad": "With the match in the balance, the end called for something else."
+          },
+          "under": {
+            "good": "The team was suffering and the curva answered.",
+            "bad": "The team was suffering: it needed support."
+          },
+          "pushing": {
+            "good": "The team was attacking and the stand went with it.",
+            "bad": "The team was attacking: the curva was watching the pitch."
+          },
+          "calm": {
+            "good": "In a quiet spell people listened.",
+            "bad": "In such a flat spell it did not catch."
+          },
+          "again": {
+            "bad": "Repeated too soon: people got tired of it."
+          },
+          "together": {
+            "good": "It joined what the curva was already doing."
+          },
+          "allTogether": {
+            "good": "Voices, rhythm and colours together."
+          },
+          "tired": {
+            "bad": "The curva is tired."
+          },
+          "spent": {
+            "bad": "The curva is out of breath."
+          },
+          "kept": {
+            "good": "The breath saved was felt at the end."
+          },
+          "warm": {
+            "good": "The heated mood gave it a push."
+          },
+          "hot": {
+            "bad": "There is too much tension: many have their mind elsewhere."
+          },
+          "push": {
+            "good": "You were pushing flat out."
+          },
+          "save": {
+            "bad": "You were saving your breath."
+          },
+          "known": {
+            "good": "Everybody knows it."
+          },
+          "unknown": {
+            "bad": "Too many do not know it well yet."
+          },
+          "fewFlags": {
+            "bad": "Too few good hands on the flags."
+          },
+          "stopped": {
+            "bad": "The stewards stopped it."
+          },
+          "failed": {
+            "bad": "The preparation had gone wrong."
+          },
+          "refused": {
+            "bad": "Whoever leads the curva said no."
+          },
+          "rested": {
+            "good": "The curva got its breath back."
+          },
+          "calmed": {
+            "good": "Tempers cooled."
+          },
+          "protested": {
+            "good": "The club heard the protest."
+          },
+          "full": {
+            "good": "The curva cannot give more than this."
+          }
+        }
+      }
     },
     "noGuests": "The away sector will be empty: the {opponent} fans are banned from travelling."
   },
@@ -23993,10 +24110,10 @@
         "quality": "How good at the job. It shifts the strength of the team on the pitch a little."
       },
       "match": {
-        "tension": "How heated things are around the curva. It rises with pyro, protest and incidents, then falls by itself. When it is high something is likelier to happen, on the way out too.",
+        "tension": "How heated things are around the curva. It rises with pyro, protest and incidents, then falls by itself. When it is high something is likelier to happen, on the way out too. A heated mood lifts the chants; when it is too tense they give less.",
         "panel": "First what you do in person, then the orders for the whole curva. What is not up to your role is not there, or can only be proposed.",
         "chances": "It runs through the dead moments and slows down when a chance comes.",
-        "chant": "The next chant of the setlist starts. It is worth more if the curva knows it and it is not too hard for those who are there.",
+        "chant": "The next chant of the setlist starts. It is worth more if the curva knows it and it is not too hard for those who are there. Repeating it soon gives less.",
         "choreography": "It opens only once. How well it shows depends on how the preparation went.",
         "flags": "All the flags together. Who waves them counts, and how many you brought.",
         "clap": "It costs little and gives little: good when the curva is tired.",
@@ -24016,7 +24133,11 @@
         "round": "You talk to people: after the match the morale of the group rises a little, and so does its image. Sociability counts.",
         "collect": "A whip-round on the terraces for the group's cash, once a match. Money management counts.",
         "calm": "Tension drops a lot. Composure counts.",
-        "stewards": "Tension drops, and a sanction for what has just happened becomes less likely. Negotiation counts."
+        "stewards": "Tension drops, and a sanction for what has just happened becomes less likely. Negotiation counts.",
+        "last": "How much the last action moved the support, and why. What counts is the moment of the match, how long since the last time, voices, rhythm and colours together, breath and tension. A strong push is felt by the team too.",
+        "push": "Every action gives more and costs more breath. The support rises, the energy falls minute after minute.",
+        "save": "Every action gives less and costs less breath. The energy slowly comes back.",
+        "normal": "Pushing gives more but burns breath quickly. Saving it gives less now, and leaves strength for the end."
       },
       "plan": {
         "preview": "What is expected of the curva, from 0 to 100: how many you are, how you sing, who leads, choreography, flags, morale and weather. The first number is without a plan, the second with the choices made here.",

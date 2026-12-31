@@ -7,12 +7,13 @@
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import type { BannerTopic, PanelAction, ProtestType } from '@/data/schemas/matchdayBalance';
+import type { BannerTopic, Pace, PanelAction, ProtestType } from '@/data/schemas/matchdayBalance';
 import { BANNER_TOPICS, PANEL_ACTIONS, PROTEST_TYPES } from '@/data/schemas/matchdayBalance';
 import type { MeasureKind } from '@/data/schemas/politicsBalance';
 import type { ChantType, ChoreographyKind, Authorization } from '@/data/schemas/matchday';
 import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
+import type { LiveMatchState } from '@/sim/football/liveTypes';
 import type { Match } from '@/sim/football/types';
 import { memberLevel } from '@/sim/career/roles';
 import { fullName, getProtagonist } from '@/sim/members/people';
@@ -35,7 +36,8 @@ import { isPlanLocked } from './plan';
 import { deedsOf, ownerOf, panelRight, partRight, type PartRight, type Right } from '@/sim/career/powers';
 import { MATCH_PARTS, type Deed, type MatchPart } from '@/data/schemas/powersBalance';
 import { atStadium, deedBlock } from './deeds';
-import { ARRIVALS, type Arrival, type AssignmentRole, type BannerEntry, type PrematchOutcome } from './types';
+import { breathLevel, paceCost, tensionLevel, type BreathLevel, type TensionLevel } from './stand';
+import { ARRIVALS, type Arrival, type AssignmentRole, type BannerEntry, type PanelState, type PrematchOutcome, type StandResult } from './types';
 
 type Hint = 'low' | 'medium' | 'high';
 
@@ -400,7 +402,7 @@ export interface CurvaPanelView {
   tension: number;
   actions: PanelActionView[];
   /** Chants: setlist first (in order), then the rest of the library. */
-  chants: (ChantOption & { next: boolean; /** i18n error key if this chant cannot be launched now. */ blocked: string | null })[];
+  chants: (ChantOption & { next: boolean; /** Minutes since it was last sung, while the curva still remembers it. */ ago: number | null; /** i18n error key if this chant cannot be launched now. */ blocked: string | null })[];
   rivalChantActive: boolean;
   choreography: { id: string; launched: boolean; failed: boolean } | null;
   topics: { topic: BannerTopic; risk: Hint }[];
@@ -410,7 +412,20 @@ export interface CurvaPanelView {
   pyroLeft: number;
   /** Max characters of an improvised banner. */
   bannerLength: number;
+  /** Energy and tension in words. */
+  breath: BreathLevel;
+  heat: TensionLevel;
+  /** null: normal. `canPace`: up to him. */
+  pace: Pace | null;
+  canPace: boolean;
+  /** How his last action went, and why: only after it is done. */
+  last: StandResult | null;
 }
+
+const agoOf = (p: PanelState, s: LiveMatchState, what: string): number | null => {
+  const at = p.done?.findLast((d) => d.what === what)?.at;
+  return at === undefined ? null : s.minutesPlayed - at;
+};
 
 export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView {
   const cfg = data.balance.matchday;
@@ -436,6 +451,11 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
       used: { pyro: 0, protestPoints: 0 },
       pyroLeft: 0,
       bannerLength: cfg.plan.bannerMaxLength,
+      breath: 'fresh',
+      heat: 'calm',
+      pace: null,
+      canPace: false,
+      last: null,
     };
   }
   const own = s[p.side].curva;
@@ -444,10 +464,13 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     if (right === 'none') return [];
     const a = cfg.panel.actions[action];
     const cd = Math.max(0, (p.cooldowns[action] ?? 0) - s.minutesPlayed);
-    const energy =
+    const energy = paceCost(
+      cfg.panel.stand,
+      p,
       action === 'chant'
         ? (chantDef(data, p.setup.setlist[p.setlistIndex % Math.max(1, p.setup.setlist.length)] ?? '')?.energy ?? a.energy)
-        : a.energy;
+        : a.energy,
+    );
     return {
       action,
       right,
@@ -473,11 +496,12 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     type: c.type,
     offensive: c.category === 'offensive',
     difficulty: c.difficulty,
-    energy: c.energy,
+    energy: paceCost(cfg.panel.stand, p, c.energy),
     knowledge: Math.round(knowledgeOf(world, data, c.id)),
     position: inList.has(c.id) ? p.setup.setlist.indexOf(c.id) + 1 : null,
     next: c.id === nextId,
-    blocked: actionBlock(cfg, s, 'chant', c.energy),
+    ago: agoOf(p, s, c.id),
+    blocked: actionBlock(cfg, s, 'chant', paceCost(cfg.panel.stand, p, c.energy)),
   }));
   options.sort((a, b) => (a.position ?? 999) - (b.position ?? 999));
   return {
@@ -500,5 +524,10 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     used: { pyro: p.summary.pyroUsed, protestPoints: p.summary.protestPoints },
     pyroLeft: pyroLeft(p),
     bannerLength: cfg.plan.bannerMaxLength,
+    breath: breathLevel(cfg.panel.stand, own.energy),
+    heat: tensionLevel(cfg.panel.stand, p.tension),
+    pace: p.pace ?? null,
+    canPace: panelRight(world, data, 'chant') === 'direct',
+    last: p.last ?? null,
   };
 }

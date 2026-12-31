@@ -12,6 +12,7 @@ import type { GameDate } from '@/core/date';
 import type { RngState } from '@/core/rng';
 import type { ClosureChoice } from '@/sim/club/types';
 import type { Deed, MatchPart } from '@/data/schemas/powersBalance';
+import type { Pace, StandKind, StandMoment } from '@/data/schemas/matchdayBalance';
 import type { TripPlan } from '@/sim/trips/types';
 import type {
   BannerTopic,
@@ -207,4 +208,35 @@ export interface PanelState {
   /** Active protest: type and the minutesPlayed it ends. */
   protest: { type: ProtestType; until: number } | null;
   summary: LivePanelSummary;
+  /** How the stand takes things (stand.ts). All optional: a match saved before them goes on. */
+  pace?: Pace;
+  /** What was done in the last minutes: chant id or action, and the minutesPlayed. */
+  done?: { what: string; kind: StandKind; at: number }[];
+  /** Last goal, and the score already looked at. */
+  goal?: { own: boolean; at: number };
+  seen?: [number, number];
+  /** How the last thing the protagonist did or ordered went, and why. */
+  last?: StandResult;
+}
+
+export interface StandReason {
+  key:
+    | StandMoment | 'again' | 'together' | 'allTogether' | 'tired' | 'spent' | 'kept' | 'warm' | 'hot' | Pace
+    /** Causes that come from the action itself. */
+    | 'known' | 'unknown' | 'fewFlags' | 'stopped' | 'failed' | 'refused' | 'rested' | 'calmed' | 'protested' | 'full';
+  good: boolean;
+}
+
+export interface StandResult {
+  action: PanelAction | Deed;
+  chantId: ID | null;
+  outcome: 'ok' | 'failed' | 'refused';
+  minute: number;
+  /** Barometer points it really moved. */
+  gained: number;
+  verdict: 'good' | 'fair' | 'poor';
+  /** Strongest first. */
+  reasons: StandReason[];
+  /** What the team got from it. */
+  team: 'lit' | 'broke' | null;
 }

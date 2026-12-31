@@ -58,6 +58,58 @@ const protestSchema = z.object({
   sanctionRisk: prob,
 });
 
+/** What the stand can do together, and what it can be living (sim/support/stand.ts). */
+export const STAND_KINDS = [
+  'support', 'against', 'historic', 'memory', 'protest', 'answer', 'drum', 'clap', 'flags', 'choreography', 'pyro', 'banner',
+] as const;
+export type StandKind = (typeof STAND_KINDS)[number];
+export const STAND_MOMENTS = ['conceded', 'scored', 'finale', 'under', 'pushing', 'calm'] as const;
+export type StandMoment = (typeof STAND_MOMENTS)[number];
+export const PACES = ['push', 'save'] as const;
+export type Pace = (typeof PACES)[number];
+const againSchema = z.object({ minutes: z.number().int().min(1), loss: z.number().min(0).max(1) });
+const paceSchema = z.object({
+  /** On the points of an action, and on its energy. */
+  gain: z.number().positive(),
+  cost: z.number().positive(),
+  /** Every minute, on top of the rest. */
+  energy: z.number(),
+  level: z.number(),
+});
+const standSchema = z.object({
+  /** Bounds of the whole factor; from which factor an action is said to have gone well or badly. */
+  min: z.number().positive(),
+  max: z.number().positive(),
+  good: z.number().positive(),
+  poor: z.number().positive(),
+  /** A cause is told from this distance from 1, and never more than `reasons` of them. */
+  worthSaying: z.number().positive(),
+  reasons: z.number().int().min(1),
+  /** Skill of the curva on a chant (0-1): from here it knows it well, under here it does not follow. */
+  skill: z.object({ high: z.number(), low: z.number() }),
+  /** Skill of the flag wavers (0-1) under which the display is said to be thin. */
+  fewFlags: z.number(),
+  /** The same thing again within `minutes`: `loss` right away, nothing at the end. */
+  again: z.object({ chant: againSchema, other: againSchema, min: z.number().positive() }),
+  moment: z.object({
+    goalMinutes: z.number().int().min(1),
+    finaleFrom: z.number().int().min(1),
+    /** Inertia of the match from which the stand feels it. */
+    flow: z.number().positive(),
+    fits: z.record(z.enum(STAND_MOMENTS), z.partialRecord(z.enum(STAND_KINDS), z.number().positive())),
+  }),
+  together: z.object({ minutes: z.number().int().min(1), perPart: z.number().min(0) }),
+  breath: z.object({
+    tired: z.number(),
+    spent: z.number(),
+    tiredFactor: z.number().positive(),
+    spentFactor: z.number().positive(),
+    keptFactor: z.number().positive(),
+  }),
+  heat: z.object({ warm: z.number(), hot: z.number(), warmFactor: z.number().positive(), hotFactor: z.number().positive() }),
+  pace: z.object({ push: paceSchema, save: paceSchema, pushDownTo: z.number().min(0) }),
+});
+
 const actionSchema = z.object({
   /** Barometer points at full skill (chant: scaled by chants.maxLevelBoost). */
   delta: num,
@@ -199,6 +251,7 @@ export const matchdayBalanceSchema = z.object({
     walkout: protestSchema,
   }),
   panel: z.object({
+    stand: standSchema,
     actions: z.object({
       chant: actionSchema,
       choreography: actionSchema,

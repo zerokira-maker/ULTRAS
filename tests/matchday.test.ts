@@ -3,6 +3,8 @@ import { GameEngine } from '@/core/engine';
 import { engineConfig, liveSetupFor } from '@/sim/football/day';
 import { advanceLiveMatch, createLiveMatch, simulateLiveMatch } from '@/sim/football/liveEngine';
 import { findMatch } from '@/sim/football/state';
+import type { StandKind } from '@/data/schemas/matchdayBalance';
+import { judge } from '@/sim/support/stand';
 import { checkBannerText, normalizeBannerText } from '@/sim/support/banners';
 import { chantsFileSchema, choreographiesFileSchema } from '@/data/schemas/matchday';
 import { matchdayTextKeys } from '@/data/contentRefs';
@@ -272,6 +274,90 @@ describe('curva panel', () => {
     s[s.panel!.side].curva.energy = 0;
     expect(act(engine, { action: 'flags' })).toMatchObject({ errorKey: 'error.matchday.panel.noEnergy' });
     expect(act(engine, { action: 'banner', text: 'che schifo di merda' })).toMatchObject({ ok: false });
+  });
+
+  describe('how the stand takes it', () => {
+    const cfg = data.balance.matchday.panel.stand;
+    const at = (seed: number) => {
+      const { engine } = liveEngine(seed);
+      engine.dispatch({ type: 'advanceLiveMatch', minutes: 12 });
+      const s = engine.world.liveMatch!;
+      const p = s.panel!;
+      const own = s[p.side].curva;
+      delete p.goal;
+      s.flow = 0;
+      p.tension = 0;
+      own.energy = 90;
+      own.level = 40;
+      return { engine, s, p, own };
+    };
+    const factor = (s: ReturnType<typeof at>['s'], what: string, kind: StandKind) => judge(cfg, s, s.panel!, what, kind);
+
+    it('the same chant again gives less, and the panel says why; with time it wears off', () => {
+      const { engine, s, p } = at(41);
+      expect(act(engine, { action: 'chant', chantId: 'never-alone' })).toEqual({ ok: true });
+      const again = factor(s, 'never-alone', 'support');
+      expect(again.factor).toBeLessThan(factor(s, 'all-the-way', 'support').factor);
+      expect(again.reasons).toContainEqual({ key: 'again', good: false });
+      p.cooldowns = {};
+      act(engine, { action: 'chant', chantId: 'never-alone' });
+      expect(getCurvaPanelView(engine.world, data).last!.reasons).toContainEqual({ key: 'again', good: false });
+      s.minutesPlayed += cfg.again.chant.minutes;
+      expect(factor(s, 'never-alone', 'support').reasons.map((r) => r.key)).not.toContain('again');
+    });
+
+    it('after a goal conceded support lifts more, mockery less; after one scored the other way round', () => {
+      const { s, p } = at(41);
+      const calm = factor(s, 'x', 'support').factor;
+      p.goal = { own: false, at: s.minutesPlayed };
+      expect(factor(s, 'x', 'support').factor).toBeGreaterThan(calm);
+      expect(factor(s, 'x', 'against').factor).toBeLessThan(1);
+      p.goal.own = true;
+      expect(factor(s, 'x', 'against').factor).toBeGreaterThan(factor(s, 'x', 'support').factor);
+    });
+
+    it('the goal is seen by itself, whoever scores it', () => {
+      const { engine, s, p } = at(41);
+      const own = p.side === 'home' ? 0 : 1;
+      s.score[1 - own]! += 1;
+      engine.dispatch({ type: 'advanceLiveMatch', minutes: 1 });
+      expect(p.goal).toMatchObject({ own: false });
+    });
+
+    it('voices, rhythm and flags close together give more', () => {
+      const { engine, s } = at(41);
+      const alone = factor(s, 'flags', 'flags').factor;
+      act(engine, { action: 'chant' });
+      const two = factor(s, 'flags', 'flags').factor;
+      act(engine, { action: 'clap' });
+      expect(two).toBeGreaterThan(alone);
+      expect(factor(s, 'flags', 'flags').factor).toBeGreaterThan(two);
+    });
+
+    it('breath and tension count: spent gives less, kept for the end gives more, too tense gives less', () => {
+      const { s, p, own } = at(41);
+      const fresh = factor(s, 'x', 'clap').factor;
+      own.energy = 10;
+      expect(factor(s, 'x', 'clap').factor).toBeLessThan(fresh);
+      s.minute = 85;
+      const late = factor(s, 'x', 'clap').factor;
+      own.energy = 90;
+      expect(factor(s, 'x', 'clap').reasons).toContainEqual({ key: 'kept', good: true });
+      expect(factor(s, 'x', 'clap').factor).toBeGreaterThan(late);
+      const calm = factor(s, 'x', 'clap').factor;
+      p.tension = 90;
+      expect(factor(s, 'x', 'clap').factor).toBeLessThan(calm);
+    });
+
+    it('pushing burns the breath that saving gives back', () => {
+      const energy = (pace: 'push' | 'save') => {
+        const { engine, own } = at(41);
+        expect(engine.dispatch({ type: 'curvaPace', pace })).toEqual({ ok: true });
+        engine.dispatch({ type: 'advanceLiveMatch', minutes: 10 });
+        return own.energy;
+      };
+      expect(energy('save')).toBeGreaterThan(energy('push') + 5);
+    });
   });
 
   it('the panel view lists actions; intervening does not shift the match stream', () => {

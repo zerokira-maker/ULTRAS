@@ -432,6 +432,28 @@
   overflow-y: auto;
 }
 
+.last {
+  height: 6.5rem;
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.good {
+  color: #6fcf8f;
+}
+
+.poor {
+  color: #ff8a80;
+}
+
+.paceRow {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
 .commandGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

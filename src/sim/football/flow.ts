@@ -30,7 +30,8 @@ export function curvaFlow(cfg: FlowCfg, s: LiveMatchState, side: Side, points: n
   const by = Math.min(perAction, points * perPoint, Math.max(0, cap - before));
   if (by <= 0) return null;
   move(s, side, by);
-  return before <= -felt ? 'broke' : before + by >= felt ? 'lit' : null;
+  // Said only when this push is felt: a real blow to their moment, or the one that lights ours.
+  return before <= -felt && by >= perAction / 2 ? 'broke' : before < felt && before + by >= felt ? 'lit' : null;
 }
 
 /** End of the minute: the flow fades, and a spell of pressure starts or ends. */

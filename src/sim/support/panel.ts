@@ -19,6 +19,7 @@
  *   pyro          needs a carried pyro item (M5, carried.ts): consumes one unit; boost = delta * item.impact,
  *                 heat = item.heatOnUse; tension, sanction risk, may be stopped by the stewards
  *   banner        improvised message banner (same filter as the plan)
+ * How much an action gives also depends on the moment, on what was done just before and on the breath left (stand.ts).
  * Every action costs energy (nudgeCurva), has a cooldown in match minutes and leaves a
  * `curvaAction` event; incidents leave `curvaIncident` events.
  *
@@ -39,7 +40,8 @@ import { checkBannerText } from './banners';
 import { chantDef, chantSkill } from './chants';
 import { plannerGroup } from './planBase';
 import { nextPyroItem } from './carried';
-import type { BannerTopic, LivePanelSummary, PanelAction, PanelSetup, PanelState } from './types';
+import { judge, kindOf, paceCost, remember, standMinute, tell } from './stand';
+import type { BannerTopic, LivePanelSummary, PanelAction, PanelSetup, PanelState, StandReason } from './types';
 
 /** Floats drawn by every panel minute. */
 const PANEL_DRAWS = 6;
@@ -122,7 +124,8 @@ function register(
 /** No dice: the same minute whether the match is watched or simulated. He can still propose it before them. */
 function othersOrder(cfg: MatchdayBalance, s: LiveMatchState, p: PanelState, emit: PanelEmit): void {
   const { choreographyMinute, answerAfter } = cfg.panel.byOthers;
-  for (const action of p.setup.byOthers ?? []) {
+  for (const action of OTHERS_ORDERS) {
+    if (!p.setup.byOthers?.includes(action)) continue;
     const show = action === 'choreography';
     const since = show ? choreographyMinute : (p.rivalChantUntil ?? Infinity) - cfg.panel.rivalChantMinutes + answerAfter;
     // A pause left by a "no" to him does not hold the others.
@@ -131,7 +134,10 @@ function othersOrder(cfg: MatchdayBalance, s: LiveMatchState, p: PanelState, emi
       ? { strength: p.setup.choreographyStrength, delta: choreographyDelta(cfg, p.setup.choreographyStrength) }
       : { strength: 1, delta: answerDelta(cfg) };
     const { energy, heat } = cfg.panel.actions[action];
-    if (!nudgeCurva(s[p.side].curva, delta, energy)) continue;
+    const { stand } = cfg.panel;
+    const factor = delta > 0 ? judge(stand, s, p, action, action).factor : 1;
+    if (!nudgeCurva(s[p.side].curva, delta * factor, energy)) continue;
+    if (delta > 0) remember(stand, s, p, action, action);
     if (show) p.choreographyLaunched = true;
     else p.answered = true;
     register(cfg, s, p, { action, chantId: null, outcome: strength > 0 ? 'ok' : 'failed', heat }, emit);
@@ -150,6 +156,7 @@ export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: Panel
 
   const own = s[p.side].curva;
   const now = s.minutesPlayed;
+  standMinute(c.stand, s, p);
   const goalDiff = p.side === 'home' ? s.score[0] - s.score[1] : s.score[1] - s.score[0];
   p.tension = clamp(p.tension - c.tensionDecay, 0, 100);
 
@@ -270,6 +277,8 @@ export function performPanelAction(
   let protestPoints = a.protestPoints;
   /** State changes of the action, applied only once the energy was really spent. */
   const commit: (() => void)[] = [];
+  /** Why it went well or badly, when it depends on the action itself. */
+  let cause: StandReason | null = null;
 
   switch (input.action) {
     case 'chant': {
@@ -279,7 +288,10 @@ export function performPanelAction(
       if (!id || !def) return fail(fromSetlist ? 'panel.noChant' : 'plan.unknownChant');
       chantId = id;
       energy = def.energy;
-      delta = cfg.chants.maxLevelBoost * def.itEffect * chantSkill(world, data, def, singersLevel(world));
+      const skill = chantSkill(world, data, def, singersLevel(world));
+      delta = cfg.chants.maxLevelBoost * def.itEffect * skill;
+      if (skill >= cfg.panel.stand.skill.high) cause = { key: 'known', good: true };
+      else if (skill < cfg.panel.stand.skill.low) cause = { key: 'unknown', good: false };
       if (def.type === 'protest') protestPoints += 1;
       if (def.category === 'offensive') {
         risks.push(def.sanctionRisk);
@@ -293,7 +305,10 @@ export function performPanelAction(
     }
     case 'choreography': {
       const strength = p.setup.choreographyStrength;
-      if (strength <= 0) outcome = 'failed';
+      if (strength <= 0) {
+        outcome = 'failed';
+        cause = { key: 'failed', good: false };
+      }
       delta = choreographyDelta(cfg, strength);
       commit.push(() => {
         p.choreographyLaunched = true;
@@ -303,6 +318,7 @@ export function performPanelAction(
     case 'flags': {
       const share = cfg.panel.flagBaseShare;
       delta = a.delta * (share + (1 - share) * p.setup.flagSkill);
+      if (p.setup.flagSkill < cfg.panel.stand.fewFlags) cause = { key: 'fewFlags', good: false };
       break;
     }
     case 'answer':
@@ -351,19 +367,38 @@ export function performPanelAction(
   }
 
   // Real cost known: check it before touching anything.
+  energy = paceCost(cfg.panel.stand, p, energy);
   const block = actionBlock(cfg, s, input.action, energy);
   if (block) return fail(block);
   if (chance !== undefined && rng.float() >= chance) {
     p.rng = rng.getState();
     p.cooldowns[input.action] = s.minutesPlayed + data.balance.powers.ask.refusedCooldown;
     emit({ kind: 'curvaAction', side: p.side, action: input.action, chantId, outcome: 'refused', weight: 1 });
+    p.last = {
+      action: input.action, chantId, outcome: 'refused', minute: s.minute, gained: 0, verdict: 'poor',
+      reasons: [{ key: 'refused', good: false }], team: null,
+    };
     return { ok: true };
   }
-  if (!nudgeCurva(own, delta, energy)) return fail('panel.noEnergy');
+  const { stand } = cfg.panel;
+  const before = own.level;
+  const kind = kindOf(data, input.action, chantId);
+  const how = kind && delta > 0 ? judge(stand, s, p, chantId ?? input.action, kind) : { factor: 1, reasons: [] };
+  if (!nudgeCurva(own, delta * how.factor, energy)) return fail('panel.noEnergy');
+  if (kind && delta > 0) remember(stand, s, p, chantId ?? input.action, kind);
+  // What depends on the action itself comes first.
+  if (own.level >= 100 && kind) how.reasons.unshift({ key: 'full', good: true });
+  if (outcome === 'failed') cause ??= { key: 'stopped', good: false };
+  if (input.action === 'silence') cause = { key: 'rested', good: true };
+  if (input.action === 'protest') cause = { key: 'protested', good: true };
+  if (outcome === 'failed') how.reasons = [];
+  if (cause) how.reasons.unshift(cause);
+  if (cause && !cause.good) how.factor = Math.min(how.factor, 1);
   for (const apply of commit) apply();
   p.rng = rng.getState();
   p.summary.protestPoints += protestPoints;
   for (const r of risks) addRisk(p, input.action === 'pyro' ? r * p.setup.pyroFactor : r);
   register(cfg, s, p, { action: input.action, chantId, outcome, heat }, emit);
+  tell(stand, data.balance.football.liveMatch.flow, s, p, { ...how, action: input.action, chantId, outcome, before });
   return { ok: true };
 }

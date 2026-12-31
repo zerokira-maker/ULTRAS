@@ -1,7 +1,7 @@
 /**
  * What the protagonist does himself during the match played live (balance powers.deeds): everybody sings,
  * and every role has its own (who films, who drums, who calms people down). It moves only the curva and the
- * group: the match stream is never touched, and no die is thrown. Effects x skill = 0.5 + attribute / 20:
+ * group, and a little the inertia of the match (stand.ts): the dice of the match are never touched, and none is thrown. Effects x skill = 0.5 + attribute / 20:
  *   at once            barometer, energy of the curva, tension, share of the last risk of a sanction
  *   at the settlement  followers and image, morale, cash box, legal fund (counted in the panel summary)
  */
@@ -20,6 +20,7 @@ import { nudgeCurva } from './barometer';
 import { equipmentAt } from './brought';
 import { PLAYING, type PanelActionResult, type PanelEmit } from './panel';
 import { plannerGroup } from './planBase';
+import { judge, kindOf, remember, tell } from './stand';
 import type { LivePanelSummary } from './types';
 
 /** Is he in the stadium today: only who is there does something himself, or talks to who is in charge. */
@@ -58,7 +59,17 @@ export function performDeed(
   if (block || !p) return { ok: false, errorKey: `error.matchday.${block}` };
   const rule = data.balance.powers.deeds[deed];
   const skill = skillOf(world, rule);
-  nudgeCurva(s[p.side].curva, rule.delta * skill, rule.energy * skill);
+  const { stand } = data.balance.matchday.panel;
+  const own = s[p.side].curva;
+  const before = own.level;
+  const kind = rule.delta > 0 ? kindOf(data, deed, null) : null;
+  const how = kind ? judge(stand, s, p, deed, kind) : { factor: 1, reasons: [] };
+  nudgeCurva(own, rule.delta * skill * how.factor, rule.energy * skill);
+  if (kind) remember(stand, s, p, deed, kind);
+  if (rule.tension < 0 && p.tension > 0) how.reasons.push({ key: 'calmed', good: true });
+  // What only counts after the match (photos, collections) has nothing to explain here.
+  if (kind || how.reasons.length > 0)
+    tell(stand, data.balance.football.liveMatch.flow, s, p, { ...how, action: deed, chantId: null, outcome: 'ok', before });
   p.tension = clamp(p.tension + rule.tension * skill, 0, 100);
   const { sanctionRisks } = p.summary;
   const last = sanctionRisks.length - 1;

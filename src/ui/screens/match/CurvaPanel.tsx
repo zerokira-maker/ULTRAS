@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
-import type { PanelAction } from '@/data/schemas/matchdayBalance';
+import { PANEL_ACTIONS, type PanelAction } from '@/data/schemas/matchdayBalance';
 import type { Deed } from '@/data/schemas/powersBalance';
 import type { CurvaPanelView } from '@/sim/support/views';
 import { useGameActions } from '../../store/gameStore';
@@ -78,6 +78,10 @@ export function CurvaPanel({
     if (a.cooldown > 0) parts.push(t('matchday.panel.cooldown', { minutes: a.cooldown }));
     return parts.join(' · ');
   };
+  const setPace = async (pace: 'push' | 'normal' | 'save') => {
+    await actions.dispatch({ type: 'curvaPace', pace: pace === 'normal' ? null : pace });
+    onActed();
+  };
   const nextChant = view.chants.find((c) => c.next);
   const firstChant = view.chants.find((c) => c.blocked === null);
 
@@ -88,6 +92,21 @@ export function CurvaPanel({
       {(view.there || view.actions.some((a) => a.right === 'direct')) && (
         // Hidden, not removed, under an open menu: the focus can come back to where it was.
         <div className={mstyles.commandGrid} style={menu ? { visibility: 'hidden' } : undefined}>
+          {view.canPace && (
+            <div className={mstyles.paceRow}>
+              <OptionGroup
+                label={t('matchday.panel.paceTitle')}
+                disabled={menu !== null}
+                options={(['save', 'normal', 'push'] as const).map((pace) => ({
+                  value: pace,
+                  label: t(`matchday.panel.pace.${pace}`),
+                  topic: `word.match.${pace}` as const,
+                }))}
+                value={view.pace ?? 'normal'}
+                onChange={(pace) => void setPace(pace)}
+              />
+            </div>
+          )}
           {view.there && (
             <div className={mstyles.deedRow} role="group" aria-label={t('matchday.panel.inPerson')}>
               {view.deeds.map((d) => (
@@ -178,6 +197,7 @@ export function CurvaPanel({
                   {t('matchday.panel.knowledge', { value: c.knowledge })} ·{' '}
                   {t('matchday.panel.energyCost', { value: c.energy })}
                   {c.offensive ? ` · ${t('matchday.setlist.offensive')}` : ''}
+                  {c.ago !== null ? ` · ${t('matchday.panel.ago', { minutes: c.ago })}` : ''}
                 </span>
               </FocusButton>
             ))}
@@ -214,6 +234,48 @@ export function CurvaPanel({
             </FocusButton>
           </div>
         </PanelMenu>
+      )}
+    </div>
+  );
+}
+
+/** How the last action went, and why. Always there and always as tall: the commands under it must not move. */
+export function LastAction({ last, rivals }: { last: CurvaPanelView['last']; rivals: boolean }) {
+  const { t } = useTranslation();
+  const name = (r: NonNullable<CurvaPanelView['last']>) =>
+    r.chantId
+      ? t(`chant.${r.chantId}.name`)
+      : t(`matchday.panel.${(PANEL_ACTIONS as readonly string[]).includes(r.action) ? 'action' : 'deed'}.${r.action}`);
+  return (
+    <div className={mstyles.last} data-testid="curva-last" role="status">
+      {rivals ? (
+        <p className={mstyles.alert}>{t('matchday.panel.rivalChant')}</p>
+      ) : (
+        <FactWord topic="word.match.last" label={t('matchday.panel.last.title')} />
+      )}
+      {last ? (
+        <>
+          <p>
+            {last.minute}′ · <strong>{name(last)}</strong>
+            {last.outcome === 'ok' && (
+              <>
+                {' '}· <span className={mstyles[last.verdict]}>{t(`matchday.panel.last.verdict.${last.verdict}`)}</span> ·{' '}
+                {t('matchday.panel.last.points', { value: `${last.gained > 0 ? '+' : last.gained < 0 ? '−' : ''}${Math.abs(Math.round(last.gained))}` })}
+              </>
+            )}
+          </p>
+          <p>
+            {last.reasons.map((r) => (
+              <span key={r.key}>
+                <span className={r.good ? mstyles.good : mstyles.poor} aria-hidden="true">{r.good ? '▲' : '▼'}</span>{' '}
+                {t(`matchday.panel.last.reason.${r.key}.${r.good ? 'good' : 'bad'}`)}{' '}
+              </span>
+            ))}
+            {last.team && <strong>{t(`matchday.panel.last.team.${last.team}`)}</strong>}
+          </p>
+        </>
+      ) : (
+        <p className={styles.dim}>{t('matchday.panel.last.none')}</p>
       )}
     </div>
   );

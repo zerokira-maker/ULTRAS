@@ -9,6 +9,7 @@
  *        text, topic   'banner' only (filtered like a plan banner)
  *        itemId  'pyro' only: carried stack to light (default: first with units left)
  *        Who directs it does it; who can only propose it may be told no (sim/career/powers.ts).
+ *   { type: 'curvaPace', pace }   push now, or save the breath: up to who leads the chants (stand.ts)
  *   { type: 'matchDeed', deed }   what he does himself in the stand (deeds.ts)
  *   Errors: error.matchday.panel.{absent|enough|unavailable|notPlaying|cooldown|noEnergy|noChoreography|
  *           alreadyLaunched|nothingToAnswer|noChant|forbidden|noPyro}, error.matchday.banner.*, error.football.live.noLiveMatch
@@ -16,7 +17,7 @@
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
-import { BANNER_TOPICS, PANEL_ACTIONS } from '@/data/schemas/matchdayBalance';
+import { BANNER_TOPICS, PACES, PANEL_ACTIONS } from '@/data/schemas/matchdayBalance';
 import { DEEDS } from '@/data/schemas/powersBalance';
 import { askChance, panelRight } from '@/sim/career/powers';
 import { emit } from '@/sim/football/liveEngine';
@@ -37,7 +38,9 @@ export const curvaActionSchema = z.object({
 
 export const matchDeedSchema = z.object({ type: z.literal('matchDeed'), deed: z.enum(DEEDS) });
 
-export const SUPPORT_COMMAND_SCHEMAS = [...MATCHDAY_COMMAND_SCHEMAS, curvaActionSchema, matchDeedSchema, setCarriedSchema] as const;
+export const curvaPaceSchema = z.object({ type: z.literal('curvaPace'), pace: z.enum(PACES).nullable() });
+
+export const SUPPORT_COMMAND_SCHEMAS = [...MATCHDAY_COMMAND_SCHEMAS, curvaActionSchema, curvaPaceSchema, matchDeedSchema, setCarriedSchema] as const;
 
 const NO_MATCH: CommandResult = { ok: false, errorKey: 'error.football.live.noLiveMatch' };
 
@@ -60,6 +63,14 @@ export const SUPPORT_COMMAND_HANDLERS = {
       (e) => emit(s, e),
       right === 'ask' ? askChance(world, data, data.balance.powers.panel[cmd.action]) : undefined,
     );
+  },
+  curvaPace(ctx: SimContext, cmd: z.infer<typeof curvaPaceSchema>): CommandResult {
+    const p = ctx.world.liveMatch?.panel;
+    if (!p) return NO_MATCH;
+    if (panelRight(ctx.world, ctx.data, 'chant') !== 'direct') return { ok: false, errorKey: 'error.matchday.panel.forbidden' };
+    if (cmd.pace) p.pace = cmd.pace;
+    else delete p.pace;
+    return { ok: true };
   },
   matchDeed(ctx: SimContext, cmd: z.infer<typeof matchDeedSchema>): CommandResult {
     const s = ctx.world.liveMatch;
