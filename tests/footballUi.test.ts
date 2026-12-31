@@ -8,12 +8,16 @@ import {
   outcomeFor,
   sortFootballers,
   sortStandings,
+  groupByDate,
+  nextMatchId,
+  zoneGaps,
+  zoneRanges,
   stepRound,
   tiersOf,
 } from '@/ui/screens/football/logic';
 import { SCREENS, uiStore } from '@/ui/uiStore';
 import { listClubs } from '@/sim/football/queries';
-import type { FootballerView, StandingRowView } from '@/sim/football/views';
+import type { FootballerView, MatchView, StandingRowView } from '@/sim/football/views';
 import { realData } from './helpers';
 
 const clubs = listClubs(null, realData());
@@ -148,5 +152,35 @@ describe('ui store navigation', () => {
   it('keeps saves last so wrap-around from home reaches it', () => {
     expect(SCREENS.at(-1)).toBe('saves');
     expect(new Set(SCREENS).size).toBe(SCREENS.length);
+  });
+});
+
+describe('zones of a table and days of the calendar', () => {
+  const table = (ours: number) =>
+    ([['promotion', 30], ['playoff', 27], ['playoff', 25], [null, 20], [null, 15], ['relegation', 12], ['relegation', 9]] as const).map(
+      ([zone, points], i) => ({ pos: i + 1, zone, points, followed: i + 1 === ours }) as unknown as StandingRowView,
+    );
+
+  it('says which places each zone holds', () => {
+    expect(zoneRanges(table(4))).toEqual([
+      { zone: 'promotion', from: 1, to: 1 },
+      { zone: 'playoff', from: 2, to: 3 },
+      { zone: 'relegation', from: 6, to: 7 },
+    ]);
+  });
+
+  it('says how far we are from the zones we are not in', () => {
+    expect(zoneGaps(table(4))).toEqual([{ zone: 'promotion', points: 10 }, { zone: 'playoff', points: 5 }, { zone: 'relegation', points: 8 }]);
+    expect(zoneGaps(table(1))).toEqual([{ zone: 'relegation', points: 18 }]);
+    expect(zoneGaps(table(7)).at(-1)).toEqual({ zone: 'safety', points: 6 });
+    expect(zoneGaps(table(0))).toEqual([]);
+  });
+
+  it('groups by day and finds the next match', () => {
+    const m = (id: string, date: string, played: boolean) => ({ id, date, result: played ? {} : null }) as unknown as MatchView;
+    const list = [m('a', '2026-09-01', true), m('c', '2026-09-08', false), m('b', '2026-09-05', false)];
+    expect(groupByDate([...list, m('d', '2026-09-08', false)]).map((g) => g.matches.length)).toEqual([1, 2, 1]);
+    expect(nextMatchId(list)).toBe('b');
+    expect(nextMatchId([list[0]!])).toBeNull();
   });
 });

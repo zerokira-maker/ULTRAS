@@ -97,9 +97,7 @@ export function StandingsTable({
                 <td>{r.gf}</td>
                 <td>{r.ga}</td>
                 <td>{r.gd > 0 ? `+${r.gd}` : r.gd}</td>
-                <td>
-                  <strong>{r.points}</strong>
-                </td>
+                <td className={styles.points}>{r.points}</td>
                 {showForm && (
                   <td>
                     <FormChips form={r.form} />

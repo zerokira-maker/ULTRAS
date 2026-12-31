@@ -33,6 +33,50 @@
   color: var(--text-dim);
 }
 
+/* The title of a screen wears the two colours of the club. */
+.screen h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.screen h1::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--club-1) 50%, var(--club-2) 50%);
+}
+
+/* The title of a panel stands apart from what it holds. */
+.panel > h2:first-child {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* The few numbers that matter on a screen, one beside the other. */
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+}
+
+.figures dt {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.figures dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
 .list {
   display: flex;
   flex-direction: column;

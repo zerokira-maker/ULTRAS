@@ -51,6 +51,19 @@ export function accentFor(hex: string | null | undefined): Accent | null {
   return { accent, accentText };
 }
 
+/** The colours of a club as they are, for stripes and bands (never under a text): also on one part of the page. */
+export function clubColorVars(colors: readonly [string, string]): Record<'--club-1' | '--club-2', string> {
+  return { '--club-1': colors[0], '--club-2': colors[1] };
+}
+
+/** Applies (or clears, with null) the club's stripe colours on the document. */
+export function applyClubColors(colors: readonly [string, string] | null, root: HTMLElement = document.documentElement): void {
+  for (const [name, value] of Object.entries(clubColorVars(colors ?? ['', '']))) {
+    if (value) root.style.setProperty(name, value);
+    else root.style.removeProperty(name);
+  }
+}
+
 /** Applies (or clears, with null) the accent CSS variables on the document. */
 export function applyAccent(accent: Accent | null, root: HTMLElement = document.documentElement): void {
   if (accent) {

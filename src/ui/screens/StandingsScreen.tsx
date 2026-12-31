@@ -8,6 +8,7 @@ import { formatSeason } from '../format';
 import { ScreenWord } from '../guide/Words';
 import { QueryView, TableSelector } from './football/common';
 import { StandingsTable } from './football/StandingsTable';
+import { zoneGaps, zoneRanges } from './football/logic';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
 
@@ -57,7 +58,8 @@ export function StandingsScreen() {
   }, [past.data, selectedTable, followedClubId]);
 
   const rows = pastSeason === null ? (current.data?.rows ?? []) : pastRows;
-  const zones = new Set(rows.map((r) => r.zone));
+  const ours = rows.find((r) => r.followed);
+  const zones = zoneRanges(rows);
 
   return (
     <section className={styles.screen} aria-labelledby="standings-title">
@@ -67,17 +69,17 @@ export function StandingsScreen() {
           {pastSeason === null ? t('standings.currentSeason') : t('standings.pastSeason')} ·{' '}
           {formatSeason(pastSeason ?? index.data?.season ?? 0)}
         </span>
-      </div>
-      <div className={fstyles.tabs}>
-        <FocusButton
-          disabled={olderSeason === undefined}
-          onPress={() => olderSeason !== undefined && setPastSeason(olderSeason)}
-        >
-          {t('standings.olderSeason')}
-        </FocusButton>
-        <FocusButton disabled={pastSeason === null} onPress={() => setPastSeason(newerSeason ?? null)}>
-          {t('standings.newerSeason')}
-        </FocusButton>
+        <div className={fstyles.tabs}>
+          <FocusButton
+            disabled={olderSeason === undefined}
+            onPress={() => olderSeason !== undefined && setPastSeason(olderSeason)}
+          >
+            {t('standings.olderSeason')}
+          </FocusButton>
+          <FocusButton disabled={pastSeason === null} onPress={() => setPastSeason(newerSeason ?? null)}>
+            {t('standings.newerSeason')}
+          </FocusButton>
+        </div>
       </div>
       <QueryView loading={index.loading} errorKey={index.errorKey} hasData={index.data !== null} retry={index.retry}>
         {index.data && <TableSelector index={index.data} tableId={tableId} onChange={setTableChoice} />}
@@ -90,30 +92,39 @@ export function StandingsScreen() {
           {rows.length === 0 ? (
             <p className={styles.dim}>{t('standings.empty')}</p>
           ) : (
-            <StandingsTable
-              rows={rows}
-              showForm={pastSeason === null}
-              trendId={pastSeason === null && current.data ? `standings:${current.data.tableId}:${current.data.season}` : null}
-            />
-          )}
-          {pastSeason === null && (
-            <div className={fstyles.legend}>
-              {zones.has('promotion') && (
-                <span className={`${fstyles.legendItem} ${fstyles.legendPromotion}`}>
-                  {t('football.zone.promotion')}
-                </span>
-              )}
-              {zones.has('playoff') && (
-                <span className={`${fstyles.legendItem} ${fstyles.legendPlayoff}`}>
-                  {t('football.zone.playoff')}
-                </span>
-              )}
-              {zones.has('relegation') && (
-                <span className={`${fstyles.legendItem} ${fstyles.legendRelegation}`}>
-                  {t('football.zone.relegation')}
-                </span>
-              )}
-            </div>
+            <>
+              <div className={fstyles.tableHead}>
+                {ours && (
+                  <dl className={styles.figures} data-testid="standings-ours">
+                    <div>
+                      <dt>{ours.club.name}</dt>
+                      <dd>{t('club.positionValue', { pos: ours.pos, points: ours.points })}</dd>
+                    </div>
+                    {ours.played > 0 &&
+                      zoneGaps(rows).map((g) => (
+                        <div key={g.zone}>
+                          <dt>{t(`standings.gap.${g.zone}`)}</dt>
+                          <dd>{g.points}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                )}
+                {zones.length > 0 && (
+                  <div className={fstyles.legend}>
+                    {zones.map((z) => (
+                      <span key={z.zone} className={fstyles.zone} data-zone={z.zone}>
+                        {t(`football.zone.${z.zone}`)} {z.from === z.to ? z.from : `${z.from}–${z.to}`}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <StandingsTable
+                rows={rows}
+                showForm={pastSeason === null}
+                trendId={pastSeason === null && current.data ? `standings:${current.data.tableId}:${current.data.season}` : null}
+              />
+            </>
           )}
         </QueryView>
       </QueryView>

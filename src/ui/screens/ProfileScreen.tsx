@@ -83,7 +83,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
       <div className={styles.grid}>
         <div className={styles.panel}>
           <h2>{t('profile.career')}</h2>
-          <dl className={cstyles.stats}>
+          <dl className={cstyles.facts}>
             <Stat topic="word.profile.mainRole" label={t('profile.mainRole')} value={<RoleWord roleId={p.roles[0] ?? 'occasional-fan'} />} />
             {p.roles[1] && <Stat topic="word.profile.secondRole" label={t('profile.secondRole')} value={<RoleWord roleId={p.roles[1]} />} />}
             <Stat topic={`level.${p.level}`} label={t('profile.level')} value={p.level} />
@@ -100,7 +100,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         </div>
         <div className={styles.panel}>
           <h2>{t('profile.condition')}</h2>
-          <dl className={cstyles.stats}>
+          <dl className={cstyles.facts}>
             <Stat topic="stat.morale" label={t('profile.morale')} value={<Figure id="me:morale" value={Math.round(status.morale)} better="higher" />} />
             <Stat topic="stat.condition" label={t('profile.fitness')} value={<Figure id="me:condition" value={Math.round(status.condition)} better="higher" />} />
             <Stat topic="stat.availability" label={t('profile.availability')} value={<Figure id="me:availability" value={Math.round(status.availability)} better="higher" show={(n) => `${n}%`} />} />
@@ -113,7 +113,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         </div>
         <div className={styles.panel}>
           <h2><FactWord topic="word.profile.job" label={t('profile.job')} /></h2>
-          <dl className={cstyles.stats}>
+          <dl className={cstyles.facts}>
             <Stat topic="word.profile.occupation" label={t('profile.occupation')} value={t(`career.occupation.${p.job.kind}`)} />
             <Stat topic="word.profile.salary" label={t('profile.salary')} value={money(p.job.monthlySalary)} />
             <Stat topic="stat.standing" label={t('profile.standing')} value={<Figure id={`me:standing:${p.job.kind}`} value={Math.round(p.job.standing)} better="higher" />} />
@@ -132,7 +132,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         </div>
         <div className={styles.panel}>
           <h2><FactWord topic="word.profile.privateLife" label={t('profile.privateLife')} /></h2>
-          <dl className={cstyles.stats}>
+          <dl className={cstyles.facts}>
             <Stat label={t('profile.partner')} value={t(`profile.partnerState.${partner}`, loved ?? {})} />
             {person && since && <Stat label={t(`profile.partnerSince.${partner}`)} value={formatDate(since, language, false)} />}
             {person && (
@@ -144,7 +144,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
         </div>
         <div className={styles.panel}>
           <h2><FactWord topic="word.profile.legal" label={t('profile.legal')} /></h2>
-          <dl className={cstyles.stats}>
+          <dl className={cstyles.facts}>
             <Stat
               topic="word.profile.daspo"
               label={t('profile.daspo')}

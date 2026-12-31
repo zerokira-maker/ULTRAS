@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NpcView } from '@/sim/football/views';
 import { RIVALRY_TYPES } from '@/sim/rivals/types';
@@ -9,12 +9,13 @@ import { FocusButton } from '../components/FocusButton';
 import { SortHeader, TableBox } from '../components/Table';
 import { Tone } from '../components/Tone';
 import { formatSeason, formatShortDate } from '../format';
+import { clubColorVars } from '../accent';
 import type { Topic } from '../guide/rules';
 import { FactWord, ScreenWord } from '../guide/Words';
 import { useLanguage } from './shared';
 import { FocusRow } from './justice/Parts';
-import { ClubLink, QueryView, Swatch, roundText, scoreText } from './football/common';
-import { nextSort, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
+import { ClubLink, FormChips, OutcomeChip, QueryView, roundText, scoreText } from './football/common';
+import { nextSort, outcomeFor, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
 
@@ -84,50 +85,56 @@ export function ClubScreen() {
       <QueryView loading={detail.loading} errorKey={detail.errorKey} hasData={d !== null} retry={detail.retry}>
         {d && (
           <>
-            <div className={styles.header}>
-              <Swatch club={d.club} />
-              <h1 id="club-title"><ScreenWord screen="club" label={d.club.name} /></h1>
-              <span className={styles.dim}>
-                {d.club.city} · {d.club.leagueName}
-                {d.club.poolLabel ? ` ${t('league.pool', { label: d.club.poolLabel })}` : ''}
-              </span>
-              {d.followed && <span className={styles.notice}>{t('club.followed')}</span>}
-              {d.followed && (
-                <FocusButton onPress={() => uiStore.getState().setScreen('society')}>
-                  {t('clubUi.title')}
-                </FocusButton>
-              )}
-              {isOther && (
-                <>
-                  <FocusButton onPress={() => uiStore.getState().setScreen(uiStore.getState().returnScreen)}>
-                    {t('common.back')}
+            <div className={fstyles.band} style={clubColorVars(d.club.colors) as CSSProperties}>
+              <div className={styles.header}>
+                <h1 id="club-title"><ScreenWord screen="club" label={d.club.name} /></h1>
+                <span className={styles.dim}>
+                  {d.club.city} ({d.club.region}) · {d.club.leagueName}
+                  {d.club.poolLabel ? ` ${t('league.pool', { label: d.club.poolLabel })}` : ''}
+                </span>
+                {d.followed && <span className={fstyles.nextMark}>{t('club.followed')}</span>}
+                {d.followed && (
+                  <FocusButton onPress={() => uiStore.getState().setScreen('society')}>
+                    {t('clubUi.title')}
                   </FocusButton>
-                  <FocusButton onPress={() => uiStore.getState().setScreen('club')}>
-                    {t('club.showFollowed')}
-                  </FocusButton>
-                </>
-              )}
-            </div>
-            <div className={fstyles.statGrid}>
-              <div className={styles.panel}>
-                <h2>{t('club.overview')}</h2>
-                <dl className={fstyles.kv}>
-                  <dt><FactWord topic="word.club.objective" label={t('club.objective')} /></dt>
-                  <dd>{t(d.objectiveKey)}</dd>
+                )}
+                {isOther && (
+                  <>
+                    <FocusButton onPress={() => uiStore.getState().setScreen(uiStore.getState().returnScreen)}>
+                      {t('common.back')}
+                    </FocusButton>
+                    <FocusButton onPress={() => uiStore.getState().setScreen('club')}>
+                      {t('club.showFollowed')}
+                    </FocusButton>
+                  </>
+                )}
+              </div>
+              <dl className={styles.figures}>
+                {d.standing && (
+                  <>
+                    <div>
+                      <dt>{t('club.position')}</dt>
+                      <dd>{t('club.positionValue', { pos: d.standing.pos, points: d.standing.points })}</dd>
+                    </div>
+                    {d.standing.form.length > 0 && (
+                      <div>
+                        <dt><FactWord topic="word.table.form" label={t('standings.column.form.long')} /></dt>
+                        <dd><FormChips form={d.standing.form} /></dd>
+                      </div>
+                    )}
+                  </>
+                )}
+                <div>
                   <dt><FactWord topic="word.club.strength" label={t('club.strength')} /></dt>
                   <dd>{d.club.strength}</dd>
-                  <dt>{t('club.region')}</dt>
-                  <dd>{d.club.region}</dd>
-                  {d.standing && (
-                    <>
-                      <dt>{t('club.position')}</dt>
-                      <dd>
-                        {d.standing.pos}º · {d.standing.points} {t('standings.column.points.short')}
-                      </dd>
-                    </>
-                  )}
-                </dl>
-              </div>
+                </div>
+                <div>
+                  <dt><FactWord topic="word.club.objective" label={t('club.objective')} /></dt>
+                  <dd>{t(d.objectiveKey)}</dd>
+                </div>
+              </dl>
+            </div>
+            <div className={fstyles.statGrid}>
               <Person
                 role={t('club.president')}
                 npc={d.president}
@@ -206,11 +213,14 @@ export function ClubScreen() {
                 {d.lastMatches.length === 0 ? (
                   <p className={styles.dim}>{t('club.none')}</p>
                 ) : (
-                  <ul className={styles.list}>
+                  <ul className={fstyles.lines}>
                     {d.lastMatches.map((m) => (
                       <li key={m.id}>
-                        {m.home.name} {scoreText(t, m)} {m.away.name}{' '}
-                        <span className={styles.dim}>({roundText(t, m.round)})</span>
+                        {m.result ? <OutcomeChip outcome={outcomeFor(d.club.id, m.home.id, m.result)} /> : <span />}
+                        <span>
+                          {m.home.name} – {m.away.name} <span className={styles.dim}>({roundText(t, m.round)})</span>
+                        </span>
+                        <strong>{scoreText(t, m)}</strong>
                       </li>
                     ))}
                   </ul>
@@ -221,13 +231,14 @@ export function ClubScreen() {
                 {d.nextMatches.length === 0 ? (
                   <p className={styles.dim}>{t('club.none')}</p>
                 ) : (
-                  <ul className={styles.list}>
+                  <ul className={fstyles.lines}>
                     {d.nextMatches.map((m) => (
                       <li key={m.id}>
-                        {m.home.name} – {m.away.name}{' '}
-                        <span className={styles.dim}>
-                          ({formatShortDate(m.date, language)}, {roundText(t, m.round)})
+                        <span className={styles.dim}>{formatShortDate(m.date, language)}</span>
+                        <span>
+                          {m.home.name} – {m.away.name} <span className={styles.dim}>({roundText(t, m.round)})</span>
                         </span>
+                        <strong className={styles.dim}>{m.kickoff}</strong>
                       </li>
                     ))}
                   </ul>

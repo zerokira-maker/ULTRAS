@@ -6,8 +6,8 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { TableBox } from '../components/Table';
 import { MatchDayActions } from './MatchDayActions';
 import { formatShortDateWithDay } from '../format';
-import { ClubLink, QueryView, Tabs, roundText, scoreText } from './football/common';
-import { outcomeFor } from './football/logic';
+import { ClubLink, OutcomeChip, QueryView, Tabs, roundText, scoreText } from './football/common';
+import { nextMatchId, outcomeFor } from './football/logic';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
@@ -25,6 +25,7 @@ export function FixturesScreen() {
   const list = (fixtures.data ?? []).filter((m) =>
     filter === 'all' ? true : filter === 'played' ? m.result !== null : m.result === null,
   );
+  const nextId = nextMatchId(fixtures.data ?? []);
 
   return (
     <section className={styles.screen} aria-labelledby="fixtures-title">
@@ -43,16 +44,15 @@ export function FixturesScreen() {
           <table className={fstyles.dense} data-testid="fixtures-table">
             <thead>
               <tr>
-                <th scope="col">{t('fixtures.column.date')}</th>
+                <th scope="col" className={fstyles.left}>{t('fixtures.column.date')}</th>
                 <th scope="col" className={fstyles.left}>
                   {t('fixtures.column.competition')}
                 </th>
                 <th scope="col" className={fstyles.left}>
                   {t('fixtures.column.opponent')}
                 </th>
-                <th scope="col">{t('fixtures.column.venue')}</th>
+                <th scope="col" className={fstyles.left}>{t('fixtures.column.venue')}</th>
                 <th scope="col">{t('fixtures.column.result')}</th>
-                <th scope="col">{t('fixtures.column.outcome')}</th>
               </tr>
             </thead>
             <tbody>
@@ -61,28 +61,34 @@ export function FixturesScreen() {
                 const opponent = home ? m.away : m.home;
                 const outcome = m.result ? outcomeFor(followedId, m.home.id, m.result) : null;
                 return (
-                  <tr key={m.id}>
-                    <td>{formatShortDateWithDay(m.date, language)}</td>
+                  <tr key={m.id} className={m.id === nextId ? fstyles.next : undefined} data-next={m.id === nextId || undefined}>
+                    <td className={fstyles.left}>
+                      {formatShortDateWithDay(m.date, language)}
+                      {m.id === nextId && <span className={fstyles.nextMark}>{t('fixtures.next')}</span>}
+                    </td>
                     <td className={fstyles.left}>
                       {m.competition.shortName} · {roundText(t, m.round)}
                     </td>
                     <td className={fstyles.left}>
                       <ClubLink club={opponent} />
                     </td>
-                    <td>
-                      {m.neutral ? t('fixtures.neutral') : home ? t('fixtures.home') : t('fixtures.away')}
+                    <td className={fstyles.left}>
+                      <span className={`${fstyles.venue} ${home && !m.neutral ? fstyles.venueHome : ''}`}>
+                        {m.neutral ? t('fixtures.neutral') : home ? t('fixtures.home') : t('fixtures.away')}
+                      </span>
                     </td>
-                    <td>{scoreText(t, m)}</td>
                     <td>
-                      {outcome && (
-                        <span className={`${fstyles.chip} ${fstyles[`chip${outcome}`]}`}>
-                          {t(`football.form.${outcome}`)}
+                      {outcome ? (
+                        <span className={fstyles.outcome}>
+                          {scoreText(t, m)}
+                          <OutcomeChip outcome={outcome} />
                         </span>
-                      )}
-                      {!m.result && m.date === date && (
+                      ) : m.date === date ? (
                         <div className={styles.actions}>
                           <MatchDayActions matchId={m.id} />
                         </div>
+                      ) : (
+                        <span className={styles.dim}>{m.kickoff}</span>
                       )}
                     </td>
                   </tr>

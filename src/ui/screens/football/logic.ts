@@ -1,6 +1,6 @@
 /** Pure helpers of the football screens (testable without a DOM). */
 import { nextSort, type SortState } from '../../components/sorting';
-import type { ClubListItem, FootballerView, StandingRowView } from '@/sim/football/views';
+import type { ClubListItem, FootballerView, MatchView, StandingRowView, StandingZone } from '@/sim/football/views';
 
 /** Lower-case without accents, for text search. */
 export function normalizeText(text: string): string {
@@ -108,4 +108,44 @@ export function sortFootballers(
     const cmp = typeof va === 'string' ? va.localeCompare(vb as string) : (va as number) - (vb as number);
     return cmp !== 0 ? sign * cmp : b.rating - a.rating || `${a.lastName}`.localeCompare(b.lastName);
   });
+}
+
+export type Zone = Exclude<StandingZone, null>;
+
+/** First and last place of each zone of a table, from the top. */
+export function zoneRanges(rows: readonly StandingRowView[]): { zone: Zone; from: number; to: number }[] {
+  const ranges = new Map<Zone, { zone: Zone; from: number; to: number }>();
+  for (const { zone, pos } of rows) {
+    if (!zone) continue;
+    const r = ranges.get(zone);
+    ranges.set(zone, { zone, from: Math.min(r?.from ?? pos, pos), to: Math.max(r?.to ?? pos, pos) });
+  }
+  return [...ranges.values()].sort((a, b) => a.from - b.from);
+}
+
+/** How far our club is from each zone it is not in: points it lacks to go up, or has over who goes down. */
+export function zoneGaps(rows: readonly StandingRowView[]): { zone: Zone | 'safety'; points: number }[] {
+  const ours = rows.find((r) => r.followed);
+  if (!ours) return [];
+  const gaps: { zone: Zone | 'safety'; points: number }[] = [];
+  for (const { zone, from, to } of zoneRanges(rows)) {
+    const edge = (pos: number) => rows.find((r) => r.pos === pos)?.points ?? ours.points;
+    if (zone === 'relegation') {
+      if (ours.pos >= from) gaps.push({ zone: 'safety', points: edge(from - 1) - ours.points });
+      else gaps.push({ zone, points: ours.points - edge(from) });
+    } else if (ours.pos > to) gaps.push({ zone, points: edge(to) - ours.points });
+  }
+  return gaps;
+}
+
+/** Matches by day, in the order given. */
+export function groupByDate(matches: readonly MatchView[]): { date: string; matches: MatchView[] }[] {
+  const days = new Map<string, MatchView[]>();
+  for (const m of matches) days.set(m.date, [...(days.get(m.date) ?? []), m]);
+  return [...days].map(([date, list]) => ({ date, matches: list }));
+}
+
+/** The first match still to play. */
+export function nextMatchId(matches: readonly MatchView[]): string | null {
+  return matches.filter((m) => !m.result).reduce<MatchView | null>((first, m) => (!first || m.date < first.date ? m : first), null)?.id ?? null;
 }

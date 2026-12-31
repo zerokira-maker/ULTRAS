@@ -48,6 +48,37 @@
 .stats dd {
   margin: 0;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What it is on the left, how it stands on the right: a line each, as wide as the panel. */
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(min-content, 1fr);
+  margin: 0;
+}
+
+.facts dt,
+.facts dd {
+  margin: 0;
+  padding-block: 0.3125rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.facts dt {
+  color: var(--text-dim);
+}
+
+.facts dd {
+  padding-left: 1rem;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts dt:last-of-type,
+.facts dd:last-of-type {
+  border-bottom: 0;
 }
 
 .field {

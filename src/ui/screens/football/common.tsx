@@ -40,14 +40,30 @@ export function ClubLink({ club, className }: { club: ClubRef; className?: strin
   );
 }
 
-export function FormChips({ form }: { form: readonly FormLetter[] }) {
+/** Names side by side, each with its colours; ours stands out. */
+export function ClubNames({ clubs, ownId }: { clubs: readonly ClubRef[]; ownId: string }) {
+  return (
+    <ul className={styles.clubs}>
+      {clubs.map((c) => (
+        <li key={c.id} className={c.id === ownId ? styles.ours : undefined}>
+          <Swatch club={c} />
+          {c.name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function OutcomeChip({ outcome }: { outcome: FormLetter }) {
   const { t } = useTranslation();
+  return <span className={`${styles.chip} ${styles[`chip${outcome}`]}`}>{t(`football.form.${outcome}`)}</span>;
+}
+
+export function FormChips({ form }: { form: readonly FormLetter[] }) {
   return (
     <span className={styles.form}>
       {form.map((f, i) => (
-        <span key={i} className={`${styles.chip} ${styles[`chip${f}`]}`}>
-          {t(`football.form.${f}`)}
-        </span>
+        <OutcomeChip key={i} outcome={f} />
       ))}
     </span>
   );
@@ -118,7 +134,7 @@ export function TableSelector({
     onChange(l.tables.find((x) => x.id === index.followedTableId)?.id ?? l.tables[0]?.id ?? tableId);
   };
   return (
-    <div className={styles.tabs}>
+    <div className={styles.selector}>
       <Tabs
         label={t('football.league')}
         options={index.leagues.map((l) => ({ value: l.id, label: l.name }))}

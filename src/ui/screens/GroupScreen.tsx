@@ -42,7 +42,7 @@ function Stats({ g }: { g: GroupDetailView }) {
   return (
     <div className={styles.panel}>
       <h2>{t('groupUi.statsTitle')}</h2>
-      <dl className={cstyles.stats}>
+      <dl className={styles.figures}>
         {STAT_KEYS.map((k) => (
           <div key={k}>
             <dt><FactWord topic={`stat.${TOPIC[k]}`} label={t(`groupUi.stat.${k}`)} /></dt>
@@ -109,7 +109,7 @@ function Finance({ g }: { g: GroupDetailView }) {
   return (
     <div className={styles.panel} data-testid="group-finance">
       <h2>{t('groupUi.financeTitle')}</h2>
-      <dl className={cstyles.stats}>
+      <dl className={styles.figures}>
         <div>
           <dt><FactWord topic="stat.treasury" label={t('groupUi.treasury')} /></dt>
           <dd>{g.ours ? <GroupCash /> : money(g.finance.treasury)}</dd>

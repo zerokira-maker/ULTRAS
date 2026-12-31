@@ -7,7 +7,7 @@ import { FocusButton } from '../components/FocusButton';
 import { formatDate } from '../format';
 import { QueryView, TableSelector } from './football/common';
 import { MatchRow } from './football/MatchRow';
-import { stepRound } from './football/logic';
+import { groupByDate, stepRound } from './football/logic';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
@@ -28,6 +28,7 @@ export function ResultsScreen() {
     [date, tableId, roundChoice],
   );
   const view = round.data;
+  const days = groupByDate(view?.matches ?? []);
   const go = (step: 1 | -1) => {
     if (view) setRoundChoice(stepRound(view.round, step, view.totalRounds));
   };
@@ -61,13 +62,18 @@ export function ResultsScreen() {
                   {t('results.next')}
                 </FocusButton>
                 <FocusButton onPress={() => setRoundChoice(null)}>{t('results.latest')}</FocusButton>
-                <span className={styles.dim}>{formatDate(view.date, language)}</span>
+                {days.length === 1 && <span className={styles.dim}>{formatDate(view.date, language)}</span>}
               </div>
-              <ul className={styles.list}>
-                {view.matches.map((m) => (
-                  <MatchRow key={m.id} match={m} />
-                ))}
-              </ul>
+              {days.map((day) => (
+                <div key={day.date} className={fstyles.day}>
+                  {days.length > 1 && <h2>{formatDate(day.date, language)}</h2>}
+                  <ul className={fstyles.matches}>
+                    {day.matches.map((m) => (
+                      <MatchRow key={m.id} match={m} />
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </>
           )}
         </QueryView>

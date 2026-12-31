@@ -1493,10 +1493,8 @@
     "open": "Apri la scheda: {club}",
     "followed": "Squadra seguita",
     "showFollowed": "Squadra seguita",
-    "overview": "Panoramica",
     "objective": "Obiettivo stagionale",
     "strength": "Forza",
-    "region": "Regione",
     "position": "Posizione",
     "president": "Presidente",
     "coach": "Allenatore",
@@ -1582,6 +1580,12 @@
         "short": "Forma",
         "long": "Forma"
       }
+    },
+    "gap": {
+      "promotion": "Punti dalla promozione",
+      "playoff": "Punti dai playoff",
+      "relegation": "Punti sulla retrocessione",
+      "safety": "Punti dalla salvezza"
     }
   },
   "results": {
@@ -1604,13 +1608,13 @@
       "competition": "Competizione",
       "opponent": "Avversario",
       "venue": "Campo",
-      "result": "Risultato",
-      "outcome": "Esito"
+      "result": "Risultato"
     },
     "neutral": "Neutro",
     "home": "Casa",
     "away": "Trasferta",
-    "empty": "Nessuna partita."
+    "empty": "Nessuna partita.",
+    "next": "Prossima"
   },
   "cup": {
     "title": "Coppa",

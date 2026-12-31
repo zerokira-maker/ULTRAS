@@ -57,8 +57,9 @@ export function Bracket({ rounds }: { rounds: readonly KnockoutRoundView[] }) {
               {t('cup.byes')}: {round.byes.map((c) => c.name).join(', ')}
             </p>
           )}
-          <ul className={`${styles.bracket} ${screenStyles.list}`}>
-            {round.matches.map((m) => (
+          <ul className={styles.bracket}>
+            {/* Ours first: it is the one looked for. */}
+            {[...round.matches].sort((a, b) => Number(b.involvesFollowed) - Number(a.involvesFollowed)).map((m) => (
               <MatchCard key={m.id} match={m} />
             ))}
           </ul>

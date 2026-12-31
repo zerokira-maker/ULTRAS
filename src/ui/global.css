@@ -8,6 +8,11 @@
   --accent: #7f9ccf; /* replaced by the club colour once a club is chosen (M1) */
   --accent-text: #0d1016;
   --danger: #d9534f;
+  --success: #3fa66a;
+  --warning: #d0a030;
+  /* The two colours of the club as they are, for stripes and bands: never under a text. */
+  --club-1: var(--accent);
+  --club-2: var(--border);
   --focus: #f0c040;
   /* Every clickable name. */
   --link: #f0c040;
@@ -46,7 +51,9 @@ h3 {
 }
 
 h1 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 h2 {

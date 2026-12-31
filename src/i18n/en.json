@@ -1493,10 +1493,8 @@
     "open": "Open club page: {club}",
     "followed": "Followed club",
     "showFollowed": "Followed club",
-    "overview": "Overview",
     "objective": "Season objective",
     "strength": "Strength",
-    "region": "Region",
     "position": "Position",
     "president": "President",
     "coach": "Coach",
@@ -1582,6 +1580,12 @@
         "short": "Form",
         "long": "Form"
       }
+    },
+    "gap": {
+      "promotion": "Points from promotion",
+      "playoff": "Points from the playoffs",
+      "relegation": "Points above relegation",
+      "safety": "Points from safety"
     }
   },
   "results": {
@@ -1604,13 +1608,13 @@
       "competition": "Competition",
       "opponent": "Opponent",
       "venue": "Venue",
-      "result": "Result",
-      "outcome": "Outcome"
+      "result": "Result"
     },
     "neutral": "Neutral",
     "home": "Home",
     "away": "Away",
-    "empty": "No matches."
+    "empty": "No matches.",
+    "next": "Next"
   },
   "cup": {
     "title": "Cup",

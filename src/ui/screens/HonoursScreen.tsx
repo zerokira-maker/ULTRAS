@@ -4,7 +4,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { TableBox } from '../components/Table';
 import { formatSeason } from '../format';
 import { ScreenWord } from '../guide/Words';
-import { ClubLink, QueryView } from './football/common';
+import { ClubLink, ClubNames, QueryView } from './football/common';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
 
@@ -13,6 +13,8 @@ export function HonoursScreen() {
   const date = useGameStore((s) => s.snapshot?.date);
   const honours = useSimQuery((c) => c.getHonours(), [date]);
   const data = honours.data;
+  const ownId = useGameStore((s) => s.snapshot?.followedClub.id ?? '');
+  const mark = (id: string | undefined) => (id === ownId ? fstyles.ours : undefined);
 
   return (
     <section className={styles.screen} aria-labelledby="honours-title">
@@ -31,21 +33,25 @@ export function HonoursScreen() {
                       <th scope="col" className={fstyles.left}>
                         {t('honours.champions')}
                       </th>
-                      <th scope="col" className={fstyles.left}>
-                        {t('honours.promoted')}
-                      </th>
-                      <th scope="col" className={fstyles.left}>
-                        {t('honours.relegated')}
-                      </th>
+                      {league.seasons.some((s) => s.promoted.length > 0) && (
+                        <th scope="col" className={fstyles.left}>
+                          {t('honours.promoted')}
+                        </th>
+                      )}
+                      {league.seasons.some((s) => s.relegated.length > 0) && (
+                        <th scope="col" className={fstyles.left}>
+                          {t('honours.relegated')}
+                        </th>
+                      )}
                     </tr>
                   </thead>
                   <tbody>
                     {league.seasons.map((s) => (
                       <tr key={s.season}>
                         <td>{formatSeason(s.season)}</td>
-                        <td className={fstyles.left}>
+                        <td className={`${fstyles.left} ${fstyles.champion}`}>
                           {s.champions.map((c) => (
-                            <div key={c.club.id}>
+                            <div key={c.club.id} className={mark(c.club.id)}>
                               <ClubLink club={c.club} />
                               {c.poolLabel && (
                                 <span className={styles.dim}>
@@ -56,8 +62,16 @@ export function HonoursScreen() {
                             </div>
                           ))}
                         </td>
-                        <td className={fstyles.left}>{s.promoted.map((c) => c.name).join(', ')}</td>
-                        <td className={fstyles.left}>{s.relegated.map((c) => c.name).join(', ')}</td>
+                        {league.seasons.some((x) => x.promoted.length > 0) && (
+                          <td className={`${fstyles.left} ${fstyles.wrap}`}>
+                            <ClubNames clubs={s.promoted} ownId={ownId} />
+                          </td>
+                        )}
+                        {league.seasons.some((x) => x.relegated.length > 0) && (
+                          <td className={`${fstyles.left} ${fstyles.wrap}`}>
+                            <ClubNames clubs={s.relegated} ownId={ownId} />
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>
@@ -86,7 +100,9 @@ export function HonoursScreen() {
                   {data.cup.map((c) => (
                     <tr key={c.season}>
                       <td>{formatSeason(c.season)}</td>
-                      <td className={fstyles.left}>{c.winner && <ClubLink club={c.winner} />}</td>
+                      <td className={`${fstyles.left} ${fstyles.champion}`}>
+                        <div className={mark(c.winner?.id)}>{c.winner && <ClubLink club={c.winner} />}</div>
+                      </td>
                       <td className={fstyles.left}>{c.runnerUp && <ClubLink club={c.runnerUp} />}</td>
                     </tr>
                   ))}

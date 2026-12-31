@@ -8,7 +8,7 @@ import { useGameActions, useGameStore } from './store/gameStore';
 import { useMotionStyles } from './motion';
 import { rootFontSize, usePrefs } from './prefs';
 import { uiStore } from './uiStore';
-import { accentFor, applyAccent } from './accent';
+import { accentFor, applyAccent, applyClubColors } from './accent';
 import { setBackFallback } from './input/back';
 import { useInput } from './input/useInput';
 import { FocusButton } from './components/FocusButton';
@@ -38,6 +38,7 @@ export function App() {
   const language = usePrefs((s) => s.language);
   const textScale = usePrefs((s) => s.textScale);
   const accentColor = useGameStore((s) => s.snapshot?.followedClub.colors[0] ?? null);
+  const secondColor = useGameStore((s) => s.snapshot?.followedClub.colors[1] ?? null);
 
   useInput();
   useMotionStyles();
@@ -53,7 +54,8 @@ export function App() {
 
   useEffect(() => {
     applyAccent(accentFor(accentColor));
-  }, [accentColor]);
+    applyClubColors(accentColor && secondColor ? [accentColor, secondColor] : null);
+  }, [accentColor, secondColor]);
 
   useEffect(() => {
     document.documentElement.lang = language;
