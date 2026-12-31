@@ -330,9 +330,9 @@ export function RoleTree({ view }: { view: CareerOptionsView }) {
           style={treeColors(clubColors(clubId)) as CSSProperties}
         >
           <div className={tstyles.heads}>
-            {(['0', '1', 'offices1', 'offices2', 'offices3', '4', '5'] as const).map((row) => (
+            {(['0', '1', 'offices1', 'offices2', 'offices3', '4', '5'] as const).map((row) => ({ row, level: row.slice(-1) })).map(({ row, level }) => (
               <h3 key={row}>
-                <FactWord topic={`level.${row.slice(-1)}`} label={t(`careerScreen.rows.${row}`)} />
+                <FactWord topic={`level.${level}`} label={t(`careerScreen.rows.${row}`)} />
               </h3>
             ))}
           </div>

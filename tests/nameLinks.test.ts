@@ -64,7 +64,7 @@ describe('messages remember who they name (P1)', () => {
     );
   });
 
-  it('the snapshot adds the group of today and drops those who are gone', () => {
+  it('the snapshot adds the group of today, what the face needs, and drops those who are gone', () => {
     const { ctx, group, members } = inGroup();
     const [stays, gone] = members;
     pushMessage(ctx, {
@@ -78,7 +78,7 @@ describe('messages remember who they name (P1)', () => {
     });
     delete ctx.world.members[gone!.id];
     expect(buildSnapshot(ctx.world, ctx.data).inbox[0]!.people).toEqual([
-      { id: stays!.id, name: fullName(stays!), groupId: group.id },
+      { id: stays!.id, name: fullName(stays!), groupId: group.id, look: { age: stays!.age, gender: stays!.gender } },
     ]);
   });
 });

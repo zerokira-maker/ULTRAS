@@ -974,9 +974,9 @@ Da guardare ancora: controller sul pannello della curva.
 
 ---
 
-### 0.20 Grafica: stemmi, icone, volti, albero dei ruoli (David, 2026-12-31; blocchi 0-5 fatti, solo commit locali, NON pubblicato)
+### 0.20 Grafica: stemmi, icone, volti, albero dei ruoli (David, 2026-12-31; blocchi 0-5 fatti; pubblicati lo stesso giorno, codice `2eb6158`)
 
-**Da controllare prima di pubblicare: su questo lavoro test, lint, Playwright e prova dei salvataggi NON sono stati fatti** (scelta di David: si fanno in una chat a parte). Fatti solo `npm run typecheck` e le foto a 1280×720. Le prove Playwright non sono state aggiornate.
+**Controlli (fatti dopo la pubblicazione, su richiesta di David):** typecheck, lint, test veloci, test lenti (203), Playwright (103) e i 29 salvataggi di `prove.local/` (`verifica-finale`, `DAYS=120`: con 60 giorni `m10-storia-a-meta` non passa, nemmeno sul codice di prima). Al primo giro dei veloci non passavano 3 prove: `words` (nome di una variabile nell'albero) e `nameLinks` (campo `look`) corrette; `liveMatch` › prestazioni (150 ms su 100) solo a macchina carica, da solo passa.
 
 **Cosa c'è** (tutto SVG in codice, in `src/ui/art/`; nessuna immagine esterna, nessuna libreria nuova)
 - `Crest`/`ClubCrest` (stemmi), `Patch`/`GroupPatch` (simboli dei gruppi), `Face`/`PersonFace` (volti), `icons.tsx` (icone), `ChoreoArt` (anteprime delle coreografie), `StadiumHero` (menu iniziale). I tratti nascono dall'id (`color.ts`: `hash`, `pick`, `share`), mai dall'RNG del motore. Il volto del protagonista nasce da nome e cognome (`ownFaceId`), perché il suo id è uguale in ogni partita.
