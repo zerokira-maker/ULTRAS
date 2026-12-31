@@ -27,7 +27,7 @@ export interface FaceProps {
   colors: readonly [string, string];
   size: number;
   /** What he wears: the people of the curva, the president, the coach. */
-  wear?: 'fan' | 'suit' | 'track';
+  wear?: 'fan' | 'suit' | 'track' | undefined;
   label?: string;
 }
 
@@ -115,7 +115,7 @@ export const Face = memo(function Face({ id, age, gender, colors, size, wear = '
   const seam = mix(cloth, contrast(cloth, '#ffffff') < 3 ? '#000000' : '#ffffff', 0.25);
 
   return (
-    <svg width={size} height={size} viewBox={small ? '15 9 66 66' : '0 0 96 96'} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+    <svg width={size} height={size} viewBox={small ? '15 9 66 66' : '0 0 96 96'} style={{ flex: 'none' }} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
       <clipPath id={clip}>{small ? <rect x="15" y="9" width="66" height="66" rx="10" /> : <rect width="96" height="96" rx="10" />}</clipPath>
       <g clipPath={`url(#${clip})`}>
         <path d="M0 0h96v96H0Z" fill={mix(mix(SURFACE, c1, 0.4), '#8c96aa', 0.18)} />

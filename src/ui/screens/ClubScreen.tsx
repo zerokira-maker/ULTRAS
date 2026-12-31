@@ -19,14 +19,16 @@ import { nextSort, outcomeFor, sortFootballers, type FootballerSortKey, type Sor
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
 import { ClubCrest } from '../art/ClubCrest';
+import { PersonFace } from '../art/PersonFace';
 
 /** Only some sides of a character change how things go: the box of the others says so. */
-function Person({ role, npc, extra, telling = {} }: { role: string; npc: NpcView; extra: [string, number][]; telling?: Partial<Record<string, Topic>> }) {
+function Person({ role, npc, wear, clubId, extra, telling = {} }: { role: string; npc: NpcView; wear: 'suit' | 'track'; clubId: string; extra: [string, number][]; telling?: Partial<Record<string, Topic>> }) {
   const { t } = useTranslation();
   return (
     <div className={styles.panel}>
       <h2>{role}</h2>
-      <p>
+      <p className={fstyles.npc}>
+        <PersonFace person={{ id: null, name: `${npc.firstName} ${npc.lastName}`, age: npc.age }} size={64} wear={wear} clubId={clubId} />
         <strong>
           {npc.firstName} {npc.lastName}
         </strong>{' '}
@@ -140,12 +142,16 @@ export function ClubScreen() {
               <Person
                 role={t('club.president')}
                 npc={d.president}
+                wear="suit"
+                clubId={d.club.id}
                 extra={[['club.wealth', d.president.wealth]]}
                 telling={{ patience: 'word.club.patience', temper: 'word.club.temper' }}
               />
               <Person
                 role={t('club.coach')}
                 npc={d.coach}
+                wear="track"
+                clubId={d.club.id}
                 extra={[['club.quality', d.coach.quality]]}
                 telling={{ 'club.quality': 'word.club.quality' }}
               />

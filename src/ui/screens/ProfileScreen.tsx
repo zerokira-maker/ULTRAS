@@ -20,6 +20,7 @@ import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './career/career.module.css';
 import mstyles from './media/media.module.css';
+import { PersonFace } from '../art/PersonFace';
 
 const TABS = ['card', 'money'] as const;
 type Tab = (typeof TABS)[number];
@@ -202,6 +203,7 @@ export function ProfileScreen() {
           <>
             <div className={mstyles.header}>
               <div className={styles.header}>
+                <PersonFace person={{ ...q.data, name: `${q.data.firstName} ${q.data.lastName}` }} size={96} />
                 <h1 id="profile-title"><ScreenWord screen="profile" label={`${q.data.firstName} ${q.data.lastName}`} /></h1>
                 <span className={styles.dim}>
                   {t('profile.ageLine', { age: q.data.age })} · {q.data.group ? q.data.group.name : t('profile.noGroup')}

@@ -18,6 +18,7 @@
 import { Rng, normalizeSeed, type RngState } from './rng';
 import { addDays, parseDate, type GameDate } from './date';
 import type { InterruptSettings } from './interrupts';
+import type { Gender } from '@/data/schemas/people';
 import type { AutosaveFrequency } from '@/data/schemas/balance';
 import type { GameData } from '@/data/loader';
 import type { ClubState, Footballer, FootballState } from '@/sim/football/types';
@@ -61,6 +62,8 @@ export interface MessagePerson {
   groupId?: ID | null;
   /** The link opens the former member's card. Added by the snapshot, never stored. */
   former?: boolean;
+  /** For the face, of who can still be found. Added by the snapshot, never stored. */
+  look?: { age: number; gender: Gender };
 }
 
 export interface InboxMessage {

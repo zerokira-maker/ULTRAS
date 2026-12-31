@@ -16343,7 +16343,8 @@
       "medium": "Fairly",
       "high": "A lot"
     },
-    "orientationLater": "It may change slowly over time, through events and the people you spend time with."
+    "orientationLater": "It may change slowly over time, through events and the people you spend time with.",
+    "faceHint": "The face comes from the first and last name. Leave them empty and you will see it once the game starts."
   },
   "profile": {
     "title": "Profile",

@@ -15,6 +15,7 @@ import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import { Icon } from '../art/icons';
 import { MESSAGE_ICON } from '../art/iconMap';
+import { PersonFace } from '../art/PersonFace';
 
 const VERDICT = /^inbox\.career\.(applicationRejected|roleGranted)\./;
 const CLASH_RESULT = 'inbox.clash.result.';
@@ -53,6 +54,9 @@ export function InboxScreen() {
   }, [lastContinue, inbox, blockedBy]);
 
   const selected = inbox.find((m) => m.id === selectedId) ?? null;
+  /** Who the message is from, or about: the first person it names. */
+  const person = selected?.people?.[0];
+  const sender = person?.look ? { ...person, look: person.look } : null;
 
   const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => {
@@ -97,6 +101,9 @@ export function InboxScreen() {
           <article className={styles.panel} aria-live="polite">
             {selected ? (
               <>
+                <div className={styles.sender}>
+                {sender && <PersonFace person={{ ...sender, ...sender.look }} size={64} />}
+                <div>
                 <NamedText
                   as="h2"
                   slot="title"
@@ -108,6 +115,8 @@ export function InboxScreen() {
                   <Icon name={MESSAGE_ICON[selected.kind]} inline />
                   {formatDate(selected.date, language)} · {t(`inbox.kind.${selected.kind}`)}
                 </p>
+                </div>
+                </div>
                 <NamedText
                   slot="body"
                   testId="message-body"

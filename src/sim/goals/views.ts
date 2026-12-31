@@ -113,7 +113,7 @@ function progressOf(def: GoalDef, goal: ActiveGoal): number | null {
 
 function personOf(world: World, goal: OfferedGoal): PersonRef | null {
   const m = world.members[Object.values(goal.actors)[0] ?? ''];
-  return m ? { id: m.id, name: fullName(m), gender: m.gender } : null;
+  return m ? { id: m.id, name: fullName(m), gender: m.gender, age: m.age } : null;
 }
 
 export function getGoals(world: World, data: GameData): GoalsView {

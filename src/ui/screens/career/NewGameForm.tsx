@@ -10,7 +10,7 @@ import { FactWord } from '../../guide/Words';
 import { parseSeed, randomSeed } from '../../seed';
 import { ClubPicker } from '../football/ClubPicker';
 import {
-  AGE_RANGE,
+  DEFAULT_AGE, AGE_RANGE,
   IDEOLOGY_AXES,
   buildSetup,
   canHavePartner,
@@ -26,6 +26,10 @@ import {
 } from './logic';
 import styles from '../screens.module.css';
 import cstyles from './career.module.css';
+import { clubColors } from '../../art/ClubCrest';
+import { Face } from '../../art/Face';
+import { Icon } from '../../art/icons';
+import { ownFaceId } from '../../art/PersonFace';
 
 const STEPS = ['club', 'character', 'orientation'] as const;
 type Step = (typeof STEPS)[number];
@@ -129,8 +133,27 @@ export function NewGameForm() {
       )}
 
       {step === 'character' && (
+        <div className={cstyles.character}>
+          <div className={cstyles.portrait}>
+            {form.firstName.trim() && form.lastName.trim() ? (
+              <Face
+                id={ownFaceId(`${form.firstName.trim()} ${form.lastName.trim()}`)}
+                age={age ?? DEFAULT_AGE}
+                gender={form.gender}
+                colors={clubColors(form.clubId ?? '')}
+                size={176}
+              />
+            ) : (
+              <span className={cstyles.noFace}>
+                <Icon name="person" size={72} />
+              </span>
+            )}
+            <div>
+              <p className={styles.dim}>{t('newGame.characterHint')}</p>
+              <p className={styles.dim}>{t('newGame.faceHint')}</p>
+            </div>
+          </div>
         <div className={styles.formRow}>
-          <p className={styles.dim}>{t('newGame.characterHint')}</p>
           <div className={cstyles.field}>
             <label htmlFor="first-name">{t('newGame.firstName')}</label>
             <FocusInput id="first-name" focusKey="first-name" maxLength={30} value={form.firstName} onChange={(e) => set('firstName', e.target.value)} />
@@ -214,6 +237,7 @@ export function NewGameForm() {
             </p>
           )}
           {nav}
+        </div>
         </div>
       )}
 

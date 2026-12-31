@@ -8,17 +8,20 @@ import { relationBand, splitStandings } from './logic';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
 import sstyles from './society.module.css';
+import { PersonFace } from '../../art/PersonFace';
 
 function Person({
   topic,
   title,
   person,
+  wear = 'suit',
   testId,
   children,
 }: {
   topic: Topic;
   title: string;
   person: ClubPersonView;
+  wear?: 'suit' | 'track';
   testId: string;
   children?: ReactNode;
 }) {
@@ -28,11 +31,16 @@ function Person({
       <h2>
         <FactWord topic={topic} label={title} />
       </h2>
-      <p>
-        <strong>{person.name}</strong>{' '}
-        <span className={styles.dim}>{t('club.age', { age: person.age })}</span>
-      </p>
-      {person.since && <p className={cstyles.sub}>{t('clubUi.people.since', { date: person.since })}</p>}
+      <div className={sstyles.person}>
+        <PersonFace person={{ id: null, name: person.name, age: person.age }} size={64} wear={wear} />
+        <div>
+          <p>
+            <strong>{person.name}</strong>{' '}
+            <span className={styles.dim}>{t('club.age', { age: person.age })}</span>
+          </p>
+          {person.since && <p className={cstyles.sub}>{t('clubUi.people.since', { date: person.since })}</p>}
+        </div>
+      </div>
       {children}
     </div>
   );
@@ -46,7 +54,7 @@ export function People({ view }: { view: ClubAffairsView }) {
   return (
     <div className={sstyles.cards}>
       <Person topic="word.society.president" title={t('society.target.president')} person={view.president} testId="society-president" />
-      <Person topic="word.society.coach" title={t('society.target.coach')} person={view.coach} testId="society-coach" />
+      <Person topic="word.society.coach" title={t('society.target.coach')} person={view.coach} wear="track" testId="society-coach" />
       <Person topic="word.society.slo" title={t('clubUi.people.slo')} person={slo} testId="society-slo">
         <p className={cstyles.small}>
           <FactWord topic="word.society.openness" label={t('clubUi.people.openness')} />: <strong>{t(`clubUi.people.opennessLevel.${slo.openness}`)}</strong>

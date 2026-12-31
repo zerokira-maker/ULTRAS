@@ -308,3 +308,10 @@
   height: auto;
   min-height: 100%;
 }
+
+/* The face beside the title of a message. */
+.sender {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}

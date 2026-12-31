@@ -12,6 +12,7 @@ import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
 import { Icon } from '../art/icons';
 import { roleIcon } from '../art/iconMap';
+import { PersonFace } from '../art/PersonFace';
 
 function RoleRow({ r, groupId }: { r: OrgRoleView; groupId: string }) {
   const { t } = useTranslation();
@@ -31,6 +32,7 @@ function RoleRow({ r, groupId }: { r: OrgRoleView; groupId: string }) {
       <span className={styles.actions}>
         {r.holders.map((h) => (
           <FocusButton key={h.id} variant="nav" onPress={() => uiStore.getState().openMember(h.id, groupId)}>
+            <PersonFace person={h} size={32} />
             <NameText>{h.name}</NameText>
           </FocusButton>
         ))}

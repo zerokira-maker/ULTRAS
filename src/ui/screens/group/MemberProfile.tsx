@@ -16,6 +16,7 @@ import { useArrival } from './useArrival';
 import styles from '../screens.module.css';
 import cstyles from '../career/career.module.css';
 import gstyles from './group.module.css';
+import { PersonFace } from '../../art/PersonFace';
 
 type Vote = 'for' | 'against';
 
@@ -142,12 +143,17 @@ export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?:
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={m !== null} retry={q.retry}>
         {m && (
           <>
+            <div className={gstyles.withCrest}>
+              <PersonFace person={m} size={96} />
+              <div>
             <h2>{m.name}</h2>
             <p className={styles.dim}>
               {t('profile.ageLine', { age: m.age })} ·{' '}
               {m.roles.length > 0 ? m.roles.map((r, i) => <Fragment key={r}>{i > 0 && ', '}<RoleWord roleId={r} /></Fragment>) : '—'}
               {m.historic ? ` · ${t('membersUi.historic')}` : ''}
             </p>
+              </div>
+            </div>
             <dl className={cstyles.stats}>
               <div>
                 <dt><FactWord topic="stat.respect" label={t('profile.respect')} /></dt>

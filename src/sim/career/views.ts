@@ -43,6 +43,7 @@ export interface PersonRef {
   id: string;
   name: string;
   gender: Gender;
+  age: number;
 }
 
 export interface ProtagonistView {
@@ -78,7 +79,7 @@ export interface ProtagonistView {
 
 export function personRef(world: World, id: string | null): PersonRef | null {
   const m = id ? world.members[id] : undefined;
-  return m ? { id: m.id, name: fullName(m), gender: m.gender } : null;
+  return m ? { id: m.id, name: fullName(m), gender: m.gender, age: m.age } : null;
 }
 
 export function getProtagonistView(world: World, data: GameData): ProtagonistView {

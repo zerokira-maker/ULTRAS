@@ -32,6 +32,7 @@ import {
 } from './group/logic';
 import styles from './screens.module.css';
 import gstyles from './group/group.module.css';
+import { PersonFace } from '../art/PersonFace';
 
 const COLUMN_TOPIC: Partial<Record<MemberSortKey, Topic>> = {
   role: 'word.members.role',
@@ -56,6 +57,7 @@ const MemberRow = memo(function MemberRow({ r, selected, own }: { r: MemberRowVi
           aria-current={selected ? 'true' : undefined}
           onPress={() => uiStore.setState({ memberId: r.id })}
         >
+          <PersonFace person={r} size={32} />
           <NameText>{r.isProtagonist ? t('groupScreen.you', { name: r.name }) : r.name}</NameText>
         </FocusButton>
       </td>

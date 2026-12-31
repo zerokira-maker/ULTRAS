@@ -53,6 +53,7 @@ export interface Snapshot {
     id: string;
     name: string;
     gender: Gender;
+    age: number;
     /** Primary role id (i18n role.<id>.name). */
     roleId: string | null;
     level: number;
@@ -75,8 +76,8 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
             people: m.people.flatMap<MessagePerson>((x) => {
               const member = world.members[x.id];
               const former = formerRecord(world, x.id);
-              if (former && member?.groupId !== former.groupId) return [{ ...x, former: true }];
-              return member ? [{ ...x, groupId: member.groupId }] : [];
+              if (former && member?.groupId !== former.groupId) return [{ ...x, former: true, ...(member ? { look: { age: member.age, gender: member.gender } } : {}) }];
+              return member ? [{ ...x, groupId: member.groupId, look: { age: member.age, gender: member.gender } }] : [];
             }),
           }
         : {}),
@@ -114,6 +115,7 @@ function protagonistSummary(world: World, data: GameData): Snapshot['protagonist
     id: p.id,
     name: `${p.firstName} ${p.lastName}`,
     gender: p.gender,
+      age: p.age,
     roleId: p.roles[0] ?? null,
     level: memberLevel(data, p),
     personalMoney: p.personalMoney,

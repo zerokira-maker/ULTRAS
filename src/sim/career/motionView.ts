@@ -35,7 +35,7 @@ export function getMotion(world: World, data: GameData): MotionView | null {
   const leader = leaderId ? world.members[leaderId] : undefined;
   if (!group || !leader || leader.id === p.id || memberLevel(data, p) < cfg.minLevel) return null;
   const { share, voters } = motionSupport(world, data, group, leader.id);
-  const ref = (id: string): PersonRef => ({ id, name: fullName(world.members[id]!), gender: world.members[id]!.gender });
+  const ref = (id: string): PersonRef => ({ id, name: fullName(world.members[id]!), gender: world.members[id]!.gender, age: world.members[id]!.age });
   const sure = (yes: (v: number) => boolean): PersonRef[] =>
     voters
       .filter((v) => yes(v.yes))

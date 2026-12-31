@@ -16343,7 +16343,8 @@
       "medium": "Abbastanza",
       "high": "Molto"
     },
-    "orientationLater": "Potrà cambiare lentamente nel tempo, in base agli eventi e alle frequentazioni."
+    "orientationLater": "Potrà cambiare lentamente nel tempo, in base agli eventi e alle frequentazioni.",
+    "faceHint": "Il volto nasce da nome e cognome. Se li lasci vuoti lo scopri a partita iniziata."
   },
   "profile": {
     "title": "Profilo",
