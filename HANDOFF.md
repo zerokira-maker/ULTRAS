@@ -974,6 +974,30 @@ Da guardare ancora: controller sul pannello della curva.
 
 ---
 
+### 0.20 Grafica: stemmi, icone, volti, albero dei ruoli (David, 2026-12-31; blocchi 0-5 fatti, solo commit locali, NON pubblicato)
+
+**Da controllare prima di pubblicare: su questo lavoro test, lint, Playwright e prova dei salvataggi NON sono stati fatti** (scelta di David: si fanno in una chat a parte). Fatti solo `npm run typecheck` e le foto a 1280×720. Le prove Playwright non sono state aggiornate.
+
+**Cosa c'è** (tutto SVG in codice, in `src/ui/art/`; nessuna immagine esterna, nessuna libreria nuova)
+- `Crest`/`ClubCrest` (stemmi), `Patch`/`GroupPatch` (simboli dei gruppi), `Face`/`PersonFace` (volti), `icons.tsx` (icone), `ChoreoArt` (anteprime delle coreografie), `StadiumHero` (menu iniziale). I tratti nascono dall'id (`color.ts`: `hash`, `pick`, `share`), mai dall'RNG del motore. Il volto del protagonista nasce da nome e cognome (`ownFaceId`), perché il suo id è uguale in ogni partita.
+- Albero dei ruoli: `career/RoleTree.tsx`, `RoleTile.tsx`, `treeLines.ts` (linee e frecce dalle regole vere), `logic.ts` (`isNear`, `nextStep`). L'anello conta i requisiti soddisfatti sul totale.
+- Icona del sito e della PWA in `public/`.
+
+**Come si aggiunge**
+- Icona: una voce in `ICONS` (griglia 24, tratto 1,75), poi il collegamento in `iconMap.ts` (menu, ruoli, azioni, gesti, cori, meteo, mezzi, messaggi, cose da fare).
+- Stemma: un club nuovo in `clubs.json` lo ha da solo. Per correggerne uno: `CHOSEN` in `Crest.tsx`. Mai segni vicini agli stemmi veri o simboli politici.
+- Coreografia di tipo nuovo: un caso in `Picture` (`ChoreoArt.tsx`).
+
+**Schermate cambiate:** menu iniziale, nuova partita (squadra: seed spostato a destra; personaggio), Home, Inbox, Profilo, Carriera > Ruoli, Gruppo, Membri e scheda, Organigramma, Curva, Tifoserie, Società, Scheda club, Classifiche, Risultati, Calendario, Coppa, Albo d'oro, Trasferte, Piano partita, Partita, barra laterale e in alto.
+
+**Dove guardare per primo**
+- Viste con dati aggiunti in sola lettura: `PersonRef.age`, `Snapshot.protagonist.age`, `MessagePerson.look` (solo nello snapshot, mai salvato), `TripHistoryView.opponentId`. I test che confrontano le viste intere vanno aggiornati.
+- Testi cambiati: `careerScreen` (nomi delle colonne, regola, legenda); nuovi `homeExt.nextStep`, `homeExt.openTree`, `newGame.faceHint`.
+- Home: la prossima partita scrive i nomi delle due squadre, non solo dell'avversaria. Partita: a schermo basso il pannello della curva è più stretto, provato con un membro del direttivo allo stadio e da casa.
+- `uiStore.careerTab`: apre la Carriera sull'albero, vale una volta.
+
+**Manca:** foto con testo ingrandito e prova con un controller vero; presidenti, allenatori e SLO hanno solo volti maschili, perché il gioco non ne conosce il genere; file principale 3,15 MB (limite 4 MiB).
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
