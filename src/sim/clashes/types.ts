@@ -13,7 +13,9 @@
 import type { GameDate } from '@/core/date';
 import type {
   ClashGroupChoice,
+  ClashFactor,
   ClashOutcome,
+  ClashPhase,
   ClashPlace,
   ClashResolution,
   ClashStance,
@@ -21,7 +23,7 @@ import type {
 
 type ID = string;
 
-export type { ClashGroupChoice, ClashOutcome, ClashPlace, ClashResolution, ClashStance };
+export type { ClashFactor, ClashPhase, ClashGroupChoice, ClashOutcome, ClashPlace, ClashResolution, ClashStance };
 
 /** Where it happens for our side: our city, theirs, elsewhere (terrain modifier). */
 export type ClashGround = 'home' | 'away' | 'neutral';
@@ -58,6 +60,16 @@ export interface ClashContext {
   items: Record<ID, number>;
   /** Who can come from other clubs, fixed here so that messages and fight agree. */
   allies?: ClashAlly[];
+  /** What the way there did to our people (sim/trips/character.ts): points of morale and cohesion. */
+  travel?: { morale: number; cohesion: number };
+}
+
+/** How a phase went (phases.ts). `value`: our side above zero. The police end the clash in the phase they arrive. */
+export interface ClashPhaseResult {
+  phase: ClashPhase;
+  side: 'own' | 'opponent' | 'even' | 'police';
+  value: number;
+  reason: ClashFactor | 'even' | 'chance' | 'tired' | 'police';
 }
 
 export interface LootEntry {
@@ -124,6 +136,8 @@ export interface ClashRecord {
   reputation: number;
   heat: number;
   rivalryDelta: number;
+  /** How the fight went, phase by phase. Not there in the clashes of older saves and where nobody fought. */
+  phases?: ClashPhaseResult[];
 }
 
 export interface ClashesState {

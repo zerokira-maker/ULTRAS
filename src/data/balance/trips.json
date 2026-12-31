@@ -1,10 +1,10 @@
 {
   "transports": {
-    "coach": { "pricing": "unit", "capacity": 50, "maxUnits": 8, "baseCost": 200, "costPerKm": 1.2, "minKm": 0, "maxKm": 1100, "overSea": false, "places": { "station": 0, "serviceArea": 0.175 }, "breakdown": 0.05, "delay": 0.08, "check": 0.3 },
-    "minivan": { "pricing": "unit", "capacity": 8, "maxUnits": 10, "baseCost": 60, "costPerKm": 0.45, "minKm": 0, "maxKm": 900, "overSea": false, "places": { "station": 0, "serviceArea": 0.15 }, "breakdown": 0.04, "delay": 0.06, "check": 0.2 },
-    "car": { "pricing": "unit", "capacity": 4, "maxUnits": 15, "baseCost": 0, "costPerKm": 0.25, "minKm": 0, "maxKm": 800, "overSea": false, "places": { "station": 0, "serviceArea": 0.1 }, "breakdown": 0.03, "delay": 0.05, "check": 0.1 },
-    "train": { "pricing": "person", "capacity": 400, "maxUnits": 1, "baseCost": 8, "costPerKm": 0.09, "minKm": 80, "maxKm": 2000, "overSea": false, "places": { "station": 0.225, "serviceArea": 0 }, "breakdown": 0.02, "delay": 0.15, "check": 0.35 },
-    "plane": { "pricing": "person", "capacity": 180, "maxUnits": 2, "baseCost": 60, "costPerKm": 0.12, "minKm": 450, "maxKm": 3000, "overSea": true, "places": { "station": 0.075, "serviceArea": 0 }, "breakdown": 0.01, "delay": 0.12, "check": 0.3 }
+    "coach": { "pricing": "unit", "capacity": 50, "maxUnits": 8, "baseCost": 200, "costPerKm": 1.2, "minKm": 0, "maxKm": 1100, "overSea": false, "places": { "station": 0, "serviceArea": 0.175 }, "breakdown": 0.05, "delay": 0.08, "check": 0.3, "tiring": 2, "bond": 6, "together": 1 },
+    "minivan": { "pricing": "unit", "capacity": 8, "maxUnits": 10, "baseCost": 60, "costPerKm": 0.45, "minKm": 0, "maxKm": 900, "overSea": false, "places": { "station": 0, "serviceArea": 0.15 }, "breakdown": 0.04, "delay": 0.06, "check": 0.2, "tiring": 2.4, "bond": 4, "together": 0.9 },
+    "car": { "pricing": "unit", "capacity": 4, "maxUnits": 15, "baseCost": 0, "costPerKm": 0.25, "minKm": 0, "maxKm": 800, "overSea": false, "places": { "station": 0, "serviceArea": 0.1 }, "breakdown": 0.03, "delay": 0.05, "check": 0.1, "tiring": 2.2, "bond": -8, "together": 0.7 },
+    "train": { "pricing": "person", "capacity": 400, "maxUnits": 1, "baseCost": 8, "costPerKm": 0.09, "minKm": 80, "maxKm": 2000, "overSea": false, "places": { "station": 0.225, "serviceArea": 0 }, "breakdown": 0.02, "delay": 0.15, "check": 0.35, "tiring": 1, "bond": 3, "together": 1 },
+    "plane": { "pricing": "person", "capacity": 180, "maxUnits": 2, "baseCost": 60, "costPerKm": 0.12, "minKm": 450, "maxKm": 3000, "overSea": true, "places": { "station": 0.075, "serviceArea": 0 }, "breakdown": 0.01, "delay": 0.12, "check": 0.3, "tiring": 0.5, "bond": 0, "together": 1 }
   },
   "guestSector": {
     "capacityByTier": [1800, 900, 450],
@@ -39,6 +39,8 @@
     "hostilityWeight": 1,
     "road": { "opponentWeight": 2, "twinnedWeight": 1 },
     "check": { "heatWeight": 0.8, "searchFactor": 1 },
+    "roadHostility": { "base": 0.8, "weight": 0.6 },
+    "mood": { "near": 150, "far": 450, "maxReach": 1.5, "worn": 4, "spent": 10, "maxTired": 15, "won": 0.6, "drawn": 0, "lost": -0.6, "bondHome": 0.02 },
     "breakdownMorale": -2,
     "delayMorale": -1,
     "maxClashes": 2,

@@ -33,6 +33,7 @@ import { canPay, getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members
 import { changeRivalry, getRivalry, twinnedClubs } from '@/sim/rivals/relations';
 import type { Group } from '@/sim/group/types';
 import { hostilityOf } from './prescriptions';
+import { travelMark } from './character';
 import type { TripPlan } from './types';
 
 const MSG = ['trips', 'msg'].join('.');
@@ -124,16 +125,21 @@ function meet(ctx: SimContext, t: TripCtx, place: ClashPlace, leg: string): bool
   if (t.travel.clashIds.length >= cfg.maxClashes) return false;
   const stadium = other === t.opponentId && (place === 'prematch' || place === 'march' || place === 'outflow');
   const turnout = data.balance.clashes.places[place].turnout;
+  // Whoever comes in scattered cars is not all there, and the road is in everybody's legs.
+  const kind = t.travel.transport;
+  const mark = kind ? travelMark(data, kind, t.travel.km) : null;
+  const together = kind ? data.balance.trips.transports[kind].together : 1;
   const res = openClash(ctx, {
     place,
     opponentClubId: other,
     groupId: t.group.id,
     ground: stadium ? 'away' : 'neutral',
     matchId: t.matchId,
-    ownNumbers: Math.max(1, Math.round(travellers(world, data, t) * turnout)),
+    ownNumbers: Math.max(1, Math.round(travellers(world, data, t) * turnout * together)),
     escort: t.travel.prescriptions.escort,
     pezzaPresent: t.group.historicBanner.state === 'held' && t.travel.participants >= cfg.pezzaMinParticipants,
     protagonistPresent: protagonistTravels(world, t.match, t.travel),
+    ...(mark ? { travel: { morale: mark.morale, cohesion: mark.cohesion } } : {}),
   });
   if (!res.ok) return false;
   t.travel.clashIds.push(res.clashId);
@@ -188,7 +194,10 @@ function roadLegs(ctx: SimContext, t: TripCtx, leg: 'out' | 'back'): void {
   const { world, data } = ctx;
   const cfg = data.balance.trips.journey;
   const tr = data.balance.trips.transports[t.travel.transport!];
-  const factor = (leg === 'out' ? 1 : cfg.returnFactor) * prescriptionFactor(data, t.travel, 'road');
+  const factor =
+    (leg === 'out' ? 1 : cfg.returnFactor) *
+    prescriptionFactor(data, t.travel, 'road') *
+    (cfg.roadHostility.base + cfg.roadHostility.weight * hostilityOf(world, data, t.opponentId));
   for (const place of ['station', 'serviceArea'] as const) {
     const p = tr.places[place] * factor;
     if (p > 0 && draw(world, t.matchId, leg, place) < p) meet(ctx, t, place, leg);

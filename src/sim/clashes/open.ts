@@ -32,7 +32,8 @@ import { takenTo } from '@/sim/support/brought';
 import { applyClash, clubName, finalizeClash, helpParams, settleLoot } from './consequences';
 import { alliesFor } from './allies';
 import { fanbaseNumbers, groupSize, reinforcementsFor, sidePowers } from './power';
-import { groupChoiceOutcome, winOdds, drawOutcome } from './resolve';
+import { groupChoiceOutcome, winOdds, drawFight } from './resolve';
+import { factorEdges } from './phases';
 import type {
   ClashContext,
   ClashGround,
@@ -71,6 +72,8 @@ export interface OpenClashInput {
   protagonistPresent?: boolean;
   /** Material with the group (item id -> units). Default: what it takes to matchId (sim/support/brought.ts). */
   items?: Record<string, number>;
+  /** What the way there did to our people (ClashContext.travel). */
+  travel?: ClashContext['travel'];
 }
 
 export type OpenClashResult =
@@ -134,6 +137,7 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
     protagonistPresent: input.protagonistPresent ?? protagonistCanBeThere(ctx, input.place),
     items: { ...(input.items ?? (matchId ? takenTo(world, data, group, matchId) : {})) },
   };
+  if (input.travel) context.travel = { ...input.travel };
   context.allies = alliesFor(world, data, context);
   return context;
 }
@@ -259,10 +263,10 @@ export function runClash(
   const p = myStance && myStance !== 'flee' ? getProtagonist(world) : null;
   const powers = sidePowers(world, data, context, choice, { caughtOff: fightCaughtOff, protagonist: p });
   const odds = winOdds(data, powers.own, powers.opponent);
-  const outcome = drawOutcome(world, data, context, choice, powers.own, powers.opponent, ctx.rng);
+  const { outcome, phases } = drawFight(world, data, context, choice, factorEdges(data, powers), ctx.rng);
   const { record, illegalLoot } = applyClash(
     ctx,
-    { id, context, groupChoice: choice, resolution: outcome, powers, odds, stance: myStance },
+    { id, context, groupChoice: choice, resolution: outcome, powers, odds, stance: myStance, phases },
     ctx.rng,
   );
   if (illegalLoot.length > 0) {

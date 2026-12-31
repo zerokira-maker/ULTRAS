@@ -1,0 +1,68 @@
+.story {
+  margin: 0.75rem 0;
+}
+
+.story ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story li {
+  --side: var(--text-dim);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  border-top: 3px solid var(--side);
+  background: var(--bg-raised);
+}
+
+.story li p {
+  margin: 0.5rem 0 0;
+}
+
+.story li.own {
+  --side: #6fcf8f;
+}
+
+.story li.opponent {
+  --side: #ff8a80;
+}
+
+.story li.police {
+  --side: #6f9fe0;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.side {
+  color: var(--side);
+  font-weight: 600;
+}
+
+.bar {
+  position: relative;
+  height: 0.375rem;
+  margin-top: 0.5rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--side);
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  color: var(--text-dim);
+}

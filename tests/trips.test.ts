@@ -1,3 +1,5 @@
+import { travelMark } from '@/sim/trips/character';
+import type { Transport } from '@/sim/trips/types';
 import { describe, expect, it } from 'vitest';
 import { addDays } from '@/core/date';
 import { GameEngine } from '@/core/engine';
@@ -561,5 +563,17 @@ describe('trip texts exist', () => {
       expect(has(it_, k), `it ${k}`).toBe(true);
       expect(has(en, k), `en ${k}`).toBe(true);
     }
+  });
+});
+
+describe('the character of a trip', () => {
+  it('the longer the way the more tired, less so by train; cars scatter the group', () => {
+    const data = realData();
+    const at = (kind: Transport, km: number) => travelMark(data, kind, km);
+    expect(at('coach', 100).tiredness).toBe('fresh');
+    expect(at('coach', 700).tiredness).toBe('spent');
+    expect(at('train', 700).morale).toBeGreaterThan(at('coach', 700).morale);
+    expect(at('car', 200).cohesion).toBeLessThan(at('coach', 200).cohesion);
+    expect(data.balance.trips.transports.car.together).toBeLessThan(data.balance.trips.transports.coach.together);
   });
 });

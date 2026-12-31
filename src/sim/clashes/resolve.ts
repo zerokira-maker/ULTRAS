@@ -3,19 +3,22 @@
  *
  *   policeChance(world, data, context, choice, tip?)   place + escort + group heat + ambush, x questore
  *   winOdds(data, own, opp)                        logistic(slope * ln(own/opp)), no noise (UI hints)
- *   drawOutcome(world, data, context, choice, own, opp, rng)   police first, then the noisy logistic
+ *   drawFight(world, data, context, choice, edges, rng)   police first, then the phases (phases.ts)
+ *   drawOutcome(..., own, opp, rng)                the same from the two powers alone
  *   groupChoiceOutcome(...)                        avoid / withdraw / negotiate: fight or not
  * Every draw uses the Rng passed in (ctx.rng): stronger sides win more often, never surely.
  */
 import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
-import { clamp, normal } from '@/sim/football/math';
+import { CLASH_PHASES } from '@/data/schemas/clashesBalance';
+import { clamp } from '@/sim/football/math';
 import { severityFactor } from '@/sim/law/heat';
 import { policeTip } from '@/sim/law/informer';
 import type { Member } from '@/sim/members/types';
 import { getRivalry } from '@/sim/rivals/relations';
-import type { ClashContext, ClashGroupChoice, ClashOutcome } from './types';
+import { playPhases, type FactorEdges } from './phases';
+import type { ClashContext, ClashGroupChoice, ClashOutcome, ClashPhaseResult } from './types';
 
 const logistic = (x: number): number => 1 / (1 + Math.exp(-x));
 
@@ -55,6 +58,37 @@ export function outcomeOfScore(data: GameData, q: number): Exclude<ClashOutcome,
   return 'flight';
 }
 
+export interface FightResult {
+  outcome: ClashOutcome;
+  phases: ClashPhaseResult[];
+}
+
+/** The fight itself: the police or the phases (phases.ts). When they come, they end it in the phase they come in. */
+export function drawFight(
+  world: World,
+  data: GameData,
+  context: ClashContext,
+  choice: ClashGroupChoice,
+  edges: FactorEdges,
+  rng: Rng,
+): FightResult {
+  const tip = policeTip(world, data, world.groups[context.groupId], choice === 'ambush');
+  const chance = policeChance(world, data, context, choice, tip);
+  const u = rng.float();
+  const { score, phases } = playPhases(data, edges, rng);
+  // Those who come already tired: not a matter of heart.
+  for (const p of phases)
+    if (p.reason === 'morale' && p.side === 'opponent' && (context.travel?.morale ?? 0) <= -data.balance.clashes.phases.tired) p.reason = 'tired';
+  if (u < chance) {
+    const [first, second] = data.balance.clashes.phases.policeAt;
+    const at = Math.min(phases.length - 1, u < chance * first ? 0 : u < chance * (first + second) ? 1 : 2);
+    const stopped = phases.slice(0, at);
+    return { outcome: 'police', phases: [...stopped, { phase: CLASH_PHASES[at]!, side: 'police', value: 0, reason: 'police' }] };
+  }
+  return { outcome: outcomeOfScore(data, logistic(score)), phases };
+}
+
+/** The outcome of a fight known only by its two powers. */
 export function drawOutcome(
   world: World,
   data: GameData,
@@ -64,12 +98,8 @@ export function drawOutcome(
   opp: number,
   rng: Rng,
 ): ClashOutcome {
-  const cfg = data.balance.clashes.resolution;
-  const tip = policeTip(world, data, world.groups[context.groupId], choice === 'ambush');
-  if (rng.float() < policeChance(world, data, context, choice, tip)) return 'police';
   const ratio = Math.max(1e-6, own) / Math.max(1e-6, opp);
-  const q = logistic(cfg.slope * Math.log(ratio) + normal(rng, 0, cfg.noiseSd));
-  return outcomeOfScore(data, q);
+  return drawFight(world, data, context, choice, { numbers: Math.log(ratio) }, rng).outcome;
 }
 
 export type ChoiceResult = { fight: true; caughtOff: boolean } | { fight: false; resolution: 'avoided' | 'withdrawn' | 'negotiated' };

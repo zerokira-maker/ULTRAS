@@ -45,6 +45,7 @@ import type {
   MembersTableView,
   OrgChartView,
 } from '@/sim/group/views';
+import { getClashStory, type ClashStoryView } from '@/sim/clashes/story';
 import { getDecision } from '@/sim/events/views';
 import type { DecisionView } from '@/sim/events/views';
 import { getMedia, getNewsFeed, type MediaView, type NewsView } from '@/sim/media/views';
@@ -160,6 +161,8 @@ export interface SimWorkerApi {
   getMotion(): Promise<MotionView | null>;
   /** Choices of a decision message (inbox kind 'decision'); null if not a decision. */
   getDecision(messageId: string): Promise<DecisionView | null>;
+  /** How a clash went, phase by phase; null where there is nothing to tell. */
+  getClashStory(clashId: string): Promise<ClashStoryView | null>;
   /** Default: the protagonist's (affiliated) group. */
   getGroup(groupId?: string): Promise<GroupView>;
   getMember(memberId: string): Promise<MemberView>;
@@ -369,6 +372,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getMotion() {
       return query((w, d) => getMotion(w, d));
+    },
+    async getClashStory(clashId) {
+      return query((w) => getClashStory(w, clashId));
     },
     async getDecision(messageId) {
       return query((w, d) => getDecision(w, d, messageId));

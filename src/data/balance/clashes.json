@@ -11,8 +11,27 @@
   },
   "resolution": {
     "slope": 2.0,
-    "noiseSd": 0.9,
     "bands": { "decisiveWin": 0.85, "win": 0.6, "draw": 0.4, "defeat": 0.15 }
+  },
+  "phases": {
+    "approach": {
+      "weights": { "numbers": 0.4, "physique": 0, "courage": 0.15, "cohesion": 0, "organization": 1, "morale": 0.15, "terrain": 0.6, "surprise": 0.7, "items": 0 },
+      "noise": 0.5
+    },
+    "contact": {
+      "weights": { "numbers": 0.4, "physique": 0.75, "courage": 0.5, "cohesion": 0.2, "organization": 0, "morale": 0.25, "terrain": 0.2, "surprise": 0.3, "items": 1 },
+      "noise": 0.5
+    },
+    "hold": {
+      "weights": { "numbers": 0.2, "physique": 0.25, "courage": 0.35, "cohesion": 0.8, "organization": 0, "morale": 0.6, "terrain": 0.2, "surprise": 0, "items": 0 },
+      "noise": 0.5
+    },
+    "carry": 0.1,
+    "broken": 2.4,
+    "even": 0.25,
+    "explains": 0.06,
+    "tired": 8,
+    "policeAt": [0.3, 0.45]
   },
   "police": { "escort": 0.25, "heatWeight": 0.15, "ambush": -0.45, "max": 0.85 },
   "places": {

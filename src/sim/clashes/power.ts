@@ -237,6 +237,8 @@ export interface SidePowers {
   opponent: number;
   ownProfile: SideProfile;
   opponentProfile: SideProfile;
+  ownMods: PowerModifiers;
+  opponentMods: PowerModifiers;
   /** Detailed members of our side (protagonist excluded). */
   participants: Member[];
 }
@@ -259,6 +261,8 @@ export function sidePowers(
   const participants = pickParticipants(world, data, group, context.ownNumbers);
   const people = opts.protagonist ? [opts.protagonist, ...participants] : participants;
   const own = ownProfile(data, group, numbers, people);
+  own.morale = clamp(own.morale + (context.travel?.morale ?? 0), 0, 100);
+  own.cohesion = clamp(own.cohesion + (context.travel?.cohesion ?? 0), 0, 100);
   const opp = opponentProfile(world, data, context.opponentClubId, context.opponentNumbers);
   const terrain = cfg.terrain[context.ground];
   const theirTerrain = context.ground === 'home' ? cfg.terrain.away : context.ground === 'away' ? cfg.terrain.home : cfg.terrain.neutral;
@@ -279,6 +283,8 @@ export function sidePowers(
     opponent: clashPower(data, opp, oppMods),
     ownProfile: own,
     opponentProfile: opp,
+    ownMods,
+    opponentMods: oppMods,
     participants,
   };
 }

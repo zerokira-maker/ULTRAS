@@ -8,7 +8,7 @@ import { z } from 'zod';
  *           * morale * terrain * surprise * items
  *   N_eff = n ^ power.exponent; Cohesion (0-100) enters on the 1-20 scale (/5).
  * OUTCOME (resolve.ts): police first (chance from place, escort, heat, questore), then
- *   q = logistic(slope * ln(P_own / P_opp) + normal(0, noiseSd))
+ *   the fight in three phases (phases.ts) gives a score worth slope * ln(P_own / P_opp) + noise: q = logistic(score)
  *   q >= bands.decisiveWin -> decisiveWin, >= win -> win, >= draw -> draw, >= defeat -> defeat, else flight.
  * CONSEQUENCES (consequences.ts): one row of `outcomes` per resolution, stance multipliers
  * for the protagonist, loot, own material and pezza losses.
@@ -33,6 +33,21 @@ export type ClashOutcome = (typeof CLASH_OUTCOMES)[number];
 /** Every way a clash can end (fight outcomes + no fight). */
 export const CLASH_RESOLUTIONS = [...CLASH_OUTCOMES, 'avoided', 'withdrawn', 'negotiated'] as const;
 export type ClashResolution = (typeof CLASH_RESOLUTIONS)[number];
+
+/** The three moments of a fight, in order (sim/clashes/phases.ts). */
+export const CLASH_PHASES = ['approach', 'contact', 'hold'] as const;
+export type ClashPhase = (typeof CLASH_PHASES)[number];
+
+/** What the power of a side is made of. */
+export const CLASH_FACTORS = ['numbers', 'physique', 'courage', 'cohesion', 'organization', 'morale', 'terrain', 'surprise', 'items'] as const;
+export type ClashFactor = (typeof CLASH_FACTORS)[number];
+
+const phaseSchema = z.object({
+  /** Share of each factor that counts in this phase: over the three phases they sum to 1. */
+  weights: z.object(Object.fromEntries(CLASH_FACTORS.map((f) => [f, prob])) as Record<ClashFactor, typeof prob>),
+  /** Standard deviation of what cannot be foreseen. */
+  noise: z.number().min(0),
+});
 
 const rangeSchema = z.object({ min: z.number().positive(), max: z.number().positive() });
 
@@ -105,9 +120,29 @@ export const clashesBalanceSchema = z.object({
   }),
   resolution: z.object({
     slope: z.number().positive(),
-    noiseSd: z.number().min(0),
     bands: z.object({ decisiveWin: prob, win: prob, draw: prob, defeat: prob }),
   }),
+  phases: z
+    .object({
+      approach: phaseSchema,
+      contact: phaseSchema,
+      hold: phaseSchema,
+      /** Share of the score so far that weighs on the next phase. */
+      carry: prob,
+      /** A side this far ahead before the last phase has already won. */
+      broken: z.number().positive(),
+      /** Under this value a phase belongs to nobody. */
+      even: z.number().min(0),
+      /** Least weight of a factor that can be named as the reason. */
+      explains: z.number().min(0),
+      /** Points of morale lost on the way from which the reason is the journey. */
+      tired: z.number().min(0),
+      /** When the police come: share of the cases in the approach and in the contact (the rest later). */
+      policeAt: z.tuple([prob, prob]),
+    })
+    .refine((p) => CLASH_FACTORS.every((f) => Math.abs(p.approach.weights[f] + p.contact.weights[f] + p.hold.weights[f] - 1) < 1e-6), {
+      message: 'the shares of every factor sum to 1 over the phases',
+    }),
   police: z.object({
     escort: z.number().min(0),
     /** Added at group heat 100. */

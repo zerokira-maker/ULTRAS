@@ -941,7 +941,8 @@
       "cost": "Costo",
       "group": "Dalla cassa",
       "perHead": "A testa",
-      "note": "Note"
+      "note": "Note",
+      "arrival": "Come si arriva"
     },
     "block": {
       "distanceShort": "Distanza troppo breve",
@@ -979,7 +980,8 @@
       },
       "departed": {
         "title": "Partenza",
-        "body": "Si parte per {opponent}: {participants} persone, {transport}. Dalla cassa del gruppo escono {cost} €."
+        "body": "Si parte per {opponent}: {participants} persone, {transport}. Dalla cassa del gruppo escono {cost} €.",
+        "bodyWay": "Si parte per {opponent}: {participants} persone, {transport}. Dalla cassa del gruppo escono {cost} €. {way}"
       },
       "breakdown": {
         "title": "Guasto",
@@ -1005,7 +1007,8 @@
       },
       "returned": {
         "title": "Rientro dalla trasferta",
-        "body": "Rientrati {opponent, dal}: {participants} presenze. Reputazione +{reputation}."
+        "body": "Rientrati {opponent, dal}: {participants} presenze. Reputazione +{reputation}.",
+        "bodyWay": "{way} Rientrati {opponent, dal}: {participants} presenze. Reputazione +{reputation}."
       },
       "missedBanned": {
         "body": "La trasferta contro {opponent, il} era vietata dalla questura: il settore ospiti è rimasto chiuso.",
@@ -1022,6 +1025,64 @@
       "cut": {
         "title": "Meno posti per la trasferta",
         "body": "Con la misura «{measure}», contro {opponent, il} possono partire {participants} persone e non più {before}. Il piano è stato ridotto."
+      }
+    },
+    "trait": {
+      "coach": "Tutti insieme.",
+      "minivan": "A gruppi stretti.",
+      "car": "Sparpagliati.",
+      "train": "Tutti insieme.",
+      "plane": "In pochi, presto."
+    },
+    "tiredness": {
+      "fresh": "Freschi.",
+      "worn": "Un po' stanchi.",
+      "spent": "Molto stanchi."
+    },
+    "way": {
+      "out": {
+        "coach": {
+          "near": "Il pullman fa appena in tempo a scaldarsi: due cori e siete arrivati.",
+          "mid": "Si canta fin dal casello, e i posti in fondo sono sempre degli stessi.",
+          "far": "Si parte che è ancora buio. Le prime ore le dorme quasi tutto il pullman."
+        },
+        "minivan": {
+          "near": "I minivan partono uno dietro l'altro e nessuno perde di vista gli altri.",
+          "mid": "Otto per minivan, ginocchia contro i sedili, e si parla di tutto.",
+          "far": "Ci si dà il cambio alla guida. Alla terza sosta nessuno ha più voglia di scherzare."
+        },
+        "car": {
+          "near": "Ognuno con la sua macchina: ci si ritrova al parcheggio, chi prima e chi dopo.",
+          "mid": "Le auto si perdono al primo casello. Da lì in poi si va avanti a telefonate.",
+          "far": "Tante ore in quattro per macchina: si arriva alla spicciolata, con la schiena a pezzi."
+        },
+        "train": {
+          "near": "Un regionale pieno di sciarpe, gli altri viaggiatori cambiano carrozza.",
+          "mid": "Una carrozza intera è vostra. Al binario, ad aspettarvi, c'è la polizia.",
+          "far": "Ore di treno, le borse nei corridoi, i cori che passano da una carrozza all'altra."
+        },
+        "plane": {
+          "near": "Si vola: poche ore in tutto, e in aeroporto le sciarpe restano nello zaino.",
+          "mid": "Si vola: poche ore in tutto, e in aeroporto le sciarpe restano nello zaino.",
+          "far": "Si vola in pochi, chi ha potuto pagare. Gli altri vi salutano dal gruppo in chat."
+        }
+      },
+      "back": {
+        "won": {
+          "near": "Si torna cantando, e la strada è troppo corta.",
+          "mid": "Il ritorno passa in un attimo: si rivede ogni azione, a voce sempre più alta.",
+          "far": "Una vittoria così lontano da casa si racconta per anni. Nessuno dorme fino all'alba."
+        },
+        "drawn": {
+          "near": "A casa presto, con un punto e poco da dire.",
+          "mid": "Si discute per metà del viaggio se sia un punto preso o due persi.",
+          "far": "Tanta strada per un pareggio. C'è chi dice che ne valeva la pena, e nessuno risponde."
+        },
+        "lost": {
+          "near": "Si rientra in silenzio. Almeno è vicino.",
+          "mid": "Luci spente e poche parole fino a casa.",
+          "far": "Il ritorno dopo una sconfitta è il doppio dell'andata. Domattina molti lavorano."
+        }
       }
     }
   },
@@ -24183,7 +24244,8 @@
         "fixedSchedule": "Arrivo e uscita a orari decisi da altri: meno incontri intorno allo stadio.",
         "plan": "Con cosa si parte e in quanti. Se non tocca a te, ci pensa chi organizza le trasferte.",
         "reputation": "Quanto è cresciuto il nome del gruppo. Contano quanti eravate e quanta strada avete fatto.",
-        "history": "Le trasferte già fatte: con cosa, in quanti, quanto sono costate."
+        "history": "Le trasferte già fatte: con cosa, in quanti, quanto sono costate.",
+        "arrival": "Con quale spirito si arriva. Pullman e treno tengono unito il gruppo, le auto lo dividono: ci si ritrova in meno, se capita un incontro. Più è lungo il viaggio, più si arriva stanchi, e nello scontro pesa."
       },
       "economy": {
         "thisMonth": "Entrate meno uscite, dal primo del mese a oggi.",
@@ -24242,6 +24304,139 @@
         "lawyers": "Gli avvocati di chi è sotto processo.",
         "costs": "Quello che costano fermi, arresti e multe dei membri.",
         "search": "Le spese dopo una perquisizione, quando trovano qualcosa."
+      },
+      "clash": {
+        "phases": "Uno scontro ha tre momenti. Nell'avvicinamento contano organizzazione, sorpresa e terreno; nel contatto fisico, coraggio e materiale; nella tenuta coesione e morale. Il numero pesa sempre. Se una parte si rompe prima, la tenuta non si gioca."
+      }
+    }
+  },
+  "clashStory": {
+    "title": "Com'è andata",
+    "early": "È finita prima: una delle due parti si è rotta e non c'è stato altro da vedere.",
+    "phase": {
+      "approach": "Avvicinamento",
+      "contact": "Contatto",
+      "hold": "Tenuta"
+    },
+    "side": {
+      "own": "Meglio noi",
+      "opponent": "Meglio loro",
+      "even": "Alla pari",
+      "police": "Polizia"
+    },
+    "reason": {
+      "approach": {
+        "numbers": {
+          "own": "Eravate di più, e si vedeva da lontano.",
+          "opponent": "Loro erano di più: vi siete trovati stretti prima ancora di cominciare."
+        },
+        "courage": {
+          "own": "Nessuno ha rallentato il passo. Loro sì.",
+          "opponent": "Le vostre prime file hanno esitato."
+        },
+        "organization": {
+          "own": "Siete arrivati compatti, ognuno al suo posto.",
+          "opponent": "Siete arrivati a gruppetti, senza un ordine. Loro erano già schierati."
+        },
+        "morale": {
+          "own": "C'era voglia di esserci, e si sentiva.",
+          "opponent": "Il gruppo ci è arrivato con la testa altrove."
+        },
+        "tired": {
+          "opponent": "Il viaggio era nelle gambe di tutti: siete arrivati già stanchi."
+        },
+        "terrain": {
+          "own": "Le strade le conoscevate voi.",
+          "opponent": "Le strade le conoscevano loro."
+        },
+        "surprise": {
+          "own": "Non vi aspettavano.",
+          "opponent": "Vi hanno presi alla sprovvista."
+        },
+        "chance": {
+          "own": "Vi siete trovati nel punto giusto, senza averlo scelto.",
+          "opponent": "Una strada sbagliata, e il punto migliore era già il loro."
+        },
+        "even": "Vi siete studiati a distanza. Nessuno ha preso il punto migliore.",
+        "police": "La polizia si è messa in mezzo prima del contatto."
+      },
+      "contact": {
+        "numbers": {
+          "own": "Le file dietro hanno spinto: il numero ha pesato.",
+          "opponent": "Dietro le loro prime file ce n'erano sempre altre."
+        },
+        "physique": {
+          "own": "Nel primo urto avete avuto più peso voi.",
+          "opponent": "Nel primo urto avevano più peso loro."
+        },
+        "courage": {
+          "own": "Le vostre prime file non si sono mosse di un passo.",
+          "opponent": "Le loro prime file non si sono mosse di un passo."
+        },
+        "cohesion": {
+          "own": "Nessuno è rimasto isolato: ci si copriva a vicenda.",
+          "opponent": "Ognuno per conto suo: qualcuno è rimasto isolato."
+        },
+        "morale": {
+          "own": "Ci credevate più voi di loro.",
+          "opponent": "Ci credevano più loro di voi."
+        },
+        "tired": {
+          "opponent": "Dopo tutte quelle ore di viaggio, le gambe non hanno risposto."
+        },
+        "terrain": {
+          "own": "Il posto era vostro e l'avete usato.",
+          "opponent": "Il posto era loro e l'hanno usato."
+        },
+        "surprise": {
+          "own": "Non hanno fatto in tempo a disporsi.",
+          "opponent": "Non avete fatto in tempo a disporvi."
+        },
+        "items": {
+          "own": "Il materiale che avevate con voi ha fatto la differenza.",
+          "opponent": "Loro avevano materiale, voi quasi niente."
+        },
+        "chance": {
+          "own": "Un varco si è aperto da solo, e ci siete entrati.",
+          "opponent": "Un momento di confusione, e il varco l'hanno trovato loro."
+        },
+        "even": "Nessuna delle due parti ha ceduto terreno.",
+        "police": "La polizia è arrivata nel momento peggiore e ha separato tutti."
+      },
+      "hold": {
+        "numbers": {
+          "own": "Alla lunga il numero ha contato: avevate chi dava il cambio.",
+          "opponent": "Alla lunga il numero ha contato: loro avevano chi dava il cambio."
+        },
+        "physique": {
+          "own": "Alla fine erano più stanchi loro.",
+          "opponent": "Alla fine eravate più stanchi voi."
+        },
+        "courage": {
+          "own": "Quando si è fatta dura siete rimasti.",
+          "opponent": "Quando si è fatta dura qualcuno dei vostri si è girato."
+        },
+        "cohesion": {
+          "own": "Il gruppo è rimasto unito fino in fondo.",
+          "opponent": "Il gruppo si è sfilacciato: le tensioni di questi mesi si sono viste lì."
+        },
+        "morale": {
+          "own": "Il morale ha tenuto anche quando le gambe non bastavano.",
+          "opponent": "Il morale era già basso, e non ha retto."
+        },
+        "tired": {
+          "opponent": "Il viaggio si è fatto sentire proprio alla fine."
+        },
+        "terrain": {
+          "own": "Voi sapevate dove andare, loro no.",
+          "opponent": "Loro sapevano dove andare, voi no."
+        },
+        "chance": {
+          "own": "Poteva finire in altro modo. È girata a vostro favore.",
+          "opponent": "Poteva finire in altro modo. È girata contro di voi."
+        },
+        "even": "Nessuno ha mollato fino alla fine.",
+        "police": "La polizia ha chiuso la strada quando era quasi finita."
       }
     }
   }

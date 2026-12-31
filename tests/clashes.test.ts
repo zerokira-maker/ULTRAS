@@ -3,10 +3,13 @@ import { addDays } from '@/core/date';
 import { Rng } from '@/core/rng';
 import { executeCommand } from '@/core/commands';
 import type { GameData } from '@/data/loader';
-import { CLASH_PLACES, type ClashPlace } from '@/data/schemas/clashesBalance';
+import enJson from '@/i18n/en.json';
+import itJson from '@/i18n/it.json';
+import { CLASH_FACTORS, CLASH_PHASES, CLASH_PLACES, type ClashPlace } from '@/data/schemas/clashesBalance';
 import { buildClashContext, openClash } from '@/sim/clashes/open';
 import { clashPower, effectiveNumbers, sidePowers } from '@/sim/clashes/power';
 import { drawOutcome, policeChance } from '@/sim/clashes/resolve';
+import { playPhases } from '@/sim/clashes/phases';
 import { clashesSystem } from '@/sim/clashes/system';
 import type { ClashContext } from '@/sim/clashes/types';
 import { getDecision } from '@/sim/events/views';
@@ -230,5 +233,36 @@ describe('clash flow', () => {
     expect(left).toHaveLength(0);
     const msg = ctx.world.inbox.find((m) => m.kind === 'decision')!;
     expect(msg.resolution).toMatchObject({ choiceId: 'rear', auto: true });
+  });
+});
+
+describe('a clash in three phases', () => {
+  it('each factor weighs in its own moment, and the story names it', () => {
+    const data = calm((d) => {
+      for (const p of ['approach', 'contact', 'hold'] as const) d.balance.clashes.phases[p].noise = 0;
+      d.balance.clashes.phases.carry = 0;
+    });
+    const ahead = playPhases(data, { organization: 0.4 }, Rng.fromSeed(1)).phases;
+    expect(ahead.map((p) => [p.phase, p.side, p.reason])).toEqual([
+      ['approach', 'own', 'organization'],
+      ['contact', 'even', 'even'],
+      ['hold', 'even', 'even'],
+    ]);
+    const frayed = playPhases(data, { cohesion: -0.4 }, Rng.fromSeed(1)).phases;
+    expect(frayed.at(-1)).toMatchObject({ phase: 'hold', side: 'opponent', reason: 'cohesion' });
+    // Broken before the end: the last phase is not played.
+    expect(playPhases(data, { numbers: 5 }, Rng.fromSeed(1)).phases).toHaveLength(1);
+  });
+
+  it('every reason that can come up has its line in both languages', () => {
+    const missing: string[] = [];
+    for (const [lng, tree] of Object.entries({ it: itJson, en: enJson })) {
+      const lines = tree.clashStory.reason as Record<string, Record<string, unknown>>;
+      for (const phase of CLASH_PHASES)
+        for (const f of [...CLASH_FACTORS.filter((k) => real.balance.clashes.phases[phase].weights[k] > 0), 'chance'])
+          for (const side of ['own', 'opponent'])
+            if (!(lines[phase]?.[f] as Record<string, string> | undefined)?.[side]) missing.push(`${lng}.${phase}.${f}.${side}`);
+    }
+    expect(missing).toEqual([]);
   });
 });

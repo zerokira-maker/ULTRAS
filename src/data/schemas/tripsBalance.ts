@@ -31,6 +31,12 @@ const transportSchema = z.object({
   breakdown: prob,
   delay: prob,
   check: prob,
+  /** Points of morale lost every 100 km. */
+  tiring: z.number().min(0),
+  /** Points of cohesion on arrival in a clash; a small part of it stays once home (journey.mood.bondHome). */
+  bond: z.number(),
+  /** Share of the travellers who get there at the same time. */
+  together: prob,
 });
 
 const prescriptionRule = z.object({
@@ -99,6 +105,21 @@ export const tripsBalanceSchema = z.object({
     /** Clashes opened by one trip at most; the pezza travels from this many participants. */
     maxClashes: z.number().int().min(0),
     pezzaMinParticipants: z.number().int().min(0),
+    /** On the road: chance x (base + weight * hostility of the hosts). */
+    roadHostility: z.object({ base: z.number().min(0), weight: z.number().min(0) }),
+    /** Character of the trip (sim/trips/character.ts): distances in km, tiredness and result in points of morale. */
+    mood: z.object({
+      near: z.number().min(0),
+      far: z.number().positive(),
+      maxReach: z.number().min(1),
+      worn: z.number().min(0),
+      spent: z.number().min(0),
+      maxTired: z.number().min(0),
+      won: z.number(),
+      drawn: z.number(),
+      lost: z.number(),
+      bondHome: z.number().min(0),
+    }),
     breakdownMorale: z.number(),
     delayMorale: z.number(),
     /** Friends met on the way or waiting at the stadium. arrival: chance that the hosts wait for us, by type. */

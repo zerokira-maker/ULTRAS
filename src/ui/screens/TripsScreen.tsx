@@ -61,7 +61,7 @@ function OptionsTable({
             <SortHeader label={t('trips.column.group')} {...head('group')} topic="word.trips.group" />
             <SortHeader label={t('trips.column.perHead')} {...head('perHead')} topic="word.trips.perHead" />
             <th scope="col" className={gstyles.left}>
-              {t('trips.column.note')}
+              <FactWord topic="word.trips.arrival" label={t('trips.column.arrival')} stop={false} />
             </th>
           </tr>
         </thead>
@@ -84,7 +84,7 @@ function OptionsTable({
               <td>{formatCurrency(o.cost, language)}</td>
               <td>{formatCurrency(o.groupPays, language)}</td>
               <td>{formatCurrency(o.perHead, language)}</td>
-              <td className={gstyles.left}>{o.block ? t(`trips.block.${o.block}`) : ''}</td>
+              <td className={gstyles.left}>{o.block ? t(`trips.block.${o.block}`) : `${t(`trips.trait.${o.transport}`)} ${t(`trips.tiredness.${o.tiredness}`)}`}</td>
             </tr>
           ))}
         </tbody>

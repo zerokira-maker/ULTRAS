@@ -39,7 +39,7 @@ import { changeRelation } from '@/sim/members/relations';
 import type { Member } from '@/sim/members/types';
 import { changeRivalry } from '@/sim/rivals/relations';
 import type { SidePowers } from './power';
-import type { ClashContext, ClashGroupChoice, ClashRecord, ClashStance, LootEntry, ProtagonistClashResult } from './types';
+import type { ClashContext, ClashGroupChoice, ClashPhaseResult, ClashRecord, ClashStance, LootEntry, ProtagonistClashResult } from './types';
 
 const INBOX = ['inbox', 'clash'].join('.');
 const NEWS = ['news', 'clash'].join('.');
@@ -70,6 +70,7 @@ export interface ApplyClashInput {
   odds: number;
   /** Protagonist's stance when he took part (null: not there, or no fight). */
   stance: ClashStance | null;
+  phases?: ClashPhaseResult[];
 }
 
 export interface ApplyClashResult {
@@ -271,6 +272,8 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
     bodyKey: resolveText(text, `${INBOX}.result.${resolution}.body`),
     params: resultParams,
     important: fight,
+    // The screen reads from the record how it went (sim/clashes/story.ts).
+    ...(fight ? { refId: input.id } : {}),
   });
   if (fight) pushNews(ctx, { key: `${NEWS}.${resolution}`, params: resultParams });
 
@@ -298,6 +301,7 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
     reputation: fx.reputation,
     heat: round1(heat),
     rivalryDelta,
+    ...(input.phases ? { phases: input.phases } : {}),
   };
   return { record, illegalLoot };
 }

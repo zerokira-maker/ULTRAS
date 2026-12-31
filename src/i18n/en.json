@@ -941,7 +941,8 @@
       "cost": "Cost",
       "group": "From treasury",
       "perHead": "Each",
-      "note": "Notes"
+      "note": "Notes",
+      "arrival": "How you arrive"
     },
     "block": {
       "distanceShort": "Distance too short",
@@ -979,7 +980,8 @@
       },
       "departed": {
         "title": "Departure",
-        "body": "We leave for {opponent}: {participants} people, {transport}. The group cash pays €{cost}."
+        "body": "We leave for {opponent}: {participants} people, {transport}. The group cash pays €{cost}.",
+        "bodyWay": "Off to {opponent}: {participants} people, {transport}. {cost} € leave the group's cash. {way}"
       },
       "breakdown": {
         "title": "Breakdown",
@@ -1005,7 +1007,8 @@
       },
       "returned": {
         "title": "Back from the trip",
-        "body": "Back from {opponent}: {participants} presences. Reputation +{reputation}."
+        "body": "Back from {opponent}: {participants} presences. Reputation +{reputation}.",
+        "bodyWay": "{way} Back from {opponent}: {participants} there. Reputation +{reputation}."
       },
       "missedBanned": {
         "body": "The trip to {opponent} was banned by the questura: the away sector stayed closed.",
@@ -1022,6 +1025,64 @@
       "cut": {
         "title": "Fewer seats for the trip",
         "body": "Under the measure \"{measure}\", {participants} people can travel to {opponent} instead of {before}. The plan has been reduced."
+      }
+    },
+    "trait": {
+      "coach": "All together.",
+      "minivan": "In tight little groups.",
+      "car": "Scattered.",
+      "train": "All together.",
+      "plane": "A few of you, early."
+    },
+    "tiredness": {
+      "fresh": "Fresh.",
+      "worn": "A little tired.",
+      "spent": "Very tired."
+    },
+    "way": {
+      "out": {
+        "coach": {
+          "near": "The coach has barely warmed up: two chants and you are there.",
+          "mid": "The singing starts at the toll gate, and the back seats always belong to the same people.",
+          "far": "You leave while it is still dark. Most of the coach sleeps through the first hours."
+        },
+        "minivan": {
+          "near": "The minivans leave one behind the other and nobody loses sight of the rest.",
+          "mid": "Eight to a van, knees against the seats, and you talk about everything.",
+          "far": "You take turns at the wheel. By the third stop nobody feels like joking."
+        },
+        "car": {
+          "near": "Everyone in their own car: you meet at the car park, some early and some late.",
+          "mid": "The cars lose each other at the first toll gate. From there on it is all phone calls.",
+          "far": "Long hours, four to a car: you get there in dribs and drabs, with aching backs."
+        },
+        "train": {
+          "near": "A local train full of scarves, the other passengers change carriage.",
+          "mid": "A whole carriage is yours. On the platform, waiting for you, are the police.",
+          "far": "Hours by train, bags in the corridors, chants passing from one carriage to the next."
+        },
+        "plane": {
+          "near": "You fly: a few hours in all, and at the airport the scarves stay in the bags.",
+          "mid": "You fly: a few hours in all, and at the airport the scarves stay in the bags.",
+          "far": "Only a few fly, those who could pay. The others wave you off from the group chat."
+        }
+      },
+      "back": {
+        "won": {
+          "near": "You sing all the way home, and the road is too short.",
+          "mid": "The way back flies by: every move is played again, louder each time.",
+          "far": "A win this far from home is a story for years. Nobody sleeps until dawn."
+        },
+        "drawn": {
+          "near": "Home early, with a point and little to say.",
+          "mid": "Half the journey goes on arguing whether it is a point won or two lost.",
+          "far": "A long way for a draw. Someone says it was worth it, and nobody answers."
+        },
+        "lost": {
+          "near": "You go home in silence. At least it is close.",
+          "mid": "Lights off and few words all the way home.",
+          "far": "The way back after a defeat is twice as long. Tomorrow morning many have work."
+        }
       }
     }
   },
@@ -24183,7 +24244,8 @@
         "fixedSchedule": "Arrival and exit at times decided by others: fewer meetings around the stadium.",
         "plan": "How you travel and how many. If it is not up to you, whoever organises the trips sees to it.",
         "reputation": "How much the name of the group has grown. What counts is how many you were and how far you went.",
-        "history": "The trips already made: how, how many, what they cost."
+        "history": "The trips already made: how, how many, what they cost.",
+        "arrival": "The state you get there in. Coaches and trains keep the group together, cars split it: fewer of you are there if you run into somebody. The longer the journey, the more tired you arrive, and it tells in a clash."
       },
       "economy": {
         "thisMonth": "Income minus expenses, from the first of the month to today.",
@@ -24242,6 +24304,139 @@
         "lawyers": "The lawyers of those on trial.",
         "costs": "What stops, arrests and fines of the members cost.",
         "search": "The expenses after a search, when something is found."
+      },
+      "clash": {
+        "phases": "A clash has three moments. In the approach it is organization, surprise and ground that count; in the contact physique, courage and material; in holding on, cohesion and morale. Numbers always weigh. If one side breaks before, the last moment is never played."
+      }
+    }
+  },
+  "clashStory": {
+    "title": "How it went",
+    "early": "It was over early: one of the two sides broke and there was nothing left to see.",
+    "phase": {
+      "approach": "Approach",
+      "contact": "Contact",
+      "hold": "Holding on"
+    },
+    "side": {
+      "own": "Our way",
+      "opponent": "Their way",
+      "even": "Even",
+      "police": "Police"
+    },
+    "reason": {
+      "approach": {
+        "numbers": {
+          "own": "There were more of you, and it showed from a distance.",
+          "opponent": "They had the numbers: you were hemmed in before it even began."
+        },
+        "courage": {
+          "own": "Nobody on your side slowed down. They did.",
+          "opponent": "Your front rows hesitated."
+        },
+        "organization": {
+          "own": "You arrived in good order, everyone in place.",
+          "opponent": "You came up in dribs and drabs. They were already lined up."
+        },
+        "morale": {
+          "own": "People wanted to be there, and you could feel it.",
+          "opponent": "The group got there with its mind elsewhere."
+        },
+        "tired": {
+          "opponent": "The journey was in everyone's legs: you got there already tired."
+        },
+        "terrain": {
+          "own": "You were the ones who knew the streets.",
+          "opponent": "They were the ones who knew the streets."
+        },
+        "surprise": {
+          "own": "They were not expecting you.",
+          "opponent": "They caught you off guard."
+        },
+        "chance": {
+          "own": "You found yourselves in the right spot without having picked it.",
+          "opponent": "One wrong turn, and the best spot was already theirs."
+        },
+        "even": "You sized each other up from a distance. Nobody took the better spot.",
+        "police": "The police got in between before any contact."
+      },
+      "contact": {
+        "numbers": {
+          "own": "The rows behind pushed on: the numbers told.",
+          "opponent": "Behind their front rows there were always more."
+        },
+        "physique": {
+          "own": "You carried more weight in the first push.",
+          "opponent": "They carried more weight in the first push."
+        },
+        "courage": {
+          "own": "Your front rows did not give an inch.",
+          "opponent": "Their front rows did not give an inch."
+        },
+        "cohesion": {
+          "own": "Nobody was left alone: you covered for each other.",
+          "opponent": "Everyone for themselves: some were left on their own."
+        },
+        "morale": {
+          "own": "You believed in it more than they did.",
+          "opponent": "They believed in it more than you did."
+        },
+        "tired": {
+          "opponent": "After all those hours on the road, the legs did not answer."
+        },
+        "terrain": {
+          "own": "It was your ground and you used it.",
+          "opponent": "It was their ground and they used it."
+        },
+        "surprise": {
+          "own": "They had no time to line up.",
+          "opponent": "You had no time to line up."
+        },
+        "items": {
+          "own": "The material you had with you made the difference.",
+          "opponent": "They had material with them, you had next to none."
+        },
+        "chance": {
+          "own": "A gap opened by itself, and you went through it.",
+          "opponent": "A moment of confusion, and they were the ones to find the gap."
+        },
+        "even": "Neither side gave ground.",
+        "police": "The police came at the worst moment and split everyone up."
+      },
+      "hold": {
+        "numbers": {
+          "own": "In the long run the numbers counted: you had people to step in.",
+          "opponent": "In the long run the numbers counted: they had people to step in."
+        },
+        "physique": {
+          "own": "In the end they were the more tired.",
+          "opponent": "In the end you were the more tired."
+        },
+        "courage": {
+          "own": "When it got hard you stayed.",
+          "opponent": "When it got hard some of yours turned away."
+        },
+        "cohesion": {
+          "own": "The group stayed together to the end.",
+          "opponent": "The group frayed: the strains of these months showed there."
+        },
+        "morale": {
+          "own": "Spirits held even when the legs were gone.",
+          "opponent": "Spirits were already low, and they did not hold."
+        },
+        "tired": {
+          "opponent": "The journey made itself felt right at the end."
+        },
+        "terrain": {
+          "own": "You knew where to go, they did not.",
+          "opponent": "They knew where to go, you did not."
+        },
+        "chance": {
+          "own": "It could have ended differently. It turned your way.",
+          "opponent": "It could have ended differently. It turned against you."
+        },
+        "even": "Nobody let go until the end.",
+        "police": "The police closed the road when it was almost over."
       }
     }
   }

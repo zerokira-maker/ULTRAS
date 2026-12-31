@@ -15,6 +15,7 @@ import type { RivalryType } from '@/sim/rivals/types';
 import { daysBetween, plannerGroup } from '@/sim/support/planBase';
 import { canEdit, partRight, type PartRight } from '@/sim/career/powers';
 import { ownerView, type OwnerRef } from '@/sim/support/views';
+import { travelMark, type Tiredness } from './character';
 import { computePrescriptions } from './prescriptions';
 import {
   crossesSea,
@@ -41,6 +42,8 @@ export interface TripOptionView {
   groupPays: number;
   perHead: number;
   vehicles: number;
+  /** How one gets there with it. */
+  tiredness: Tiredness;
 }
 
 export interface TripMatchView {
@@ -127,6 +130,7 @@ export function getTripsView(world: World, data: GameData): TripsView {
         groupPays: q.groupPays,
         perHead: q.perHead,
         vehicles: q.vehicles,
+        tiredness: travelMark(data, kind, km).tiredness,
       };
     });
     const daysLeft = daysBetween(world.date, match.date);

@@ -25,6 +25,7 @@ import { payTrips } from '@/sim/curva/spending';
 import { hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { guestsOut } from '@/sim/politics/measures';
 import { plannerGroup } from '@/sim/support/planBase';
+import { settleWay, wayBack, wayOut } from './character';
 import { homeward, outbound, travellers, type TripCtx } from './journey';
 import { awayFixture, decidePrescriptions, ensureTripPlan, quote, upcomingAway } from './plan';
 import type { TripRecord } from './types';
@@ -88,12 +89,13 @@ function depart(ctx: SimContext, matchId: string): void {
   pushMessage(ctx, {
     kind: 'info',
     titleKey: `${MSG}.departed.title`,
-    bodyKey: `${MSG}.departed.body`,
+    bodyKey: `${MSG}.departed.bodyWay`,
     params: {
       opponent: clubDef(data, t.opponentId).name,
       participants: travellers(world, data, t),
       transport: `$t(trip.transport.${t.travel.transport})`,
       cost: paid,
+      way: wayOut(data, t.travel.transport, t.travel.km),
     },
   });
   outbound(ctx, t);
@@ -132,13 +134,19 @@ function finish(ctx: SimContext, matchId: string): void {
   if (!t || t.travel.status !== 'departed' || t.match.result === null) return;
   homeward(ctx, t);
   const reputation = settleAway(ctx, t);
+  settleWay(world, data, t.group, t.travel, t.match);
   t.travel.status = 'done';
   record(ctx, t, 'done', reputation);
   pushMessage(ctx, {
     kind: 'info',
     titleKey: `${MSG}.returned.title`,
-    bodyKey: `${MSG}.returned.body`,
-    params: { opponent: clubDef(data, t.opponentId).name, participants: travellers(world, data, t), reputation },
+    bodyKey: `${MSG}.returned.bodyWay`,
+    params: {
+      opponent: clubDef(data, t.opponentId).name,
+      participants: travellers(world, data, t),
+      reputation,
+      way: wayBack(world, data, t.match, t.travel.km),
+    },
   });
 }
 
