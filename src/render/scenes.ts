@@ -6,7 +6,7 @@
 import type { PlayPhrase, ShotOrigin, ShotPhrase } from '@/data/schemas/presentation';
 import type { ChronicleLine } from '@/sim/football/chronicle';
 import type { Side } from '@/sim/football/liveTypes';
-import { SENT_OFF, type Stage } from './director';
+import { SENT_OFF, type ShotPlan, type Stage } from './director';
 import { kick, stop, type Body } from './motion';
 import { BOX, clamp, GOAL, MIDDLE, other, PITCH } from './pitch';
 
@@ -477,8 +477,12 @@ function finish(s: Stage, line: ChronicleLine, side: Side, p: ShotPhrase, penalt
   const near = p.end === 'near';
   const flight = near ? ticks.flightNear : slow ? ticks.flightSlow : ticks.flight;
   const [goalY, z] = aim(s, p, line, from, penalty);
+  const goal = line.shot?.outcome === 'goal' || line.tab?.type === 'goal';
+  const plan: ShotPlan = { side, end: p.end, penalty, goal, slow, at: s.written, shooter: null, blocker: null };
+  s.shot = plan;
   s.add(flight, () => {
     const { ball } = s;
+    plan.shooter = s.owner ?? s.nearest(side, ball.x, ball.y);
     s.calm();
     let blocker: Body;
     let [tx, ty, tz] = [s.x(side, L), s.y(side, goalY), z];
@@ -489,10 +493,12 @@ function finish(s: Stage, line: ChronicleLine, side: Side, p: ShotPhrase, penalt
       const k = clamp(Math.hypot(blocker.x - ball.x, blocker.y - ball.y) / Math.hypot(tx - ball.x, ty - ball.y), 0.16, 0.45);
       [tx, ty, tz] = [ball.x + (tx - ball.x) * k, ball.y + (ty - ball.y) * k, 0.6];
       s.send(blocker, tx, ty, motion.sprint * 1.3);
+      plan.blocker = blocker;
     } else if (p.end === 'line') {
       blocker = s.nearest(def, s.x(side, L), MIDDLE);
       [tx, ty, tz] = [s.x(side, L - 0.7), s.y(side, MIDDLE + (goalY - MIDDLE) * 0.5), 0.5];
       s.send(blocker, tx, ty);
+      plan.blocker = blocker;
     }
     const saved = p.end === 'hold' || p.end === 'parry' || p.end === 'fingertips' || p.end === 'punch';
     if (saved) tx = s.x(side, L - 1.2);
@@ -642,6 +648,7 @@ function celebrate(s: Stage, line: ChronicleLine, side: Side, p: ShotPhrase, y: 
       s.mode = 'kickOff';
       s.taking = other(side);
       const scorer = own ? s.nearest(side, ball.x, ball.y) : shooterOf(s, line, side);
+      s.focus = scorer;
       if (!own) s.mark(scorer, line.footballerId !== null);
       const low = y < MIDDLE;
       const [cx, cy] =

@@ -1,11 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { getCurrentFocusKey, setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import { PRESENTATION } from '@/data/presentation';
 import type { Side } from '@/sim/football/liveTypes';
 import type { ClubRef } from '@/sim/football/views';
 import { attackingRight, looksLike, ringOf, shirts } from '@/render/pitch';
+import { ShotPainter, type Look } from '@/render/shotCanvas';
 import { keeperShirts, PitchPainter, type Colours } from '@/render/pitchCanvas';
 import { governorOf } from '@/render/quality';
+import type { StagePerson } from '@/sim/football/stageView';
+import { headOf } from '../../art/head';
+import { FocusButton } from '../../components/FocusButton';
 import { usePrefs } from '../../prefs';
 import { clockOf, signOf } from './logic';
 import type { MatchPlayback } from './useMatchPlayback';
@@ -17,6 +22,38 @@ interface Sign {
   name: string;
   side: Side;
   until: number;
+}
+
+/** Skin and hair as in his face; somebody the game does not know has one of his own all the same. */
+function lookOf(body: { side: Side; number: number; id: string | null }, person: StagePerson | undefined): Look {
+  const { skin, hair, cut, bald } = headOf({
+    id: body.id ?? `${body.side}:${body.number}`,
+    age: person?.age ?? 25,
+    gender: 'm',
+    nationality: person?.nationality,
+  });
+  return { skin, hair, long: cut === 'long', bald: bald > 0.75 };
+}
+
+const SKIP = 'skip-shot';
+/** Straight to the end of the shot. The focus is on it while it is there, then it goes back to where it was. */
+function SkipButton({ paused, onPress }: { paused: boolean; onPress: () => void }) {
+  const { t } = useTranslation();
+  useEffect(() => {
+    const before = getCurrentFocusKey();
+    return () => {
+      const now = getCurrentFocusKey();
+      if (before && before !== SKIP && (!now || now === SKIP)) window.setTimeout(() => void setFocus(before));
+    };
+  }, []);
+  useEffect(() => {
+    if (!paused) void setFocus(SKIP);
+  }, [paused]);
+  return (
+    <FocusButton focusKey={SKIP} className={mstyles.skip} onPress={onPress} data-testid="skip-shot">
+      {t('liveMatch.skipShot')}
+    </FocusButton>
+  );
 }
 
 /** The match on the 2D pitch, with the two stands beside it. */
@@ -57,13 +94,15 @@ export function PitchView({ playback, home, away, followedSide }: {
     const el = canvas.current;
     if (!el || !show) return;
     const painter = new PitchPainter(el, colours);
+    const shots = new ShotPainter(el, colours, lookOf);
+    let seen = false;
     let blend = 1;
     /** Still pictures: the word belongs to the picture about to be drawn. */
     let fresh = false;
     const say = (next: Sign | null) => {
       if (next !== shown.current) setSign((shown.current = next));
     };
-    const draw = () => painter.draw(show, blend, show.right, governor.level);
+    const draw = () => (show.frozen ? shots.draw(show, governor.level) : painter.draw(show, blend, show.right, governor.level));
     painter.resize();
     draw();
     const observer = new ResizeObserver(() => {
@@ -75,6 +114,9 @@ export function PitchView({ playback, home, away, followedSide }: {
         if (idle) return governor.calibrate(gap);
         if (!still) governor.frame(gap);
         blend = at;
+        // A new picture: what was written on the one before does not belong to it.
+        if (show.frozen && !seen) say(null);
+        seen = show.frozen;
         draw();
         if (still ? !fresh : shown.current && show.stage.now > shown.current.until) say(null);
         fresh = false;
@@ -104,13 +146,14 @@ export function PitchView({ playback, home, away, followedSide }: {
           // The chronicle says it to who does not see the pitch.
           <p
             key={sign.id}
-            className={`${mstyles.sign} ${sign.name === 'goal' ? mstyles.signGoal : ''} ${still ? '' : mstyles.signIn}`}
+            className={`${mstyles.sign} ${sign.name === 'goal' ? mstyles.signGoal : ''} ${still ? '' : mstyles.signIn} ${playback.shooting ? mstyles.signAside : ''}`}
             aria-hidden="true"
             data-testid="sign"
           >
             {t(`liveMatch.sign.${sign.name}`)} · {(sign.side === 'home' ? home : away).shortName}
           </p>
         )}
+        {playback.shooting && <SkipButton paused={state.paused} onPress={playback.skipShot} />}
       </div>
       <div className={mstyles.pitchLegend} aria-hidden="true">
         <span>

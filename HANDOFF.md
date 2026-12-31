@@ -998,6 +998,27 @@ Da guardare ancora: controller sul pannello della curva.
 
 **Manca:** foto con testo ingrandito e prova con un controller vero; presidenti, allenatori e SLO hanno solo volti maschili, perché il gioco non ne conosce il genere; file principale 3,15 MB (limite 4 MiB).
 
+### 0.21 Telecamera della partita e vista tiro (David, 2026-12-31; non pubblicata)
+
+**Cosa c'è**
+- **Telecamera 2D** (`src/render/camera.ts`): possesso largo e fermo finché la palla resta al centro del quadro; attacco, passaggio e tiro inquadrano insieme palla, portatore e porta; dopo gol, parata o palo resta un attimo su chi l'ha fatto. Tagli netti solo a inizio tempo e all'uscita dalla vista tiro (`snap`).
+- **Vista tiro:** i tiri e i rigori della squadra seguita che hanno il rallentatore (`slowFromWeight`), visti da dietro chi calcia, circa 4,8 secondi. Escluse le autoreti. Nessuna a 4×, con «Simula il resto», con le animazioni ridotte, con la sola cronaca e a scheda nascosta.
+
+**Dove**
+- `render/shotScene.ts`: all'apertura fa giocare al regista (`Stage`) il tiro fino all'esito, senza mostrarlo, e registra posizioni e palla. Il regista resta poi fermo lì; testo, punteggio, suoni e curve sono trattenuti e detti quando l'esito si vede, oppure con «Salta». `ShotPlan` (`director.ts`) dice che tiro è.
+- `render/shotCanvas.ts` disegna (prospettiva in codice, fondo una volta sola); `render/figure.ts` ha le pose; `ui/art/head.ts` pelle e capelli, comuni ai volti.
+- `Show.frozen`, `playShot`, `skipShot`; l'orologio resta `useMatchPlayback.ts` (`shooting`). `StagePerson` ha in più età e nazionalità, in sola lettura, per l'aspetto.
+
+**Come si regola:** `data/presentation/stage.json`, voci `camera` e `shotView` (durate, altezza e distanza della camera, difensori). Impostazioni > Giorno di partita > «Vista tiro».
+
+**Scarti dalla scena 2D, solo per leggere meglio:** rincorsa accorciata, difensori tolti da davanti al portiere e scostati dalla palla, portiere riportato davanti alla porta se stava rientrando.
+
+**Da sapere:** i tiri fuori e respinti su azione hanno peso 1, quindi niente rallentatore e niente vista tiro; un tiro fuori si vede solo su rigore. Per cambiarlo si abbassa `slowFromWeight`, che allunga anche le scene.
+
+**Prove:** `tests/shotScene.test.ts`. Foto: `prove.local/strumenti/vista-tiro.cjs` (una scena a scelta) e `vista-tiro-partita.cjs` (partita vera), con `npx vite --port 4192`.
+
+**Manca:** test completi e Playwright; prova con controller vero, su hardware modesto e su altri browser (Safari non sfoca la curva).
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.

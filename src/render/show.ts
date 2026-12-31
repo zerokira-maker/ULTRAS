@@ -8,9 +8,10 @@ import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type { MatchStageView } from '@/sim/football/stageView';
 import type { Side } from '@/sim/football/liveTypes';
 import { Camera } from './camera';
-import { Stage, type Cue } from './director';
+import { Stage, TICK, type Cue } from './director';
 import { Effects } from './effects';
 import { attackingRight } from './pitch';
+import { ShotScene, type ShotMode } from './shotScene';
 import { Stands } from './stands';
 
 export interface ShowOptions {
@@ -25,6 +26,10 @@ export class Show {
   readonly camera: Camera;
   readonly effects: Effects;
   readonly stands: Stands;
+  /** The shots of the followed side seen from behind; while one is on, the match stands still. */
+  readonly shot: ShotScene;
+  shots: ShotMode = 'never';
+  private rest = 0;
   /** @param spot the shot is a penalty, in the match or in the shoot-out */
   onCue: ((cue: Cue, spot: boolean) => void) | null = null;
 
@@ -39,6 +44,7 @@ export class Show {
     this.camera = new Camera(presentation.stage.camera, options.still, 0);
     this.effects = new Effects(presentation.stage.effects, 0);
     this.stands = new Stands(presentation.stands, view, followed);
+    this.shot = new ShotScene(presentation.stage);
     this.set(options);
   }
 
@@ -64,14 +70,22 @@ export class Show {
   get right(): Side {
     return attackingRight(this.stage.line?.period ?? 'pre', this.followed);
   }
+  /** The match waits for a shot to be seen. */
+  get frozen(): boolean {
+    return this.shot.active;
+  }
   begin(line: ChronicleLine, next: ChronicleLine | null): void {
     this.stage.begin(line, next);
   }
 
   tick(): void {
     const { stage, camera, effects, stands } = this;
+    if (this.shot.due(stage, this.followed, this.shots)) {
+      this.rest = 0;
+      return this.shot.open(stage);
+    }
     stage.tick();
-    const spot = stage.line?.shot?.penalty === true || stage.shootout;
+    const { spot } = this;
     for (const cue of stage.cues) {
       camera.take(cue);
       effects.take(cue, stage);
@@ -82,6 +96,48 @@ export class Show {
     camera.tick(stage);
     effects.tick(stage);
     stands.tick();
+  }
+
+  private get spot(): boolean {
+    return this.stage.line?.shot?.penalty === true || this.stage.shootout;
+  }
+
+  /** Text, score, sounds and stands learn of a shot when it is seen. */
+  private readonly tell = (cue: Cue): void => {
+    this.stands.take(cue, this.spot);
+    this.onCue?.(cue, this.spot);
+  };
+
+  /** Goes on with the shot being shown. @param ticked told after every step */
+  playShot(seconds: number, ticked?: () => void): void {
+    this.rest += seconds;
+    while (this.frozen && this.rest >= TICK) {
+      this.rest -= TICK;
+      this.shot.tick(this.tell);
+      this.stands.tick();
+      if (this.shot.over) this.skipShot();
+      ticked?.();
+    }
+  }
+
+  /** Part of a step not played yet (0-1). */
+  get shotBlend(): number {
+    return Math.min(1, this.rest / TICK);
+  }
+
+  /** The end of the shot, or straight there: back on the pitch, at the outcome, with everything told. */
+  skipShot(): void {
+    const { shot, camera, effects, stage } = this;
+    if (!shot.active) return;
+    shot.tellAll(this.tell);
+    shot.active = false;
+    effects.trail = effects.pass = 0;
+    for (const cue of shot.cues) {
+      if (cue.kind === 'strike' || cue.kind === 'pass') continue;
+      camera.take(cue);
+      effects.take(cue, stage);
+    }
+    camera.snap(stage);
   }
 
   /** Reduced motion: straight to the moment the text tells, for a still picture. */

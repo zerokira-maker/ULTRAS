@@ -23,6 +23,9 @@ export type Motion = (typeof MOTIONS)[number];
 /** The match on the pitch with its chronicle, or the chronicle alone. */
 export const MATCH_VIEWS = ['pitch', 'text'] as const;
 export type MatchView = (typeof MATCH_VIEWS)[number];
+/** The shots of our side seen from behind the footballer: all of them, only goals and penalties, none. */
+export const SHOT_VIEWS = ['always', 'goals', 'never'] as const;
+export type ShotView = (typeof SHOT_VIEWS)[number];
 export const SOUND_STATES = ['on', 'off'] as const;
 export type SoundState = (typeof SOUND_STATES)[number];
 
@@ -51,6 +54,7 @@ export interface ChoicePrefs {
   effects: EffectLevel;
   motion: Motion;
   matchView: MatchView;
+  shotView: ShotView;
   sound: SoundState;
 }
 
@@ -70,6 +74,7 @@ export const DEFAULT_PREFS: Prefs = {
   effects: 'full',
   motion: 'system',
   matchView: 'pitch',
+  shotView: 'always',
   sound: 'on',
   volumeGeneral: firstVolumes.general,
   volumeEffects: firstVolumes.effects,
@@ -110,6 +115,7 @@ export function parsePrefs(raw: string | null): Prefs {
     effects: pick(data.effects, EFFECT_LEVELS, DEFAULT_PREFS.effects),
     motion: pick(data.motion, MOTIONS, DEFAULT_PREFS.motion),
     matchView: pick(data.matchView, MATCH_VIEWS, DEFAULT_PREFS.matchView),
+    shotView: pick(data.shotView, SHOT_VIEWS, DEFAULT_PREFS.shotView),
     sound: pick(data.sound, SOUND_STATES, DEFAULT_PREFS.sound),
     volumeGeneral: volumeOf(data.volumeGeneral, DEFAULT_PREFS.volumeGeneral),
     volumeEffects: volumeOf(data.volumeEffects, DEFAULT_PREFS.volumeEffects),

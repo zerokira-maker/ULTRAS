@@ -37,6 +37,8 @@ export interface LinePlayer {
   readonly duration: number;
   /** The line has run its length: the next one can start. */
   readonly over: boolean;
+  /** Something else is being shown: the match stands still. */
+  readonly frozen?: boolean;
   /** @param spot the shot is a penalty */
   onCue: ((cue: Cue, spot: boolean) => void) | null;
   begin(line: ChronicleLine, next: ChronicleLine | null): void;
@@ -102,6 +104,7 @@ export class StillPlayer implements LinePlayer {
 /**
  * Plays `seconds` of the match, one fixed step at a time, going on to the next line when one is over.
  * Returns the seconds left: less than a step, or all that could not be played because there are no more lines.
+ * It stops, with nothing left, where a shot is about to be shown.
  * @param ticked told after every step
  */
 export function play(
@@ -113,6 +116,7 @@ export function play(
 ): number {
   let left = seconds;
   for (;;) {
+    if (player.frozen) return 0;
     if (player.over) {
       const lines = next();
       if (!lines) return left;

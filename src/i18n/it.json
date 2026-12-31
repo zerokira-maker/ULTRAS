@@ -514,6 +514,12 @@
       "pitch": "Campo e cronaca",
       "text": "Solo cronaca"
     },
+    "shotView": "Vista tiro",
+    "shotViewOption": {
+      "always": "Sempre",
+      "goals": "Solo gol e rigori",
+      "never": "Mai"
+    },
     "matchSpeed": "Velocità iniziale della partita",
     "matchSpeedOption": {
       "1": "1×",
@@ -16569,6 +16575,7 @@
       "tabellino": "Tabellino",
       "stats": "Statistiche"
     },
+    "skipShot": "Salta",
     "pitchLabel": "Campo: {right} attacca verso destra, {left} verso sinistra",
     "sign": {
       "goal": "Gol",

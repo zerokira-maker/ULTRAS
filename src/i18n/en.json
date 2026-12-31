@@ -514,6 +514,12 @@
       "pitch": "Pitch and commentary",
       "text": "Commentary only"
     },
+    "shotView": "Shot view",
+    "shotViewOption": {
+      "always": "Always",
+      "goals": "Goals and penalties only",
+      "never": "Never"
+    },
     "matchSpeed": "Starting match speed",
     "matchSpeedOption": {
       "1": "1×",
@@ -16569,6 +16575,7 @@
       "tabellino": "Match sheet",
       "stats": "Statistics"
     },
+    "skipShot": "Skip",
     "pitchLabel": "Pitch: {right} attack to the right, {left} to the left",
     "sign": {
       "goal": "Goal",

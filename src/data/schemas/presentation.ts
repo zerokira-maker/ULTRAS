@@ -87,6 +87,8 @@ export type Phrases = z.infer<typeof phrasesSchema>;
 
 /* ------------------------------------------------------------------- stage */
 
+const perView = z.object({ play: positive, attack: positive, pass: positive, shot: positive, goal: positive });
+
 export const stageSchema = z.object({
   /** How people move: top speeds, acceleration, braking (m/s2), turning (rad/s), room they keep. */
   motion: z.object({
@@ -179,14 +181,43 @@ export const stageSchema = z.object({
   camera: z.object({
     /** Zoom in open play, near the box, on a key pass, on a shot, after a goal. 1 = the whole pitch. */
     zoom: z.object({ play: z.number().min(1), attack: z.number().min(1), pass: z.number().min(1), shot: z.number().min(1), goal: z.number().min(1) }),
-    /** How much it looks at the goal attacked rather than at the ball, in each view. */
-    towardsGoal: z.object({ play: share, attack: share, pass: share, shot: share, goal: share }),
-    /** Stiffness of the movement and of the zoom (1/s), seconds of the ball's run it looks ahead. */
-    follow: positive,
-    zoomFollow: positive,
-    ahead: min0,
+    /** Stiffness of the movement and of the zoom (1/s) in each view: low = calm. */
+    follow: perView,
+    zoomFollow: perView,
+    /** How quickly it takes up a new target (1/s): low = it starts more gently. */
+    soften: positive,
+    /** How much faster it follows a ball about to leave the picture (0 = no faster). */
+    hurry: min0,
+    /** Open play: metres the ball may go from the middle of the picture before the camera follows it. */
+    calm: min0,
+    /** Metres kept around who has to stay in the picture: ball, who has it, goal attacked. */
+    margin: min0,
+    /** Seconds on the footballer who made the save or hit the frame, before going back. */
+    dwell: min0,
     /** Shake: metres at full strength, decay (1/s), and how strong for each effect. */
     shake: z.object({ metres: min0, decay: positive, rate: positive, goal: share, post: share, bar: share, angle: share, save: share }),
+  }),
+  /** The shots of the followed side seen from behind the footballer (render/shotScene.ts, shotCanvas.ts). */
+  shotView: z.object({
+    /** Ticks before the kick the scene opens at. */
+    lead: ticks,
+    /** Seconds of each part: still, run-up, flight (or blocked at once), what comes after the outcome. */
+    seconds: z.object({ hold: min0, runUp: positive, flight: positive, flightNear: positive, after: positive }),
+    /** Speed of the ball after the outcome, against the real one. */
+    afterRate: positive,
+    /** Metres from the kick the run-up starts at, at most. */
+    runFrom: positive,
+    /** Picture: width of the goal (share of the width), height of who shoots (share of the height). */
+    goalWidth: share,
+    footballerHeight: share,
+    /** Camera: metres above the ground and to the side of the footballer, metres behind him at least. */
+    height: positive,
+    aside: min0,
+    nearest: positive,
+    /** How much it closes in on the goal during the flight. */
+    push: min0,
+    /** Other footballers drawn at most, besides goalkeeper and who blocks it. */
+    others: z.number().int().min(0),
   }),
   effects: z.object({
     /** Seconds each effect lasts. */

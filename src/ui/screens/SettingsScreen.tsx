@@ -10,6 +10,7 @@ import {
   MATCH_SPEEDS,
   MATCH_VIEWS,
   MOTIONS,
+  SHOT_VIEWS,
   QUALITIES,
   SOUND_STATES,
   TEXT_SCALES,
@@ -162,6 +163,7 @@ export function SettingsScreen() {
       <div className={styles.panel}>
         <h2>{t('settings.match')}</h2>
         <PrefRow name="matchView" options={MATCH_VIEWS} />
+        <PrefRow name="shotView" options={SHOT_VIEWS} />
         <PrefRow name="matchSpeed" options={MATCH_SPEEDS} />
         <PrefRow name="quality" options={QUALITIES} />
         <PrefRow name="effects" options={EFFECT_LEVELS} />

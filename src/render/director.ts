@@ -15,7 +15,7 @@ import type { ChronicleLine, WoodworkPart } from '@/sim/football/chronicle';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type { MatchStageView } from '@/sim/football/stageView';
 import type { Side } from '@/sim/football/liveTypes';
-import type { Presentation, StageConfig } from '@/data/schemas/presentation';
+import type { Presentation, ShotPhrase, StageConfig } from '@/data/schemas/presentation';
 import { inNet, launch, newBall, newBody, place, remember, separate, stepBall, stepBody, stop, type Ball, type Body } from './motion';
 import { BOX, clamp, MIDDLE, other, PITCH, unit, unitOf } from './pitch';
 import { sceneFor } from './scenes';
@@ -65,6 +65,21 @@ export interface Mark {
   until: number;
 }
 
+/** A shot of the line being staged, for who draws it another way (shotScene.ts). */
+export interface ShotPlan {
+  side: Side;
+  end: ShotPhrase['end'];
+  penalty: boolean;
+  goal: boolean;
+  /** The kind of shot shown in slow motion. */
+  slow: boolean;
+  /** Tick of the line the ball leaves at. */
+  at: number;
+  /** Known from the kick on. */
+  shooter: Body | null;
+  blocker: Body | null;
+}
+
 export type View = keyof StageConfig['camera']['zoom'];
 export type Danger = 0 | 1 | 2 | 3;
 interface DeadBall {
@@ -102,6 +117,9 @@ export class Stage implements Scene {
   /** Everybody is about to start a period: how dark the picture is (0-1). */
   fade = 0;
   shootout = false;
+  /** Whom the camera stays on after a goal. */
+  focus: Body | null = null;
+  shot: ShotPlan | null = null;
 
   line: ChronicleLine | null = null;
   /** Ticks spent on the line, its length, and when text and scoreboard change. */
@@ -161,6 +179,8 @@ export class Stage implements Scene {
     this.haste = 0;
     this.revealAt = 0;
     this.shootout = line.period === 'PENS';
+    this.focus = null;
+    this.shot = null;
     sceneFor(this, line, next);
     this.revealAt = clamp(this.revealAt, 0, this.duration - 1);
     this.startBeat();

@@ -20,6 +20,9 @@ export interface StagePerson {
   number: number;
   /** Family name, for the label on the pitch. */
   name: string;
+  /** For his looks (ui/art). */
+  age: number;
+  nationality: string;
 }
 
 export interface StageSide {
@@ -46,7 +49,7 @@ export const formationOf = (clubId: string): FormationId =>
 
 /** Places and shirt numbers of a squad: each to a free place of his role, then wherever there is room. */
 export function lineUp(
-  squad: readonly { id: string; position: string; name: string }[],
+  squad: readonly { id: string; position: string; name: string; age: number; nationality: string }[],
   formation: FormationId,
   cfg: Formations,
   /** Who starts on the bench (bench.ts). */
@@ -59,7 +62,7 @@ export function lineUp(
     const slot = slots.findIndex((s, i) => !taken.has(i) && fits(s.position));
     if (slot < 0) return false;
     taken.add(slot);
-    out[f.id] = { slot, number: (slots[slot] as (typeof slots)[number]).number, name: f.name };
+    out[f.id] = { slot, number: (slots[slot] as (typeof slots)[number]).number, name: f.name, age: f.age, nationality: f.nationality };
     return true;
   };
   const left = squad.filter((f) => onBench.includes(f.id) || !seat(f, (p) => p === f.position));
@@ -67,7 +70,7 @@ export function lineUp(
   bench.forEach((f, i) => {
     const same = slots.map((s, slot) => ({ s, slot })).filter(({ s }) => s.position === f.position);
     const place = same[i % Math.max(1, same.length)]?.slot ?? 0;
-    out[f.id] = { slot: place, number: cfg.benchNumbers[i % cfg.benchNumbers.length] as number, name: f.name };
+    out[f.id] = { slot: place, number: cfg.benchNumbers[i % cfg.benchNumbers.length] as number, name: f.name, age: f.age, nationality: f.nationality };
   });
   return out;
 }
@@ -87,7 +90,7 @@ export function getMatchStage(world: World, data: GameData, cfg: Formations, mat
     const squad = clubState(world, clubId)
       .footballerIds.map((fid) => world.footballers[fid])
       .filter((f) => f !== undefined)
-      .map((f) => ({ id: f.id, position: f.position, name: f.lastName }));
+      .map((f) => ({ id: f.id, position: f.position, name: f.lastName, age: f.age, nationality: f.nationality }));
     // The sector is empty: closed to us, or closed to who travels.
     const empty = (live?.guestsOut && which === 'away') || (live?.curvaOut && which === followed);
     const people = empty ? 0 : supportTermsFor(world, data, match, which).present;

@@ -181,6 +181,7 @@ function MatchPlayer({
     still,
     effects: EFFECTS[prefs.effects],
     speed: prefs.matchSpeed,
+    shots: prefs.shotView,
   });
   const { state, apply, centre, errorKey, restart, fetchActionLines } = playback;
   useMatchSound(playback);
@@ -464,7 +465,7 @@ function MatchPlayer({
           {done ? (
             <ReportsList currentId={matchId} />
           ) : (
-            curva && <CurvaPanel view={curva} onActed={fetchActionLines} onMenu={setHeld} />
+            curva && <CurvaPanel view={curva} onActed={fetchActionLines} onMenu={setHeld} waiting={playback.shooting} />
           )}
           {absent && (
             <div className={`${styles.panel} ${mstyles.box}`} data-testid="curva-closed">

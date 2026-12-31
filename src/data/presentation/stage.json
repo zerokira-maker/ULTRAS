@@ -78,11 +78,14 @@
     "fade": 22
   },
   "camera": {
-    "zoom": { "play": 1.08, "attack": 1.32, "pass": 1.5, "shot": 1.85, "goal": 1.55 },
-    "towardsGoal": { "play": 0, "attack": 0.3, "pass": 0.6, "shot": 0.85, "goal": 0.5 },
-    "follow": 4.8,
-    "zoomFollow": 3.2,
-    "ahead": 0.25,
+    "zoom": { "play": 1.12, "attack": 1.45, "pass": 1.6, "shot": 2, "goal": 1.7 },
+    "follow": { "play": 1.1, "attack": 2.4, "pass": 2.6, "shot": 3.4, "goal": 2.2 },
+    "zoomFollow": { "play": 1.1, "attack": 1.7, "pass": 1.9, "shot": 2.6, "goal": 1.8 },
+    "soften": 7,
+    "hurry": 2.2,
+    "calm": 14,
+    "margin": 6,
+    "dwell": 0.9,
     "shake": {
       "metres": 0.9,
       "decay": 2.2,
@@ -93,6 +96,19 @@
       "angle": 1,
       "save": 0.35
     }
+  },
+  "shotView": {
+    "lead": 26,
+    "seconds": { "hold": 0.5, "runUp": 1.05, "flight": 1.5, "flightNear": 0.9, "after": 1.7 },
+    "afterRate": 0.6,
+    "runFrom": 2.6,
+    "goalWidth": 0.36,
+    "footballerHeight": 0.5,
+    "height": 2.6,
+    "aside": 2.8,
+    "nearest": 5,
+    "push": 0.1,
+    "others": 5
   },
   "effects": {
     "flash": 0.3,

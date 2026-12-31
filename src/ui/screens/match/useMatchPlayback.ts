@@ -11,6 +11,7 @@ import { speaker } from '@/render/audio/speaker';
 import { TICK, type Cue } from '@/render/director';
 import { CALIBRATION } from '@/render/quality';
 import { Show } from '@/render/show';
+import type { ShotMode } from '@/render/shotScene';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type { MatchStageView } from '@/sim/football/stageView';
 import type { MatchView } from '../../prefs';
@@ -64,6 +65,9 @@ export interface MatchPlayback {
   /** The break on the screen and what comes after it: the match waits for the user, once its line is over. */
   restart: Restart | null;
   listener: MutableRefObject<PitchListener | null>;
+  /** A shot is being shown from behind: clock, chronicle and commands of the curva wait. */
+  shooting: boolean;
+  skipShot: () => void;
   /** Fetches the lines of a curva action: no minute is simulated, also while paused. */
   fetchActionLines: () => void;
 }
@@ -73,11 +77,11 @@ export function useMatchPlayback(
   /** Null while it is being asked for, `false` when it cannot be had. */
   stage: MatchStageView | null | false,
   held: boolean,
-  options: { view: MatchView; still: boolean; effects: number; speed: Speed },
+  options: { view: MatchView; still: boolean; effects: number; speed: Speed; shots: ShotMode },
 ): MatchPlayback {
   const { matchId, live } = initial.centre;
   const { pacing, followedSide } = initial;
-  const { view, still, effects } = options;
+  const { view, still, effects, shots } = options;
   const [state, setState] = useState<PlaybackState>(() => ({
     ...initialPlayback(false, options.speed),
     shown: initial.lines,
@@ -86,6 +90,7 @@ export function useMatchPlayback(
   }));
   const [centre, setCentre] = useState(initial.centre);
   const [errorKey, setErrorKey] = useState<string | null>(null);
+  const [shooting, setShooting] = useState(false);
   const now = useRef(state);
   const latest = useRef(initial.centre);
   const fetching = useRef(false);
@@ -116,6 +121,15 @@ export function useMatchPlayback(
     return [still || view === 'text' ? new StillPlayer(show) : show, show, score];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [live, view, stage, still, effects]);
+
+  // A new pitch starts without a shot on.
+  useEffect(() => setShooting(false), [show]);
+  const skipShot = useCallback(() => {
+    if (!show?.frozen) return;
+    show.skipShot();
+    setShooting(false);
+    listener.current?.frame(1, Infinity, false);
+  }, [show]);
 
   const fetchMore = useCallback(async () => {
     if (fetching.current) return;
@@ -166,6 +180,24 @@ export function useMatchPlayback(
     const step = (at: number) => {
       const gap = Math.max(0, at - last);
       last = at;
+      const fast = now.current.speed === 'instant' || now.current.speed === '4' || document.hidden;
+      if (show && player === show) {
+        show.shots = fast ? 'never' : shots;
+        if (show.frozen && fast) skipShot();
+        if (show.frozen) {
+          show.playShot(Math.min(MAX_FRAME, gap / 1000), () => {
+            const { danger, attacking } = show.stage;
+            score?.tick(show.frozen && show.shot.time <= show.shot.outcomeTime ? 3 : danger, attacking);
+          });
+          if (score) {
+            speaker.play(score);
+            score.sounds.length = 0;
+          }
+          if (!show.frozen) setShooting(false);
+          listener.current?.frame(1, gap, false);
+          return schedule();
+        }
+      }
       const s = now.current;
       if (s.speed === 'instant') {
         // All together when the rest is here: if the speed changes before that, the pitch has missed nothing.
@@ -180,6 +212,7 @@ export function useMatchPlayback(
         return schedule();
       }
       budget = play(player, budget + Math.min(document.hidden ? MAX_HIDDEN : MAX_FRAME, gap / 1000), rate, next, ticked);
+      if (show?.frozen) setShooting(true);
       if (score) {
         speaker.play(score);
         score.sounds.length = 0;
@@ -222,7 +255,7 @@ export function useMatchPlayback(
       document.removeEventListener('visibilitychange', onVisibility);
       cancel();
     };
-  }, [player, show, score, running, pacing, apply, fetchMore]);
+  }, [player, show, score, running, pacing, apply, fetchMore, shots, skipShot]);
 
   // Barometers and statistics move with the lines on screen, not before them.
   useEffect(() => {
@@ -250,5 +283,5 @@ export function useMatchPlayback(
       .catch(() => undefined);
   }, [matchId, apply]);
 
-  return { state, apply, centre, errorKey, show, still, running, restart, listener, fetchActionLines };
+  return { state, apply, centre, errorKey, show, still, running, restart, listener, shooting, skipShot, fetchActionLines };
 }

@@ -1,26 +1,14 @@
 import { memo, useId } from 'react';
 import { SURFACE, contrast, hash, mix, pick, share } from './color';
+import { headOf, type Cut } from './head';
 
 /*
  * The bust of a person: flat shapes on a 96 x 96 grid. The id gives the traits, which never change; the age only
  * greys the hair, moves the hairline back and adds a few lines, so that the person stays the same over the years.
  */
 
-const SKINS = ['#f0cdb0', '#f0cdb0', '#e8bf9f', '#e8bf9f', '#e8bf9f', '#deb08c', '#deb08c', '#deb08c', '#d09c76', '#d09c76', '#b98560', '#80543b'] as const;
-const HAIRS = ['#1d1a1a', '#2b211d', '#2b211d', '#3c2a20', '#3c2a20', '#54392a', '#6e4c33', '#a57a4a', '#8a4527'] as const;
-/** West African footballers: their own range of skins, dark hair and eyes. Every other country shares the general one. */
-const DEEP = new Set(['NG', 'SN', 'CI', 'GH', 'CM', 'ML']);
-const DEEP_SKINS = ['#9a6643', '#80543b', '#80543b', '#6b4430', '#6b4430', '#573727'] as const;
-const DEEP_CUTS = ['buzz', 'buzz', 'crop', 'crop', 'curly'] as const;
 const EYES = ['#3a2a20', '#3a2a20', '#4c3826', '#4a5a48', '#4b6478'] as const;
 const CLOTHES = ['#2c313d', '#39404e', '#23272f', '#474b3d', '#2c3a52', '#4b3b3b', '#5a606c'] as const;
-
-const CUTS = {
-  office: ['crop', 'crop', 'side', 'buzz'],
-  m: ['crop', 'crop', 'buzz', 'side', 'side', 'quiff', 'curly', 'long'],
-  f: ['straight', 'straight', 'bob', 'tail', 'curls', 'fringe', 'side'],
-} as const;
-type Cut = (typeof CUTS)['m' | 'f' | 'office'][number];
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
@@ -84,25 +72,17 @@ export const Face = memo(function Face({ id, age, gender, colors, size, wear = '
   const man = gender === 'm';
 
   // Traits: fixed for life.
-  const deepSkin = nationality !== undefined && DEEP.has(nationality);
-  const skin = pick(id, 'skin', deepSkin ? DEEP_SKINS : SKINS);
-  const natural = deepSkin ? HAIRS[0] : pick(id, 'hair', HAIRS);
-  const cut: Cut = deepSkin && man ? pick(id, 'cut', DEEP_CUTS) : pick(id, 'cut', CUTS[man && (wear === 'suit' || wear === 'track') ? 'office' : gender]);
+  const { skin, hair, cut, bald, deepSkin } = headOf({ id, age, gender, nationality, office: wear === 'suit' || wear === 'track' });
   const w = (man ? 16.5 : 15.5) + share(id, 'wide') * 2.2;
   const jaw = (man ? 10.5 : 8) + share(id, 'jaw') * 3.5;
   const chin = (man ? 63.5 : 62) + share(id, 'chin') * 3;
   const eyeGap = 7 + share(id, 'eyes') * 1.2;
   const brow = share(id, 'brow');
   const nose = share(id, 'nose') * 1.8;
-  const greysAt = 38 + share(id, 'grey') * 16;
-  const balding = man && share(id, 'bald') < 0.42 ? 0.6 + share(id, 'baldness') * 0.5 : 0.15;
   const beardStyle = man ? pick(id, 'beard', ['none', 'none', 'stubble', 'stubble', 'full', 'full', 'moustache', 'goatee'] as const) : 'none';
   const glasses = wear !== 'kit' && share(id, 'glasses') < (age > 50 ? 0.42 : 0.2);
 
   // Age.
-  const grey = clamp((age - greysAt) / 20);
-  const hair = mix(natural, '#c9cbce', grey * 0.88);
-  const bald = man ? clamp((age - 26) / 34) * balding : 0;
   const lines = clamp((age - 36) / 34);
   const beard = age < 19 ? 'none' : beardStyle;
   const hl = 31.5 - share(id, 'line') * 2.5;
