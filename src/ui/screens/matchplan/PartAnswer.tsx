@@ -12,7 +12,7 @@ export const expectAnswer = (key: string): void => {
 };
 
 /** What they told him when he offered: green when it is his job for this match, red when it is not. */
-export function PartAnswer({ id, yes, who }: { id: string; yes: boolean; who: string | null }) {
+export function PartAnswer({ id, yes, who, line }: { id: string; yes: boolean; who: string | null; line: boolean }) {
   const { t } = useTranslation();
   const { ref, focused, focusSelf } = useFocusable<object, HTMLDivElement>({ focusKey: `answer-${id}` });
   useEffect(() => {
@@ -23,18 +23,19 @@ export function PartAnswer({ id, yes, who }: { id: string; yes: boolean; who: st
   }, [id, focusSelf, ref]);
   const params = { who: who ?? t('powers.leader') };
   const answer = yes ? 'granted' : 'refused';
+  const short = yes && line;
   return (
     <div
       ref={ref}
       tabIndex={-1}
       role="status"
-      className={`${styles.answer} ${yes ? styles.yes : styles.no} ${focused ? ui.focused : ''}`}
+      className={`${short ? styles.line : styles.answer} ${yes ? styles.yes : styles.no} ${focused ? (short ? styles.here : ui.focused) : ''}`}
       data-answer={answer}
     >
-      <Icon name={yes ? 'check' : 'cross'} />
+      {!short && <Icon name={yes ? 'check' : 'cross'} />}
       <div>
         <strong>{t(`powers.${answer}`, params)}</strong>
-        <div>{t(`powers.${answer}Why`, params)}</div>
+        {!short && <div>{t(`powers.${answer}Why`, params)}</div>}
       </div>
     </div>
   );

@@ -13,12 +13,12 @@ export const hasPanel = (view: MatchdayPlanView, part: MatchPart): boolean =>
   (view.lockedReason === null && canEdit(view.access[part])) ||
   (part === 'carried' && (view.prematch?.carried.length ?? 0) > 0);
 
-/** What others decide for this match, one line each: who sees to it, what they chose, and the button to offer. */
+/** What others decide for this match, one line each: who sees to it, what they chose, and the button to offer. What they left to him stays in the list. */
 export function OthersPanel({ view, onAsked }: { view: MatchdayPlanView; onAsked: () => void }) {
   const { t } = useTranslation();
   const match = view.match;
   // The trip has a screen of its own.
-  const parts = MATCH_PARTS.filter((p) => p !== 'trip' && !hasPanel(view, p));
+  const parts = MATCH_PARTS.filter((p) => p !== 'trip' && (view.access[p] === 'granted' || !hasPanel(view, p)));
   if (!match || parts.length === 0) return null;
   const open = view.lockedReason === null;
   return (
@@ -45,6 +45,7 @@ export function OthersPanel({ view, onAsked }: { view: MatchdayPlanView; onAsked
                 owner={view.owners[part]}
                 open={open}
                 onAsked={onAsked}
+                line
               />
             </li>
           );

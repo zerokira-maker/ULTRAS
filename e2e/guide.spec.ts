@@ -184,7 +184,7 @@ for (const trust of [100, -100])
     await expect(choreography.getByRole('button')).toHaveCount(0);
 
     // The banners he can offer to see to, once the plan is open: one answer, whatever it is.
-    const banners = page.getByTestId('access-banners');
+    const banners = page.getByTestId('others-banners');
     const offer = banners.getByRole('button', { name: 'Offriti di occupartene' });
     for (let i = 0; i < 20 && (await offer.count()) === 0; i++) {
       await answerPending(page);
@@ -192,12 +192,15 @@ for (const trust of [100, -100])
     }
     await answerPending(page);
     await offer.click();
-    // In place of the button, and with the focus: green for a yes, red for a no.
+    // In place of the button, and with the focus: one green line for a yes, a red box for a no.
     const answer = banners.locator('[data-answer]');
-    await expect(answer).toHaveText(/^(Te ne occupi tu.+ ha detto di sì|Se ne occupa .+ ha detto di no), per questa partita\.$/);
+    await expect(answer).toHaveText(/^(Te ne occupi tu|Se ne occupa .+ ha detto di no, per questa partita\.)$/);
     await expect(answer).toBeFocused();
     await expect(answer).toBeInViewport();
     await expect(offer).toHaveCount(0);
+    // A yes opens the panel of the part too, with who said it.
+    if ((await answer.getAttribute('data-answer')) === 'granted')
+      await expect(page.getByTestId('access-banners').last()).toHaveText(/^Te ne occupi tu.+ ha detto di sì, per questa partita\.$/);
     // Still there after leaving the screen.
     await go(page, 'Carriera');
     await go(page, 'Piano partita');

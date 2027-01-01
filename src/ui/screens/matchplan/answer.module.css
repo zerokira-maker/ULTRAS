@@ -9,6 +9,7 @@
   background: color-mix(in srgb, var(--tone) 16%, var(--bg-panel));
 }
 
+.line strong,
 .answer strong,
 .answer svg {
   color: color-mix(in srgb, var(--tone) 60%, white);
@@ -20,4 +21,14 @@
 
 .no {
   --tone: var(--danger);
+}
+
+/* The one line has no box, not even that of the focus: a line under it says where he is. */
+.line {
+  outline: none;
+}
+
+.here strong {
+  text-decoration: underline 3px var(--focus);
+  text-underline-offset: 0.3rem;
 }
