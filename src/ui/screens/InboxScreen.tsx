@@ -9,6 +9,7 @@ import { formatCurrency, formatDate, formatShortDate } from '../format';
 import { DecisionPanel, TaskPanel, VacancyPanel } from './InboxActions';
 import { OfferPanel, PROPOSAL_TITLE_KEY, SPLIT_OFFER_TITLE_KEY } from './group/Offers';
 import { ClashStory } from './inbox/ClashStory';
+import { Answer } from '../components/Answer';
 import { VerdictPanel } from './career/Verdict';
 import { messageToRead } from './inbox/logic';
 import { useLanguage } from './shared';
@@ -18,6 +19,7 @@ import { MESSAGE_ICON } from '../art/iconMap';
 import { PersonFace } from '../art/PersonFace';
 
 const VERDICT = /^inbox\.career\.(applicationRejected|roleGranted)\./;
+const ROLE_GRANTED = 'inbox.career.roleGranted.';
 const CLASH_RESULT = 'inbox.clash.result.';
 
 export function InboxScreen() {
@@ -117,6 +119,15 @@ export function InboxScreen() {
                 </p>
                 </div>
                 </div>
+                {VERDICT.test(selected.titleKey) && (
+                  <Answer
+                    key={selected.id}
+                    id={`role-${selected.id}`}
+                    yes={selected.titleKey.startsWith(ROLE_GRANTED)}
+                    title={t(`verdict.${selected.titleKey.startsWith(ROLE_GRANTED) ? 'won' : 'lost'}`)}
+                    text={t(`role.${selected.params?.roleId}.name`)}
+                  />
+                )}
                 <NamedText
                   slot="body"
                   testId="message-body"

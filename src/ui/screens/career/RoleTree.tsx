@@ -3,6 +3,9 @@ import { doesFocusableExist, setFocus } from '@noriginmedia/norigin-spatial-navi
 import { useTranslation } from 'react-i18next';
 import { ROLE_AREAS } from '@/data/schemas/content';
 import type { CareerOptionsView, RoleOptionView } from '@/sim/career/views';
+import { Answer } from '../../components/Answer';
+import { formatDate } from '../../format';
+import { useLanguage } from '../shared';
 import { FocusButton } from '../../components/FocusButton';
 import { FocusStop } from '../../components/FocusStop';
 import { RoleWorkList, roleNames, roleSkills, useRequirements } from '../../guide/RoleSheet';
@@ -89,6 +92,7 @@ function actionOf(role: RoleOptionView, state: RoleState): keyof typeof COMMAND 
 function Detail({ role, view }: { role: RoleOptionView; view: CareerOptionsView }) {
   const { t } = useTranslation();
   const actions = useGameActions();
+  const language = useLanguage();
   const busy = useGameStore((s) => s.busy);
   const { roleId } = role;
   const name = t(`role.${roleId}.name`);
@@ -159,6 +163,12 @@ function Detail({ role, view }: { role: RoleOptionView; view: CareerOptionsView 
       {last && (
         <>
           <h3>{t('verdict.last')}</h3>
+          <Answer
+            id={last.id}
+            yes={last.won}
+            title={t(`verdict.${last.won ? 'won' : 'lost'}`)}
+            text={formatDate(last.date, language, false)}
+          />
           <VerdictVoices verdict={last} />
         </>
       )}

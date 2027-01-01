@@ -24610,6 +24610,8 @@
     }
   },
   "verdict": {
+    "won": "{season}: you won against {boss}, {yes} to {no} out of a hundred",
+    "lost": "{season}: {boss} won, {no} to {yes} out of a hundred",
     "title": "Who decided, and why",
     "last": "Last time",
     "yes": "For you ({count}):",
