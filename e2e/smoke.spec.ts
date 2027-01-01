@@ -49,7 +49,7 @@ test('new game, continue, save, reload, load', async ({ page }) => {
   // Save to a new slot
   await page.getByRole('navigation').getByRole('button', { name: 'Salvataggi' }).click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
-  await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
+  await expect(page.getByRole('status').filter({ hasText: 'Salvataggio completato.' })).toBeVisible();
   await expect(
     page.getByTestId('save-slot').filter({ hasText: 'Stagione 2026/27', hasNotText: 'Automatico' }),
   ).toHaveCount(1);

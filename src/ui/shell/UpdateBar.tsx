@@ -7,16 +7,21 @@ import { useGameActions, useGameStore } from '../store/gameStore';
 import { reloadGame, useUpdateStatus } from '../update';
 import styles from '../screens/screens.module.css';
 
-/** A new version during a game: nothing is loaded again until the button is pressed. */
-export function UpdateBar({ onHide }: { onHide: () => void }) {
-  const { t } = useTranslation();
+/** Saves the game, loads the new version and opens the game again. */
+export function useSaveAndUpdate(): () => Promise<void> {
   const actions = useGameActions();
-  const busy = useGameStore((s) => s.busy);
-  const update = async () => {
+  return async () => {
     const slot = await actions.autosave();
     // Not saved: stay in the game, the error banner says why.
     if (slot) reloadGame(slot.id);
   };
+}
+
+/** A new version during a game: nothing is loaded again until the button is pressed. */
+export function UpdateBar({ onHide }: { onHide: () => void }) {
+  const { t } = useTranslation();
+  const busy = useGameStore((s) => s.busy);
+  const update = useSaveAndUpdate();
   return (
     <FocusRegion focusKey="update">
       <div className={styles.matchdayBar} role="status" data-testid="update-bar">

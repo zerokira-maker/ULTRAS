@@ -63,8 +63,7 @@ describe('new versions of the game', () => {
     const worker = container.registration.find();
     container.takeOver();
     worker.become('redundant');
-    check();
-    await Promise.resolve();
+    expect(await check()).toBe(false);
     expect(container.registration.checks).toBe(1);
     expect(seen).toEqual(['loading', 'ready']);
   });

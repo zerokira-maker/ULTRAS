@@ -1464,7 +1464,11 @@
     "loading": "Aggiornamento in corso…",
     "ready": "Aggiornamento pronto",
     "readyHint": "C'è una versione nuova del gioco. La partita viene salvata e riprende da qui.",
-    "now": "Salva e aggiorna"
+    "now": "Salva e aggiorna",
+    "look": "Cerca aggiornamenti",
+    "looking": "Controllo in corso…",
+    "latest": "Hai l'ultima versione.",
+    "failed": "Controllo non riuscito. Verifica la connessione e riprova."
   },
   "warning": {
     "autosaveFailed": "Salvataggio automatico non riuscito. Salva manualmente dalla schermata Salvataggi."

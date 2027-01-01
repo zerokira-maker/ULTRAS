@@ -4,7 +4,7 @@ import { CONTINUE } from './helpers';
 async function saveNewSlot(page: Page): Promise<void> {
   await page.getByRole('navigation').getByRole('button', { name: 'Salvataggi' }).click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
-  await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
+  await expect(page.getByRole('status').filter({ hasText: 'Salvataggio completato.' })).toBeVisible();
 }
 
 test('start menu: resume loads the most recent save', async ({ page }) => {

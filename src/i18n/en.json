@@ -1464,7 +1464,11 @@
     "loading": "Updating…",
     "ready": "Update ready",
     "readyHint": "There is a new version of the game. Your game is saved and resumes from here.",
-    "now": "Save and update"
+    "now": "Save and update",
+    "look": "Check for updates",
+    "looking": "Checking…",
+    "latest": "You have the latest version.",
+    "failed": "The check failed. Check your connection and try again."
   },
   "warning": {
     "autosaveFailed": "Autosave failed. Save manually from the Saves screen."

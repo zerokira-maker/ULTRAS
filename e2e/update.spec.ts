@@ -18,6 +18,8 @@ let second: Map<string, Buffer>;
 let files: Map<string, Buffer>;
 let server: Server;
 let url: string;
+/** The site does not answer: for the worker, `setOffline` changes nothing. */
+let down = false;
 
 function read(dir: string, root = dir): [string, Buffer][] {
   return readdirSync(dir).flatMap((name) => {
@@ -51,6 +53,7 @@ test.beforeAll(async () => {
   first = new Map(read('dist'));
   second = nextVersion(first);
   server = createServer((req, res) => {
+    if (down) return void req.socket.destroy();
     const path = new URL(req.url ?? '/', 'http://x').pathname;
     const key = path === '/' ? '/index.html' : path;
     const body = files.get(key);
@@ -122,5 +125,37 @@ test('during a game: nothing until the button, then the same game on the new ver
   await page.reload();
   await expect(built(page)).toHaveText(NEW_TEXT);
   await page.screenshot({ path: 'test-results/update-menu.png' });
+  await page.close();
+});
+
+test('from the Saves screen: the version, the check and the update', async ({ browser }) => {
+  test.setTimeout(240_000);
+  const page = await browser.newPage({ baseURL: url });
+  await visit(page);
+  await playAFewStops(page);
+  const date = await page.getByTestId('game-date').innerText();
+  await page.getByRole('navigation').getByRole('button', { name: /^Salvataggi/ }).click();
+  const row = page.getByTestId('version-row');
+  await expect(row).toContainText('Ultimo aggiornamento');
+  const look = row.getByRole('button', { name: 'Cerca aggiornamenti' });
+  await look.click();
+  await expect(row).toContainText("Hai l'ultima versione.");
+  await page.screenshot({ path: 'test-results/version-row.png' });
+  down = true;
+  await look.click();
+  await expect(row).toContainText('Controllo non riuscito');
+  down = false;
+  files = second;
+  await look.click();
+  const now = row.getByRole('button', { name: 'Salva e aggiorna' });
+  await expect(now).toBeVisible({ timeout: 20_000 });
+  // One place is enough: no bar on this screen.
+  await expect(page.getByTestId('update-bar')).toHaveCount(0);
+  const reloaded = page.waitForEvent('load');
+  await now.click();
+  await reloaded;
+  await expect(page.getByTestId('game-date')).toHaveText(date, { timeout: 20_000 });
+  await page.getByRole('navigation').getByRole('button', { name: /^Salvataggi/ }).click();
+  await expect(row).toHaveText(NEW_TEXT);
   await page.close();
 });

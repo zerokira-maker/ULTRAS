@@ -9,6 +9,7 @@ import { FocusButton } from '../components/FocusButton';
 import { Loading } from '../components/States';
 import { ConfirmDialog } from '../components/Dialog';
 import { formatDate, formatSeason, formatTimestamp } from '../format';
+import { VersionRow } from '../shell/VersionRow';
 import { useLanguage } from './shared';
 import styles from './screens.module.css';
 
@@ -150,6 +151,7 @@ export function SavesScreen() {
           {t(notice)}
         </p>
       )}
+      {inGame && <VersionRow />}
       {slots === null ? (
         <Loading />
       ) : slots.length === 0 ? (

@@ -115,7 +115,8 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
   const shown = onMatch ? null : notice;
   const updateReady = useUpdateStatus() === 'ready';
   const [updateHidden, setUpdateHidden] = useState(false);
-  const updateShown = updateReady && !updateHidden && !onMatch;
+  // The Saves screen has its own line for it.
+  const updateShown = updateReady && !updateHidden && !onMatch && screen !== 'saves';
 
   const counters: Partial<Record<Screen, Counter>> = {
     home: { count: toDecide, text: t('shell.toDecide', { count: toDecide }) },

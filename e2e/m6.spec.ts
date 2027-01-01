@@ -91,7 +91,7 @@ test('save after a month, reload, load: the date and the state are restored', as
 
   await nav(page, 'Salvataggi').click();
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
-  await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
+  await expect(page.getByRole('status').filter({ hasText: 'Salvataggio completato.' })).toBeVisible();
 
   await page.reload();
   await page.getByRole('button', { name: 'Carica partita' }).click();

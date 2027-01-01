@@ -21,12 +21,12 @@ export function useUpdateStatus(): UpdateStatus {
   return useStore(updateStore, (s) => s.status);
 }
 
-/** Registers the service worker and follows its versions. Returns a function that looks for a new one. */
+/** Registers the service worker and follows its versions. Returns a function that looks for a new one: false = no answer. */
 export async function followVersions(
   container: ServiceWorkerContainer,
   url: string,
   set: (status: UpdateStatus) => void,
-): Promise<() => void> {
+): Promise<() => Promise<boolean>> {
   // With no worker behind the page it comes from the network: the first worker is not an update.
   let controlled = container.controller !== null;
   let ready = false;
@@ -48,9 +48,24 @@ export async function followVersions(
   };
   registration.addEventListener('updatefound', () => follow(registration.installing));
   follow(registration.installing);
-  // Offline there is nothing to look for.
-  return () => void registration.update().catch(() => undefined);
+  return () =>
+    registration.update().then(
+      () => {
+        // Before its event: who asked must not be told that there is nothing.
+        follow(registration.installing);
+        return true;
+      },
+      // Offline there is nothing to look for.
+      () => false,
+    );
 }
+
+let look: (() => Promise<boolean>) | null = null;
+
+/** False in development and where the browser keeps no copy: the page always comes from the network. */
+export const canLookForUpdates = (): boolean => look !== null;
+/** Looks for a new version now; false when the site does not answer. */
+export const lookForUpdate = async (): Promise<boolean> => (look ? look() : false);
 
 export function startUpdates(): void {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
@@ -58,10 +73,11 @@ export function startUpdates(): void {
     updateStore.setState({ status }),
   ).then(
     (check) => {
-      check();
-      window.setInterval(check, PRESENTATION.interface.update.checkMinutes * 60_000);
+      look = check;
+      void check();
+      window.setInterval(() => void check(), PRESENTATION.interface.update.checkMinutes * 60_000);
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') check();
+        if (document.visibilityState === 'visible') void check();
       });
     },
     // No worker (private window, blocked storage): the page always comes from the network.

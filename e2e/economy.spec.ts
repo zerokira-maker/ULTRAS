@@ -196,7 +196,7 @@ test('a career of an earlier version: the file is refused, and it says to start 
   await expect(page.getByTestId('game-date')).toBeVisible();
   await goTo(page, 'Salvataggi');
   await page.getByRole('button', { name: 'Salva in un nuovo slot' }).click();
-  await expect(page.getByRole('status')).toHaveText('Salvataggio completato.');
+  await expect(page.getByRole('status').filter({ hasText: 'Salvataggio completato.' })).toBeVisible();
 
   // Every save in this browser becomes one of the version before.
   await page.evaluate(async () => {
