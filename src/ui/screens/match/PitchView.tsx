@@ -14,6 +14,7 @@ import { FocusButton } from '../../components/FocusButton';
 import { usePrefs } from '../../prefs';
 import { clockOf, signOf } from './logic';
 import type { MatchPlayback } from './useMatchPlayback';
+import { TvStatic } from './TvStatic';
 import mstyles from './match.module.css';
 
 /** The word over the pitch for what has just happened: what a sound says is always written too. */
@@ -57,13 +58,15 @@ function SkipButton({ paused, onPress }: { paused: boolean; onPress: () => void 
 }
 
 /** The match on the 2D pitch, with the two stands beside it. */
-export function PitchView({ playback, home, away, followedSide, tv, jolts }: {
+export function PitchView({ playback, home, away, followedSide, tv, lost, jolts }: {
   playback: MatchPlayback;
   home: ClubRef;
   away: ClubRef;
   followedSide: Side;
   /** He is not at the stadium: the same picture, on a television. */
   tv: boolean;
+  /** The television has no signal: the match goes on under the static. */
+  lost: boolean;
   /** Times he took it out on the television: it shakes at each. */
   jolts: number;
 }) {
@@ -157,7 +160,8 @@ export function PitchView({ playback, home, away, followedSide, tv, jolts }: {
             {t(`liveMatch.sign.${sign.name}`)} · {(sign.side === 'home' ? home : away).shortName}
           </p>
         )}
-        {playback.shooting && <SkipButton paused={state.paused} onPress={playback.skipShot} />}
+        {lost && <TvStatic still={still} />}
+        {playback.shooting && !lost && <SkipButton paused={state.paused} onPress={playback.skipShot} />}
       </div>
       <div className={mstyles.pitchLegend} aria-hidden="true">
         <span>

@@ -222,6 +222,50 @@
   transform: translateX(-50%);
 }
 
+/* No signal. */
+.static {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #444;
+}
+
+.static canvas {
+  image-rendering: pixelated;
+}
+
+/* A soft band that runs down the screen. */
+.discharge {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18%;
+  background: linear-gradient(transparent, rgb(190 215 255 / 0.22) 45%, rgb(225 238 255 / 0.5) 50%, rgb(190 215 255 / 0.22) 55%, transparent);
+  animation: discharge 2.4s linear infinite;
+}
+
+@keyframes discharge {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(560%); }
+}
+
+.noSignal {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  padding: 0.5rem;
+  background: rgb(10 12 18 / 0.92);
+  color: #fff;
+  font-size: 1.75rem;
+  letter-spacing: 0.25em;
+  text-align: center;
+  transform: translateY(-50%);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
 /* Two with the same steps: the second time in a row it starts again. */
 .jolt0 {
   animation: jolt0 320ms ease-out;

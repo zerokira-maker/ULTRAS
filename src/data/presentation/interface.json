@@ -3,6 +3,7 @@
   "change": { "glowMs": 1400, "countMs": 600 },
   "notice": { "seconds": 8 },
   "update": { "checkMinutes": 30, "menuWaitSeconds": 15 },
+  "tv": { "losses": [1, 5], "between": [6, 84], "framesPerSecond": 12 },
   "deadlineDays": 2,
   "loadingDelayMs": 250,
   "bands": {

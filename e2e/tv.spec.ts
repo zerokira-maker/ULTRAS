@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { continueToMatchday, playAFewStops } from './helpers';
 
 test('without a ticket the match is on television, with two buttons in place of the commands', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   await playAFewStops(page);
   await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
   await continueToMatchday(page);
@@ -26,6 +26,30 @@ test('without a ticket the match is on television, with two buttons in place of 
   await expect(page.getByRole('button', { name: 'Riprendi', exact: true })).toBeVisible();
   expect(await page.getByRole('main').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
   await page.screenshot({ path: test.info().outputPath('tv.png') });
+
+  // At least once in a match the signal goes: the match goes on underneath, until he hits the television.
+  await page.getByRole('button', { name: 'Riprendi', exact: true }).click();
+  await page.getByRole('radio', { name: '4×' }).click();
+  const second = page.getByRole('button', { name: 'Inizia secondo tempo' });
+  const hit = tv.getByRole('button', { name: 'Dai una botta alla TV' });
+  await expect(hit.or(second).first()).toBeVisible({ timeout: 100_000 });
+  if (!(await hit.isVisible())) await second.click();
+  await expect(hit).toBeVisible({ timeout: 100_000 });
+  await expect(page.getByTestId('tv-static')).toHaveText('NO SIGNAL');
+  const lines = page.getByTestId('chronicle').getByRole('listitem');
+  const told = await lines.count();
+  await page.screenshot({ path: test.info().outputPath('static.png') });
+  if (await second.isVisible()) await second.click();
+  await expect.poll(() => lines.count(), { timeout: 15_000 }).toBeGreaterThan(told);
+  await expect(page.getByTestId('tv-static')).toBeVisible();
+  // Reached with the arrows, like with a controller.
+  await tv.getByRole('button', { name: 'Urla contro la TV' }).click();
+  await page.keyboard.press('ArrowUp');
+  await expect(hit).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('tv-static')).toHaveCount(0);
+  await expect(hit).toHaveCount(0);
+  await expect(tv.getByRole('button', { name: 'Urla contro la TV' })).toBeFocused();
 });
 
 test('the answer to a candidacy is green or red, in the message and in the tree of the roles', async ({ page }) => {

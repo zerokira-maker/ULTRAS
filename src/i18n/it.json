@@ -16573,6 +16573,8 @@
     "tv": {
       "title": "Davanti alla TV",
       "note": "Non sei allo stadio: la partita la segui in televisione.",
+      "noSignal": "NO SIGNAL",
+      "hit": "Dai una botta alla TV",
       "shout": "Urla contro la TV",
       "throw": "Lancia il telecomando",
       "pick": "Riprendi il telecomando"

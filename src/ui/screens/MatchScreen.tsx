@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { ChronicleLine } from '@/sim/football/chronicle';
@@ -22,6 +22,7 @@ import type { Topic } from '../guide/rules';
 import { FactWord, ScreenWord } from '../guide/Words';
 import { CurvaPanel, LastAction } from './match/CurvaPanel';
 import { TvPanel } from './match/TvPanel';
+import { lossMinutes } from './match/tvSignal';
 import { PitchView } from './match/PitchView';
 import { useMatchPlayback } from './match/useMatchPlayback';
 import { toggleSound, useMatchSound } from './match/useMatchSound';
@@ -177,12 +178,15 @@ function MatchPlayer({
   const [held, setHeld] = useState(false);
   const stage = useSimQuery((c) => c.getMatchStage(matchId), [matchId]);
   const still = useMotionReduced();
+  /** The television has lost the signal, until he hits it. */
+  const [lost, setLost] = useState(false);
   const playback = useMatchPlayback(initial, stage.data ?? (stage.loading ? null : false), held, {
     view: prefs.matchView,
     still,
     effects: EFFECTS[prefs.effects],
     speed: prefs.matchSpeed,
-    shots: prefs.shotView,
+    // Nothing stops for a shot nobody can see.
+    shots: lost ? 'never' : prefs.shotView,
   });
   const { state, apply, centre, errorKey, restart, fetchActionLines } = playback;
   useMatchSound(playback);
@@ -237,6 +241,24 @@ function MatchPlayer({
   const curva = live && panel?.available ? panel : null;
   /** Whatever keeps him away, he watches it on television: no commands. */
   const tv = live && panel?.there === false;
+  const noSignal = tv && lost && !textOnly;
+  const technology = useSimQuery((c) => c.getProtagonist(), []).data?.attributes.technology;
+  const losses = useMemo(
+    () => (technology === undefined ? null : lossMinutes(PRESENTATION.interface.tv, `${initial.centre.date}.${matchId}`, technology)),
+    [technology, initial.centre.date, matchId],
+  );
+  /** Up to here the minutes have been looked at: what was due before the match was opened is over. */
+  const looked = useRef(clock.minute);
+  useEffect(() => {
+    if (!tv || textOnly || !losses || playback.shooting) return;
+    const from = looked.current;
+    looked.current = Math.max(from, clock.minute);
+    if (losses.some((m) => m > from && m <= clock.minute)) setLost(true);
+  }, [tv, textOnly, losses, playback.shooting, clock.minute]);
+  const hit = useCallback(() => {
+    setLost(false);
+    jolt();
+  }, [jolt]);
   const absent = live && panel?.closed ? 'closed' : live && panel?.banned ? 'banned' : null;
 
   const side = (which: 'home' | 'away', name: string) =>
@@ -407,7 +429,7 @@ function MatchPlayer({
                 {chronicle}
               </>
             ) : (
-              <PitchView playback={playback} home={home} away={away} followedSide={ownSide} tv={tv} jolts={jolts} />
+              <PitchView playback={playback} home={home} away={away} followedSide={ownSide} tv={tv} lost={noSignal} jolts={jolts} />
             )}
           </div>
           <div className={`${styles.panel} ${mstyles.box} ${mstyles.lower}`}>
@@ -475,7 +497,7 @@ function MatchPlayer({
           {done ? (
             <ReportsList currentId={matchId} />
           ) : tv ? (
-            <TvPanel why={absent} onJolt={jolt} />
+            <TvPanel why={absent} lost={noSignal} onJolt={jolt} onHit={hit} />
           ) : (
             curva && <CurvaPanel view={curva} onActed={fetchActionLines} onMenu={setHeld} waiting={playback.shooting} />
           )}

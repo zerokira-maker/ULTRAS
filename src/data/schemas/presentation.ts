@@ -482,6 +482,15 @@ export const interfaceSchema = z.object({
   notice: z.object({ seconds: positive.max(60) }),
   /** How often a new version is looked for, and how long the start menu waits for its download. */
   update: z.object({ checkMinutes: positive.max(1440), menuWaitSeconds: positive.max(60) }),
+  /**
+   * The match on television: times the signal goes, with Technology at 20 and at 1; the minutes it can happen in;
+   * pictures of the static in a second (few, and never black against white: it must not hurt the eyes).
+   */
+  tv: z.object({
+    losses: z.tuple([z.number().int().min(1), z.number().int().max(10)]).refine(([few, many]) => few <= many),
+    between: z.tuple([z.number().int().min(1), z.number().int().max(89)]).refine(([from, to]) => from < to),
+    framesPerSecond: positive.max(20),
+  }),
   /** From how many days before a choice with a deadline is shown on every screen. */
   deadlineDays: z.number().int().min(0).max(14),
   /** Nothing is said of a loading shorter than this. */

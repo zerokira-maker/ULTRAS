@@ -16573,6 +16573,8 @@
     "tv": {
       "title": "In front of the TV",
       "note": "You are not at the stadium: you are watching the match on television.",
+      "noSignal": "NO SIGNAL",
+      "hit": "Hit the TV",
       "shout": "Shout at the TV",
       "throw": "Throw the remote",
       "pick": "Pick up the remote"
