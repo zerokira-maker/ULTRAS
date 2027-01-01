@@ -511,3 +511,21 @@
   gap: 0.625rem;
   vertical-align: middle;
 }
+
+/* Groups of the curva in the page of a club. */
+.groupName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.swatches {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.swatches > span {
+  width: 1rem;
+  height: 1rem;
+}

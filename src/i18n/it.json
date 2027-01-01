@@ -1531,7 +1531,22 @@
     "leagueTitle": "Campione {league} {season}",
     "cupTitle": "Vincitore di coppa {season}",
     "positionValue": "{pos}º · {points} pt",
-    "relations": "Rapporti della tifoseria"
+    "relations": "Rapporti della tifoseria",
+    "groups": "Gruppi della curva",
+    "noGroups": "In questa curva oggi non c'è nessun gruppo.",
+    "groupColumn": {
+      "name": "Gruppo",
+      "founded": "Fondazione",
+      "colors": "Colori",
+      "size": "Membri",
+      "respect": "Rispetto",
+      "reputation": "Reputazione",
+      "ideology": "Orientamento",
+      "banner": "Pezza"
+    },
+    "leads": "comanda la curva",
+    "bannerHeld": "Ce l'ha",
+    "bannerLost": "Persa"
   },
   "standings": {
     "trend": "La freccia accanto alla posizione dice quanti posti sono cambiati dall'ultima volta che hai guardato la classifica.",
@@ -24231,7 +24246,9 @@
         "patience": "Quanto aspetta prima di cambiare allenatore, e quanto resiste a una contestazione.",
         "temper": "Quanto se la prende. Con un presidente focoso, contestare costa di più nel rapporto con la società.",
         "trait": "Racconta che persona è. Non cambia come va la stagione.",
-        "quality": "Quanto è bravo. Sposta un po' la forza della squadra in campo."
+        "quality": "Quanto è bravo. Sposta un po' la forza della squadra in campo.",
+        "groups": "I gruppi che tengono la curva di questa squadra. Comanda quello con più rispetto.",
+        "banner": "Lo striscione storico del gruppo. Se finisce nelle mani di un'altra tifoseria e viene bruciato, il gruppo si scioglie."
       },
       "match": {
         "tension": "Quanto è caldo il clima intorno alla curva. Sale con la pirotecnica, la contestazione e gli incidenti, poi cala da sola. Quando è alta è più facile che succeda qualcosa, anche all'uscita. Un clima caldo spinge i cori; quando è troppo teso rendono meno.",

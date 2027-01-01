@@ -1531,7 +1531,22 @@
     "leagueTitle": "{league} champions {season}",
     "cupTitle": "Cup winners {season}",
     "positionValue": "{pos} · {points} pts",
-    "relations": "Fanbase relations"
+    "relations": "Fanbase relations",
+    "groups": "Groups of the curva",
+    "noGroups": "There is no group in this curva today.",
+    "groupColumn": {
+      "name": "Group",
+      "founded": "Founded",
+      "colors": "Colours",
+      "size": "Members",
+      "respect": "Respect",
+      "reputation": "Reputation",
+      "ideology": "Orientation",
+      "banner": "Banner"
+    },
+    "leads": "leads the curva",
+    "bannerHeld": "They have it",
+    "bannerLost": "Lost"
   },
   "standings": {
     "trend": "The arrow next to the position shows who has moved since you last looked at the table.",
@@ -24231,7 +24246,9 @@
         "patience": "How long before changing coach, and how much a protest can be resisted.",
         "temper": "How easily offended. With a hot-tempered president, protesting costs more in the relation with the club.",
         "trait": "It says what kind of person this is. It does not change how the season goes.",
-        "quality": "How good at the job. It shifts the strength of the team on the pitch a little."
+        "quality": "How good at the job. It shifts the strength of the team on the pitch a little.",
+        "groups": "The groups that hold the curva of this team. The one with the most respect leads it.",
+        "banner": "The group's historic banner. If it ends up in the hands of another fanbase and is burned, the group disbands."
       },
       "match": {
         "tension": "How heated things are around the curva. It rises with pyro, protest and incidents, then falls by itself. When it is high something is likelier to happen, on the way out too. A heated mood lifts the chants; when it is too tense they give less.",

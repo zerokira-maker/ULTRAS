@@ -18,6 +18,7 @@ import { ClubLink, FormChips, OutcomeChip, QueryView, roundText, scoreText } fro
 import { nextSort, outcomeFor, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
+import { ClubGroups } from './football/ClubGroups';
 import { ClubCrest } from '../art/ClubCrest';
 import { PersonFace } from '../art/PersonFace';
 
@@ -180,6 +181,8 @@ export function ClubScreen() {
                 </dl>
               )}
             </div>
+
+            <ClubGroups groups={d.groups} />
 
             <div className={styles.panel}>
               <h2><FactWord topic="word.club.footballers" label={t('club.footballers')} /></h2>

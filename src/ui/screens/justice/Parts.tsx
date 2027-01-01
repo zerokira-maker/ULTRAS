@@ -38,12 +38,18 @@ function scrollSideways(row: HTMLElement | null, direction: string): boolean {
  * Table row that only takes the focus, as FocusStop does in a list: a controller scrolls by moving it.
  * Left and right scroll a table that does not fit, before leaving it.
  */
-export function FocusRow({ children }: { children: ReactNode }) {
+export function FocusRow({ children, focusKey, marked = false }: { children: ReactNode; focusKey?: string; marked?: boolean }) {
   const { ref, focused } = useFocusable<object, HTMLTableRowElement>({
+    ...(focusKey ? { focusKey } : {}),
     onArrowPress: (direction): boolean => !scrollSideways(ref.current, direction),
   });
   return (
-    <tr ref={ref} tabIndex={-1} className={focused ? `${uiStyles.focused} ${jstyles.row}` : undefined}>
+    <tr
+      ref={ref}
+      tabIndex={-1}
+      data-marked={marked || undefined}
+      className={[focused ? `${uiStyles.focused} ${jstyles.row}` : '', marked ? jstyles.marked : ''].filter(Boolean).join(' ') || undefined}
+    >
       {children}
     </tr>
   );

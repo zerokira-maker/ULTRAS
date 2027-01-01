@@ -116,3 +116,8 @@
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
 }
+
+/* The row somebody came here for (search). */
+.marked > td {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}

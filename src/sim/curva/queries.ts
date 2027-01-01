@@ -17,6 +17,50 @@ export interface CurvaGroupView {
   ideologyPosition: number;
 }
 
+/** A group as the page of its club shows it. */
+export interface ClubGroupView {
+  id: string;
+  name: string;
+  founded: number;
+  colors: [string, string];
+  size: number;
+  respect: number;
+  reputation: number;
+  ideology: Ideology;
+  /** It still has its own pezza. */
+  bannerHeld: boolean;
+  hegemon: boolean;
+  /** Has its own page (the followed curva). */
+  detailed: boolean;
+}
+
+/** Groups of any curva, the one that leads first, then by respect. */
+export function clubGroups(world: World, clubId: string): ClubGroupView[] {
+  const fb = world.fanbases[clubId];
+  return curvaGroups(world, clubId)
+    .flatMap((v): ClubGroupView[] => {
+      const own = v.detailed ? world.groups[v.id] : undefined;
+      const g = own ?? fb?.aggregateGroups.find((a) => a.id === v.id);
+      if (!g) return [];
+      return [
+        {
+          id: v.id,
+          name: v.name,
+          founded: g.founded,
+          colors: [g.colors[0], g.colors[1]],
+          size: v.size,
+          respect: Math.round(v.respect),
+          reputation: Math.round(g.stats.reputation),
+          ideology: { ...v.ideology },
+          bannerHeld: 'bannerHeld' in g ? g.bannerHeld : g.historicBanner.state === 'held',
+          hegemon: fb?.hegemonGroupId === v.id,
+          detailed: v.detailed,
+        },
+      ];
+    })
+    .sort((a, b) => Number(b.hegemon) - Number(a.hegemon) || b.respect - a.respect || b.size - a.size);
+}
+
 export function getFanbase(world: World, clubId: string): Fanbase | null {
   return world.fanbases[clubId] ?? null;
 }

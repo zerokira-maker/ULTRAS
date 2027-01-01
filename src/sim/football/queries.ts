@@ -4,6 +4,7 @@
  */
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import { clubGroups } from '@/sim/curva/queries';
 import { getRivalry } from '@/sim/rivals/relations';
 import { clubDef, leagueDef, leagueIdOf, leaguesByTier, poolDef } from './defs';
 import { isEveningKickoff } from './fixtures';
@@ -396,6 +397,7 @@ export function getClub(world: World, data: GameData, clubId: string): ClubDetai
       cups: world.football.history.filter((h) => h.cupWinnerId === clubId).map((h) => h.season),
     },
     relations: relationsOf(world, data, clubId),
+    groups: clubGroups(world, clubId),
   };
 }
 
