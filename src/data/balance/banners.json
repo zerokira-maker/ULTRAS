@@ -1,0 +1,34 @@
+{
+  "burn": {
+    "respect": 3,
+    "reputation": 5,
+    "publicImage": -6,
+    "heat": 8,
+    "friendsScale": 1
+  },
+  "npcBurn": { "base": 0.1, "character": 0.35, "min": 0.02, "max": 0.5 },
+  "dispersal": { "toOthers": 0.4 },
+  "rebirth": {
+    "chance": 0.6,
+    "days": { "min": 180, "max": 540 },
+    "emptyDays": { "min": 60, "max": 180 },
+    "sizeShare": 0.3,
+    "minSize": 14,
+    "respect": { "min": 14, "max": 24 }
+  },
+  "restart": {
+    "minRelation": 15,
+    "maxFollowers": 14,
+    "minFollowers": 8,
+    "baseMembers": 6,
+    "respect": 12,
+    "reputation": 8,
+    "nameLength": { "min": 3, "max": 32 }
+  },
+  "thefts": {
+    "chance": { "hatred": 0.025, "rival": 0.01, "neutral": 0.0001, "friendly": 0, "twinned": 0 },
+    "maxPerSeason": 4,
+    "awayVictim": 0.65
+  },
+  "maxHistory": 300
+}

@@ -83,7 +83,8 @@
       "pact": "Twinning agreed",
       "refusal": "Twinning refused",
       "snub": "Snub",
-      "sided": "Side taken"
+      "sided": "Side taken",
+      "bannerBurned": "Banner burned"
     }
   },
   "law": {
@@ -218,12 +219,13 @@
         }
       },
       "pezzaLost": {
-        "title": "We have lost the banner",
-        "body": "In the clash with {opponent} the {group} pezza ended up in the hands of {holder}. The group's Respect drops and the atmosphere in the group is heavy."
+        "title": "They took our banner and burned it",
+        "body": "In the clash with {opponent} fans the historic banner of {group} ended up in the hands of {holder}. They burned it at once. A group without its banner no longer exists: {group} will disband at the end of the day."
       },
       "pezzaTaken": {
         "title": "Their pezza is ours",
-        "body": "In the clash with {opponent} fans {group} took {holder}'s banner. The curva will talk about it for years. Those who lost it will not forget either."
+        "body": "In the clash with {opponent} fans {group} took {holder}'s historic banner. For now it stays with you. If it is burned, {holder} will disband: whoever is at the top of the group decides.",
+        "bodyYou": "In the clash with {opponent} fans {group} took {holder}'s historic banner. For now it stays with you. If you burn it, {holder} will disband: you decide, whenever you want, from the Banners screen."
       },
       "help": {
         "offer": " Reinforcements from out of town could be: {allies} (about {allyNumbers}).",
@@ -690,7 +692,8 @@
       "noVacancy": "There are no free places.",
       "motionCooldown": "You have just put forward a motion.",
       "targetTooHigh": "You cannot do that to someone of your own rank or higher.",
-      "nothingToDemote": "They have no role to take away."
+      "nothingToDemote": "They have no role to take away.",
+      "none": "You have no group today."
     },
     "matchday": {
       "carried": {
@@ -887,6 +890,17 @@
       "requiresRole": "You need a place on the board.",
       "respect": "You do not have enough respect to lead the group.",
       "daysInGroup": "You have not been in the group long enough to lead it."
+    },
+    "banners": {
+      "role": "Only whoever is at the top of the group decides.",
+      "unknown": "This banner is not in the hands of your group.",
+      "burned": "This banner has already been burned.",
+      "notNow": "This cannot be done now.",
+      "unknownGroup": "This group no longer exists.",
+      "expelled": "You were expelled from this group.",
+      "nameLength": "The name must have between 3 and 32 characters.",
+      "nameForbidden": "This name cannot be used.",
+      "nameTaken": "There has already been a group with this name in the curva."
     }
   },
   "common": {
@@ -1748,7 +1762,7 @@
     },
     "pezza-keeper": {
       "name": "Keeper of the banner",
-      "description": "The banner is the group's most important object and you guard it. Where it goes, who touches it, who carries it: losing it is not an accident, it is a dishonour that lasts for ever."
+      "description": "The banner is the group's most important object and you guard it. Where it goes, who touches it, who carries it: if they take it from you and burn it, the group is finished."
     },
     "treasurer": {
       "name": "Treasurer",
@@ -19043,8 +19057,8 @@
           "v2": "{group} do not hold {place}"
         },
         "body": {
-          "v1": "In front of {opponent} supporters the group chose not to hold the impact. Injured: {injured}, stopped: {arrested}. In town the talk is above all about the pezza.",
-          "v2": "Faced with {opponent} supporters the group scattered. Injured: {injured}, stopped: {arrested}. The question of the pezza remains open."
+          "v1": "In front of {opponent} supporters the group chose not to hold the impact. Injured: {injured}, stopped: {arrested}. In town the talk is above all about who ran first.",
+          "v2": "Faced with {opponent} supporters the group scattered. Injured: {injured}, stopped: {arrested}. From Monday, those who ran will have to explain it to the others."
         }
       },
       "police": {
@@ -19088,8 +19102,8 @@
         }
       },
       "pezzaLost": {
-        "title": "{group} have lost their banner",
-        "body": "{group}'s banner stayed with {holder} after the clash with {opponent} fans. The group says nothing, and in the curva nobody talks about anything else."
+        "title": "Banner of {group} burned: the group disbands",
+        "body": "After the clash with {opponent} fans the banner of {group} ended up with {holder}, who burned it. For {group} this is the end."
       },
       "pezzaTaken": {
         "title": "{holder}'s banner in the hands of {group}",
@@ -20723,6 +20737,16 @@
           "v2": "A motion, an assembly, no change: {group}, in the {club} curva, confirmed {boss}. Those who were not there are told nothing more.",
           "v3": "There was talk of a possible change in the {club} curva, and it did not happen. For {group} the figurehead is still {boss}. Nobody was willing to give the numbers of the vote."
         }
+      }
+    },
+    "banners": {
+      "trophy-ended": {
+        "title": "{holder} burn the banner of {group}: the group disbands",
+        "body": "The banner of {group} ended up in ashes at the hands of {holder}. The group of {other} fans has announced that it is disbanding."
+      },
+      "trophy-gone": {
+        "title": "{holder} burn the banner of {group}",
+        "body": "The banner of {group} ended up in ashes at the hands of {holder}. The group of {other} fans was already gone."
       }
     }
   },
@@ -24688,5 +24712,40 @@
     "button": "Drop by · {cost}",
     "switch": "Frequent this group",
     "openCareer": "Open Career"
+  },
+  "bannerMsg": {
+    "ended": {
+      "title": "Your group no longer exists",
+      "member": "The banner of {group} was stolen and burned, and the group has disbanded. Funds, clubhouse and material are gone. From the Group screen you can join another group of the curva, as a card holder, or found your own with those who follow you. Take all the time you want.",
+      "alone": "The banner of {group} was stolen and burned, and the group has disbanded. Funds, clubhouse and material are gone. There is no group left in the curva: from the Group screen you can found your own with those who follow you, or wait for another one to be born.",
+      "fan": "The banner of {group}, the group you were frequenting, was stolen and burned, and the group has disbanded. From the Curva screen you can choose which other group to frequent."
+    },
+    "burnedByOurs": {
+      "title": "The banner of {group} has been burned",
+      "ended": "{leader} decided without asking: the banner of {group} has been burned. The group has disbanded, and {other} fans will not forget it.",
+      "gone": "{leader} decided without asking: the banner of {group} has been burned. The group was already gone, but {other} fans will not forget it."
+    }
+  },
+  "restartUi": {
+    "title": "Starting again after {group}",
+    "intro": "The group disbanded on {date}, when its banner was burned. Choose where to start again: there is no hurry.",
+    "joinTitle": "Join another group",
+    "joinAbout": "You join as a card holder. The roles you had no longer count.",
+    "joinFacts": "Leader: {leader} · members {size} · respect {respect}",
+    "join": "Join",
+    "none": "There is no group to join in the curva.",
+    "foundTitle": "Found your own group",
+    "foundAbout_zero": "You would lead a small group with little respect. None of your old companions follow you.",
+    "foundAbout_one": "You would lead a small group with little respect. {count} old companion follows you.",
+    "foundAbout_other": "You would lead a small group with little respect. {count} old companions follow you.",
+    "name": "Name of the group",
+    "found": "Found the group",
+    "confirmTitle": "Found {name}?",
+    "confirmBody": "From today you lead {name}. The name cannot be changed later.",
+    "open": "Open Group"
+  },
+  "noGroupUi": {
+    "text": "There is no group to frequent in the curva today. Sooner or later a new one will be born.",
+    "choose": "Your group has disbanded. Choose where to start again in the Group screen."
   }
 }

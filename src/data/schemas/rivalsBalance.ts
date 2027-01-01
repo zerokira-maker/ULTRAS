@@ -56,6 +56,8 @@ export const RIVALRY_EVENT_KINDS = [
   'clashDraw',
   /** A pezza (historic banner) was taken by one side from the other. */
   'bannerStolen',
+  /** It was burned: the group it belonged to has ended. */
+  'bannerBurned',
   /** Help, hospitality, reinforcements given (positive). */
   'favour',
   /** Solidarity (mourning, disasters): positive. */

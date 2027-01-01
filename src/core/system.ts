@@ -56,8 +56,8 @@ export interface SimEvents {
   'group:recruitment': { groupId: string; candidates: number; joined: number; detailed: number };
   'group:split': { fromGroupId: string; toGroupId: string; factionId: string | null };
   'group:founded': { groupId: string; founderId: string; splitFrom: string | null };
-  /** mergedInto: the group did not just end, it joined that one (sim/curva/lifecycle.ts). */
-  'group:dissolved': { groupId: string; mergedInto?: string };
+  /** mergedInto: the group did not just end, it joined that one (sim/curva/lifecycle.ts). quiet: its end has its own messages (sim/banners). */
+  'group:dissolved': { groupId: string; mergedInto?: string; quiet?: true };
   'curva:hegemonyChanged': { clubId: string; from: string | null; to: string | null };
   /* M5: clashes and law. */
   /** A clash ended (after the loot choice, if any): sim/clashes/consequences.ts finalizeClash. */

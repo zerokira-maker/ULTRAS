@@ -24,6 +24,7 @@ import clashesBalance from './balance/clashes.json';
 import justiceBalance from './balance/justice.json';
 import lawBalance from './balance/law.json';
 import rivalsBalance from './balance/rivals.json';
+import bannersBalance from './balance/banners.json';
 import curvaBalance from './balance/curva.json';
 import clubBalance from './balance/club.json';
 import mediaBalance from './balance/media.json';
@@ -77,6 +78,7 @@ export const rawGameData: RawGameData = {
     justice: justiceBalance,
     law: lawBalance,
     rivals: rivalsBalance,
+    banners: bannersBalance,
     curva: curvaBalance,
     club: clubBalance,
     media: mediaBalance,

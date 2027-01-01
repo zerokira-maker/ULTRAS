@@ -130,8 +130,8 @@ export interface BannerHolder {
 }
 
 /**
- * The pezza (sez. 12): 'held' by the group, 'captured' by another group (holder set; can be
- * won back by events), 'lost' for good (destroyed, seized by the police).
+ * The pezza (sez. 12): 'held' by the group, 'lost' for good: taken and burned, the group ends the
+ * same day (sim/banners). 'captured' (holder set) is only in games from before that rule.
  */
 export interface HistoricBanner {
   state: 'held' | 'lost' | 'captured';
@@ -147,6 +147,8 @@ export interface CapturedBanner {
   fromGroupId: ID;
   groupName: string;
   capturedOn: GameDate;
+  /** Missing: it still hangs in the place of the group (sim/banners). */
+  burnedOn?: GameDate;
 }
 
 /** Last computed cohesion terms, 0-100 each (balance group.cohesion), for the UI. */

@@ -19,7 +19,9 @@ export function JoinNotice({ group }: { group?: { id: string; name: string } }) 
   const busy = useGameStore((s) => s.busy);
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getCareerOptions(), [snapshot]);
-  if (!q.data?.joining) return null;
+  // His group has just ended: he starts again from the Group screen (RestartPanel).
+  const restart = useSimQuery((c) => c.getRestart(), [snapshot]);
+  if (!q.data?.joining || restart.data) return null;
   const { joining, hub } = q.data;
   const other = group !== undefined && group.id !== joining.groupId;
   const state = other ? 'other' : joining.known ? 'known' : !hub.available ? 'noHub' : hub.visitedToday ? 'today' : 'visit';

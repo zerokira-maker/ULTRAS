@@ -37,6 +37,7 @@ import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
 import type { DiplomacyState, Rivalry } from '@/sim/rivals/types';
 import type { ClubAffairs } from '@/sim/club/types';
+import type { BannersState } from '@/sim/banners/types';
 import type { CurvaState } from '@/sim/curva/types';
 import { seedRivalries } from '@/sim/rivals/relations';
 import { emptyClashesState, type ClashesState } from '@/sim/clashes/types';
@@ -173,6 +174,8 @@ export interface World {
   diplomacy?: DiplomacyState;
   /** Life of the followed curva and its common decisions (sim/curva). Absent until its first use. */
   curva?: CurvaState;
+  /** Stolen pezze, groups that end and are born for them (sim/banners). Absent until the first one. */
+  banners?: BannersState;
   /** Our dealings with the followed club (sim/club). Absent until its first use. */
   clubAffairs?: ClubAffairs;
   /** Pending clash decisions and recent clashes (sim/clashes). */

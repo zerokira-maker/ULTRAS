@@ -19,6 +19,7 @@ import { clashesBalanceSchema } from './clashesBalance';
 import { justiceBalanceSchema } from './justiceBalance';
 import { lawBalanceSchema } from './lawBalance';
 import { rivalsBalanceSchema } from './rivalsBalance';
+import { bannersBalanceSchema } from './bannersBalance';
 import { curvaBalanceSchema } from './curvaBalance';
 import { clubBalanceSchema } from './clubBalance';
 import { mediaBalanceSchema } from './mediaBalance';
@@ -167,6 +168,7 @@ export const balanceSchema = z.object({
   justice: justiceBalanceSchema,
   law: lawBalanceSchema,
   rivals: rivalsBalanceSchema,
+  banners: bannersBalanceSchema,
   curva: curvaBalanceSchema,
   club: clubBalanceSchema,
   media: mediaBalanceSchema,

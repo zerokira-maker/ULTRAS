@@ -130,6 +130,11 @@ export function InboxScreen() {
                   </p>
                 )}
                 {selected.refId && selected.titleKey.startsWith(CLASH_RESULT) && <ClashStory clashId={selected.refId} />}
+                {selected.titleKey === 'bannerMsg.ended.title' && (
+                  <FocusButton variant="primary" focusKey="open-restart" onPress={() => uiStore.getState().setScreen(selected.bodyKey.endsWith('.fan') ? 'curva' : 'group')}>
+                    {t(selected.bodyKey.endsWith('.fan') ? 'nav.curva' : 'restartUi.open')}
+                  </FocusButton>
+                )}
                 {selected.refId && VERDICT.test(selected.titleKey) && <VerdictPanel id={selected.refId} />}
                 {selected.money && (
                   <p data-testid="message-money">

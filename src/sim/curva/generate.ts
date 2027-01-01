@@ -13,6 +13,7 @@
  * generateAggregateFanbases(world, data, rng)
  *   Every other club: 2-5 lightweight AggregateGroup entries (no Member records).
  */
+import { allThefts } from '@/sim/banners/store';
 import { addDays, DAYS_PER_YEAR, year } from '@/core/date';
 import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
@@ -78,6 +79,8 @@ function usedNames(world: World, clubId: string): Set<string> {
   const out = new Set<string>();
   for (const g of Object.values(world.groups)) if (g.clubId === clubId) out.add(g.name);
   for (const g of world.fanbases[clubId]?.aggregateGroups ?? []) out.add(g.name);
+  // A group that ended with its pezza never comes back under that name.
+  for (const t of allThefts(world)) if (t.fromClubId === clubId) out.add(t.fromName);
   return out;
 }
 

@@ -1,4 +1,5 @@
 /** Small building blocks shared by the football screens. */
+import { NoGroup } from '../group/RestartPanel';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import type { ClubRef, CompetitionIndexView, MatchView, RoundLabel } from '@/sim/football/views';
@@ -101,6 +102,7 @@ export function QueryView({
   retry?: () => void;
   children: React.ReactNode;
 }) {
+  if (errorKey === 'error.group.none') return <NoGroup />;
   if (errorKey || (!hasData && !loading)) return <Failure errorKey={errorKey ?? 'error.generic'} onRetry={retry} />;
   if (!hasData) return <Loading />;
   return <>{children}</>;

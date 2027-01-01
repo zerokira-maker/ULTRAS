@@ -83,7 +83,8 @@
       "pact": "Gemellaggio stretto",
       "refusal": "Gemellaggio rifiutato",
       "snub": "Sgarbo",
-      "sided": "Scelta di campo"
+      "sided": "Scelta di campo",
+      "bannerBurned": "Pezza bruciata"
     }
   },
   "law": {
@@ -218,12 +219,13 @@
         }
       },
       "pezzaLost": {
-        "title": "Abbiamo perso la pezza",
-        "body": "Nello scontro con {opponent} la pezza di {group} è finita nelle mani di {holder}. Il Rispetto del gruppo cala e nel gruppo il clima è pesante."
+        "title": "Ci hanno preso e bruciato la pezza",
+        "body": "Nello scontro con i tifosi {opponent, del} la pezza di {group} è finita nelle mani di {holder}. L'hanno bruciata subito. Un gruppo senza pezza non esiste più: a fine giornata {group} si scioglie."
       },
       "pezzaTaken": {
         "title": "La loro pezza è nostra",
-        "body": "Nello scontro con i tifosi {opponent, del} {group} ha preso la pezza di {holder}. In curva se ne parlerà per anni. Anche chi l'ha persa non lo dimenticherà."
+        "body": "Nello scontro con i tifosi {opponent, del} {group} ha preso la pezza di {holder}. Per ora resta da voi. Se viene bruciata, {holder} si scioglie: lo decide chi sta al vertice del gruppo.",
+        "bodyYou": "Nello scontro con i tifosi {opponent, del} {group} ha preso la pezza di {holder}. Per ora resta da voi. Se la bruci, {holder} si scioglie: decidi tu, quando vuoi, dalla schermata Pezze."
       },
       "help": {
         "offer": " Con i rinforzi possono arrivare da fuori: {allies} (circa {allyNumbers}).",
@@ -690,7 +692,8 @@
       "noVacancy": "Non ci sono posti liberi.",
       "motionCooldown": "Hai già presentato una mozione da poco.",
       "targetTooHigh": "Non puoi farlo con chi ha un ruolo pari o superiore al tuo.",
-      "nothingToDemote": "Non ha un ruolo da togliere."
+      "nothingToDemote": "Non ha un ruolo da togliere.",
+      "none": "Oggi non hai un gruppo."
     },
     "matchday": {
       "carried": {
@@ -887,6 +890,17 @@
       "requiresRole": "Serve un posto nel direttivo.",
       "respect": "Non hai abbastanza rispetto per guidare il gruppo.",
       "daysInGroup": "Sei nel gruppo da troppo poco tempo per guidarlo."
+    },
+    "banners": {
+      "role": "Decide solo chi è al vertice del gruppo.",
+      "unknown": "Questa pezza non è nelle mani del tuo gruppo.",
+      "burned": "Questa pezza è già stata bruciata.",
+      "notNow": "Adesso non si può.",
+      "unknownGroup": "Questo gruppo non esiste più.",
+      "expelled": "Da questo gruppo sei stato espulso.",
+      "nameLength": "Il nome deve avere da 3 a 32 caratteri.",
+      "nameForbidden": "Questo nome non si può usare.",
+      "nameTaken": "In curva c'è già stato un gruppo con questo nome."
     }
   },
   "common": {
@@ -1748,7 +1762,7 @@
     },
     "pezza-keeper": {
       "name": "Custode della pezza",
-      "description": "La pezza è l'oggetto più importante del gruppo e la custodisci tu. Dove va, chi la tocca, chi la porta: perderla non è un incidente, è un disonore che dura per sempre."
+      "description": "La pezza è l'oggetto più importante del gruppo e la custodisci tu. Dove va, chi la tocca, chi la porta: se ve la prendono e la bruciano, il gruppo finisce."
     },
     "treasurer": {
       "name": "Tesoriere",
@@ -19043,8 +19057,8 @@
           "v2": "{group} non regge {place}"
         },
         "body": {
-          "v1": "Davanti ai tifosi {opponent, del} il gruppo ha preferito non reggere l'urto. Feriti: {injured}, fermati: {arrested}. In città si parla soprattutto della pezza.",
-          "v2": "Di fronte ai tifosi {opponent, del} il gruppo si è disperso. Feriti: {injured}, fermati: {arrested}. Resta aperta la questione della pezza."
+          "v1": "Davanti ai tifosi {opponent, del} il gruppo ha preferito non reggere l'urto. Feriti: {injured}, fermati: {arrested}. In città si parla soprattutto di chi è corso via per primo.",
+          "v2": "Di fronte ai tifosi {opponent, del} il gruppo si è disperso. Feriti: {injured}, fermati: {arrested}. Chi è scappato, da lunedì, dovrà spiegarlo agli altri."
         }
       },
       "police": {
@@ -19088,8 +19102,8 @@
         }
       },
       "pezzaLost": {
-        "title": "{group} ha perso la pezza",
-        "body": "La pezza di {group} è rimasta a {holder} dopo lo scontro con i tifosi {opponent, del}. Il gruppo tace, e in curva nessuno parla d'altro."
+        "title": "Bruciata la pezza di {group}: il gruppo si scioglie",
+        "body": "Dopo lo scontro con i tifosi {opponent, del} la pezza di {group} è finita a {holder}, che l'ha bruciata. Per {group} è la fine."
       },
       "pezzaTaken": {
         "title": "La pezza di {holder} in mano a {group}",
@@ -20723,6 +20737,16 @@
           "v2": "Una mozione, un'assemblea, nessun cambiamento: il gruppo {group}, nella curva {club, del}, conferma {boss}. A chi non c'era non viene detto altro.",
           "v3": "Si parlava di un possibile cambio nella curva {club, del}, e non c'è stato. Per il gruppo {group} il riferimento è ancora {boss}. I numeri del voto nessuno ha voluto darli."
         }
+      }
+    },
+    "banners": {
+      "trophy-ended": {
+        "title": "{holder} brucia la pezza di {group}: il gruppo si scioglie",
+        "body": "La pezza di {group} è finita in cenere per mano di {holder}. Il gruppo di tifosi {other, del} ha annunciato lo scioglimento."
+      },
+      "trophy-gone": {
+        "title": "{holder} brucia la pezza di {group}",
+        "body": "La pezza di {group} è finita in cenere per mano di {holder}. Il gruppo di tifosi {other, del} non esisteva già più."
       }
     }
   },
@@ -24688,5 +24712,40 @@
     "button": "Frequenta la sede · {cost}",
     "switch": "Frequenta questo gruppo",
     "openCareer": "Apri Carriera"
+  },
+  "bannerMsg": {
+    "ended": {
+      "title": "Il tuo gruppo non esiste più",
+      "member": "La pezza di {group} è stata rubata e bruciata, e il gruppo si è sciolto. Cassa, sede e materiale sono andati. Dalla schermata Gruppo puoi entrare in un altro gruppo della curva, da tesserato, oppure fondarne uno tuo con chi ti segue. Puoi prenderti il tempo che vuoi.",
+      "alone": "La pezza di {group} è stata rubata e bruciata, e il gruppo si è sciolto. Cassa, sede e materiale sono andati. In curva non c'è più nessun gruppo: dalla schermata Gruppo puoi fondarne uno tuo con chi ti segue, oppure aspettare che ne nasca un altro.",
+      "fan": "La pezza di {group}, il gruppo che frequentavi, è stata rubata e bruciata, e il gruppo si è sciolto. Dalla schermata Curva puoi scegliere quale altro gruppo frequentare."
+    },
+    "burnedByOurs": {
+      "title": "La pezza di {group} è stata bruciata",
+      "ended": "{leader} ha deciso senza chiedere: la pezza di {group} è stata bruciata. Il gruppo si è sciolto, e i tifosi {other, del} non lo dimenticheranno.",
+      "gone": "{leader} ha deciso senza chiedere: la pezza di {group} è stata bruciata. Il gruppo non c'era già più, ma i tifosi {other, del} non lo dimenticheranno."
+    }
+  },
+  "restartUi": {
+    "title": "Ripartire dopo {group}",
+    "intro": "Il gruppo si è sciolto il {date}, quando la sua pezza è stata bruciata. Scegli da dove ripartire: non c'è fretta.",
+    "joinTitle": "Entra in un altro gruppo",
+    "joinAbout": "Entri da tesserato. I ruoli che avevi non valgono più.",
+    "joinFacts": "Capo: {leader} · membri {size} · rispetto {respect}",
+    "join": "Entra",
+    "none": "In curva non c'è nessun gruppo in cui entrare.",
+    "foundTitle": "Fonda un gruppo tuo",
+    "foundAbout_zero": "Saresti il capo di un gruppo piccolo e con poco rispetto. Nessuno dei vecchi compagni ti segue.",
+    "foundAbout_one": "Saresti il capo di un gruppo piccolo e con poco rispetto. Ti segue {count} vecchio compagno.",
+    "foundAbout_other": "Saresti il capo di un gruppo piccolo e con poco rispetto. Ti seguono {count} vecchi compagni.",
+    "name": "Nome del gruppo",
+    "found": "Fonda il gruppo",
+    "confirmTitle": "Fondare {name}?",
+    "confirmBody": "Da oggi guidi {name}. Il nome non si potrà più cambiare.",
+    "open": "Apri Gruppo"
+  },
+  "noGroupUi": {
+    "text": "In curva oggi non c'è nessun gruppo da frequentare. Prima o poi ne nascerà uno nuovo.",
+    "choose": "Il tuo gruppo si è sciolto. Scegli da dove ripartire nella schermata Gruppo."
   }
 }

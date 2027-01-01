@@ -45,7 +45,7 @@ function episodes(world: World, data: GameData, fact: PastFact): Episode[] {
       return banner && banner.state !== 'held' && banner.since ? [{ on: banner.since }] : [];
     }
     case 'pezzaTaken':
-      return (own ? (world.groups[own]?.capturedBanners ?? []) : []).map((b) => ({ on: b.capturedOn, params: { pastClub: clubDef(data, b.fromClubId).name } }));
+      return (own ? (world.groups[own]?.capturedBanners ?? []).filter((b) => !b.burnedOn) : []).map((b) => ({ on: b.capturedOn, params: { pastClub: clubDef(data, b.fromClubId).name } }));
     case 'tieMade':
     case 'tieBroken':
       return storedRivalriesOf(world, club).flatMap(([other, r]) =>

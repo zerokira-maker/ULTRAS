@@ -79,7 +79,7 @@ const outcomeSchema = z.object({
   loot: prob,
   /** Chance of losing carried material. */
   materialLoss: prob,
-  /** Chance of losing the pezza when it is present. */
+  /** Chance of losing the pezza when it is present: the group ends (sim/banners). */
   pezzaLoss: prob,
   /** Chance of taking the other side's pezza. */
   pezzaCapture: prob,
@@ -253,11 +253,6 @@ export const clashesBalanceSchema = z.object({
   injuryDays: z.object({ min: z.number().int().min(1), max: z.number().int().min(1) }),
   loot: z.object({ minQuantity: z.number().int().min(1), maxQuantity: z.number().int().min(1) }),
   pezza: z.object({
-    /** Our pezza lost: group respect, reputation, cohesion, members' morale. */
-    respect: num,
-    reputation: num,
-    cohesion: num,
-    morale: num,
     /** Their pezza taken: group respect and reputation. */
     captureRespect: num,
     captureReputation: num,

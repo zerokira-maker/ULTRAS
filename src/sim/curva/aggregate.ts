@@ -11,6 +11,7 @@ import { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { clamp, lot, round1 } from '@/sim/football/math';
+import { isHostage } from '@/sim/banners/store';
 import { createAggregateGroup } from './create';
 import { pickName } from './generate';
 import { phaseWeights, pickPhase } from './phases';
@@ -43,7 +44,10 @@ function ending(world: World, data: GameData, fb: Fanbase): void {
   const cfg = data.balance.curva.aggregate;
   const groups = fb.aggregateGroups;
   if (groups.length <= cfg.minGroups) return;
-  const last = groups.reduce((a, b) => (b.size < a.size ? b : a));
+  // A group whose pezza hangs elsewhere lives until it burns (sim/banners).
+  const free = groups.filter((g) => g.bannerHeld || !isHostage(world, g.id));
+  if (free.length === 0) return;
+  const last = free.reduce((a, b) => (b.size < a.size ? b : a));
   if (last.size >= cfg.minSize) return;
   const value = (g: AggregateGroup): number => getCurvaRelation(world, fb.clubId, last.id, g.id)?.value ?? 0;
   const into = groups.filter((g) => g !== last).reduce((a, b) => (value(b) > value(a) ? b : a));

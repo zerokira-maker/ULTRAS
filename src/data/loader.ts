@@ -217,6 +217,7 @@ export function loadGameData(raw: RawGameData): GameData {
     justice: check('balance/justice.json', balanceShape.justice, raw.balance.justice, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),
     rivals: check('balance/rivals.json', balanceShape.rivals, raw.balance.rivals, issues),
+    banners: check('balance/banners.json', balanceShape.banners, raw.balance.banners, issues),
     curva: check('balance/curva.json', balanceShape.curva, raw.balance.curva, issues),
     club: check('balance/club.json', balanceShape.club, raw.balance.club, issues),
     media: check('balance/media.json', balanceShape.media, raw.balance.media, issues),

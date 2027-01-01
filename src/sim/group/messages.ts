@@ -106,9 +106,9 @@ export function registerGroupMessages(ctx: SimContext): void {
     if (splitFrom !== null) return;
     say(ctx, 'founded', { group: groupName(groupId) }, { news: true });
   });
-  bus.on('group:dissolved', ({ groupId, mergedInto }) => {
+  bus.on('group:dissolved', ({ groupId, mergedInto, quiet }) => {
     // A merger has its own message (sim/curva/news.ts).
-    if (mergedInto) return;
+    if (mergedInto || quiet) return;
     say(ctx, 'dissolved', { group: groupName(groupId) }, { important: mine(groupId), news: true });
   });
   bus.on('curva:hegemonyChanged', ({ clubId, from, to }) => {

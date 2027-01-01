@@ -19,6 +19,11 @@
  *   news.clash.pezzaLost / news.clash.pezzaTaken     clash.place.<place>
  * Flags: clash.today (1 on the day of a fight), clash.outflow (and it was after the match), clash.pezzaLost (set until an event clears it).
  */
+import { burnTrophy, setFire } from '@/sim/banners/burn';
+import { recordTheft } from '@/sim/banners/store';
+import { protagonistDecidesBanners } from '@/sim/banners/who';
+import { curvaGroups } from '@/sim/curva/queries';
+import { protagonistGroupId } from '@/sim/group/queries';
 import { addDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import type { Rng } from '@/core/rng';
@@ -107,6 +112,12 @@ function pezzaHolderOf(ctx: SimContext, clubId: string): { id: string; name: str
   for (const g of fb?.aggregateGroups ?? [])
     if (g.bannerHeld && (!best || g.size > best.size)) best = { id: g.id, name: g.name, size: g.size };
   return best;
+}
+
+/** The group that would take ours: the one that leads that curva, with or without a pezza of its own. */
+function topGroupOf(ctx: SimContext, clubId: string): { id: string; name: string } | null {
+  const groups = curvaGroups(ctx.world, clubId);
+  return groups.find((g) => g.id === ctx.world.fanbases[clubId]?.hegemonGroupId) ?? groups[0] ?? null;
 }
 
 export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): ApplyClashResult {
@@ -199,25 +210,26 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
   let pezzaLost = false;
   if (fight && context.pezzaPresent && group.historicBanner.state === 'held' && rng.float() < fx.pezzaLoss) {
     pezzaLost = true;
-    const theirs = pezzaHolderOf(ctx, context.opponentClubId);
-    group.historicBanner = {
-      state: 'captured',
-      holder: { clubId: context.opponentClubId, groupId: theirs?.id ?? null, groupName: theirs?.name ?? params.opponent },
-      since: world.date,
-    };
-    const p = cfg.pezza;
-    s.respect = round1(clamp(s.respect + p.respect, 0, 100));
-    s.reputation = round1(clamp(s.reputation + p.reputation, 0, 100));
-    s.cohesion = round1(clamp(s.cohesion + p.cohesion, 0, 100));
-    for (const id of group.memberIds) {
-      const m = world.members[id];
-      if (m) m.status.morale = round1(clamp(m.status.morale + p.morale, 0, 100));
-    }
-    world.flags['clash.pezzaLost'] = 1;
+    const theirs = topGroupOf(ctx, context.opponentClubId);
+    const holder = { clubId: context.opponentClubId, groupId: theirs?.id ?? null, groupName: theirs?.name ?? params.opponent };
+    group.historicBanner = { state: 'lost', holder, since: world.date };
     changeRivalry(world, data, world.followedClubId, context.opponentClubId, 'bannerStolen');
-    const pp = { ...params, holder: theirs?.name ?? params.opponent };
+    // They burn it: the group ends with the day (sim/banners/end.ts).
+    setFire(
+      ctx,
+      recordTheft(world, data, {
+        byClubId: holder.clubId,
+        byGroupId: holder.groupId,
+        byName: holder.groupName,
+        fromClubId: group.clubId,
+        fromGroupId: group.id,
+        fromName: group.name,
+        burnedOn: null,
+      }),
+    );
+    const pp = { ...params, holder: holder.groupName };
     pushMessage(ctx, { kind: 'info', titleKey: `${INBOX}.pezzaLost.title`, bodyKey: `${INBOX}.pezzaLost.body`, params: pp, important: true });
-    pushNews(ctx, { key: `${NEWS}.pezzaLost`, params: pp, scope: 'national', important: true });
+    pushNews(ctx, { key: `${NEWS}.pezzaLost`, params: pp, scope: 'national', important: true, clubIds: [context.opponentClubId] });
   }
 
   // Loot and their pezza.
@@ -245,13 +257,26 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
     if (theirs && agg) {
       pezzaTaken = true;
       agg.bannerHeld = false;
-      group.capturedBanners.push({ fromClubId: context.opponentClubId, fromGroupId: theirs.id, groupName: theirs.name, capturedOn: world.date });
       s.respect = round1(clamp(s.respect + cfg.pezza.captureRespect, 0, 100));
       s.reputation = round1(clamp(s.reputation + cfg.pezza.captureReputation, 0, 100));
       changeRivalry(world, data, world.followedClubId, context.opponentClubId, 'bannerStolen');
-      const pp = { ...params, holder: theirs.name };
-      pushMessage(ctx, { kind: 'info', titleKey: `${INBOX}.pezzaTaken.title`, bodyKey: `${INBOX}.pezzaTaken.body`, params: pp, important: true });
-      pushNews(ctx, { key: `${NEWS}.pezzaTaken`, params: pp, scope: 'national', important: true });
+      const theft = recordTheft(world, data, {
+        byClubId: group.clubId,
+        byGroupId: group.id,
+        byName: group.name,
+        fromClubId: context.opponentClubId,
+        fromGroupId: theirs.id,
+        fromName: theirs.name,
+        burnedOn: null,
+      });
+      // Only the protagonist's group keeps one: the others burn it at once.
+      if (group.id === protagonistGroupId(world)) {
+        const pp = { ...params, holder: theirs.name };
+        group.capturedBanners.push({ fromClubId: context.opponentClubId, fromGroupId: theirs.id, groupName: theirs.name, capturedOn: world.date });
+        const body = protagonistDecidesBanners(world, data) ? 'bodyYou' : 'body';
+        pushMessage(ctx, { kind: 'info', titleKey: `${INBOX}.pezzaTaken.title`, bodyKey: `${INBOX}.pezzaTaken.${body}`, params: pp, important: true });
+        pushNews(ctx, { key: `${NEWS}.pezzaTaken`, params: pp, scope: 'national', important: true, clubIds: [context.opponentClubId] });
+      } else burnTrophy(ctx, theft, null);
     }
   }
 

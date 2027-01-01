@@ -16,6 +16,7 @@
  * (sim/clashes/decision.ts plugs into sim/events/engine.ts and views.ts).
  * Every draw uses ctx.rng.
  */
+import { curvaGroups } from '@/sim/curva/queries';
 import { addDays } from '@/core/date';
 import { pushMessage } from '@/core/inbox';
 import { lotKey } from '@/core/lots';
@@ -286,6 +287,9 @@ export function openClash(ctx: SimContext, input: OpenClashInput): OpenClashResu
   const group = groupId ? world.groups[groupId] : undefined;
   if (!groupId || !group || group.dissolvedOn) return { ok: false, errorKey: `${ERR}.noGroup` };
   if (!hasClub(data, input.opponentClubId) || input.opponentClubId === group.clubId)
+    return { ok: false, errorKey: `${ERR}.unknownOpponent` };
+  // A curva left without groups has nobody to send.
+  if (world.fanbases[input.opponentClubId] && curvaGroups(world, input.opponentClubId).length === 0)
     return { ok: false, errorKey: `${ERR}.unknownOpponent` };
   const context = buildClashContext(ctx, input, groupId);
   const id = newId(world, 'clash');

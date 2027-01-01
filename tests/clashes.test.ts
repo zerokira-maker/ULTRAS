@@ -203,7 +203,7 @@ describe('clash flow', () => {
     expect(ctx.world.clashes.history.at(-1)!.loot).toEqual([{ type: 'firecracker', quantity: units }]);
   });
 
-  it('a rout with the pezza there can cost the pezza: respect collapse, holder, rivalry', () => {
+  it('a rout with the pezza there can cost the pezza: burned at once, holder, rivalry, the group is about to end', () => {
     const data = calm((d) => {
       d.balance.clashes.resolution.bands = { decisiveWin: 1, win: 1, draw: 1, defeat: 1 };
       d.balance.clashes.outcomes.flight.pezzaLoss = 1;
@@ -211,16 +211,15 @@ describe('clash flow', () => {
     const ctx = testContext(data, 11);
     const g = ctx.world.groups[protagonistGroupId(ctx.world)!]!;
     const opp = opponentOf(ctx);
-    const respect0 = g.stats.respect;
     openClash(ctx, { place: 'march', opponentClubId: opp, protagonistPresent: false, pezzaPresent: true, ambushed: true });
     const r = ctx.world.clashes.history.at(-1)!;
     expect(r.resolution).toBe('flight');
     expect(r.pezzaLost).toBe(true);
-    expect(g.historicBanner.state).toBe('captured');
+    expect(g.historicBanner.state).toBe('lost');
     expect(g.historicBanner.holder?.clubId).toBe(opp);
-    expect(g.stats.respect).toBeLessThan(respect0 + data.balance.clashes.pezza.respect / 2);
     expect(getRivalry(ctx.world, data, ctx.world.followedClubId, opp).value).toBeLessThan(0);
-    expect(ctx.world.flags['clash.pezzaLost']).toBe(1);
+    expect(ctx.world.banners!.ending).toEqual([g.id]);
+    expect(ctx.world.banners!.thefts.at(-1)).toMatchObject({ byClubId: opp, fromGroupId: g.id, burnedOn: ctx.world.date });
   });
 
   it('an unanswered decision takes its default the next day', () => {

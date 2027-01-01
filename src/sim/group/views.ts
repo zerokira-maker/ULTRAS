@@ -33,7 +33,7 @@ import { month as monthOf } from '@/core/date';
 
 function groupOf(world: World, groupId?: string): Group {
   const g = groupId ? world.groups[groupId] : affiliatedGroup(world);
-  if (!g) throw Object.assign(new Error('No group'), { errorKey: 'error.group.unknown' });
+  if (!g) throw Object.assign(new Error('No group'), { errorKey: groupId ? 'error.group.unknown' : 'error.group.none' });
   return g;
 }
 

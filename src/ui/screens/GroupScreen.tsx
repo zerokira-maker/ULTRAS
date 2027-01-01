@@ -15,6 +15,7 @@ import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
 import { GroupGoalsPanel } from './goals/GroupGoalsPanel';
+import { NoGroup, RestartPanel } from './group/RestartPanel';
 import { JoinNotice } from './group/JoinNotice';
 import { MotionPanel } from './group/MotionPanel';
 import { RoleProposalCard, SplitOfferCard } from './group/Offers';
@@ -424,10 +425,15 @@ export function GroupScreen() {
         {g && <GroupPatch id={g.id} name={g.name} size={48} />}
         <h1 id="group-title"><ScreenWord screen="group" label={g ? g.name : t('groupScreen.title')} /></h1>
       </div>
-      <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null} retry={q.retry}>
-        {g && !g.dissolved && !g.permissions.member && <JoinNotice group={g} />}
-        {g && <Body g={g} />}
-      </QueryView>
+      <RestartPanel />
+      {q.errorKey === 'error.group.none' ? (
+        <NoGroup here />
+      ) : (
+        <QueryView loading={q.loading} errorKey={q.errorKey} hasData={g !== null} retry={q.retry}>
+          {g && !g.dissolved && !g.permissions.member && <JoinNotice group={g} />}
+          {g && <Body g={g} />}
+        </QueryView>
+      )}
     </section>
   );
 }

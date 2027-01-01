@@ -9,6 +9,7 @@
  * Extending: add query methods returning small view models for new screens
  * (e.g. getStandings(), getMember(id)); never return the full World.
  */
+import { getRestart, type RestartView } from '@/sim/banners/views';
 import { GameEngine, type ContinueResult } from '@/core/engine';
 import type { CommandResult } from '@/core/commands';
 import type { Snapshot } from '@/core/snapshot';
@@ -191,6 +192,8 @@ export interface SimWorkerApi {
   getPurse(): Promise<PurseView>;
   /** Page, statements and press of our group («Media»: sim/media/views.ts). */
   getMedia(): Promise<MediaView>;
+  /** After the end of his group: who he can join, who would follow him; null otherwise. Commands: joinAfterEnd, foundAfterEnd. */
+  getRestart(): Promise<RestartView | null>;
   /** Relations between every fanbase, their history and the latest changes («Tifoserie»). */
   getFanbases(): Promise<FanbasesView>;
 
@@ -417,6 +420,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getEconomy() {
       return query((w, d) => getEconomy(w, d));
+    },
+    async getRestart() {
+      return query((w, d) => getRestart(w, d));
     },
     async getMedia() {
       return query((w, d) => getMedia(w, d));

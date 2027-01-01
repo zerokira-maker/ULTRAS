@@ -84,10 +84,27 @@ export function expelMember(ctx: SimContext, memberId: string): void {
   const m = world.members[memberId];
   const groupId = m?.groupId;
   if (!m || !groupId) return;
-  removeMemberFromGroup(ctx, memberId, 'expelled');
-  if (memberId !== world.protagonistId) return;
-  const p = getProtagonist(world);
+  if (memberId !== world.protagonistId) {
+    removeMemberFromGroup(ctx, memberId, 'expelled');
+    return;
+  }
   world.flags[EXPELLED_FLAG_PREFIX + groupId] = 1;
+  leaveForTheCurva(ctx, 'expelled');
+}
+
+/** The protagonist is out of his group: back to level 0, close to the group that leads the curva. */
+export function leaveForTheCurva(ctx: SimContext, reason: 'expelled' | 'dissolved'): void {
+  const { world } = ctx;
+  const p = getProtagonist(world);
+  const groupId = p.groupId;
+  if (!groupId) return;
+  removeMemberFromGroup(ctx, p.id, reason);
+  if (reason === 'dissolved') {
+    // What his superiors had asked for, and what he had called, ends with them.
+    p.career.tasks = [];
+    p.career.motion = null;
+    p.career.splitOffer = null;
+  }
   for (const spell of p.career.roleHistory) if (spell.to === null) spell.to = world.date;
   p.roles = [];
   p.joinedOn = null;

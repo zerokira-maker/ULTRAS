@@ -408,7 +408,7 @@ function memberRow(world: World, data: GameData, id: string): MemberRowView {
 
 export function getGroupView(world: World, data: GameData, groupId?: string): GroupView {
   const group = groupId ? world.groups[groupId] : affiliatedGroup(world);
-  if (!group) throw Object.assign(new Error('No group'), { errorKey: 'error.group.unknown' });
+  if (!group) throw Object.assign(new Error('No group'), { errorKey: groupId ? 'error.group.unknown' : 'error.group.none' });
   const members = group.memberIds
     .map((id) => memberRow(world, data, id))
     .sort((a, b) => b.level - a.level || b.respect - a.respect);

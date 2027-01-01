@@ -48,14 +48,14 @@ export function mergePartner(ctx: SimContext, group: Group, exclude: string | nu
     .reduce<Group | null>((best, g) => (best && value(best) >= value(g) ? best : g), null);
 }
 
-function close(ctx: SimContext, group: Group, into?: Group): void {
+function close(ctx: SimContext, group: Group, into?: Group, quiet = false): void {
   const { world } = ctx;
   group.dissolvedOn = world.date;
   group.baseMembers = 0;
   group.hq = null;
   for (const id of group.factionIds) delete world.factions[id];
   group.factionIds = [];
-  ctx.bus.emit('group:dissolved', { groupId: group.id, ...(into && { mergedInto: into.id }) });
+  ctx.bus.emit('group:dissolved', { groupId: group.id, ...(into && { mergedInto: into.id }), ...(quiet && { quiet: true as const }) });
 }
 
 /** What it owned goes with its people. Its banner does not: they fold it, there is one banner only. */
@@ -94,9 +94,10 @@ export function mergeGroups(ctx: SimContext, group: Group, into: Group): void {
   announceMerger(ctx, group, into, protagonistGroupId(world) !== into.id ? 'no' : leads ? 'leader' : 'member');
 }
 
-function dissolve(ctx: SimContext, group: Group): void {
+/** `quiet`: whoever ends it tells it. */
+export function dissolve(ctx: SimContext, group: Group, quiet = false): void {
   for (const id of [...group.memberIds]) removeMemberFromGroup(ctx, id, 'dissolved');
-  close(ctx, group);
+  close(ctx, group, undefined, quiet);
 }
 
 /** Asks the protagonist, leader of `into`. false = he cannot be asked (no event, texts incomplete). */
@@ -165,7 +166,9 @@ export function bornGroup(ctx: SimContext): Group {
   const { world, data, rng } = ctx;
   const cfg = data.balance.curva.lifecycle.births;
   const clubId = world.followedClubId;
-  const near = rng.pick(followedGroups(world));
+  // In an empty curva: along the line of the last group that was there.
+  const gone = (world.fanbases[clubId]?.groupIds ?? []).flatMap((id) => world.groups[id] ?? []);
+  const near = rng.pick(followedGroups(world).length > 0 ? followedGroups(world) : gone);
   const line = { ideology: { ...near.ideology }, ideologyPosition: near.ideologyPosition };
   const group = createGroup(world, data, {
     clubId,
@@ -191,7 +194,10 @@ function births(ctx: SimContext): void {
   const { world, data } = ctx;
   const { births: cfg, maxGroups } = data.balance.curva.lifecycle;
   const n = followedGroups(world).length;
-  if (n === 0 || n >= maxGroups || !cfg.months.includes(month(world.date))) return;
+  const empty = n === 0;
+  if (empty && (world.fanbases[world.followedClubId]?.groupIds.length ?? 0) === 0) return;
+  // An empty curva does not wait for the season.
+  if (n >= maxGroups || (!empty && !cfg.months.includes(month(world.date)))) return;
   const chance = cfg.chanceByGroups[Math.min(n, cfg.chanceByGroups.length - 1)] ?? 0;
   if (lot(world.seed, world.date, lotKey('curva', 'birth')) < chance) bornGroup(ctx);
 }

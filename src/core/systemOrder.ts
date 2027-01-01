@@ -41,6 +41,7 @@ import { eventsSystem } from '@/sim/events/system';
 import { membersSystem } from '@/sim/members/system';
 import { groupSystem } from '@/sim/group/system';
 import { equipmentSystem } from '@/sim/group/equipmentSystem';
+import { bannersSystem } from '@/sim/banners/system';
 import { petSystem } from '@/sim/group/pet';
 import { hqSystem } from '@/sim/group/hqSystem';
 import { curvaSystem } from '@/sim/curva/system';
@@ -75,4 +76,5 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   goalsSystem,
   eventsSystem,
   petSystem,
+  bannersSystem,
 ];

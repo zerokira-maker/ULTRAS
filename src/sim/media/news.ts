@@ -7,9 +7,10 @@
  */
 import type { GameDate } from '@/core/date';
 import type { SimContext } from '@/core/system';
-import { newId, type TextParams } from '@/core/world';
+import { newId, type TextParams, type World } from '@/core/world';
 import { resolveText } from '@/core/text';
 import { clubGroup } from '@/sim/club/who';
+import { twinnedClubs } from '@/sim/rivals/relations';
 import { outletFor, toneFor } from './desk';
 import { nudge } from './state';
 import type { NewsTone } from './types';
@@ -28,6 +29,8 @@ export interface NewsItem {
   outletId: string;
   /** Null: not about our group (and news older than save v8). */
   tone: NewsTone | null;
+  /** About a fanbase twinned with ours on that day (the 'twins' filter of the media). */
+  twins?: true;
 }
 
 export interface NewNews {
@@ -36,7 +39,12 @@ export interface NewNews {
   params?: TextParams;
   scope?: NewsScope;
   important?: boolean;
+  /** Fanbases it is about: marked when one is twinned with ours. */
+  clubIds?: readonly string[];
 }
+
+const aboutTwins = (world: World, clubIds: readonly string[] | undefined): boolean =>
+  !!clubIds && twinnedClubs(world, world.followedClubId).some((id) => clubIds.includes(id));
 
 export function pushNews(ctx: SimContext, input: NewNews): NewsItem {
   const { world, data } = ctx;
@@ -57,6 +65,7 @@ export function pushNews(ctx: SimContext, input: NewNews): NewsItem {
     important: input.important ?? false,
     outletId: outlet.id,
     tone,
+    ...(aboutTwins(world, input.clubIds) && { twins: true as const }),
   };
   if (group && tone) nudge(group, { publicImage: tone * data.balance.media.tone.effect[scope] });
   world.news.push(item);

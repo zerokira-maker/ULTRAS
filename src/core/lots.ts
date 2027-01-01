@@ -48,6 +48,7 @@ export const LOT_SALTS = {
     answerDay: 'rivals.answer-day',
     answer: 'rivals.answer',
   },
+  banners: { rebirth: 'banners.rebirth', npcBurn: 'banners.npc-burn', theft: 'banners.theft', victim: 'banners.victim', born: 'banners.born' },
   curva: {
     phase: 'curva.phase',
     phaseLength: 'curva.phase-length',
