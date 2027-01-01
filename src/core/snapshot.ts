@@ -14,6 +14,7 @@ import type { AgendaEntry, GameSettings, InboxMessage, MessagePerson, World } fr
 import type { GameData } from '@/data/loader';
 import { clubRef, type ClubRef } from '@/sim/football/views';
 import { memberLevel } from '@/sim/career/roles';
+import { goesToday } from '@/sim/career/attendance';
 import { matchToPlay } from '@/sim/career/views';
 import type { Gender } from '@/data/schemas/people';
 import { getProtagonist } from '@/sim/members/people';
@@ -43,6 +44,8 @@ export interface Snapshot {
     isMatchday: boolean;
     /** Today's match is still to be played, or being played: Continue is off. */
     matchToPlay: boolean;
+    /** He is not at the stadium for it: he can only watch it on television. */
+    matchOnTv: boolean;
     hasPendingDecision: boolean;
     hasImportantUnread: boolean;
   };
@@ -100,6 +103,7 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
     flags: {
       isMatchday: isMatchday(world),
       matchToPlay: matchToPlay(world),
+      matchOnTv: matchToPlay(world) && !goesToday(world, data),
       hasPendingDecision: world.inbox.some(isPendingDecision),
       hasImportantUnread: world.inbox.some((m) => m.important && !m.read),
     },

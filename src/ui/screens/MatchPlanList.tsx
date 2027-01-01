@@ -22,6 +22,7 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
   const actions = useGameActions();
   const snapshot = useGameStore((s) => s.snapshot);
   const busy = useGameStore((s) => s.busy);
+  const onTv = useGameStore((s) => s.snapshot?.flags.matchOnTv ?? false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const run = (action: typeof startPlay, matchId: string) =>
     void action(actions, matchId).then((err) => {
@@ -37,7 +38,7 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
       {m.date === snapshot?.date && (
         <>
           <FocusButton variant="primary" disabled={busy} onPress={() => run(startPlay, m.matchId)}>
-            {t('liveMatch.play')}
+            {t(onTv ? 'liveMatch.watch' : 'liveMatch.play')}
           </FocusButton>
           <FocusButton disabled={busy} onPress={() => run(startSimulate, m.matchId)}>
             {t('liveMatch.simulate')}

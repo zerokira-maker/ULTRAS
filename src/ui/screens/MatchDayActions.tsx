@@ -15,6 +15,7 @@ export function MatchDayActions({ matchId }: { matchId: string }) {
   const { t } = useTranslation();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
+  const onTv = useGameStore((s) => s.snapshot?.flags.matchOnTv ?? false);
   const live = useGameStore((s) => s.snapshot?.liveMatchId === matchId);
   // There is a match to follow: its sounds are made now, while nothing moves, and not at the first whistle.
   useEffect(() => {
@@ -36,7 +37,7 @@ export function MatchDayActions({ matchId }: { matchId: string }) {
   return (
     <>
       <FocusButton variant="primary" disabled={busy} onPress={() => run(startPlay)}>
-        {t('liveMatch.play')}
+        {t(onTv ? 'liveMatch.watch' : 'liveMatch.play')}
       </FocusButton>
       <FocusButton disabled={busy} onPress={() => run(startSimulate)}>
         {t('liveMatch.simulate')}

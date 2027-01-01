@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import { continueToMatchday, playAFewStops } from './helpers';
 
 test('without a ticket the match is on television, with two buttons in place of the commands', async ({ page }) => {
@@ -8,7 +8,29 @@ test('without a ticket the match is on television, with two buttons in place of 
   await playAFewStops(page);
   await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
   await continueToMatchday(page);
-  await page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' }).first().click();
+  // Every place says so, and changes with his plan: who goes plays, who does not watches it on television.
+  const plans = page.getByTestId('match-plans');
+  const watch = (where: Locator) => where.getByRole('button', { name: 'Guarda in TV', exact: true });
+  const play = (where: Locator) => where.getByRole('button', { name: 'Gioca', exact: true });
+  const nav = page.getByRole('navigation');
+  await expect(watch(plans)).toHaveCount(1);
+  await expect(plans.getByRole('button', { name: 'Simula', exact: true })).toHaveCount(1);
+  await expect(play(page.locator('body'))).toHaveCount(0);
+  const going = plans.getByRole('button', { name: /^Presenza alla partita/ }).first();
+  await going.click();
+  await expect(play(plans)).toHaveCount(1);
+  await expect(watch(page.locator('body'))).toHaveCount(0);
+  await going.click();
+  await expect(watch(plans)).toHaveCount(1);
+  for (const screen of ['Calendario', 'Partita']) {
+    await nav.getByRole('button', { name: screen, exact: true }).click();
+    await expect(watch(page.getByRole('main')).first()).toBeVisible();
+    await expect(play(page.locator('body'))).toHaveCount(0);
+  }
+  await nav.getByRole('button', { name: 'Gruppo', exact: true }).click();
+  await expect(page.getByTestId('matchday-bar')).toContainText('Guarda in TV o Simula');
+  await page.screenshot({ path: test.info().outputPath('bar.png') });
+  await watch(page.getByTestId('matchday-bar')).click();
 
   const tv = page.getByTestId('tv-panel');
   await expect(tv).toBeVisible();

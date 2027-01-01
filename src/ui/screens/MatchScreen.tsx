@@ -554,6 +554,7 @@ export function MatchScreen() {
   const language = useLanguage();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
+  const onTv = useGameStore((s) => s.snapshot?.flags.matchOnTv ?? false);
   const snapshot = useGameStore((s) => s.snapshot);
   const matchId = useUiStore((s) => s.matchId);
   const [version, setVersion] = useState(0);
@@ -606,7 +607,7 @@ export function MatchScreen() {
                 disabled={busy}
                 onPress={() => run(startPlay, plan.matchId)}
               >
-                {t('liveMatch.play')}
+                {t(onTv ? 'liveMatch.watch' : 'liveMatch.play')}
               </FocusButton>
               <FocusButton
                 disabled={busy}

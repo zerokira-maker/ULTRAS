@@ -16566,6 +16566,7 @@
     "home": "Oggi si gioca in casa contro {opponent, il}, ore {kickoff}.",
     "away": "Oggi si gioca in trasferta contro {opponent, il}, ore {kickoff}.",
     "hint": "Per andare avanti scegli Gioca o Simula.",
+    "hintTv": "Non sei allo stadio. Per andare avanti scegli Guarda in TV o Simula.",
     "live": "La partita è in corso: finiscila per andare avanti.",
     "back": "Torna alla partita"
   },
@@ -16584,6 +16585,7 @@
     "noMatch": "Oggi la tua squadra non gioca. Qui trovi le partite recenti.",
     "todayTitle": "In programma oggi",
     "play": "Gioca",
+    "watch": "Guarda in TV",
     "simulate": "Simula",
     "pause": "Pausa",
     "resume": "Riprendi",

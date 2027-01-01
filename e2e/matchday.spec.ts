@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { answerPending, continueToMatchday, pressContinue } from './helpers';
+import { PLAY, answerPending, continueToMatchday, pressContinue } from './helpers';
 
 /** New game with the first club and default character, fixed seed. */
 async function newGame(page: Page, seed: string): Promise<void> {
@@ -38,7 +38,7 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
   // Home -> matchday -> Gioca
   await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
   await continueToMatchday(page);
-  await page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' }).first().click();
+  await page.getByTestId('match-plans').getByRole('button', { name: PLAY }).first().click();
   await expect(page.getByTestId('scoreboard')).toBeVisible();
 
   // The curva panel is there, but a level 0 protagonist does not lead the curva.

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import clubsFile from '../src/data/world/clubs.json' with { type: 'json' };
-import { answerPending, onMatchday, pressContinue, actionsIn } from './helpers';
+import { PLAY, answerPending, onMatchday, pressContinue, actionsIn } from './helpers';
 
 const goTo = (page: Page, name: string) =>
   page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
@@ -281,7 +281,7 @@ test('the leader chooses for the closed sector, and the match plan and the match
     await pressContinue(page);
     await page.waitForTimeout(300);
   }
-  await today.getByRole('button', { name: 'Gioca' }).click();
+  await today.getByRole('button', { name: PLAY }).click();
   await expect(page.getByTestId('curva-closed')).toContainText(
     'Settore chiuso: oggi la curva non è allo stadio.',
   );

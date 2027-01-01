@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { CONTINUE, continueToMatchday, onMatchday } from './helpers';
+import { PLAY, CONTINUE, continueToMatchday, onMatchday } from './helpers';
 
 /** New game, then Continue from Home until a match is played today (bounded). */
 async function newGameOnMatchday(page: Page): Promise<void> {
@@ -26,13 +26,13 @@ test('on match day Play and Simulate can be reached from any screen', async ({ p
   // A screen that has nothing to do with matches still says so, and offers both.
   await goTo(page, 'Gruppo');
   await expect(bar).toContainText('Oggi si gioca');
-  await expect(bar.getByRole('button', { name: 'Gioca' })).toBeVisible();
+  await expect(bar.getByRole('button', { name: PLAY })).toBeVisible();
   await expect(bar.getByRole('button', { name: 'Simula' })).toBeVisible();
 
   // The calendar offers them on today's row.
   await goTo(page, 'Calendario');
   const table = page.getByTestId('fixtures-table');
-  await expect(table.getByRole('button', { name: 'Gioca' })).toHaveCount(1);
+  await expect(table.getByRole('button', { name: PLAY })).toHaveCount(1);
   await expect(table.getByRole('button', { name: 'Simula' })).toHaveCount(1);
 
   // Simulating from the bar leads to the match; once played there is nothing left to offer.
@@ -41,7 +41,7 @@ test('on match day Play and Simulate can be reached from any screen', async ({ p
   await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
   await goTo(page, 'Calendario');
   await expect(table).toBeVisible();
-  await expect(table.getByRole('button', { name: 'Gioca' })).toHaveCount(0);
+  await expect(table.getByRole('button', { name: PLAY })).toHaveCount(0);
   await expect(bar).toHaveCount(0);
 });
 
@@ -64,7 +64,7 @@ test('Continue is off until the match is over: only Play or Simulate lead on', a
 
   // Left half way it is still to be finished.
   const bar = page.getByTestId('matchday-bar');
-  await bar.getByRole('button', { name: 'Gioca' }).click();
+  await bar.getByRole('button', { name: PLAY }).click();
   await expect(page.getByTestId('scoreboard')).toBeVisible();
   await goTo(page, 'Gruppo');
   await stillToday();
@@ -78,7 +78,7 @@ test('Continue is off until the match is over: only Play or Simulate lead on', a
 
 test('the next match starts at the speed chosen in the last one, not at that of "Simula il resto"', async ({ page }) => {
   await newGameOnMatchday(page);
-  const play = page.getByTestId('matchday-bar').getByRole('button', { name: 'Gioca' });
+  const play = page.getByTestId('matchday-bar').getByRole('button', { name: PLAY });
   await play.click();
   await expect(page.getByRole('radio', { name: '1×' })).toBeChecked();
   await page.getByRole('radio', { name: 'Occasioni' }).click();
@@ -95,7 +95,7 @@ test('a match left half way is offered again, and only that', async ({ page }) =
   const bar = page.getByTestId('matchday-bar');
 
   await goTo(page, 'Gruppo');
-  await bar.getByRole('button', { name: 'Gioca' }).click();
+  await bar.getByRole('button', { name: PLAY }).click();
   await expect(page.getByTestId('scoreboard')).toBeVisible();
   // The match screen needs no reminder.
   await expect(bar).toHaveCount(0);

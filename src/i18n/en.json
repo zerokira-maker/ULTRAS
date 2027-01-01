@@ -16566,6 +16566,7 @@
     "home": "Match day: at home to {opponent}, {kickoff} kick-off.",
     "away": "Match day: away at {opponent}, {kickoff} kick-off.",
     "hint": "To go on, choose Play or Simulate.",
+    "hintTv": "You are not at the stadium. To go on choose Watch on TV or Simulate.",
     "live": "The match is under way: finish it to go on.",
     "back": "Back to the match"
   },
@@ -16584,6 +16585,7 @@
     "noMatch": "Your team does not play today. Recent matches are listed below.",
     "todayTitle": "Scheduled today",
     "play": "Play",
+    "watch": "Watch on TV",
     "simulate": "Simulate",
     "pause": "Pause",
     "resume": "Resume",

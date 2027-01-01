@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { MatchPlanView } from '@/sim/career/views';
+import { useGameStore } from '../store/gameStore';
 import { FocusRegion } from '../components/FocusRegion';
 import { MatchDayActions } from '../screens/MatchDayActions';
 import styles from '../screens/screens.module.css';
@@ -10,6 +11,7 @@ import styles from '../screens/screens.module.css';
  */
 export function MatchDayBar({ plan, live }: { plan: MatchPlanView; live: boolean }) {
   const { t } = useTranslation();
+  const onTv = useGameStore((s) => s.snapshot?.flags.matchOnTv ?? false);
   return (
     <FocusRegion focusKey="matchday">
       <div data-testid="matchday-bar" className={styles.matchdayBar}>
@@ -20,7 +22,7 @@ export function MatchDayBar({ plan, live }: { plan: MatchPlanView; live: boolean
               kickoff: plan.kickoff,
             })}
           </strong>
-          <div className={styles.dim}>{t(live ? 'matchdayBar.live' : 'matchdayBar.hint')}</div>
+          <div className={styles.dim}>{t(live ? 'matchdayBar.live' : onTv ? 'matchdayBar.hintTv' : 'matchdayBar.hint')}</div>
         </div>
         <div className={styles.actions}>
           <MatchDayActions matchId={plan.matchId} />

@@ -6,6 +6,9 @@ import { expect, type Browser, type Locator, type Page } from '@playwright/test'
 export const CONTINUE = /^(Continua|Continue|Devi decidere|Decide first)$/;
 const DECIDE = /^(Devi decidere|Decide first)$/;
 
+/** Today's match, minute by minute: from the stadium, or on television for who is not there. */
+export const PLAY = /^(Gioca|Guarda in TV)$/;
+
 /** Rows of the inbox list, newest first. */
 export const inboxRows = (page: Page) => page.locator('[aria-labelledby="inbox-title"] li button');
 
@@ -42,7 +45,7 @@ export async function continueToMatchday(page: Page): Promise<void> {
     await button.click();
     await settled(page);
   }
-  await expect(page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' }).first()).toBeVisible();
+  await expect(page.getByTestId('match-plans').getByRole('button', { name: PLAY }).first()).toBeVisible();
 }
 
 /** Presses Continue and waits for the game to move on. A match still to be played today is simulated first. */
@@ -142,7 +145,7 @@ export async function playAsChantLeader(page: Page): Promise<void> {
   await expect(page.getByRole('dialog')).toBeHidden();
   await nav.getByRole('button', { name: 'Home', exact: true }).click();
 
-  const play = page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' });
+  const play = page.getByTestId('match-plans').getByRole('button', { name: PLAY });
   await continueToMatchday(page);
   await play.first().click();
   await expect(page.getByTestId('curva-panel')).toContainText('Lancia coro');
