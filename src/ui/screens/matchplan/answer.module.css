@@ -1,0 +1,23 @@
+/* The answer to an offer: where the button was, as wide as the panel. */
+.answer {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 16%, var(--bg-panel));
+}
+
+.answer strong,
+.answer svg {
+  color: color-mix(in srgb, var(--tone) 60%, white);
+}
+
+.yes {
+  --tone: var(--success);
+}
+
+.no {
+  --tone: var(--danger);
+}

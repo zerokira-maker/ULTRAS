@@ -23931,8 +23931,11 @@
     "none": "Se ne occupa {who}.",
     "ask": "Decide {who}. Puoi offrirti di occupartene tu, per questa partita: la risposta è una sola.",
     "askButton": "Offriti di occupartene",
-    "granted": "Per questa partita te ne occupi tu: {who} ha detto di sì.",
-    "refused": "Per questa partita non tocca a te: {who} ha detto di no."
+    "leader": "Chi guida il gruppo",
+    "granted": "Te ne occupi tu",
+    "grantedWhy": "{who} ha detto di sì, per questa partita.",
+    "refused": "Se ne occupa {who}",
+    "refusedWhy": "{who} ha detto di no, per questa partita."
   },
   "guide": {
     "inPerson": "Di persona",

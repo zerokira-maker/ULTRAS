@@ -29,6 +29,7 @@ export const ICONS = {
   scarf: <><path {...soft} d="M7 4h10v4l-3 3v9.500H9.500V11L7 8Z" /><path d="M7 4.500c3 1.7 7 1.7 10 0V8c0 1.3-1.5 2.5-3 3v9.500H9V11c-1.5-.6-2-1.7-2-3ZM9 14h5M9 17h5M14 11.300l3.5 6.2-2.3 1.3" /></>,
   /* states of the tree */
   check: <path d="m5 12.5 4.5 4.500L19 7.5" />,
+  cross: <path d="m6 6 12 12M18 6 6 18" />,
   lock: <><path {...soft} d="M5 11h14v9H5Z" /><path d="M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2ZM8 11V8a4 4 0 0 1 8 0v3" /></>,
   skip: <path d="m5 6 6 6-6 6M13 6l6 6-6 6" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,

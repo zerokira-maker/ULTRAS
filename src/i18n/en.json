@@ -23931,8 +23931,11 @@
     "none": "It is up to {who}.",
     "ask": "It is up to {who}. You can offer to see to it yourself for this match: there is only one answer.",
     "askButton": "Offer to see to it",
-    "granted": "It is up to you for this match: {who} said yes.",
-    "refused": "It is not up to you for this match: {who} said no."
+    "leader": "The group leader",
+    "granted": "It is up to you",
+    "grantedWhy": "{who} said yes, for this match.",
+    "refused": "It is up to {who}",
+    "refusedWhy": "{who} said no, for this match."
   },
   "guide": {
     "inPerson": "In person",

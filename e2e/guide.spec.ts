@@ -166,23 +166,40 @@ test('the tree says where he is, what is missing, and lets him apply', async ({ 
   await expect(node(page, 'Responsabile sede')).toHaveAttribute('data-state', 'open');
 });
 
-test('the match plan says who is in charge, and he may offer once', async ({ page }) => {
-  await openSave(page, asRole(exported, 'social-media-manager'));
-  await go(page, 'Piano partita');
-  // Not his job and not his level: no button at all.
-  const choreography = page.getByTestId('access-choreography');
-  await expect(choreography).toContainText('Se ne occupa');
-  await expect(choreography.getByRole('button')).toHaveCount(0);
+// Friends of everybody, or of nobody: the two answers, as good as sure.
+for (const trust of [100, -100])
+  test(`the match plan says who is in charge, and he may offer once (${trust})`, async ({ page }) => {
+    await openSave(
+      page,
+      asRole(exported, 'social-media-manager', (world, me, group) => {
+        me.status.respect = trust > 0 ? 100 : 0;
+        for (const id of group.memberIds)
+          if (id !== me.id) world.relations[[id, me.id].sort().join('|')] = { value: trust, label: null };
+      }),
+    );
+    await go(page, 'Piano partita');
+    // Not his job and not his level: no button at all.
+    const choreography = page.getByTestId('access-choreography');
+    await expect(choreography).toContainText('Se ne occupa');
+    await expect(choreography.getByRole('button')).toHaveCount(0);
 
-  // The banners he can offer to see to, once the plan is open: one answer, whatever it is.
-  const banners = page.getByTestId('access-banners');
-  const offer = banners.getByRole('button', { name: 'Offriti di occupartene' });
-  for (let i = 0; i < 20 && (await offer.count()) === 0; i++) {
+    // The banners he can offer to see to, once the plan is open: one answer, whatever it is.
+    const banners = page.getByTestId('access-banners');
+    const offer = banners.getByRole('button', { name: 'Offriti di occupartene' });
+    for (let i = 0; i < 20 && (await offer.count()) === 0; i++) {
+      await answerPending(page);
+      await pressContinue(page);
+    }
     await answerPending(page);
-    await pressContinue(page);
-  }
-  await answerPending(page);
-  await offer.click();
-  await expect(banners).toContainText(/ha detto di (sì|no)/);
-  await expect(offer).toHaveAttribute('aria-disabled', 'true');
-});
+    await offer.click();
+    // In place of the button, and with the focus: green for a yes, red for a no.
+    const answer = banners.locator('[data-answer]');
+    await expect(answer).toHaveText(/^(Te ne occupi tu.+ ha detto di sì|Se ne occupa .+ ha detto di no), per questa partita\.$/);
+    await expect(answer).toBeFocused();
+    await expect(answer).toBeInViewport();
+    await expect(offer).toHaveCount(0);
+    // Still there after leaving the screen.
+    await go(page, 'Carriera');
+    await go(page, 'Piano partita');
+    await expect(answer).toBeVisible();
+  });

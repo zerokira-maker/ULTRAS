@@ -3,7 +3,6 @@ import { MATCH_PARTS, type MatchPart } from '@/data/schemas/powersBalance';
 import { canEdit } from '@/sim/career/powers';
 import type { MatchdayPlanView } from '@/sim/support/views';
 import { FactWord } from '../../guide/Words';
-import { useKeptFocus } from '../curva/useKeptFocus';
 import { PartAccess } from './PartAccess';
 import { choiceOf } from './logic';
 import styles from '../screens.module.css';
@@ -17,14 +16,13 @@ export const hasPanel = (view: MatchdayPlanView, part: MatchPart): boolean =>
 /** What others decide for this match, one line each: who sees to it, what they chose, and the button to offer. */
 export function OthersPanel({ view, onAsked }: { view: MatchdayPlanView; onAsked: () => void }) {
   const { t } = useTranslation();
-  const kept = useKeptFocus(view, MATCH_PARTS.map((p) => `ask-${p}`));
   const match = view.match;
   // The trip has a screen of its own.
   const parts = MATCH_PARTS.filter((p) => p !== 'trip' && !hasPanel(view, p));
   if (!match || parts.length === 0) return null;
   const open = view.lockedReason === null;
   return (
-    <section {...kept} className={styles.panel} aria-labelledby="plan-others-title" data-testid="plan-others">
+    <section className={styles.panel} aria-labelledby="plan-others-title" data-testid="plan-others">
       <h2 id="plan-others-title">
         <FactWord topic="word.plan.others" label={t(open ? 'planOthers.title' : 'planOthers.locked')} />
       </h2>
