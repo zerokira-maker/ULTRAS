@@ -224,6 +224,39 @@ describe('match sound: what is heard is also seen', () => {
   });
 });
 
+describe('match sound: the shot view', () => {
+  const m = matches[0]!;
+  const body = {} as Extract<Cue, { kind: 'save' }>['body'];
+  const post = (part: 'post' | 'bar' | 'angle'): Cue => ({ kind: 'woodwork', side: 'home', part, x: 0, y: 0 });
+  /** Roar of ours, after that many seconds. */
+  const roar = (cue: Cue, close = true, seconds = 1 / 60) => {
+    const score = new Score(audio, standsCfg, m.view, 'home');
+    score.take(cue, false, close);
+    for (let i = 0; i < Math.round(seconds * 60); i++) score.tick(0, 'home');
+    return [score.ours.roar, score.theirs.roar] as const;
+  };
+
+  it('a save and the post bring a roar, the bar a slightly louder one, never as loud as a goal; then it dies away', () => {
+    const [save] = roar({ kind: 'save', side: 'away', body });
+    const [hit] = roar(post('post'));
+    const [bar] = roar(post('bar'));
+    const [goal] = roar({ kind: 'goal', side: 'home', x: 0, y: 0 });
+    expect(save).toBeGreaterThan(0);
+    expect(hit).toBeCloseTo(save);
+    expect(bar).toBeGreaterThan(hit);
+    expect(roar(post('angle'))[0]).toBeCloseTo(bar);
+    expect(goal).toBeGreaterThan(bar);
+    expect(roar(post('bar'))[1]).toBe(0);
+    expect(roar(post('bar'), true, 1)[0]).toBeLessThan(bar);
+    expect(roar(post('bar'), true, audio.crowd.near.seconds + 0.1)[0]).toBe(0);
+  });
+
+  it('on the pitch seen from above nothing changes', () => {
+    expect(roar(post('bar'), false)[0]).toBe(0);
+    expect(roar({ kind: 'save', side: 'away', body }, false)[0]).toBe(0);
+  });
+});
+
 describe('match sound: the same match sounds the same', () => {
   const told = (heard: Heard[]) => heard.map(({ sound, line }) => `${line.id} ${JSON.stringify(sound)}`);
   it('at any speed and frame rate, on the pitch, with still pictures and with the chronicle alone', () => {

@@ -158,7 +158,7 @@ export function useMatchPlayback(
   useEffect(() => {
     if (!player || !running) return;
     player.onCue = (cue, spot) => {
-      score?.take(cue, spot);
+      score?.take(cue, spot, show?.frozen);
       if (cue.kind === 'reveal') apply({ type: 'next' });
       else listener.current?.cue(cue);
     };

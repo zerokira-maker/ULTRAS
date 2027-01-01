@@ -382,6 +382,8 @@ export const audioSchema = z.object({
     danger: z.tuple([share, share, share, share]),
     /** Roar of a goal: at the start and at the end of the joy. */
     joy: z.tuple([share, share]),
+    /** Roar of who was shooting, in the shot view: a save, the post, the bar or the angle; it dies away in `seconds`. */
+    near: z.object({ save: share, post: share, bar: share, angle: share, seconds: positive }),
     /** Murmur in each mood, against the usual one. */
     moods: z.record(z.enum(MOODS), z.number().min(0).max(2)),
     /** Seconds a crowd takes to rise and to go down. */

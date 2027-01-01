@@ -26,6 +26,7 @@
     "level": [0.45, 1],
     "danger": [0, 0.12, 0.3, 0.55],
     "joy": [1, 0.35],
+    "near": { "save": 0.75, "post": 0.75, "bar": 0.92, "angle": 0.92, "seconds": 2.2 },
     "moods": {
       "usual": 1,
       "joy": 1,
