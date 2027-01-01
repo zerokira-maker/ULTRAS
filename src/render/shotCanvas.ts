@@ -242,21 +242,29 @@ export class ShotPainter {
     ctx.fillStyle = '#1b2029';
     this.shape(ctx, [[front, -40, 0], [front, W + 40, 0], [front + 16, W + 40, 13], [front + 16, -40, 13]]);
     ctx.fill();
-    ctx.save();
-    ctx.filter = `blur(${(this.rem * 0.09).toFixed(1)}px)`;
+    // Drawn sharp on a sheet of its own, and blurred once: a filter on every arc stops the game for seconds.
+    const sheet = document.createElement('canvas');
+    sheet.width = ctx.canvas.width;
+    sheet.height = ctx.canvas.height;
+    const people = sheet.getContext('2d') as CanvasRenderingContext2D;
+    people.setTransform(ctx.getTransform());
     for (let row = 0; row < 15; row++) {
       for (let i = 0; i < 150; i++) {
         const n = row * 150 + i;
         if (unitOf(stage.seed, n, 5) > 0.15 + 0.8 * sector.filled) continue;
         const u = unitOf(stage.seed, n, 6);
         this.point(front + 1 + row, -26 + i * 0.8 + u * 0.4, 1.5 + row * 0.8 + u * 0.3);
-        ctx.globalAlpha = 0.4 + 0.35 * unitOf(stage.seed, n, 7);
-        ctx.fillStyle = u < 0.4 ? first : u < 0.65 ? second : u < 0.85 ? '#59606e' : '#c9a68a';
-        ctx.beginPath();
-        ctx.arc(this.X, this.Y, this.S * 0.3, 0, Math.PI * 2);
-        ctx.fill();
+        people.globalAlpha = 0.4 + 0.35 * unitOf(stage.seed, n, 7);
+        people.fillStyle = u < 0.4 ? first : u < 0.65 ? second : u < 0.85 ? '#59606e' : '#c9a68a';
+        people.beginPath();
+        people.arc(this.X, this.Y, this.S * 0.3, 0, Math.PI * 2);
+        people.fill();
       }
     }
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.filter = `blur(${(this.rem * 0.09).toFixed(1)}px)`;
+    ctx.drawImage(sheet, 0, 0);
     ctx.restore();
     // The wall in front of them.
     ctx.fillStyle = '#12161d';
