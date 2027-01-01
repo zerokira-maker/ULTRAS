@@ -1340,7 +1340,8 @@
     "fanbases": "Fanbases",
     "society": "Club affairs",
     "news": "Media",
-    "matchplan": "Match plan"
+    "matchplan": "Match plan",
+    "banners": "Banners"
   },
   "start": {
     "subtitle": "Terrace management",
@@ -24080,7 +24081,8 @@
       "honours": "Who won the leagues and the cup, season by season.",
       "club": "The page of a team: strength, objective, footballers, results and the relations of its fanbase.",
       "settings": "Language, text size, match, sound, autosave, what stops Continue.",
-      "saves": "Save the game, pick up another one, or take it to another computer with a file."
+      "saves": "Save the game, pick up another one, or take it to another computer with a file.",
+      "banners": "The stolen historic banners: the ones your group has taken and the history of every theft between fanbases."
     },
     "word": {
       "top": {
@@ -24789,5 +24791,45 @@
   "noGroupUi": {
     "text": "There is no group to frequent in the curva today. Sooner or later a new one will be born.",
     "choose": "Your group has disbanded. Choose where to start again in the Group screen."
+  },
+  "bannersUi": {
+    "tabs": "Parts of the Banners screen",
+    "tab": {
+      "ours": "Ours",
+      "history": "History"
+    },
+    "rule": "A burned banner is the end of the group it belonged to.",
+    "remains": "Remains of the {club} banner",
+    "of": "It belonged to {group}",
+    "fans": "{club} fans",
+    "takenOn": "Taken on {date}",
+    "burnedOn": "Burned on {date}",
+    "burn": "Burn",
+    "confirmTitle": "Burn the banner of {group}?",
+    "confirmBody": "{group} will disband and {club} fans will not forget it. There is no going back.",
+    "noneOurs": "{group} have never taken a banner.",
+    "who": {
+      "you": "You are at the top of {group}: only you decide whether and when to burn a banner.",
+      "others": "Whether and when to burn a banner is up to whoever is at the top of {group}: {names}.",
+      "nobody": "Burning a banner is up to whoever is at the top of {group}, and today that place is empty.",
+      "noGroup": "You have no group today. The banners of groups that are gone stay in the history."
+    },
+    "filter": "Which thefts",
+    "all": "All",
+    "team": "Team",
+    "everyTeam": "All",
+    "column": {
+      "date": "Date",
+      "by": "Who took it",
+      "from": "From whom",
+      "fate": "How it ended"
+    },
+    "fate": {
+      "burned": "Burned on {date}",
+      "kept": "Kept"
+    },
+    "noHistory": "No banner has been stolen so far.",
+    "noMatch": "No theft with these filters.",
+    "more": "Show more thefts"
   }
 }

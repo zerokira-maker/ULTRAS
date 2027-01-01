@@ -1,3 +1,4 @@
+import { BannersScreen } from '../screens/BannersScreen';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
@@ -70,6 +71,7 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   trips: TripsScreen,
   economy: EconomyScreen,
   inventory: InventoryScreen,
+  banners: BannersScreen,
   justice: JusticeScreen,
   cup: CupScreen,
   honours: HonoursScreen,

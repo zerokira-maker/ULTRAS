@@ -11,7 +11,7 @@ import type { Deed } from '@/data/schemas/powersBalance';
 export const SCREEN_ICON: Record<Screen, IconName> = {
   home: 'home', inbox: 'inbox', profile: 'person', career: 'tree', group: 'group', members: 'roster', orgchart: 'chart', curva: 'stand', fanbases: 'fanbases',
   society: 'building', news: 'news', standings: 'ranking', results: 'scoreboard', fixtures: 'calendar', match: 'ball', matchplan: 'plan', trips: 'bus',
-  economy: 'coins', inventory: 'key', justice: 'scales', cup: 'cup', honours: 'medal', club: 'badge', settings: 'sliders', saves: 'save',
+  economy: 'coins', inventory: 'key', banners: 'banner', justice: 'scales', cup: 'cup', honours: 'medal', club: 'badge', settings: 'sliders', saves: 'save',
 };
 
 /** By id of the role (roles.json). A role without a line shows a person. */

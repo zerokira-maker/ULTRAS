@@ -1340,7 +1340,8 @@
     "fanbases": "Tifoserie",
     "society": "Società",
     "news": "Media",
-    "matchplan": "Piano partita"
+    "matchplan": "Piano partita",
+    "banners": "Pezze"
   },
   "start": {
     "subtitle": "Gestionale della curva",
@@ -24080,7 +24081,8 @@
       "honours": "Chi ha vinto i campionati e la coppa, stagione per stagione.",
       "club": "La scheda di una squadra: forza, obiettivo, calciatori, risultati e rapporti della sua tifoseria.",
       "settings": "Lingua, dimensione del testo, partita, audio, salvataggio automatico, cosa ferma il Continua.",
-      "saves": "Salva la partita, riprendine un'altra, o portala su un altro computer con un file."
+      "saves": "Salva la partita, riprendine un'altra, o portala su un altro computer con un file.",
+      "banners": "Le pezze rubate: quelle prese dal tuo gruppo e lo storico di tutti i furti tra le tifoserie."
     },
     "word": {
       "top": {
@@ -24789,5 +24791,45 @@
   "noGroupUi": {
     "text": "In curva oggi non c'è nessun gruppo da frequentare. Prima o poi ne nascerà uno nuovo.",
     "choose": "Il tuo gruppo si è sciolto. Scegli da dove ripartire nella schermata Gruppo."
+  },
+  "bannersUi": {
+    "tabs": "Parti della schermata Pezze",
+    "tab": {
+      "ours": "Le nostre",
+      "history": "Storico"
+    },
+    "rule": "Una pezza bruciata è la fine del gruppo a cui apparteneva.",
+    "remains": "Resti della pezza di {club}",
+    "of": "Era di {group}",
+    "fans": "Tifosi {club, del}",
+    "takenOn": "Presa il {date}",
+    "burnedOn": "Bruciata il {date}",
+    "burn": "Brucia",
+    "confirmTitle": "Bruciare la pezza di {group}?",
+    "confirmBody": "{group} si scioglierà e i tifosi {club, del} non lo dimenticheranno. Non si torna indietro.",
+    "noneOurs": "{group} non ha mai preso una pezza.",
+    "who": {
+      "you": "Sei al vertice di {group}: se e quando bruciare una pezza lo decidi solo tu.",
+      "others": "Se e quando bruciare una pezza lo decide chi è al vertice di {group}: {names}.",
+      "nobody": "Bruciare una pezza spetta a chi è al vertice di {group}, e oggi quel posto è vuoto.",
+      "noGroup": "Oggi non hai un gruppo. Le pezze dei gruppi che non ci sono più restano nello storico."
+    },
+    "filter": "Quali furti",
+    "all": "Tutti",
+    "team": "Squadra",
+    "everyTeam": "Tutte",
+    "column": {
+      "date": "Data",
+      "by": "Chi l'ha presa",
+      "from": "A chi",
+      "fate": "Com'è finita"
+    },
+    "fate": {
+      "burned": "Bruciata il {date}",
+      "kept": "Conservata"
+    },
+    "noHistory": "Finora nessuna pezza è stata rubata.",
+    "noMatch": "Nessun furto con questi filtri.",
+    "more": "Mostra altri furti"
   }
 }

@@ -2,6 +2,7 @@
 import { createStore, useStore } from 'zustand';
 import { FANBASES_DEFAULT, type FanbasesUiState } from './screens/fanbases/logic';
 import { JUSTICE_DEFAULT, type JusticeUiState } from './screens/justice/logic';
+import { BANNERS_DEFAULT, type BannersUiState } from './screens/banners/logic';
 import { MEDIA_DEFAULT, type MediaUiState } from './screens/media/logic';
 
 export const SCREENS = [
@@ -24,6 +25,7 @@ export const SCREENS = [
   'trips',
   'economy',
   'inventory',
+  'banners',
   'justice',
   'cup',
   'honours',
@@ -56,6 +58,8 @@ export interface UiState {
   fanbases: FanbasesUiState;
   /** Media screen: tab, news filter and last choices. Kept while other screens are visited. */
   media: MediaUiState;
+  /** Tab and filters of the «Pezze» screen. */
+  banners: BannersUiState;
   /** Justice screen: tab and trial looked at. Kept while other screens are visited. */
   justice: JusticeUiState;
   /** Screen the club screen returns to with Back. */
@@ -99,6 +103,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   returnMessageId: null,
   fanbases: FANBASES_DEFAULT,
   media: MEDIA_DEFAULT,
+  banners: BANNERS_DEFAULT,
   justice: JUSTICE_DEFAULT,
   returnScreen: 'home',
   openMessageId: null,
