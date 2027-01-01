@@ -330,7 +330,7 @@
           "study": "The match against {opponent} was {when}: you skipped classes to be there. Standing: {standing}.",
           "work": "The match against {opponent} was {when}: you left work to be there. They noticed at the office. Standing: {standing}. At {warnAt} or lower your boss may call you in; below {firedAt} you lose the job.",
           "shift": "The match against {opponent} was {when} and fell on your shift: you skipped it. Standing: {standing}. At {warnAt} or lower your boss may call you in; below {firedAt} you lose the job.",
-          "self": "The match against {opponent} was {when}: you put off a job to be there and the client did not take it well. Standing: {standing}."
+          "denied": "The match against {opponent} was {when}. They had refused you leave, and you went all the same. Standing: {standing}. At {warnAt} or lower your boss may call you in; below {firedAt} you lose the job."
         }
       },
       "fired": {
@@ -371,6 +371,10 @@
       "expelled": {
         "title": "Out of the group",
         "body": "The board of {group} has decided: you are out. They wanted your card back."
+      },
+      "lostWork": {
+        "title": "Work put off",
+        "body": "For the match against {opponent} you put off a job. It cost you €{lost}."
       }
     },
     "group": {
@@ -668,7 +672,9 @@
       "unknownGroup": "This group is not in the curva.",
       "sameGroup": "You already frequent this group.",
       "partnerAge": "You must be at least 18 to start in a relationship.",
-      "below": "It is a step below where you are: nobody applies downwards."
+      "below": "It is a step below where you are: nobody applies downwards.",
+      "noLeave": "You need no leave for this match, or you already have the answer.",
+      "leaveEarly": "It is too early to ask for this leave."
     },
     "events": {
       "decisionNotFound": "Decision not found.",
@@ -1333,6 +1339,7 @@
     "club": "Club",
     "profile": "Profile",
     "career": "Career",
+    "work": "Work",
     "group": "Group",
     "members": "Members",
     "orgchart": "Org chart",
@@ -16717,8 +16724,11 @@
     },
     "commitment": {
       "free": "You're {me, gender(m: free; f: free)}",
-      "work": "You may have to work ({risk}%)",
-      "study": "You may have classes ({risk}%)"
+      "ask": "You're at work: you need leave",
+      "granted": "You have leave from work",
+      "denied": "Leave refused at work",
+      "pay": "You put work off: {lost} less",
+      "study": "You skip lessons"
     },
     "nextStep": "The next step",
     "openTree": "Open the tree of roles"
@@ -24097,7 +24107,8 @@
       "club": "The page of a team: strength, objective, footballers, results and the relations of its fanbase.",
       "settings": "Language, text size, match, sound, autosave, what stops Continue.",
       "saves": "Save the game, pick up another one, or take it to another computer with a file.",
-      "banners": "The stolen historic banners: the ones your group has taken and the history of every theft between fanbases."
+      "banners": "The stolen historic banners: the ones your group has taken and the history of every theft between fanbases.",
+      "work": "Your week, hour by hour: when you work and when the team plays. If the two overlap, this is where you ask for leave."
     },
     "word": {
       "top": {
@@ -24144,7 +24155,7 @@
         "attendance": "The matches you have seen live. In the curva and away from home they bring respect, and those of this season count when you apply.",
         "tasks": "The tasks you completed and those that went wrong, expired or were refused.",
         "injury": "Until you recover you do not go to the match, and the goals that need the stadium are on hold.",
-        "job": "Work brings the salary and takes your time. If a match falls in working hours it may mean an absence, and your standing at work drops.",
+        "job": "Work brings the salary and takes your time. If a match falls in working hours, you can ask for leave on the Work screen. Without it, it is an absence.",
         "occupation": "It decides salary, expenses, hours and how easy it is to get free for a match.",
         "salary": "It comes at the end of the month, together with the fixed expenses. What is left is yours.",
         "absences": "The times the match took the place of work or study. Each one lowers your standing, which then climbs back slowly.",
@@ -24442,7 +24453,7 @@
         "student": "Little money and a lot of time. Absences weigh little.",
         "worker": "A safe salary and almost every weekend free. In midweek a match may cost an absence, above all in the daytime. Too many absences and the job is gone.",
         "shift-worker": "You earn a little more, but shifts fall on weekends too. Too many absences and the job is gone.",
-        "self-employed": "You may earn more than anybody, and nobody can fire you. There are more expenses too.",
+        "self-employed": "You may earn more than anybody, and nobody can fire you. There are more expenses too, and when a match falls on your work you lose those earnings.",
         "unemployed": "All the time in the world and no salary.",
         "neighbourhood": "A detail of your story: it gives no advantage.",
         "partner": "A relationship asks for time, but if it goes well it keeps morale up. It can end, or begin later on.",
@@ -24460,6 +24471,11 @@
       },
       "clash": {
         "phases": "A clash has three moments. In the approach it is organization, surprise and ground that count; in the contact physique, courage and material; in holding on, cohesion and morale. Numbers always weigh. If one side breaks before, the last moment is never played."
+      },
+      "work": {
+        "matches": "Besides the ninety minutes, getting there and back counts too. An away match can take the whole day.",
+        "standing": "How happy they are with you at work or in your studies. Every absence lowers it, then it climbs back slowly. With a high standing leave is easier to get.",
+        "leaves": "Every leave you get makes the next one harder. The count starts again with the new season."
       }
     }
   },
@@ -24712,6 +24728,11 @@
       "title": "Drop by the headquarters: {group}",
       "note": "Every visit makes you known.",
       "button": "Drop by"
+    },
+    "leave": {
+      "title": "Ask for leave: {opponent}",
+      "note": "The match falls in working hours. Going without leave is an absence.",
+      "button": "Open Work"
     }
   },
   "planOthers": {
@@ -24861,5 +24882,52 @@
     "found_zero": "No results",
     "found_one": "{count} result",
     "found": "{count} results"
+  },
+  "work": {
+    "title": "Work",
+    "calendar": "Calendar of the week",
+    "before": "Previous week",
+    "after": "Next week",
+    "now": "This week",
+    "week": "{from} – {to}",
+    "hours": {
+      "worker": "Monday to Friday, 8 am to 5 pm.",
+      "shift-worker": "Five days a week, ten hours a day, weekends included. Days and hours change every month.",
+      "self-employed": "A few scattered hours, different every week. Sometimes on Sunday too.",
+      "student": "Lessons Monday to Friday, 8 am to 2 pm. July and August off.",
+      "unemployed": "No hours: you are always available."
+    },
+    "standing": "Standing: {value}",
+    "limits": "(at {warnAt} or lower your boss may call you in, below {firedBelow} you lose the job)",
+    "leaves": "Leaves granted this season: {count}",
+    "matches": "Matches of the week",
+    "noMatches": "No matches this week.",
+    "block": {
+      "work": "Work",
+      "lessons": "Lessons",
+      "arrival": "Arrival",
+      "journey": "Journey"
+    },
+    "legend": {
+      "work": "Work or lessons",
+      "match": "Match",
+      "way": "Arrival or journey",
+      "clash": "Overlaps"
+    },
+    "timesHome": "at the ground from {leave}, kick-off {kickoff}, over by {back}",
+    "timesAway": "leaving {leave}, kick-off {kickoff}, back {back}",
+    "played": "Already played",
+    "ask": "It falls in working hours. There is only one answer.",
+    "askButton": "Ask for leave",
+    "early": "It falls in working hours. You can ask for leave from {date, day}.",
+    "granted": "Leave granted",
+    "grantedWhy": "Your boss said yes, for this match.",
+    "denied": "Leave refused",
+    "deniedWhy": "Your boss said no. If you go, the absence weighs more.",
+    "free": {
+      "free": "You're {me, gender(m: free; f: free)}.",
+      "pay": "You put work off: no leave needed, but {lost} less.",
+      "study": "You skip lessons: no leave needed, but your standing drops a little."
+    }
   }
 }

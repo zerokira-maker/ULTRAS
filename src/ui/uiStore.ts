@@ -10,6 +10,7 @@ export const SCREENS = [
   'inbox',
   'profile',
   'career',
+  'work',
   'group',
   'members',
   'orgchart',

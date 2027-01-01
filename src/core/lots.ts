@@ -108,6 +108,7 @@ export const LOT_SALTS = {
     quit: 'cashbox.quit',
     leak: 'cashbox.leak',
   },
+  work: { hours: 'shift-hours', leave: 'shift-leave' },
   purse: { offer: 'purse.offer', pay: 'purse.pay' },
   politics: {
     climate: 'government.climate',

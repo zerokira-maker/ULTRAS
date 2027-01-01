@@ -48,6 +48,7 @@ const ALLOWED: Record<string, string[]> = {
     'news.daspo-wave.body',
     'news.stadium-works.title',
     'news.transport-strike',
+    'work.hours',
   ],
   'an appointment that is not a match': [
     'event.dp-late-payers',

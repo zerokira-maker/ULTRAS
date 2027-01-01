@@ -330,7 +330,7 @@
           "study": "La partita contro {opponent} era {when}: per andarci hai saltato le lezioni. Rendimento: {standing}.",
           "work": "La partita contro {opponent} era {when}: per andarci hai lasciato il lavoro. In ufficio se ne sono accorti. Rendimento: {standing}. Da {warnAt} in giù il capo può convocarti; sotto {firedAt} perdi il posto.",
           "shift": "La partita contro {opponent} era {when} e cadeva sul tuo turno: l’hai saltato. Rendimento: {standing}. Da {warnAt} in giù il capo può convocarti; sotto {firedAt} perdi il posto.",
-          "self": "La partita contro {opponent} era {when}: per andarci hai rimandato un lavoro e il cliente non l’ha presa bene. Rendimento: {standing}."
+          "denied": "La partita contro {opponent} era {when}. Il permesso te l'avevano negato, e ci sei andato lo stesso. Rendimento: {standing}. Da {warnAt} in giù il capo può convocarti; sotto {firedAt} perdi il posto."
         }
       },
       "fired": {
@@ -371,6 +371,10 @@
       "expelled": {
         "title": "Fuori dal gruppo",
         "body": "Il direttivo del gruppo {group} ha deciso: sei fuori. La tessera l'hanno voluta indietro."
+      },
+      "lostWork": {
+        "title": "Lavoro rimandato",
+        "body": "Per la partita contro {opponent} hai rimandato un lavoro. Ci hai rimesso {lost} €."
       }
     },
     "group": {
@@ -668,7 +672,9 @@
       "unknownGroup": "Gruppo non presente in curva.",
       "sameGroup": "Frequenti già questo gruppo.",
       "partnerAge": "Per avere già una relazione servono almeno 18 anni.",
-      "below": "È un gradino più in basso di dove sei: non ci si candida all'indietro."
+      "below": "È un gradino più in basso di dove sei: non ci si candida all'indietro.",
+      "noLeave": "Per questa partita non serve un permesso, o hai già avuto la risposta.",
+      "leaveEarly": "È troppo presto per chiedere questo permesso."
     },
     "events": {
       "decisionNotFound": "Decisione non trovata.",
@@ -1333,6 +1339,7 @@
     "club": "Scheda club",
     "profile": "Profilo",
     "career": "Carriera",
+    "work": "Lavoro",
     "group": "Gruppo",
     "members": "Membri",
     "orgchart": "Organigramma",
@@ -16717,8 +16724,11 @@
     },
     "commitment": {
       "free": "Sei {me, gender(m: libero; f: libera)}",
-      "work": "Potresti lavorare ({risk}%)",
-      "study": "Potresti avere lezione ({risk}%)"
+      "ask": "Sei al lavoro: serve il permesso",
+      "granted": "Hai il permesso dal lavoro",
+      "denied": "Permesso negato dal lavoro",
+      "pay": "Rimandi il lavoro: {lost} in meno",
+      "study": "Salti le lezioni"
     },
     "nextStep": "Il prossimo passo",
     "openTree": "Apri l'albero dei ruoli"
@@ -24097,7 +24107,8 @@
       "club": "La scheda di una squadra: forza, obiettivo, calciatori, risultati e rapporti della sua tifoseria.",
       "settings": "Lingua, dimensione del testo, partita, audio, salvataggio automatico, cosa ferma il Continua.",
       "saves": "Salva la partita, riprendine un'altra, o portala su un altro computer con un file.",
-      "banners": "Le pezze rubate: quelle prese dal tuo gruppo e lo storico di tutti i furti tra le tifoserie."
+      "banners": "Le pezze rubate: quelle prese dal tuo gruppo e lo storico di tutti i furti tra le tifoserie.",
+      "work": "La tua settimana, ora per ora: quando lavori e quando gioca la squadra. Se le due cose si sovrappongono, da qui chiedi il permesso."
     },
     "word": {
       "top": {
@@ -24144,7 +24155,7 @@
         "attendance": "Le partite che hai visto dal vivo. In curva e in trasferta danno rispetto, e quelle della stagione contano quando ti candidi.",
         "tasks": "I compiti portati a termine e quelli andati male, scaduti o rifiutati.",
         "injury": "Finché non guarisci non vai alla partita, e gli obiettivi che si fanno allo stadio restano fermi.",
-        "job": "Il lavoro dà lo stipendio e si prende il tuo tempo. Se una partita cade in orario di lavoro può scattare un'assenza, e il rendimento cala.",
+        "job": "Il lavoro dà lo stipendio e si prende il tuo tempo. Se una partita cade in orario di lavoro, nella schermata Lavoro puoi chiedere il permesso. Senza, è un'assenza.",
         "occupation": "Decide lo stipendio, le spese, gli orari e quanto è facile liberarsi per una partita.",
         "salary": "Arriva a fine mese, insieme alle spese fisse. Quello che avanza è tuo.",
         "absences": "Le volte che la partita si è presa il posto del lavoro o dello studio. Ognuna fa calare il rendimento, che poi risale piano.",
@@ -24442,7 +24453,7 @@
         "student": "Pochi soldi e molto tempo. Le assenze pesano poco.",
         "worker": "Uno stipendio sicuro e quasi tutti i fine settimana liberi. In settimana una partita può costare un'assenza, soprattutto di giorno. Con troppe assenze si perde il posto.",
         "shift-worker": "Si guadagna un po' di più, ma i turni capitano anche nel fine settimana. Con troppe assenze si perde il posto.",
-        "self-employed": "Puoi guadagnare più di tutti, e nessuno può licenziarti. Hai anche più spese.",
+        "self-employed": "Puoi guadagnare più di tutti, e nessuno può licenziarti. Hai anche più spese, e quando la partita cade sul lavoro perdi quel guadagno.",
         "unemployed": "Tutto il tempo del mondo e nessuno stipendio.",
         "neighbourhood": "Un dettaglio della tua storia: non dà vantaggi.",
         "partner": "Una storia chiede tempo, ma se va bene tiene su il morale. Può finire, o cominciare più avanti.",
@@ -24460,6 +24471,11 @@
       },
       "clash": {
         "phases": "Uno scontro ha tre momenti. Nell'avvicinamento contano organizzazione, sorpresa e terreno; nel contatto fisico, coraggio e materiale; nella tenuta coesione e morale. Il numero pesa sempre. Se una parte si rompe prima, la tenuta non si gioca."
+      },
+      "work": {
+        "matches": "Oltre ai novanta minuti conta il tempo per arrivare e per tornare. In trasferta può portarsi via tutta la giornata.",
+        "standing": "Quanto sono contenti di te al lavoro o nello studio. Ogni assenza lo fa calare, poi risale piano. Con un rendimento alto è più facile avere un permesso.",
+        "leaves": "Ogni permesso avuto rende più difficile il prossimo. Il conto riparte con la nuova stagione."
       }
     }
   },
@@ -24712,6 +24728,11 @@
       "title": "Passa in sede: {group}",
       "note": "Ogni passaggio ti fa conoscere.",
       "button": "Passa in sede"
+    },
+    "leave": {
+      "title": "Chiedi il permesso: {opponent}",
+      "note": "La partita cade in orario di lavoro. Se ci vai senza permesso è un'assenza.",
+      "button": "Apri Lavoro"
     }
   },
   "planOthers": {
@@ -24861,5 +24882,52 @@
     "found_zero": "Nessun risultato",
     "found_one": "{count} risultato",
     "found": "{count} risultati"
+  },
+  "work": {
+    "title": "Lavoro",
+    "calendar": "Calendario della settimana",
+    "before": "Settimana prima",
+    "after": "Settimana dopo",
+    "now": "Questa settimana",
+    "week": "{from} – {to}",
+    "hours": {
+      "worker": "Dal lunedì al venerdì, dalle 8 alle 17.",
+      "shift-worker": "Cinque giorni a settimana, dieci ore al giorno, anche nel weekend. Giorni e orario cambiano ogni mese.",
+      "self-employed": "Poche ore sparse, diverse ogni settimana. A volte anche la domenica.",
+      "student": "Lezioni dal lunedì al venerdì, dalle 8 alle 14. Luglio e agosto liberi.",
+      "unemployed": "Nessun orario: sei sempre disponibile."
+    },
+    "standing": "Rendimento: {value}",
+    "limits": "(da {warnAt} in giù il capo può convocarti, sotto {firedBelow} perdi il posto)",
+    "leaves": "Permessi avuti in stagione: {count}",
+    "matches": "Partite della settimana",
+    "noMatches": "Nessuna partita in questa settimana.",
+    "block": {
+      "work": "Lavoro",
+      "lessons": "Lezioni",
+      "arrival": "Arrivo",
+      "journey": "Viaggio"
+    },
+    "legend": {
+      "work": "Lavoro o lezioni",
+      "match": "Partita",
+      "way": "Arrivo o viaggio",
+      "clash": "Si sovrappone"
+    },
+    "timesHome": "allo stadio dalle {leave}, inizio {kickoff}, fine {back}",
+    "timesAway": "partenza {leave}, inizio {kickoff}, rientro {back}",
+    "played": "Già giocata",
+    "ask": "Cade in orario di lavoro. La risposta è una sola.",
+    "askButton": "Richiedi permesso",
+    "early": "Cade in orario di lavoro. Puoi chiedere il permesso {date, dal_day}.",
+    "granted": "Permesso accordato",
+    "grantedWhy": "Il capo ha detto di sì, per questa partita.",
+    "denied": "Permesso negato",
+    "deniedWhy": "Il capo ha detto di no. Se ci vai, è un'assenza che pesa di più.",
+    "free": {
+      "free": "Sei {me, gender(m: libero; f: libera)}.",
+      "pay": "Rimandi il lavoro: nessun permesso, ma {lost} in meno.",
+      "study": "Salti le lezioni: nessun permesso, ma il rendimento cala un po'."
+    }
   }
 }

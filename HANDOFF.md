@@ -1068,6 +1068,18 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
 - **Versione e aggiornamenti dentro la partita** (pubblicato): in Salvataggi, a partita aperta, una riga con data e ora della versione e «Cerca aggiornamenti» (`src/ui/shell/VersionRow.tsx`); se c'è una versione nuova il pulsante diventa «Salva e aggiorna». In quella schermata la barra non compare. Con `npm run dev` il pulsante non c'è, perché manca il service worker.
 - **Risposta a «Offriti di occupartene»** (pubblicato): al posto del pulsante un riquadro verde («Te ne occupi tu») o rosso («Se ne occupa …») con chi ha detto di sì o di no (`src/ui/screens/matchplan/PartAnswer.tsx`), in Piano partita e in Trasferte. Nell'elenco «Se ne occupano altri» la parte resta con il suo riquadro, verde o rosso; il pannello che un sì apre più in basso non lo ripete (scelta di David). La risposta prende il focus dove c'era il pulsante. Regole e probabilità invariate.
 
+### 0.27 Schermata «Lavoro» (1 gennaio 2027: committata, **non pubblicata**)
+
+- **Cosa fa:** calendario della settimana (lun-dom, ore in verticale) con le ore di lavoro, le partite della squadra, arrivo o viaggio, le sovrapposizioni in giallo e «Richiedi permesso», con la risposta verde o rossa (`src/ui/components/Answer.tsx`, la stessa del Piano partita).
+- **Dove:** regole in `src/sim/career/work.ts`, vista `getWorkWeek` in `career/views.ts`, schermata `src/ui/screens/WorkScreen.tsx`, numeri in `balance/career.json` (`work`, e `hours` e `clash` di ogni lavoro). Gli orari non si salvano: sono sorteggi fissi da seme, lavoro e mese (turni) o giorno (autonomo).
+- **Regole decise con David:** conta anche il viaggio; dipendente lun-ven 8-17; senza permesso l'assenza è certa, dopo un no pesa 1,5 volte; lo studente salta le lezioni senza chiedere; l'autonomo perde il guadagno di quelle ore. La percentuale a caso di prima non c'è più. Un sì mette da solo «Ci vado».
+- **Salvataggi:** solo il campo facoltativo `job.leave`; le partite iniziate si aprono.
+- **Misure** (2 stagioni, va a ogni partita; `prove.local/strumenti/lavoro.sh <TAG>`, `ASK=1` chiede, `ASK=2` chiede e dopo un no resta a casa):
+  - dipendente: circa 2 permessi a stagione, quasi sempre sì; non perde il posto né prima né dopo;
+  - turni: chi va sempre e comunque perde il posto entro 2-3 mesi, come prima; chi rispetta i no lo tiene (4 semi su 4), con circa 25 richieste a stagione e metà sì;
+  - autonomo: ci rimette circa 330 € a stagione, e resta il lavoro che rende di più (circa 10.000 € messi da parte in 2 stagioni contro i 3.500 del dipendente, come prima).
+- **Rimandato:** i compiti del gruppo nel calendario.
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.

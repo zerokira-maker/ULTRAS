@@ -16,6 +16,32 @@ const byLevel = <T extends z.ZodType>(item: T) => z.array(item).length(6);
 
 /* ------------------------------------------------------------------- career */
 
+const hourSchema = z.number().min(0).max(24);
+const weekdaySchema = z.number().int().min(0).max(6);
+const workHoursSchema = z.discriminatedUnion('kind', [
+  /** The same days and hours every week; months: only in these. */
+  z.strictObject({
+    kind: z.literal('fixed'),
+    days: z.array(weekdaySchema),
+    from: hourSchema,
+    to: hourSchema,
+    months: z.array(z.number().int().min(1).max(12)).optional(),
+  }),
+  /** Days of the week and shift drawn every month. */
+  z.strictObject({
+    kind: z.literal('monthly'),
+    daysPerWeek: z.number().int().min(1).max(7),
+    shifts: z.array(z.strictObject({ from: hourSchema, to: hourSchema })).min(1),
+  }),
+  /** Every day its own draw: chance by weekday from Sunday, start and length in whole hours. */
+  z.strictObject({
+    kind: z.literal('scattered'),
+    chance: z.array(z.number().min(0).max(1)).length(7),
+    start: minMax,
+    length: minMax,
+  }),
+]);
+
 export const occupationSchema = z.object({
   /** Monthly net income (euro), drawn once at hire. */
   salary: minMax,
@@ -23,8 +49,17 @@ export const occupationSchema = z.object({
   monthlyExpenses: z.number().min(0),
   /** % chance of being free for a match in each slot (sez. 9.3). */
   availability: z.record(z.enum(MATCH_SLOTS), percentSchema),
-  /** Match slots that can clash with work/study at all (weekend: shift workers only). */
-  absenceSlots: z.array(z.enum(MATCH_SLOTS)),
+  /** When he works or studies (sim/career/work.ts); null: never. Hours of the day, days 0 = Sunday. */
+  hours: workHoursSchema.nullable(),
+  /** What a match on those hours asks for: a leave, the earnings of the hours, a small drop in the studies. */
+  clash: z
+    .discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('leave') }),
+      /** monthlyHours: what his monthly income is earned in. */
+      z.strictObject({ kind: z.literal('pay'), monthlyHours: z.number().positive() }),
+      z.strictObject({ kind: z.literal('study') }),
+    ])
+    .nullable(),
   startingStanding: percentSchema,
   /** jobStanding lost when a match overlaps work/study and the protagonist goes anyway. */
   absencePenalty: z.number().min(0),
@@ -105,6 +140,24 @@ export const careerBalanceSchema = z.object({
     burden: z.object({ below: percentSchema, morale: z.number() }),
   }),
   occupations: z.record(idSchema, occupationSchema),
+  /** Matches against the working week (sim/career/work.ts). */
+  work: z.strictObject({
+    /** Hours: at the ground before kick-off, from kick-off to leaving it, at most on the way; km/h as the crow flies. */
+    match: z.strictObject({ arriveBefore: z.number().min(0), lasts: z.number().min(0), maxJourney: z.number().min(0), speedKmh: z.number().positive() }),
+    /**
+     * P(yes) = clamp(base + standing * standing/100 - perGranted * leaves of the season, min, max).
+     * aheadDays: how long before he can ask. deniedFactor: on absencePenalty when he goes after a no.
+     */
+    leave: z.strictObject({
+      base: z.number(),
+      standing: z.number(),
+      perGranted: z.number().min(0),
+      min: z.number().min(0).max(1),
+      max: z.number().min(0).max(1),
+      aheadDays: z.number().int().min(1),
+      deniedFactor: z.number().min(1),
+    }),
+  }),
   /** sez. 9.2: score = sum(weight_i * term_i), every term normalized to 0-100. */
   candidacy: z.object({
     weights: z.object({

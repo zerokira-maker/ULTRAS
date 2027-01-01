@@ -1,5 +1,6 @@
 import { SearchBar } from '../search/SearchBar';
 import { BannersScreen } from '../screens/BannersScreen';
+import { WorkScreen } from '../screens/WorkScreen';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
@@ -59,6 +60,7 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   inbox: InboxScreen,
   profile: ProfileScreen,
   career: CareerScreen,
+  work: WorkScreen,
   group: GroupScreen,
   members: MembersScreen,
   orgchart: OrgChartScreen,

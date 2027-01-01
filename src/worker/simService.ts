@@ -29,6 +29,7 @@ import type {
   CareerOptionsView,
   GroupView,
   MatchPlanView,
+  WorkWeekView,
   MemberView,
   ProtagonistView,
   TasksView,
@@ -158,6 +159,8 @@ export interface SimWorkerApi {
   getCareerOptions(): Promise<CareerOptionsView>;
   /** Next followed-club matches with attend plan, cost and work/study availability. */
   getMatchPlans(limit?: number): Promise<MatchPlanView[]>;
+  /** His working week, by default the present one, with the matches that fall in it. */
+  getWorkWeek(date?: string): Promise<WorkWeekView>;
   getTasks(): Promise<TasksView>;
   /** First step, goals followed and proposed, goals of the group. Commands: acceptGoal, dropGoal, chooseGroupGoals, voteGroupGoals. */
   getGoals(): Promise<GoalsView>;
@@ -377,6 +380,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getMatchPlans(limit) {
       return query((w, d) => career.getMatchPlans(w, d, limit));
+    },
+    async getWorkWeek(date) {
+      return query((w, d) => career.getWorkWeek(w, d, date));
     },
     async getTasks() {
       return query((w, d) => career.getTasksView(w, d));

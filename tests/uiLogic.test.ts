@@ -1,3 +1,4 @@
+import type { CommitmentKind } from '@/sim/career/work';
 import { describe, expect, it } from 'vitest';
 import {
   createPrefsStore,
@@ -125,7 +126,7 @@ describe('ui i18n keys', () => {
 });
 
 describe('to do now', () => {
-  const next = { matchId: 'm', date: '2026-08-23', opponentName: 'X', cost: 20, explicit: false, attend: false };
+  const next = { matchId: 'm', date: '2026-08-23', opponentName: 'X', cost: 20, explicit: false, attend: false, commitment: { kind: 'free' as CommitmentKind, lost: 0 } };
   const options = {
     seasonTicket: { open: true, owned: false, price: 380, season: 2026 },
     hub: { available: true, visitedToday: false, cost: 5, raises: [] },
@@ -140,6 +141,7 @@ describe('to do now', () => {
     expect(kinds({ decisions: [{ id: 'd', titleKey: 'k' }] })).toEqual(['decision', 'match', 'stand', 'hub']);
     expect(kinds({ money: 400 })).toContain('ticket');
     expect(kinds({ next: { ...next, explicit: true } })).toEqual(['stand', 'hub']);
+    expect(kinds({ next: { ...next, explicit: true, attend: true, commitment: { kind: 'ask', lost: 0 } } })).toEqual(['leave', 'stand', 'hub']);
     expect(kinds({ today: '2026-07-08' })).toEqual(['stand', 'hub']);
     expect(kinds({ options: { ...options, joining: null }, next: null })).toEqual([]);
   });

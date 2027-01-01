@@ -8,7 +8,7 @@ export const TODO_LIMIT = 3;
 const MATCH_DAYS = 7;
 
 /** Texts: homeTodo.<kind>.{title,note,button}; decisions and tasks have a title of their own. */
-export type TodoKind = 'decision' | 'task' | 'match' | 'ticket' | 'stand' | 'hub';
+export type TodoKind = 'decision' | 'task' | 'match' | 'ticket' | 'stand' | 'hub' | 'leave';
 
 export interface Todo {
   kind: TodoKind;
@@ -29,7 +29,7 @@ export interface TodoSource {
   tasks: readonly Pick<TaskView, 'id' | 'titleKey' | 'params' | 'approachId' | 'dueOn'>[];
   options: Pick<CareerOptionsView, 'seasonTicket' | 'hub' | 'joining' | 'stands' | 'standPosition'> | null;
   /** The next match of the club. */
-  next: Pick<MatchPlanView, 'matchId' | 'date' | 'opponentName' | 'cost' | 'explicit' | 'attend'> | null;
+  next: Pick<MatchPlanView, 'matchId' | 'date' | 'opponentName' | 'cost' | 'explicit' | 'attend' | 'commitment'> | null;
 }
 
 export function todoList({ today, money, decisions, tasks, options, next }: TodoSource): Todo[] {
@@ -48,6 +48,8 @@ export function todoList({ today, money, decisions, tasks, options, next }: Todo
     out.push({ kind, id, titleKey: `homeTodo.${kind}.title`, params, cost, dueOn: null });
   if (next && !next.explicit && !next.attend && next.cost <= money && diffDays(today, next.date) <= MATCH_DAYS)
     own('match', next.matchId, next.cost, { opponent: next.opponentName });
+  if (next?.attend && next.commitment.kind === 'ask' && diffDays(today, next.date) <= MATCH_DAYS)
+    own('leave', next.matchId, null, { opponent: next.opponentName });
   if (!options) return out;
   const { seasonTicket, hub, joining, stands, standPosition } = options;
   if (seasonTicket.open && !seasonTicket.owned && seasonTicket.price <= money) own('ticket', 'ticket', seasonTicket.price);

@@ -1,19 +1,17 @@
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useFocusable } from '@noriginmedia/norigin-spatial-navigation';
-import { Icon } from '../../art/icons';
-import ui from '../../components/ui.module.css';
+import { Icon } from '../art/icons';
+import ui from './ui.module.css';
 import styles from './answer.module.css';
 
-/** The part just asked for: its answer takes the focus the button had, wherever in the screen it appears. */
+/** What was just asked for: its answer takes the focus the button had, wherever in the screen it appears. */
 let asked: string | null = null;
 export const expectAnswer = (key: string): void => {
   asked = key;
 };
 
-/** What they told him when he offered: green when it is his job for this match, red when it is not. */
-export function PartAnswer({ id, yes, who }: { id: string; yes: boolean; who: string | null }) {
-  const { t } = useTranslation();
+/** A yes or a no he was given, in the place of the button he asked with: green or red. */
+export function Answer({ id, yes, title, text }: { id: string; yes: boolean; title: string; text: string }) {
   const { ref, focused, focusSelf } = useFocusable<object, HTMLDivElement>({ focusKey: `answer-${id}` });
   useEffect(() => {
     if (asked !== id) return;
@@ -21,20 +19,18 @@ export function PartAnswer({ id, yes, who }: { id: string; yes: boolean; who: st
     focusSelf();
     ref.current?.scrollIntoView({ block: 'nearest' });
   }, [id, focusSelf, ref]);
-  const params = { who: who ?? t('powers.leader') };
-  const answer = yes ? 'granted' : 'refused';
   return (
     <div
       ref={ref}
       tabIndex={-1}
       role="status"
       className={`${styles.answer} ${yes ? styles.yes : styles.no} ${focused ? ui.focused : ''}`}
-      data-answer={answer}
+      data-answer={yes ? 'granted' : 'refused'}
     >
       <Icon name={yes ? 'check' : 'cross'} />
       <div>
-        <strong>{t(`powers.${answer}`, params)}</strong>
-        <div>{t(`powers.${answer}Why`, params)}</div>
+        <strong>{title}</strong>
+        <div>{text}</div>
       </div>
     </div>
   );

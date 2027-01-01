@@ -1,9 +1,11 @@
 import type { TFunction } from 'i18next';
 import type { StopReason } from '@/core/interrupts';
+import type { Language } from '@/i18n';
 import type { Gender } from '@/data/schemas/people';
 import type { MatchPlanView } from '@/sim/career/views';
 import type { WeatherImpact } from '@/sim/weather/effects';
 import type { WeatherView } from '@/sim/weather/views';
+import { formatCurrency } from '../format';
 import { usePrefs } from '../prefs';
 
 /** Home: a decision to take has the focus before anything else. */
@@ -38,8 +40,8 @@ export function whenText(t: TFunction, days: number): string {
 }
 
 /** "Sei libero", or what could keep him away from the match. */
-export function commitmentText(t: TFunction, c: MatchPlanView['commitment'], gender: Gender): string {
-  return t(`homeExt.commitment.${c.kind}`, { risk: c.risk, me: gender });
+export function commitmentText(t: TFunction, c: MatchPlanView['commitment'], gender: Gender, language: Language): string {
+  return t(`homeExt.commitment.${c.kind}`, { lost: formatCurrency(c.lost, language), me: gender });
 }
 
 export function useLanguage() {

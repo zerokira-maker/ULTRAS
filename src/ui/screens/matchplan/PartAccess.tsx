@@ -4,7 +4,7 @@ import type { PartRight } from '@/sim/career/powers';
 import type { OwnerRef } from '@/sim/support/views';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { FocusButton } from '../../components/FocusButton';
-import { PartAnswer, expectAnswer } from './PartAnswer';
+import { Answer, expectAnswer } from '../../components/Answer';
 import styles from '../screens.module.css';
 
 /**
@@ -32,12 +32,14 @@ export function PartAccess({
   const busy = useGameStore((s) => s.busy);
   if (access === 'direct') return null;
   const id = `${matchId}-${part}`;
-  if (access === 'granted' || access === 'refused')
+  if (access === 'granted' || access === 'refused') {
+    const params = { who: owner?.name ?? t('powers.leader') };
     return (
       <div className={styles.actions} data-testid={`access-${part}`}>
-        <PartAnswer id={id} yes={access === 'granted'} who={owner?.name ?? null} />
+        <Answer id={id} yes={access === 'granted'} title={t(`powers.${access}`, params)} text={t(`powers.${access}Why`, params)} />
       </div>
     );
+  }
   const who = owner
     ? t('powers.who', { name: owner.name, role: t(`role.${owner.roleId}.name`) })
     : t('powers.nobody');

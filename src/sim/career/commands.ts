@@ -3,6 +3,7 @@
  *   { type: 'buySeasonTicket' }                         level 0, in balance seasonTicket.months
  *   { type: 'setStandPosition', position }              key of balance career.standPositions
  *   { type: 'planMatch', matchId, attend }              followed-club match not yet played
+ *   { type: 'askLeave', matchId }                       leave from work for that match (work.ts)
  *   { type: 'visitHub' }                                once per day, costs balance hub.cost
  *   { type: 'applyForRole', roleId }                    see promotion.ts applicationBlockers
  *   { type: 'withdrawApplication', roleId }
@@ -24,6 +25,7 @@ import { answerRoleProposal } from './proposals';
 import { applicationBlockers, resignProtagonistRole } from './promotion';
 import { chooseTaskApproach, declineTask } from './tasks';
 import { callMotion } from './motion';
+import { askLeave } from './work';
 
 export const buySeasonTicketSchema = z.object({ type: z.literal('buySeasonTicket') });
 export const setStandPositionSchema = z.object({
@@ -35,6 +37,7 @@ export const planMatchSchema = z.object({
   matchId: z.string().min(1),
   attend: z.boolean(),
 });
+export const askLeaveSchema = z.object({ type: z.literal('askLeave'), matchId: z.string().min(1) });
 export const visitHubSchema = z.object({ type: z.literal('visitHub') });
 export const applyForRoleSchema = z.object({ type: z.literal('applyForRole'), roleId: z.string().min(1) });
 export const withdrawApplicationSchema = z.object({
@@ -63,6 +66,7 @@ export const CAREER_COMMAND_SCHEMAS = [
   buySeasonTicketSchema,
   setStandPositionSchema,
   planMatchSchema,
+  askLeaveSchema,
   visitHubSchema,
   applyForRoleSchema,
   withdrawApplicationSchema,
@@ -86,6 +90,9 @@ export const CAREER_COMMAND_HANDLERS = {
   },
   planMatch(ctx: SimContext, cmd: Cmd<typeof planMatchSchema>): CommandResult {
     return planMatch(ctx, cmd.matchId, cmd.attend);
+  },
+  askLeave(ctx: SimContext, cmd: Cmd<typeof askLeaveSchema>): CommandResult {
+    return askLeave(ctx, cmd.matchId);
   },
   visitHub(ctx: SimContext): CommandResult {
     return visitHub(ctx);

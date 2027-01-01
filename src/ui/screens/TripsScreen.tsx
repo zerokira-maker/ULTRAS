@@ -176,7 +176,7 @@ function OwnTrip({ match, money, onAnswered }: { match: TripMatchView; money: nu
           <strong className={styles.big}>{cost > 0 ? formatCurrency(cost, language) : t('homeExt.paid')}</strong>{' '}
           <span className={styles.dim}>
             {[
-              commitmentText(t, commitment, gender),
+              commitmentText(t, commitment, gender, language),
               cost > money && !attend ? t('tripsOwn.short', { money: formatCurrency(money, language) }) : '',
             ]
               .filter(Boolean)

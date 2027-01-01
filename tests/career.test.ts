@@ -22,7 +22,7 @@ import {
   maybeAssignTask,
   resolveDueTasks,
 } from '@/sim/career/tasks';
-import { processMonthlyJob, rollAbsence } from '@/sim/career/job';
+import { countAbsence, processMonthlyJob } from '@/sim/career/job';
 import { getCareerOptions, getMatchPlans } from '@/sim/career/views';
 import { affiliatedGroup } from '@/sim/events/context';
 import { footballSystem } from '@/sim/football/system';
@@ -448,7 +448,7 @@ describe('growth and job', () => {
     );
     let n = 0;
     while (p.job.kind === 'worker' && n < 20) {
-      expect(rollAbsence(ctx, p, 'midweekDay', 'Test FC')).toBe(true);
+      countAbsence(ctx, p, 'midweekDay', 'Test FC', false);
       n += 1;
     }
     expect(p.job.kind).toBe('unemployed');

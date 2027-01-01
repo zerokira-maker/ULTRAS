@@ -47,7 +47,7 @@ export function TodoPanel({ tasks }: { tasks: readonly TaskView[] }) {
       else ui.setScreen('inbox');
     } else if (x.kind === 'match') void actions.dispatch({ type: 'planMatch', matchId: x.id, attend: true });
     else if (x.kind === 'hub') void actions.dispatch({ type: 'visitHub' });
-    else ui.setScreen('career');
+    else ui.setScreen(x.kind === 'leave' ? 'work' : 'career');
   };
   const note = (x: Todo): string =>
     [

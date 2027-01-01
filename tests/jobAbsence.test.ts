@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@/core/engine';
 import { addDays, diffDays } from '@/core/date';
 import { initI18n } from '@/i18n';
-import { rollAbsence } from '@/sim/career/job';
+import { countAbsence } from '@/sim/career/job';
 import { conditionsHold } from '@/sim/events/conditions';
 import { getProtagonist } from '@/sim/members/people';
 import type { Protagonist } from '@/sim/members/types';
-import { answerPending, dataWith, realData, testContext } from './helpers';
+import { answerPending, realData, testContext } from './helpers';
 
 const WORKER = { protagonist: { occupation: 'worker', age: 30 } };
 
@@ -34,35 +34,14 @@ describe('work and absences (P4)', () => {
     expect(groundlessTalks(seed)).toEqual([]);
   });
 
-  it('a salaried worker never misses work for a weekend match', () => {
-    const ctx = testContext(realData(), 1, WORKER);
-    const p = getProtagonist(ctx.world);
-    let clashes = 0;
-    for (let i = 0; i < 300; i++) if (rollAbsence(ctx, p, 'weekend', 'Test FC')) clashes += 1;
-    expect(clashes).toBe(0);
-  });
 }, 120_000);
 
 describe('absences the player can read (P4)', () => {
-  const forced = () =>
-    dataWith((d) => {
-      d.balance.career.occupations.worker!.availability = { weekend: 100, midweekEvening: 0, midweekDay: 0 };
-    });
-
-  it('a shift worker can still miss a weekend shift', () => {
-    const ctx = testContext(realData(), 1, { protagonist: { occupation: 'shift-worker', age: 30 } });
-    const p = getProtagonist(ctx.world);
-    let clashes = 0;
-    for (let i = 0; i < 20; i++) if (rollAbsence(ctx, p, 'weekend', 'Test FC')) clashes += 1;
-    expect(clashes).toBeGreaterThan(0);
-  });
-
   it('the message says which match, when, and what is at stake', async () => {
     const i18n = await initI18n('it');
-    const ctx = testContext(forced(), 1, WORKER);
+    const ctx = testContext(realData(), 1, WORKER);
     const p = getProtagonist(ctx.world);
-    p.personalLife.familyPressure = 0;
-    expect(rollAbsence(ctx, p, 'midweekDay', 'Test FC')).toBe(true);
+    countAbsence(ctx, p, 'midweekDay', 'Test FC', false);
     expect(p.job.lastAbsenceOn).toBe(ctx.world.date);
     const message = ctx.world.inbox.at(-1)!;
     expect(message.params).toMatchObject({ opponent: 'Test FC', warnAt: 45, firedAt: 15 });

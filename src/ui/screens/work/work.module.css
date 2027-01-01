@@ -1,0 +1,114 @@
+.week {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.week strong {
+  min-width: 16rem;
+  text-align: center;
+}
+
+.calendar {
+  --hour: 1.5rem;
+  display: grid;
+  grid-template-columns: 3.25rem repeat(7, minmax(0, 1fr));
+}
+
+.head {
+  padding: 0.25rem;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.today {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hours,
+.day {
+  position: relative;
+  height: calc(var(--hour) * var(--count));
+}
+
+.hours span {
+  position: absolute;
+  right: 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.day {
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(var(--border) 0 1px, transparent 1px calc(var(--hour) * 2));
+}
+
+.block {
+  position: absolute;
+  right: 2px;
+  left: 2px;
+  overflow: hidden;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.work {
+  background: color-mix(in srgb, var(--text-dim) 30%, var(--bg-panel));
+}
+
+/* A match leaves the work under it in sight. */
+.match,
+.way {
+  left: 20%;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 35%, var(--bg-panel));
+}
+
+.way {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg-panel));
+}
+
+.clash {
+  border-color: var(--warning);
+  box-shadow: inset 4px 0 var(--warning);
+  padding-left: 0.5rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  color: var(--text-dim);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend i {
+  position: static;
+  width: 1.5rem;
+  height: 1rem;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--border);
+}

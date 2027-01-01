@@ -25,7 +25,7 @@ import { canPay, getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members
 import { changeRelation } from '@/sim/members/relations';
 import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { Protagonist } from '@/sim/members/types';
-import { matchSlot, rollAbsence } from './job';
+import { settleWork } from './work';
 import { refreshLadder } from './level0';
 import { matchDayForTwo } from './partner';
 import type { LastMatch } from './types';
@@ -177,7 +177,7 @@ export function processFollowedMatch(ctx: SimContext): void {
   if (attended) {
     movePurse(world, data, home ? 'tickets' : 'trips', -matchCost(world, data, p, m));
     const opponent = clubDef(data, home ? m.away : m.home).name;
-    rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
+    settleWork(ctx, p, m, opponent);
     countAttendance(p, home);
     stand(ctx, p, home);
   } else if (reason !== 'closed' && reason !== 'none') tellMissed(ctx, p, m, reason, refunded);
@@ -187,6 +187,7 @@ export function processFollowedMatch(ctx: SimContext): void {
   p.career.lastMatch = { matchId: m.id, date: m.date, home, opponentId, outcome, attended };
   matchDayForTwo(world, data, p, attended || outside ? (home ? 'home' : 'away') : 'free');
   delete p.career.matchPlan[m.id];
+  delete p.job.leave?.asked[m.id];
   delete p.career.paidAhead[m.id];
   p.purse.settled = p.purse.settled.filter((id) => id !== m.id);
   refreshLadder(ctx);
@@ -231,7 +232,7 @@ function closedStand(ctx: SimContext, p: Protagonist, m: Match): boolean {
   const goes =
     curvaOutOf(world, m) === 'outside' && closure?.attends === true && !hasActiveDaspo(p, world.date) && !isInjured(p, world.date);
   if (goes) {
-    rollAbsence(ctx, p, matchSlot(data, m.date, m.kickoff), opponent);
+    settleWork(ctx, p, m, opponent);
     stand(ctx, p, true);
   } else if (plansToAttend(world, p, m) && (!member || curvaOutOf(world, m) === 'outside')) tellClub(ctx, 'closure.missed', { opponent });
   return goes;

@@ -138,6 +138,8 @@ export interface Job {
   absences: number;
   /** Date of the latest one (absent: none yet, or a save older than this field). */
   lastAbsenceOn?: string;
+  /** Leave for the matches (career/work.ts): the answers by match, and how many were a yes this season. Absent: never asked. */
+  leave?: { asked: Record<ID, boolean>; granted: number };
 }
 
 /** Who the protagonist is with: somebody from outside the curva, never a Member. */

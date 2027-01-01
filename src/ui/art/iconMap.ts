@@ -9,7 +9,7 @@ import type { IconName } from './icons';
 import type { Deed } from '@/data/schemas/powersBalance';
 
 export const SCREEN_ICON: Record<Screen, IconName> = {
-  home: 'home', inbox: 'inbox', profile: 'person', career: 'tree', group: 'group', members: 'roster', orgchart: 'chart', curva: 'stand', fanbases: 'fanbases',
+  home: 'home', inbox: 'inbox', profile: 'person', career: 'tree', work: 'clock', group: 'group', members: 'roster', orgchart: 'chart', curva: 'stand', fanbases: 'fanbases',
   society: 'building', news: 'news', standings: 'ranking', results: 'scoreboard', fixtures: 'calendar', match: 'ball', matchplan: 'plan', trips: 'bus',
   economy: 'coins', inventory: 'key', banners: 'banner', justice: 'scales', cup: 'cup', honours: 'medal', club: 'badge', settings: 'sliders', saves: 'save',
 };
@@ -54,4 +54,4 @@ export const TRANSPORT_ICON: Record<Transport, IconName> = { coach: 'bus', miniv
 
 export const MESSAGE_ICON: Record<InboxKind, IconName> = { info: 'info', news: 'news', decision: 'decision', task: 'task' };
 
-export const TODO_ICON: Record<TodoKind, IconName> = { decision: 'decision', task: 'task', match: 'ball', ticket: 'card', stand: 'seat', hub: 'key' };
+export const TODO_ICON: Record<TodoKind, IconName> = { decision: 'decision', task: 'task', match: 'ball', ticket: 'card', stand: 'seat', hub: 'key', leave: 'clock' };

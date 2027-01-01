@@ -60,6 +60,7 @@ function seasonRollover(ctx: SimContext): void {
   p.career.curvaMatchesSeason = 0;
   p.career.hubVisits.season = 0;
   p.job.absences = 0;
+  if (p.job.leave) p.job.leave.granted = 0;
   // Season ticket for the new season (world.season + 1) bought in June keeps the role.
   if (p.roles.includes(ROLE.seasonTicketHolder) && p.career.seasonTicketSeason !== world.season + 1) {
     grantProtagonistRole(ctx, ROLE.occasionalFan, 'ladder');

@@ -7,7 +7,7 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
 import { clubDistanceKm, matchCost, plansToAttend } from '@/sim/career/attendance';
-import { commitmentIn, matchSlot, type Commitment } from '@/sim/career/job';
+import { commitmentOf, type Commitment } from '@/sim/career/work';
 import { clubDef } from '@/sim/football/defs';
 import { groupSize } from '@/sim/clashes/power';
 import { getProtagonist } from '@/sim/members/people';
@@ -83,8 +83,8 @@ export interface TripMatchView {
   access: PartRight;
   owner: OwnerRef | null;
   daysLeft: number;
-  /** The protagonist himself: whether he goes, what it costs him, what could keep him away. */
-  own: { attend: boolean; cost: number; commitment: { kind: Commitment; risk: number } };
+  /** The protagonist himself: whether he goes, what it costs him, what it costs him at work. */
+  own: { attend: boolean; cost: number; commitment: Commitment };
 }
 
 export interface TripHistoryView {
@@ -188,7 +188,7 @@ export function getTripsView(world: World, data: GameData): TripsView {
       own: {
         attend: plansToAttend(world, p, match),
         cost: matchCost(world, data, p, match),
-        commitment: commitmentIn(data, p, matchSlot(data, match.date, match.kickoff)),
+        commitment: commitmentOf(world, data, p, match),
       },
     });
   }

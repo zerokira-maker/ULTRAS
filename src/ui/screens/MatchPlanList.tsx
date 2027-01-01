@@ -97,7 +97,7 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
                 </div>
                 <div>
                   <dt>{t(`homeExt.slot.${m.slot}`)}</dt>
-                  <dd>{commitmentText(t, m.commitment, gender)}</dd>
+                  <dd>{commitmentText(t, m.commitment, gender, language)}</dd>
                 </div>
               </dl>
               <p className={styles.dim}><SkyIcon weather={m.weather} />{forecastText(t, m.weather)}</p>
@@ -111,7 +111,7 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
                 <strong>{m.home ? t('homeExt.vsHome', { opponent: m.opponentName }) : t('homeExt.vsAway', { opponent: m.opponentName })}</strong>
                 <br />
                 <span className={styles.dim}>
-                  {[when(m), m.cost > 0 ? formatCurrency(m.cost, language) : t('homeExt.paid'), commitmentText(t, m.commitment, gender)].join(' · ')}
+                  {[when(m), m.cost > 0 ? formatCurrency(m.cost, language) : t('homeExt.paid'), commitmentText(t, m.commitment, gender, language)].join(' · ')}
                   {m.weather && (
                     <>
                       <br />

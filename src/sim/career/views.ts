@@ -10,7 +10,7 @@
  *   getMemberView(world, data, memberId)   one member (visible attributes, relation with protagonist)
  * Hidden attributes are never exposed (sez. 10: revealed over time, M3).
  */
-import { diffDays, type GameDate } from '@/core/date';
+import { addDays, diffDays, type GameDate } from '@/core/date';
 import type { TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
@@ -28,7 +28,8 @@ import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
 import { matchWeatherView, type WeatherView } from '@/sim/weather/views';
 import { matchCost, isHomeMatch, plansToAttend } from './attendance';
-import { commitmentIn, matchSlot, type Commitment } from './job';
+import { bossWarningAt, matchSlot, occupationOf } from './job';
+import { clashHours, commitmentOf, leaveOpensOn, matchSpan, mondayOf, workOn, type Commitment, type Hours, type MatchSpan } from './work';
 import { seasonTicketPrice, seasonTicketTarget } from './level0';
 import { applicationBlockers, candidacyScore, pastOffices, trustPoints, type ApplicationBlocker } from './promotion';
 import { approachTextKey, taskDef } from './tasks';
@@ -248,8 +249,8 @@ export interface MatchPlanView {
   explicit: boolean;
   cost: number;
   slot: MatchSlot;
-  /** What could keep him away, and the chance of it. */
-  commitment: { kind: Commitment; risk: number };
+  /** What it costs him at work. */
+  commitment: Commitment;
   opponentColors: [string, string];
   /** Null: too early for a forecast. */
   weather: WeatherView | null;
@@ -281,11 +282,85 @@ export function getMatchPlans(world: World, data: GameData, limit = 10): MatchPl
       explicit: p.career.matchPlan[m.id] !== undefined,
       cost: matchCost(world, data, p, m),
       slot,
-      commitment: commitmentIn(data, p, slot),
+      commitment: commitmentOf(world, data, p, m),
       weather: matchWeatherView(world, data, m),
     });
   }
   return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)).slice(0, limit);
+}
+
+/* ---------------------------------------------------------------------- work */
+
+export interface WorkMatchView {
+  matchId: string;
+  date: GameDate;
+  kickoff: string;
+  opponentName: string;
+  home: boolean;
+  played: boolean;
+  attend: boolean;
+  /** Hours from the midnight of `date`. */
+  span: MatchSpan;
+  /** It falls on his work, whatever the answer to the leave. */
+  clashes: boolean;
+  commitment: Commitment;
+  /** First day he can ask for the leave. */
+  opensOn: GameDate;
+}
+
+/** The week of `date`: his hours, and the matches of his club with the journey. */
+export interface WorkWeekView {
+  occupation: string;
+  standing: number;
+  absences: number;
+  /** Standing at which the boss calls him in, and under which he is out of a job; null when he cannot be fired. */
+  limits: { warnAt: number; firedBelow: number } | null;
+  /** Leaves he has had this season; null when his job does not need them. */
+  leaves: number | null;
+  days: { date: GameDate; work: Hours | null }[];
+  matches: WorkMatchView[];
+  /** Mondays of the first and last week with something to show. */
+  first: GameDate;
+  last: GameDate;
+}
+
+export function getWorkWeek(world: World, data: GameData, date: GameDate = world.date): WorkWeekView {
+  const p = getProtagonist(world);
+  const occupation = occupationOf(data, p);
+  const monday = mondayOf(date);
+  const sunday = addDays(monday, 6);
+  const club = world.followedClubId;
+  const ours = [...allMatches(world)].map((l) => l.match).filter((m) => m.home === club || m.away === club);
+  const mondays = [world.date, ...ours.map((m) => m.date)].map(mondayOf).sort();
+  return {
+    occupation: p.job.kind,
+    standing: Math.round(p.job.standing),
+    absences: p.job.absences,
+    limits: occupation.firedBelow > 0 ? { warnAt: bossWarningAt(data), firedBelow: occupation.firedBelow } : null,
+    leaves: occupation.clash?.kind === 'leave' ? (p.job.leave?.granted ?? 0) : null,
+    days: [0, 1, 2, 3, 4, 5, 6].map((i) => {
+      const day = addDays(monday, i);
+      return { date: day, work: workOn(world, data, p, day) };
+    }),
+    matches: ours
+      .filter((m) => m.date >= monday && m.date <= sunday)
+      .sort((a, b) => (a.date < b.date ? -1 : 1))
+      .map((m) => ({
+        matchId: m.id,
+        date: m.date,
+        kickoff: m.kickoff,
+        opponentName: clubDef(data, m.home === club ? m.away : m.home).name,
+        home: isHomeMatch(world, m),
+        played: m.result !== null,
+        attend: plansToAttend(world, p, m),
+        span: matchSpan(world, data, m),
+        clashes: clashHours(world, data, p, m) > 0,
+        commitment: commitmentOf(world, data, p, m),
+        opensOn: leaveOpensOn(data, m),
+      })),
+    first: mondays[0] ?? monday,
+    last: mondays.at(-1) ?? monday,
+  };
 }
 
 /* --------------------------------------------------------------------- tasks */
