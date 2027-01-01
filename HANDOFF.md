@@ -1051,7 +1051,7 @@ Cinque blocchi, un commit ciascuno: `8bc9be5` (gruppi nella Scheda club), `4c7ab
 
 **Immagini:** `node prove.local/strumenti/schermate-pezze.cjs <cartella con le copie>` con l'anteprima sulla 4173.
 
-### 0.25 Il gioco si aggiorna da solo (David, 2027-01-01; committato, **non pubblicato**)
+### 0.25 Il gioco si aggiorna da solo (David, 2027-01-01; **pubblicato**)
 Prima la versione nuova si vedeva solo alla seconda apertura: il service worker mostra la copia che ha e intanto scarica l'altra. Ora (`src/ui/update.ts`, `src/ui/shell/UpdateBar.tsx`, tempi in `presentation/interface.json` → `update`):
 - **Menu iniziale:** appena comincia lo scaricamento compare «Aggiornamento in corso…» (al massimo 15 secondi, poi il menu torna), e a versione pronta la pagina si ricarica. Senza connessione il gioco parte con la versione che ha.
 - **In partita:** barra «Aggiornamento pronto» con **Salva e aggiorna** (salva nel posto del salvataggio automatico, ricarica, riapre quella partita) e Nascondi. Mai nella schermata Partita. Si cerca una versione nuova all'apertura, ogni 30 minuti e quando si torna sulla scheda.
