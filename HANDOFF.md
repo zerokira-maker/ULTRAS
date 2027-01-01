@@ -1026,7 +1026,7 @@ Da guardare ancora: controller sul pannello della curva.
 - Se nelle Impostazioni si toglie «Giorno di partita» da ciò che ferma il tempo, le partite vengono ancora saltate e simulate.
 - Nei test Playwright: `pressContinue` simula da solo la partita di oggi; `continueToMatchday` si ferma lì.
 
-### 0.23 Velocità della partita ricordata (David, 2027-01-01; non pubblicata)
+### 0.23 Velocità della partita ricordata (David, 2027-01-01; pubblicata lo stesso giorno, codice `9ada31b`)
 
 - La velocità scelta in partita e quella in Impostazioni («Velocità della partita», ora anche «Solo occasioni») sono la stessa preferenza, `prefs.matchSpeed`: l'ultima scelta vale per la partita dopo. «Simula il resto» non la cambia.
 - È una preferenza del browser, non del salvataggio: vale per tutte le partite salvate su quel browser.
@@ -1038,7 +1038,7 @@ David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md):
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `d11c101`, 2027-01-01; prima `711e164`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `9ada31b`, 2027-01-01; prima `d11c101`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
 
 ---
 
