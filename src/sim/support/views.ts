@@ -388,7 +388,9 @@ export interface DeedView {
 export interface CurvaPanelView {
   /** False when there is no live match or the panel is not available for it (no plan group). */
   available: boolean;
-  /** Is he in the stadium: from home he can only give the orders he is entitled to. */
+  /** The match is over for the engine: on the screen its last minutes can still be running. */
+  over: boolean;
+  /** Is he in the stadium: from home he gives no orders. Means nothing once `over`. */
   there: boolean;
   deeds: DeedView[];
   /** M7: the sector is closed, the curva is not there to do anything. */
@@ -435,6 +437,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
   if (!s || !p) {
     return {
       available: false,
+      over: !s,
       there,
       deeds: [],
       closed: s?.curvaOut !== undefined,
@@ -506,6 +509,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
   options.sort((a, b) => (a.position ?? 999) - (b.position ?? 999));
   return {
     available: true,
+    over: false,
     there,
     deeds,
     closed: false,

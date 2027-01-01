@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProper
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { ChronicleLine } from '@/sim/football/chronicle';
+import type { CurvaPanelView } from '@/sim/support/views';
 import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type { LivePeriod } from '@/sim/football/liveTypes';
 import type { ClubRef } from '@/sim/football/views';
@@ -239,8 +240,14 @@ function MatchPlayer({
     [`${clock.minute}.${clock.added}.${state.shown.length}`, state.lastSeq],
   ).data;
   const curva = live && panel?.available ? panel : null;
-  /** Whatever keeps him away, he watches it on television: no commands. */
-  const tv = live && panel?.there === false;
+  /**
+   * Where he is, and what keeps him away. Kept from when the match was going on: the engine is done with it before
+   * the last minutes are shown, and from then on it has nobody at the stadium.
+   */
+  const place = useRef<Pick<CurvaPanelView, 'there' | 'closed' | 'banned'> | null>(null);
+  if (panel && !panel.over) place.current = panel;
+  /** He is not there: he watches it on television, without commands. */
+  const tv = live && place.current?.there === false;
   const noSignal = tv && lost && !textOnly;
   const technology = useSimQuery((c) => c.getProtagonist(), []).data?.attributes.technology;
   const losses = useMemo(
@@ -249,17 +256,19 @@ function MatchPlayer({
   );
   /** Up to here the minutes have been looked at: what was due before the match was opened is over. */
   const looked = useRef(clock.minute);
+  const { speed } = state;
   useEffect(() => {
-    if (!tv || textOnly || !losses || playback.shooting) return;
+    if (playback.shooting) return;
     const from = looked.current;
     looked.current = Math.max(from, clock.minute);
-    if (losses.some((m) => m > from && m <= clock.minute)) setLost(true);
-  }, [tv, textOnly, losses, playback.shooting, clock.minute]);
+    // Nothing to see when the rest is simulated.
+    if (tv && !textOnly && speed !== 'instant' && losses?.some((m) => m > from && m <= clock.minute)) setLost(true);
+  }, [tv, textOnly, speed, losses, playback.shooting, clock.minute]);
   const hit = useCallback(() => {
     setLost(false);
     jolt();
   }, [jolt]);
-  const absent = live && panel?.closed ? 'closed' : live && panel?.banned ? 'banned' : null;
+  const absent = live && place.current?.closed ? 'closed' : live && place.current?.banned ? 'banned' : null;
 
   const side = (which: 'home' | 'away', name: string) =>
     `${name}${ownSide === which ? ` (${t('liveMatch.yours')})` : ''}`;

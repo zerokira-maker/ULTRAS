@@ -74,6 +74,30 @@ test('without a ticket the match is on television, with two buttons in place of 
   await expect(tv.getByRole('button', { name: 'Urla contro la TV' })).toBeFocused();
 });
 
+test('at the stadium the television never shows, not even while the last minutes run', async ({ page }) => {
+  test.setTimeout(300_000);
+  await playAFewStops(page);
+  await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
+  await continueToMatchday(page);
+  const plans = page.getByTestId('match-plans');
+  await plans.getByRole('button', { name: /^Presenza alla partita/ }).first().click();
+  await plans.getByRole('button', { name: 'Gioca', exact: true }).click();
+  await expect(page.getByTestId('pitch')).toBeVisible();
+  // Whatever appears, even for one frame, is written down.
+  await page.evaluate(() => {
+    const seen = ((window as unknown as { seenTv: string[] }).seenTv = []) as string[];
+    new MutationObserver(() => {
+      for (const what of ['[data-tv]', '[data-testid="tv-panel"]', '[data-testid="tv-static"]'])
+        if (document.querySelector(what) && !seen.includes(what)) seen.push(what);
+    }).observe(document.body, { subtree: true, childList: true, attributes: true });
+  });
+  await page.getByRole('radio', { name: '4×' }).click();
+  const board = page.getByTestId('scoreboard');
+  await page.getByRole('button', { name: 'Inizia secondo tempo' }).click({ timeout: 120_000 });
+  await expect(board).toContainText('Finale', { timeout: 150_000 });
+  expect(await page.evaluate(() => (window as unknown as { seenTv: string[] }).seenTv)).toEqual([]);
+});
+
 test('the answer to a candidacy is green or red, in the message and in the tree of the roles', async ({ page }) => {
   await playAFewStops(page);
   const nav = page.getByRole('navigation');
