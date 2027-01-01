@@ -69,6 +69,11 @@ export function formatTimestamp(ms: number, language: Language): string {
   return new Intl.DateTimeFormat(language, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(ms));
 }
 
+/** "1 gennaio 2027 alle ore 18:40", in the time of the computer. */
+export function formatLongTimestamp(ms: number, language: Language): string {
+  return new Intl.DateTimeFormat(language, { dateStyle: 'long', timeStyle: 'short' }).format(new Date(ms));
+}
+
 /** "2026/27" */
 export function formatSeason(season: number): string {
   return `${season}/${String((season + 1) % 100).padStart(2, '0')}`;

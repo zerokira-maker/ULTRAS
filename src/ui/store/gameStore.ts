@@ -32,6 +32,8 @@ export interface GameActions {
   markRead(messageId: string): Promise<void>;
   refresh(): Promise<void>;
   save(slotId?: string, name?: string): Promise<SaveSlotMeta | null>;
+  /** Saves in the autosave slot; null on error. */
+  autosave(): Promise<SaveSlotMeta | null>;
   load(slotId: string): Promise<void>;
   listSaves(): Promise<SaveSlotMeta[]>;
   deleteSave(slotId: string): Promise<boolean>;
@@ -135,6 +137,9 @@ export function createGameStore(getClient: () => SimWorkerApi) {
         },
         async save(slotId, name) {
           return run((c) => c.save(slotId, name));
+        },
+        async autosave() {
+          return run((c) => c.autosave());
         },
         async load(slotId) {
           lastAttempt = () => get().actions.load(slotId);

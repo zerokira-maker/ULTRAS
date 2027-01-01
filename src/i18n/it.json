@@ -1459,6 +1459,13 @@
     "title": "Ruota il dispositivo",
     "hint": "ULTRAS si gioca in orizzontale."
   },
+  "update": {
+    "built": "Ultimo aggiornamento: {date}",
+    "loading": "Aggiornamento in corso…",
+    "ready": "Aggiornamento pronto",
+    "readyHint": "C'è una versione nuova del gioco. La partita viene salvata e riprende da qui.",
+    "now": "Salva e aggiorna"
+  },
   "warning": {
     "autosaveFailed": "Salvataggio automatico non riuscito. Salva manualmente dalla schermata Salvataggi."
   },

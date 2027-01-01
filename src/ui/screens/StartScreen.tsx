@@ -5,7 +5,9 @@ import type { SaveSlotMeta } from '@/save/db';
 import { isOldSave } from '@/save/version';
 import { gameStore, useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
-import { formatDate, formatSeason } from '../format';
+import { formatDate, formatLongTimestamp, formatSeason } from '../format';
+import { UpdateCover } from '../shell/UpdateBar';
+import { BUILD_TIME, takeResumeSlot } from '../update';
 import { useLanguage } from './shared';
 import { FocusButton } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
@@ -56,6 +58,14 @@ function Menu() {
     if (gameStore.getState().snapshot) uiStore.getState().setScreen('home');
   };
 
+  // After an update asked for during a game: straight back to it.
+  useEffect(() => {
+    const slot = takeResumeSlot();
+    if (slot !== null) void resume(slot);
+    // Once, when the page opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className={`${styles.center} ${styles.hero}`}>
       <StadiumHero className={styles.heroArt} />
@@ -91,6 +101,10 @@ function Menu() {
           {t('start.settings')}
         </FocusButton>
       </div>
+      <p className={styles.buildTime} data-testid="build-time">
+        {t('update.built', { date: formatLongTimestamp(BUILD_TIME, language) })}
+      </p>
+      <UpdateCover />
     </div>
   );
 }

@@ -118,6 +118,8 @@ export interface SimWorkerApi {
   /** `command` is validated with zod inside the engine (Command type in core/commands.ts). */
   dispatch(command: unknown): Promise<DispatchResult>;
   getSnapshot(): Promise<Snapshot | null>;
+  /** Writes the current game in the autosave slot, now. */
+  autosave(): Promise<SaveSlotMeta>;
   listSaves(): Promise<SaveSlotMeta[]>;
   /** Saves the current game. Without slotId a new slot is created. */
   save(slotId?: string, name?: string): Promise<SaveSlotMeta>;
@@ -301,6 +303,10 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
 
     async getSnapshot() {
       return engine ? engine.getSnapshot() : null;
+    },
+
+    async autosave() {
+      return deps.store.autosave(requireEngine().exportWorld());
     },
 
     async listSaves() {

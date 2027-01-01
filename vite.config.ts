@@ -25,11 +25,14 @@ const SLOW_TESTS = [
 
 // Minimal PWA setup. Icons are drawn from public/icon.svg; offline strategy and install polish are phase M9b.
 export default defineConfig({
+  // Shown in the start menu (src/ui/update.ts).
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'auto',
+      // Registered by src/ui/update.ts, which also follows the new versions.
+      injectRegister: false,
       manifest: {
         name: 'ULTRAS',
         short_name: 'ULTRAS',
@@ -45,6 +48,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // A new version takes over at once: the page in use holds all its code already, and the next load is the new one.
+        skipWaiting: true,
+        clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,json,svg,png,ico}'],
         // The main file holds every text in two languages: over the default of 2 MiB the build would fail.
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

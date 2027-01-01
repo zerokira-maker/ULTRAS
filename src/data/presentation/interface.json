@@ -2,6 +2,7 @@
   "enter": { "ms": 180, "shift": 0.375, "still": ["standings", "members"] },
   "change": { "glowMs": 1400, "countMs": 600 },
   "notice": { "seconds": 8 },
+  "update": { "checkMinutes": 30, "menuWaitSeconds": 15 },
   "deadlineDays": 2,
   "loadingDelayMs": 250,
   "bands": {

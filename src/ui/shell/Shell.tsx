@@ -1,6 +1,6 @@
 import { SearchBar } from '../search/SearchBar';
 import { BannersScreen } from '../screens/BannersScreen';
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { Snapshot } from '@/core/snapshot';
@@ -45,6 +45,8 @@ import { ContinueBox } from './ContinueBox';
 import { DeadlineBar } from './DeadlineBar';
 import { MatchDayBar } from './MatchDayBar';
 import { Notice } from './Notice';
+import { UpdateBar } from './UpdateBar';
+import { useUpdateStatus } from '../update';
 import { useNotice, useShellData } from './useShell';
 import styles from './shell.module.css';
 import uiStyles from '../components/ui.module.css';
@@ -111,6 +113,9 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
   const { notice, hide } = useNotice(snapshot, screen);
   const onMatch = screen === 'match';
   const shown = onMatch ? null : notice;
+  const updateReady = useUpdateStatus() === 'ready';
+  const [updateHidden, setUpdateHidden] = useState(false);
+  const updateShown = updateReady && !updateHidden && !onMatch;
 
   const counters: Partial<Record<Screen, Counter>> = {
     home: { count: toDecide, text: t('shell.toDecide', { count: toDecide }) },
@@ -134,7 +139,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
   useEffect(closeBoxes, [screen, snapshot.date]);
 
   // Keep focus inside the app when the focused control disappears with its screen, its bar or the notice.
-  const bars = `${today !== null} ${due.length > 0} ${shown !== null}`;
+  const bars = `${today !== null} ${due.length > 0} ${shown !== null} ${updateShown}`;
   useEffect(() => {
     const id = window.setTimeout(() => {
       if (document.activeElement === document.body || document.activeElement === null) void setFocus('content');
@@ -197,6 +202,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
         <main className={`${styles.main} ${onMatch ? styles.mainFill : ''}`} data-notice={shown ? '' : undefined}>
           <ErrorBanner />
           <AutosaveWarning />
+          {updateShown && <UpdateBar onHide={() => setUpdateHidden(true)} />}
           {today && !onMatch && <MatchDayBar plan={today} live={snapshot.liveMatchId === today.matchId} />}
           {!onMatch && screen !== 'inbox' && <DeadlineBar due={due} />}
           <FocusRegion

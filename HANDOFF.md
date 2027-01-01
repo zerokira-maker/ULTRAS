@@ -1031,7 +1031,7 @@ Da guardare ancora: controller sul pannello della curva.
 - La velocità scelta in partita e quella in Impostazioni («Velocità della partita», ora anche «Solo occasioni») sono la stessa preferenza, `prefs.matchSpeed`: l'ultima scelta vale per la partita dopo. «Simula il resto» non la cambia.
 - È una preferenza del browser, non del salvataggio: vale per tutte le partite salvate su quel browser.
 
-### 0.24 Pezze rubate, notizie dei gemellati, barra di ricerca (David, 2027-01-01; committato, **non pubblicato**)
+### 0.24 Pezze rubate, notizie dei gemellati, barra di ricerca (David, 2027-01-01; **pubblicato**)
 Cinque blocchi, un commit ciascuno: `8bc9be5` (gruppi nella Scheda club), `4c7abe7` (rogo, scioglimento, ripartenza), `7dd5855` (furti tra gli altri, gemellati), `a338170` (menu Pezze), `b1ca0f1` (ricerca), più quello finale con test e correzioni.
 
 **Regole** (`src/sim/banners/`, numeri in `balance/banners.json`, perdita in `clashes.json` → `outcomes.*.pezzaLoss`):
@@ -1050,6 +1050,15 @@ Cinque blocchi, un commit ciascuno: `8bc9be5` (gruppi nella Scheda club), `4c7ab
 **Controlli (2027-01-01):** typecheck, lint e build puliti; Vitest 1.736 veloci e 203 lenti; Playwright 114 su 114; copie `copia-direttivo` e `copia-inizio` aperte, giocate 60 giorni e guardate in italiano e in inglese a 1280×720. Nel giro intero `liveMatch` (limite 100 ms) e `standing` (limite 30 s) sono scaduti per il computer carico: da soli passano, coi tempi di prima; a `standing` il limite è ora 120 s. **Non provato:** un controller vero, uno schermo touch vero, la tastiera a schermo di una console.
 
 **Immagini:** `node prove.local/strumenti/schermate-pezze.cjs <cartella con le copie>` con l'anteprima sulla 4173.
+
+### 0.25 Il gioco si aggiorna da solo (David, 2027-01-01; committato, **non pubblicato**)
+Prima la versione nuova si vedeva solo alla seconda apertura: il service worker mostra la copia che ha e intanto scarica l'altra. Ora (`src/ui/update.ts`, `src/ui/shell/UpdateBar.tsx`, tempi in `presentation/interface.json` → `update`):
+- **Menu iniziale:** appena comincia lo scaricamento compare «Aggiornamento in corso…» (al massimo 15 secondi, poi il menu torna), e a versione pronta la pagina si ricarica. Senza connessione il gioco parte con la versione che ha.
+- **In partita:** barra «Aggiornamento pronto» con **Salva e aggiorna** (salva nel posto del salvataggio automatico, ricarica, riapre quella partita) e Nascondi. Mai nella schermata Partita. Si cerca una versione nuova all'apertura, ogni 30 minuti e quando si torna sulla scheda.
+- **Data e ora** in fondo al menu: il momento della build (`__BUILD_TIME__`, `vite.config.ts`), nell'ora del computer.
+- `skipWaiting` e `clientsClaim` sono scritti a mano in `vite.config.ts`: con `injectRegister: false` il plugin non mette il secondo, e senza quello il gioco non si accorge di niente. Chi aggiunge codice caricato a pezzi (`import()`) deve ripensarci: i file vecchi spariscono dalla memoria mentre la pagina vecchia è aperta.
+- Se un aggiornamento cambia il formato dei salvataggi, le partite vecchie vengono rifiutate come prima (0.13): il pulsante non lo sa e non avvisa.
+- Prove: `tests/update.test.ts`, `e2e/update.spec.ts` (serve la build, poi una seconda versione).
 
 ## 1. Stato del progetto
 

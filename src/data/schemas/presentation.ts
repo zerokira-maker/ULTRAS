@@ -478,6 +478,8 @@ export const interfaceSchema = z.object({
   change: z.object({ glowMs: z.number().int().min(0).max(5000), countMs: z.number().int().min(0).max(1500) }),
   /** Seconds a notice stays when nobody is on it. */
   notice: z.object({ seconds: positive.max(60) }),
+  /** How often a new version is looked for, and how long the start menu waits for its download. */
+  update: z.object({ checkMinutes: positive.max(1440), menuWaitSeconds: positive.max(60) }),
   /** From how many days before a choice with a deadline is shown on every screen. */
   deadlineDays: z.number().int().min(0).max(14),
   /** Nothing is said of a loading shorter than this. */

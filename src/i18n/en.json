@@ -1459,6 +1459,13 @@
     "title": "Rotate your device",
     "hint": "ULTRAS is played in landscape."
   },
+  "update": {
+    "built": "Last updated: {date}",
+    "loading": "Updating…",
+    "ready": "Update ready",
+    "readyHint": "There is a new version of the game. Your game is saved and resumes from here.",
+    "now": "Save and update"
+  },
   "warning": {
     "autosaveFailed": "Autosave failed. Save manually from the Saves screen."
   },
