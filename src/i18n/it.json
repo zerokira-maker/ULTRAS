@@ -19059,7 +19059,7 @@
         },
         "body": {
           "v1": "Davanti ai tifosi {opponent, del} il gruppo ha preferito non reggere l'urto. Feriti: {injured}, fermati: {arrested}. In città si parla soprattutto di chi è corso via per primo.",
-          "v2": "Di fronte ai tifosi {opponent, del} il gruppo si è disperso. Feriti: {injured}, fermati: {arrested}. Chi è scappato, da lunedì, dovrà spiegarlo agli altri."
+          "v2": "Di fronte ai tifosi {opponent, del} il gruppo si è disperso. Feriti: {injured}, fermati: {arrested}. Chi è scappato dovrà spiegarlo agli altri."
         }
       },
       "police": {
@@ -24781,12 +24781,12 @@
     "foundTitle": "Fonda un gruppo tuo",
     "foundAbout_zero": "Saresti il capo di un gruppo piccolo e con poco rispetto. Nessuno dei vecchi compagni ti segue.",
     "foundAbout_one": "Saresti il capo di un gruppo piccolo e con poco rispetto. Ti segue {count} vecchio compagno.",
-    "foundAbout_other": "Saresti il capo di un gruppo piccolo e con poco rispetto. Ti seguono {count} vecchi compagni.",
     "name": "Nome del gruppo",
     "found": "Fonda il gruppo",
     "confirmTitle": "Fondare {name}?",
     "confirmBody": "Da oggi guidi {name}. Il nome non si potrà più cambiare.",
-    "open": "Apri Gruppo"
+    "open": "Apri Gruppo",
+    "foundAbout": "Saresti il capo di un gruppo piccolo e con poco rispetto. Ti seguono {count} vecchi compagni."
   },
   "noGroupUi": {
     "text": "In curva oggi non c'è nessun gruppo da frequentare. Prima o poi ne nascerà uno nuovo.",
@@ -24799,7 +24799,7 @@
       "history": "Storico"
     },
     "rule": "Una pezza bruciata è la fine del gruppo a cui apparteneva.",
-    "remains": "Resti della pezza di {club}",
+    "remains": "Resti della pezza {club, del}",
     "of": "Era di {group}",
     "fans": "Tifosi {club, del}",
     "takenOn": "Presa il {date}",
@@ -24845,6 +24845,6 @@
     },
     "found_zero": "Nessun risultato",
     "found_one": "{count} risultato",
-    "found_other": "{count} risultati"
+    "found": "{count} risultati"
   }
 }

@@ -145,7 +145,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
   return (
     <CashOwner.Provider value={cash}>
       <div className={styles.shell}>
-        <FocusRegion focusKey="topbar" className={styles.topbar}>
+        <FocusRegion focusKey="topbar" className={styles.topbar} preferredChildFocusKey="continue">
           <span className={styles.brand}>
             <ClubCrest id={snapshot.followedClub.id} size={32} />
             {t('app.title')}

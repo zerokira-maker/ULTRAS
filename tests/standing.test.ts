@@ -167,5 +167,5 @@ describe('three seasons with a season ticket', () => {
     }
     const mean = heats.reduce((a, b) => a + b, 0) / heats.length;
     expect(mean).toBeLessThan(60);
-  });
+  }, 120_000);
 });

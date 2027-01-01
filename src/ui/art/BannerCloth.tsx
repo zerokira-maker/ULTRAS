@@ -59,9 +59,9 @@ export const BannerCloth = memo(function BannerCloth({
       <g clipPath={`url(#${clip})`}>
         <path d="M0 0h120v64H0Z" fill={first} />
         <path d={field} fill={second} />
-        <g fill={ink} fontFamily="Impact, 'Arial Narrow', sans-serif" fontWeight="700" fontSize={size} textAnchor="middle">
+        <g fill={ink} fontFamily="Impact, 'Arial Narrow', sans-serif" letterSpacing=".6" fontSize={size} textAnchor="middle">
           {lines.map((l, i) => (
-            <text key={i} x="60" y={32 + size * 0.36 + (i - (lines.length - 1) / 2) * size * 1.15} stroke={first} strokeWidth="2.5" paintOrder="stroke">
+            <text key={i} x="60" y={32 + size * 0.36 + (i - (lines.length - 1) / 2) * size * 1.15}>
               {l}
             </text>
           ))}

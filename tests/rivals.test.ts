@@ -460,7 +460,8 @@ describe('a career already started', () => {
       engine.advanceOneDay();
       for (const n of world.news) if (n.titleKey.startsWith('news.rivals.')) seen.add(`${n.date} ${String(n.params.club)}-${String(n.params.other)}`);
     }
-    const changes = changesOf(others(world));
+    // A stolen pezza also changes ties, out of the plan of the season (sim/banners).
+    const changes = changesOf(others(world)).filter(({ h }) => !['bannerStolen', 'bannerBurned', 'sided'].includes(h.kind));
     for (const s of [2026, 2027, 2028]) {
       const n = changes.filter(({ h }) => h.date > `${s}-07-01` && h.date < `${s + 1}-07-01`).length;
       expect(n, `season ${s}`).toBeGreaterThanOrEqual(cfg.changesPerSeason.min);

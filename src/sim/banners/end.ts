@@ -91,8 +91,6 @@ function endOurs(ctx: SimContext, group: Group): void {
   if (member) leaveForTheCurva(ctx, 'dissolved');
   dropPlans(ctx, group);
   if (mine) dropMatchPlans(ctx);
-  group.treasury = 0;
-  group.legalFund = 0;
   group.inventory = [];
   group.capturedBanners = [];
   dissolve(ctx, group, true);

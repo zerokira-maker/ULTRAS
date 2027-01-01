@@ -75,7 +75,7 @@ function drawLean(data: GameData, rng: Rng): Lean {
 /** In the order of the weights (balance group.generation.followed.hqWeights). */
 const PLACES: readonly (HqLevel | null)[] = [null, ...HQ_LEVELS];
 
-function usedNames(world: World, clubId: string): Set<string> {
+export function usedNames(world: World, clubId: string): Set<string> {
   const out = new Set<string>();
   for (const g of Object.values(world.groups)) if (g.clubId === clubId) out.add(g.name);
   for (const g of world.fanbases[clubId]?.aggregateGroups ?? []) out.add(g.name);

@@ -1,7 +1,7 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2026-12-31. Branch `main`.
+> Ultimo aggiornamento: 2027-01-01. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
 > **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). **M9c** ha taratura e misure finite e resta «in corso» per quattro punti (0.16, «Cosa manca»); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
@@ -1030,6 +1030,26 @@ Da guardare ancora: controller sul pannello della curva.
 
 - La velocità scelta in partita e quella in Impostazioni («Velocità della partita», ora anche «Solo occasioni») sono la stessa preferenza, `prefs.matchSpeed`: l'ultima scelta vale per la partita dopo. «Simula il resto» non la cambia.
 - È una preferenza del browser, non del salvataggio: vale per tutte le partite salvate su quel browser.
+
+### 0.24 Pezze rubate, notizie dei gemellati, barra di ricerca (David, 2027-01-01; committato, **non pubblicato**)
+Cinque blocchi, un commit ciascuno: `8bc9be5` (gruppi nella Scheda club), `4c7abe7` (rogo, scioglimento, ripartenza), `7dd5855` (furti tra gli altri, gemellati), `a338170` (menu Pezze), `b1ca0f1` (ricerca), più quello finale con test e correzioni.
+
+**Regole** (`src/sim/banners/`, numeri in `balance/banners.json`, perdita in `clashes.json` → `outcomes.*.pezzaLoss`):
+- Una pezza bruciata è la fine del gruppo. Chi la ruba la brucia il giorno stesso; **solo il gruppo del protagonista la conserva**, e finché non brucia il gruppo derubato vive e non può sparire per fusione (`isHostage`).
+- Decide chi ha un ruolo di livello 5 (`who.ts`). Se è lui, nessun altro; se no, a fine mese gli NPC secondo il carattere (`npcBurns`).
+- La nostra persa: il gruppo finisce **a fine giornata** (`banners.ending` → `endOurGroups`). Poi la schermata Gruppo offre `joinAfterEnd` (tesserato) o `foundAfterEnd` (gruppo suo); chi lo frequentava soltanto passa a un altro gruppo.
+- Furti tra gli altri (`thefts.ts`): solo il giorno in cui le due squadre si affrontano, mai le altre della nostra curva. Nuovi gruppi dopo 6–18 mesi (60%); una curva vuota ne riceve sempre uno entro 6 mesi.
+- `world.banners` è facoltativo: il formato resta 19. Una partita vecchia legge i furti dai gruppi (`store.ts`, `remembered`); una pezza nostra già persa non scioglie niente.
+- Notizie: `tell.ts`; `NewsItem.twins` è il filtro «Gemellati». I messaggi sui gemellati non fermano «Continua».
+- I cambi di rapporto dovuti a un furto sono in più rispetto a quelli previsti per stagione (`rivals.evolution`).
+
+**Ricerca:** `src/ui/search/`, nomi da `getSearchIndex` (nessun attributo), chiesti al primo uso e a ogni cambio di data. Scorciatoia `/`. `openClub(id, seek)` segna la riga cercata.
+
+**Misure** (`bash prove.local/strumenti/pezze.sh <TAG> 20 <seme>`, poi `riassunto-pezze.cjs <TAG>`; circa 15 minuti): 12 carriere da 20 stagioni coi numeri finali (240 stagioni): furti tra gli altri 1,34 a stagione; gruppi spariti 2,0 (fusioni comprese), nati 1,5; gruppi in tutto da circa 342 a 332; 34 mesi-curva senza gruppi su 285.000, mai la nostra; pezza nostra persa 4 volte, attesa 1 ogni 38,5 stagioni; pezze prese da noi 23. Il registro pesa 4–9 KB su 1.800.
+
+**Controlli (2027-01-01):** typecheck, lint e build puliti; Vitest 1.736 veloci e 203 lenti; Playwright 114 su 114; copie `copia-direttivo` e `copia-inizio` aperte, giocate 60 giorni e guardate in italiano e in inglese a 1280×720. Nel giro intero `liveMatch` (limite 100 ms) e `standing` (limite 30 s) sono scaduti per il computer carico: da soli passano, coi tempi di prima; a `standing` il limite è ora 120 s. **Non provato:** un controller vero, uno schermo touch vero, la tastiera a schermo di una console.
+
+**Immagini:** `node prove.local/strumenti/schermate-pezze.cjs <cartella con le copie>` con l'anteprima sulla 4173.
 
 ## 1. Stato del progetto
 

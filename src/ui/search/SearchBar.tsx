@@ -4,7 +4,7 @@
  */
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import { getCurrentFocusKey, setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { SearchIndexView } from '@/sim/searchIndex';
 import { FocusButton } from '../components/FocusButton';
 import { FocusInput } from '../components/FocusInput';
@@ -142,7 +142,11 @@ export function SearchBar({ date }: { date: string }) {
         enterKeyHint="search"
         maxLength={40}
         value={text}
-        onFocus={() => setOpen(true)}
+        onFocus={() => {
+          setOpen(true);
+          // A click gives it only the focus of the browser: the arrows would start from somewhere else.
+          if (getCurrentFocusKey() !== SEARCH_KEY) void setFocus(SEARCH_KEY);
+        }}
         onChange={(e) => {
           setText(e.target.value);
           setOpen(true);

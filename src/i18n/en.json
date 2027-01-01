@@ -19059,7 +19059,7 @@
         },
         "body": {
           "v1": "In front of {opponent} supporters the group chose not to hold the impact. Injured: {injured}, stopped: {arrested}. In town the talk is above all about who ran first.",
-          "v2": "Faced with {opponent} supporters the group scattered. Injured: {injured}, stopped: {arrested}. From Monday, those who ran will have to explain it to the others."
+          "v2": "Faced with {opponent} supporters the group scattered. Injured: {injured}, stopped: {arrested}. Those who ran will have to explain it to the others."
         }
       },
       "police": {
@@ -24781,12 +24781,12 @@
     "foundTitle": "Found your own group",
     "foundAbout_zero": "You would lead a small group with little respect. None of your old companions follow you.",
     "foundAbout_one": "You would lead a small group with little respect. {count} old companion follows you.",
-    "foundAbout_other": "You would lead a small group with little respect. {count} old companions follow you.",
     "name": "Name of the group",
     "found": "Found the group",
     "confirmTitle": "Found {name}?",
     "confirmBody": "From today you lead {name}. The name cannot be changed later.",
-    "open": "Open Group"
+    "open": "Open Group",
+    "foundAbout": "You would lead a small group with little respect. {count} old companions follow you."
   },
   "noGroupUi": {
     "text": "There is no group to frequent in the curva today. Sooner or later a new one will be born.",
@@ -24845,6 +24845,6 @@
     },
     "found_zero": "No results",
     "found_one": "{count} result",
-    "found_other": "{count} results"
+    "found": "{count} results"
   }
 }

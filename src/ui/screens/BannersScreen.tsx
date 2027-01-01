@@ -147,7 +147,8 @@ function History({ view: v, filter }: { view: BannersView; filter: BannersUiStat
                   <td className={gstyles.left}>{formatDate(b.on, language, false)}</td>
                   {[b.by, b.from].map((side, i) => (
                     <td key={i} className={gstyles.left}>
-                      {side.group} · <NameLink onPress={() => uiStore.getState().openClub(side.clubId)}>{side.club}</NameLink>
+                      <div>{side.group}</div>
+                      <NameLink onPress={() => uiStore.getState().openClub(side.clubId)}>{side.club}</NameLink>
                     </td>
                   ))}
                   <td className={gstyles.left}>
