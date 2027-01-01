@@ -12,6 +12,7 @@ import { useSimQuery } from '../../sim/useSimQuery';
 import { QueryView } from '../football/common';
 import { AttributeSections } from './AttributeSections';
 import { allowedDiscipline } from './logic';
+import { CardTop } from './CardTop';
 import { useArrival } from './useArrival';
 import styles from '../screens.module.css';
 import cstyles from '../career/career.module.css';
@@ -124,22 +125,16 @@ function Actions({ m }: { m: MemberProfileView }) {
 }
 
 /** Member profile: visible attributes, hidden ones as ranges ("?"), relations, faction, actions. */
-/** onBack: the profile was opened from a message, so it is brought into view with the way back. */
+/** onBack: the profile was opened from a message. */
 export function MemberProfile({ memberId, onBack }: { memberId: string; onBack?: () => void }) {
   const { t } = useTranslation();
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery((c) => c.getMemberProfile(memberId), [memberId, snapshot]);
   const m = q.data;
-  const ref = useArrival(memberId, onBack !== undefined && m?.id === memberId);
+  const ref = useArrival(m?.id === memberId);
   return (
     <article ref={ref} className={styles.panel} aria-live="polite" data-testid="member-profile">
-      {onBack && (
-        <div className={styles.actions}>
-          <FocusButton focusKey="member-back" onPress={onBack}>
-            {t('membersUi.backToMessage')}
-          </FocusButton>
-        </div>
-      )}
+      <CardTop memberId={memberId} onBack={onBack} />
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={m !== null} retry={q.retry}>
         {m && (
           <>

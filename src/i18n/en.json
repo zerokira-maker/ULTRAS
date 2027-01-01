@@ -16889,6 +16889,7 @@
     "clearFilters": "Clear the filters",
     "noMatch": "No member matches the filters.",
     "backToMessage": "Back to the message",
+    "backToList": "Back to the list",
     "title": "Members · {group}",
     "search": "Search by name",
     "filterLevel": "Filter by level",

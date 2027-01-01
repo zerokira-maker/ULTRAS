@@ -10,16 +10,17 @@ import { formatDate } from '../../format';
 import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
 import { AttributeSections } from './AttributeSections';
-import { useArrival } from './useArrival';
+import { CardTop } from './CardTop';
+import { memberRowKey, useArrival } from './useArrival';
 import styles from '../screens.module.css';
 import cstyles from '../career/career.module.css';
 import gstyles from './group.module.css';
 
 /** The card as it was on the day they left. */
-function FormerCard({ m, onBack }: { m: FormerMemberView; onBack?: () => void }) {
+function FormerCard({ m, chosen, onBack }: { m: FormerMemberView; chosen: boolean; onBack?: () => void }) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const ref = useArrival(m.memberId, onBack !== undefined);
+  const ref = useArrival(chosen);
   const stats: [string, string | number][] = [
     [t('profile.respect'), m.respect],
     [t('groupScreen.relation'), m.relation],
@@ -35,13 +36,7 @@ function FormerCard({ m, onBack }: { m: FormerMemberView; onBack?: () => void })
   ];
   return (
     <article ref={ref} className={styles.panel} aria-live="polite" data-testid="former-profile">
-      {onBack && (
-        <div className={styles.actions}>
-          <FocusButton focusKey="member-back" onPress={onBack}>
-            {t('membersUi.backToMessage')}
-          </FocusButton>
-        </div>
-      )}
+      <CardTop memberId={m.memberId} onBack={onBack} />
       <h2>{m.name}</h2>
       <p className={styles.dim}>
         {t('profile.ageLine', { age: m.age })} ·{' '}
@@ -117,7 +112,8 @@ export function FormerMembers({
                       selected={on}
                       className={gstyles.nameButton}
                       aria-current={on ? 'true' : undefined}
-                      onPress={() => uiStore.setState({ memberId: r.memberId })}
+                      focusKey={memberRowKey(r.memberId)}
+                      onPress={() => uiStore.setState({ memberId: r.memberId, memberSought: true })}
                     >
                       <NameText>{r.name}</NameText>
                     </FocusButton>
@@ -132,7 +128,7 @@ export function FormerMembers({
           </tbody>
         </table>
       </TableBox>
-      <FormerCard m={selected} onBack={selected.memberId === memberId ? onBack : undefined} />
+      <FormerCard m={selected} chosen={selected.memberId === memberId} onBack={selected.memberId === memberId ? onBack : undefined} />
     </>
   );
 }

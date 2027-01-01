@@ -57,6 +57,8 @@ export interface UiState {
   groupId: string | null;
   /** Member profile open in the members screen. */
   memberId: string | null;
+  /** That card was asked for, and is still to be brought into view (useArrival). */
+  memberSought: boolean;
   /** Current members or who left. */
   membersTab: MembersTab;
   /** Inbox message whose link opened the profile: Back returns to it. */
@@ -106,6 +108,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   clubId: null,
   groupId: null,
   memberId: null,
+  memberSought: false,
   membersTab: 'current',
   returnMessageId: null,
   fanbases: FANBASES_DEFAULT,
@@ -125,6 +128,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       clubSeek: null,
       groupId: null,
       memberId: null,
+      memberSought: false,
       membersTab: 'current',
       returnMessageId: null,
       matchId: null,
@@ -140,6 +144,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       screen: 'members',
       clubId: null,
       memberId,
+      memberSought: true,
       groupId,
       membersTab: 'current',
       returnMessageId: fromMessageId ?? (screen === 'members' ? returnMessageId : null),
@@ -150,6 +155,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       screen: 'members',
       clubId: null,
       memberId,
+      memberSought: true,
       groupId: null,
       membersTab: 'former',
       returnMessageId: fromMessageId ?? null,
@@ -169,6 +175,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       clubSeek: null,
       groupId: null,
       memberId: null,
+      memberSought: false,
       membersTab: 'current',
       returnMessageId: null,
     });

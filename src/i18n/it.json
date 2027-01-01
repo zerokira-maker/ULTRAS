@@ -16889,6 +16889,7 @@
     "clearFilters": "Togli i filtri",
     "noMatch": "Nessun membro corrisponde ai filtri.",
     "backToMessage": "Torna al messaggio",
+    "backToList": "Torna all'elenco",
     "title": "Membri · {group}",
     "search": "Cerca per nome",
     "filterLevel": "Filtra per livello",

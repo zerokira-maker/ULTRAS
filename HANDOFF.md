@@ -1060,6 +1060,11 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
 - Se un aggiornamento cambia il formato dei salvataggi, le partite vecchie vengono rifiutate come prima (0.13): il pulsante non lo sa e non avvisa.
 - Prove: `tests/update.test.ts`, `e2e/update.spec.ts` (serve la build, poi una seconda versione).
 
+### 0.26 Piccole correzioni dopo la 0.25 (David, 2027-01-01)
+- **Nuova partita** (pubblicato): titolo visibile sopra ogni gruppo di scelte (`OptionGroup`, `titled`).
+- **Scheda di un membro** (committato, **non pubblicato**): un nome in qualunque schermata, o una riga dell'elenco, porta dritto alla scheda; «Torna all'elenco» riporta alla riga. `uiStore.memberSought` dice che la scheda è stata chiesta, `useArrival` la porta in vista una volta sola. Dal menu la schermata Membri parte sempre dall'elenco. Prove: `e2e/memberCard.spec.ts`.
+- L'aggiornamento automatico (0.25) è stato visto funzionare sul sito vero, nel menu: `node prove.local/strumenti/aggiorna.cjs <cartella profilo>` prima e dopo una pubblicazione.
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.

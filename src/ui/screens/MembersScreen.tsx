@@ -19,6 +19,7 @@ import { FactWord, ScreenWord } from '../guide/Words';
 import { QueryView } from './football/common';
 import { FormerMembers } from './group/FormerMembers';
 import { MemberProfile } from './group/MemberProfile';
+import { memberRowKey } from './group/useArrival';
 import {
   MEMBER_SORT_DEFAULT_DIR,
   NO_FILTER,
@@ -55,7 +56,8 @@ const MemberRow = memo(function MemberRow({ r, selected, own }: { r: MemberRowVi
           selected={selected}
           className={gstyles.nameButton}
           aria-current={selected ? 'true' : undefined}
-          onPress={() => uiStore.setState({ memberId: r.id })}
+          focusKey={memberRowKey(r.id)}
+          onPress={() => uiStore.setState({ memberId: r.id, memberSought: true })}
         >
           <PersonFace person={r} size={32} />
           <NameText>{r.isProtagonist ? t('groupScreen.you', { name: r.name }) : r.name}</NameText>
@@ -142,7 +144,7 @@ export function MembersScreen() {
         <OptionGroup<MembersTab>
           label={t('membersUi.former.show')}
           value={tab}
-          onChange={(v) => uiStore.setState({ membersTab: v, memberId: null, returnMessageId: null })}
+          onChange={(v) => uiStore.setState({ membersTab: v, memberId: null, memberSought: false, returnMessageId: null })}
           options={[
             { value: 'current', label: t('membersUi.former.current') },
             { value: 'former', label: t('membersUi.former.former') },
