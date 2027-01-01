@@ -18,7 +18,6 @@ export function PartAccess({
   owner,
   open,
   onAsked,
-  line = false,
 }: {
   part: MatchPart;
   matchId: string;
@@ -27,18 +26,16 @@ export function PartAccess({
   /** The plan can still be changed. */
   open: boolean;
   onAsked: () => void;
-  /** In the list of all the parts: a yes is one line, its panel tells the rest. */
-  line?: boolean;
 }) {
   const { t } = useTranslation();
   const actions = useGameActions();
   const busy = useGameStore((s) => s.busy);
   if (access === 'direct') return null;
-  const id = `${matchId}-${part}${line ? '-line' : ''}`;
+  const id = `${matchId}-${part}`;
   if (access === 'granted' || access === 'refused')
     return (
       <div className={styles.actions} data-testid={`access-${part}`}>
-        <PartAnswer id={id} yes={access === 'granted'} line={line} who={owner?.name ?? null} />
+        <PartAnswer id={id} yes={access === 'granted'} who={owner?.name ?? null} />
       </div>
     );
   const who = owner

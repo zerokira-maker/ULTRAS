@@ -192,15 +192,14 @@ for (const trust of [100, -100])
     }
     await answerPending(page);
     await offer.click();
-    // In place of the button, and with the focus: one green line for a yes, a red box for a no.
+    // In place of the button, and with the focus: a green box for a yes, a red one for a no.
     const answer = banners.locator('[data-answer]');
-    await expect(answer).toHaveText(/^(Te ne occupi tu|Se ne occupa .+ ha detto di no, per questa partita\.)$/);
+    await expect(answer).toHaveText(/^(Te ne occupi tu.+ ha detto di sì|Se ne occupa .+ ha detto di no), per questa partita\.$/);
     await expect(answer).toBeFocused();
     await expect(answer).toBeInViewport();
     await expect(offer).toHaveCount(0);
-    // A yes opens the panel of the part too, with who said it.
-    if ((await answer.getAttribute('data-answer')) === 'granted')
-      await expect(page.getByTestId('access-banners').last()).toHaveText(/^Te ne occupi tu.+ ha detto di sì, per questa partita\.$/);
+    // Only there, also when a yes opens the panel of the part.
+    await expect(page.getByTestId('access-banners')).toHaveCount(1);
     // Still there after leaving the screen.
     await go(page, 'Carriera');
     await go(page, 'Piano partita');

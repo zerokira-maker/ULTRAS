@@ -9,7 +9,6 @@
   background: color-mix(in srgb, var(--tone) 16%, var(--bg-panel));
 }
 
-.line strong,
 .answer strong,
 .answer svg {
   color: color-mix(in srgb, var(--tone) 60%, white);
@@ -21,9 +20,4 @@
 
 .no {
   --tone: var(--danger);
-}
-
-/* The one line has no box, not even that of the focus: David's choice. */
-.line {
-  outline: none;
 }

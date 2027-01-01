@@ -45,7 +45,6 @@ export function OthersPanel({ view, onAsked }: { view: MatchdayPlanView; onAsked
                 owner={view.owners[part]}
                 open={open}
                 onAsked={onAsked}
-                line
               />
             </li>
           );

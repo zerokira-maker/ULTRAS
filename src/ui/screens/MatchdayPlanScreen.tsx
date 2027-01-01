@@ -57,7 +57,8 @@ export function MatchdayPlanScreen() {
   const editable = view.lockedReason === null && !busy;
   const can = (part: MatchPart) => editable && canEdit(access[part]);
   const note = (part: MatchPart) =>
-    view.match && (
+    // A yes is told in the list of the parts (OthersPanel), not once more in the panel it opens.
+    view.match && access[part] !== 'granted' && (
       <PartAccess
         // The answer is for one match: another one starts anew.
         key={`${view.match.matchId}-${part}`}
