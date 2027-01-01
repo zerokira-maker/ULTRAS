@@ -20130,6 +20130,16 @@
           "v2": "There are no signs of a thaw from either side. Among the {club} fans, as among the {other} fans, those who would like to calm things down now struggle to be heard.",
           "v3": "The hostility between the {club} and {other} fans carries weight beyond the stands. If the fixture list brings them together, tighter checks and possible limits on away travel are to be expected."
         }
+      },
+      "incident": {
+        "title": {
+          "v1": "Trouble between {club} and {other} fans",
+          "v2": "{club} and {other}, tension between the fanbases"
+        },
+        "body": {
+          "v1": "In the month in which the two teams met there was trouble between {club} and {other} fans. The relation between the two curvas has got worse.",
+          "v2": "After this month's match the score between {club} and {other} fans stays open: there was trouble, and nobody talks of toning it down."
+        }
       }
     },
     "host-friends-feast": {
@@ -20747,6 +20757,24 @@
       "trophy-gone": {
         "title": "{holder} burn the banner of {group}",
         "body": "The banner of {group} ended up in ashes at the hands of {holder}. The group of {other} fans was already gone."
+      },
+      "theft": {
+        "title": {
+          "v1": "Banner of {group} stolen and burned",
+          "v2": "{group} disband: their banner is ashes"
+        },
+        "body": {
+          "v1": "On match day the {club} fans of {holder} took the historic banner of {group} and burned it. The group of {other} fans has disbanded.",
+          "v2": "{group}, a group of {other} fans, no longer exists. {holder}, from the {club} curva, took the historic banner and burned it the same day."
+        }
+      },
+      "born": {
+        "title": "{group} is born, a new group of {club} fans",
+        "body": "A new group has appeared in the {club} curva: it is called {group}. It starts with few members and everything to prove."
+      },
+      "merged": {
+        "title": "{group} close and join {into}",
+        "body": "In the {club} curva {group} no longer had the numbers to carry on. Those who are left go with {into}."
       }
     }
   },
@@ -22149,7 +22177,9 @@
       "filter": "Which news",
       "all": "All",
       "us": "About us",
-      "noneAboutUs": "No news about the group so far."
+      "noneAboutUs": "No news about the group so far.",
+      "twins": "Twinned",
+      "noneAboutTwins": "No news about the twinned fanbases so far."
     },
     "press": {
       "title": "The press and us",
@@ -24724,6 +24754,18 @@
       "title": "The banner of {group} has been burned",
       "ended": "{leader} decided without asking: the banner of {group} has been burned. The group has disbanded, and {other} fans will not forget it.",
       "gone": "{leader} decided without asking: the banner of {group} has been burned. The group was already gone, but {other} fans will not forget it."
+    },
+    "twinRobbed": {
+      "title": "Twinned fans: banner of {group} burned",
+      "body": "{group}, a group of our twinned {other} fans, have lost their historic banner. {holder}, from the {club} curva, took it and burned it. {group} have disbanded."
+    },
+    "twinTook": {
+      "title": "Twinned fans: {holder} took a banner",
+      "body": "{holder}, a group of our twinned {club} fans, took the historic banner of {group} and burned it. The group of {other} fans has disbanded."
+    },
+    "twinMerged": {
+      "title": "Twinned fans: {group} disband",
+      "body": "{group}, a group of our twinned {club} fans, no longer had the numbers to carry on. Those who are left go with {into}."
     }
   },
   "restartUi": {

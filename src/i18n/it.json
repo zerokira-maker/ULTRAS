@@ -20130,6 +20130,16 @@
           "v2": "Dalle due curve non arrivano segnali di distensione. Tra i tifosi {club, del}, come tra quelli {other, del}, chi vorrebbe abbassare i toni oggi fatica a farsi ascoltare.",
           "v3": "L'ostilità tra le curve {club, del} e {other, del} pesa anche fuori dagli spalti. Se il calendario le metterà di fronte, vanno messi in conto controlli più stretti e possibili limiti alla trasferta."
         }
+      },
+      "incident": {
+        "title": {
+          "v1": "Incidenti tra i tifosi {club, del} e {other, del}",
+          "v2": "{club} e {other}, tensione tra le tifoserie"
+        },
+        "body": {
+          "v1": "Nel mese in cui le due squadre si sono affrontate ci sono stati incidenti tra i tifosi {club, del} e quelli {other, del}. Il rapporto tra le due curve è peggiorato.",
+          "v2": "Dopo la partita di questo mese tra i tifosi {club, del} e quelli {other, del} i conti restano aperti: ci sono stati incidenti, e nessuno parla di abbassare i toni."
+        }
       }
     },
     "host-friends-feast": {
@@ -20747,6 +20757,24 @@
       "trophy-gone": {
         "title": "{holder} brucia la pezza di {group}",
         "body": "La pezza di {group} è finita in cenere per mano di {holder}. Il gruppo di tifosi {other, del} non esisteva già più."
+      },
+      "theft": {
+        "title": {
+          "v1": "Rubata e bruciata la pezza di {group}",
+          "v2": "{group} si scioglie: la pezza è in cenere"
+        },
+        "body": {
+          "v1": "Nel giorno della partita i tifosi {club, del} di {holder} hanno preso la pezza di {group} e l'hanno bruciata. Il gruppo di tifosi {other, del} si è sciolto.",
+          "v2": "{group}, gruppo di tifosi {other, del}, non esiste più. {holder}, dalla curva {club, del}, ha preso la pezza e l'ha bruciata il giorno stesso."
+        }
+      },
+      "born": {
+        "title": "Nasce {group}, nuovo gruppo di tifosi {club, del}",
+        "body": "Nella curva {club, del} è comparso un gruppo nuovo: si chiama {group}. Parte con pochi membri e tutto da dimostrare."
+      },
+      "merged": {
+        "title": "{group} chiude e confluisce in {into}",
+        "body": "Nella curva {club, del} {group} non aveva più i numeri per andare avanti. Chi è rimasto passa con {into}."
       }
     }
   },
@@ -22149,7 +22177,9 @@
       "filter": "Quali notizie",
       "all": "Tutte",
       "us": "Su di noi",
-      "noneAboutUs": "Nessuna notizia sul gruppo, finora."
+      "noneAboutUs": "Nessuna notizia sul gruppo, finora.",
+      "twins": "Gemellati",
+      "noneAboutTwins": "Nessuna notizia sui gemellati, finora."
     },
     "press": {
       "title": "La stampa e noi",
@@ -24724,6 +24754,18 @@
       "title": "La pezza di {group} è stata bruciata",
       "ended": "{leader} ha deciso senza chiedere: la pezza di {group} è stata bruciata. Il gruppo si è sciolto, e i tifosi {other, del} non lo dimenticheranno.",
       "gone": "{leader} ha deciso senza chiedere: la pezza di {group} è stata bruciata. Il gruppo non c'era già più, ma i tifosi {other, del} non lo dimenticheranno."
+    },
+    "twinRobbed": {
+      "title": "Gemellati: bruciata la pezza di {group}",
+      "body": "{group}, gruppo dei nostri gemellati {other, del}, ha perso la pezza. L'ha presa {holder}, dalla curva {club, del}, che l'ha bruciata. {group} si è sciolto."
+    },
+    "twinTook": {
+      "title": "Gemellati: {holder} ha preso una pezza",
+      "body": "{holder}, gruppo dei nostri gemellati {club, del}, ha preso la pezza di {group} e l'ha bruciata. Il gruppo di tifosi {other, del} si è sciolto."
+    },
+    "twinMerged": {
+      "title": "Gemellati: {group} si scioglie",
+      "body": "{group}, gruppo dei nostri gemellati {club, del}, non aveva più i numeri per andare avanti. Chi è rimasto passa con {into}."
     }
   },
   "restartUi": {

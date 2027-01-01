@@ -43,6 +43,8 @@ export interface NewsView {
   params: TextParams;
   scope: NewsScope;
   important: boolean;
+  /** About a fanbase twinned with ours. */
+  twins?: true;
   outlet: string;
   outletKind: OutletKind;
   /** Null: not about our group. */
@@ -159,8 +161,9 @@ const outletOf = (data: GameData, id: string): OutletDef | undefined =>
   data.world.outlets.outlets.find((o) => o.id === id);
 
 /** Newest first. */
-export function getNewsFeed(world: World, data: GameData, limit = 50): NewsView[] {
+export function getNewsFeed(world: World, data: GameData, limit = 50, twinsOnly = false): NewsView[] {
   return world.news
+    .filter((n) => !twinsOnly || n.twins)
     .slice(-limit)
     .reverse()
     .map(({ outletId, params, ...n }) => {

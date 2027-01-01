@@ -1,5 +1,6 @@
 /** Stolen pezze (world.banners). Absent until the first theft; older saves are read by store.ts. */
 import type { GameDate } from '@/core/date';
+import type { AggregateGroup } from '@/sim/curva/types';
 
 type ID = string;
 
@@ -22,6 +23,10 @@ export interface Rebirth {
   clubId: ID;
   dueOn: GameDate;
   size: number;
+  /** The line and the standing of the group that ended: its people start again. */
+  ideology: AggregateGroup['ideology'];
+  ideologyPosition: number;
+  stats: AggregateGroup['stats'];
 }
 
 /** The protagonist's group has ended: he can join another one or found his own. */

@@ -43,6 +43,8 @@ export function announceChanges(ctx: SimContext): void {
         params: { club: clubDef(data, club).name, other: clubDef(data, other).name },
         scope: 'national',
         important: club === mine,
+        clubIds: [a, b],
+        twins: club === mine && (from === 'twinned' || to === 'twinned'),
       });
     });
 }

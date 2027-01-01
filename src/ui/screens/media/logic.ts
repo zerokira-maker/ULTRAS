@@ -6,7 +6,7 @@ import type { NewsTone } from '@/sim/media/types';
 
 export const MEDIA_TABS = ['news', 'social', 'statements'] as const;
 export type MediaTab = (typeof MEDIA_TABS)[number];
-export type NewsFilter = 'all' | 'us';
+export type NewsFilter = 'all' | 'us' | 'twins';
 
 export interface MediaUiState {
   tab: MediaTab;
@@ -20,7 +20,7 @@ export const MEDIA_DEFAULT: MediaUiState = { tab: 'news', filter: 'all', topic: 
 
 /** Only the news about our group have a tone. */
 export function filterNews(news: readonly NewsView[], filter: NewsFilter): NewsView[] {
-  return news.filter((n) => filter === 'all' || n.tone !== null);
+  return news.filter((n) => filter === 'all' || (filter === 'us' ? n.tone !== null : n.twins === true));
 }
 
 export type ToneName = 'critical' | 'neutral' | 'favourable';

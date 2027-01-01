@@ -167,8 +167,8 @@ export interface SimWorkerApi {
   /** Default: the protagonist's (affiliated) group. */
   getGroup(groupId?: string): Promise<GroupView>;
   getMember(memberId: string): Promise<MemberView>;
-  /** Newest first, with outlet and tone. */
-  getNews(limit?: number): Promise<NewsView[]>;
+  /** Newest first, with outlet and tone. twinsOnly: about the fanbases twinned with ours. */
+  getNews(limit?: number, twinsOnly?: boolean): Promise<NewsView[]>;
 
   /*
    * Group, members, curva (M3). View models: src/sim/group/views.ts. Actions via dispatch():
@@ -388,8 +388,8 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     async getMember(memberId) {
       return query((w, d) => career.getMemberView(w, d, memberId));
     },
-    async getNews(limit) {
-      return query((w, d) => getNewsFeed(w, d, limit));
+    async getNews(limit, twinsOnly) {
+      return query((w, d) => getNewsFeed(w, d, limit, twinsOnly));
     },
     async getGroupDetail(groupId) {
       return query((w, d) => groupViews.getGroupDetail(w, d, groupId));

@@ -50,6 +50,9 @@ export function endAggregate(ctx: SimContext, clubId: string, groupId: string): 
       clubId,
       dueOn: addDays(world.date, min + Math.floor(u('days') * (max - min + 1))),
       size: Math.max(cfg.rebirth.minSize, Math.round(group.size * cfg.rebirth.sizeShare)),
+      ideology: { ...group.ideology },
+      ideologyPosition: group.ideologyPosition,
+      stats: { ...group.stats },
     });
   }
   updateHegemony(ctx, clubId);

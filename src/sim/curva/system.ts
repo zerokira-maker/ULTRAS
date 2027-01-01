@@ -7,6 +7,7 @@
  *   onMonthEnd   followed curva: phases, contest, endings and births, then relations, hegemony,
  *                points of the trend. Other clubs: numbers only (aggregate.ts), then the same.
  */
+import { tellBorn, tellMerged } from '@/sim/banners/tell';
 import type { SimContext, SimSystem } from '@/core/system';
 import { clamp, round1 } from '@/sim/football/math';
 import { groupMembers } from '@/sim/group/queries';
@@ -64,7 +65,9 @@ export const curvaSystem: SimSystem = {
     contestHegemony(world, data);
     liveCycle(ctx);
     for (const clubId of Object.keys(world.fanbases)) {
-      liveAggregate(world, data, clubId);
+      const { merged, born } = liveAggregate(world, data, clubId);
+      if (merged) tellMerged(ctx, clubId, merged.group, merged.into);
+      if (born) tellBorn(ctx, clubId, born);
       updateCurvaRelations(world, data, clubId);
       updateHegemony(ctx, clubId);
       refreshFanbaseAggregate(world, clubId);

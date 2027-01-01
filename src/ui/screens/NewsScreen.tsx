@@ -29,7 +29,7 @@ export function NewsScreen() {
   const snapshot = useGameStore((s) => s.snapshot);
   const { tab, filter } = useUiStore((s) => s.media);
   const media = useSimQuery((c) => c.getMedia(), [snapshot]);
-  const news = useSimQuery((c) => c.getNews(50), [snapshot]);
+  const news = useSimQuery((c) => c.getNews(50, filter === 'twins'), [snapshot, filter]);
   const view = media.data;
   return (
     <section className={styles.screen} aria-labelledby="news-title">
@@ -61,6 +61,7 @@ export function NewsScreen() {
                   options={[
                     { value: 'all', label: t('mediaUi.news.all') },
                     { value: 'us', label: t('mediaUi.news.us') },
+                    { value: 'twins', label: t('mediaUi.news.twins') },
                   ]}
                 />
               )}

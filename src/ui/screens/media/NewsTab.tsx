@@ -84,7 +84,7 @@ export function NewsTab({
     >
       <div className={styles.panel}>
         {rows.length === 0 ? (
-          <p className={styles.dim}>{t(filter === 'us' ? 'mediaUi.news.noneAboutUs' : 'newsScreen.empty')}</p>
+          <p className={styles.dim}>{t(filter === 'us' ? 'mediaUi.news.noneAboutUs' : filter === 'twins' ? 'mediaUi.news.noneAboutTwins' : 'newsScreen.empty')}</p>
         ) : (
           <ul className={styles.list} aria-label={t('mediaUi.tab.news')} data-testid="media-feed">
             {rows.map((n) => (

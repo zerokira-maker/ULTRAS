@@ -110,23 +110,26 @@ function withinType(data: GameData, type: RivalryType, from: number, delta: numb
   return value;
 }
 
-function minorEpisode(world: World, data: GameData, key: string): void {
+/** true: it was trouble. */
+function minorEpisode(world: World, data: GameData, key: string): boolean {
   const { events, evolution } = data.balance.rivals;
   const [a, b] = pairIds(key);
   const { value, base, type } = getRivalry(world, data, a, b);
-  if (type === 'neutral') return;
-  if (lot(world.seed, world.date, lotKey('rivals', 'episode'), key) >= evolution.episodeChance[type]) return;
+  if (type === 'neutral') return false;
+  if (lot(world.seed, world.date, lotKey('rivals', 'episode'), key) >= evolution.episodeChance[type]) return false;
   const kind = type === 'friendly' || type === 'twinned' ? 'visit' : 'incident';
   const fx = events[kind];
   const nextValue = withinType(data, type, value, fx.value);
   recordEpisode(world, data, a, b, kind, nextValue, withinType(data, type, base, fx.base));
+  return kind === 'incident';
 }
 
-export function evolveRivalries(world: World, data: GameData): void {
+/** Returns the pairs with trouble this month. */
+export function evolveRivalries(world: World, data: GameData): string[] {
   const met = pairsMet(world, data);
   const turned = new Set<string | null>();
   for (const turn of turnsOfMonth(data, world.seed, world.season, month(world.date)))
     turned.add(makeTurn(world, data, met, turn));
   // One story a month for each pair: no trouble the day two fanbases make peace.
-  for (const key of met) if (!turned.has(key)) minorEpisode(world, data, key);
+  return met.filter((key) => !turned.has(key) && minorEpisode(world, data, key));
 }

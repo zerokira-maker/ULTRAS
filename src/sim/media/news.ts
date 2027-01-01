@@ -41,6 +41,8 @@ export interface NewNews {
   important?: boolean;
   /** Fanbases it is about: marked when one is twinned with ours. */
   clubIds?: readonly string[];
+  /** Said by the caller when the tie itself has just changed. */
+  twins?: boolean;
 }
 
 const aboutTwins = (world: World, clubIds: readonly string[] | undefined): boolean =>
@@ -65,7 +67,7 @@ export function pushNews(ctx: SimContext, input: NewNews): NewsItem {
     important: input.important ?? false,
     outletId: outlet.id,
     tone,
-    ...(aboutTwins(world, input.clubIds) && { twins: true as const }),
+    ...((input.twins || aboutTwins(world, input.clubIds)) && { twins: true as const }),
   };
   if (group && tone) nudge(group, { publicImage: tone * data.balance.media.tone.effect[scope] });
   world.news.push(item);

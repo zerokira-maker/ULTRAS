@@ -8,6 +8,7 @@
  * Events (clashes, stolen banners, favours) call changeRivalry() directly.
  */
 import type { SimSystem } from '@/core/system';
+import { tellIncidents } from '@/sim/banners/tell';
 import { npcMotion, settleMotion } from './diplomacy';
 import { evolveRivalries } from './evolution';
 import { announceChanges } from './news';
@@ -21,7 +22,7 @@ export const rivalsSystem: SimSystem = {
   },
   onMonthEnd(ctx) {
     driftRivalries(ctx.world, ctx.data);
-    evolveRivalries(ctx.world, ctx.data);
+    tellIncidents(ctx, evolveRivalries(ctx.world, ctx.data));
     npcMotion(ctx);
   },
 };
