@@ -1,4 +1,5 @@
 /** Single-choice selector made of buttons (no native <select>: arrow keys belong to spatial navigation). */
+import { useId } from 'react';
 import { FocusButton } from './FocusButton';
 import type { Topic } from '../guide/rules';
 import styles from './ui.module.css';
@@ -15,16 +16,20 @@ export function OptionGroup<T extends string>({
   value,
   onChange,
   label,
+  titled = false,
   disabled = false,
 }: {
   options: ReadonlyArray<Option<T>>;
   value: T;
   onChange: (value: T) => void;
   label: string;
+  /** Shows the label above the choices: in a form, where nothing else says what they are about. */
+  titled?: boolean;
   disabled?: boolean;
 }) {
-  return (
-    <div className={styles.group} role="radiogroup" aria-label={label}>
+  const titleId = useId();
+  const group = (
+    <div className={styles.group} role="radiogroup" {...(titled ? { 'aria-labelledby': titleId } : { 'aria-label': label })}>
       {options.map((o) => (
         <FocusButton
           key={o.value}
@@ -38,6 +43,13 @@ export function OptionGroup<T extends string>({
           {o.label}
         </FocusButton>
       ))}
+    </div>
+  );
+  if (!titled) return group;
+  return (
+    <div className={styles.titledGroup}>
+      <span id={titleId}>{label}</span>
+      {group}
     </div>
   );
 }

@@ -167,6 +167,7 @@ export function NewGameForm() {
           </div>
           <OptionGroup
             label={t('newGame.gender')}
+            titled
             value={form.gender}
             onChange={(v) => set('gender', v)}
             options={[
@@ -187,6 +188,7 @@ export function NewGameForm() {
           </div>
           <OptionGroup
             label={t('newGame.occupation')}
+            titled
             value={form.occupation}
             onChange={(v) => set('occupation', v)}
             options={occupationIds().map((id) => ({
@@ -223,6 +225,7 @@ export function NewGameForm() {
             <div className={cstyles.field}>
               <OptionGroup
                 label={t('newGame.partner')}
+                titled
                 value={form.partner}
                 onChange={(v) => set('partner', v)}
                 options={(['none', 'f', 'm'] as const).map((v) => ({
@@ -257,6 +260,7 @@ export function NewGameForm() {
           {form.axis !== 'apolitical' && (
             <OptionGroup<IntensityLevel>
               label={t('newGame.intensity')}
+              titled
               value={form.intensity}
               onChange={(v) => set('intensity', v)}
               options={(['low', 'medium', 'high'] as const).map((l) => ({

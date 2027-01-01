@@ -19,7 +19,8 @@ test('a career can start in a couple, unless too young for it', async ({ page })
   await page.getByTestId('club-list').getByRole('radio').first().click();
   await page.getByRole('button', { name: 'Avanti' }).click();
 
-  const choices = page.getByRole('radiogroup', { name: 'Vita privata' });
+  const choices = page.getByRole('radiogroup', { name: 'Situazione sentimentale' });
+  await expect(page.getByText('Situazione sentimentale', { exact: true })).toBeVisible();
   await expect(choices.getByRole('radio', { name: 'Single' })).toBeChecked();
   await page.getByLabel(/^Età/).fill('17');
   await expect(choices).toHaveCount(0);

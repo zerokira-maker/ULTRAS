@@ -16371,7 +16371,7 @@
     "cityHint": "Empty: the club's city. Another city means living away from the club's city.",
     "neighbourhood": "Neighbourhood",
     "neighbourhoodNone": "Not specified",
-    "partner": "Private life",
+    "partner": "Relationship status",
     "partnerOption": {
       "none": "Single",
       "f": "With a girlfriend",
