@@ -98,9 +98,21 @@ test('settings of the match: text alone, still pictures, starting speed, very la
   const settings = () => page.getByRole('navigation').getByRole('button', { name: /^Impostazioni/ }).click();
   const back = () => page.getByRole('button', { name: 'Torna alla partita' }).click();
 
+  // The speed chosen in the match is the one of the settings, and the other way round.
+  const speed = (name: string) =>
+    page.getByRole('radiogroup', { name: 'Velocità della partita' }).getByRole('radio', { name, exact: true });
   await settings();
+  await expect(speed('2×')).toBeChecked();
+  await choose('Velocità della partita', 'Solo occasioni');
+  await page.screenshot({ path: test.info().outputPath('settings.png') });
+  await back();
+  await expect(page.getByRole('radio', { name: 'Occasioni' })).toBeChecked();
+  await page.getByRole('radio', { name: '1×' }).click();
+  await settings();
+  await expect(speed('1×')).toBeChecked();
+
   await choose('Come si segue', 'Solo cronaca');
-  await choose('Velocità iniziale della partita', '4×');
+  await choose('Velocità della partita', '4×');
   await back();
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.getByRole('radio', { name: '4×' })).toBeChecked();
@@ -112,7 +124,7 @@ test('settings of the match: text alone, still pictures, starting speed, very la
   await choose('Come si segue', 'Campo e cronaca');
   await choose('Animazioni', 'Ridotte');
   await choose('Dimensione del testo', 'Molto grande');
-  await choose('Velocità iniziale della partita', '1×');
+  await choose('Velocità della partita', '1×');
   await back();
   const before = await lines.count();
   const pictures = new Set<string>();

@@ -76,6 +76,20 @@ test('Continue is off until the match is over: only Play or Simulate lead on', a
   await expect(button).toBeEnabled();
 });
 
+test('the next match starts at the speed chosen in the last one, not at that of "Simula il resto"', async ({ page }) => {
+  await newGameOnMatchday(page);
+  const play = page.getByTestId('matchday-bar').getByRole('button', { name: 'Gioca' });
+  await play.click();
+  await expect(page.getByRole('radio', { name: '1×' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Occasioni' }).click();
+  await page.getByRole('button', { name: 'Simula il resto' }).click();
+  await expect(page.getByTestId('scoreboard')).toContainText('Finale', { timeout: 30_000 });
+  await goTo(page, 'Home');
+  await continueToMatchday(page);
+  await play.click();
+  await expect(page.getByRole('radio', { name: 'Occasioni' })).toBeChecked();
+});
+
 test('a match left half way is offered again, and only that', async ({ page }) => {
   await newGameOnMatchday(page);
   const bar = page.getByTestId('matchday-bar');

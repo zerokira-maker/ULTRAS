@@ -520,11 +520,12 @@
       "goals": "Solo gol e rigori",
       "never": "Mai"
     },
-    "matchSpeed": "Velocità iniziale della partita",
+    "matchSpeed": "Velocità della partita",
     "matchSpeedOption": {
       "1": "1×",
       "2": "2×",
-      "4": "4×"
+      "4": "4×",
+      "chances": "Solo occasioni"
     },
     "quality": "Qualità del campo",
     "qualityOption": {

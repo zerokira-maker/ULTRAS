@@ -1,6 +1,6 @@
 /**
  * UI-only preferences (not part of the save): language, text size, how the match is shown
- * (starting speed, quality, effects, animations, pitch or text) and heard. Persisted in localStorage.
+ * (speed, quality, effects, animations, pitch or text) and heard. Persisted in localStorage.
  */
 import { createStore, useStore } from 'zustand';
 import { PRESENTATION } from '@/data/presentation';
@@ -8,8 +8,8 @@ import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from '@/i18n';
 
 export const TEXT_SCALES = ['normal', 'large', 'xlarge'] as const;
 export type TextScale = (typeof TEXT_SCALES)[number];
-/** Speed a match starts at. */
-export const MATCH_SPEEDS = ['1', '2', '4'] as const;
+/** Speed of the matches: the last one chosen, here or during a match, is the one the next match starts at. */
+export const MATCH_SPEEDS = ['1', '2', '4', 'chances'] as const;
 export type MatchSpeed = (typeof MATCH_SPEEDS)[number];
 /** Quality of the 2D pitch: automatic = lowered by itself when frames are lost. */
 export const QUALITIES = ['auto', 'high', 'medium', 'low'] as const;

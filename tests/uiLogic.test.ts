@@ -41,6 +41,12 @@ describe('prefs', () => {
     expect(createPrefsStore(storage).getState().language).toBe('en');
   });
 
+  it('speed of the matches: every speed of the match screen can be remembered', () => {
+    expect([...MATCH_SPEEDS]).toEqual([...PLAY_SPEEDS]);
+    expect(parsePrefs('{"matchSpeed":"chances"}').matchSpeed).toBe('chances');
+    expect(parsePrefs('{"matchSpeed":"instant"}').matchSpeed).toBe('1');
+  });
+
   it('sound: on the first time, 60, 70 and 45; volumes stay between 0 and 100', () => {
     const { sound, volumeGeneral, volumeEffects, volumeAmbience } = DEFAULT_PREFS;
     expect([sound, volumeGeneral, volumeEffects, volumeAmbience]).toEqual(['on', 60, 70, 45]);

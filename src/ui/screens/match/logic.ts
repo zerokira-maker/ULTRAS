@@ -8,12 +8,13 @@ import type { MatchChronicleView } from '@/sim/football/chronicleView';
 import type { LivePeriod, Side } from '@/sim/football/liveTypes';
 import { lineTicks, TICK, type Cue } from '@/render/director';
 import type { Show } from '@/render/show';
+import { MATCH_SPEEDS } from '../../prefs';
 
 /** "chances" = fast, but at 1x from the pass before a shot; "instant" is the "simulate the rest" button. */
 export const SPEEDS = ['1', '2', '4', 'chances', 'instant'] as const;
 export type Speed = (typeof SPEEDS)[number];
 /** Speeds offered while playing. */
-export const PLAY_SPEEDS = ['1', '2', '4', 'chances'] as const satisfies readonly Speed[];
+export const PLAY_SPEEDS = MATCH_SPEEDS satisfies readonly Speed[];
 
 type Pacing = MatchChronicleView['pacing'];
 

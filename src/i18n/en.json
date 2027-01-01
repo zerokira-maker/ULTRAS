@@ -520,11 +520,12 @@
       "goals": "Goals and penalties only",
       "never": "Never"
     },
-    "matchSpeed": "Starting match speed",
+    "matchSpeed": "Match speed",
     "matchSpeedOption": {
       "1": "1×",
       "2": "2×",
-      "4": "4×"
+      "4": "4×",
+      "chances": "Chances only"
     },
     "quality": "Pitch quality",
     "qualityOption": {

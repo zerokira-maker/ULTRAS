@@ -367,7 +367,11 @@ function MatchPlayer({
               label={t('liveMatch.speed')}
               options={speedOptions}
               value={state.speed}
-              onChange={(speed) => apply({ type: 'setSpeed', speed })}
+              onChange={(speed) => {
+                apply({ type: 'setSpeed', speed });
+                // Remembered: the next match starts from here, and the settings say so.
+                if (speed !== 'instant') prefs.setPrefs({ matchSpeed: speed });
+              }}
             />
             <FocusButton onPress={simulateRest}>{t('liveMatch.simulateRest')}</FocusButton>
           </div>

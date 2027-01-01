@@ -1026,6 +1026,11 @@ Da guardare ancora: controller sul pannello della curva.
 - Se nelle Impostazioni si toglie «Giorno di partita» da ciò che ferma il tempo, le partite vengono ancora saltate e simulate.
 - Nei test Playwright: `pressContinue` simula da solo la partita di oggi; `continueToMatchday` si ferma lì.
 
+### 0.23 Velocità della partita ricordata (David, 2027-01-01; non pubblicata)
+
+- La velocità scelta in partita e quella in Impostazioni («Velocità della partita», ora anche «Solo occasioni») sono la stessa preferenza, `prefs.matchSpeed`: l'ultima scelta vale per la partita dopo. «Simula il resto» non la cambia.
+- È una preferenza del browser, non del salvataggio: vale per tutte le partite salvate su quel browser.
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
