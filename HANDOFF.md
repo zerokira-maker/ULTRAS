@@ -1068,7 +1068,7 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
 - **Versione e aggiornamenti dentro la partita** (pubblicato): in Salvataggi, a partita aperta, una riga con data e ora della versione e «Cerca aggiornamenti» (`src/ui/shell/VersionRow.tsx`); se c'è una versione nuova il pulsante diventa «Salva e aggiorna». In quella schermata la barra non compare. Con `npm run dev` il pulsante non c'è, perché manca il service worker.
 - **Risposta a «Offriti di occupartene»** (pubblicato): al posto del pulsante un riquadro verde («Te ne occupi tu») o rosso («Se ne occupa …») con chi ha detto di sì o di no (`src/ui/screens/matchplan/PartAnswer.tsx`), in Piano partita e in Trasferte. Nell'elenco «Se ne occupano altri» la parte resta con il suo riquadro, verde o rosso; il pannello che un sì apre più in basso non lo ripete (scelta di David). La risposta prende il focus dove c'era il pulsante. Regole e probabilità invariate.
 
-### 0.27 Schermata «Lavoro» (1 gennaio 2027: committata, **non pubblicata**)
+### 0.27 Schermata «Lavoro» (1 gennaio 2027: pubblicata)
 
 - **Cosa fa:** calendario della settimana (lun-dom, ore in verticale) con le ore di lavoro, le partite della squadra, arrivo o viaggio, le sovrapposizioni in giallo e «Richiedi permesso», con la risposta verde o rossa (`src/ui/components/Answer.tsx`, la stessa del Piano partita).
 - **Dove:** regole in `src/sim/career/work.ts`, vista `getWorkWeek` in `career/views.ts`, schermata `src/ui/screens/WorkScreen.tsx`, numeri in `balance/career.json` (`work`, e `hours` e `clash` di ogni lavoro). Gli orari non si salvano: sono sorteggi fissi da seme, lavoro e mese (turni) o giorno (autonomo).
@@ -1080,6 +1080,16 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
   - autonomo: ci rimette circa 330 € a stagione, e resta il lavoro che rende di più (circa 10.000 € messi da parte in 2 stagioni contro i 3.500 del dipendente, come prima).
 - **Rimandato:** i compiti del gruppo nel calendario.
 
+### 0.28 Risposta alle candidature, boato nella vista tiro, partita in TV (David, 2027-01-01: pubblicata)
+
+- **Candidature:** nel messaggio di risposta e nell'albero dei ruoli («L'ultima volta») il riquadro verde o rosso di `components/Answer.tsx`. Regole invariate.
+- **Boato nella vista tiro:** parata e palo 0,75, traversa e incrocio 0,92 (gol 1), poi cala in 2,2 secondi: `audio.json` → `crowd.near`. Lo fa solo la curva di chi tira, e solo nella vista tiro; dall'alto i suoni sono quelli di prima.
+- **Partita in TV:** chi non è allo stadio, qualunque sia il motivo (biglietto, DASPO, lavoro, settore chiuso), vede il campo dentro un televisore (`PitchView`, `tv`) e al posto dei comandi ha `match/TvPanel.tsx`. I due pulsanti scuotono il televisore e non toccano la simulazione. Pausa, velocità e «Simula il resto» restano. Con la sola cronaca non c'è televisore, ma i pulsanti sì.
+- **«Guarda in TV»** al posto di «Gioca» (Home, barra del giorno di partita, Calendario, Partita) quando oggi non va allo stadio: `snapshot.flags.matchOnTv`, con la stessa regola di chi entra (`goesToday`).
+- **Segnale perso:** la TV si copre di scariche con «NO SIGNAL», la partita va avanti sotto, e «Dai una botta alla TV» la riporta. Da 1 volta a partita (Tecnologia 20) a 5 (Tecnologia 1), una per ogni parte uguale della partita: `interface.json` → `tv`, minuti in `match/tvSignal.ts`. È solo grafica. Senza segnale la vista tiro non parte; audio, cronaca e punteggio continuano. Con la sola cronaca non succede.
+- **Regola cambiata:** da casa non arriva più nessun ordine, nemmeno di chi comanda (prima sì, «per telefono»); il motore li rifiuta. Coreografia e risposta ai cori avversari in quel caso le danno gli altri (`matchday.ts`, `byOthers`).
+- Prove: `e2e/tv.spec.ts`, `powers.test.ts`, `matchSound.test.ts`. Nei test chi usa i comandi della curva deve andare alla partita: `goToMatch` in `tests/helpers.ts`.
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.
@@ -1087,7 +1097,7 @@ David ha deciso (2026-12-24) di completare le fasi M7–M9c (28.2 di CLAUDE.md):
 
 I commit più vecchi di M8, con il loro contenuto, sono in `HANDOFF-STORICO.md` (sez. 1).
 
-**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `9ada31b`, 2027-01-01; prima `d11c101`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
+**Remote `origin`:** https://github.com/zerokira-maker/ultras (ultimo commit pubblicato: quello di passaggio subito dopo il codice `d135652`, 2027-01-01; prima quello dopo `9ada31b`; GitHub ora chiama il repository `ULTRAS`, il vecchio indirizzo rimanda da solo). Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`; link https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404; online e verificato il 2026-12-24, versione `f4916fb`).
 
 ---
 
