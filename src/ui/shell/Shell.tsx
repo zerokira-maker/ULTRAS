@@ -1,3 +1,4 @@
+import { SearchBar } from '../search/SearchBar';
 import { BannersScreen } from '../screens/BannersScreen';
 import { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -160,6 +161,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
               <OwnMoney testId="personal-money" text={(amount) => t('app.personalMoney', { amount })} />
             </Sum>
           </div>
+          <SearchBar date={snapshot.date} />
           <ContinueBox snapshot={snapshot} state={state} today={today} next={appointment} />
         </FocusRegion>
         <FocusRegion focusKey="sidebar" className={styles.sidebar} role="navigation" aria-label={t('nav.label')}>

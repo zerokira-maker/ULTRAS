@@ -1,5 +1,6 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import { doesFocusableExist, setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { NpcView } from '@/sim/football/views';
 import { RIVALRY_TYPES } from '@/sim/rivals/types';
 import { useGameStore } from '../store/gameStore';
@@ -18,7 +19,7 @@ import { ClubLink, FormChips, OutcomeChip, QueryView, roundText, scoreText } fro
 import { nextSort, outcomeFor, sortFootballers, type FootballerSortKey, type SortState } from './football/logic';
 import styles from './screens.module.css';
 import fstyles from './football/football.module.css';
-import { ClubGroups } from './football/ClubGroups';
+import { ClubGroups, groupRowKey } from './football/ClubGroups';
 import { ClubCrest } from '../art/ClubCrest';
 import { PersonFace } from '../art/PersonFace';
 
@@ -63,6 +64,8 @@ function Person({ role, npc, wear, clubId, extra, telling = {} }: { role: string
   );
 }
 
+const footballerRowKey = (id: string): string => `footballer-${id}`;
+
 export function ClubScreen() {
   const { t } = useTranslation();
   const language = useLanguage();
@@ -72,6 +75,14 @@ export function ClubScreen() {
   const [sort, setSort] = useState<SortState<FootballerSortKey>>({ key: 'position', dir: 'asc' });
   const d = detail.data;
   const footballers = useMemo(() => (d ? sortFootballers(d.footballers, sort) : []), [d, sort]);
+  // Opened from the search: the row that was looked for takes the focus once, and stays marked.
+  const seek = useUiStore((s) => s.clubSeek);
+  const ready = d?.club.id === clubId;
+  useEffect(() => {
+    if (!seek || !ready) return;
+    const key = seek.kind === 'group' ? groupRowKey(seek.id) : footballerRowKey(seek.id);
+    if (doesFocusableExist(key)) void setFocus(key).then(() => document.querySelector('[data-marked]')?.scrollIntoView({ block: 'center' }));
+  }, [seek, ready]);
   const isOther = useUiStore((s) => s.clubId) !== null;
 
   const sortHeader = (key: FootballerSortKey, label: string, dir: 'asc' | 'desc' = 'desc', left = false, topic?: Topic) => (
@@ -182,7 +193,7 @@ export function ClubScreen() {
               )}
             </div>
 
-            <ClubGroups groups={d.groups} />
+            <ClubGroups groups={d.groups} marked={seek?.kind === 'group' ? seek.id : null} />
 
             <div className={styles.panel}>
               <h2><FactWord topic="word.club.footballers" label={t('club.footballers')} /></h2>
@@ -200,7 +211,7 @@ export function ClubScreen() {
                   </thead>
                   <tbody>
                     {footballers.map((f) => (
-                      <FocusRow key={f.id}>
+                      <FocusRow key={f.id} focusKey={footballerRowKey(f.id)} marked={seek?.kind === 'footballer' && seek.id === f.id}>
                         <td>{t(`football.position.${f.position}`)}</td>
                         <td className={fstyles.left}>
                           <span className={fstyles.withFace}>

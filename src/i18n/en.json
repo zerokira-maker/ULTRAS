@@ -24831,5 +24831,20 @@
     "noHistory": "No banner has been stolen so far.",
     "noMatch": "No theft with these filters.",
     "more": "Show more thefts"
+  },
+  "searchUi": {
+    "label": "Search",
+    "results": "Search results",
+    "none": "No results.",
+    "kind": {
+      "club": "Teams",
+      "group": "Groups",
+      "footballer": "Footballers",
+      "member": "People of the curva",
+      "screen": "Screens"
+    },
+    "found_zero": "No results",
+    "found_one": "{count} result",
+    "found_other": "{count} results"
   }
 }

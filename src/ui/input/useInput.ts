@@ -1,5 +1,7 @@
 /** Global input: keyboard shortcuts and gamepad polling. Mounted once in App. */
 import { useEffect } from 'react';
+import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
+import { SEARCH_KEY } from '../search/SearchBar';
 import { moveFocus } from './navigation';
 import { gameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
@@ -61,6 +63,11 @@ export function useInput(): void {
         if (!e.repeat) triggerContinue();
       } else if ((e.key === 'h' || e.key === 'H') && !typing) {
         if (!e.repeat) controlDeps.explain();
+      } else if (e.key === '/' && !typing) {
+        if (gameStore.getState().snapshot && uiStore.getState().modalCount === 0) {
+          e.preventDefault();
+          void setFocus(SEARCH_KEY);
+        }
       } else if ((e.key === 'i' || e.key === 'I') && !typing) {
         if (gameStore.getState().snapshot && uiStore.getState().modalCount === 0) {
           uiStore.getState().setScreen('inbox');

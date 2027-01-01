@@ -9,6 +9,7 @@
  * Extending: add query methods returning small view models for new screens
  * (e.g. getStandings(), getMember(id)); never return the full World.
  */
+import { getSearchIndex, type SearchIndexView } from '@/sim/searchIndex';
 import { getBanners, getRestart, type BannersView, type RestartView } from '@/sim/banners/views';
 import { GameEngine, type ContinueResult } from '@/core/engine';
 import type { CommandResult } from '@/core/commands';
@@ -196,6 +197,8 @@ export interface SimWorkerApi {
   getRestart(): Promise<RestartView | null>;
   /** Stolen pezze: taken by our group, who decides, every theft («Pezze»). Command: burnBanner. */
   getBanners(): Promise<BannersView>;
+  /** Names for the search bar, with the team or the group they belong to. */
+  getSearchIndex(): Promise<SearchIndexView>;
   /** Relations between every fanbase, their history and the latest changes («Tifoserie»). */
   getFanbases(): Promise<FanbasesView>;
 
@@ -422,6 +425,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getEconomy() {
       return query((w, d) => getEconomy(w, d));
+    },
+    async getSearchIndex() {
+      return query((w, d) => getSearchIndex(w, d));
     },
     async getBanners() {
       return query((w, d) => getBanners(w, d));

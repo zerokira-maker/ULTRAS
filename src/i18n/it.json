@@ -24831,5 +24831,20 @@
     "noHistory": "Finora nessuna pezza è stata rubata.",
     "noMatch": "Nessun furto con questi filtri.",
     "more": "Mostra altri furti"
+  },
+  "searchUi": {
+    "label": "Cerca",
+    "results": "Risultati della ricerca",
+    "none": "Nessun risultato.",
+    "kind": {
+      "club": "Squadre",
+      "group": "Gruppi",
+      "footballer": "Calciatori",
+      "member": "Membri della curva",
+      "screen": "Schermate"
+    },
+    "found_zero": "Nessun risultato",
+    "found_one": "{count} risultato",
+    "found_other": "{count} risultati"
   }
 }

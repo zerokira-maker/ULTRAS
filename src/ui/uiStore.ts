@@ -37,6 +37,11 @@ export type Screen = (typeof SCREENS)[number];
 export type StartView = 'menu' | 'new' | 'load' | 'settings';
 export type MembersTab = 'current' | 'former';
 
+export interface ClubSeek {
+  kind: 'group' | 'footballer';
+  id: string;
+}
+
 export interface UiState {
   screen: Screen;
   /** Part of the career screen to open on; taken once. */
@@ -46,6 +51,8 @@ export interface UiState {
   modalCount: number;
   /** Club shown by the club screen; null = the followed club. */
   clubId: string | null;
+  /** What was looked for in that page: its row is marked. */
+  clubSeek: ClubSeek | null;
   /** Group shown by the group, members and org chart screens; null = the protagonist's. */
   groupId: string | null;
   /** Member profile open in the members screen. */
@@ -84,7 +91,7 @@ export interface UiState {
   /** Opens the inbox on a given message. */
   openMessage(messageId: string): void;
   /** Opens the club screen on a given club (from a table row). */
-  openClub(clubId: string): void;
+  openClub(clubId: string, seek?: ClubSeek): void;
   /** Moves to the previous/next section; wraps around. */
   cycleScreen(step: 1 | -1): void;
   setStartView(view: StartView): void;
@@ -106,6 +113,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
   banners: BANNERS_DEFAULT,
   justice: JUSTICE_DEFAULT,
   returnScreen: 'home',
+  clubSeek: null,
   openMessageId: null,
   matchId: null,
   planMatchId: null,
@@ -114,6 +122,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       screen,
       fanbases: s.screen === 'club' && screen === s.returnScreen ? s.fanbases : FANBASES_DEFAULT,
       clubId: null,
+      clubSeek: null,
       groupId: null,
       memberId: null,
       membersTab: 'current',
@@ -146,9 +155,9 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       returnMessageId: fromMessageId ?? null,
     }),
   openMessage: (messageId) => set({ screen: 'inbox', clubId: null, returnMessageId: null, openMessageId: messageId }),
-  openClub: (clubId) => {
+  openClub: (clubId, seek) => {
     const { screen, returnScreen } = get();
-    set({ screen: 'club', clubId, returnScreen: screen === 'club' ? returnScreen : screen });
+    set({ screen: 'club', clubId, clubSeek: seek ?? null, returnScreen: screen === 'club' ? returnScreen : screen });
   },
   cycleScreen(step) {
     const i = SCREENS.indexOf(get().screen);
@@ -157,6 +166,7 @@ export const uiStore = createStore<UiState>()((set, get) => ({
       matchId: null,
       planMatchId: null,
       clubId: null,
+      clubSeek: null,
       groupId: null,
       memberId: null,
       membersTab: 'current',
