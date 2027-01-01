@@ -1062,7 +1062,7 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
 
 ### 0.26 Piccole correzioni dopo la 0.25 (David, 2027-01-01)
 - **Nuova partita** (pubblicato): titolo visibile sopra ogni gruppo di scelte (`OptionGroup`, `titled`).
-- **Scheda di un membro** (committato, **non pubblicato**): un nome in qualunque schermata, o una riga dell'elenco, porta dritto alla scheda; «Torna all'elenco» riporta alla riga. `uiStore.memberSought` dice che la scheda è stata chiesta, `useArrival` la porta in vista una volta sola. Dal menu la schermata Membri parte sempre dall'elenco. Prove: `e2e/memberCard.spec.ts`.
+- **Scheda di un membro** (pubblicato): un nome in qualunque schermata, o una riga dell'elenco, porta dritto alla scheda; «Torna all'elenco» riporta alla riga. `uiStore.memberSought` dice che la scheda è stata chiesta, `useArrival` la porta in vista una volta sola. Dal menu la schermata Membri parte sempre dall'elenco. Prove: `e2e/memberCard.spec.ts`.
 - L'aggiornamento automatico (0.25) è stato visto funzionare sul sito vero, nel menu: `node prove.local/strumenti/aggiorna.cjs <cartella profilo>` prima e dopo una pubblicazione.
 
 ## 1. Stato del progetto
