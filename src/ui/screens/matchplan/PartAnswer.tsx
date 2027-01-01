@@ -29,7 +29,7 @@ export function PartAnswer({ id, yes, who, line }: { id: string; yes: boolean; w
       ref={ref}
       tabIndex={-1}
       role="status"
-      className={`${short ? styles.line : styles.answer} ${yes ? styles.yes : styles.no} ${focused ? (short ? styles.here : ui.focused) : ''}`}
+      className={`${short ? styles.line : styles.answer} ${yes ? styles.yes : styles.no} ${focused && !short ? ui.focused : ''}`}
       data-answer={answer}
     >
       {!short && <Icon name={yes ? 'check' : 'cross'} />}
