@@ -24916,16 +24916,16 @@
     "block": {
       "work": "Lavoro",
       "lessons": "Lezioni",
-      "arrival": "Arrivo",
+      "arrival": "Prepartita",
       "journey": "Viaggio"
     },
     "legend": {
       "work": "Lavoro o lezioni",
       "match": "Partita",
-      "way": "Arrivo o viaggio",
+      "way": "Prepartita o viaggio",
       "clash": "Si sovrappone"
     },
-    "timesHome": "allo stadio dalle {leave}, inizio {kickoff}, fine {back}",
+    "timesHome": "impegno dalle {leave}, inizio {kickoff}, fino alle {back}",
     "timesAway": "partenza {leave}, inizio {kickoff}, rientro {back}",
     "played": "Già giocata",
     "ask": "Cade in orario di lavoro. La risposta è una sola.",

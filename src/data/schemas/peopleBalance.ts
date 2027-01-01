@@ -142,8 +142,8 @@ export const careerBalanceSchema = z.object({
   occupations: z.record(idSchema, occupationSchema),
   /** Matches against the working week (sim/career/work.ts). */
   work: z.strictObject({
-    /** Hours: at the ground before kick-off, from kick-off to leaving it, at most on the way; km/h as the crow flies. */
-    match: z.strictObject({ arriveBefore: z.number().min(0), lasts: z.number().min(0), maxJourney: z.number().min(0), speedKmh: z.number().positive() }),
+    /** Hours: busy before kick-off, at home too, from kick-off to leaving the ground, at most on the way; km/h as the crow flies. */
+    match: z.strictObject({ arriveBefore: z.number().int().min(0), lasts: z.number().int().min(0), maxJourney: z.number().int().min(0), speedKmh: z.number().positive() }),
     /**
      * P(yes) = clamp(base + standing * standing/100 - perGranted * leaves of the season, min, max).
      * aheadDays: how long before he can ask. deniedFactor: on absencePenalty when he goes after a no.

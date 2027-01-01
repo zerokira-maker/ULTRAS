@@ -11,7 +11,8 @@
 }
 
 .calendar {
-  --hour: 1.5rem;
+  /* The whole day in one screen at 1280x720. */
+  --hour: 1.25rem;
   display: grid;
   grid-template-columns: 3.25rem repeat(7, minmax(0, 1fr));
 }
@@ -34,17 +35,19 @@
 }
 
 .hours span {
-  position: absolute;
-  right: 0.5rem;
+  display: block;
+  height: var(--hour);
+  padding-right: 0.5rem;
   color: var(--text-dim);
   font-size: 0.875rem;
-  line-height: 1;
+  line-height: var(--hour);
+  text-align: right;
 }
 
 .day {
   border-left: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  background: repeating-linear-gradient(var(--border) 0 1px, transparent 1px calc(var(--hour) * 2));
+  background: repeating-linear-gradient(var(--border) 0 1px, transparent 1px var(--hour));
 }
 
 .block {
@@ -52,10 +55,18 @@
   right: 2px;
   left: 2px;
   overflow: hidden;
-  padding: 0.125rem 0.375rem;
+  padding: 0 0.375rem;
   border-radius: var(--radius);
   font-size: 0.875rem;
-  line-height: 1.25;
+  line-height: var(--hour);
+}
+
+/* One slot for each hour: the lines go on over what fills them. Each line of text has its own. */
+.day .block::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 calc(var(--hour) - 2px), var(--bg-panel) calc(var(--hour) - 2px) var(--hour));
 }
 
 .work {

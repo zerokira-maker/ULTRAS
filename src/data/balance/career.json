@@ -36,7 +36,7 @@
     "burden": { "below": 35, "morale": -3 }
   },
   "work": {
-    "match": { "arriveBefore": 2, "lasts": 2, "maxJourney": 6, "speedKmh": 70 },
+    "match": { "arriveBefore": 3, "lasts": 2, "maxJourney": 6, "speedKmh": 70 },
     "leave": { "base": 0.4, "standing": 0.5, "perGranted": 0.05, "min": 0.1, "max": 0.95, "aheadDays": 30, "deniedFactor": 1.5 }
   },
   "occupations": {

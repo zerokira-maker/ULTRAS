@@ -1078,6 +1078,7 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
   - dipendente: circa 2 permessi a stagione, quasi sempre sì; non perde il posto né prima né dopo;
   - turni: chi va sempre e comunque perde il posto entro 2-3 mesi, come prima; chi rispetta i no lo tiene (4 semi su 4), con circa 25 richieste a stagione e metà sì;
   - autonomo: ci rimette circa 330 € a stagione, e resta il lavoro che rende di più (circa 10.000 € messi da parte in 2 stagioni contro i 3.500 del dipendente, come prima).
+- **Ore intere (David, 2027-01-01):** uno slot per ognuna delle 24 ore, tutte in una schermata a 1280×720 (calendario in cima). La partita impegna da 3 ore prima, in casa e fuori (`arriveBefore`), più il viaggio; ogni ora toccata conta tutta: le 12:30 occupano dalle 9 alle 15. Rimisurato (`lavoro.sh calendario`, `ASK=2`): dipendente 4-5 permessi in 2 stagioni e turnista 52-59 richieste, metà sì, nessuno perde il posto.
 - **Rimandato:** i compiti del gruppo nel calendario.
 
 ### 0.28 Risposta alle candidature, boato nella vista tiro, partita in TV (David, 2027-01-01: pubblicata)

@@ -10,7 +10,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { useGameActions, useGameStore } from '../store/gameStore';
 import { QueryView } from './football/common';
 import { useLanguage } from './shared';
-import { clock, weekBlocks } from './work/logic';
+import { clock, DAY, weekBlocks } from './work/logic';
 import styles from './screens.module.css';
 import wstyles from './work/work.module.css';
 
@@ -35,7 +35,6 @@ export function WorkScreen() {
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={view !== null} retry={q.retry}>
         {view && (
           <>
-            <Facts view={view} />
             <section className={styles.panel} aria-label={t('work.calendar')}>
               <div className={wstyles.week}>
                 <FocusButton focusKey="work-before" disabled={monday <= view.first} onPress={() => setAhead(ahead - 1)}>
@@ -62,6 +61,7 @@ export function WorkScreen() {
                 <MatchRow key={m.matchId} match={m} today={today} />
               ))}
             </section>
+            <Facts view={view} />
           </>
         )}
       </QueryView>
@@ -94,10 +94,9 @@ function Facts({ view }: { view: WorkWeekView }) {
 function Calendar({ view, today }: { view: WorkWeekView; today: string }) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const { blocks, first } = weekBlocks(view);
-  const count = 24 - first;
+  const blocks = weekBlocks(view);
   const place = (from: number, to: number) => ({
-    top: `calc(var(--hour) * ${from - first})`,
+    top: `calc(var(--hour) * ${from})`,
     height: `calc(var(--hour) * ${to - from} - 1px)`,
   });
   const label = (kind: 'work' | 'way' | 'match', match: number) => {
@@ -108,7 +107,7 @@ function Calendar({ view, today }: { view: WorkWeekView; today: string }) {
   };
   return (
     <>
-      <div className={wstyles.calendar} style={{ '--count': count } as React.CSSProperties} data-testid="work-calendar">
+      <div className={wstyles.calendar} style={{ '--count': DAY } as React.CSSProperties} data-testid="work-calendar">
         <span />
         {view.days.map(({ date }) => (
           <span key={date} className={`${wstyles.head} ${date === today ? wstyles.today : ''}`}>
@@ -116,8 +115,8 @@ function Calendar({ view, today }: { view: WorkWeekView; today: string }) {
           </span>
         ))}
         <div className={wstyles.hours} aria-hidden="true">
-          {Array.from({ length: Math.ceil(count / 2) }, (_, i) => first + i * 2).map((h) => (
-            <span key={h} style={{ top: `calc(var(--hour) * ${h - first})` }}>{clock(h)}</span>
+          {Array.from({ length: DAY }, (_, h) => (
+            <span key={h}>{clock(h)}</span>
           ))}
         </div>
         {view.days.map(({ date }, day) => (

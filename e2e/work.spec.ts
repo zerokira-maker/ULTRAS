@@ -25,6 +25,14 @@ test('a shift worker sees what overlaps, asks once and is told yes or no', async
   await expect(calendar.locator('[data-block="work"]').first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
 
+  // One slot for each hour of the day, all in one screen: nothing has to be scrolled to see the evening.
+  await page.screenshot({ path: test.info().outputPath('top.png') });
+  const main = page.getByRole('main');
+  expect(await main.evaluate((el) => el.scrollTop)).toBe(0);
+  const box = (await calendar.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(720);
+  for (const hour of ['00:00', '09:00', '12:00', '23:00']) await expect(calendar.getByText(hour, { exact: true })).toHaveCount(1);
+
   const ask = page.getByRole('button', { name: 'Richiedi permesso' });
   const week = page.getByTestId('work-week');
   for (let i = 0; i < 20 && (await ask.count()) === 0; i++) {
@@ -33,6 +41,7 @@ test('a shift worker sees what overlaps, asks once and is told yes or no', async
     await expect(week).not.toHaveText(before);
   }
   await expect(calendar.locator('[data-block="match"][data-clash]').first()).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('week.png') });
   const row = page.locator('[data-testid^="work-match-"]').filter({ has: ask }).first();
   const id = await row.getAttribute('data-testid');
   await row.getByRole('button').click();

@@ -49,7 +49,10 @@ export function workOn(world: World, data: GameData, p: Protagonist, date: GameD
   return { from, to: from + pick(hours.length, 'length') };
 }
 
-/** From leaving home to being back, in hours from the midnight the day of the match begins with: below 0 and over 24 too. */
+/**
+ * From leaving home to being back, in hours from the midnight the day of the match begins with: below 0 and over 24 too.
+ * Whole hours: one that the match only touches is taken all (12:30 takes the hour of 12).
+ */
 export interface MatchSpan {
   leave: number;
   kickoff: number;
@@ -62,10 +65,9 @@ export function matchSpan(world: World, data: GameData, m: Match): MatchSpan {
   const other = m.home === world.followedClubId ? m.away : m.home;
   const way = isHomeMatch(world, m) ? 0 : Math.min(maxJourney, clubDistanceKm(data, world.followedClubId, other) / speedKmh);
   const [h = 0, min = 0] = m.kickoff.split(':').map(Number);
-  const kickoff = h + min / 60;
-  // To the half hour.
-  const journey = Math.round(way * 2) / 2;
-  return { leave: kickoff - arriveBefore - journey, kickoff, end: kickoff + lasts, back: kickoff + lasts + journey };
+  const journey = Math.ceil(way);
+  const end = Math.ceil(h + min / 60 + lasts);
+  return { leave: h - arriveBefore - journey, kickoff: h, end, back: end + journey };
 }
 
 /** Hours of work the match takes. */

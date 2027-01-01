@@ -24916,16 +24916,16 @@
     "block": {
       "work": "Work",
       "lessons": "Lessons",
-      "arrival": "Arrival",
+      "arrival": "Pre-match",
       "journey": "Journey"
     },
     "legend": {
       "work": "Work or lessons",
       "match": "Match",
-      "way": "Arrival or journey",
+      "way": "Pre-match or journey",
       "clash": "Overlaps"
     },
-    "timesHome": "at the ground from {leave}, kick-off {kickoff}, over by {back}",
+    "timesHome": "busy from {leave}, kick-off {kickoff}, until {back}",
     "timesAway": "leaving {leave}, kick-off {kickoff}, back {back}",
     "played": "Already played",
     "ask": "It falls in working hours. There is only one answer.",

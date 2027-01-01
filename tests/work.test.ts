@@ -76,13 +76,23 @@ describe('a match against the work', () => {
     expect(commitmentOf(ctx.world, ctx.data, p, home).kind).toBe('free');
     const away = matchOn(ctx, day(3), '20:45', false);
     const span = matchSpan(ctx.world, ctx.data, away);
-    expect(span.leave).toBe(12.75);
-    expect(span.back).toBe(28.75);
-    expect(clashHours(ctx.world, ctx.data, p, away)).toBe(4.25);
+    expect(span.leave).toBe(11);
+    expect(span.back).toBe(29);
+    expect(clashHours(ctx.world, ctx.data, p, away)).toBe(6);
     expect(commitmentOf(ctx.world, ctx.data, p, away).kind).toBe('ask');
     // The night after belongs to the next day.
-    const { blocks } = weekBlocks(getWorkWeek(ctx.world, ctx.data, away.date));
-    expect(blocks.filter((b) => b.match >= 0 && b.day === 2).map((b) => [b.kind, b.from, b.to])).toContainEqual(['way', 12.75, 20.75]);
+    const week = getWorkWeek(ctx.world, ctx.data, away.date);
+    const blocks = weekBlocks({ ...week, matches: week.matches.filter((x) => x.matchId === away.id) });
+    const on = (d: number) => blocks.filter((b) => b.match >= 0 && b.day === d).map((b) => [b.kind, b.from, b.to]);
+    expect(on(2)).toEqual([['way', 11, 20], ['match', 20, 23], ['way', 23, 24]]);
+    expect(on(3)).toEqual([['way', 0, 5]]);
+  });
+
+  it('takes whole hours, from three before kick-off, at home too: 12:30 is busy from 9', () => {
+    const ctx = as('worker');
+    const span = (kickoff: string) => matchSpan(ctx.world, ctx.data, matchOn(ctx, day(0), kickoff));
+    expect(span('12:30')).toEqual({ leave: 9, kickoff: 12, end: 15, back: 15 });
+    expect(span('15:00')).toEqual({ leave: 12, kickoff: 15, end: 17, back: 17 });
   });
 
   it('one answer, kept; a yes costs nothing, no leave an absence, a no more than that', () => {
