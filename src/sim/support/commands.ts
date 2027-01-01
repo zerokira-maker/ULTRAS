@@ -53,8 +53,8 @@ export const SUPPORT_COMMAND_HANDLERS = {
     if (!s) return NO_MATCH;
     const right = panelRight(world, data, cmd.action);
     if (right === 'none') return { ok: false, errorKey: 'error.matchday.panel.forbidden' };
-    // An order gets there by phone; a proposal is made to somebody's face.
-    if (right === 'ask' && !atStadium(world, data)) return { ok: false, errorKey: 'error.matchday.panel.absent' };
+    // Who watches it on television orders nothing, whatever his role.
+    if (!atStadium(world, data)) return { ok: false, errorKey: 'error.matchday.panel.absent' };
     return performPanelAction(
       world,
       data,
@@ -68,6 +68,7 @@ export const SUPPORT_COMMAND_HANDLERS = {
     const p = ctx.world.liveMatch?.panel;
     if (!p) return NO_MATCH;
     if (panelRight(ctx.world, ctx.data, 'chant') !== 'direct') return { ok: false, errorKey: 'error.matchday.panel.forbidden' };
+    if (!atStadium(ctx.world, ctx.data)) return { ok: false, errorKey: 'error.matchday.panel.absent' };
     if (cmd.pace) p.pace = cmd.pace;
     else delete p.pace;
     return { ok: true };

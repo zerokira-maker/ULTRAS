@@ -16570,6 +16570,13 @@
     "back": "Torna alla partita"
   },
   "liveMatch": {
+    "tv": {
+      "title": "Davanti alla TV",
+      "note": "Non sei allo stadio: la partita la segui in televisione.",
+      "shout": "Urla contro la TV",
+      "throw": "Lancia il telecomando",
+      "pick": "Riprendi il telecomando"
+    },
     "title": "Partita",
     "fallbackLine": "{minute}' · {club} - {opponent}, {score}.",
     "noMatch": "Oggi la tua squadra non gioca. Qui trovi le partite recenti.",
@@ -21004,8 +21011,6 @@
       "banned": "Trasferta vietata: oggi la curva non è allo stadio.",
       "propose": "Proponi: {action}",
       "times": "ancora {count}",
-      "fromHome": "Non sei allo stadio: da casa arrivano solo gli ordini di chi comanda.",
-      "idle": "Oggi, da dove sei, in curva non puoi fare niente.",
       "deed": {
         "sing": "Canta a squarciagola",
         "lead": "Prendi il megafono",
@@ -24610,8 +24615,8 @@
     }
   },
   "verdict": {
-    "won": "{season}: hai vinto contro {boss}, {yes} a {no} su cento",
-    "lost": "{season}: ha vinto {boss}, {no} a {yes} su cento",
+    "won": "Ti hanno dato il ruolo",
+    "lost": "Non ti hanno dato il ruolo",
     "title": "Chi ha deciso, e perché",
     "last": "L'ultima volta",
     "yes": "Per te ({count}):",

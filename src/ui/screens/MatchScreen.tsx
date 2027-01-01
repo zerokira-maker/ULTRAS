@@ -21,6 +21,7 @@ import { startPlay, startSimulate } from './match/actions';
 import type { Topic } from '../guide/rules';
 import { FactWord, ScreenWord } from '../guide/Words';
 import { CurvaPanel, LastAction } from './match/CurvaPanel';
+import { TvPanel } from './match/TvPanel';
 import { PitchView } from './match/PitchView';
 import { useMatchPlayback } from './match/useMatchPlayback';
 import { toggleSound, useMatchSound } from './match/useMatchSound';
@@ -224,6 +225,9 @@ function MatchPlayer({
     apply({ type: 'setSpeed', speed: 'instant' });
     apply({ type: 'setPaused', paused: false });
   }, [apply]);
+  /** Times he shouted at the television, or threw the remote. */
+  const [jolts, setJolts] = useState(0);
+  const jolt = useCallback(() => setJolts((n) => n + 1), []);
   const ownEnergy = ownSide === 'home' ? centre.home.energy : centre.away.energy;
   const live = centre.live && !done;
   const panel = useSimQuery(
@@ -231,6 +235,8 @@ function MatchPlayer({
     [`${clock.minute}.${clock.added}.${state.shown.length}`, state.lastSeq],
   ).data;
   const curva = live && panel?.available ? panel : null;
+  /** Whatever keeps him away, he watches it on television: no commands. */
+  const tv = live && panel?.there === false;
   const absent = live && panel?.closed ? 'closed' : live && panel?.banned ? 'banned' : null;
 
   const side = (which: 'home' | 'away', name: string) =>
@@ -401,7 +407,7 @@ function MatchPlayer({
                 {chronicle}
               </>
             ) : (
-              <PitchView playback={playback} home={home} away={away} followedSide={ownSide} />
+              <PitchView playback={playback} home={home} away={away} followedSide={ownSide} tv={tv} jolts={jolts} />
             )}
           </div>
           <div className={`${styles.panel} ${mstyles.box} ${mstyles.lower}`}>
@@ -450,7 +456,7 @@ function MatchPlayer({
             <Meter label={side('away', away.name)} value={centre.away.barometer} />
             {live && !absent && ownEnergy !== null && <Meter topic="stat.energy" label={t('liveMatch.energyLabel')} value={ownEnergy} word={curva ? t(`matchday.panel.breath.${curva.breath}`) : undefined} />}
             {curva && <Meter topic="word.match.tension" label={t('liveMatch.tensionLabel')} value={curva.tension} word={t(`matchday.panel.heat.${curva.heat}`)} />}
-            {curva && (curva.there || curva.actions.some((a) => a.right === 'direct')) ? (
+            {curva && !tv ? (
               <LastAction last={curva.last} rivals={curva.rivalChantActive} />
             ) : (
               <p className={styles.dim} role="status">
@@ -468,10 +474,12 @@ function MatchPlayer({
           </div>
           {done ? (
             <ReportsList currentId={matchId} />
+          ) : tv ? (
+            <TvPanel why={absent} onJolt={jolt} />
           ) : (
             curva && <CurvaPanel view={curva} onActed={fetchActionLines} onMenu={setHeld} waiting={playback.shooting} />
           )}
-          {absent && (
+          {absent && !tv && (
             <div className={`${styles.panel} ${mstyles.box}`} data-testid="curva-closed">
               <h2><FactWord topic="word.match.panel" label={t('matchday.panel.title')} /></h2>
               <p>{t(`matchday.panel.${absent}`)}</p>

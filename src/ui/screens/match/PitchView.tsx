@@ -57,11 +57,15 @@ function SkipButton({ paused, onPress }: { paused: boolean; onPress: () => void 
 }
 
 /** The match on the 2D pitch, with the two stands beside it. */
-export function PitchView({ playback, home, away, followedSide }: {
+export function PitchView({ playback, home, away, followedSide, tv, jolts }: {
   playback: MatchPlayback;
   home: ClubRef;
   away: ClubRef;
   followedSide: Side;
+  /** He is not at the stadium: the same picture, on a television. */
+  tv: boolean;
+  /** Times he took it out on the television: it shakes at each. */
+  jolts: number;
 }) {
   const { t } = useTranslation();
   const { show, state, listener, still } = playback;
@@ -139,8 +143,8 @@ export function PitchView({ playback, home, away, followedSide }: {
   }, [show, colours, governor, listener, still]);
 
   return (
-    <div className={mstyles.pitch} data-testid="pitch">
-      <div className={mstyles.stage}>
+    <div className={`${mstyles.pitch} ${tv ? mstyles.tv : ''}`} data-testid="pitch" data-tv={tv || undefined}>
+      <div className={`${mstyles.stage} ${tv && jolts > 0 ? mstyles[`jolt${jolts % 2}`] : ''}`}>
         <canvas ref={canvas} role="img" aria-label={t('liveMatch.pitchLabel', { right: toRight.name, left: toLeft.name })} />
         {sign && (
           // The chronicle says it to who does not see the pitch.

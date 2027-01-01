@@ -16,7 +16,7 @@ import { getCurvaPanelView, getMatchdayPlanView } from '@/sim/support/views';
 import { daysBetween } from '@/sim/support/planBase';
 import { getMatchChronicle } from '@/sim/football/chronicleView';
 import { FALLBACK_KEY, type ChronicleLine } from '@/sim/football/chronicle';
-import { realData, dataWith } from './helpers';
+import { realData, dataWith, goToMatch } from './helpers';
 
 const real = realData();
 /** Copy of the real data where everybody directs everything (who does what: tests/powers.test.ts). */
@@ -235,6 +235,7 @@ describe('curva panel', () => {
     plan(engine, matchId, { chantSetlist: ['never-alone', 'all-the-way'], choreographyId: 'scarf-wall', ...patch });
     if (flare) carryFlare(engine, matchId);
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     expect(engine.dispatch({ type: 'startLiveMatch', matchId })).toEqual({ ok: true });
     return { engine, matchId };
   }
@@ -428,6 +429,7 @@ describe('settlement', () => {
         protest: 'strike',
       });
       toKickoff(engine, matchId);
+      goToMatch(engine.world, matchId);
       engine.dispatch({ type: 'startLiveMatch', matchId });
       engine.dispatch({ type: 'advanceLiveMatch', minutes: 10 });
       act(engine, { action: 'chant', chantId: 'all-the-way' });
@@ -458,6 +460,7 @@ describe('settlement', () => {
     const matchId = nearMatch(engine, 14);
     carryFlare(engine, matchId);
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 8 });
     expect(act(engine, { action: 'pyro' })).toEqual({ ok: true });
@@ -492,6 +495,7 @@ describe('plan view', () => {
     expect(v.it.planned).toBeGreaterThanOrEqual(v.it.base);
     expect(v.candidates.length).toBeGreaterThan(0);
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     expect(getMatchdayPlanView(engine.world, data, matchId).lockedReason).toBe('locked');
   });
@@ -502,6 +506,7 @@ describe('chronicle of the curva', () => {
     const engine = GameEngine.newGame(71, data);
     const matchId = nearMatch(engine, 14);
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     const lines: ChronicleLine[] = [];
     const push = () => {
@@ -542,6 +547,7 @@ describe('panel rules (review)', () => {
     const matchId = nearMatch(engine, 14);
     if (Object.keys(patch).length > 0) plan(engine, matchId, patch);
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 10 });
     return { engine, matchId };
@@ -574,6 +580,7 @@ describe('panel rules (review)', () => {
     plan(engine, matchId, { choreographyId: 'forbidden-show' });
     const heat0 = plannerGroup(engine.world)!.stats.heat;
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'finishLiveMatch' });
     const w = engine.world;
@@ -596,6 +603,7 @@ describe('real powers', () => {
     const view = getMatchdayPlanView(engine.world, real, matchId);
     expect(view.access).toMatchObject({ choreography: 'none', setlist: 'none', banners: 'none', arrival: 'none' });
     toKickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 5 });
     expect(act(engine, { action: 'clap' })).toMatchObject({ errorKey: 'error.matchday.panel.forbidden' });

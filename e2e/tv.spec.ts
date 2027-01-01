@@ -1,7 +1,32 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
-import { playAFewStops } from './helpers';
+import { continueToMatchday, playAFewStops } from './helpers';
+
+test('without a ticket the match is on television, with two buttons in place of the commands', async ({ page }) => {
+  test.setTimeout(180_000);
+  await playAFewStops(page);
+  await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
+  await continueToMatchday(page);
+  await page.getByTestId('match-plans').getByRole('button', { name: 'Gioca' }).first().click();
+
+  const tv = page.getByTestId('tv-panel');
+  await expect(tv).toBeVisible();
+  await expect(page.getByTestId('pitch')).toHaveAttribute('data-tv', 'true');
+  await expect(page.getByTestId('curva-panel')).toHaveCount(0);
+  await expect(tv.getByRole('button')).toHaveText(['Urla contro la TV', 'Lancia il telecomando']);
+  await tv.getByRole('button', { name: 'Urla contro la TV' }).click();
+  await tv.getByRole('button', { name: 'Lancia il telecomando' }).click();
+  // The keys alone are enough: the focus stays on the button while it changes.
+  await expect(tv.getByRole('button', { name: 'Riprendi il telecomando' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(tv.getByRole('button', { name: 'Lancia il telecomando' })).toBeFocused();
+  // The match itself can still be stopped, and everything fits.
+  await page.getByRole('button', { name: 'Pausa' }).click();
+  await expect(page.getByRole('button', { name: 'Riprendi', exact: true })).toBeVisible();
+  expect(await page.getByRole('main').evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0);
+  await page.screenshot({ path: test.info().outputPath('tv.png') });
+});
 
 test('the answer to a candidacy is green or red, in the message and in the tree of the roles', async ({ page }) => {
   await playAFewStops(page);

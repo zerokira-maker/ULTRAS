@@ -23,7 +23,7 @@
  * Every action costs energy (nudgeCurva), has a cooldown in match minutes and leaves a
  * `curvaAction` event; incidents leave `curvaIncident` events.
  *
- * The choreography and the answers do not wait for him when he does not direct them (othersOrder).
+ * The choreography and the answers do not wait for him when he does not direct them, or is not there (othersOrder).
  * Who may order them, who can only propose them (`chance`: a die of the panel stream, a no costs only a
  * pause) and what the protagonist does himself (deeds.ts): sim/career/powers.ts.
  */

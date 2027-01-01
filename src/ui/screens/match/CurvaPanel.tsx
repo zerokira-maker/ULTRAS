@@ -26,7 +26,7 @@ const MENU_CLOSE = 'curva-menu-close';
  * to fetch them even when the playback is paused). Chants and the banner are picked
  * in a menu opened over the commands: the match waits while it is open (`onMenu`).
  * First what he does himself (`matchDeed`), then what he orders, or can only propose:
- * what is not up to his role is not there (sim/career/powers.ts).
+ * what is not up to his role is not there (sim/career/powers.ts). Only for who is at the stadium: see TvPanel.
  */
 export function CurvaPanel({
   view,
@@ -95,101 +95,98 @@ export function CurvaPanel({
   return (
     <div className={`${styles.panel} ${mstyles.box} ${mstyles.commands}`} data-testid="curva-panel">
       <h2><FactWord topic="word.match.panel" label={t('matchday.panel.title')} /></h2>
-      {!view.there && <p className={styles.dim}>{t(view.actions.some((a) => a.right === 'direct') ? 'matchday.panel.fromHome' : 'matchday.panel.idle')}</p>}
-      {(view.there || view.actions.some((a) => a.right === 'direct')) && (
-        // Hidden, not removed, under an open menu: the focus can come back to where it was.
-        <div className={mstyles.commandGrid} style={menu ? { visibility: 'hidden' } : undefined}>
-          {view.canPace && (
-            <div className={mstyles.paceRow}>
-              <OptionGroup
-                label={t('matchday.panel.paceTitle')}
-                disabled={off}
-                options={(['save', 'normal', 'push'] as const).map((pace) => ({
-                  value: pace,
-                  label: t(`matchday.panel.pace.${pace}`),
-                  topic: `word.match.${pace}` as const,
-                }))}
-                value={view.pace ?? 'normal'}
-                onChange={(pace) => void setPace(pace)}
-              />
-            </div>
-          )}
-          {view.there && (
-            <div className={mstyles.deedRow} role="group" aria-label={t('matchday.panel.inPerson')}>
-              {view.deeds.map((d) => (
-                <FocusButton
-                  key={d.deed}
-                  className={mstyles.command}
-                  disabled={off || d.blocked !== null}
-                  {...explained({ topic: `word.match.${d.deed}`, name: t(`matchday.panel.deed.${d.deed}`) })}
-                  onPress={() => void doIt(d.deed)}
-                >
-                  <Icon name={DEED_ICON[d.deed]} size={18} />
-                  <span>
-                  {[
-                    t(`matchday.panel.deed.${d.deed}`),
-                    ...(d.cooldown > 0 ? [t('matchday.panel.cooldown', { minutes: d.cooldown })] : []),
-                    ...(d.left !== null ? [t('matchday.panel.times', { count: d.left })] : []),
-                  ].join(' · ')}
-                  </span>
-                </FocusButton>
-              ))}
-            </div>
-          )}
-          {view.actions.map((a) => {
-            if (a.action === 'chant') {
-              return (
-                <div key={a.action} className={mstyles.chantRow}>
-                  <FocusButton
-                    variant="primary"
-                    className={mstyles.command}
-                    disabled={off || a.blocked !== null || !nextChant}
-                    {...explained({ topic: 'word.match.chant', name: t('matchday.panel.action.chant') })}
-                    onPress={() => void act({ action: 'chant' })}
-                  >
-                    <Icon name={ACTION_ICON.chant} size={18} />
-                    <span>
-                      {label(a)}
-                      {nextChant ? ` · ${t(`chant.${nextChant.id}.name`)}` : ''}
-                    </span>
-                  </FocusButton>
-                  <FocusButton
-                    focusKey={TOGGLE_KEY.chants}
-                    className={mstyles.command}
-                    aria-expanded={menu === 'chants'}
-                    // Time stands still in the menu: opening it with nothing to pick would be a dead end.
-                    disabled={off || view.chants.every((c) => c.blocked !== null)}
-                    {...explained({ topic: 'word.plan.library', name: t('matchday.panel.library') })}
-                    onPress={() => setMenu('chants')}
-                  >
-                    {t('matchday.panel.library')} <span aria-hidden="true">▾</span>
-                  </FocusButton>
-                </div>
-              );
-            }
-            const banner = a.action === 'banner';
-            const risk = a.risk !== 'low' ? t('matchday.panel.risk', { risk: t(`matchday.hint.${a.risk}`) }) : null;
-            return (
+      {/* Hidden, not removed, under an open menu: the focus can come back to where it was. */}
+      <div className={mstyles.commandGrid} style={menu ? { visibility: 'hidden' } : undefined}>
+        {view.canPace && (
+          <div className={mstyles.paceRow}>
+            <OptionGroup
+              label={t('matchday.panel.paceTitle')}
+              disabled={off}
+              options={(['save', 'normal', 'push'] as const).map((pace) => ({
+                value: pace,
+                label: t(`matchday.panel.pace.${pace}`),
+                topic: `word.match.${pace}` as const,
+              }))}
+              value={view.pace ?? 'normal'}
+              onChange={(pace) => void setPace(pace)}
+            />
+          </div>
+        )}
+        {view.deeds.length > 0 && (
+          <div className={mstyles.deedRow} role="group" aria-label={t('matchday.panel.inPerson')}>
+            {view.deeds.map((d) => (
               <FocusButton
-                key={a.action}
-                {...(banner ? { focusKey: TOGGLE_KEY.banner, 'aria-expanded': menu === 'banner' } : {})}
+                key={d.deed}
                 className={mstyles.command}
-                variant={a.action === 'pyro' ? 'danger' : 'default'}
-                disabled={off || a.blocked !== null}
-                {...explained({ topic: `word.match.${a.action}`, name: t(`matchday.panel.action.${a.action}`) })}
-                onPress={() => (banner ? setMenu('banner') : void act({ action: a.action }))}
+                disabled={off || d.blocked !== null}
+                {...explained({ topic: `word.match.${d.deed}`, name: t(`matchday.panel.deed.${d.deed}`) })}
+                onPress={() => void doIt(d.deed)}
               >
-                <Icon name={ACTION_ICON[a.action]} size={18} />
+                <Icon name={DEED_ICON[d.deed]} size={18} />
                 <span>
-                  {label(a)}
-                  {risk ? ` · ${risk}` : ''}
-                  {banner && <span aria-hidden="true"> ▾</span>}
+                {[
+                  t(`matchday.panel.deed.${d.deed}`),
+                  ...(d.cooldown > 0 ? [t('matchday.panel.cooldown', { minutes: d.cooldown })] : []),
+                  ...(d.left !== null ? [t('matchday.panel.times', { count: d.left })] : []),
+                ].join(' · ')}
                 </span>
               </FocusButton>
+            ))}
+          </div>
+        )}
+        {view.actions.map((a) => {
+          if (a.action === 'chant') {
+            return (
+              <div key={a.action} className={mstyles.chantRow}>
+                <FocusButton
+                  variant="primary"
+                  className={mstyles.command}
+                  disabled={off || a.blocked !== null || !nextChant}
+                  {...explained({ topic: 'word.match.chant', name: t('matchday.panel.action.chant') })}
+                  onPress={() => void act({ action: 'chant' })}
+                >
+                  <Icon name={ACTION_ICON.chant} size={18} />
+                  <span>
+                    {label(a)}
+                    {nextChant ? ` · ${t(`chant.${nextChant.id}.name`)}` : ''}
+                  </span>
+                </FocusButton>
+                <FocusButton
+                  focusKey={TOGGLE_KEY.chants}
+                  className={mstyles.command}
+                  aria-expanded={menu === 'chants'}
+                  // Time stands still in the menu: opening it with nothing to pick would be a dead end.
+                  disabled={off || view.chants.every((c) => c.blocked !== null)}
+                  {...explained({ topic: 'word.plan.library', name: t('matchday.panel.library') })}
+                  onPress={() => setMenu('chants')}
+                >
+                  {t('matchday.panel.library')} <span aria-hidden="true">▾</span>
+                </FocusButton>
+              </div>
             );
-          })}
-        </div>
-      )}
+          }
+          const banner = a.action === 'banner';
+          const risk = a.risk !== 'low' ? t('matchday.panel.risk', { risk: t(`matchday.hint.${a.risk}`) }) : null;
+          return (
+            <FocusButton
+              key={a.action}
+              {...(banner ? { focusKey: TOGGLE_KEY.banner, 'aria-expanded': menu === 'banner' } : {})}
+              className={mstyles.command}
+              variant={a.action === 'pyro' ? 'danger' : 'default'}
+              disabled={off || a.blocked !== null}
+              {...explained({ topic: `word.match.${a.action}`, name: t(`matchday.panel.action.${a.action}`) })}
+              onPress={() => (banner ? setMenu('banner') : void act({ action: a.action }))}
+            >
+              <Icon name={ACTION_ICON[a.action]} size={18} />
+              <span>
+                {label(a)}
+                {risk ? ` · ${risk}` : ''}
+                {banner && <span aria-hidden="true"> ▾</span>}
+              </span>
+            </FocusButton>
+          );
+        })}
+      </div>
 
       {menu === 'chants' && (
         <PanelMenu

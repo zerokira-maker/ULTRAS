@@ -16570,6 +16570,13 @@
     "back": "Back to the match"
   },
   "liveMatch": {
+    "tv": {
+      "title": "In front of the TV",
+      "note": "You are not at the stadium: you are watching the match on television.",
+      "shout": "Shout at the TV",
+      "throw": "Throw the remote",
+      "pick": "Pick up the remote"
+    },
     "title": "Match",
     "fallbackLine": "{minute}' · {club} - {opponent}, {score}.",
     "noMatch": "Your team does not play today. Recent matches are listed below.",
@@ -21004,8 +21011,6 @@
       "banned": "Trip banned: today the curva is not in the stadium.",
       "propose": "Suggest: {action}",
       "times": "{count} left",
-      "fromHome": "You are not at the stadium: from home only the orders of those in charge get through.",
-      "idle": "From where you are, there is nothing you can do in the curva today.",
       "deed": {
         "sing": "Sing your heart out",
         "lead": "Take the megaphone",
@@ -24610,8 +24615,8 @@
     }
   },
   "verdict": {
-    "won": "{season}: you won against {boss}, {yes} to {no} out of a hundred",
-    "lost": "{season}: {boss} won, {no} to {yes} out of a hundred",
+    "won": "They gave you the role",
+    "lost": "They did not give you the role",
     "title": "Who decided, and why",
     "last": "Last time",
     "yes": "For you ({count}):",

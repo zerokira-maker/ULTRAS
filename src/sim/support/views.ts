@@ -476,7 +476,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
       right,
       energy,
       cooldown: cd,
-      blocked: right === 'ask' && !there ? 'panel.absent' : actionBlock(cfg, s, action, energy),
+      blocked: !there ? 'panel.absent' : actionBlock(cfg, s, action, energy),
       risk: cfg.panel.actionRisk[action],
     };
   });
@@ -527,7 +527,7 @@ export function getCurvaPanelView(world: World, data: GameData): CurvaPanelView 
     breath: breathLevel(cfg.panel.stand, own.energy),
     heat: tensionLevel(cfg.panel.stand, p.tension),
     pace: p.pace ?? null,
-    canPace: panelRight(world, data, 'chant') === 'direct',
+    canPace: there && panelRight(world, data, 'chant') === 'direct',
     last: p.last ?? null,
   };
 }

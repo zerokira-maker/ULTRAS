@@ -201,6 +201,11 @@ describe('during the match', () => {
     const others = lead('treasurer');
     expect(others.panel.choreographyLaunched).toBe(true);
     expect(others.done).toEqual(expect.arrayContaining(['choreography', 'answer']));
+    // Who leads is at home: the others see to it.
+    const away = eve('board-member');
+    getProtagonist(away.world).career.matchPlan[away.match.id] = false;
+    away.engine.dispatch({ type: 'startLiveMatch', matchId: away.match.id });
+    expect(away.world.liveMatch!.panel!.setup.byOthers).toEqual(['choreography', 'answer']);
     // The board gives the orders: nobody does it in its place.
     const board = lead('board-member');
     expect(board.panel.choreographyLaunched).toBe(false);
@@ -253,14 +258,18 @@ describe('during the match', () => {
     expect(law.panel.summary.sanctionRisks[1]).toBeLessThan(0.4);
   });
 
-  it('from home nobody sings, films or proposes: only an order gets through', () => {
+  it('from home nobody sings, orders or proposes, whatever his role', () => {
     const { world, send, match } = play('board-member');
     getProtagonist(world).career.matchPlan[match.id] = false;
     expect(getCurvaPanelView(world, real).there).toBe(false);
     expect(send({ type: 'matchDeed', deed: 'sing' })).toMatchObject({
       errorKey: 'error.matchday.panel.absent',
     });
-    expect(send({ type: 'curvaAction', action: 'clap' })).toEqual({ ok: true });
+    expect(send({ type: 'curvaAction', action: 'clap' })).toMatchObject({ errorKey: 'error.matchday.panel.absent' });
+    expect(send({ type: 'curvaPace', pace: 'push' })).toMatchObject({ errorKey: 'error.matchday.panel.absent' });
+    const view = getCurvaPanelView(world, real);
+    expect(view.canPace).toBe(false);
+    expect([...view.actions, ...view.deeds].every((a) => a.blocked === 'panel.absent')).toBe(true);
     getProtagonist(world).roles = ['drummer'];
     expect(send({ type: 'curvaAction', action: 'chant' })).toMatchObject({
       errorKey: 'error.matchday.panel.absent',

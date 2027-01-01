@@ -42,7 +42,7 @@ import { weatherFlags } from '@/sim/weather/effects';
 import { baseSupportTerms } from './index';
 import { topicEffects, confiscationChance } from './banners';
 import { learnChant } from './chants';
-import { settleDeeds } from './deeds';
+import { atStadium, settleDeeds } from './deeds';
 import { equipmentAt } from './brought';
 import { OTHERS_ORDERS } from './panel';
 import { panelRight } from '@/sim/career/powers';
@@ -139,6 +139,8 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     Math.min(1, Math.min(wavers.length, flags) / need.flagWavers) * (mean(wavers, (id) => world.members[id]?.attributes.flagWaving ?? 1) / 20);
   const stewards = plan.assignments.stewards;
   const out = plan.prematch.choreography;
+  // Who leads from home leaves the orders to who is there.
+  const there = atStadium(world, data);
   return {
     side: followedSideOf(world, match),
     setlist: [...plan.prematch.setlist],
@@ -153,7 +155,7 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     items: panelItems(data, group, plan.prematch.carried ?? []),
     pyroFactor: rulesFor(world, data, match).pyro,
     ...(guestsOut(world, data, match) && { alone: true }),
-    ...(group && { byOthers: OTHERS_ORDERS.filter((a) => panelRight(world, data, a) !== 'direct') }),
+    ...(group && { byOthers: OTHERS_ORDERS.filter((a) => !there || panelRight(world, data, a) !== 'direct') }),
   };
 }
 

@@ -186,6 +186,63 @@
   height: 100%;
 }
 
+/* Not at the stadium: the same picture on a television, its stand between the two names below. */
+.tv {
+  position: relative;
+}
+
+.tv .stage {
+  overflow: hidden;
+  border: 0.625rem solid #1b1e25;
+  border-bottom-width: 1rem;
+  border-radius: 0.625rem;
+  box-shadow:
+    0 0 0 1px #3b404c,
+    0 0.25rem 0.75rem rgb(0 0 0 / 0.5);
+}
+
+/* The light on the glass. */
+.tv .stage::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.1) 0 18%, transparent 18.3%);
+  content: '';
+  pointer-events: none;
+}
+
+.tv::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 30%;
+  height: 1.25rem;
+  background: #3b404c;
+  clip-path: polygon(42% 0, 58% 0, 58% 65%, 100% 65%, 100% 100%, 0 100%, 0 65%, 42% 65%);
+  content: '';
+  transform: translateX(-50%);
+}
+
+/* Two with the same steps: the second time in a row it starts again. */
+.jolt0 {
+  animation: jolt0 320ms ease-out;
+}
+
+.jolt1 {
+  animation: jolt1 320ms ease-out;
+}
+
+@keyframes jolt0 {
+  20% { transform: translateX(-0.375rem) rotate(-0.4deg); }
+  45% { transform: translateX(0.3rem) rotate(0.3deg); }
+  70% { transform: translateX(-0.15rem); }
+}
+
+@keyframes jolt1 {
+  20% { transform: translateX(-0.375rem) rotate(-0.4deg); }
+  45% { transform: translateX(0.3rem) rotate(0.3deg); }
+  70% { transform: translateX(-0.15rem); }
+}
+
 /* What has just happened, written over the pitch. */
 .sign {
   position: absolute;

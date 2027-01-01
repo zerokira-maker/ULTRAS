@@ -14,7 +14,7 @@ import { changeRivalry, driftRivalries, getRivalry, rivalryType, setRivalry } fr
 import { itemConfiscationChance } from '@/sim/support/carried';
 import { daysBetween, plannerGroup } from '@/sim/support/planBase';
 import { getCurvaPanelView } from '@/sim/support/views';
-import { dataWith, realData, testContext } from './helpers';
+import { dataWith, realData, testContext, goToMatch } from './helpers';
 
 const real = realData();
 const always = () => 0;
@@ -204,6 +204,7 @@ describe('inventory and carried material', () => {
     expect(engine.dispatch({ type: 'setCarried', matchId, carried: { [flare.id]: 99 } })).toMatchObject({ errorKey: 'error.matchday.carried.tooMany' });
     expect(engine.dispatch({ type: 'setCarried', matchId, carried: { [flare.id]: 2 } })).toEqual({ ok: true });
     kickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     expect(engine.dispatch({ type: 'startLiveMatch', matchId })).toEqual({ ok: true });
     const plan = engine.world.matchdayPlans[matchId]!;
     // Flags, drums and megaphones go in by themselves (tests/equipment.test.ts).
@@ -220,6 +221,7 @@ describe('inventory and carried material', () => {
     const flare = plannerGroup(engine.world)!.inventory.find((i) => i.type === 'flare')!;
     engine.dispatch({ type: 'setCarried', matchId, carried: { [flare.id]: 2 } });
     kickoff(engine, matchId);
+    goToMatch(engine.world, matchId);
     engine.dispatch({ type: 'startLiveMatch', matchId });
     engine.dispatch({ type: 'advanceLiveMatch', minutes: 5 });
     expect(getCurvaPanelView(engine.world, data).pyroLeft).toBe(2);

@@ -1,3 +1,4 @@
+import { getProtagonist } from '@/sim/members/people';
 import type { ContinueResult, GameEngine } from '@/core/engine';
 import { EventBus } from '@/core/eventBus';
 import type { RaisedInterrupt } from '@/core/interrupts';
@@ -115,4 +116,11 @@ export function continueUntil(engine: GameEngine, date: string, maxStops = 100):
   }
   if (res.snapshot.date < date) throw new Error(`continueUntil: ${date} not reached`);
   return res;
+}
+
+/** He goes to that match, with the money for it: only who is at the stadium has the commands of the curva. */
+export function goToMatch(world: World, matchId: string): void {
+  const p = getProtagonist(world);
+  p.career.matchPlan[matchId] = true;
+  p.personalMoney = Math.max(p.personalMoney, 500);
 }
