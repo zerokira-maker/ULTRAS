@@ -38,6 +38,7 @@ import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
 import type { DiplomacyState, Rivalry, TrucesState } from '@/sim/rivals/types';
 import type { MovementState } from '@/sim/movement/types';
+import type { VenturesState } from '@/sim/ventures/types';
 import type { ClubAffairs } from '@/sim/club/types';
 import type { BannersState } from '@/sim/banners/types';
 import type { CurvaState } from '@/sim/curva/types';
@@ -178,6 +179,8 @@ export interface World {
   truces?: TrucesState;
   /** National campaigns against modern football (sim/movement). Absent: never one. */
   movement?: MovementState;
+  /** «Imprese», his long stories (sim/ventures). Absent until the system first looks at the game. */
+  ventures?: VenturesState;
   /** Life of the followed curva and its common decisions (sim/curva). Absent until its first use. */
   curva?: CurvaState;
   /** Stolen pezze, groups that end and are born for them (sim/banners). Absent until the first one. */

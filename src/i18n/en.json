@@ -939,6 +939,18 @@
       "nameLength": "The name must have between 3 and 32 characters.",
       "nameForbidden": "This name cannot be used.",
       "nameTaken": "There has already been a group with this name in the curva."
+    },
+    "venture": {
+      "none": "There is no venture under way.",
+      "stage": "This is not the moment.",
+      "unknown": "There is no such move.",
+      "done": "You have already done this.",
+      "evenings": "You do not have enough evenings left this week.",
+      "money": "You do not have enough money.",
+      "cards": "You are missing something for this.",
+      "notYet": "It is still too early.",
+      "gone": "This road is closed.",
+      "minutes": "There is no time left."
     }
   },
   "common": {
@@ -1421,6 +1433,7 @@
     "club": "Club",
     "profile": "Profile",
     "career": "Career",
+    "ventures": "Ventures",
     "work": "Work",
     "group": "Group",
     "members": "Members",
@@ -26799,6 +26812,7 @@
       "inbox": "Everything that reaches you: messages, offers, decisions. While a decision waits for your answer, time does not move on.",
       "profile": "Who you are: role, attributes, job, private life, trouble with the law. Your pockets are in the «Money» tab.",
       "career": "What you can do these days to make your way, and the tree of roles: where you are, where you can get to, what you are missing.",
+      "ventures": "The stories you throw yourself into on your free evenings: where to go, who to talk to, what you hold and how long is left before the reckoning.",
       "group": "How the group is doing: figures, cash, board, factions, goals of the season, clubhouse.",
       "members": "Who is in the group. Open a name to see the profile and what you can do. Those who left are here too.",
       "orgchart": "Who holds which office, from the top down, and which places are empty.",

@@ -178,6 +178,13 @@ export const LOT_SALTS = {
     npcFavour: 'dealings.npc-favour',
     npcOut: 'dealings.npc-out',
   },
+  ventures: {
+    truth: 'ventures.truth',
+    arrival: 'ventures.arrival',
+    move: 'ventures.move',
+    finale: 'ventures.finale',
+    reply: 'ventures.reply',
+  },
   factions: { demand: 'factions.demand', demandKind: 'factions.demand-kind', answer: 'factions.answer' },
 } as const;
 

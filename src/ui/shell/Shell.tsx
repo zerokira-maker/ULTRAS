@@ -3,6 +3,7 @@ import { BannersScreen } from '../screens/BannersScreen';
 import { WorkScreen } from '../screens/WorkScreen';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import type { Snapshot } from '@/core/snapshot';
 import { useGameStore } from '../store/gameStore';
@@ -16,6 +17,7 @@ import { formatDate } from '../format';
 import { FactBox } from '../guide/RoleSheet';
 import { closeBoxes } from '../input/explain';
 import { FIRST_DECISION_KEY, useLanguage } from '../screens/shared';
+import { VenturesScreen } from '../screens/VenturesScreen';
 import { CareerScreen } from '../screens/CareerScreen';
 import { CurvaScreen } from '../screens/CurvaScreen';
 import { FanbasesScreen } from '../screens/FanbasesScreen';
@@ -60,6 +62,7 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
   inbox: InboxScreen,
   profile: ProfileScreen,
   career: CareerScreen,
+  ventures: VenturesScreen,
   work: WorkScreen,
   group: GroupScreen,
   members: MembersScreen,
@@ -89,6 +92,13 @@ const SCREEN_VIEWS: Record<Screen, () => React.JSX.Element | null> = {
 interface Counter {
   count: number;
   text: string;
+}
+
+/** «Imprese»: evenings still to fill, or the one thing it waits for. */
+function ventureCounter(v: Snapshot['venture'], t: TFunction): Counter {
+  if (!v) return { count: 0, text: '' };
+  if (v.stage === 'running') return { count: v.eveningsLeft, text: t('ventureUi.shell.count.evenings', { count: v.eveningsLeft }) };
+  return { count: 1, text: t(`ventureUi.shell.count.${v.stage === 'offer' ? 'offer' : 'finale'}`) };
 }
 
 /** One of the two sums at the top, with its box. The same words are in the Group and Profile screens for the focus. */
@@ -125,6 +135,7 @@ function Frame({ snapshot }: { snapshot: Snapshot }) {
     inbox: { count: snapshot.unreadCount, text: t('app.unread', { count: snapshot.unreadCount }) },
     match: { count: today ? 1 : 0, text: t('shell.matchToday') },
     justice: { count: trials, text: t('shell.trials', { count: trials }) },
+    ventures: ventureCounter(snapshot.venture, t),
   };
 
   // The screen is drawn again when its own data change, not at every change of the frame.

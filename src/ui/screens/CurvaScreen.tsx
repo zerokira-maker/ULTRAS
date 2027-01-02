@@ -9,18 +9,21 @@ import { GroupsTable, openFocusKey } from './curva/GroupsTable';
 import { Movement } from './curva/Movement';
 import { Relations } from './curva/Relations';
 import { Story } from './curva/Story';
+import { formatDate } from '../format';
+import { useLanguage } from './shared';
 import styles from './screens.module.css';
 import cstyles from './curva/curva.module.css';
 
 /** The followed curva (sez. 13): groups and their trend, common decisions, national campaign, relations, story. */
 export function CurvaScreen() {
   const { t } = useTranslation();
+  const language = useLanguage();
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery(
-    (c) => Promise.all([c.getCurva(), c.getCurvaLife(), c.getProtagonist(), c.getMovement()]),
+    (c) => Promise.all([c.getCurva(), c.getCurvaLife(), c.getProtagonist(), c.getMovement(), c.getVentures()]),
     [snapshot],
   );
-  const [curva, life, protagonist, movement] = q.data ?? [];
+  const [curva, life, protagonist, movement, ventures] = q.data ?? [];
   const names = new Map((curva?.groups ?? []).map((g) => [g.id, g.name]));
   const openKeys = (curva?.groups ?? []).map((g) => openFocusKey(g.id));
   return (
@@ -36,6 +39,7 @@ export function CurvaScreen() {
                 axis: t(`ideology.axis.${curva.aggregate.ideology.axis}`),
               })}
             </p>
+            {ventures?.lostGround && <p className={styles.notice}>{t('ventureUi.lostGround', { date: formatDate(ventures.lostGround, language, false) })}</p>}
             {/* Two regions: the buttons of the table are above the story, and down would skip the decisions. */}
             <FocusRegion focusKey="curva-groups" className={cstyles.groups}>
               <GroupsTable groups={curva.groups} trends={life.trends} level={protagonist?.level ?? 0} />

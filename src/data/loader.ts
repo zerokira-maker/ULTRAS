@@ -16,6 +16,7 @@ import { eventsFileSchema, type EventDef } from './schemas/events';
 import { goalsFileSchema, type GoalDef } from './schemas/goals';
 import { rivalriesFileSchema, type RivalriesFile } from './schemas/rivalsBalance';
 import { outletsFileSchema, type OutletsFile } from './schemas/mediaBalance';
+import { ventureIssues, ventureSchema, type VentureDef } from './schemas/ventures';
 import { tasksFileSchema, type TaskDef } from './schemas/tasks';
 import { buildTextCatalog, type TextCatalog } from './textCatalog';
 import { validateContentRefs } from './contentRefs';
@@ -61,6 +62,8 @@ export interface GameData {
   tasks: TaskDef[];
   /** All goals of src/data/goals/*.json. */
   goals: GoalDef[];
+  /** Stories of «Imprese», src/data/ventures/*.json, in their order. */
+  ventures: VentureDef[];
   /** Variant counts and known keys of the source language (src/data/textCatalog.ts). */
   text: TextCatalog;
 }
@@ -75,6 +78,7 @@ export interface RawGameData {
   events: Record<string, unknown>;
   tasks: Record<string, unknown>;
   goals: Record<string, unknown>;
+  ventures?: Record<string, unknown>;
   /** Source-language i18n tree (it.json). */
   text: { it: unknown };
 }
@@ -214,6 +218,7 @@ export function loadGameData(raw: RawGameData): GameData {
     accounts: check('balance/accounts.json', balanceShape.accounts, raw.balance.accounts, issues),
     purse: check('balance/purse.json', balanceShape.purse, raw.balance.purse, issues),
     honour: check('balance/honour.json', balanceShape.honour, raw.balance.honour, issues),
+    ventures: check('balance/ventures.json', balanceShape.ventures, raw.balance.ventures, issues),
     movement: check('balance/movement.json', balanceShape.movement, raw.balance.movement, issues),
     banned: check('balance/banned.json', balanceShape.banned, raw.balance.banned, issues),
     solidarity: check('balance/solidarity.json', balanceShape.solidarity, raw.balance.solidarity, issues),
@@ -253,6 +258,7 @@ export function loadGameData(raw: RawGameData): GameData {
   const goals = sortedFiles(raw.goals).flatMap(
     (file) => check(file, goalsFileSchema, raw.goals[file], issues)?.goals ?? [],
   );
+  const ventures = sortedFiles(raw.ventures ?? {}).flatMap((file) => check(file, ventureSchema, raw.ventures?.[file], issues) ?? []);
   const leagues = check('world/leagues.json', leaguesFileSchema, raw.world.leagues, issues);
   const clubs = check('world/clubs.json', clubsFileSchema, raw.world.clubs, issues);
   const outlets = check('world/outlets.json', outletsFileSchema, raw.world.outlets, issues);
@@ -268,9 +274,11 @@ export function loadGameData(raw: RawGameData): GameData {
     events,
     tasks,
     goals,
+    ventures: ventures.sort((a, b) => a.order - b.order),
     text: buildTextCatalog(raw.text.it),
   };
   crossValidate(data, issues);
+  for (const v of data.ventures) issues.push(...ventureIssues(v).map((i) => `ventures/${v.id}.json: ${i}`));
   validateContentRefs(data, issues);
   if (issues.length > 0) throw new DataValidationError(issues);
   return data;

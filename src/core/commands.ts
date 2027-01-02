@@ -34,6 +34,7 @@ import { MOVEMENT_COMMAND_HANDLERS, MOVEMENT_COMMAND_SCHEMAS } from '@/sim/movem
 import { LAW_COMMAND_HANDLERS, LAW_COMMAND_SCHEMAS } from '@/sim/law/commands';
 import { ACCOUNTS_COMMAND_HANDLERS, ACCOUNTS_COMMAND_SCHEMAS } from '@/sim/economy/accountsCommands';
 import { PURSE_COMMAND_HANDLERS, PURSE_COMMAND_SCHEMAS } from '@/sim/economy/purseCommands';
+import { VENTURES_COMMAND_HANDLERS, VENTURES_COMMAND_SCHEMAS } from '@/sim/ventures/commands';
 import { MERCH_COMMAND_HANDLERS, MERCH_COMMAND_SCHEMAS } from '@/sim/economy/merchCommands';
 import { MEDIA_COMMAND_HANDLERS, MEDIA_COMMAND_SCHEMAS } from '@/sim/media/commands';
 import { TRIPS_COMMAND_HANDLERS, TRIPS_COMMAND_SCHEMAS } from '@/sim/trips/plan';
@@ -75,6 +76,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...DEALINGS_COMMAND_SCHEMAS,
   ...MEDIA_COMMAND_SCHEMAS,
   ...LAW_COMMAND_SCHEMAS,
+  ...VENTURES_COMMAND_SCHEMAS,
 ]);
 
 export type Command = z.infer<typeof commandSchema>;
@@ -126,6 +128,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...DEALINGS_COMMAND_HANDLERS,
   ...MEDIA_COMMAND_HANDLERS,
   ...LAW_COMMAND_HANDLERS,
+  ...VENTURES_COMMAND_HANDLERS,
 };
 
 /** Validates an untrusted command and runs it. */

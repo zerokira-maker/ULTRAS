@@ -1,0 +1,40 @@
+{
+  "arrival": { "first": { "min": 8, "max": 25 }, "gap": 45, "stuck": 240, "answerDays": 7, "window": { "min": 40, "max": 75 }, "patience": 60, "strangerKm": 350 },
+  "evenings": { "min": 2, "max": 4, "own": 3, "busyAfter": 18 },
+  "crowd": { "share": 0.6, "min": 40, "max": 150 },
+  "move": {
+    "chance": { "low": 0.88, "medium": 0.72, "high": 0.55 },
+    "attribute": 0.15, "alarm": 0.2, "min": 0.25, "max": 0.95,
+    "failAlarm": { "low": 4, "medium": 8, "high": 14 },
+    "done": 1, "cool": 3,
+    "fail": { "calm": {}, "hard": { "respect": -1 }, "offer": {}, "stealth": { "heat": 4 } }
+  },
+  "hurry": { "alarm": 50, "days": 3 },
+  "legacyAlarm": 15,
+  "finale": {
+    "turns": 9,
+    "target": { "not-him": 72, "old-band": 75, "their-banner": 60, "bulldozers": 82, "their-ground": 82 },
+    "calm": 50, "savedFrom": 40, "savedCards": 8,
+    "start": { "count": 6, "card": 0.5, "cardMax": 8, "threat": 10, "alarm": 0.3 },
+    "chance": { "low": 0.88, "medium": 0.74, "high": 0.6 },
+    "attribute": 0.15, "fear": 0.1,
+    "gain": { "open": 9, "card": 14, "key": 27 },
+    "shield": { "open": 14, "card": 24 },
+    "time": { "open": 14, "card": 22 },
+    "failed": 0.35, "wrong": 0.1,
+    "ko": { "low": 3, "medium": 5, "high": 8 },
+    "wrongThreat": 14,
+    "reply": { "time": 7, "threat": 10 }
+  },
+  "refuse": { "respect": -1 },
+  "drop": { "respect": -2, "honour": -1 },
+  "outcomes": {
+    "triumph": { "respect": 4, "honour": 3 },
+    "costly": { "respect": 2, "honour": 1, "money": -100 },
+    "saved": { "respect": -1 },
+    "rout": { "respect": -4, "honour": -2 }
+  },
+  "pull": { "triumph": 0.03, "costly": 0.015, "cap": 0.05 },
+  "joiners": 12,
+  "lostGround": 0.98
+}

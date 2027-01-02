@@ -4,13 +4,18 @@ import type { InterruptReason } from '@/core/interrupts';
 import type { Snapshot } from '@/core/snapshot';
 import type { AgendaEntry, AgendaKind, InboxMessage } from '@/core/world';
 import type { TaskView } from '@/sim/career/views';
+import { finaleWaits } from '../screens/ventures/logic';
 
-/** Ready to go on, a choice comes first, or today's match is still to be played: then only Play or Simulate lead on. */
-export type ContinueState = 'ready' | 'decide' | 'match';
+/**
+ * Ready to go on, a choice comes first, or today's match is still to be played: then only Play or Simulate lead on.
+ * venture: the finale of his story is today, and Continue opens it (gameStore.ts).
+ */
+export type ContinueState = 'ready' | 'decide' | 'match' | 'venture';
 
-export function continueState(snapshot: Pick<Snapshot, 'blockedBy' | 'flags'>): ContinueState {
+export function continueState(snapshot: Pick<Snapshot, 'blockedBy' | 'flags'> & Partial<Pick<Snapshot, 'venture'>>): ContinueState {
   if (snapshot.blockedBy !== null) return 'decide';
-  return snapshot.flags.matchToPlay ? 'match' : 'ready';
+  if (snapshot.flags.matchToPlay) return 'match';
+  return finaleWaits(snapshot.venture) ? 'venture' : 'ready';
 }
 
 const STOPS: Record<AgendaKind, InterruptReason> = { match: 'matchday', deadline: 'deadline' };

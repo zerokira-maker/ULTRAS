@@ -27,6 +27,7 @@ import { findMatch, tierOfClub } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { groupSize } from '@/sim/clashes/power';
 import type { Group } from '@/sim/group/types';
+import { gatheredFor } from '@/sim/ventures/relief';
 import { daysBetween, planOf, plannerGroup } from '@/sim/support/planBase';
 import { canEditTrip } from './access';
 import { computePrescriptions } from './prescriptions';
@@ -166,6 +167,12 @@ export function defaultParticipants(world: World, data: GameData, group: Group, 
   return clamp(wanted, 1, Math.max(1, Math.min(guestSeats(world, data, hostId), groupSize(group))));
 }
 
+/** What the group would bring on its own, or the people the protagonist has gathered for that match if they are more (sim/ventures). */
+function wantedFor(world: World, data: GameData, group: Group, matchId: string, hostId: string, share = 1): number {
+  const own = defaultParticipants(world, data, group, hostId, share);
+  return Math.max(own, Math.min(gatheredFor(world, matchId), guestSeats(world, data, hostId), groupSize(group)));
+}
+
 function buildPlan(
   world: World,
   data: GameData,
@@ -197,6 +204,17 @@ function buildPlan(
   };
 }
 
+/** A plan nobody has touched grows with the people he keeps gathering. */
+function withGathered(world: World, data: GameData, travel: TripPlan, matchId: string, hostId: string): TripPlan {
+  const group = plannerGroup(world);
+  if (!group || !travel.auto || travel.status !== 'planned' || gatheredFor(world, matchId) <= travel.participants) return travel;
+  const wanted = wantedFor(world, data, group, matchId, hostId, travel.prescriptions.share);
+  const transport = defaultTransport(world, data, hostId, wanted) ?? travel.transport;
+  const people = transport ? Math.min(wanted, maxParticipants(world, data, group, transport, hostId, travel.prescriptions)) : 0;
+  if (people <= travel.participants) return travel;
+  return (planOf(world, matchId).travel = buildPlan(world, data, hostId, transport, people, travel.prescriptions, true, travel));
+}
+
 /**
  * Creates the group's default plan for an away match within trips.plan.horizonDays.
  * Idempotent. Returns the plan or null (not away, played, no group, too far).
@@ -206,12 +224,12 @@ export function ensureTripPlan(ctx: Pick<SimContext, 'world' | 'data'>, matchId:
   const f = awayFixture(world, matchId);
   if (!f || f.match.result !== null) return null;
   const plan = world.matchdayPlans[matchId];
-  if (plan?.travel) return plan.travel;
+  if (plan?.travel) return withGathered(world, data, plan.travel, matchId, f.opponentId);
   if (daysBetween(world.date, f.match.date) > data.balance.trips.plan.horizonDays) return null;
   const group = plannerGroup(world);
   if (!group) return null;
   const prescriptions = computePrescriptions(world, data, group, matchId, f.opponentId, false);
-  const wanted = defaultParticipants(world, data, group, f.opponentId, prescriptions.share);
+  const wanted = wantedFor(world, data, group, matchId, f.opponentId, prescriptions.share);
   const transport = defaultTransport(world, data, f.opponentId, wanted);
   const people = transport
     ? Math.min(wanted, maxParticipants(world, data, group, transport, f.opponentId, prescriptions))
@@ -248,7 +266,7 @@ export function decidePrescriptions(ctx: SimContext, matchId: string): void {
   } else {
     let people = travel.participants;
     if (travel.transport) people = Math.min(people, maxParticipants(world, data, group, travel.transport, f.opponentId, pres));
-    if (travel.auto) people = Math.min(people, defaultParticipants(world, data, group, f.opponentId, pres.share));
+    if (travel.auto) people = Math.min(people, wantedFor(world, data, group, matchId, f.opponentId, pres.share));
     next = buildPlan(world, data, f.opponentId, travel.transport, people, pres, travel.auto, travel);
   }
   world.matchdayPlans[matchId]!.travel = next;

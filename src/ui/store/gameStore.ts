@@ -8,6 +8,7 @@
  */
 import { createStore, useStore } from 'zustand';
 import { uiStore } from '../uiStore';
+import { finaleWaits } from '../screens/ventures/logic';
 import type { StopReason, RaisedInterrupt } from '@/core/interrupts';
 import type { CommandResult } from '@/core/commands';
 import type { Snapshot } from '@/core/snapshot';
@@ -107,6 +108,11 @@ export function createGameStore(getClient: () => SimWorkerApi) {
           }
           // Today's match is played or simulated by choice, never by going on.
           if (get().snapshot?.flags.matchToPlay) return;
+          // The finale of his story is today: no day goes by before it is played, or given up there.
+          if (finaleWaits(get().snapshot?.venture)) {
+            uiStore.getState().setScreen('ventures');
+            return;
+          }
           const res = await run((c) => c.continue());
           if (res) {
             const { snapshot, daysAdvanced, stoppedBy, interrupts, autosaveFailed } = res;

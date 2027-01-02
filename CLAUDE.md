@@ -763,6 +763,7 @@ L'obiettivo immediato è un **MVP giocabile** al costo più basso possibile.
 | M10 | Obiettivi e carriera (si fa **prima** di M9b e M9c) | Sistema degli obiettivi personali e di gruppo (sez. 8.4), mozione di sfiducia | Storie, eventi e compiti dei livelli 2–5, primi passi (piano in `HANDOFF.md`, 0.15) | `/fase-m10` |
 | M9c | Bilanciamento (si fa **prima** di M9b: David, 2026-12-29) | Analisi dei dati e decisioni di tuning | Script di simulazione su 20 stagioni, report | `/fase-m9c` |
 | M11 | Codice e curva (si fa **prima** di M9b; chiude anche M9c: David, 2027-01-02) | Onore, campagna nazionale e tregue, diffidati, solidarietà, affari in curva | Eventi e testi, schermate estese, misure di equilibrio (piano in `HANDOFF.md`, 0.29) | nessuno: il via è il prompt di David |
+| M12 | Imprese (si fa **prima** di M9b: David, 2027-01-02) | Motore delle storie, conseguenze, giocatore automatico | Cinque storie con testi in italiano e inglese, schermata (stato in `HANDOFF.md`, 0.30) | nessuno: il via è il prompt di David |
 | M9b | Piattaforme e prestazioni | — | Browser console, controller, altri browser, PWA offline, ottimizzazioni | `/fase-m9b` |
 
 **MVP giocabile:** M0–M6 completate. Si inizia una carriera, si sale nei ruoli, si gestisce un gruppo, si vivono partite e trasferte, tutto raccontato da testi curati.
@@ -801,6 +802,7 @@ Le piccole correzioni fuori fase si fanno nella sessione normale (Sonnet), rispe
 | M10 | completata |
 | M9c | completata |
 | M11 | completata |
+| M12 | in corso |
 | M9b | da iniziare |
 
 Stati ammessi: da iniziare, in corso, completata.

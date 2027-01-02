@@ -939,6 +939,18 @@
       "nameLength": "Il nome deve avere da 3 a 32 caratteri.",
       "nameForbidden": "Questo nome non si può usare.",
       "nameTaken": "In curva c'è già stato un gruppo con questo nome."
+    },
+    "venture": {
+      "none": "Non c'è nessuna impresa in corso.",
+      "stage": "Non è il momento.",
+      "unknown": "Questa mossa non esiste.",
+      "done": "Questa l'hai già fatta.",
+      "evenings": "Questa settimana non ti restano abbastanza serate.",
+      "money": "Non hai abbastanza soldi.",
+      "cards": "Ti manca qualcosa per farlo.",
+      "notYet": "È ancora presto.",
+      "gone": "Questa strada non c'è più.",
+      "minutes": "Non c'è più tempo."
     }
   },
   "common": {
@@ -1421,6 +1433,7 @@
     "club": "Scheda club",
     "profile": "Profilo",
     "career": "Carriera",
+    "ventures": "Imprese",
     "work": "Lavoro",
     "group": "Gruppo",
     "members": "Membri",
@@ -26799,6 +26812,7 @@
       "inbox": "Tutto quello che ti arriva: messaggi, proposte, decisioni. Finché una decisione aspetta la tua risposta, il tempo non va avanti.",
       "profile": "Chi sei: ruolo, caratteristiche, lavoro, vita privata, guai con la legge. Nella scheda «Soldi» ci sono le tue tasche.",
       "career": "Quello che puoi fare in questi giorni per farti strada, e l'albero dei ruoli: dove sei, dove puoi arrivare, cosa ti manca.",
+      "ventures": "Le storie in cui ti butti nelle serate libere: dove andare, con chi parlare, cosa hai in mano e quanto manca alla resa dei conti.",
       "group": "Come sta il gruppo: numeri, cassa, direttivo, fazioni, obiettivi della stagione, sede.",
       "members": "Chi c'è nel gruppo. Apri un nome per vedere la sua scheda e quello che puoi fare. C'è anche chi se n'è andato.",
       "orgchart": "Chi ha quale incarico, dal vertice in giù, e quali posti sono vuoti.",

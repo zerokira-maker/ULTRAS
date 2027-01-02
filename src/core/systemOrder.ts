@@ -29,7 +29,8 @@
  * M11: movement right after rivals: measures, club and ties of the day are known, and it steps the truces too: trips and
  *     clashes of the day already see them. economy.dealings between law and the monthly report: what comes in is in the
  *     report and pays the rent of the same month.
- * pet last: the animal of the group, nothing depends on it.
+ * M12: ventures after banners, the very last: it only reads the day, and its messages have ids of their own.
+ * pet last but for those two: the animal of the group, nothing depends on it.
  */
 import type { SimSystem } from './system';
 import { accountsSystem } from '@/sim/economy/accountsSystem';
@@ -52,6 +53,7 @@ import { curvaSystem } from '@/sim/curva/system';
 import { ideologySystem } from '@/sim/ideology/system';
 import { rivalsSystem } from '@/sim/rivals/system';
 import { movementSystem } from '@/sim/movement/system';
+import { venturesSystem } from '@/sim/ventures/system';
 import { tripsSystem } from '@/sim/trips/system';
 import { clashesSystem } from '@/sim/clashes/system';
 import { lawSystem } from '@/sim/law/system';
@@ -84,4 +86,5 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   eventsSystem,
   petSystem,
   bannersSystem,
+  venturesSystem,
 ];

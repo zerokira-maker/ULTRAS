@@ -11,6 +11,7 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
+- **M12 «Imprese» in corso** (0.30): le cinque storie sono online, manca il blocco 7 (suite complete e misure).
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
@@ -1327,6 +1328,28 @@ David ha chiesto una misura da 10 minuti: 10 carriere invece di 20 (due per stil
 
 #### Da sapere per 0B
 I «7 su 20» e «2 su 20» di 0.16 sono carriere che **partono da capo**, misurate quando i due posti pieni (capo e portavoce) impedivano al portavoce di candidarsi. Oggi un incarico di curva sostituisce quello inferiore. In una sola partita di prova di 5 stagioni gli ostacoli di oggi sono: rispetto sotto 90 (254 tentativi), punteggio sotto 75 (3), voto degli altri capi (3 votazioni perse, sempre con il malus di fazione di 0,3). È un indizio: si rimisura prima il 90. Gli NPC non occupano mai i ruoli di curva e l'egemonia non è un requisito.
+
+### 0.30 M12 — «Imprese» (David, 2027-01-02: «costruisci completa e pubblica»)
+Cinque storie lunghe che il protagonista gioca nelle serate libere, con finale a turni. **Online con M11** (che non era mai stato pubblicato). Prima era online `6b739b0`.
+
+- **Motore** `src/sim/ventures/`: `arrival` (quando arrivano), `run` (serate, piano dell'avversario, ribaltamento, sacrificio), `finale`, `consequences`, `relief` (le sole letture per gli altri sistemi), `rules`, `views`, `auto` (giocatore automatico, solo test). Stato facoltativo `world.ventures`, formato 19. Solo `lot`; RNG del motore solo per il gruppo che rinasce e la pezza bruciata.
+- **Dati:** storia in `src/data/ventures/<id>.json` (schema e controlli in `data/schemas/ventures.ts`), testi in `src/i18n/ventures/<id>.{it,en}.json`, numeri in `balance/ventures.json`. Una storia nuova: id in `VENTURE_IDS`, tre file, un traguardo in balance. Controllo veloce: `node prove.local/check-venture.mjs <id>`. Contratto: `prove.local/contratti/m12.md`.
+- **Peso:** i testi delle storie sono un file a parte (341 KB, caricato all'avvio); il principale è a 3.559 KB su 4.096.
+- **Schermata** `src/ui/screens/ventures/`; riquadro in Home; il giorno del finale «Continua» diventa «Vai al finale».
+
+| Storia | Vinte a caso | Vinte con metodo |
+|---|---|---|
+| Non era lui | 7% | 80% |
+| La vecchia banda | 4% | 72% |
+| La pezza degli altri | 10% | 77% |
+| Le ruspe | 13% | 74% |
+| In casa loro | 31% | 72% |
+
+**Scelte fatte senza David:** serate risolte una alla volta, 2–4 a settimana (i giorni liberi meno 3 per sé); mosse fallite ritentabili; rifiutare o lasciar scadere costa 1 di Rispetto, mollare 2 e 1 di Onore; finale non giocato entro sera = sconfitta; le storie 2 e 5 finiscono il giorno di una partita vera (40–75 giorni) e si aspetta un avversario ostile per 60 giorni, poi si prende il peggiore; le persone della storia 5 entrano nel piano di viaggio mentre si raccolgono; a curva piena la vecchia banda porta 12 persone; disfatta della 3: la pezza brucia con le regole di sempre, quindi il gruppo che guida quella curva si scioglie; richiamo +3% / +1,5%, tetto 5% a stagione; Campo Nord perso: presenze in casa -2%.
+
+**Fatto:** typecheck, lint dei file toccati, build, 97 test (storie, testi, dati, salvataggi), tre salvataggi avanti di 30 giorni, Playwright `smoke` e `ventures`.
+
+**Blocco 7, da fare quando David lo dice:** suite veloce completa, test lenti, Playwright completo; effetto del richiamo e di Campo Nord su più stagioni; ritmo di carriera di chi vince tutto; le storie 2–5 mai giocate nell'interfaccia; controller vero; con la fermata «scadenze» spenta nelle impostazioni il finale può passare senza avviso; rilettura dei testi.
 
 ## 1. Stato del progetto
 

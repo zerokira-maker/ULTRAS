@@ -18,6 +18,7 @@ export const LANGUAGES = ['it', 'en'] as const;
 export type Language = (typeof LANGUAGES)[number];
 export const DEFAULT_LANGUAGE: Language = 'it';
 
+/** Without the stories of «Imprese» (ventures.ts): they are a file of their own, so that the main one stays small. */
 export const resources = {
   it: { translation: it },
   en: { translation: en },
@@ -58,8 +59,12 @@ const groupNames: PostProcessorModule = {
 };
 
 export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<typeof i18next> {
+  const { VENTURE_TEXTS } = await import('./ventures');
   await i18next.use(initReactI18next).use(groupNames).init({
-    resources,
+    resources: {
+      it: { translation: { ...it, ...VENTURE_TEXTS.it } },
+      en: { translation: { ...en, ...VENTURE_TEXTS.en } },
+    },
     lng: language,
     fallbackLng: DEFAULT_LANGUAGE,
     // skipOnVariables off: params may carry content references, e.g. { place: "$t(clash.place.station)" }.

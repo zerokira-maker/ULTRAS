@@ -1,0 +1,159 @@
+{
+  "none": {
+    "lead": "Adesso non c'è nessuna storia aperta.",
+    "hint": "Arrivano da sole, una alla volta: si giocano nelle serate libere dal lavoro e dalle partite."
+  },
+  "doneCount": "Storie chiuse: {done} su {total}",
+  "doneTitle": "Le storie passate",
+  "truthWas": "Com'era davvero",
+  "outcome": {
+    "triumph": "Vinta",
+    "costly": "Vinta a caro prezzo",
+    "saved": "Persa, ma qualcosa resta",
+    "rout": "Disfatta",
+    "refused": "Lasciata perdere",
+    "dropped": "Mollata a metà"
+  },
+  "stage": {
+    "offer": "Ti chiedono una risposta",
+    "running": "In corso",
+    "sacrifice": "Devi scegliere cosa sacrificare",
+    "finale": "È il momento della resa dei conti"
+  },
+  "offer": {
+    "until": "Devi rispondere entro il {date}.",
+    "accept": "Ci sto",
+    "refuse": "Lascio perdere",
+    "refuseTitle": "Lasci perdere?",
+    "refuseBody": "Qualcuno verrà a sapere che ti sei tirato indietro, e in curva perdi un po' di rispetto. Questa storia non torna.",
+    "refuseBody_f": "Qualcuno verrà a sapere che ti sei tirata indietro, e in curva perdi un po' di rispetto. Questa storia non torna."
+  },
+  "days_one": "Manca {count} giorno",
+  "days_other": "Mancano {count} giorni",
+  "daysToday": "È oggi",
+  "deadlineOn": "{deadline}: {date}",
+  "evenings": "Serate libere: {left} su {total}",
+  "eveningsOver": "Le serate di questa settimana sono finite. Vai avanti con i giorni: la prossima ne avrai altre.",
+  "counter": "{label}: {value} su {goal}",
+  "alarm": {
+    "label": "L'avversario",
+    "calm": "non sospetta di niente",
+    "stirred": "ha drizzato le orecchie",
+    "wary": "sa che qualcuno lo cerca",
+    "ready": "ti aspetta al varco"
+  },
+  "tabs": "Parti della storia",
+  "tab": {
+    "running": "In giro",
+    "sacrifice": "La scelta",
+    "finale": "Il finale",
+    "notebook": "Taccuino"
+  },
+  "map": "I luoghi",
+  "open_one": "{count} mossa possibile",
+  "open_other": "{count} mosse possibili",
+  "people": "Le persone",
+  "foe": "L'avversario",
+  "knownFacts": "Cosa ne sai",
+  "noFacts": "Di questa persona non hai ancora scoperto niente.",
+  "here": "Ci trovi: {names}",
+  "findAt": "Dove sta: {place}",
+  "moves": "Cosa puoi fare",
+  "noMoves": "Qui per ora non c'è niente da fare.",
+  "mode": {
+    "calm": "Con calma",
+    "hard": "A muso duro",
+    "offer": "Offrendo qualcosa",
+    "stealth": "Di nascosto"
+  },
+  "cost_one": "{count} serata",
+  "cost_other": "{count} serate",
+  "withPerson": "con {name}",
+  "failed": "Ci hai già provato, ed è andata male. Puoi ritentare.",
+  "needs": "Serve",
+  "plays": "Ti giochi",
+  "held": "ce l'hai",
+  "missing": "ti manca",
+  "told": {
+    "move": "Com'è andata",
+    "plan": "Intanto l'avversario si muove",
+    "twist": "Cambia tutto",
+    "legacy": "Dal passato",
+    "sacrifice": "La tua scelta"
+  },
+  "notebook": {
+    "theories": "Le ipotesi",
+    "theoriesHint": "Una sola è vera. Ogni indizio sta sotto le ipotesi che sostiene.",
+    "noClues": "Nessun indizio, per ora.",
+    "clues_one": "{count} indizio",
+    "clues_other": "{count} indizi",
+    "cards": "Cosa hai in mano",
+    "noCards": "Ancora niente. Le mosse riuscite portano indizi, alleati e mezzi da giocarti nel finale.",
+    "lost": "persa",
+    "log": "La cronaca",
+    "noLog": "Non è ancora successo niente."
+  },
+  "kind": {
+    "clue": "Indizi",
+    "ally": "Alleati",
+    "favour": "Favori",
+    "secret": "Segreti",
+    "means": "Mezzi"
+  },
+  "sacrifice": {
+    "title": "Prima del finale",
+    "once": "Si sceglie una volta sola.",
+    "gives": "Ottieni",
+    "loses": "Perdi",
+    "nothing": "niente"
+  },
+  "finale": {
+    "turn": "Turno {turn} di {turns}",
+    "minutes": "min",
+    "clock": "Minuti rimasti: {minutes} su {total}",
+    "target": "traguardo {target}",
+    "moves": "La tua mossa",
+    "last": "Appena successo",
+    "before": "Prima",
+    "start": "Hai la prima mossa.",
+    "cost": "{minutes} min",
+    "answer": "La risposta",
+    "how": {
+      "ok": "Riesce",
+      "ko": "Va male",
+      "wrong": "Strada sbagliata"
+    },
+    "aim": {
+      "push": "Per andare avanti",
+      "shield": "Per tenere a bada la minaccia",
+      "time": "Per guadagnare tempo"
+    },
+    "hit": {
+      "time": "Perdi minuti",
+      "threat": "La minaccia sale",
+      "card": "Perdi una carta"
+    },
+    "lostCard": "Perdi: {card}"
+  },
+  "drop": {
+    "button": "Molla",
+    "title": "Molli tutto?",
+    "body": "Chi contava su di te non se lo dimentica: perdi rispetto e onore. Quello che hai raccolto non serve più, e questa storia non torna."
+  },
+  "home": {
+    "title": "Impresa: {title}",
+    "open": "Apri Imprese"
+  },
+  "shell": {
+    "finale": "Resa dei conti",
+    "button": "Vai al finale",
+    "matchday": "Impresa: il finale è adesso",
+    "matchdayHint": "Giocalo prima della partita.",
+    "count": {
+      "offer": "Una storia aspetta la tua risposta",
+      "evenings": "Serate ancora libere: {count}",
+      "finale": "Il finale è da giocare"
+    }
+  },
+  "lostGround": "Campo Nord non c'è più dal {date}: in casa viene un po' meno gente."
+}

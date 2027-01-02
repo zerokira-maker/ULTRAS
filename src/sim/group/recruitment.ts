@@ -4,6 +4,7 @@
  *   candidates = round(base + respect * respectFactor + reputation * reputationFactor
  *                + publicImage * imageFactor + U(-noise, noise)
  *                + media.followers.recruits * (reach of its page - 1)), >= 0
+ *                the group of the protagonist, or the one he frequents: * (1 + pull of his «Imprese», sim/ventures)
  *   each candidate: ideology drawn around the group line, sign-equivariant:
  *     offset = |N(0, ideology.members.positionStdev)|, "more extreme" with extremeShare,
  *     else towards the centre (radialStep). A group exactly at 0 recruits at 0:
@@ -27,7 +28,8 @@ import { reachOf } from '@/sim/media/state';
 import { generateNpcMember } from '@/sim/members/generate';
 import { honourPull } from './honour';
 import { addMemberToGroup } from './membership';
-import { detailedCap } from './queries';
+import { venturePull } from '@/sim/ventures/relief';
+import { detailedCap, protagonistGroupId } from './queries';
 import type { Group } from './types';
 
 export interface RecruitmentReport {
@@ -58,7 +60,7 @@ export function runRecruitment(ctx: SimContext, group: Group): RecruitmentReport
     s.publicImage * cfg.imageFactor +
     rng.range(-cfg.noise, cfg.noise) +
     (world.media.social[group.id] ? data.balance.media.followers.recruits * (reachOf(world, data, group) - 1) : 0);
-  const candidates = Math.max(0, Math.round(raw));
+  const candidates = Math.max(0, Math.round(raw * (group.id === protagonistGroupId(world) ? venturePull(world) : 1)));
   const report: RecruitmentReport = { candidates, joined: 0, detailed: 0 };
   const city = clubDef(data, group.clubId).city;
   const better = symmetricRound(honourPull(data, group) * data.balance.honour.weights.newcomer);

@@ -27,6 +27,7 @@ import type { SupportBalance } from '@/data/schemas/supportBalance';
 import { clubDistanceKm } from '@/sim/career/attendance';
 import { curvaOutOf } from '@/sim/club/sector';
 import { easedTurnout } from '@/sim/movement/relief';
+import { lostGroundTurnout } from '@/sim/ventures/relief';
 import { supportLoss } from '@/sim/movement/rules';
 import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { ClosureChoice } from '@/sim/club/types';
@@ -101,7 +102,7 @@ export function turnoutFor(world: World, data: GameData, match: Match, side: Cur
   if (match.neutral) return cfg.neutralTurnout * weatherPresence(world, data, match, 'away');
   const weather = weatherPresence(world, data, match, side);
   const { homeShare, tripShare } = rulesFor(world, data, match);
-  if (side === 'home') return weather * homeShare * (match.home === world.followedClubId ? easedTurnout(world, data) : 1);
+  if (side === 'home') return weather * homeShare * (match.home === world.followedClubId ? easedTurnout(world, data) * lostGroundTurnout(world, data) : 1);
   const km = clubDistanceKm(data, match.home, match.away);
   return clamp(cfg.awayBase * Math.exp(-km / cfg.awayDecayKm), cfg.awayMin, 1) * weather * tripShare;
 }

@@ -3,7 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import { expect, type Browser, type Locator, type Page } from '@playwright/test';
 
 /** The Continue button, under either of its labels (it changes while a choice is waiting). */
-export const CONTINUE = /^(Continua|Continue|Devi decidere|Decide first)$/;
+export const CONTINUE = /^(Continua|Continue|Devi decidere|Decide first|Vai al finale|Go to the finale)$/;
 const DECIDE = /^(Devi decidere|Decide first)$/;
 
 /** Today's match, minute by minute: from the stadium, or on television for who is not there. */

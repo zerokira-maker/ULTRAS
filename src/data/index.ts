@@ -20,6 +20,7 @@ import politicsBalance from './balance/politics.json';
 import goalsBalance from './balance/goals.json';
 import purseBalance from './balance/purse.json';
 import honourBalance from './balance/honour.json';
+import venturesBalance from './balance/ventures.json';
 import movementBalance from './balance/movement.json';
 import bannedBalance from './balance/banned.json';
 import solidarityBalance from './balance/solidarity.json';
@@ -42,6 +43,7 @@ import bannerFilter from './content/banner-filter.json';
 import pets from './content/pets.json';
 import groups from './world/groups.json';
 import roles from './content/roles.json';
+import { VENTURE_TEXTS } from '@/i18n/ventures';
 import textIt from '@/i18n/it.json';
 import leagues from './world/leagues.json';
 import clubs from './world/clubs.json';
@@ -54,6 +56,7 @@ import { loadGameData, type GameData, type RawGameData } from './loader';
 /** Content folders: every JSON file is picked up automatically (no code needed to add one). */
 const eventFiles = import.meta.glob('./events/*.json', { eager: true, import: 'default' });
 const taskFiles = import.meta.glob('./tasks/*.json', { eager: true, import: 'default' });
+const ventureFiles = import.meta.glob('./ventures/*.json', { eager: true, import: 'default' });
 const goalFiles = import.meta.glob('./goals/*.json', { eager: true, import: 'default' });
 
 /** Every JSON data file, unvalidated. Add new single files here (and in loader.ts). */
@@ -81,6 +84,7 @@ export const rawGameData: RawGameData = {
     purse: purseBalance,
     honour: honourBalance,
     movement: movementBalance,
+    ventures: venturesBalance,
     banned: bannedBalance,
     solidarity: solidarityBalance,
     dealings: dealingsBalance,
@@ -119,7 +123,8 @@ export const rawGameData: RawGameData = {
   events: eventFiles,
   tasks: taskFiles,
   goals: goalFiles,
-  text: { it: textIt },
+  ventures: ventureFiles,
+  text: { it: { ...textIt, ...VENTURE_TEXTS.it } },
 };
 
 let cached: GameData | null = null;

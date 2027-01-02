@@ -41,6 +41,7 @@ export function ContinueBox({
       const { home, opponentName: opponent } = today;
       return [t('shell.matchToday'), `${t(home ? 'homeExt.vsHome' : 'homeExt.vsAway', { opponent })}, ${today.kickoff}`];
     }
+    if (state === 'venture') return [t('ventureUi.shell.finale'), t(`ventureUi.stage.${snapshot.venture?.stage}`)];
     if (!next) return [t('shell.noAppointment'), ''];
     return [
       t('shell.next', { date: formatShortDate(next.date, language), kind: t(`agenda.${next.kind}`) }),
@@ -69,7 +70,7 @@ export function ContinueBox({
           if (!off) void actions.continueGame();
         }}
       >
-        {t(snapshot.blockedBy ? 'app.decide' : 'app.continue')}
+        {t(state === 'venture' ? 'ventureUi.shell.button' : snapshot.blockedBy ? 'app.decide' : 'app.continue')}
       </FocusButton>
     </>
   );

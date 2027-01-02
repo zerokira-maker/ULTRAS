@@ -16,6 +16,7 @@ import { clubRef, type ClubRef } from '@/sim/football/views';
 import { memberLevel } from '@/sim/career/roles';
 import { goesToday } from '@/sim/career/attendance';
 import { matchToPlay } from '@/sim/career/views';
+import { ventureBrief, type VentureBrief } from '@/sim/ventures/views';
 import type { Gender } from '@/data/schemas/people';
 import { getProtagonist } from '@/sim/members/people';
 import { formerRecord } from '@/sim/group/former';
@@ -52,6 +53,8 @@ export interface Snapshot {
   settings: GameSettings;
   /** Match being played live (world.liveMatch); details: worker getMatchCentre(). */
   liveMatchId: string | null;
+  /** «Imprese»: the story under way, null without one. */
+  venture: VentureBrief | null;
   /** The protagonist's club (UI accent color = colors[0], sez. 26). */
   followedClub: ClubRef;
   /** Top bar summary. Full profile: worker getProtagonist(). */
@@ -112,6 +115,7 @@ export function buildSnapshot(world: World, data: GameData): Snapshot {
       autosave: world.settings.autosave,
     },
     liveMatchId: world.liveMatch?.matchId ?? null,
+    venture: ventureBrief(world),
     followedClub: clubRef(data, world.followedClubId),
     protagonist: protagonistSummary(world, data),
   };

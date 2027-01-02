@@ -6,6 +6,7 @@ import { FocusButton } from '../components/FocusButton';
 import { Failure, Loading } from '../components/States';
 import { MatchPlanList } from './MatchPlanList';
 import { HomeGoals } from './goals/HomeGoals';
+import { HomeVenture } from './ventures/HomeVenture';
 import { TodoPanel } from './home/TodoPanel';
 import { formatSeason, formatShortDate } from '../format';
 import { FactWord, ScreenWord } from '../guide/Words';
@@ -42,6 +43,7 @@ export function HomeScreen() {
         </span>
       </div>
       <TodoPanel tasks={active} />
+      <HomeVenture />
       <div className={hstyles.columns}>
         <div className={hstyles.column}>
           <div className={styles.panel}>

@@ -1,0 +1,159 @@
+{
+  "none": {
+    "lead": "There is no story open right now.",
+    "hint": "They come on their own, one at a time: you play them on the evenings free from work and matches."
+  },
+  "doneCount": "Stories closed: {done} of {total}",
+  "doneTitle": "Past stories",
+  "truthWas": "What was really true",
+  "outcome": {
+    "triumph": "Won",
+    "costly": "Won at a high price",
+    "saved": "Lost, but something remains",
+    "rout": "Rout",
+    "refused": "Turned down",
+    "dropped": "Dropped half way"
+  },
+  "stage": {
+    "offer": "They want an answer from you",
+    "running": "Under way",
+    "sacrifice": "You must choose what to sacrifice",
+    "finale": "It is time for the reckoning"
+  },
+  "offer": {
+    "until": "You must answer by {date}.",
+    "accept": "I'm in",
+    "refuse": "Let it go",
+    "refuseTitle": "Let it go?",
+    "refuseBody": "Word will get round that you backed out, and you lose some respect in the curva. This story does not come back.",
+    "refuseBody_f": "Word will get round that you backed out, and you lose some respect in the curva. This story does not come back."
+  },
+  "days_one": "{count} day left",
+  "days_other": "{count} days left",
+  "daysToday": "It is today",
+  "deadlineOn": "{deadline}: {date}",
+  "evenings": "Free evenings: {left} of {total}",
+  "eveningsOver": "This week's evenings are gone. Move on with the days: next week you will have more.",
+  "counter": "{label}: {value} of {goal}",
+  "alarm": {
+    "label": "The adversary",
+    "calm": "suspects nothing",
+    "stirred": "has pricked up his ears",
+    "wary": "knows someone is after him",
+    "ready": "is lying in wait for you"
+  },
+  "tabs": "Parts of the story",
+  "tab": {
+    "running": "Around town",
+    "sacrifice": "The choice",
+    "finale": "The finale",
+    "notebook": "Notebook"
+  },
+  "map": "Places",
+  "open_one": "{count} move possible",
+  "open_other": "{count} moves possible",
+  "people": "People",
+  "foe": "The adversary",
+  "knownFacts": "What you know",
+  "noFacts": "You have not found out anything about this person yet.",
+  "here": "You will find: {names}",
+  "findAt": "Where to find them: {place}",
+  "moves": "What you can do",
+  "noMoves": "There is nothing to do here for now.",
+  "mode": {
+    "calm": "Calmly",
+    "hard": "Head-on",
+    "offer": "Offering something",
+    "stealth": "In secret"
+  },
+  "cost_one": "{count} evening",
+  "cost_other": "{count} evenings",
+  "withPerson": "with {name}",
+  "failed": "You have already tried, and it went badly. You can try again.",
+  "needs": "You need",
+  "plays": "You play",
+  "held": "you have it",
+  "missing": "you don't have it",
+  "told": {
+    "move": "How it went",
+    "plan": "Meanwhile the adversary makes a move",
+    "twist": "Everything changes",
+    "legacy": "From the past",
+    "sacrifice": "Your choice"
+  },
+  "notebook": {
+    "theories": "The theories",
+    "theoriesHint": "Only one is true. Each clue is under the theories it supports.",
+    "noClues": "No clues so far.",
+    "clues_one": "{count} clue",
+    "clues_other": "{count} clues",
+    "cards": "What you hold",
+    "noCards": "Nothing yet. Moves that work bring clues, allies and means to play in the finale.",
+    "lost": "lost",
+    "log": "The record",
+    "noLog": "Nothing has happened yet."
+  },
+  "kind": {
+    "clue": "Clues",
+    "ally": "Allies",
+    "favour": "Favours",
+    "secret": "Secrets",
+    "means": "Means"
+  },
+  "sacrifice": {
+    "title": "Before the finale",
+    "once": "You choose only once.",
+    "gives": "You get",
+    "loses": "You lose",
+    "nothing": "nothing"
+  },
+  "finale": {
+    "turn": "Turn {turn} of {turns}",
+    "minutes": "min",
+    "clock": "Minutes left: {minutes} of {total}",
+    "target": "target {target}",
+    "moves": "Your move",
+    "last": "Just now",
+    "before": "Earlier",
+    "start": "The first move is yours.",
+    "cost": "{minutes} min",
+    "answer": "The answer",
+    "how": {
+      "ok": "It works",
+      "ko": "It goes badly",
+      "wrong": "Wrong road"
+    },
+    "aim": {
+      "push": "To push forward",
+      "shield": "To hold off the threat",
+      "time": "To gain time"
+    },
+    "hit": {
+      "time": "You lose minutes",
+      "threat": "The threat rises",
+      "card": "You lose a card"
+    },
+    "lostCard": "You lose: {card}"
+  },
+  "drop": {
+    "button": "Give up",
+    "title": "Give it all up?",
+    "body": "Those who counted on you will not forget: you lose respect and honour. What you have gathered is no use any more, and this story does not come back."
+  },
+  "home": {
+    "title": "Venture: {title}",
+    "open": "Open Ventures"
+  },
+  "shell": {
+    "finale": "The reckoning",
+    "button": "Go to the finale",
+    "matchday": "Venture: the finale is now",
+    "matchdayHint": "Play it before the match.",
+    "count": {
+      "offer": "A story is waiting for your answer",
+      "evenings": "Evenings still free: {count}",
+      "finale": "The finale is still to be played"
+    }
+  },
+  "lostGround": "Campo Nord has been gone since {date}: a few less people come to home matches."
+}
