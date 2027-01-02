@@ -47,6 +47,7 @@ export const GROUP_AREAS = [
   'allies',
   'movement',
   'banned',
+  'solidarity',
 ] as const;
 export type GroupArea = (typeof GROUP_AREAS)[number];
 

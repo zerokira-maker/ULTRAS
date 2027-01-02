@@ -216,6 +216,7 @@ export function loadGameData(raw: RawGameData): GameData {
     honour: check('balance/honour.json', balanceShape.honour, raw.balance.honour, issues),
     movement: check('balance/movement.json', balanceShape.movement, raw.balance.movement, issues),
     banned: check('balance/banned.json', balanceShape.banned, raw.balance.banned, issues),
+    solidarity: check('balance/solidarity.json', balanceShape.solidarity, raw.balance.solidarity, issues),
     clashes: check('balance/clashes.json', balanceShape.clashes, raw.balance.clashes, issues),
     justice: check('balance/justice.json', balanceShape.justice, raw.balance.justice, issues),
     law: check('balance/law.json', balanceShape.law, raw.balance.law, issues),

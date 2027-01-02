@@ -28,7 +28,7 @@ import { changeHonour, honourPull, leadingGroup } from '@/sim/group/honour';
 import { activeGroup, groupLeaderId, protagonistGroupId, protagonistLeads } from '@/sim/group/queries';
 import { pushNews } from '@/sim/media/news';
 import { changeRivalry, getRivalry } from './relations';
-import { actingGroup, isEnemy } from './ties';
+import { actingGroup, isEnemy, isFriend } from './ties';
 import type { Truce, TruceAsk, TrucesState } from './types';
 
 const MSG = 'truceMsg';
@@ -50,16 +50,14 @@ export function truceParams(world: World, data: GameData): TextParams {
   return t ? { truceClub: clubDef(data, t.clubId).name, truceUntil: t.until } : {};
 }
 
-/** Could one be made with them: hostile, none in force or asked, and we are not about to face them for a friend. */
-function possible(world: World, data: GameData, clubId: string): boolean {
-  return (
-    hasClub(data, clubId) &&
-    !world.truces?.active &&
-    !world.truces?.ask &&
-    world.diplomacy?.call?.opponent !== clubId &&
-    isEnemy(getRivalry(world, data, world.followedClubId, clubId).type)
-  );
-}
+const tieWith = (world: World, data: GameData, clubId: string) => getRivalry(world, data, world.followedClubId, clubId).type;
+
+/** Nothing in the way of one with them: none in force or asked, and we are not about to face them for a friend. */
+const free = (world: World, data: GameData, clubId: string): boolean =>
+  hasClub(data, clubId) && !world.truces?.active && !world.truces?.ask && world.diplomacy?.call?.opponent !== clubId;
+
+/** Could they ask us for one: only who is hostile. */
+const possible = (world: World, data: GameData, clubId: string): boolean => free(world, data, clubId) && isEnemy(tieWith(world, data, clubId));
 
 /** They are in the national campaign we carry. */
 const together = (world: World, clubId: string): boolean => {
@@ -156,13 +154,16 @@ export function truceStops(ctx: SimContext, clubId: string, place: string): bool
 
 /* --------------------------------------------------------------- entries */
 
-/** Whoever asks gets an answer, even when nothing can come of it. With one already in force nothing happens. */
+/**
+ * Whoever asks gets an answer, even when nothing can come of it. With one already in force nothing happens. Only friends have
+ * nothing to stop: what goes with the request (a van for their town) may have just made rivals a little less hostile.
+ */
 export function offerTruce(ctx: SimContext, clubId: string | null): void {
   const { world, data } = ctx;
   const group = actingGroup(world);
   if (!clubId || !group || truceWith(world, clubId) || !hasClub(data, clubId)) return;
   const until = between(world, 'truceDays', data.balance.movement.truce.days, clubId);
-  if (!possible(world, data, clubId)) return say(ctx, { clubId, groupId: group.id, until }, 'no');
+  if (!free(world, data, clubId) || isFriend(tieWith(world, data, clubId))) return say(ctx, { clubId, groupId: group.id, until }, 'no');
   state(world).ask = {
     by: 'us',
     clubId,
@@ -227,8 +228,7 @@ function leaderAnswers(ctx: SimContext, a: TruceAsk): void {
 
 function theyAnswer(ctx: SimContext, a: TruceAsk): void {
   const { world, data } = ctx;
-  const hostile = isEnemy(getRivalry(world, data, world.followedClubId, a.clubId).type);
-  if (hostile && lot(world.seed, a.askedOn, lotKey('rivals', 'truceAnswer'), a.clubId) < truceOdds(world, data, a.clubId)) {
+  if (!isFriend(tieWith(world, data, a.clubId)) && lot(world.seed, a.askedOn, lotKey('rivals', 'truceAnswer'), a.clubId) < truceOdds(world, data, a.clubId)) {
     make(ctx, a);
     say(ctx, a, 'yes');
     return;

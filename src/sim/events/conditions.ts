@@ -17,6 +17,7 @@ import { fundraiserCondition, merchCondition } from '@/sim/economy/merchEvents';
 import { equipmentCondition } from '@/sim/group/equipmentEvents';
 import { honourOf, recentDeed } from '@/sim/group/honour';
 import { hqCondition } from '@/sim/group/hqEvents';
+import { solidarityDone, solidarityOpen } from '@/sim/group/solidarity';
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
@@ -167,6 +168,14 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     }
     case 'honourReason':
       return recentDeed(world, affiliatedGroup(world), c.kinds, c.withinDays) !== null;
+    case 'solidarity': {
+      const ours = affiliatedGroup(world);
+      return ours !== null && solidarityOpen(world, data, ours);
+    }
+    case 'solidarityDone': {
+      const ours = affiliatedGroup(world);
+      return ours !== null && solidarityDone(world, ours, c);
+    }
     case 'movement':
     case 'movementOver':
       return movementCondition(world, data, c);

@@ -31,6 +31,7 @@ export const CASH_KINDS = [
   'legal',
   'legalFund',
   'banned',
+  'solidarity',
   'eventsOut',
 ] as const;
 export type CashKind = (typeof CASH_KINDS)[number];

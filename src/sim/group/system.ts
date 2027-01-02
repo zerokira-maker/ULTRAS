@@ -5,7 +5,7 @@
  *                respect, reputation: standing.ts), factions (monthly, never daily), cohesion,
  *                split check, monthly fill of levels 1-2 (+ leader) vacancies, empty-group
  *                dissolution; July (balance group.recruitment.month): membership campaign;
- *                split offers expire
+ *                split offers expire; an NPC leader may help somebody outside the curva (solidarity.ts)
  *   onSeasonEnd  June: departures (retirement, historic figures, abandonments), assembly
  *                (leader confirmation, offices), dissolution of empty groups
  * The group treasury is only stored here (Group.treasury/legalFund): income and
@@ -24,6 +24,7 @@ import { recomputeFactions } from './factions';
 import { dissolveIfEmpty } from './membership';
 import { activeGroups } from './queries';
 import { runRecruitment } from './recruitment';
+import { solidarityMonth } from './solidarity';
 import { checkSplit, expireSplitOffer } from './split';
 import { driftStanding, liftFallen } from './standing';
 
@@ -58,6 +59,7 @@ export const groupSystem: SimSystem = {
       if (recruiting) runRecruitment(ctx, group);
       dissolveIfEmpty(ctx, group);
     }
+    solidarityMonth(ctx);
   },
   onSeasonEnd(ctx) {
     for (const group of activeGroups(ctx.world)) {

@@ -20,6 +20,7 @@ import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
 import type { BannedState } from '@/sim/law/banned';
 import type { HonourState } from './honour';
+import type { SolidarityState } from './solidarity';
 
 export type { ItemStorage };
 
@@ -235,6 +236,8 @@ export interface Group {
   honour?: HonourState;
   /** What it does for its members with a DASPO (sim/law/bannedMoves.ts, its only writer). Missing = nothing yet, nobody forgotten. */
   banned?: BannedState;
+  /** People outside the curva it has helped (sim/group/solidarity.ts, its only writer). Missing = never an occasion. */
+  solidarity?: SolidarityState;
 }
 
 /** Labels: faction.kind.<kind>. */

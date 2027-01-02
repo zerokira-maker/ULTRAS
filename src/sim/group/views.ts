@@ -31,6 +31,7 @@ import { boardMemberIds, groupLeaderId, protagonistGroupId } from './queries';
 import type { FormerMember } from '@/sim/members/types';
 import { moodOf } from './demands';
 import { honourOf } from './honour';
+import type { SolidarityDeed } from './solidarity';
 import type { CohesionTerms, FactionKind, FactionMood, Group, GroupStats, Headquarters } from './types';
 import { month as monthOf } from '@/core/date';
 
@@ -128,6 +129,8 @@ export interface GroupDetailView {
   stats: GroupStats;
   /** How it behaves towards the others, and the last things it did, newest first (sim/group/honour.ts). */
   honour: { value: number; reasons: { kind: HonourKind; delta: number; date: GameDate; club: string | null }[] };
+  /** The last people outside the curva it helped, null = nobody yet (sim/group/solidarity.ts). */
+  solidarity: SolidarityDeed | null;
   cohesionTerms: CohesionTerms | null;
   ideology: Ideology & { position: number };
   push: { position: number; intensity: number; onCooldown: boolean };
@@ -184,6 +187,7 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
         .reverse()
         .map(({ kind, delta, date, clubId }) => ({ kind, delta, date, club: clubId ? clubDef(data, clubId).name : null })),
     },
+    solidarity: group.solidarity?.deeds.at(-1) ?? null,
     cohesionTerms: group.cohesionTerms ? { ...group.cohesionTerms } : null,
     ideology: { ...group.ideology, position: group.ideologyPosition },
     push: { ...group.ideologyPush, onCooldown: pushWait } as GroupDetailView['push'],

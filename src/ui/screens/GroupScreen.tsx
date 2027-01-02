@@ -91,6 +91,26 @@ function Stats({ g }: { g: GroupDetailView }) {
           </ul>
         </>
       )}
+      {(g.solidarity || g.ours) && (
+        <>
+          <h3><FactWord topic="word.group.solidarity" label={t('solidarityUi.title')} /></h3>
+          <ul className={styles.list} data-testid="group-solidarity">
+            {g.solidarity ? (
+              <>
+                <FocusStop>
+                  {t(`solidarityUi.kind.${g.solidarity.kind}`)}
+                  <span className={styles.dim}> {formatDate(g.solidarity.date, language, false)}</span>
+                </FocusStop>
+                <FocusStop>
+                  {t(`solidarityUi.means.${g.solidarity.means}`)}, {t(`solidarityUi.how.${g.solidarity.show ? 'shown' : 'quiet'}`)}
+                </FocusStop>
+              </>
+            ) : (
+              <FocusStop>{t('solidarityUi.never')}</FocusStop>
+            )}
+          </ul>
+        </>
+      )}
       {/* The media screen is about our group only. */}
       {g.permissions.member && (
         <div className={styles.actions}>

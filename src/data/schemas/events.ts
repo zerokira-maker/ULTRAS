@@ -25,6 +25,7 @@ import { MERCH, type Merch } from './merchBalance';
 import { MEASURE_KINDS, type MeasureKind } from './politicsBalance';
 import { GIVE_TO, type GiveTo } from './purseBalance';
 import { BANNED_GESTURES, type BannedGesture } from './bannedBalance';
+import { SOLIDARITY_KINDS, SOLIDARITY_MEANS, type SolidarityKind, type SolidarityMeans } from './solidarityBalance';
 import { HONOUR_KINDS, type HonourKind } from './honourBalance';
 import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES, type MovementCause, type MovementOutcome } from './movementBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
@@ -300,6 +301,14 @@ export type Condition =
    *                   banner already decided counts too, before it is shown
    */
   | { type: 'banned'; min?: number; state?: 'forgotten' | 'supported'; gestureWithin?: { kind?: BannedGesture; days: number }; own?: 'forgotten' | 'supported' }
+  /**
+   * M11: the protagonist's (affiliated) group can have an occasion to help somebody outside the curva (sim/group/solidarity.ts):
+   * one or two a season, some time apart, and none waiting for an answer. Of an event, never of a choice: while it is being
+   * asked it is no longer true.
+   */
+  | { type: 'solidarity'; open: true }
+  /** M11: it did so in the last N days, for one of `kinds` if given; show: to be seen (true) or not (false). A no does not count. */
+  | { type: 'solidarityDone'; kinds?: SolidarityKind[]; withinDays: number; show?: boolean }
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /**
@@ -556,6 +565,13 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       gestureWithin: z.object({ kind: z.enum(BANNED_GESTURES).optional(), days: z.number().int().min(0) }).optional(),
       own: z.enum(['forgotten', 'supported']).optional(),
     }),
+    z.object({ type: z.literal('solidarity'), open: z.literal(true) }),
+    z.object({
+      type: z.literal('solidarityDone'),
+      kinds: z.array(z.enum(SOLIDARITY_KINDS)).min(1).optional(),
+      withinDays: z.number().int().min(0),
+      show: z.boolean().optional(),
+    }),
     z.object({ type: z.literal('fare') }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
@@ -731,6 +747,12 @@ export type Effect =
    * relation with the club: the choice says it with clubRelation. Nothing for who has no DASPO any more.
    */
   | { type: 'bannedGesture'; kind: BannedGesture; target?: string }
+  /**
+   * M11: the group helps somebody outside the curva (sim/group/solidarity.ts): uses the occasion, takes `amount` from the cash box
+   * (what there is), moves image, honour, morale and the relation with the club, less and less when it is often. means none: they
+   * said no, only the occasion is used. show: done to be seen, no honour. scale: how well it went (default 1).
+   */
+  | { type: 'solidarity'; kind: SolidarityKind; means: SolidarityMeans | 'none'; amount?: number; show?: true; scale?: number }
   /**
    * M7: private life (sim/career/partner.ts). start: a couple with the {woman} or the {man} of the texts (who,
    * required), nothing if he is with somebody already; marry: nothing unless they are together and not married.
@@ -916,6 +938,17 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z
       .object({ type: z.literal('bannedGesture'), kind: z.enum(BANNED_GESTURES), target: targetSchema.optional() })
       .refine((e) => e.kind === 'collection' || (e.kind === 'banner') === (e.target === undefined), 'a banner is for everybody, a visit and a job for one'),
+    z
+      .object({
+        type: z.literal('solidarity'),
+        kind: z.enum(SOLIDARITY_KINDS),
+        means: z.enum([...SOLIDARITY_MEANS, 'none']),
+        amount: z.number().positive().optional(),
+        show: z.literal(true).optional(),
+        scale: z.number().positive().max(2).optional(),
+      })
+      .refine((e) => e.amount === undefined || e.means === 'money' || e.means === 'material', 'only money and material have an amount')
+      .refine((e) => e.means !== 'none' || (!e.show && e.scale === undefined), 'who does nothing has nothing to show'),
     z.object({ type: z.literal('partner'), op: z.enum(['start', 'marry', 'end']), who: z.enum(['woman', 'man']).optional() }),
     z.object({ type: z.literal('skipMatch'), which: z.enum(['today', 'next']), home: z.boolean().optional() }),
     z.object({

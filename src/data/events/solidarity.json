@@ -1,0 +1,1637 @@
+{
+  "events": [
+    {
+      "id": "sl-flood",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        },
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "actors": {
+        "local": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "pumps",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 300
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "money",
+              "amount": 300
+            },
+            {
+              "type": "relation",
+              "actor": "local",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-flood.outcome.pumps"
+            }
+          ]
+        },
+        {
+          "id": "shovels",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "volunteers"
+            },
+            {
+              "type": "relation",
+              "actor": "local",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -5
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sl-flood.outcome.shovelsOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "injury",
+                      "days": 6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sl-flood.outcome.shovelsBack"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "banner",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "volunteers",
+              "show": true
+            },
+            {
+              "type": "followers",
+              "share": 0.03
+            },
+            {
+              "type": "relation",
+              "actor": "local",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-flood.outcome.banner"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "none"
+            },
+            {
+              "type": "relation",
+              "actor": "local",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-flood.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "sl-rival-village",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 900,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        },
+        {
+          "type": "month",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 21
+        },
+        {
+          "type": "rivalry",
+          "with": "match",
+          "types": [
+            "rival",
+            "hatred"
+          ]
+        },
+        {
+          "type": "truce",
+          "on": false
+        }
+      ],
+      "actors": {
+        "hardliner": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "truce",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "material",
+              "amount": 200
+            },
+            {
+              "type": "rivalry",
+              "kind": "solidarity",
+              "opponent": "match",
+              "scale": 0.6
+            },
+            {
+              "type": "truce",
+              "op": "offer"
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": -6
+            },
+            {
+              "type": "chain",
+              "eventId": "sl-rival-parcel",
+              "delayDays": 12
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-village.outcome.truce"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "material",
+              "amount": 200
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-village.outcome.quiet"
+            }
+          ]
+        },
+        {
+          "id": "signed",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "material",
+              "amount": 200,
+              "show": true
+            },
+            {
+              "type": "rivalry",
+              "kind": "solidarity",
+              "opponent": "match",
+              "scale": 0.2
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-village.outcome.signed"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "none"
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-village.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "sl-rival-parcel",
+      "phase": "chain",
+      "repeatable": true,
+      "actors": {
+        "hardliner": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "shelf",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "hq",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "solidarity",
+              "opponent": "match",
+              "scale": 0.3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -0.5
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-parcel.outcome.shelf"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "match",
+              "scale": 0.4
+            },
+            {
+              "type": "practice",
+              "key": "negotiation",
+              "amount": 3
+            },
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-parcel.outcome.answer"
+            }
+          ]
+        },
+        {
+          "id": "away",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hardliner",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-rival-parcel.outcome.away"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "away",
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        }
+      ]
+    },
+    {
+      "id": "sl-builder",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "funeral",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "family",
+              "means": "money",
+              "amount": 200
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-builder.outcome.funeral"
+            }
+          ]
+        },
+        {
+          "id": "turns",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "family",
+              "means": "volunteers"
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 4
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 6
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sl-builder.outcome.turnsOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sl-builder.outcome.turnsFade"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "family",
+              "means": "none"
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-builder.outcome.words"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "words"
+    },
+    {
+      "id": "sl-blood",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        },
+        {
+          "type": "month",
+          "months": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "actors": {
+        "donor": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "morning",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "hospital",
+              "means": "volunteers"
+            },
+            {
+              "type": "relation",
+              "actor": "donor",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-blood.outcome.morning"
+            }
+          ]
+        },
+        {
+          "id": "minibus",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 120
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "hospital",
+              "means": "money",
+              "amount": 120
+            },
+            {
+              "type": "relation",
+              "actor": "donor",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-blood.outcome.minibus"
+            }
+          ]
+        },
+        {
+          "id": "scarves",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "hospital",
+              "means": "volunteers",
+              "show": true
+            },
+            {
+              "type": "followers",
+              "share": 0.02
+            },
+            {
+              "type": "relation",
+              "actor": "donor",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-blood.outcome.scarves"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "hospital",
+              "means": "none"
+            },
+            {
+              "type": "relation",
+              "actor": "donor",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-blood.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "sl-canteen",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 700,
+      "conditions": [
+        {
+          "type": "role",
+          "roles": [
+            "vice-leader"
+          ]
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        },
+        {
+          "type": "month",
+          "months": [
+            11,
+            12,
+            1,
+            2
+          ]
+        }
+      ],
+      "actors": {
+        "cook": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        }
+      },
+      "choices": [
+        {
+          "id": "motor",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 180
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "neighbourhood",
+              "means": "material",
+              "amount": 180
+            },
+            {
+              "type": "relation",
+              "actor": "cook",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.sl-canteen.outcome.motor"
+            }
+          ]
+        },
+        {
+          "id": "hands",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "neighbourhood",
+              "means": "volunteers"
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "cook",
+                      "delta": 5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sl-canteen.outcome.handsOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "cook",
+                      "delta": -2
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -0.5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.sl-canteen.outcome.handsFew"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "neighbourhood",
+              "means": "none"
+            },
+            {
+              "type": "relation",
+              "actor": "cook",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-canteen.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "sl-kids-shirts",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 700,
+      "conditions": [
+        {
+          "type": "role",
+          "roles": [
+            "section-head",
+            "recruitment-head",
+            "communications-head"
+          ]
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        },
+        {
+          "type": "month",
+          "months": [
+            8,
+            9,
+            10,
+            1,
+            2
+          ]
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 150
+        }
+      ],
+      "actors": {
+        "trainer": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "solidarity",
+                  "kind": "neighbourhood",
+                  "means": "money",
+                  "amount": 150
+                },
+                {
+                  "type": "relation",
+                  "actor": "trainer",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-kids-shirts.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "trainer",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -0.5
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-kids-shirts.outcome.askBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 8,
+              "success": [
+                {
+                  "type": "solidarity",
+                  "kind": "neighbourhood",
+                  "means": "money",
+                  "amount": 150,
+                  "show": true
+                },
+                {
+                  "type": "relation",
+                  "actor": "trainer",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-kids-shirts.outcome.nameOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "trainer",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-kids-shirts.outcome.nameBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "own",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 50
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -50
+            },
+            {
+              "type": "relation",
+              "actor": "trainer",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-kids-shirts.outcome.own"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "trainer",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-kids-shirts.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "sl-van-camera",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "solidarity",
+          "open": true
+        },
+        {
+          "type": "month",
+          "months": [
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 250
+        }
+      ],
+      "actors": {
+        "porter": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "camera",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 250
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "material",
+              "amount": 250,
+              "show": true
+            },
+            {
+              "type": "followers",
+              "share": 0.03
+            },
+            {
+              "type": "relation",
+              "actor": "porter",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-van-camera.outcome.camera"
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 250
+            }
+          ],
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "material",
+              "amount": 250
+            },
+            {
+              "type": "relation",
+              "actor": "porter",
+              "delta": 5
+            },
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-van-camera.outcome.early"
+            }
+          ]
+        },
+        {
+          "id": "stop",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "solidarity",
+              "kind": "calamity",
+              "means": "none"
+            },
+            {
+              "type": "relation",
+              "actor": "porter",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-van-camera.outcome.stop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stop"
+    },
+    {
+      "id": "sl-still-mud",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "solidarityDone",
+          "kinds": [
+            "calamity"
+          ],
+          "withinDays": 40
+        },
+        {
+          "type": "injured",
+          "value": false
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.sl-still-mud.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "gloves",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -25
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-still-mud.outcome.gloves"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-still-mud.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "sl-thank-letter",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "solidarityDone",
+          "withinDays": 60,
+          "show": false
+        }
+      ],
+      "actors": {
+        "page": {
+          "pick": "groupMember",
+          "minLevel": 1
+        },
+        "modest": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        }
+      },
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "publish",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupImage",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "page",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "modest",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -0.5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-thank-letter.outcome.publish"
+            }
+          ]
+        },
+        {
+          "id": "wall",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "hq",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "modest",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "page",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.sl-thank-letter.outcome.wall"
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "modest",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "page",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.sl-thank-letter.outcome.keep"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keep"
+    },
+    {
+      "id": "sl-the-photo",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 450,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "solidarityDone",
+          "withinDays": 35,
+          "show": true
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "groupMember",
+          "minYears": 8,
+          "maxLevel": 4
+        },
+        "young": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 2,
+          "maxYears": 3
+        }
+      },
+      "choices": [
+        {
+          "id": "elder",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.sl-the-photo.outcome.elder"
+            }
+          ]
+        },
+        {
+          "id": "young",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-the-photo.outcome.youngOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": 4
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-the-photo.outcome.youngBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.sl-the-photo.outcome.out"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "out"
+    },
+    {
+      "id": "sl-our-own",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "solidarityDone",
+          "withinDays": 45
+        },
+        {
+          "type": "banned",
+          "state": "forgotten"
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 200
+        }
+      ],
+      "actors": {
+        "blunt": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        },
+        "proud": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "push",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "negotiation"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "bannedGesture",
+                  "kind": "collection"
+                },
+                {
+                  "type": "relation",
+                  "actor": "blunt",
+                  "delta": 6
+                },
+                {
+                  "type": "relation",
+                  "actor": "proud",
+                  "delta": -2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-our-own.outcome.pushOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "blunt",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "proud",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.sl-our-own.outcome.pushBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "defend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "proud",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "blunt",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.sl-our-own.outcome.defend"
+            }
+          ]
+        },
+        {
+          "id": "list",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "blunt",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.sl-our-own.outcome.list"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "list"
+    }
+  ]
+}

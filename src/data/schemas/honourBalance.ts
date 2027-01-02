@@ -43,6 +43,7 @@ export const HONOUR_KINDS = [
   'truceBroken',
   'bannedHelped',
   'bannedForgotten',
+  'solidarity',
 ] as const;
 export type HonourKind = (typeof HONOUR_KINDS)[number];
 

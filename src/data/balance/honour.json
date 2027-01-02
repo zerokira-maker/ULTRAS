@@ -20,7 +20,8 @@
     "truceKept": 3,
     "truceBroken": -10,
     "bannedHelped": 1,
-    "bannedForgotten": -3
+    "bannedForgotten": -3,
+    "solidarity": 2
   },
   "clash": { "outnumbered": 2, "fair": 1.5, "underdog": 0.67, "pezzaShare": 0.5 },
   "words": { "none": 20, "poor": 40, "good": 60, "high": 80 },

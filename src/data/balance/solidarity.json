@@ -1,0 +1,14 @@
+{
+  "twice": 0.5,
+  "gapDays": 60,
+  "remember": 6,
+  "means": {
+    "money": { "image": 3, "club": 1.5, "morale": 0.5 },
+    "material": { "image": 3, "club": 1.5, "morale": 1 },
+    "volunteers": { "image": 3, "club": 1, "morale": 1.5 }
+  },
+  "show": { "image": 1.4, "morale": 0.5 },
+  "returns": { "days": 365, "factor": 0.6, "honourFrom": 0.3 },
+  "least": 0.3,
+  "npc": { "base": 0.06, "care": 0.05, "cost": 120, "cashTimes": 3, "scale": 0.6, "show": 0.35 }
+}

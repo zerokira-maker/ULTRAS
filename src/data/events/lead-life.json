@@ -830,6 +830,10 @@
           "min": 5
         },
         {
+          "type": "solidarity",
+          "open": true
+        },
+        {
           "type": "stat",
           "key": "treasury",
           "min": 250
@@ -856,12 +860,10 @@
           ],
           "effects": [
             {
-              "type": "treasury",
-              "delta": -250
-            },
-            {
-              "type": "groupImage",
-              "delta": 3
+              "type": "solidarity",
+              "kind": "hospital",
+              "means": "money",
+              "amount": 250
             },
             {
               "type": "relation",
@@ -895,8 +897,9 @@
                   "weight": 3,
                   "effects": [
                     {
-                      "type": "groupImage",
-                      "delta": 3
+                      "type": "solidarity",
+                      "kind": "hospital",
+                      "means": "money"
                     },
                     {
                       "type": "message",
@@ -908,8 +911,10 @@
                   "weight": 2,
                   "effects": [
                     {
-                      "type": "groupImage",
-                      "delta": 1
+                      "type": "solidarity",
+                      "kind": "hospital",
+                      "means": "money",
+                      "scale": 0.35
                     },
                     {
                       "type": "message",
@@ -925,6 +930,11 @@
           "id": "other",
           "riskHint": "low",
           "effects": [
+            {
+              "type": "solidarity",
+              "kind": "hospital",
+              "means": "none"
+            },
             {
               "type": "relation",
               "actor": "asker",
@@ -949,6 +959,10 @@
         {
           "type": "level",
           "min": 5
+        },
+        {
+          "type": "solidarity",
+          "open": true
         },
         {
           "type": "month",
@@ -986,8 +1000,10 @@
                   "weight": 3,
                   "effects": [
                     {
-                      "type": "groupImage",
-                      "delta": 4
+                      "type": "solidarity",
+                      "kind": "neighbourhood",
+                      "means": "volunteers",
+                      "scale": 1.3
                     },
                     {
                       "type": "message",
@@ -999,13 +1015,15 @@
                   "weight": 2,
                   "effects": [
                     {
+                      "type": "solidarity",
+                      "kind": "neighbourhood",
+                      "means": "volunteers",
+                      "scale": 0.35
+                    },
+                    {
                       "type": "stat",
                       "key": "respect",
                       "delta": -1
-                    },
-                    {
-                      "type": "groupImage",
-                      "delta": 1
                     },
                     {
                       "type": "message",
@@ -1022,8 +1040,10 @@
           "riskHint": "low",
           "effects": [
             {
-              "type": "groupImage",
-              "delta": 1
+              "type": "solidarity",
+              "kind": "neighbourhood",
+              "means": "volunteers",
+              "scale": 0.35
             },
             {
               "type": "relation",
@@ -1040,6 +1060,11 @@
           "id": "no",
           "riskHint": "low",
           "effects": [
+            {
+              "type": "solidarity",
+              "kind": "neighbourhood",
+              "means": "none"
+            },
             {
               "type": "relation",
               "actor": "keen",

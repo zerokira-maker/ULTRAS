@@ -35,6 +35,7 @@ import { buyMissing } from '@/sim/group/equipmentEvents';
 import { takeOffer } from '@/sim/group/hqEvents';
 import { changeHonour } from '@/sim/group/honour';
 import { addItems, removeItems } from '@/sim/group/inventory';
+import { helpOut, letItPass } from '@/sim/group/solidarity';
 import { announcedSplit } from '@/sim/group/split';
 import { applyLawEffect } from '@/sim/law/eventEffects';
 import { searchHome } from '@/sim/law/homeSearch';
@@ -271,6 +272,13 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'honour': {
       const group = affiliatedGroup(world);
       if (group) changeHonour(world, data, group, e.kind, { scale: e.scale ?? 1, ...(scope.clubs?.opponent && { clubId: scope.clubs.opponent }) });
+      return;
+    }
+    case 'solidarity': {
+      const group = affiliatedGroup(world);
+      if (!group) return;
+      if (e.means === 'none') letItPass(ctx, group);
+      else helpOut(ctx, group, { ...e, means: e.means });
       return;
     }
     case 'allyCall':

@@ -82,6 +82,13 @@ export const LOT_SALTS = {
     wear: 'movement.wear',
     outcome: 'movement.outcome',
   },
+  solidarity: {
+    count: 'solidarity.count',
+    npc: 'solidarity.npc',
+    npcKind: 'solidarity.npc-kind',
+    npcMeans: 'solidarity.npc-means',
+    npcShow: 'solidarity.npc-show',
+  },
   banners: { rebirth: 'banners.rebirth', npcBurn: 'banners.npc-burn', theft: 'banners.theft', victim: 'banners.victim', born: 'banners.born' },
   curva: {
     phase: 'curva.phase',

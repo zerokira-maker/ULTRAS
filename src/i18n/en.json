@@ -17767,6 +17767,366 @@
           "body": "You say that anything can be said about a person who isn't there. {nervous} has it minuted that the matter was raised. It ends there, and still nobody goes to see {out}."
         }
       }
+    },
+    "sl-flood": {
+      "title": "After the flood",
+      "body": {
+        "v1": "The river burst its banks during the night, in a small town in the province. The water has gone, the mud hasn't. {local} has an aunt there, and has already borrowed four shovels. The question for you is whether that's too many.",
+        "v2": "\"My aunt's got mud up to the stairs, and the school's shut.\" {local} has just come back from a small town in the province that ended up under water. They need hands, boots, and money to hire the pumps."
+      },
+      "choice": {
+        "pumps": "€300 for the pumps",
+        "shovels": "A Saturday with the shovels",
+        "banner": "Go with the banner and the photographer",
+        "no": "Not this time"
+      },
+      "outcome": {
+        "pumps": {
+          "title": "Two hired pumps",
+          "body": "€300 hires two pumps for a week. {local} takes them over, stays to get them started and spends the night moving them from one cellar to the next. The council leaves a receipt made out to {group}."
+        },
+        "shovelsOk": {
+          "title": "From seven till four",
+          "body": "Eighteen of you leave, in whatever boots people had. You dig from seven till four, first the school and then the houses lower down. {local} has an aunt who makes you wash your hands with bottled water, because what comes out of the tap is still brown."
+        },
+        "shovelsBack": {
+          "title": "Your back",
+          "body": "At eleven you lift a bucket of mud the wrong way, and for you the work ends there. The others carry on until evening, and {local} drives you home lying across the back seat."
+        },
+        "banner": {
+          "title": "The photo on the bridge",
+          "body": "The banner stays on the bridge all morning, and the photo gets around. You shift some mud too, less than others do. {local} isn't in the photo, and doesn't answer when you send it."
+        },
+        "no": {
+          "title": "Four shovels",
+          "body": "You say that civil protection is already there, and that you might get in the way. It may be true. {local} leaves all the same on Saturday morning, with four borrowed shovels and two people who aren't in the group."
+        }
+      }
+    },
+    "sl-rival-village": {
+      "title": "The other side's village",
+      "body": {
+        "v1": "A landslide has cut off a village, and they're short of blankets and heating oil. Every Sunday a coach leaves from there for the {opponent} curva. {hardliner} speaks up on the board before you do: \"Their own people will see to it.\"",
+        "v2": "\"If it had been us, they wouldn't have lifted a finger.\" {hardliner} is talking about a village cut off by a landslide, where almost everybody supports {opponent}. They need blankets and heating oil up there. The service road reopens tomorrow, and vans have to book."
+      },
+      "choice": {
+        "truce": "A van, and a message to their curva",
+        "quiet": "A van, without telling anybody",
+        "signed": "A van with the group's name on the sides",
+        "no": "Their own people will see to it"
+      },
+      "outcome": {
+        "truce": {
+          "title": "A number in pencil",
+          "body": "You find the number of one of theirs, written in pencil in an old address book. You say that the van leaves tomorrow, and that things could stay quiet for a while. There's silence at the other end, then: \"I'll talk to the others.\" {hardliner} leaves the room without saying goodbye."
+        },
+        "quiet": {
+          "title": "Unloading",
+          "body": "The van goes up at night and comes back empty at dawn. On delivery they ask who it's from, and the driver says \"friends\". {hardliner} finds out from the accounts, where €200 doesn't go unnoticed."
+        },
+        "signed": {
+          "title": "The sides of the van",
+          "body": "The name can be read from a distance, and somebody photographs the van outside the town hall. The blankets are unloaded in a hurry. In the {opponent} curva they didn't like the photo. {hardliner} did."
+        },
+        "no": {
+          "title": "Next item",
+          "body": "You say that everybody has their own. Nobody on the board argues, and {hardliner} moves on to the next item. That evening, on the news, they say the power is back in half the houses up there."
+        }
+      }
+    },
+    "sl-rival-parcel": {
+      "title": "A parcel with two stamps",
+      "body": {
+        "v1": "In the parcel there's a {opponent} scarf and the council's list: blankets, jerrycans, signed for on receipt. At the bottom another hand has added in pen: \"The blankets were needed. The rest between us doesn't change.\" {hardliner} is reading over your shoulder.",
+        "v2": "The postman has you sign for a parcel from the village of the landslide. Inside there's a {opponent} scarf, a used one, and a three-line note with no name. It says thank you for the van. {hardliner} asks what you intend to do with the scarf."
+      },
+      "choice": {
+        "shelf": "The scarf stays in the hub, where people can see it",
+        "answer": "Answer the note",
+        "away": "Put it all away"
+      },
+      "outcome": {
+        "shelf": {
+          "title": "Third shelf",
+          "body": "You hang it from the third shelf, away from your own. For a few days people who come in stop to look at it. Two ask for it to be taken down, one straightens it. {hardliner} sits with a back turned to that wall."
+        },
+        "answer": {
+          "title": "Four lines",
+          "body": "You write four lines and cross one out. You say you're glad the road is open, and that you'll see them at the match. {hardliner} corrects the punctuation and adds nothing else."
+        },
+        "away": {
+          "title": "At the back of the cupboard",
+          "body": "The scarf ends up at the back of the cupboard, still in its parcel. When people ask, you say it was a thank-you and nothing more. {hardliner} agrees. The note, though, you keep in your wallet."
+        }
+      }
+    },
+    "sl-builder": {
+      "title": "Three steps down",
+      "body": {
+        "v1": "He'd always come to the curva, three steps below you, with his son on his shoulders. He died on a building site, on a Tuesday morning. {mate} knows his wife: she hasn't asked for anything, and there isn't enough money for the funeral.",
+        "v2": "\"You won't remember the name, but you'd know the face.\" {mate} is talking about a builder who always stood in the same spot in the curva, and died at work this week. He leaves a wife and a boy of seven, who used to come to the match with him."
+      },
+      "choice": {
+        "funeral": "€200 for the funeral",
+        "turns": "Shifts for the shopping and the boy",
+        "words": "The group's condolences"
+      },
+      "outcome": {
+        "funeral": {
+          "title": "An envelope with no name",
+          "body": "You take the €200 yourself, in an envelope with no name on it. His wife puts it on the table without opening it and asks you what he was like at the stadium. {mate} talks for twenty minutes, and you add what you know."
+        },
+        "turnsOk": {
+          "title": "One sheet, one month",
+          "body": "The sheet with the shifts holds for the whole month: shopping on Wednesdays, school when the mother has an interview. {mate} covers two gaps. The boy learns everybody's name and gets one wrong on purpose."
+        },
+        "turnsFade": {
+          "title": "Third week",
+          "body": "In the first week there are almost too many of you. By the third the sheet has four empty boxes, and two people are doing it all. {mate} doesn't complain at the meeting, but reads out the missing names in front of the others."
+        },
+        "words": {
+          "title": "A black-edged card",
+          "body": "You send a card signed by {group}, and the words are the right ones. {mate} delivers it in person and stays to put up a shelf that had been left on the floor. All you hear afterwards is that the boy asked if he can still come next time."
+        }
+      }
+    },
+    "sl-blood": {
+      "title": "Empty fridges",
+      "body": {
+        "v1": "In summer the hospital's blood donors leave for the seaside, and operations get postponed. {donor} has been giving blood for years and got the phone call: bring somebody, anybody. You came to mind before the people at work.",
+        "v2": "\"It takes a quarter of an hour, and then they give you breakfast.\" {donor} is back from the hospital's blood centre with a plaster on one arm, after a look at the donation calendar: this month it's almost blank."
+      },
+      "choice": {
+        "morning": "Whoever can comes with you, one morning",
+        "minibus": "A minibus for those far away: €120",
+        "scarves": "Everybody in scarves, and a statement",
+        "no": "Everybody can decide for themselves"
+      },
+      "outcome": {
+        "morning": {
+          "title": "On an empty stomach",
+          "body": "At half past seven there are fourteen of you, unfed and not very talkative. Three get sent home: an antibiotic, a recent tattoo, blood pressure. {donor} keeps the others' places in the queue. You spend the afternoon light-headed."
+        },
+        "minibus": {
+          "title": "There and back",
+          "body": "The minibus does two runs and also picks up people who have never been to the curva. {donor} stands at the door with the list. The blood centre asks if it can be done again in September, and the answer depends on the group fund."
+        },
+        "scarves": {
+          "title": "Scarves in summer",
+          "body": "Scarves are heavy in summer, but they show up well in the photo. The statement goes out at noon. {donor} has nothing against the photo, apart from the twenty minutes the queue stood still while it was taken."
+        },
+        "no": {
+          "title": "A notice",
+          "body": "You mention it at the meeting, quickly, between two other things. Two people go. {donor} puts up a notice with the opening hours and leaves it there until the end of the summer."
+        }
+      }
+    },
+    "sl-canteen": {
+      "title": "The cold store",
+      "body": {
+        "v1": "The neighbourhood canteen makes ninety meals every evening, and its cold store has stopped working. {cook}, who lends a hand there on Thursdays, brings you the quote: €180 for a second-hand motor. {leader} says it's up to you.",
+        "v2": "\"They've got the meat out on the balcony, because it's colder outside than in.\" {cook} lends a hand at the neighbourhood canteen, where the cold store has given up. A second-hand motor costs €180. {leader} has left the choice to you, along with the explaining to be done to the board."
+      },
+      "choice": {
+        "motor": "€180 for the motor",
+        "hands": "No money: two people every evening for a month",
+        "no": "It isn't up to the group"
+      },
+      "outcome": {
+        "motor": {
+          "title": "A normal noise",
+          "body": "The technician fits the motor in an afternoon, and {cook} stays to listen until it cuts out and starts again. The woman who runs the canteen wants to write the name of {group} on a slip of paper, next to the butcher's."
+        },
+        "handsOk": {
+          "title": "Aprons",
+          "body": "Two people every evening, for a month, peel potatoes and wash baking trays. Some discover that they're good at it. In the end the council repairs the cold store, and {cook} hands you a list with a signature for every shift."
+        },
+        "handsFew": {
+          "title": "Rainy evenings",
+          "body": "The first evenings go well. Then it rains, some people are busy, and {cook} ends up in the kitchen with the usual volunteers. At the meeting it's {leader} who reads out the missed shifts, looking at you."
+        },
+        "no": {
+          "title": "Ninety meals",
+          "body": "You say the canteen has the council behind it and that the group has other expenses. {cook} nods and puts the quote back in a pocket. Three people end up paying for the motor, and one of the three stands in the curva with you."
+        }
+      }
+    },
+    "sl-kids-shirts": {
+      "title": "Numbers made of tape",
+      "body": {
+        "v1": "{trainer} coaches the kids who play on the pitch behind the railway. The numbers on their shirts are made of tape, and they're €150 short of entering the tournament. \"I don't know how to put it to {leader}. You do.\"",
+        "v2": "\"Eleven on the pitch, two on the bench, and one ball.\" The kids that {trainer} coaches in the neighbourhood have numbers made of tape, and they're €150 short for the tournament. The money should come from {group}, and the one to ask {leader} should be you."
+      },
+      "choice": {
+        "ask": "Take the request to {leader}",
+        "name": "Take it, but with the group's name on the shirts",
+        "own": "€50 of your own, and that's the end of it",
+        "no": "This isn't the time to ask"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Entry paid",
+          "body": "{leader} has just one question, how old they are, and signs. The week after {trainer} sends you a photo of the new numbers, sewn on by somebody's grandmother. The seven is a little crooked."
+        },
+        "askBad": {
+          "title": "Another list",
+          "body": "\"We get three requests like this a month.\" {leader} shows you the pile, and yours goes to the bottom. {trainer} thanks you for trying, and goes to ask a tyre dealer."
+        },
+        "nameOk": {
+          "title": "Thirteen shirts",
+          "body": "{leader} says yes before you've finished. The shirts arrive with the group's name on the chest, bigger than the numbers. A couple of parents aren't happy, and it's {trainer} who has to talk to them."
+        },
+        "nameBad": {
+          "title": "On children's shirts",
+          "body": "{leader} doesn't want the group's name on children, and tells you so in front of everybody. {trainer} finds out what you'd proposed and doesn't take it well."
+        },
+        "own": {
+          "title": "A third",
+          "body": "With your €50 the rest is still missing. {trainer} goes round the shops, and the kids enter the tournament two days late. The group knows nothing about any of this."
+        },
+        "no": {
+          "title": "On the touchline",
+          "body": "You say the group fund has other priorities and that asking now would make things worse. {trainer} shrugs. The tournament starts without them, and they train all the same, two evenings a week."
+        }
+      }
+    },
+    "sl-van-camera": {
+      "title": "The van and the camera",
+      "body": {
+        "v1": "Snow has brought down the roof of a gym and of two cattle sheds, in a small town in the province. The material is already in a trolley at the builder's yard, €250 of sheeting and blankets. Now Tele Provincia calls: they'd like to film you loading. {porter} puts down the box.",
+        "v2": "\"I'll load, but I'm not going on television.\" {porter} has heard that Tele Provincia wants to film your van for the town under the snow. Sheeting, blankets, two heaters: €250, to be paid today. The crew can be there at three."
+      },
+      "choice": {
+        "camera": "Wait for the crew (€250)",
+        "early": "Leave before three (€250)",
+        "stop": "Put it all back"
+      },
+      "outcome": {
+        "camera": {
+          "title": "Take two",
+          "body": "They have you load the same box twice, because the first time was against the light. The piece lasts a minute and ten seconds, and the group's name comes across clearly. {porter} just drives that day, and doesn't get out of the van."
+        },
+        "early": {
+          "title": "Half past two",
+          "body": "By half past two the van is already on the main road, with {porter} holding the sheeting down. The reporter finds the yard empty and calls, a little annoyed. You give her the number of the mayor, who has plenty to say."
+        },
+        "stop": {
+          "title": "All of it back",
+          "body": "You have it all taken back to the builder's yard: there's no room for €250 right now. You tell the television people there's been a misunderstanding. {porter} pays for one sheet and two blankets, and asks around for a car to borrow."
+        }
+      }
+    },
+    "sl-still-mud": {
+      "title": "When everybody leaves",
+      "body": {
+        "v1": "The town the group lent a hand to has dropped out of the papers, and the work is half done. {mate} is driving back there on Saturday, with three seats free. \"Nobody goes there any more. Now's when it's needed.\"",
+        "v2": "\"They've run out of volunteers before running out of work.\" {mate} is in touch with a family from the town the group helped after the disaster, and is looking for somebody for Saturday: departure at six, packed lunch."
+      },
+      "choice": {
+        "go": "Go too (€15 for petrol)",
+        "gloves": "Gloves and tools: €25 of your own",
+        "no": "You can't on Saturday"
+      },
+      "outcome": {
+        "go": {
+          "title": "Saturday, six o'clock",
+          "body": "You don't talk much on the way there and not at all on the way back. In between there are eight hours emptying a storeroom, with an old man who wants to decide, for every object, whether it gets thrown out. {mate} drives with two fingers on the wheel, because of the blisters."
+        },
+        "gloves": {
+          "title": "In the boot",
+          "body": "You bring a sack with six pairs of gloves, two shovels and a crowbar. {mate} checks the sizes and loads it all. On Sunday the shovels come back clean. The crowbar, you're told, has stayed there, in good hands."
+        },
+        "no": {
+          "title": "Three seats",
+          "body": "You have something on, and you say so straight away. {mate} tries two other people and leaves with an empty seat. On Sunday there's a photo in the chat of the storeroom, half empty."
+        }
+      }
+    },
+    "sl-thank-letter": {
+      "title": "A letter on lined paper",
+      "body": {
+        "v1": "A letter has come on lined paper, about what you did: two sides and a coffee stain. {page} would like to put it on the group's page. {modest} says it was written to you, not to the whole city.",
+        "v2": "\"I don't know who I should write to, so I'm writing to everybody.\" That's how the thank-you letter to {group} begins. {page} has already taken a photo of it. {modest} asks you to think it over before showing it to people who have nothing to do with it."
+      },
+      "choice": {
+        "publish": "On the page, without the writer's name",
+        "wall": "On the wall of the hub",
+        "keep": "It stays among you"
+      },
+      "outcome": {
+        "publish": {
+          "title": "No name",
+          "body": "{page} covers the signature and publishes it. There are many comments, nearly all of them kind. Among the others somebody asks how much it cost you, and that's enough for {modest} to say it was to be expected."
+        },
+        "wall": {
+          "title": "Next to the fire extinguisher",
+          "body": "You hang it next to the fire extinguisher, where the only free nail is. People read it while they wait for their coffee, and somebody takes it home to show it and then brings it back. {page} suggests a frame, at least."
+        },
+        "keep": {
+          "title": "In a plastic sleeve",
+          "body": "You read it aloud at the meeting, just once, and {modest} puts it in a plastic sleeve with the group's papers. {page} deletes the photo from the phone, or claims to."
+        }
+      }
+    },
+    "sl-the-photo": {
+      "title": "That photo",
+      "body": {
+        "v1": "People have talked about the help you gave, and what they've mostly seen is the photo, with the group's name right at the front. It doesn't sit well with {elder}. \"There was a time you just did these things.\" {young}, who has it as a phone background, answers that there was a time people only talked about you when somebody got charged.",
+        "v2": "{young} has the photo as a phone background. {elder} saw it, and said that charity with a photographer goes by another name. Neither of them raises their voice, and both have turned to look at you."
+      },
+      "choice": {
+        "elder": "{elder} is right",
+        "young": "The photo was useful",
+        "out": "Stay out of it"
+      },
+      "outcome": {
+        "elder": {
+          "title": "The background",
+          "body": "You say that people who get a hand haven't asked to pose. {elder} gives you a pat on the shoulder and leaves it there. {young} changes the phone background in front of you, taking plenty of time over it."
+        },
+        "youngOk": {
+          "title": "Who looks at it",
+          "body": "You say the photo was also seen by people who call you criminals, and for once they didn't know what to write. {elder} thinks about it. \"Next time at least take it after you've finished.\" {young} actually makes a note."
+        },
+        "youngBad": {
+          "title": "The right name",
+          "body": "The word \"publicity\" slips out, and {elder} was waiting for nothing else. \"There, you said it.\" {young} tries to help you and makes things worse. At the next meeting they're still talking about it."
+        },
+        "out": {
+          "title": "Other subjects",
+          "body": "You say the match is closer than the photo and change the subject. It works for ten minutes. Then they start again, in lower voices, on the other side of the room."
+        }
+      }
+    },
+    "sl-our-own": {
+      "title": "What about our own?",
+      "body": {
+        "v1": "\"For other people you got moving in three days.\" {blunt} has nothing against those who were helped. The point is the group's banned fans, who haven't heard from anybody in a good while. {proud}, on the board, answers that the two things have nothing to do with each other.",
+        "v2": "At the meeting {proud} has just finished describing how {group} helped people who needed it. {blunt} raises a hand: \"Nice. And our own banned fans, has anyone heard from them?\" Nobody has."
+      },
+      "choice": {
+        "push": "Ask for a collection for the banned fans",
+        "defend": "Helping outside is good for you too",
+        "list": "Ask who's been left behind, one by one"
+      },
+      "outcome": {
+        "pushOk": {
+          "title": "Item three",
+          "body": "You have an item added to the agenda and defend it all the way to the vote. It starts with a collection, and the group fund does its part. {proud} asks for it not to become a habit, {blunt} hopes that it does."
+        },
+        "pushBad": {
+          "title": "The balance",
+          "body": "They point out how much is left in the fund after the last gesture, and the proposal doesn't even reach a vote. {proud} says it can be looked at again. {blunt} thanks you, but is looking at the others."
+        },
+        "defend": {
+          "title": "Two different things",
+          "body": "You say the city sees you in another light now, and that sooner or later it will help the banned fans too. {proud} approves. {blunt} asks if you'll be going to explain that to them, door to door, and sits down."
+        },
+        "list": {
+          "title": "Name by name",
+          "body": "You spend the evening with {blunt} making a list: who has work, who has changed number, who doesn't answer. It's the first time anybody has put them all on one sheet. For now the sheet is the only thing you've done."
+        }
+      }
     }
   },
   "newGame": {
@@ -18235,6 +18595,7 @@
       "choreography": "Choreographies",
       "legalFund": "Paid into the legal fund",
       "banned": "For the banned members",
+      "solidarity": "Solidarity",
       "eventsIn": "Events and tasks, income",
       "eventsOut": "Events and tasks, expenses",
       "merger": "Groups that joined us",
@@ -18349,7 +18710,8 @@
       "truceKept": "Kept a truce to its last day",
       "truceBroken": "Broke a truce",
       "bannedHelped": "Did something for the banned members",
-      "bannedForgotten": "Banned members left alone"
+      "bannedForgotten": "Banned members left alone",
+      "solidarity": "Helped people outside the curva"
     },
     "clash": {
       "outnumbered": "you were at least twice as many. Anybody wins like that, and everybody knows.",
@@ -18357,6 +18719,25 @@
       "ambushUnderdog": "it was an ambush, but there were many more of them. Some people understand.",
       "fairFight": "similar numbers, face to face, and nobody ran.",
       "braveFight": "there were many more of them and you stayed. However it ended, people will tell it."
+    }
+  },
+  "solidarityUi": {
+    "title": "Solidarity",
+    "never": "Nothing to tell so far.",
+    "kind": {
+      "calamity": "A town hit by bad weather",
+      "family": "A family in trouble",
+      "hospital": "The hospital",
+      "neighbourhood": "The neighbourhood"
+    },
+    "means": {
+      "money": "With money",
+      "material": "With supplies",
+      "volunteers": "With volunteers"
+    },
+    "how": {
+      "quiet": "without any publicity",
+      "shown": "making sure it was seen"
     }
   },
   "membersUi": {
@@ -21808,6 +22189,28 @@
       "broken": {
         "title": "The truce between the {club} and {truceClub} curvas is off",
         "body": "The agreement was to last until {truceUntil, day}. It did not get there, and the air between the two fanbases is now worse than before."
+      }
+    },
+    "solidarity": {
+      "calamity": {
+        "title": "Help from the curva for a town in the province",
+        "body": "After the bad weather, a town in the province got a hand from {group} as well. Those who received it are grateful, and hope they will not be forgotten a month from now."
+      },
+      "family": {
+        "title": "Help without a name",
+        "body": "{group} gave a hand to a family of the city in a difficult moment. Nobody wanted to say the name of the family, not even those who helped."
+      },
+      "hospital": {
+        "title": "The curva and the hospital",
+        "body": "Help for a ward of the hospital has come from {group}. The management says thank you in two lines, the relatives of the patients in a few more."
+      },
+      "neighbourhood": {
+        "title": "The curva saw to it",
+        "body": "Something in the neighbourhood needed fixing, and {group} took care of it. The city council lets it be known that it was already planned."
+      },
+      "shown": {
+        "title": "The help and the photograph",
+        "body": "{group} gave a hand to people who needed it, and had their picture taken while doing it. The help arrived. In the photo, the name of the group is easy to read."
       }
     },
     "host-friends-feast": {
@@ -25701,7 +26104,8 @@
       "ties": "the twinnings",
       "allies": "help to friends",
       "movement": "the national campaign",
-      "banned": "help for the banned members"
+      "banned": "help for the banned members",
+      "solidarity": "solidarity"
     },
     "attribute": {
       "voice": "How far the voice carries. With Stamina it makes the volume of the curva, with Chant knowledge it decides how a chant comes out, with Leadership how good the chant leader is. It grows by standing with the group; past forty it may drop.",
@@ -25869,6 +26273,7 @@
         "meetingRoom": "Extra points of cohesion from a clubhouse big enough to meet in.",
         "honourTerm": "Points of cohesion the honour of the group adds or takes away.",
         "honourReasons": "The latest things people talk about, and how much they moved the honour of the group. In a month it does not move more than {honourMonth} points.",
+        "solidarity": "Once or twice a season somebody turns up who needs a hand. Image, honour, morale and the relation with the club gain from it, less and less when it is repeated. Done to be seen, it does not move honour. Saying no uses up the occasion too.",
         "projection": "What comes in and goes out every month with today's members and clubhouse. Away trips, choreographies and the unexpected are not in it.",
         "movements": "Everything that went through the cash, the unexpected included.",
         "line": "Which side the group is on and how much politics matters. Whoever leads decides it, once in a while. Those who do not recognise themselves in the new line lose morale and attachment to the group, and may leave.",
@@ -25907,6 +26312,8 @@
         "legal": "Lawyers, stops and fines of the members and costs after a search, when the legal fund is not enough.",
         "choreography": "The material of the choreographies. It is paid on the day of the match.",
         "legalFund": "Money moved from the group's cash to the legal fund.",
+        "banned": "Collections and visits for your own people with a DASPO.",
+        "solidarity": "What the group gave to people outside the curva who needed it.",
         "eventsIn": "Money that came from a choice in the Inbox or from a task.",
         "eventsOut": "Money spent on a choice in the Inbox or on a task.",
         "merger": "The cash of a group that joined yours.",

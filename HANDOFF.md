@@ -1106,8 +1106,8 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, `289aab4` |
 | 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), **non ancora provato** |
 | 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti (`0c2f700`), **non ancora provato** |
-| 3 | Diffidati | codice e testi fatti, **non ancora provato** |
-| 4 | Solidarietà | da iniziare |
+| 3 | Diffidati | codice e testi fatti (`7479313`), **non ancora provato** |
+| 4 | Solidarietà | codice e testi fatti, **non ancora provato** |
 | 5 | Affari in curva | da iniziare |
 | 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
 | 7 | Chiusura di M9c | da iniziare |
@@ -1123,6 +1123,8 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Campagna nazionale:** parte da settembre a marzo e finisce entro il 10 giugno. Anche il «no» del direttivo consuma la stagione. Costi: fino a 3 punti di tifo in casa, società -0,5 a settimana, stanchezza. Vinta: resta il 15% della misura vera (a metà: 50%), biglietti -25% (-10%), presenze +4% (+2%).
 - **Tregue:** a ogni incontro 10% che qualcuno la rompa, più un 15% una volta per tregua; nel 60% dei casi sono loro. Se la rompe uno dei nostri di testa sua, -5 di Onore invece di -10. Mantenuta fino in fondo: +3 a tutti e due.
 - **Diffidati:** aiutato = un gesto negli ultimi 60 giorni; dimenticato = niente da 90. Colletta 150 € per uno (riposo 90 giorni), visita 40 €, striscione e incarico gratis. L'aiuto dà al massimo +1 di Onore, sempre meno se si ripete; dimenticarli costa -3, al massimo ogni 180 giorni. Chi non decide può solo andare a trovarli a sue spese (20 €). I capi NPC fanno al massimo un gesto al mese, senza messaggi.
+- **Solidarietà:** una occasione a stagione, due nella metà dei casi, distanti almeno 60 giorni. Un aiuto pieno vale circa +3 di immagine, +2 di Onore, +1/1,5 con la società; il 40% in meno per ogni aiuto già dato nell'ultimo anno. Per farsi vedere: immagine ×1,4, niente Onore. `ld-ward` e `ld-park` ora danno anche Onore e società; il rifiuto consuma l'occasione.
+- **Lutto e tregua: non collegati.** In `st-mourning-meet` il testo dice «Nessuno promette niente»: aprire lì una tregua vera lo renderebbe falso. Per farlo serve una scelta nuova nella storia.
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.
@@ -1155,6 +1157,8 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 1. `sim/group/solidarity.ts` + `balance/solidarity.json`: una o due occasioni a stagione, `ld-ward` e `ld-park` comprese; soldi, materiale o volontari; resa decrescente.
 2. Effetti su immagine, Onore, società; per pubblicità immagine sì, Onore no. Con una tifoseria rivale può aprire una tregua.
 3. Si vede in Gruppo. 12 eventi.
+
+**Fatto**, solo `typecheck`, non ancora provato. Corretto anche `truces.ts` (chi è appena sotto la soglia di rivale riceve una risposta vera) e una voce di guida mancante del blocco 3. Test nuovo `solidarity`; in `leaderDecisions` l'elenco degli eventi solo del capo comprende i nuovi. **Manca:** vedere a schermo Gruppo ed Economia; quante occasioni escono davvero (blocco 6).
 
 ##### Blocco 5, affari: piano breve
 1. `sim/economy/dealings.ts` + `balance/dealings.json`: offerte crescenti (merce, biglietti, servizi, prestiti), entrate mensili limitate, dipendenza detta solo a parole.

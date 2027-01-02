@@ -17767,6 +17767,366 @@
           "body": "Dici che di una persona che non c'è si può dire qualsiasi cosa. {nervous} mette a verbale di averne parlato. La questione si chiude lì, e a casa di {out} continua a non andarci nessuno."
         }
       }
+    },
+    "sl-flood": {
+      "title": "Dopo la piena",
+      "body": {
+        "v1": "Il fiume è uscito di notte, in un paese della provincia. L'acqua se n'è andata, il fango no. {local} ha una zia lì, e ha già chiesto in prestito quattro pale. Vuole sapere se sono troppe.",
+        "v2": "«Mia zia ha il fango fino alle scale, e la scuola è chiusa.» {local} è appena {local_g, gender(m: tornato; f: tornata)} da un paese della provincia finito sott'acqua. Servono braccia, stivali, e soldi per noleggiare le pompe."
+      },
+      "choice": {
+        "pumps": "300 € per le pompe",
+        "shovels": "Un sabato con le pale",
+        "banner": "Ci andate con lo striscione e il fotografo",
+        "no": "Questa volta no"
+      },
+      "outcome": {
+        "pumps": {
+          "title": "Due pompe a noleggio",
+          "body": "Con 300 € si noleggiano due pompe per una settimana. Le porta {local}, che si ferma a farle partire e passa la notte a spostarle da una cantina all'altra. Al comune lasciano una ricevuta intestata al gruppo {group}."
+        },
+        "shovelsOk": {
+          "title": "Dalle sette alle quattro",
+          "body": "Partite in diciotto, con gli stivali di chi li aveva. Si scava dalle sette alle quattro, prima la scuola e poi le case in basso. La zia di {local} vi fa lavare le mani con l'acqua delle bottiglie, perché dal rubinetto viene ancora marrone."
+        },
+        "shovelsBack": {
+          "title": "La schiena",
+          "body": "Alle undici sollevi un secchio di fango nel modo sbagliato e il lavoro, per te, finisce lì. Gli altri vanno avanti fino a sera, e {local} ti riporta a casa {protagonist_g, gender(m: sdraiato; f: sdraiata)} sul sedile di dietro."
+        },
+        "banner": {
+          "title": "La foto sul ponte",
+          "body": "Lo striscione sta sul ponte tutta la mattina, e la foto gira parecchio. Di fango ne portate via anche voi, meno di altri. {local} nella foto non c'è, e quando gliela mandi non risponde."
+        },
+        "no": {
+          "title": "Quattro pale",
+          "body": "Dici che c'è già la protezione civile, e che rischiate di intralciare. Può essere vero. {local} parte lo stesso il sabato mattina, con quattro pale in prestito e due persone che del gruppo non sono."
+        }
+      }
+    },
+    "sl-rival-village": {
+      "title": "Il paese degli altri",
+      "body": {
+        "v1": "Una frana ha isolato un paese, e mancano coperte e gasolio per le stufe. Da lì, ogni domenica, parte un pullman per la curva {opponent, del}. {hardliner} ne parla in direttivo prima di te: «Ci penseranno i loro.»",
+        "v2": "«Se fosse toccato a noi, non si sarebbero mossi.» {hardliner} parla di un paese isolato da una frana, dove quasi tutti tifano {opponent}. Lassù servono coperte e gasolio. La strada di servizio la riaprono domani, e per i furgoni bisogna prenotarsi."
+      },
+      "choice": {
+        "truce": "Un furgone, e un messaggio alla loro curva",
+        "quiet": "Un furgone, senza dirlo a nessuno",
+        "signed": "Un furgone con il nome del gruppo sulle fiancate",
+        "no": "Ci penseranno i loro"
+      },
+      "outcome": {
+        "truce": {
+          "title": "Un numero scritto a matita",
+          "body": "Trovi il numero di uno dei loro, scritto a matita in una vecchia agenda. Dici che il furgone parte domani, e che si potrebbe stare tranquilli per un po'. Dall'altra parte c'è silenzio, poi: «Ne parlo con gli altri.» {hardliner} esce dalla stanza senza salutare."
+        },
+        "quiet": {
+          "title": "Scarico",
+          "body": "Il furgone sale di notte e torna vuoto all'alba. Alla consegna chiedono da parte di chi, e chi guida risponde «di amici». {hardliner} lo viene a sapere dalla cassa, dove 200 € non passano inosservati."
+        },
+        "signed": {
+          "title": "Le fiancate",
+          "body": "Il nome si legge da lontano, e qualcuno fotografa il furgone davanti al municipio. Le coperte vengono scaricate in fretta. Alla curva {opponent, del} la foto non è piaciuta, a {hardliner} sì."
+        },
+        "no": {
+          "title": "Una voce sola",
+          "body": "Dici che ognuno ha i suoi. In direttivo nessuno ribatte, e {hardliner} passa al punto dopo. La sera, al telegiornale, dicono che lassù la corrente è tornata in metà delle case."
+        }
+      }
+    },
+    "sl-rival-parcel": {
+      "title": "Un pacco con due timbri",
+      "body": {
+        "v1": "Nel pacco ci sono una sciarpa {opponent, del} e l'elenco del comune: coperte, taniche, firma per ricevuta. In fondo un'altra mano ha aggiunto a penna: «Le coperte sono servite. Il resto fra noi non cambia.» {hardliner} legge da sopra la tua spalla.",
+        "v2": "Il postino ti fa firmare per un pacco che viene dal paese della frana. Dentro c'è una sciarpa {opponent, del}, usata, e un biglietto di tre righe senza nome. Ringrazia per il furgone. {hardliner} chiede che cosa pensi di farne, della sciarpa."
+      },
+      "choice": {
+        "shelf": "La sciarpa resta in sede, dove si vede",
+        "answer": "Rispondi al biglietto",
+        "away": "Metti via tutto"
+      },
+      "outcome": {
+        "shelf": {
+          "title": "Terzo ripiano",
+          "body": "La appendi al terzo ripiano, lontano dalle vostre. Per qualche giorno chi entra si ferma a guardarla. Due chiedono di toglierla, uno la raddrizza. {hardliner} si siede dando le spalle a quel muro."
+        },
+        "answer": {
+          "title": "Quattro righe",
+          "body": "Scrivi quattro righe e ne cancelli una. Dici che siete contenti che la strada sia aperta, e che ci si vede alla partita. {hardliner} corregge la punteggiatura e non aggiunge altro."
+        },
+        "away": {
+          "title": "In fondo all'armadio",
+          "body": "La sciarpa finisce in fondo all'armadio, dentro il suo pacco. A chi chiede dici che era un ringraziamento e basta. {hardliner} è d'accordo. Il biglietto però te lo tieni nel portafoglio."
+        }
+      }
+    },
+    "sl-builder": {
+      "title": "Tre gradoni sotto",
+      "body": {
+        "v1": "Veniva in curva da sempre, tre gradoni sotto di voi, con il figlio sulle spalle. È morto in cantiere, un martedì mattina. {mate} conosce la moglie: non ha chiesto niente, e per il funerale mancano dei soldi.",
+        "v2": "«Il nome non te lo ricordi, la faccia sì.» {mate} parla di un muratore che in curva stava sempre allo stesso posto, ed è morto sul lavoro questa settimana. Restano la moglie e un bambino di sette anni, che alla partita veniva con lui."
+      },
+      "choice": {
+        "funeral": "200 € per il funerale",
+        "turns": "Turni per la spesa e per il bambino",
+        "words": "Le condoglianze del gruppo"
+      },
+      "outcome": {
+        "funeral": {
+          "title": "Una busta senza nome",
+          "body": "I 200 € li porti tu, in una busta senza nome sopra. La moglie la appoggia sul tavolo senza aprirla e vi chiede com'era, lui, allo stadio. {mate} racconta per venti minuti, e tu aggiungi quello che sai."
+        },
+        "turnsOk": {
+          "title": "Un foglio per un mese",
+          "body": "Il foglio dei turni regge per tutto il mese: la spesa il mercoledì, la scuola quando la madre ha il colloquio. {mate} copre due buchi. Il bambino impara i nomi di tutti e ne sbaglia uno apposta."
+        },
+        "turnsFade": {
+          "title": "Terza settimana",
+          "body": "La prima settimana siete fin troppi. Alla terza il foglio ha quattro caselle vuote, e in due si dividono tutto. {mate} non protesta in riunione, ma davanti agli altri legge i nomi che mancano."
+        },
+        "words": {
+          "title": "Un biglietto listato",
+          "body": "Mandi un biglietto firmato dal gruppo {group}, con parole giuste. {mate} lo consegna di persona e si ferma a montare una mensola che era rimasta per terra. Ti dice solo che il bambino ha chiesto se la prossima volta può venire lo stesso."
+        }
+      }
+    },
+    "sl-blood": {
+      "title": "Frigoriferi vuoti",
+      "body": {
+        "v1": "D'estate all'ospedale i donatori di sangue partono per il mare, e le operazioni vengono rinviate. {donor} dona da anni e ha ricevuto la telefonata: portasse qualcuno, chiunque. Ha pensato a voi prima che ai colleghi.",
+        "v2": "«Ci vuole un quarto d'ora, e poi ti danno la colazione.» {donor} torna dal centro trasfusionale dell'ospedale con un cerotto sul braccio. Ha visto il calendario delle donazioni: questo mese è quasi bianco."
+      },
+      "choice": {
+        "morning": "Chi può viene con te, una mattina",
+        "minibus": "Un pulmino per chi è lontano: 120 €",
+        "scarves": "Tutti con la sciarpa, e un comunicato",
+        "no": "Ognuno si regoli da sé"
+      },
+      "outcome": {
+        "morning": {
+          "title": "A digiuno",
+          "body": "Alle sette e mezza siete in quattordici, a digiuno e di poche parole. Tre vengono rimandati a casa: un antibiotico, un tatuaggio fresco, la pressione. Agli altri {donor} tiene il posto in fila. Tu passi il pomeriggio con la testa leggera."
+        },
+        "minibus": {
+          "title": "Andata e ritorno",
+          "body": "Il pulmino fa due giri e carica anche gente che in curva non è mai venuta. {donor} sta alla porta con l'elenco. Il centro trasfusionale chiede se si può rifare a settembre, e la risposta dipende dalla cassa."
+        },
+        "scarves": {
+          "title": "Ventidue sciarpe d'estate",
+          "body": "Le sciarpe d'estate pesano, ma nella foto si vedono bene. Il comunicato esce a mezzogiorno. {donor} non ha niente contro la foto: dice solo che la fila si è fermata venti minuti per farla."
+        },
+        "no": {
+          "title": "Un cartello",
+          "body": "Lo dici in riunione, in fretta, fra altre due cose. Vanno in due. {donor} appende un cartello con gli orari e lo lascia lì fino alla fine dell'estate."
+        }
+      }
+    },
+    "sl-canteen": {
+      "title": "La cella frigorifera",
+      "body": {
+        "v1": "La mensa del quartiere prepara novanta pasti a sera, e la cella frigorifera si è fermata. {cook}, che il giovedì va a dare una mano, ti porta il preventivo: 180 € per un motore usato. {leader} dice che puoi decidere tu.",
+        "v2": "«Hanno la carne sul balcone, perché fuori fa più freddo che dentro.» {cook} dà una mano alla mensa del quartiere, dove la cella frigorifera non va più. Un motore usato costa 180 €. {leader} ha lasciato a te la scelta, e anche le spiegazioni da dare in direttivo."
+      },
+      "choice": {
+        "motor": "180 € per il motore",
+        "hands": "Niente soldi: due persone ogni sera per un mese",
+        "no": "Non tocca al gruppo"
+      },
+      "outcome": {
+        "motor": {
+          "title": "Un rumore normale",
+          "body": "Il tecnico monta il motore in un pomeriggio, e {cook} resta ad ascoltarlo finché non si stacca e riparte. La responsabile della mensa vuole scrivere il nome del gruppo {group} su un foglietto, accanto a quello del macellaio."
+        },
+        "handsOk": {
+          "title": "Grembiuli",
+          "body": "Due persone ogni sera, per un mese, sbucciano patate e lavano teglie. C'è chi scopre di saperlo fare. La cella la ripara poi il comune, e alla fine {cook} ti consegna un elenco con una firma per ogni turno."
+        },
+        "handsFew": {
+          "title": "Le sere di pioggia",
+          "body": "Le prime sere va bene. Poi piove, qualcuno ha da fare, e {cook} si ritrova in cucina con i volontari di sempre. Alla riunione i turni saltati li legge {leader}, e guarda te."
+        },
+        "no": {
+          "title": "Novanta pasti",
+          "body": "Dici che la mensa ha il comune alle spalle e che il gruppo ha altre spese. {cook} annuisce e rimette il preventivo in tasca. Il motore lo pagano in tre, e uno dei tre viene in curva con voi."
+        }
+      }
+    },
+    "sl-kids-shirts": {
+      "title": "Numeri di nastro adesivo",
+      "body": {
+        "v1": "{trainer} allena i ragazzini del campo dietro la ferrovia. Hanno i numeri di nastro adesivo sulle maglie, e per iscriverli al torneo mancano 150 €. «Io a {leader} non so come dirlo. Tu sì.»",
+        "v2": "«Undici in campo, due in panchina, e un pallone solo.» I ragazzini che {trainer} allena nel quartiere hanno i numeri di nastro adesivo, e per il torneo mancano 150 €. I soldi dovrebbe metterli il gruppo {group}, e a chiederli a {leader} dovresti essere tu."
+      },
+      "choice": {
+        "ask": "Porti la richiesta a {leader}",
+        "name": "La porti, ma con il nome del gruppo sulle maglie",
+        "own": "50 € tuoi, e la cosa finisce lì",
+        "no": "Non è il momento di chiedere"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Iscrizione pagata",
+          "body": "{leader} fa una sola domanda, quanti anni hanno, e firma. La settimana dopo {trainer} ti manda la foto dei numeri nuovi, cuciti da una nonna. Il sette è un po' storto."
+        },
+        "askBad": {
+          "title": "Un'altra lista",
+          "body": "«Ne arrivano tre al mese, di richieste così.» {leader} ti fa vedere la pila, e la tua va sotto. {trainer} ti ringrazia per averci provato, e va a chiedere a un gommista."
+        },
+        "nameOk": {
+          "title": "Tredici maglie",
+          "body": "{leader} dice di sì prima che tu abbia finito. Le maglie arrivano con il nome del gruppo sul petto, più grande dei numeri. Un paio di genitori storcono il naso, e con loro ci parla {trainer}."
+        },
+        "nameBad": {
+          "title": "Sulle maglie dei bambini",
+          "body": "{leader} non vuole il nome del gruppo addosso a dei bambini, e te lo dice davanti a tutti. {trainer} viene a sapere che cosa avevi proposto e non la prende bene."
+        },
+        "own": {
+          "title": "Un terzo",
+          "body": "Con i tuoi 50 € manca ancora il resto. {trainer} gira per i negozi, e al torneo arrivano iscritti con due giorni di ritardo. Il gruppo di questa storia non sa niente."
+        },
+        "no": {
+          "title": "A bordo campo",
+          "body": "Dici che la cassa ha altre priorità e che chiedere adesso sarebbe peggio. {trainer} si stringe nelle spalle. Il torneo comincia senza di loro, e loro si allenano lo stesso, due sere a settimana."
+        }
+      }
+    },
+    "sl-van-camera": {
+      "title": "Il furgone e la telecamera",
+      "body": {
+        "v1": "La neve ha sfondato il tetto di una palestra e di due stalle, in un paese della provincia. Il materiale è già nel carrello del magazzino edile, 250 € fra teli e coperte. Adesso chiama Tele Provincia: vorrebbero riprendervi mentre caricate. {porter} posa lo scatolone che aveva in mano.",
+        "v2": "«Io carico, ma in televisione non ci vado.» {porter} ha saputo che Tele Provincia vuole filmare il vostro furgone per il paese rimasto sotto la neve. Teli, coperte, due stufe: 250 €, da pagare oggi. La troupe può essere lì alle tre."
+      },
+      "choice": {
+        "camera": "Aspettate la troupe (250 €)",
+        "early": "Partite prima delle tre (250 €)",
+        "stop": "Rimettete giù tutto"
+      },
+      "outcome": {
+        "camera": {
+          "title": "Ripresa numero due",
+          "body": "Vi fanno caricare lo stesso scatolone due volte, perché la prima era in controluce. Il servizio dura un minuto e dieci, e il nome del gruppo si sente bene. {porter} quel giorno guida e basta, e non scende dal furgone."
+        },
+        "early": {
+          "title": "Alle due e mezza",
+          "body": "Alle due e mezza il furgone è già sulla statale, con {porter} che tiene fermi i teli. La giornalista trova il piazzale vuoto e chiama, un po' seccata. Le dai il numero del sindaco, che di cose da dire ne ha."
+        },
+        "stop": {
+          "title": "Tutto indietro",
+          "body": "Fai riportare tutto al magazzino edile: 250 € adesso non ci stanno. Alla televisione dite che c'è stato un malinteso. {porter} paga di tasca sua un telo e due coperte, e chiede in prestito una macchina."
+        }
+      }
+    },
+    "sl-still-mud": {
+      "title": "Quando se ne vanno tutti",
+      "body": {
+        "v1": "Il paese a cui il gruppo ha dato una mano è uscito dai giornali, e i lavori sono a metà. {mate} ci torna sabato in macchina, e ha tre posti. «Adesso non ci va più nessuno. È adesso che serve.»",
+        "v2": "«Hanno finito i volontari prima dei lavori.» {mate} è in contatto con una famiglia del paese che il gruppo ha aiutato dopo il disastro. Cerca qualcuno per sabato, partenza alle sei, e pranzo al sacco."
+      },
+      "choice": {
+        "go": "Vai anche tu (15 € di benzina)",
+        "gloves": "Guanti e attrezzi: 25 € di tasca tua",
+        "no": "Sabato non puoi"
+      },
+      "outcome": {
+        "go": {
+          "title": "Sabato, le sei",
+          "body": "Parlate poco all'andata e niente al ritorno. In mezzo ci sono otto ore a svuotare un magazzino, con un signore che di ogni oggetto vuole decidere se si butta. {mate} guida tenendo il volante con due dita, per le vesciche."
+        },
+        "gloves": {
+          "title": "Nel bagagliaio",
+          "body": "Porti un sacco con sei paia di guanti, due badili e un piede di porco. {mate} controlla le misure e carica tutto. La domenica ti riporta i badili puliti, e del piede di porco dice che è rimasto lì, in buone mani."
+        },
+        "no": {
+          "title": "Tre posti",
+          "body": "Hai un impegno, e lo dici subito. {mate} prova con altri due e parte con un posto vuoto. La domenica in chat c'è una foto del magazzino mezzo vuoto."
+        }
+      }
+    },
+    "sl-thank-letter": {
+      "title": "Una lettera a righe",
+      "body": {
+        "v1": "È arrivata una lettera su un foglio a righe, per quello che avete fatto: due facciate e una macchia di caffè. {page} vorrebbe metterla sulla pagina del gruppo. {modest} dice che l'hanno scritta a voi, non a tutta la città.",
+        "v2": "«Non so a chi devo scrivere, quindi scrivo a tutti.» Comincia così la lettera di ringraziamento arrivata al gruppo {group}. {page} l'ha già fotografata. {modest} chiede di pensarci bene, prima di farla leggere a chi non c'entra."
+      },
+      "choice": {
+        "publish": "Sulla pagina, senza il nome di chi scrive",
+        "wall": "Appesa in sede",
+        "keep": "Resta fra voi"
+      },
+      "outcome": {
+        "publish": {
+          "title": "Senza nome",
+          "body": "{page} copre la firma e pubblica. I commenti sono tanti e quasi tutti buoni. Fra gli altri c'è chi domanda quanto vi è costata, e a {modest} basta quello per dire che l'aveva previsto."
+        },
+        "wall": {
+          "title": "Accanto all'estintore",
+          "body": "La appendete accanto all'estintore, che è l'unico chiodo libero. La leggono quelli che aspettano il caffè, e qualcuno la porta a casa per farla vedere e poi la riporta. {page} propone almeno una cornice."
+        },
+        "keep": {
+          "title": "In una busta di plastica",
+          "body": "La leggi ad alta voce in riunione, una volta sola, e {modest} la mette in una busta di plastica con le carte del gruppo. {page} cancella la foto dal telefono, o almeno così dice."
+        }
+      }
+    },
+    "sl-the-photo": {
+      "title": "Quella foto",
+      "body": {
+        "v1": "Dell'aiuto che avete dato si è parlato, e si è vista soprattutto la foto, con il nome del gruppo in primo piano. A {elder} non va giù. «Una volta certe cose si facevano e basta.» {young}, che la tiene come sfondo del telefono, risponde che una volta di voi si parlava solo per le denunce.",
+        "v2": "{young} ha la foto come sfondo del telefono. {elder} l'ha vista e ha detto che la beneficenza con il fotografo ha un altro nome. Nessuno dei due alza la voce, e tutti e due si sono girati verso di te."
+      },
+      "choice": {
+        "elder": "{elder} ha ragione",
+        "young": "La foto serviva",
+        "out": "Ne stai fuori"
+      },
+      "outcome": {
+        "elder": {
+          "title": "Lo sfondo",
+          "body": "Dici che chi riceve una mano non ha chiesto di stare in posa. {elder} ti dà una pacca sulla spalla e non insiste. {young} cambia lo sfondo del telefono davanti a voi, con molta calma."
+        },
+        "youngOk": {
+          "title": "Chi la guarda",
+          "body": "Dici che quella foto l'ha vista anche chi vi chiama delinquenti, e per una volta non ha saputo che cosa scrivere. {elder} ci pensa. «Allora la prossima volta almeno fatela dopo aver finito.» {young} prende nota sul serio."
+        },
+        "youngBad": {
+          "title": "Il nome giusto",
+          "body": "Ti scappa la parola «pubblicità», e {elder} non aspettava altro. «Ecco, l'hai detto tu.» {young} prova a darti una mano e peggiora le cose. Alla riunione dopo se ne parla ancora."
+        },
+        "out": {
+          "title": "Altri discorsi",
+          "body": "Dici che la partita è più vicina della foto e cambi discorso. Funziona per dieci minuti. Poi ricominciano, a voce più bassa, dall'altra parte della stanza."
+        }
+      }
+    },
+    "sl-our-own": {
+      "title": "E i nostri?",
+      "body": {
+        "v1": "«Per gli altri vi siete mossi in tre giorni.» {blunt} non ce l'ha con chi è stato aiutato. Parla dei diffidati del gruppo, che da un pezzo non sente nessuno. {proud}, in direttivo, risponde che le due cose non c'entrano.",
+        "v2": "Alla riunione {proud} ha appena finito di raccontare com'è andato l'aiuto del gruppo {group} a chi ne aveva bisogno. {blunt} alza la mano: «Bello. E dei nostri diffidati, qualcuno ha notizie?» Nessuno ne ha."
+      },
+      "choice": {
+        "push": "Chiedi una colletta per i diffidati",
+        "defend": "Aiutare fuori serve anche a voi",
+        "list": "Chiedi chi è rimasto indietro, uno per uno"
+      },
+      "outcome": {
+        "pushOk": {
+          "title": "Punto tre",
+          "body": "Fai aggiungere un punto all'ordine del giorno e lo difendi fino al voto. Si parte da una colletta, con la cassa che fa la sua parte. {proud} chiede che non diventi un'abitudine, {blunt} risponde che ci spera."
+        },
+        "pushBad": {
+          "title": "Il conto",
+          "body": "Ti fanno notare quanto è rimasto in cassa dopo l'ultimo gesto, e la proposta non arriva nemmeno al voto. {proud} dice che se ne riparlerà. {blunt} ti ringrazia, ma guarda gli altri."
+        },
+        "defend": {
+          "title": "Due cose diverse",
+          "body": "Dici che la città vi guarda con altri occhi, e che prima o poi servirà anche ai diffidati. {proud} approva. {blunt} chiede se glielo vai a spiegare tu, casa per casa, e si siede."
+        },
+        "list": {
+          "title": "Nome per nome",
+          "body": "Passi la serata con {blunt} a fare un elenco: chi lavora, chi ha cambiato numero, chi non risponde. È la prima volta che qualcuno li mette tutti su un foglio. Per adesso il foglio è l'unica cosa che avete fatto."
+        }
+      }
     }
   },
   "newGame": {
@@ -18235,6 +18595,7 @@
       "choreography": "Coreografie",
       "legalFund": "Versati in cassa legale",
       "banned": "Per i diffidati",
+      "solidarity": "Solidarietà",
       "eventsIn": "Eventi e compiti, entrate",
       "eventsOut": "Eventi e compiti, uscite",
       "merger": "Gruppi uniti a noi",
@@ -18349,7 +18710,8 @@
       "truceKept": "Tregua rispettata fino in fondo",
       "truceBroken": "Tregua rotta",
       "bannedHelped": "Fatto qualcosa per i diffidati",
-      "bannedForgotten": "Diffidati lasciati soli"
+      "bannedForgotten": "Diffidati lasciati soli",
+      "solidarity": "Aiutato chi non è della curva"
     },
     "clash": {
       "outnumbered": "eravate almeno il doppio. Così vince chiunque, e lo sanno tutti.",
@@ -18357,6 +18719,25 @@
       "ambushUnderdog": "è stato un agguato, ma loro erano molti di più. C'è chi lo capisce.",
       "fairFight": "numeri simili, a viso aperto, e nessuno è scappato.",
       "braveFight": "erano molti più di voi e siete rimasti lì. Comunque sia finita, si racconta."
+    }
+  },
+  "solidarityUi": {
+    "title": "Solidarietà",
+    "never": "Finora niente da raccontare.",
+    "kind": {
+      "calamity": "Un paese colpito dal maltempo",
+      "family": "Una famiglia in difficoltà",
+      "hospital": "L'ospedale",
+      "neighbourhood": "Il quartiere"
+    },
+    "means": {
+      "money": "Con dei soldi",
+      "material": "Con del materiale",
+      "volunteers": "Con i volontari"
+    },
+    "how": {
+      "quiet": "senza farsi pubblicità",
+      "shown": "facendosi vedere"
     }
   },
   "membersUi": {
@@ -21808,6 +22189,28 @@
       "broken": {
         "title": "Salta la tregua fra le curve {club, del} e {truceClub, del}",
         "body": "L'accordo doveva durare fino {truceUntil, al_day}. Non ci è arrivato, e fra le due tifoserie adesso l'aria è peggiore di prima."
+      }
+    },
+    "solidarity": {
+      "calamity": {
+        "title": "Dalla curva un aiuto a un paese della provincia",
+        "body": "Dopo il maltempo, in un paese della provincia è arrivata anche una mano dal gruppo {group}. Chi l'ha ricevuta ringrazia, e spera che non ci si dimentichi di loro fra un mese."
+      },
+      "family": {
+        "title": "Un aiuto senza nome",
+        "body": "Il gruppo {group} ha dato una mano a una famiglia della città in un momento difficile. Il nome della famiglia non l'ha voluto dire nessuno, nemmeno chi ha aiutato."
+      },
+      "hospital": {
+        "title": "La curva e l'ospedale",
+        "body": "Dal gruppo {group} è arrivato un aiuto per un reparto dell'ospedale. La direzione ringrazia in due righe, i parenti dei ricoverati in qualcuna di più."
+      },
+      "neighbourhood": {
+        "title": "Ci ha pensato la curva",
+        "body": "Nel quartiere c'era una cosa da sistemare, e se n'è occupato il gruppo {group}. Il comune fa sapere che era già in programma."
+      },
+      "shown": {
+        "title": "L'aiuto e la fotografia",
+        "body": "Il gruppo {group} ha dato una mano a chi ne aveva bisogno, e si è fatto fotografare mentre lo faceva. L'aiuto è arrivato. Nella foto, il nome del gruppo si legge bene."
       }
     },
     "host-friends-feast": {
@@ -25701,7 +26104,8 @@
       "ties": "i gemellaggi",
       "allies": "l'aiuto agli amici",
       "movement": "la campagna nazionale",
-      "banned": "l'aiuto ai diffidati"
+      "banned": "l'aiuto ai diffidati",
+      "solidarity": "la solidarietà"
     },
     "attribute": {
       "voice": "Quanto arriva lontano la voce. Con la Resistenza fa il volume della curva, con la Conoscenza cori decide come esce un coro, con la Leadership quanto vale il lanciacori. Cresce stando in curva; passati i quarant'anni può calare.",
@@ -25869,6 +26273,7 @@
         "meetingRoom": "Punti di coesione in più che dà una sede abbastanza grande da riunirsi.",
         "honourTerm": "Punti di coesione che l'onore del gruppo aggiunge o toglie.",
         "honourReasons": "Le ultime cose per cui si parla del gruppo, e quanto hanno spostato l'onore. In un mese non si muove più di {honourMonth} punti.",
+        "solidarity": "Una o due volte a stagione capita qualcuno a cui dare una mano. Ne guadagnano l'immagine, l'onore, il morale e il rapporto con la società, sempre meno se si ripete. Se è fatto per farsi vedere, l'onore non si muove. Anche dire di no consuma l'occasione.",
         "projection": "Quello che entra ed esce ogni mese con i membri e la sede di oggi. Trasferte, coreografie e imprevisti non ci sono.",
         "movements": "Tutto quello che è passato dalla cassa, imprevisti compresi.",
         "line": "Da che parte sta il gruppo e quanto la politica conta. La decide chi guida, una volta ogni tanto. Chi non si riconosce nella nuova linea perde morale e legame col gruppo, e può andarsene.",
@@ -25907,6 +26312,8 @@
         "legal": "Avvocati, fermi e multe dei membri e spese dopo una perquisizione, quando la cassa legale non basta.",
         "choreography": "Il materiale delle coreografie. Si paga il giorno della partita.",
         "legalFund": "Soldi passati dalla cassa del gruppo a quella legale.",
+        "banned": "Collette e visite per chi dei vostri ha un DASPO.",
+        "solidarity": "Quello che il gruppo ha dato a chi, fuori dalla curva, ne aveva bisogno.",
         "eventsIn": "Soldi arrivati con una scelta nell'Inbox o con un compito.",
         "eventsOut": "Soldi spesi per una scelta nell'Inbox o per un compito.",
         "merger": "La cassa di un gruppo che si è unito al vostro.",

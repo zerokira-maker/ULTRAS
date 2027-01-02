@@ -39,6 +39,7 @@ import { EQUIPMENT_ERRORS, unitsOf } from '@/sim/group/equipment';
 import { EQUIPMENT_MESSAGES, equipmentNamesKey } from '@/sim/group/equipmentMessages';
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
 import { BANNED_GESTURES, BANNED_TREATMENTS } from '@/data/schemas/bannedBalance';
+import { SOLIDARITY_KINDS, SOLIDARITY_MEANS } from '@/data/schemas/solidarityBalance';
 import { BANNED_ERRORS, bannedErrorKey } from '@/sim/law/banned';
 import { BANNED_MESSAGES } from '@/sim/law/bannedMoves';
 import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES } from '@/data/schemas/movementBalance';
@@ -117,6 +118,11 @@ function m5Keys(): string[] {
   for (const k of BANNED_GESTURES) keys.push(`bannedUi.gesture.${k}`, `bannedUi.do.${k}`, `bannedUi.propose.${k}`);
   for (const k of ['banner', 'collection']) keys.push(`bannedUi.all.${k}.name`, `bannedUi.all.${k}.hint`);
   for (const k of ['direct', 'ask', 'own']) keys.push(`bannedUi.about.${k}`);
+  // People outside the curva the group has helped (sim/group/solidarity.ts).
+  for (const k of SOLIDARITY_KINDS) keys.push(`solidarityUi.kind.${k}`);
+  for (const k of SOLIDARITY_MEANS) keys.push(`solidarityUi.means.${k}`);
+  for (const k of ['quiet', 'shown']) keys.push(`solidarityUi.how.${k}`);
+  for (const k of [...SOLIDARITY_KINDS, 'shown']) titleBody(`news.solidarity.${k}`);
   // Cash movements of the group (GroupScreen).
   for (const k of CASH_KINDS) keys.push(`groupUi.finance.${k}`);
   // Life of the curva and its common decisions (sim/curva).
