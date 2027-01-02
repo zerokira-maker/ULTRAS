@@ -111,8 +111,11 @@ describe('decisions set at the stadium', () => {
 
   it.each(morning.map((e) => [e.id, e] as const))('%s (morning): only if he goes', (_, def) => {
     const ctx = matchMorning(!isAway(def));
-    // The names its texts need are there, whatever the state of the curva.
-    const scope = prepareEvent(ctx, bare(def), { actors: {}, params: { otherGroup: 'X', otherLeader: 'Y', otherLeader_g: 'm' }, groups: { other: 'x' } } as never);
+    // Who is asked for with a DASPO: somebody has one.
+    if (Object.values(def.actors).some((a) => a.banned)) for (const m of Object.values(ctx.world.members)) if (m.id !== ctx.world.protagonistId) m.status.daspo = { from: '2026-10-01', until: '2027-06-30', reporting: false };
+    // The names its texts need are there, whatever the state of the curva, of the campaign and of the truces.
+    const params = { otherGroup: 'X', otherLeader: 'Y', otherLeader_g: 'm', cause: 'Z', truceClub: 'W', truceUntil: '2026-12-31' };
+    const scope = prepareEvent(ctx, bare(def), { actors: {}, params, groups: { other: 'x' } } as never);
     expect(scope).not.toBeNull();
     for (const reason of NOT_THERE) {
       if (reason === 'banned' && !isAway(def)) continue;

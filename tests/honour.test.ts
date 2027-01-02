@@ -15,6 +15,7 @@ import enJson from '@/i18n/en.json';
 import itJson from '@/i18n/it.json';
 import { exportSaveFile, importSaveFile } from '@/save/exportImport';
 import { createSaveFile } from '@/save/saveFile';
+import { removeRole } from '@/sim/career/roles';
 import { applyClash } from '@/sim/clashes/consequences';
 import { buildClashContext, leaderChoice } from '@/sim/clashes/open';
 import { sidePowers } from '@/sim/clashes/power';
@@ -37,7 +38,7 @@ import { rivalsSystem } from '@/sim/rivals/system';
 import { answerTerms } from '@/sim/rivals/ties';
 import { getFanbases } from '@/sim/rivals/views';
 import { as, US } from './clubHelpers';
-import { dataWith, realData, testContext, type TestContext } from './helpers';
+import { castOf, dataWith, realData, testContext, type TestContext } from './helpers';
 import { buildGroup } from './m3helpers';
 
 const real = realData();
@@ -349,6 +350,7 @@ describe('events', () => {
 const ask = (id: string, answers: string[]): EventDef =>
   eventDefSchema.parse({
     id,
+    ...castOf(id),
     phase: 'chain',
     repeatable: true,
     cooldownDays: 0,
@@ -534,6 +536,26 @@ describe('a friend calls for help', () => {
     }
   });
 
+  it('a vice leader who loses the role is not asked any more: the leader decides, and the word is kept', () => {
+    const { ctx, group } = friends(callData('yes'), ROLE.viceLeader);
+    opened(ctx);
+    removeRole(ctx.world, real, ctx.world.protagonistId, ROLE.viceLeader);
+    day(ctx);
+    expect(pendingOf(ctx, 'hn-call-leader')).toBeUndefined();
+    expect(call(ctx)!.stage).toBe('promised');
+    until(ctx, () => call(ctx)?.stage !== 'promised', 20);
+    expect(pendingOf(ctx, 'hn-call-day')).toBeUndefined();
+    expect(kinds(group)).not.toContain('allyBetrayed');
+  });
+
+  it('nobody calls against a fanbase we are asking for a truce', () => {
+    const { ctx, group } = friends(callData(), ROLE.groupLeader);
+    ctx.world.truces = { active: null, ask: { by: 'us', clubId: FOE, groupId: group.id, askedOn: ctx.world.date, dueOn: '2099-01-01', until: '2099-02-01' }, last: null, askedIn: null };
+    for (let i = 0; i < 330; i++) day(ctx);
+    expect(call(ctx)).toBeNull();
+    expect(kinds(group)).toEqual([]);
+  });
+
   it('below the board he goes only if he says so, and the others go anyway', () => {
     for (const joins of [true, false]) {
       const { ctx, group } = friends(callData('yes'), 'active-member');
@@ -543,7 +565,8 @@ describe('a friend calls for help', () => {
       expect(told(ctx)).toEqual([]);
       answer(ctx, 'hn-call-member', joins ? 'join' : 'skip');
       until(ctx, () => call(ctx)?.stage !== 'promised', 9);
-      expect(group.treasury).toBe(5000 - cost);
+      // The trip alone: a fight fought without him is already over, and may have cost lawyers too.
+      expect(group.ledger.reduce((sum, m) => sum + (m.lines.trips ?? 0), 0)).toBe(-cost);
       if (joins) {
         const { stage, context, messageId } = ctx.world.clashes.pending[0]!;
         expect([stage, context.protagonistPresent]).toEqual(['stance', true]);

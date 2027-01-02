@@ -1038,7 +1038,8 @@
           "type": "honourReason",
           "kinds": [
             "wordBroken",
-            "allyBetrayed"
+            "allyBetrayed",
+            "truceBroken"
           ],
           "withinDays": 60
         },

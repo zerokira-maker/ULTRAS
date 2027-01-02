@@ -210,7 +210,7 @@ describe('tables', () => {
     const p = world.members[world.protagonistId] as unknown as { groupId: null; career: { affiliatedGroupId: null } };
     p.groupId = null;
     p.career.affiliatedGroupId = null;
-    expect(getEconomy(world, data)).toEqual({ books: null, merch: null, accounts: null });
+    expect(getEconomy(world, data)).toEqual({ books: null, merch: null, accounts: null, dealings: null });
   });
 });
 

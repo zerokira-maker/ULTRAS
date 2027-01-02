@@ -81,7 +81,8 @@ export function getMovement(world: World, data: GameData): MovementView {
         : null,
     starts: denied || (m && m.stage !== 'idea') ? [] : causesNow(world, data).map(({ cause }) => ({ cause, board })),
     alone: !denied && protagonistLeads(world, data, who.id),
-    startBlockedKey: block && movementErrorKey(block),
+    // Whoever has no say, in a group or not, reads who has it.
+    startBlockedKey: block && movementErrorKey(denied ? 'role' : block),
     last: world.movement?.last ? { ...world.movement.last } : null,
   };
 }

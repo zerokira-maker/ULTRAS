@@ -17,7 +17,7 @@ import { activeGroup, activeGroups, groupLeaderId, protagonistGroupId, protagoni
 import type { Group } from '@/sim/group/types';
 import { severityFactor } from '@/sim/law/heat';
 import type { Member } from '@/sim/members/types';
-import { dealsOn, doorReady, exitCost, favourReady, inquiryReady, knowsOfDeals, monthlyIncome, nextOffer } from './dealings';
+import { brokerOf, dealsOn, doorReady, exitCost, favourReady, inquiryReady, knowsOfDeals, monthlyIncome, nextOffer } from './dealings';
 import { acceptDeal, askFavour, DOOR_EVENT, doFavour, favourEvent, inquiry, leaveDeals, nextFavour, offerEvent, payDeals, refuseDeal, refuseFavour, sayDeals, trouble, wearDeals } from './dealingsMoves';
 import { cashOverRent } from './spending';
 
@@ -57,8 +57,10 @@ function npcMonth(ctx: SimContext, group: Group, leader: Member): void {
     const leaves = draw(ctx, 'npcOut', group) < npcOutChance(ctx, group, leader);
     s.doubts = doubts / 2 < 0.2 ? 0 : doubts / 2;
     if (leaves) {
+      // Once out, the next one to come would be somebody else.
+      const broker = brokerOf(world, data, group);
       leaveDeals(ctx, group);
-      if (knows || doubts > 0) sayDeals(ctx, group, 'over');
+      if (knows || doubts > 0) sayDeals(ctx, group, 'over', { broker });
       return;
     }
   }
@@ -113,6 +115,8 @@ function monthOf(ctx: SimContext, group: Group): void {
     if (inquiryReady(world, data, group) && draw(ctx, 'inquiry', group) < chance) inquiry(ctx, group);
   }
   if (protagonistLeads(world, data, group.id)) return askLeader(ctx, group);
+  // Asked to the protagonist, who does not lead it any more: nobody will answer that.
+  if (group.dealings?.asked) refuseFavour(ctx, group);
   const leader = world.members[groupLeaderId(group) ?? ''];
   if (leader) npcMonth(ctx, group, leader);
 }

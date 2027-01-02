@@ -145,8 +145,8 @@ describe('texts and weather agree', () => {
   it('no other event or task speaks of the weather without asking for it', () => {
     const SPEAKS = /(?<!\p{L})(piogg\p{L}*|piov\p{L}*|temporal[ei]|maltempo|nevic\p{L}*|neve|infreddolit\p{L}|sole|afa|ombrell\p{L}*|fa (molto )?(freddo|caldo)|raffic\p{L}*|vento)(?!\p{L})/iu;
     const strings = (x: unknown): string[] => (typeof x === 'string' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(strings) : []);
-    // Figures of speech, or places indoors.
-    const FINE = new Set(['en-away-sector-tension', 'loose-talk', 'unofficial-scarves', 'sunday-fan-rumour', 'pa-lawyer', 'bg-microphone']);
+    // Figures of speech, places indoors, or snow in another town (sl-van-camera, only in winter).
+    const FINE = new Set(['en-away-sector-tension', 'loose-talk', 'unofficial-scarves', 'sunday-fan-rumour', 'pa-lawyer', 'bg-microphone', 'sl-van-camera']);
     const texts = itTexts as unknown as { event: Record<string, unknown>; task: Record<string, unknown> };
     const conds = (id: string): Condition[] =>
       (data.events.find((e: EventDef) => e.id === id) ?? data.tasks.find((t) => t.id === id))?.conditions ?? [];

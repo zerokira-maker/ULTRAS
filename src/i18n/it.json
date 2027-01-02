@@ -852,7 +852,7 @@
       "resting": "È stato fatto da poco.",
       "noMoney": "In cassa non ci sono abbastanza soldi.",
       "refused": "Ti hanno detto di no da poco: aspetta prima di riparlarne.",
-      "ownResting": "Sei già andato a trovare uno di loro in questi giorni.",
+      "ownResting": "Hai già fatto visita a uno di loro in questi giorni.",
       "noOwnMoney": "Non hai abbastanza soldi tuoi."
     },
     "hq": {
@@ -1318,7 +1318,7 @@
       "ask": "Puoi proporre che cosa fare per loro. Per andare a trovarne uno non serve il permesso di nessuno: paghi tu.",
       "own": "Che cosa fa il gruppo per loro lo decidono altri. Tu puoi andare a trovarne uno, di tasca tua."
     },
-    "limits": "Aiutato: qualcosa per lui negli ultimi {supported} giorni. Dimenticato: niente da almeno {forgotten} giorni.",
+    "limits": "Con aiuto: un gesto negli ultimi {supported} giorni. Senza aiuto: niente da almeno {forgotten} giorni.",
     "bannerWaiting": "Coro e striscione sono decisi: si aspetta la prossima partita in casa.",
     "you": "Il gruppo con te",
     "until": "DASPO fino {until, al_day}",
@@ -1327,9 +1327,9 @@
     "never": "Finora nessun gesto",
     "resting": "Fatto da poco: {gestures}.",
     "treatment": {
-      "supported": "Aiutato",
+      "supported": "Con aiuto",
       "waiting": "In attesa",
-      "forgotten": "Dimenticato"
+      "forgotten": "Senza aiuto"
     },
     "gesture": {
       "banner": "coro e striscione",
@@ -17105,7 +17105,7 @@
       "title": "Quattro scatoloni",
       "body": {
         "v1": "La campagna contro {cause} è finita senza ottenere niente. Restano quattro scatoloni di volantini, e {leader} ti chiede di farli sparire. {mate} solleva un coperchio: «Erano anche scritti bene.»",
-        "v2": "«Ci abbiamo provato.» {mate} lo dice agli scatoloni. Contro {cause} non è cambiato niente, i volantini avanzati sono ancora lì, e {leader} vuole che li buttiate voi due entro domenica."
+        "v2": "«Ci abbiamo provato.» {mate} lo dice agli scatoloni. Contro {cause} non è cambiato niente, i volantini avanzati sono ancora lì, e {leader} vuole che li buttiate voi due entro la settimana."
       },
       "choice": {
         "bin": "Li portate alla raccolta della carta",
@@ -17141,7 +17141,7 @@
       "outcome": {
         "truthOk": {
           "title": "Un elenco corto",
-          "body": "Dici i nomi, uno per uno, e finisci presto. Dall'altra parte qualcuno ride, poi chiede che cosa c'è da firmare. Di elenchi lunghi, spiega, gliene avevano già letti parecchi."
+          "body": "Dici i nomi, uno per uno, e finisci presto. Dall'altra parte qualcuno ride, poi promette di parlarne ai suoi. Di elenchi lunghi, spiega, gliene avevano già letti parecchi."
         },
         "truthBad": {
           "title": "«Fateci sapere»",
@@ -17149,15 +17149,15 @@
         },
         "inflateOk": {
           "title": "Un numero tondo",
-          "body": "Ci credono, aderiscono e lo ripetono ad altre due curve, che si aggiungono. Il numero che avevi detto adesso è un po' meno lontano."
+          "body": "Ci credono, e lo ripetono ad altre due curve. Di adesioni nuove, per ora, nessuna, ma della campagna adesso si parla anche dove prima non arrivava nessuna notizia."
         },
         "inflateBad": {
           "title": "Il conto non torna",
-          "body": "Fanno un giro di telefonate e il conto non torna. Ti richiamano per dirtelo. Non aderiscono, e agli altri spiegano il motivo."
+          "body": "Fanno un giro di telefonate e il conto non torna. Ti richiamano per dirtelo. Non se ne fa niente, e agli altri spiegano il motivo."
         },
         "visit": {
           "title": "Quattro ore di strada",
-          "body": "Quattro ore all'andata, una cena, quattro al ritorno. Vogliono sapere chi paga la stampa e che cosa succede a chi si prende una diffida. Quando vi salutate hanno già deciso di esserci."
+          "body": "Quattro ore all'andata, una cena, quattro al ritorno. Vogliono sapere chi paga la stampa e che cosa succede a chi si prende una diffida. Quando vi salutate non hanno ancora deciso, ma i volantini se li tengono."
         }
       }
     },
@@ -17265,7 +17265,7 @@
         },
         "text": {
           "title": "Dopo la pubblicità",
-          "body": "Lo leggono dopo la pubblicità, saltando due righe. Gli ospiti annuiscono e passano al rigore di domenica. Qualche curva però lo riprende per intero."
+          "body": "Lo leggono dopo la pubblicità, saltando due righe. Gli ospiti annuiscono e passano al rigore dell'ultima giornata. Qualche curva però lo riprende per intero."
         },
         "no": {
           "title": "Ne parlano lo stesso",
@@ -17502,7 +17502,7 @@
       "outcome": {
         "raiseOk": {
           "title": "Varie ed eventuali",
-          "body": "Aspetti le varie ed eventuali e fai il nome di {out}. Nella stanza c'è un momento di imbarazzo, poi {leader} chiede chi ha la macchina sabato. Si alzano tre mani, e una è la tua."
+          "body": "Aspetti le varie ed eventuali e fai il nome di {out}. Nella stanza c'è un momento di imbarazzo, poi {leader} chiede chi ha la macchina. Si alzano tre mani, e una è la tua."
         },
         "raiseBad": {
           "title": "Chi ti ha mandato",
@@ -17532,7 +17532,7 @@
       "outcome": {
         "deliverOk": {
           "title": "Di ritorno",
-          "body": "{leader} gira la tessera due volte e non la mette via. «Dove abita, di preciso?» Il sabato dopo in tre vanno a riportarla a {out}, e restano a pranzo."
+          "body": "{leader} gira la tessera due volte e non la mette via. «Dove abita, di preciso?» Qualche giorno dopo in tre vanno a riportarla a {out}, e restano a pranzo."
         },
         "deliverBad": {
           "title": "Nella scatola",
@@ -17784,7 +17784,7 @@
       },
       "choice": {
         "pumps": "300 € per le pompe",
-        "shovels": "Un sabato con le pale",
+        "shovels": "Una giornata con le pale",
         "banner": "Ci andate con lo striscione e il fotografo",
         "no": "Questa volta no"
       },
@@ -17807,14 +17807,14 @@
         },
         "no": {
           "title": "Quattro pale",
-          "body": "Dici che c'è già la protezione civile, e che rischiate di intralciare. Può essere vero. {local} parte lo stesso il sabato mattina, con quattro pale in prestito e due persone che del gruppo non sono."
+          "body": "Dici che c'è già la protezione civile, e che rischiate di intralciare. Può essere vero. {local} parte lo stesso la mattina dopo, con quattro pale in prestito e due persone che del gruppo non sono."
         }
       }
     },
     "sl-rival-village": {
       "title": "Il paese degli altri",
       "body": {
-        "v1": "Una frana ha isolato un paese, e mancano coperte e gasolio per le stufe. Da lì, ogni domenica, parte un pullman per la curva {opponent, del}. {hardliner} ne parla in direttivo prima di te: «Ci penseranno i loro.»",
+        "v1": "Una frana ha isolato un paese, e mancano coperte e gasolio per le stufe. Da lì, quando si gioca, parte un pullman per la curva {opponent, del}. {hardliner} ne parla in direttivo prima di te: «Ci penseranno i loro.»",
         "v2": "«Se fosse toccato a noi, non si sarebbero mossi.» {hardliner} parla di un paese isolato da una frana, dove quasi tutti tifano {opponent}. Lassù servono coperte e gasolio. La strada di servizio la riaprono domani, e per i furgoni bisogna prenotarsi."
       },
       "choice": {
@@ -17860,7 +17860,7 @@
         },
         "answer": {
           "title": "Quattro righe",
-          "body": "Scrivi quattro righe e ne cancelli una. Dici che siete contenti che la strada sia aperta, e che ci si vede alla partita. {hardliner} corregge la punteggiatura e non aggiunge altro."
+          "body": "Scrivi quattro righe e ne cancelli una. Dici che siete contenti che la strada sia aperta, e che prima o poi ci si rivede. {hardliner} corregge la punteggiatura e non aggiunge altro."
         },
         "away": {
           "title": "In fondo all'armadio",
@@ -17871,7 +17871,7 @@
     "sl-builder": {
       "title": "Tre gradoni sotto",
       "body": {
-        "v1": "Veniva in curva da sempre, tre gradoni sotto di voi, con il figlio sulle spalle. È morto in cantiere, un martedì mattina. {mate} conosce la moglie: non ha chiesto niente, e per il funerale mancano dei soldi.",
+        "v1": "Veniva in curva da sempre, tre gradoni sotto di voi, con il figlio sulle spalle. È morto in cantiere, di prima mattina. {mate} conosce la moglie: non ha chiesto niente, e per il funerale mancano dei soldi.",
         "v2": "«Il nome non te lo ricordi, la faccia sì.» {mate} parla di un muratore che in curva stava sempre allo stesso posto, ed è morto sul lavoro questa settimana. Restano la moglie e un bambino di sette anni, che alla partita veniva con lui."
       },
       "choice": {
@@ -17933,7 +17933,7 @@
       "title": "La cella frigorifera",
       "body": {
         "v1": "La mensa del quartiere prepara novanta pasti a sera, e la cella frigorifera si è fermata. {cook}, che il giovedì va a dare una mano, ti porta il preventivo: 180 € per un motore usato. {leader} dice che puoi decidere tu.",
-        "v2": "«Hanno la carne sul balcone, perché fuori fa più freddo che dentro.» {cook} dà una mano alla mensa del quartiere, dove la cella frigorifera non va più. Un motore usato costa 180 €. {leader} ha lasciato a te la scelta, e anche le spiegazioni da dare in direttivo."
+        "v2": "«Hanno la carne nei frigoriferi di tre vicini, e uno comincia a lamentarsi.» {cook} dà una mano alla mensa del quartiere, dove la cella frigorifera non va più. Un motore usato costa 180 €. {leader} ha lasciato a te la scelta, e anche le spiegazioni da dare in direttivo."
       },
       "choice": {
         "motor": "180 € per il motore",
@@ -17950,8 +17950,8 @@
           "body": "Due persone ogni sera, per un mese, sbucciano patate e lavano teglie. C'è chi scopre di saperlo fare. La cella la ripara poi il comune, e alla fine {cook} ti consegna un elenco con una firma per ogni turno."
         },
         "handsFew": {
-          "title": "Le sere di pioggia",
-          "body": "Le prime sere va bene. Poi piove, qualcuno ha da fare, e {cook} si ritrova in cucina con i volontari di sempre. Alla riunione i turni saltati li legge {leader}, e guarda te."
+          "title": "Le sere lunghe",
+          "body": "Le prime sere va bene. Poi la cosa perde novità, qualcuno ha da fare, e {cook} si ritrova in cucina con i volontari di sempre. Alla riunione i turni saltati li legge {leader}, e guarda te."
         },
         "no": {
           "title": "Novanta pasti",
@@ -18027,26 +18027,26 @@
     "sl-still-mud": {
       "title": "Quando se ne vanno tutti",
       "body": {
-        "v1": "Il paese a cui il gruppo ha dato una mano è uscito dai giornali, e i lavori sono a metà. {mate} ci torna sabato in macchina, e ha tre posti. «Adesso non ci va più nessuno. È adesso che serve.»",
-        "v2": "«Hanno finito i volontari prima dei lavori.» {mate} è in contatto con una famiglia del paese che il gruppo ha aiutato dopo il disastro. Cerca qualcuno per sabato, partenza alle sei, e pranzo al sacco."
+        "v1": "Il paese a cui il gruppo ha dato una mano è uscito dai giornali, e i lavori sono a metà. {mate} ci torna in macchina fra pochi giorni, e ha tre posti. «Adesso non ci va più nessuno. È adesso che serve.»",
+        "v2": "«Hanno finito i volontari prima dei lavori.» {mate} è in contatto con una famiglia del paese che il gruppo ha aiutato dopo il disastro. Cerca qualcuno per una giornata di lavoro: partenza alle sei, e pranzo al sacco."
       },
       "choice": {
         "go": "Vai anche tu (15 € di benzina)",
         "gloves": "Guanti e attrezzi: 25 € di tasca tua",
-        "no": "Sabato non puoi"
+        "no": "Quel giorno non puoi"
       },
       "outcome": {
         "go": {
-          "title": "Sabato, le sei",
+          "title": "Le sei del mattino",
           "body": "Parlate poco all'andata e niente al ritorno. In mezzo ci sono otto ore a svuotare un magazzino, con un signore che di ogni oggetto vuole decidere se si butta. {mate} guida tenendo il volante con due dita, per le vesciche."
         },
         "gloves": {
           "title": "Nel bagagliaio",
-          "body": "Porti un sacco con sei paia di guanti, due badili e un piede di porco. {mate} controlla le misure e carica tutto. La domenica ti riporta i badili puliti, e del piede di porco dice che è rimasto lì, in buone mani."
+          "body": "Porti un sacco con sei paia di guanti, due badili e un piede di porco. {mate} controlla le misure e carica tutto. Il giorno dopo ti riporta i badili puliti, e del piede di porco dice che è rimasto lì, in buone mani."
         },
         "no": {
           "title": "Tre posti",
-          "body": "Hai un impegno, e lo dici subito. {mate} prova con altri due e parte con un posto vuoto. La domenica in chat c'è una foto del magazzino mezzo vuoto."
+          "body": "Hai un impegno, e lo dici subito. {mate} prova con altri due e parte con un posto vuoto. La sera in chat c'è una foto del magazzino mezzo vuoto."
         }
       }
     },
@@ -18393,7 +18393,7 @@
     "df-tickets-wrong-hands": {
       "title": "Due biglietti, ma non per noi",
       "body": {
-        "v1": "{newcomer} cercava due biglietti per la prossima partita, per il fratello e per un amico. «Finiti», gli hanno detto. Poi al bar li ha visti passare da una tasca all'altra, a un prezzo che sul biglietto non c'è scritto. Erano quelli che arrivano da {broker}.",
+        "v1": "{newcomer} cercava due biglietti per la prossima partita, per il fratello e per un amico. «Finiti», è stata la risposta. Poi al bar li ha visti passare da una tasca all'altra, a un prezzo che sul biglietto non c'è scritto. Erano quelli che arrivano da {broker}.",
         "v2": "«Io sono del gruppo e pago come uno che passa per strada. Anzi, di più.» {newcomer} ha in mano il telefono con il messaggio: due posti per la prossima, il doppio del prezzo. Chi li vende lo conoscete tutti. I biglietti sono quelli di {broker}."
       },
       "choice": {
@@ -18502,7 +18502,7 @@
         },
         "pocket": {
           "title": "Due banconote",
-          "body": "Lasci 100 € sul quaderno. {counter} ti chiede se è un prestito. Dici di no, e allora li scrive con il tuo nome accanto, anche se gli avevi chiesto di non farlo."
+          "body": "Lasci 100 € sul quaderno. {counter} ti chiede se è un prestito. Dici di no, e allora li scrive con il tuo nome accanto, anche se avevi chiesto di no."
         },
         "cut": {
           "title": "Stoffa corta",
@@ -22727,7 +22727,7 @@
     "dealings": {
       "inquiry": {
         "title": "Curva, si indaga sui soldi",
-        "body": "Gli investigatori vogliono sapere da dove arriva una parte dei soldi del gruppo {group}. Alcune persone sono state fermate e sentite. Dal gruppo, per ora, nessuna risposta."
+        "body": "Gli investigatori vogliono sapere da dove arriva una parte dei soldi del gruppo {group}. Ci sono stati controlli su chi ne fa parte. Dal gruppo, per ora, nessuna risposta."
       },
       "others": {
         "title": "Controlli su un gruppo della curva",
@@ -25090,7 +25090,7 @@
     },
     "ownBanner": {
       "title": "Uno striscione anche per te",
-      "body": "In curva hanno aperto lo striscione per i diffidati, e il coro è durato più del solito. Te l'hanno fatto sentire al telefono. Fra i nomi del gruppo {group} c'era anche il tuo."
+      "body": "In curva hanno aperto lo striscione per i diffidati, e il coro è durato più del solito. Te l'hanno fatto sentire al telefono. Nel gruppo {group} lo sapevano tutti, che era anche per te."
     },
     "banner": {
       "title": "Lo striscione per i diffidati",
@@ -25589,6 +25589,10 @@
       "law": {
         "title": "Qualcuno ha parlato",
         "body": "In questura sanno una cosa che avevate detto in quattro. Chi l'abbia raccontata non si può dimostrare, ma uno dei quattro lavora per {broker}. Sul gruppo {group} adesso ci sono più occhi."
+      },
+      "placeBare": {
+        "title": "La serratura",
+        "body": "Di notte qualcuno è entrato dove tenete il materiale. Non manca niente: hanno solo messo tutto per terra. In cassa non c'è niente per sistemare: ci pensate voi, in due sere. Nessuno ha lasciato un biglietto, e nel gruppo {group} nessuno ne ha bisogno."
       }
     }
   },
@@ -26893,7 +26897,7 @@
         "meetingRoom": "Punti di coesione in più che dà una sede abbastanza grande da riunirsi.",
         "honourTerm": "Punti di coesione che l'onore del gruppo aggiunge o toglie.",
         "honourReasons": "Le ultime cose per cui si parla del gruppo, e quanto hanno spostato l'onore. In un mese non si muove più di {honourMonth} punti.",
-        "solidarity": "Una o due volte a stagione capita qualcuno a cui dare una mano. Ne guadagnano l'immagine, l'onore, il morale e il rapporto con la società, sempre meno se si ripete. Se è fatto per farsi vedere, l'onore non si muove. Anche dire di no consuma l'occasione.",
+        "solidarity": "Una o due volte a stagione capita qualcuno a cui dare una mano. Ne guadagnano l'immagine, l'onore, il morale e il rapporto con la società, sempre meno se si ripete. Se è fatto per farsi vedere, l'onore non si muove. Anche dire di no consuma l'occasione, quando la scelta è del gruppo.",
         "projection": "Quello che entra ed esce ogni mese con i membri e la sede di oggi. Trasferte, coreografie e imprevisti non ci sono.",
         "movements": "Tutto quello che è passato dalla cassa, imprevisti compresi.",
         "line": "Da che parte sta il gruppo e quanto la politica conta. La decide chi guida, una volta ogni tanto. Chi non si riconosce nella nuova linea perde morale e legame col gruppo, e può andarsene.",

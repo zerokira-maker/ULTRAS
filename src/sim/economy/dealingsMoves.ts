@@ -42,7 +42,7 @@ export const offerEvent = (kind: DealingKind): string => `df-offer-${kind}`;
 export const favourEvent = (kind: FavourKind): string => `df-favour-${kind}`;
 export const DOOR_EVENT = 'df-exit-door';
 
-export const DEALINGS_MESSAGES = ['taken', 'over', 'left', 'leftShort', 'inherited', 'inquiry', 'trouble.place', 'trouble.people', 'trouble.law'] as const;
+export const DEALINGS_MESSAGES = ['taken', 'over', 'left', 'leftShort', 'inherited', 'inquiry', 'trouble.place', 'trouble.placeBare', 'trouble.people', 'trouble.law'] as const;
 export type DealingsMessage = (typeof DEALINGS_MESSAGES)[number];
 export const DEALINGS_NEWS = ['inquiry', 'others'] as const;
 
@@ -234,7 +234,7 @@ export function trouble(ctx: SimContext, group: Group): void {
   const paid = cost.cash ? -moveCash(world, data, group, 'dealingsOut', -cost.cash) : 0;
   shift(group, { cohesion: cost.cohesion ?? 0, respect: cost.respect ?? 0, heat: cost.heat ?? 0 });
   shiftMorale(world, group, cost.morale ?? 0);
-  sayDeals(ctx, group, `trouble.${kind}`, { broker, amount: Math.round(paid) });
+  sayDeals(ctx, group, kind === 'place' && paid <= 0 ? 'trouble.placeBare' : `trouble.${kind}`, { broker, amount: Math.round(paid) });
 }
 
 export function inquiry(ctx: SimContext, group: Group): void {

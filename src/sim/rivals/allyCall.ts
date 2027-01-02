@@ -80,7 +80,7 @@ interface Candidate {
   weight: number;
 }
 
-/** Who could call, and against whom: near enough to get there, and their enemy is no friend of ours, nor in truce with us. */
+/** Who could call, and against whom: near enough to get there, and their enemy is no friend of ours, nor in truce with us, or about to be. */
 function candidates({ world, data }: Pick<SimContext, 'world' | 'data'>, numbers: number): Candidate[] {
   const cfg = data.balance.honour.allyCall;
   const us = world.followedClubId;
@@ -92,7 +92,7 @@ function candidates({ world, data }: Pick<SimContext, 'world' | 'data'>, numbers
     const enemies = clubs.flatMap((id) => {
       if (id === us || id === friend || curvaGroups(world, id).length === 0) return [];
       const { type } = getRivalry(world, data, friend, id);
-      if (!isEnemy(type) || isFriend(getRivalry(world, data, us, id).type) || truceWith(world, id)) return [];
+      if (!isEnemy(type) || isFriend(getRivalry(world, data, us, id).type) || truceWith(world, id) || world.truces?.ask?.clubId === id) return [];
       return [{ id, weight: type === 'hatred' ? cfg.hatredWeight : 1 }];
     });
     if (enemies.length === 0 || !defaultTransport(world, data, friend, numbers)) continue;
@@ -290,6 +290,7 @@ export function answerAllyCall(ctx: SimContext, answer: AllyAnswer): void {
     }
   } else if (c.stage === 'promised') {
     if (answer === 'join' || answer === 'skip') c.joins = answer === 'join';
+    else if (!protagonistAnswers(world, data, group)) return;
     else if (c.asked === 'day' && answer === 'stay') betray(ctx, c, group, false);
     else if (c.asked === 'day' && answer === 'leave') leave(ctx, c, group);
   }
@@ -305,8 +306,10 @@ export function stepAllyCall(ctx: SimContext): void {
   const group = activeGroup(world, c.groupId);
   if (!group) return close(ctx);
   // As long as the protagonist can answer it is his turn: when the days are over the event answers by itself.
-  const waiting = c.asked !== null && world.events.pending.some((d) => d.eventId === ASK[c.asked!]);
   const decides = protagonistAnswers(world, data, group);
+  // He has lost the role since: the question goes back to who leads.
+  if (!decides && (c.asked === 'leader' || c.asked === 'day')) withdrawDecision(world, ASK[c.asked]);
+  const waiting = c.asked !== null && world.events.pending.some((d) => d.eventId === ASK[c.asked!]);
   if (c.stage === 'asked') {
     if (waiting && world.date < c.day) return;
     // Asked and still the one who answers: he let it go. Otherwise it is up to the leader.

@@ -42,6 +42,12 @@ export interface TestContext extends SimContext {
   setDate(date: string): void;
 }
 
+/** The people the texts of this event name: a made-up event with a real id must have them too, or it is never shown. */
+export function castOf(id: string): Partial<Pick<EventDef, 'actors' | 'subject'>> {
+  const def = realData().events.find((e) => e.id === id);
+  return { ...(def?.actors && { actors: def.actors }), ...(def?.subject && { subject: def.subject }) };
+}
+
 /** A SimContext over a fresh world (no systems run), for unit tests of sim functions. */
 export function testContext(data: GameData = realData(), seed = 1, setup: NewGameSetup = {}): TestContext {
   const world = createWorld(seed, data, setup);

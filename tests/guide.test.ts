@@ -69,7 +69,7 @@ describe('what the roles do and where they lead', () => {
     });
     expect(workOf('board-member')).toMatchObject({ directs: ['guide.wholeMatch'], asks: [] });
     expect(workOf('group-leader').directs).toEqual(['guide.wholeMatch', 'guide.wholeGroup']);
-    expect(workOf('treasurer')).toMatchObject({ deeds: ['collect'], asks: ['guide.restOfMatch'] });
+    expect(workOf('treasurer')).toMatchObject({ deeds: ['collect'], asks: ['guide.restOfMatch', 'guide.area.banned'] });
     expect(workOf('occasional-fan')).toEqual({ deeds: [], directs: [], asks: [] });
   });
 

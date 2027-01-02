@@ -14,7 +14,7 @@
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
-- **Prossimo passo: M11, blocco 1 «Onore» (0.29): prima il piano breve, poi la conferma di David.** Il blocco 0 è chiuso (`289aab4`).
+- **Prossimo passo: M11, blocco 6 «Equilibrio» (0.29), poi la preparazione del 7.** Blocchi 1–5 e giro unico fatti nella notte del 2027-01-02, solo commit locali: niente è pubblicato. Il lavoro si è fermato lì per il limite di utilizzo.
 - **Da prima di M11:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c si fanno nei blocchi 0 e 7 di M11: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Riquadri ovunque in `9d3afcd`. Pubblicato tutto fino a `9d3afcd` (2026-12-31). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
@@ -1104,11 +1104,11 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 0A | Focus che salta dopo «Segui» (`useKeptFocus`) | fatto, `289aab4` |
 | 0B | Capo ultras: resta 90, regola coerente | fatto, `289aab4`; frequenza da rivedere nel blocco 7 |
 | 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, `289aab4` |
-| 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), **non ancora provato** |
-| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti (`0c2f700`), **non ancora provato** |
-| 3 | Diffidati | codice e testi fatti (`7479313`), **non ancora provato** |
-| 4 | Solidarietà | codice e testi fatti (`c06afd6`), **non ancora provato** |
-| 5 | Affari in curva | codice e testi fatti, **non ancora provato** |
+| 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), provato nel giro unico |
+| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti (`0c2f700`), provato nel giro unico |
+| 3 | Diffidati | codice e testi fatti (`7479313`), provato nel giro unico |
+| 4 | Solidarietà | codice e testi fatti (`c06afd6`), provato nel giro unico |
+| 5 | Affari in curva | codice e testi fatti (`1fa9a02`), provato nel giro unico |
 | 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
 | 7 | Chiusura di M9c | da iniziare |
 
@@ -1128,6 +1128,29 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Affari:** quattro offerte in ordine (merce, biglietti, servizi, prestiti), da 60 persone e Rispetto 30; entrate fino a 220 € al mese in tutto. Ogni sì costa 3–7 punti di Onore, rifiutare ne dà 2 (anche se si lascia scadere l'offerta). Uscire costa 200 €, più 10 per punto di dipendenza e 20 per mese; ciò che manca in cassa si paga in Rispetto, coesione e guai. I capi NPC dicono di sì circa una volta su quattro.
 - **Chi vede gli affari:** il riquadro in Economia solo capo, vice, direttivo e tesoriere; la riga «Soldi da fuori» nei movimenti invece la vede ogni membro. Da decidere se nasconderla.
 - **Scissioni e rinascite:** il gruppo nuovo eredita metà dell'Onore del vecchio (la distanza da 50), non i motivi.
+
+- **Aiuto ai gemellati con la cassa vuota:** si parte lo stesso, la cassa paga quello che ha e l'Onore è pieno. Da decidere se chiedere i soldi prima.
+
+##### Giro unico dopo il blocco 5 (2027-01-02)
+**Revisione:** nessun bloccante, 17 punti. Corretti 15: nome sbagliato in «Quel numero non risponde più»; favore degli affari che restava appeso se il capo lasciava il gruppo; chiamata dei gemellati quando si perde la carica o si sta chiedendo una tregua alla stessa curva; testi in contraddizione o col genere sbagliato; parametri degli affari e dei diffidati calcolati solo se servono. **Non corretti:** cassa vuota (qui sopra); decisione già aperta quando nasce una tregua, che può raccontare uno scontro che poi non c'è (sospetto, raro). **Da contare nel blocco 6:** `mv-tired` e `mv-microphone`, forse quasi irraggiungibili.
+
+| Controllo | Primo giro | Dopo le correzioni |
+|---|---|---|
+| typecheck, build | puliti | puliti |
+| lint | 1 errore | pulito |
+| test veloci | 17 rossi su 1.966 | rilanciati solo i file rossi o toccati (15): tutti verdi |
+| test lenti | 5 rossi su 207 | `economyBooks` e `stadiumEvents` verdi; `trips`, 20 stagioni: vedi sotto |
+| Playwright | 5 rossi su 133 | i 4 file rossi: 13 su 13 |
+| salvataggi, 120 giorni | 29 su 29 | fatti a correzioni quasi finite (dopo è cambiato solo un test) |
+
+- **`trips`, 20 stagioni:** nel giro lento ha superato il limite di 240 s; da solo passa in 148 s. Limite non alzato. Non confrontato col codice di prima: se ricapita, misurare se i sistemi nuovi rallentano il gioco.
+- **Velocità di `liveMatch`:** verde.
+- **Difetto vero trovato da Playwright:** in Curva chi non è in un gruppo leggeva un secondo motivo nel riquadro della campagna. Ora legge chi decide.
+- **Test vecchi cambiati, e perché:** `dayNames` (ammesse sei abitudini settimanali dei testi nuovi; gli altri testi coi giorni sono stati riscritti), `weather` (`sl-van-camera`: la neve è in un altro paese, solo d'inverno), `guide` (il tesoriere propone anche per i diffidati), `economyBooks` (campo `dealings`), `stadiumEvents` (nomi di campagna e tregua, un diffidato). In `e2e`, `banners`, `inboxOldest` e `matchday` dipendevano dal giorno in cui il gioco si ferma: gli eventi nuovi lo spostano su un giorno di partita.
+- **Non fatto:** suite completa rilanciata dopo le correzioni; schermate nuove guardate a occhio; controller e touch.
+
+##### Blocco 6: cosa è pronto
+Gli stili `onore` e `affarista` sono in `strategie.measure.ts` (mai lanciati), con i valori nuovi in `m11` per stagione. Restano: copiare `src` in `prove.local`, poi `bash prove.local/strumenti/partenza-m11.sh <TAG> <copia>` e `node prove.local/strumenti/partenza.cjs base11 <TAG>`; per i due stili nuovi lo stesso comando con `STYLES="onore affarista"` davanti. Una sola correzione sui numeri nuovi, una conferma. Il blocco 7 non è iniziato.
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.

@@ -1521,7 +1521,7 @@
         {
           "type": "stat",
           "key": "treasury",
-          "min": 200
+          "min": 300
         }
       ],
       "actors": {

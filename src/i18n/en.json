@@ -17105,7 +17105,7 @@
       "title": "Four boxes",
       "body": {
         "v1": "The campaign against {cause} has ended with nothing to show for it. Four boxes of flyers are left over, and {leader} asks you to make them disappear. {mate} lifts a lid: \"They were well written, too.\"",
-        "v2": "\"We gave it a try.\" {mate} says it to the boxes. The campaign against {cause} has changed nothing, the leftover flyers are still there, and {leader} wants the two of you to throw them out by Sunday."
+        "v2": "\"We gave it a try.\" {mate} says it to the boxes. The campaign against {cause} has changed nothing, the leftover flyers are still there, and {leader} wants the two of you to throw them out within the week."
       },
       "choice": {
         "bin": "Take them to the paper bank",
@@ -17141,7 +17141,7 @@
       "outcome": {
         "truthOk": {
           "title": "A short list",
-          "body": "You give the names, one by one, and are soon done. On the other end somebody laughs, then asks what there is to sign. They had already been read plenty of long lists, he explains."
+          "body": "You give the names, one by one, and are soon done. On the other end somebody laughs, then promises to talk to the others about it. They had already been read plenty of long lists, he explains."
         },
         "truthBad": {
           "title": "\"Let us know\"",
@@ -17149,15 +17149,15 @@
         },
         "inflateOk": {
           "title": "A round number",
-          "body": "They believe you, join, and repeat it to two other curvas, who join as well. The number you gave is now a little less far off."
+          "body": "They believe you, and repeat it to two other curvas. Nobody new has joined so far, but the campaign is now talked about in places no news of it used to reach."
         },
         "inflateBad": {
           "title": "It doesn't add up",
-          "body": "They phone around and it doesn't add up. They call you back to say so. They aren't joining, and they tell the others why."
+          "body": "They phone around and it doesn't add up. They call you back to say so. Nothing comes of it, and they tell the others why."
         },
         "visit": {
           "title": "Four hours on the road",
-          "body": "Four hours there, a dinner, four hours back. They want to know who pays for the printing and what happens to anyone who gets banned. By the time you say goodbye they have already decided to join."
+          "body": "Four hours there, a dinner, four hours back. They want to know who pays for the printing and what happens to anyone who gets banned. When you say goodbye they have not decided yet, but they keep the flyers."
         }
       }
     },
@@ -17265,7 +17265,7 @@
         },
         "text": {
           "title": "After the break",
-          "body": "They read it out after the break, skipping two lines. The guests nod and move on to Sunday's penalty. Some curvas, though, repost it in full."
+          "body": "They read it out after the break, skipping two lines. The guests nod and move on to the penalty in the last round. Some curvas, though, repost it in full."
         },
         "no": {
           "title": "They talk about it anyway",
@@ -17502,7 +17502,7 @@
       "outcome": {
         "raiseOk": {
           "title": "Any other business",
-          "body": "You wait for any other business and say the name: {out}. There's an awkward moment in the room, then {leader} asks who has a car on Saturday. Three hands go up, and one is yours."
+          "body": "You wait for any other business and say the name: {out}. There's an awkward moment in the room, then {leader} asks who has a car. Three hands go up, and one is yours."
         },
         "raiseBad": {
           "title": "Who sent you",
@@ -17532,7 +17532,7 @@
       "outcome": {
         "deliverOk": {
           "title": "Sent back",
-          "body": "{leader} turns the card over twice and doesn't put it away. \"Where's the place, exactly?\" The following Saturday three people go and take it back to {out}, and stay for lunch."
+          "body": "{leader} turns the card over twice and doesn't put it away. \"Where's the place, exactly?\" A few days later three people go and take it back to {out}, and stay for lunch."
         },
         "deliverBad": {
           "title": "In the tin",
@@ -17784,7 +17784,7 @@
       },
       "choice": {
         "pumps": "€300 for the pumps",
-        "shovels": "A Saturday with the shovels",
+        "shovels": "A day with the shovels",
         "banner": "Go with the banner and the photographer",
         "no": "Not this time"
       },
@@ -17807,14 +17807,14 @@
         },
         "no": {
           "title": "Four shovels",
-          "body": "You say that civil protection is already there, and that you might get in the way. It may be true. {local} leaves all the same on Saturday morning, with four borrowed shovels and two people who aren't in the group."
+          "body": "You say that civil protection is already there, and that you might get in the way. It may be true. {local} leaves all the same the next morning, with four borrowed shovels and two people who aren't in the group."
         }
       }
     },
     "sl-rival-village": {
       "title": "The other side's village",
       "body": {
-        "v1": "A landslide has cut off a village, and they're short of blankets and heating oil. Every Sunday a coach leaves from there for the {opponent} curva. {hardliner} speaks up on the board before you do: \"Their own people will see to it.\"",
+        "v1": "A landslide has cut off a village, and they're short of blankets and heating oil. On matchdays a coach leaves from there for the {opponent} curva. {hardliner} speaks up on the board before you do: \"Their own people will see to it.\"",
         "v2": "\"If it had been us, they wouldn't have lifted a finger.\" {hardliner} is talking about a village cut off by a landslide, where almost everybody supports {opponent}. They need blankets and heating oil up there. The service road reopens tomorrow, and vans have to book."
       },
       "choice": {
@@ -17860,7 +17860,7 @@
         },
         "answer": {
           "title": "Four lines",
-          "body": "You write four lines and cross one out. You say you're glad the road is open, and that you'll see them at the match. {hardliner} corrects the punctuation and adds nothing else."
+          "body": "You write four lines and cross one out. You say you're glad the road is open, and that you'll meet again sooner or later. {hardliner} corrects the punctuation and adds nothing else."
         },
         "away": {
           "title": "At the back of the cupboard",
@@ -17871,7 +17871,7 @@
     "sl-builder": {
       "title": "Three steps down",
       "body": {
-        "v1": "He'd always come to the curva, three steps below you, with his son on his shoulders. He died on a building site, on a Tuesday morning. {mate} knows his wife: she hasn't asked for anything, and there isn't enough money for the funeral.",
+        "v1": "He'd always come to the curva, three steps below you, with his son on his shoulders. He died on a building site, early in the morning. {mate} knows his wife: she hasn't asked for anything, and there isn't enough money for the funeral.",
         "v2": "\"You won't remember the name, but you'd know the face.\" {mate} is talking about a builder who always stood in the same spot in the curva, and died at work this week. He leaves a wife and a boy of seven, who used to come to the match with him."
       },
       "choice": {
@@ -17933,7 +17933,7 @@
       "title": "The cold store",
       "body": {
         "v1": "The neighbourhood canteen makes ninety meals every evening, and its cold store has stopped working. {cook}, who lends a hand there on Thursdays, brings you the quote: €180 for a second-hand motor. {leader} says it's up to you.",
-        "v2": "\"They've got the meat out on the balcony, because it's colder outside than in.\" {cook} lends a hand at the neighbourhood canteen, where the cold store has given up. A second-hand motor costs €180. {leader} has left the choice to you, along with the explaining to be done to the board."
+        "v2": "\"They've got the meat in three neighbours' fridges, and one is starting to complain.\" {cook} lends a hand at the neighbourhood canteen, where the cold store has given up. A second-hand motor costs €180. {leader} has left the choice to you, along with the explaining to be done to the board."
       },
       "choice": {
         "motor": "€180 for the motor",
@@ -17950,8 +17950,8 @@
           "body": "Two people every evening, for a month, peel potatoes and wash baking trays. Some discover that they're good at it. In the end the council repairs the cold store, and {cook} hands you a list with a signature for every shift."
         },
         "handsFew": {
-          "title": "Rainy evenings",
-          "body": "The first evenings go well. Then it rains, some people are busy, and {cook} ends up in the kitchen with the usual volunteers. At the meeting it's {leader} who reads out the missed shifts, looking at you."
+          "title": "Long evenings",
+          "body": "The first evenings go well. Then the novelty wears off, some people are busy, and {cook} ends up in the kitchen with the usual volunteers. At the meeting it's {leader} who reads out the missed shifts, looking at you."
         },
         "no": {
           "title": "Ninety meals",
@@ -18027,26 +18027,26 @@
     "sl-still-mud": {
       "title": "When everybody leaves",
       "body": {
-        "v1": "The town the group lent a hand to has dropped out of the papers, and the work is half done. {mate} is driving back there on Saturday, with three seats free. \"Nobody goes there any more. Now's when it's needed.\"",
-        "v2": "\"They've run out of volunteers before running out of work.\" {mate} is in touch with a family from the town the group helped after the disaster, and is looking for somebody for Saturday: departure at six, packed lunch."
+        "v1": "The town the group lent a hand to has dropped out of the papers, and the work is half done. {mate} is driving back there in a few days, with three seats free. \"Nobody goes there any more. Now's when it's needed.\"",
+        "v2": "\"They've run out of volunteers before running out of work.\" {mate} is in touch with a family from the town the group helped after the disaster, and is looking for somebody for a day of work: departure at six, packed lunch."
       },
       "choice": {
         "go": "Go too (€15 for petrol)",
         "gloves": "Gloves and tools: €25 of your own",
-        "no": "You can't on Saturday"
+        "no": "You can't that day"
       },
       "outcome": {
         "go": {
-          "title": "Saturday, six o'clock",
+          "title": "Six in the morning",
           "body": "You don't talk much on the way there and not at all on the way back. In between there are eight hours emptying a storeroom, with an old man who wants to decide, for every object, whether it gets thrown out. {mate} drives with two fingers on the wheel, because of the blisters."
         },
         "gloves": {
           "title": "In the boot",
-          "body": "You bring a sack with six pairs of gloves, two shovels and a crowbar. {mate} checks the sizes and loads it all. On Sunday the shovels come back clean. The crowbar, you're told, has stayed there, in good hands."
+          "body": "You bring a sack with six pairs of gloves, two shovels and a crowbar. {mate} checks the sizes and loads it all. The next day the shovels come back clean. The crowbar, you're told, has stayed there, in good hands."
         },
         "no": {
           "title": "Three seats",
-          "body": "You have something on, and you say so straight away. {mate} tries two other people and leaves with an empty seat. On Sunday there's a photo in the chat of the storeroom, half empty."
+          "body": "You have something on, and you say so straight away. {mate} tries two other people and leaves with an empty seat. That evening there's a photo in the chat of the storeroom, half empty."
         }
       }
     },
@@ -22727,7 +22727,7 @@
     "dealings": {
       "inquiry": {
         "title": "Curva, questions about the money",
-        "body": "Investigators want to know where part of the money of {group} comes from. Some people have been stopped and questioned. So far the group has given no answer."
+        "body": "Investigators want to know where part of the money of {group} comes from. There have been checks on its members. So far the group has given no answer."
       },
       "others": {
         "title": "Checks on a group of the curva",
@@ -25090,7 +25090,7 @@
     },
     "ownBanner": {
       "title": "A banner for you too",
-      "body": "In the curva they opened the banner for the banned members, and the chant went on longer than usual. They let you hear it over the phone. Among the names of {group} there was yours."
+      "body": "In the curva they opened the banner for the banned members, and the chant went on longer than usual. They let you hear it over the phone. Everybody in {group} knew it was for you too."
     },
     "banner": {
       "title": "The banner for the banned members",
@@ -25589,6 +25589,10 @@
       "law": {
         "title": "Somebody talked",
         "body": "The police know something only four of you had discussed. Who told them cannot be proved, but one of the four works for {broker}. There are more eyes on {group} now."
+      },
+      "placeBare": {
+        "title": "The lock",
+        "body": "During the night somebody got in where you keep the material. Nothing is missing: they just threw everything on the floor. There is nothing in the fund for repairs: you do them yourselves, in two evenings. Nobody left a note, and nobody in {group} needs one."
       }
     }
   },
@@ -26893,7 +26897,7 @@
         "meetingRoom": "Extra points of cohesion from a clubhouse big enough to meet in.",
         "honourTerm": "Points of cohesion the honour of the group adds or takes away.",
         "honourReasons": "The latest things people talk about, and how much they moved the honour of the group. In a month it does not move more than {honourMonth} points.",
-        "solidarity": "Once or twice a season somebody turns up who needs a hand. Image, honour, morale and the relation with the club gain from it, less and less when it is repeated. Done to be seen, it does not move honour. Saying no uses up the occasion too.",
+        "solidarity": "Once or twice a season somebody turns up who needs a hand. Image, honour, morale and the relation with the club gain from it, less and less when it is repeated. Done to be seen, it does not move honour. Saying no uses up the occasion too, when the choice belongs to the group.",
         "projection": "What comes in and goes out every month with today's members and clubhouse. Away trips, choreographies and the unexpected are not in it.",
         "movements": "Everything that went through the cash, the unexpected included.",
         "line": "Which side the group is on and how much politics matters. Whoever leads decides it, once in a while. Those who do not recognise themselves in the new line lose morale and attachment to the group, and may leave.",

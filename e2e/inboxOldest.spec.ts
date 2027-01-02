@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { answerPending, inboxRows, openInbox, playAFewStops, pressContinue } from './helpers';
+import { answerPending, inboxRows, openInbox, playAFewStops, pressContinue, simulateToday } from './helpers';
 
 /** The inbox shows the oldest unread message, so that nothing is left above the reader's place. */
 
@@ -32,6 +32,8 @@ test('Continue from the inbox moves to the oldest unread message', async ({ page
   let fromBottom = -1;
   for (let i = 0; i < 5; i++) {
     await answerPending(page);
+    // A match of today would be played by pressContinue, and what it brings read on the way: it comes before the count.
+    await simulateToday(page);
     await inboxRows(page).first().click();
     await expect(inboxRows(page).first()).not.toContainText('Non letto');
     const texts = await inboxRows(page).allInnerTexts();

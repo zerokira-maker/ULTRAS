@@ -38,6 +38,9 @@ test('plan screen and curva panel are read-only at level 0; the match plays to f
   // Home -> matchday -> Gioca
   await page.getByRole('navigation').getByRole('button', { name: 'Home', exact: true }).click();
   await continueToMatchday(page);
+  // From home there is a television and no curva panel: he goes, if he had not said so already.
+  const go = page.getByRole('button', { name: /^Ci vado: / }).first();
+  if ((await go.count()) > 0) await go.click();
   await page.getByTestId('match-plans').getByRole('button', { name: PLAY }).first().click();
   await expect(page.getByTestId('scoreboard')).toBeVisible();
 

@@ -251,6 +251,9 @@ export function bindActors(
   return bound;
 }
 
+/** dealingsParams: asked for only by the texts that name one. */
+const DEALINGS_PARAMS = ['broker', 'offerMonthly', 'exitCost'] as const;
+
 export interface ParamOptions {
   /** Actor whose gender drives i18next `context` (default the protagonist). */
   subject?: string;
@@ -307,7 +310,9 @@ export function buildParams(
     const leaderId = groupLeaderId(group);
     const leader = leaderId ? world.members[leaderId] : undefined;
     if (leader) Object.assign(params, personParams('leader', fullName(leader), leader.gender));
-    Object.assign(params, hqParams(data, group, place), equipmentParams(data, group), merchParams(data, group), accountsParams(world, data, group), bannedParams(world, group), dealingsParams(world, data, group));
+    Object.assign(params, hqParams(data, group, place), equipmentParams(data, group), merchParams(data, group), accountsParams(world, data, group));
+    if (!needs || needs.includes('bannedCount')) Object.assign(params, bannedParams(world, group));
+    if (!needs || DEALINGS_PARAMS.some((n) => needs.includes(n))) Object.assign(params, dealingsParams(world, data, group));
   }
   if (!needs || needs.includes('opponent')) {
     const opp = clubs?.opponent ?? resolveOpponent(world, data, opponent);

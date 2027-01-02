@@ -125,7 +125,7 @@ function boardDecides(ctx: SimContext, m: Movement, group: Group, vote: Movement
   const { noise } = data.balance.movement.vote;
   const count = { yes: 0, no: 0 };
   for (const v of boardLean(world, data, group, m.proposerId)) {
-    let ballot: MovementVote = 'yes';
+    let ballot: MovementVote;
     if (v.id === world.protagonistId && v.id !== m.proposerId) ballot = vote;
     else ballot = v.utility + (2 * lot(world.seed, m.since, lotKey('movement', 'vote'), v.id) - 1) * noise >= 0 ? 'yes' : 'no';
     if (ballot !== 'abstain') count[ballot] += 1;

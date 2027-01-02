@@ -1,9 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
-import { answerLate, canBeLate, LIBRARY_MS, playAFewStops } from './helpers';
+import { answerLate, canBeLate, CONTINUE, LIBRARY_MS, playAFewStops, simulateToday } from './helpers';
 
 const goTo = (page: Page, name: string) => page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
+
+/** A group ends at the start of the next day. The saved game can have stopped on a day of ours: the match comes first. */
+async function nextDay(page: Page): Promise<void> {
+  await simulateToday(page);
+  await page.getByRole('button', { name: CONTINUE }).click();
+}
 
 /** One game for the whole file: every test imports its own edit of it. */
 let exported = '';
@@ -99,7 +105,7 @@ test('the group ends: every screen opens, and he founds his own', async ({ page 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await open(page, edited({ leads: true, fallen: true }).file);
-  await page.getByRole('button', { name: /^(Continua|Devi decidere)$/ }).click();
+  await nextDay(page);
   await goTo(page, 'Gruppo');
   await expect(page.getByTestId('restart')).toBeVisible({ timeout: 15_000 });
   const nav = page.getByRole('navigation').getByRole('button');
@@ -120,7 +126,7 @@ test('the group ends: every screen opens, and he founds his own', async ({ page 
 test('a name already taken is refused, and the focus is still on the button', async ({ page }) => {
   await canBeLate(page);
   await open(page, edited({ leads: true, fallen: true }).file);
-  await page.getByRole('button', { name: /^(Continua|Devi decidere)$/ }).click();
+  await nextDay(page);
   await goTo(page, 'Gruppo');
   const panel = page.getByTestId('restart');
   await expect(panel).toBeVisible({ timeout: 15_000 });

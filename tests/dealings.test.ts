@@ -27,7 +27,7 @@ import { activeGroups, groupLeaderId } from '@/sim/group/queries';
 import { foundGroup } from '@/sim/group/split';
 import type { Group } from '@/sim/group/types';
 import { as, clubData, relation, setup } from './clubHelpers';
-import { realData, type TestContext } from './helpers';
+import { castOf, realData, type TestContext } from './helpers';
 import { answer, pendingOf } from './movementHelpers';
 
 const real = realData();
@@ -36,6 +36,7 @@ const noScope = { actors: {}, params: {} };
 const chain = (id: string, conditions: Condition[], choices: Record<string, Effect[]>, defaultChoice: string): EventDef =>
   eventDefSchema.parse({
     id,
+    ...castOf(id),
     phase: 'chain',
     repeatable: true,
     cooldownDays: 0,
@@ -347,6 +348,17 @@ describe('the way out', () => {
     expect(asked(ctx)).toEqual([]);
   });
 
+  it('a favour asked to a leader who is gone does not stop the next ones', () => {
+    const { ctx, group } = scene(favours);
+    take(ctx, group, 'merch');
+    end(ctx);
+    expect(group.dealings!.asked).not.toBeNull();
+    removeRole(ctx.world, favours, ctx.world.protagonistId, ROLE.groupLeader);
+    expect(groupLeaderId(group)).not.toBe(ctx.world.protagonistId);
+    end(ctx);
+    expect(group.dealings!.asked).toBeNull();
+  });
+
   it('the event asks for the cost he reads', () => {
     const { ctx, group } = scene(quiet((d) => (d.balance.dealings.door.chance = 1)));
     take(ctx, group, 'merch');
@@ -425,11 +437,14 @@ describe('leaders who are not the protagonist', () => {
     end(ctx);
     expect(group.dealings!.deals.map((x) => x.kind)).toEqual(['merch']);
     expect(asked(ctx)).toEqual([]);
+    const { broker } = group.dealings!;
     for (let i = 0; i < 6 && group.dealings!.deals.length > 0; i++) {
       later(ctx, 30);
       end(ctx);
     }
     expect(group.dealings!.deals).toEqual([]);
+    // The one who has been sent away, not the next one.
+    for (const m of ctx.world.inbox.filter((x) => String(x.bodyKey).startsWith('dealingsMsg.over'))) expect(m.params?.broker).toBe(broker);
     expect(told(ctx)).toEqual(messages);
   });
 

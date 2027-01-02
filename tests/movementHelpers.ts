@@ -12,11 +12,12 @@ import type { Group } from '@/sim/group/types';
 import { movementSystem } from '@/sim/movement/system';
 import type { Movement } from '@/sim/movement/types';
 import { as, clubData, setup } from './clubHelpers';
-import { realData, type TestContext } from './helpers';
+import { castOf, realData, type TestContext } from './helpers';
 
 const asked = (id: string, choices: Record<string, unknown[]>, defaultChoice: string): EventDef =>
   eventDefSchema.parse({
     id,
+    ...castOf(id),
     phase: 'chain',
     repeatable: true,
     cooldownDays: 0,
