@@ -24,6 +24,7 @@ import { practice, readAttribute, writeAttribute } from '@/sim/members/growth';
 import { affiliatedGroup, matchOfEffect, nextMatch, peopleNamed, resolveOpponent, todaysMatch } from './context';
 import { applyClubEffect } from '@/sim/club/eventEffects';
 import { applyMediaEffect } from '@/sim/media/eventEffects';
+import { applyMovementEffect } from '@/sim/movement/events';
 import { applyCurvaEffect } from '@/sim/curva/eventEffects';
 import { answerMerge } from '@/sim/curva/lifecycle';
 import { answerCommonVote } from '@/sim/curva/table';
@@ -41,6 +42,7 @@ import { assignDaspo } from '@/sim/law/justice';
 import { answerAllyCall } from '@/sim/rivals/allyCall';
 import { answerTieVote } from '@/sim/rivals/diplomacy';
 import { changeRivalry, closestFriend, strongestRival } from '@/sim/rivals/relations';
+import { answerTruce, breakTruce, offerTruce } from '@/sim/rivals/truces';
 import { getProtagonist } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
 import type { Member } from '@/sim/members/types';
@@ -273,6 +275,14 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     }
     case 'allyCall':
       answerAllyCall(ctx, e.answer);
+      return;
+    case 'movement':
+      applyMovementEffect(ctx, e);
+      return;
+    case 'truce':
+      if (e.op === 'offer') offerTruce(ctx, scope.clubs?.opponent ?? effectOpponent(ctx, undefined));
+      else if (e.op === 'break') breakTruce(ctx);
+      else answerTruce(ctx, e.op === 'accept');
       return;
     case 'curvaRelation':
     case 'groupRespect':

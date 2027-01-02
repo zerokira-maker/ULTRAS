@@ -135,6 +135,11 @@ export function MatchdayPlanScreen() {
           <div className={styles.panel}>
             <h2><FactWord topic="word.plan.preview" label={t('matchday.previewTitle')} /></h2>
             <p data-testid="plan-it">{t('matchday.preview', { base: view.it.base, planned: view.it.planned })}</p>
+            {view.campaignLoss && (
+              <p className={styles.dim} data-testid="plan-movement">
+                {t('movementUi.plan', { points: view.campaignLoss.toLocaleString(language) })}
+              </p>
+            )}
             <p data-testid="plan-weather"><SkyIcon weather={view.match.weather} />{forecastText(t, view.match.weather)}</p>
             {impactText(t, view.match.impact) && (
               <p className={styles.dim} data-testid="plan-weather-effects">

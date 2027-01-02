@@ -21,9 +21,11 @@ import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import { accusedAmong } from '@/sim/law/eventEffects';
+import { movementParams } from '@/sim/movement/rules';
 import { measureParams } from '@/sim/politics/texts';
 import { closestFriend } from '@/sim/rivals/relations';
 import { allyCallParams } from '@/sim/rivals/ties';
+import { truceParams } from '@/sim/rivals/truces';
 import type { Protagonist } from '@/sim/members/types';
 import type { EffectScope, ScopeClubs, ScopeGroups, ScopeStrangers } from './types';
 
@@ -317,7 +319,7 @@ export function buildParams(
   if (third) params.thirdGroup = third.name;
   const { person } = p.personalLife;
   if (person) Object.assign(params, personParams('partner', person.firstName, person.gender));
-  Object.assign(params, measureParams(world), allyCallParams(world));
+  Object.assign(params, measureParams(world), allyCallParams(world), movementParams(world), truceParams(world, data));
   if (past) Object.assign(params, past);
   if (strangers) Object.assign(params, { woman: strangers.woman.firstName, man: strangers.man.firstName });
   for (const [name, id] of Object.entries(actors)) {

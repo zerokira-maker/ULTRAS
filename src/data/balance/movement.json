@@ -1,0 +1,71 @@
+{
+  "months": [9, 10, 11, 12, 1, 2, 3],
+  "lastDay": "06-10",
+  "minDays": 60,
+  "maxDays": 120,
+  "causes": {
+    "measures": {
+      "card": ["fanCard", "namedTickets"],
+      "guests": ["riskTrips", "regionTrips", "fewerSeats"]
+    },
+    "minLeft": 21,
+    "air": { "prices": 0.35, "tv": 0.35, "months": [9, 10, 11, 1, 2], "days": 90 },
+    "tv": { "days": 45, "matches": 2 }
+  },
+  "ask": 0.5,
+  "npc": { "chance": 0.2, "voteDays": 4 },
+  "vote": { "base": 0.1, "determination": 0.3, "relation": 0.3, "noise": 0.25 },
+  "alone": { "relation": -3, "cohesion": -3 },
+  "curva": { "base": 0.5, "scale": 150 },
+  "join": {
+    "base": 0.05,
+    "honour": 0.03,
+    "relation": 0.06,
+    "reputation": 0.03,
+    "bandwagon": 0.05,
+    "min": 0.004,
+    "max": 0.2,
+    "friends": 0.7,
+    "news": [25, 50]
+  },
+  "pressure": { "base": 1.2, "support": 6, "own": 0.6 },
+  "wear": { "base": 2.4, "spread": 1.6, "match": 1.5, "tiredFrom": 60, "tired": -0.5 },
+  "club": -0.5,
+  "mood": -0.3,
+  "support": { "points": 3 },
+  "outcome": {
+    "pressure": 0.55,
+    "support": 0.5,
+    "wear": 0.2,
+    "honour": 0.05,
+    "noise": 0.18,
+    "won": 0.72,
+    "partial": 0.47,
+    "compromise": 0.24
+  },
+  "effects": {
+    "won": { "respect": 3, "reputation": 5, "publicImage": 2, "cohesion": 3, "morale": 5, "club": 0 },
+    "partial": { "respect": 1, "reputation": 2, "publicImage": 1, "cohesion": 1, "morale": 2, "club": 0 },
+    "compromise": { "respect": 0, "reputation": 1, "publicImage": 1, "cohesion": -1, "morale": -1, "club": 3 },
+    "failed": { "respect": -3, "reputation": -2, "publicImage": 0, "cohesion": -4, "morale": -4, "club": 0 },
+    "withdrawn": { "respect": -1, "reputation": -1, "publicImage": 0, "cohesion": 0, "morale": 0, "club": 1 }
+  },
+  "relief": {
+    "days": 150,
+    "measure": { "won": 0.15, "partial": 0.5 },
+    "kinds": { "won": 0.3, "partial": 0.6 },
+    "tickets": { "won": 0.75, "partial": 0.9 },
+    "turnout": { "won": 1.04, "partial": 1.02 }
+  },
+  "words": { "medium": 30, "high": 60 },
+  "truce": {
+    "days": { "min": 60, "max": 120 },
+    "answerDays": { "min": 2, "max": 5 },
+    "ask": 0.2,
+    "answer": { "base": 0.35, "honour": 0.35, "relation": 0.3, "campaign": 0.2, "joined": 0.2, "min": 0.05, "max": 0.9 },
+    "npc": { "base": 0.1, "honour": 0.3, "aggression": 0.5, "noise": 0.3 },
+    "slip": { "chance": 0.1, "whim": 0.15, "theirs": 0.6, "ourScale": 0.5 },
+    "rivalry": { "made": 1, "kept": 1.5, "broken": 1.5, "refused": 0.3 },
+    "tempt": { "min": 0.3, "max": 0.7 }
+  }
+}

@@ -44,6 +44,11 @@ export function PairCard({
         </strong>{' '}
         ({pair.value})
       </p>
+      {pair.truceUntil && (
+        <p className={styles.notice} data-testid="fanbase-truce">
+          <FactWord topic="word.fanbases.truce" label={t('fanbasesUi.truce', { until: pair.truceUntil })} />
+        </p>
+      )}
       <dl className={cstyles.stats}>
         {/* Of our own curva the page of the group says more. */}
         {[pair.a, pair.b].slice(pair.own ? 1 : 0).map(({ club, honour }) => (

@@ -18,6 +18,7 @@ import { clamp, lot } from '@/sim/football/math';
 import { allMatches } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { pushNews } from '@/sim/media/news';
+import { easedMeasure } from '@/sim/movement/relief';
 import { getRivalry } from '@/sim/rivals/relations';
 import { guestsOut } from './measures';
 import { whereParam } from './texts';
@@ -142,7 +143,7 @@ function kindFor(world: World, data: GameData, cause: Cause, region: string | nu
     if (all.some((m) => m.kind === k) || world.politics.measures.some((m) => m.kind === k)) return 0;
     if (bans(k) && (bansFull || world.politics.measures.some((m) => bans(m.kind)))) return 0;
     if (kinds[k].regional === 'always' && region === null) return 0;
-    return kinds[k].weight[cause.kind];
+    return kinds[k].weight[cause.kind] * easedMeasure(world, data, k);
   };
   return weighted(MEASURE_KINDS, weight, draw(world, 'kind'));
 }

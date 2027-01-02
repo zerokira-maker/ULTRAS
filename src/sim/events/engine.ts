@@ -9,6 +9,7 @@
  * among eligible events (weight x weightMods, less for what has been seen often: novelty),
  * capped by pace.maxRandomPerDay. A decision seen in the last novelty.staleDays comes out only
  * with chance novelty.staleChance: otherwise nothing happens (better than the same thing again).
+ * During a truce nothing that can end in a clash with that fanbase comes out (sim/rivals/truces.ts).
  * Eligible = not exhausted (repeatable / cooldownDays) + actors bound + conditions hold
  * + every param its texts use is resolvable now (no raw {param} is ever shown).
  * Quiet start: in the first balance noEventsDays days of a career the passes skip
@@ -39,7 +40,8 @@ import { pickCurvaGroups } from '@/sim/curva/picks';
 import { recentDeed } from '@/sim/group/honour';
 import { hqOffer } from '@/sim/group/hqEvents';
 import { protagonistLeads } from '@/sim/group/queries';
-import { closestFriend } from '@/sim/rivals/relations';
+import { closestFriend, strongestRival } from '@/sim/rivals/relations';
+import { activeTruce, truceWith } from '@/sim/rivals/truces';
 import { clubDef } from '@/sim/football/defs';
 import { findMatch } from '@/sim/football/state';
 import { affiliatedGroup, bindActors, buildParams, matchOfEffect, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
@@ -76,6 +78,8 @@ interface EventMeta {
   past: PastCondition[];
   /** Deeds of the group its texts can name the other club of ({honourClub}). */
   deeds: Extract<Condition, { type: 'honourReason' }>[];
+  /** Fanbases it can lead to a clash with: not during a truce with them. */
+  clashes: ('match' | 'rival')[];
   /** It is about a trip that has been forbidden. */
   tripBan: boolean;
 }
@@ -114,6 +118,7 @@ function index(data: GameData): EventIndex {
       const conditionClubs = new Set<ClubName>();
       const curvaPicks: CurvaGroupPick[] = [];
       const offers: EventMeta['offers'] = [];
+      const clashes: EventMeta['clashes'] = [];
       const past: PastCondition[] = [];
       const deeds: EventMeta['deeds'] = [];
       let hqOffer: HqOffer | null = null;
@@ -130,6 +135,8 @@ function index(data: GameData): EventIndex {
       walkEffects([...e.effects, ...e.choices.flatMap((c) => c.effects)], (fx) => {
         if (fx.type === 'rivalry' && fx.opponent !== 'rival') clubs.add(fx.opponent === 'friend' ? 'friend' : 'opponent');
         if (fx.type === 'attendMatch') offers.push(fx);
+        if (fx.type === 'clash') clashes.push(fx.opponent === 'rival' ? 'rival' : 'match');
+        if (fx.type === 'truce' && fx.op === 'offer') clubs.add('opponent');
       });
       idx.meta.set(e.id, {
         needs,
@@ -143,6 +150,7 @@ function index(data: GameData): EventIndex {
         deeds,
         tripBan: e.conditions.some((c) => c.type === 'guests' && !c.value),
         offers,
+        clashes,
       });
     }
     cache.set(data, idx);
@@ -187,6 +195,7 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
   const meta = index(ctx.data).meta.get(def.id);
   if (meta?.stand && ((!meta.aware && sectorClosedToday(ctx.world)) || (!meta.tripBan && tripBannedToday(ctx.world, ctx.data)))) return null;
   if (meta?.offers.some((offer) => cannotEnter(ctx, offer))) return null;
+  if (activeTruce(ctx.world) && meta?.clashes.some((with_) => truceWith(ctx.world, with_ === 'rival' ? strongestRival(ctx.world, ctx.world.followedClubId) : resolveOpponent(ctx.world, ctx.data, 'auto')))) return null;
   const trial = def.conditions.find((c) => c.type === 'trial' && c.who === 'member');
   const actors = bindActors(ctx, def.actors, inherited?.actors, trial?.type === 'trial' ? trial : {});
   if (!actors) return null;

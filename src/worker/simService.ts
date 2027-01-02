@@ -36,6 +36,7 @@ import type {
 } from '@/sim/career/views';
 import * as groupViews from '@/sim/group/views';
 import { getCurvaLife, type CurvaLifeView } from '@/sim/curva/views';
+import { getMovement, type MovementView } from '@/sim/movement/views';
 import { getClubAffairs, type ClubAffairsView } from '@/sim/club/views';
 import { getPurse, type PurseView } from '@/sim/economy/purseViews';
 import { getEconomy, type EconomyView } from '@/sim/economy/views';
@@ -190,6 +191,8 @@ export interface SimWorkerApi {
   getCurva(clubId?: string): Promise<CurvaView>;
   /** Followed curva: trends, common decisions, mediation, story (sim/curva/views.ts). */
   getCurvaLife(): Promise<CurvaLifeView>;
+  /** National campaign against modern football: the one under way, what could be started. */
+  getMovement(): Promise<MovementView>;
   /** SLO, requests, campaign, sanctions, closed sector of the followed club («Società»: sim/club/views.ts). */
   getClubAffairs(): Promise<ClubAffairsView>;
   /** Books of our group: months, seasons, forecast, legal fund («Economia»: sim/economy/views.ts). */
@@ -428,6 +431,9 @@ export function createSimService(deps: SimServiceDeps): SimWorkerApi {
     },
     async getCurvaLife() {
       return query((w, d) => getCurvaLife(w, d));
+    },
+    async getMovement() {
+      return query((w, d) => getMovement(w, d));
     },
     async getClubAffairs() {
       return query((w, d) => getClubAffairs(w, d));

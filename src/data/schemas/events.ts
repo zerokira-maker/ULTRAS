@@ -25,6 +25,7 @@ import { MERCH, type Merch } from './merchBalance';
 import { MEASURE_KINDS, type MeasureKind } from './politicsBalance';
 import { GIVE_TO, type GiveTo } from './purseBalance';
 import { HONOUR_KINDS, type HonourKind } from './honourBalance';
+import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES, type MovementCause, type MovementOutcome } from './movementBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
@@ -215,6 +216,19 @@ export type Condition =
    * to the end of a story. False without a group; the event does not fire when its texts name a club and there was none.
    */
   | { type: 'honourReason'; kinds: HonourKind[]; withinDays: number }
+  /**
+   * M11: national campaign against modern football (sim/movement), {cause}. on: our group carries one / does not. open: one can
+   * be started now. causes: of the one under way, or with `open` of what there is to fight against. Support of the other
+   * fanbases and tiredness of our people 0-100, only while it is under way.
+   */
+  | { type: 'movement'; on?: boolean; open?: true; causes?: MovementCause[]; minSupport?: number; maxSupport?: number; minWear?: number; maxWear?: number }
+  /** M11: a campaign of ours ended in the last N days, {cause}. Without outcomes: also one we stopped ourselves. */
+  | { type: 'movementOver'; outcomes?: MovementOutcome[]; withinDays: number }
+  /**
+   * M11: a truce with a rival fanbase is in force (sim/rivals/truces.ts), {truceClub} and {truceUntil}; with 'match': with the
+   * {opponent}. on false: none, and none asked; endedWithin / brokenBy: the last one.
+   */
+  | { type: 'truce'; on: boolean; with?: 'match' | 'any'; endedWithin?: number; brokenBy?: 'us' | 'them' }
   /** M7: the protagonist's group leads (true) / does not lead (false) the curva. */
   | { type: 'hegemony'; value: boolean }
   /** M7: relation of the followed club with the protagonist's group (-100..100). False without a group. */
@@ -433,6 +447,24 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('honour'), ...range }),
     z.object({ type: z.literal('honourReason'), kinds: z.array(z.enum(HONOUR_KINDS)).min(1), withinDays: z.number().int().min(0) }),
+    z.object({
+      type: z.literal('movement'),
+      on: z.boolean().optional(),
+      open: z.literal(true).optional(),
+      causes: z.array(z.enum(MOVEMENT_CAUSES)).min(1).optional(),
+      minSupport: z.number().min(0).max(100).optional(),
+      maxSupport: z.number().min(0).max(100).optional(),
+      minWear: z.number().min(0).max(100).optional(),
+      maxWear: z.number().min(0).max(100).optional(),
+    }),
+    z.object({ type: z.literal('movementOver'), outcomes: z.array(z.enum(MOVEMENT_OUTCOMES)).min(1).optional(), withinDays: z.number().int().min(0) }),
+    z.object({
+      type: z.literal('truce'),
+      on: z.boolean(),
+      with: z.enum(['match', 'any']).optional(),
+      endedWithin: z.number().int().min(0).optional(),
+      brokenBy: z.enum(['us', 'them']).optional(),
+    }),
     z.object({ type: z.literal('hegemony'), value: z.boolean() }),
     z.object({ type: z.literal('clubRelation'), ...range }),
     z.object({
@@ -600,6 +632,16 @@ export type Effect =
    * leave / stay: on the morning of the day; join / skip: whether he goes with the others.
    */
   | { type: 'allyCall'; answer: AllyAnswer }
+  /**
+   * M11: national campaign (sim/movement/campaign.ts), {cause}. start: his yes, alone or through the board; vote: his ballot;
+   * push: pressure +/- delta; wear: tiredness of our people +/- delta; withdraw: it ends here. Nothing when there is none.
+   */
+  | { type: 'movement'; op: 'start' | 'vote' | 'push' | 'wear' | 'withdraw'; vote?: 'yes' | 'no' | 'abstain'; delta?: number }
+  /**
+   * M11: truces (sim/rivals/truces.ts). accept / refuse: his answer to theirs; offer: we ask the {opponent} of the texts, and a
+   * message tells the answer some days later; break: we break the one in force.
+   */
+  | { type: 'truce'; op: 'accept' | 'refuse' | 'offer' | 'break' }
   /** M10: in the days before the vote of no confidence he has called: added to what every voter thinks of him (sim/career/motion.ts). */
   | { type: 'motionPush'; delta: number }
   /**
@@ -791,6 +833,16 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
     z.object({ type: z.literal('tieVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
     z.object({ type: z.literal('honour'), kind: z.enum(HONOUR_KINDS), scale: z.number().min(0).max(2).optional() }),
     z.object({ type: z.literal('allyCall'), answer: z.enum(ALLY_ANSWERS) }),
+    z
+      .object({
+        type: z.literal('movement'),
+        op: z.enum(['start', 'vote', 'push', 'wear', 'withdraw']),
+        vote: z.enum(['yes', 'no', 'abstain']).optional(),
+        delta: z.number().min(-50).max(50).optional(),
+      })
+      .refine((e) => (e.op === 'vote') === (e.vote !== undefined), 'vote needs a ballot, and only vote has one')
+      .refine((e) => (e.op === 'push' || e.op === 'wear') === (e.delta !== undefined), 'push and wear need a delta, and only they have one'),
+    z.object({ type: z.literal('truce'), op: z.enum(['accept', 'refuse', 'offer', 'break']) }),
     z.object({ type: z.literal('motionPush'), delta: z.number().min(-1).max(1) }),
     z.object({
       type: z.literal('curvaRelation'),

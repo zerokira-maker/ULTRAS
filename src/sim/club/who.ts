@@ -18,6 +18,7 @@ export const CLUB_ERRORS = [
   'leaderOnly',
   'campaignOn',
   'campaignPause',
+  'movementOn',
   'tooEarly',
   'noCampaign',
   'picketPause',

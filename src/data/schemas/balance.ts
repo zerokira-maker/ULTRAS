@@ -14,6 +14,7 @@ import { accountsBalanceSchema } from './accountsBalance';
 import { politicsBalanceSchema } from './politicsBalance';
 import { goalsBalanceSchema } from './goalsBalance';
 import { honourBalanceSchema } from './honourBalance';
+import { movementBalanceSchema } from './movementBalance';
 import { purseBalanceSchema } from './purseBalance';
 import { merchBalanceSchema } from './merchBalance';
 import { clashesBalanceSchema } from './clashesBalance';
@@ -166,6 +167,7 @@ export const balanceSchema = z.object({
   accounts: accountsBalanceSchema,
   purse: purseBalanceSchema,
   honour: honourBalanceSchema,
+  movement: movementBalanceSchema,
   clashes: clashesBalanceSchema,
   justice: justiceBalanceSchema,
   law: lawBalanceSchema,
@@ -196,6 +198,7 @@ export type { MerchBalance } from './merchBalance';
 export type { AccountsBalance } from './accountsBalance';
 export type { PurseBalance } from './purseBalance';
 export type { HonourBalance } from './honourBalance';
+export type { MovementBalance } from './movementBalance';
 export type { ClashesBalance } from './clashesBalance';
 export type { JusticeBalance } from './justiceBalance';
 export type { LawBalance } from './lawBalance';

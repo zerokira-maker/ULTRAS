@@ -1,0 +1,1974 @@
+{
+  "events": [
+    {
+      "id": "mv-start-leader",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "actors": {
+        "proposer": {
+          "pick": "groupMember",
+          "minLevel": 1
+        }
+      },
+      "subject": "proposer",
+      "expiresInDays": 5,
+      "choices": [
+        {
+          "id": "start",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "start"
+            },
+            {
+              "type": "relation",
+              "actor": "proposer",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.mv-start-leader.outcome.start"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "proposer",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.mv-start-leader.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "mv-start-vote",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "expiresInDays": 5,
+      "choices": [
+        {
+          "id": "yes",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "vote",
+              "vote": "yes"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "vote",
+              "vote": "no"
+            }
+          ]
+        },
+        {
+          "id": "abstain",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "vote",
+              "vote": "abstain"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "abstain"
+    },
+    {
+      "id": "mv-start-propose",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "expiresInDays": 5,
+      "choices": [
+        {
+          "id": "propose",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "start"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.mv-start-propose.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "mv-truce-asked",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "hothead",
+      "expiresInDays": 4,
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "truce",
+              "op": "accept"
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-asked.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "truce",
+              "op": "refuse"
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-asked.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "mv-truce-tempted",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "hothead",
+      "expiresInDays": 1,
+      "choices": [
+        {
+          "id": "break",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "truce",
+              "op": "break"
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-tempted.outcome.break"
+            }
+          ]
+        },
+        {
+          "id": "hold",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "honour",
+              "kind": "wordKept",
+              "scale": 0.5
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-tempted.outcome.hold"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "hold"
+    },
+    {
+      "id": "mv-flyers",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "movement",
+          "on": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "hand",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "sociability"
+              ],
+              "difficulty": 10,
+              "success": [
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-flyers.outcome.handOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-flyers.outcome.handBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cars",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-flyers.outcome.cars"
+            }
+          ]
+        },
+        {
+          "id": "half",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.mv-flyers.outcome.half"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cars"
+    },
+    {
+      "id": "mv-silence",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "movement",
+          "on": true
+        },
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "expiresInDays": 1,
+      "choices": [
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-silence.outcome.silent"
+            }
+          ]
+        },
+        {
+          "id": "sing",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-silence.outcome.sing"
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-silence.outcome.late"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "mv-price",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "movement",
+          "on": true,
+          "causes": [
+            "prices"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "lend",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 7
+            },
+            {
+              "type": "message",
+              "key": "event.mv-price.outcome.lend"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "movement",
+                      "op": "push",
+                      "delta": 5
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.mv-price.outcome.tellOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "movement",
+                      "op": "push",
+                      "delta": 1
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": -7
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.mv-price.outcome.tellBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pass",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.mv-price.outcome.pass"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "pass"
+    },
+    {
+      "id": "mv-tv-hours",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "movement",
+          "on": true,
+          "causes": [
+            "tv"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "banner",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 10
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -10
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "movement",
+              "op": "wear",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-tv-hours.outcome.banner"
+            }
+          ]
+        },
+        {
+          "id": "drive",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-tv-hours.outcome.drive"
+            }
+          ]
+        },
+        {
+          "id": "shrug",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -4
+            },
+            {
+              "type": "movement",
+              "op": "wear",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-tv-hours.outcome.shrug"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shrug"
+    },
+    {
+      "id": "mv-card",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "movement",
+          "on": true,
+          "causes": [
+            "card"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "keep",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 6
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-card.outcome.keep"
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -12
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 4
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-card.outcome.tell"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "negotiation"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-card.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -6
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-card.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "keep"
+    },
+    {
+      "id": "mv-truce-match",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "truce",
+          "on": true,
+          "with": "match"
+        },
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
+          "type": "guests",
+          "value": true,
+          "match": "today"
+        }
+      ],
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "hothead",
+      "expiresInDays": 1,
+      "choices": [
+        {
+          "id": "near",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-match.outcome.near"
+            }
+          ]
+        },
+        {
+          "id": "warn",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -7
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-match.outcome.warn"
+            }
+          ]
+        },
+        {
+          "id": "joke",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-truce-match.outcome.joke"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "near"
+    },
+    {
+      "id": "mv-after-failed",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "movementOver",
+          "outcomes": [
+            "failed"
+          ],
+          "withinDays": 30
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "bin",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-after-failed.outcome.bin"
+            }
+          ]
+        },
+        {
+          "id": "reuse",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": -3
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-after-failed.outcome.reuse"
+            }
+          ]
+        },
+        {
+          "id": "keep",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-after-failed.outcome.keep"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "bin"
+    },
+    {
+      "id": "mv-who-else",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "movement",
+          "on": true,
+          "maxSupport": 45
+        }
+      ],
+      "leaderOnly": true,
+      "important": true,
+      "choices": [
+        {
+          "id": "truth",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "negotiation"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": 5
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-who-else.outcome.truthOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-who-else.outcome.truthBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inflate",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "movement",
+                      "op": "push",
+                      "delta": 5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.mv-who-else.outcome.inflateOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "movement",
+                      "op": "push",
+                      "delta": -5
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.mv-who-else.outcome.inflateBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "visit",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -60
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "condition",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-who-else.outcome.visit"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "truth"
+    },
+    {
+      "id": "mv-microphone",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "movement",
+          "on": true,
+          "minSupport": 60
+        }
+      ],
+      "actors": {
+        "second": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        }
+      },
+      "subject": "second",
+      "important": true,
+      "choices": [
+        {
+          "id": "you",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "second",
+              "delta": -3
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "charisma"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 3
+                },
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-microphone.outcome.youOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-microphone.outcome.youBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "second",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 2,
+              "target": "second"
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-microphone.outcome.second"
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "second",
+              "delta": -3
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 2
+            },
+            {
+              "type": "movement",
+              "op": "wear",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-microphone.outcome.paper"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "paper"
+    },
+    {
+      "id": "mv-tired",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "movement",
+          "on": true,
+          "minWear": 60
+        }
+      ],
+      "actors": {
+        "veteran": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4,
+          "minYears": 6
+        },
+        "keen": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "veteran",
+      "leaderOnly": true,
+      "important": true,
+      "choices": [
+        {
+          "id": "stop",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "withdraw"
+            },
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": -9
+            },
+            {
+              "type": "message",
+              "key": "event.mv-tired.outcome.stop"
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "wear",
+              "delta": -14
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": 3
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.mv-tired.outcome.rest"
+            }
+          ]
+        },
+        {
+          "id": "on",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 4
+            },
+            {
+              "type": "movement",
+              "op": "wear",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.mv-tired.outcome.on"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "rest"
+    },
+    {
+      "id": "mv-club-call",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "movement",
+          "on": true
+        },
+        {
+          "type": "clubRelation",
+          "min": -40
+        }
+      ],
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "move",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 5
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-club-call.outcome.move"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -5
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-club-call.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "public",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": -10
+            },
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 5
+            },
+            {
+              "type": "groupImage",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-club-call.outcome.public"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "mv-studio",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 3
+        },
+        {
+          "type": "movement",
+          "on": true
+        },
+        {
+          "type": "media",
+          "speaks": true
+        }
+      ],
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": 5
+                },
+                {
+                  "type": "groupImage",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-studio.outcome.goOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "movement",
+                  "op": "push",
+                  "delta": -2
+                },
+                {
+                  "type": "groupImage",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.mv-studio.outcome.goBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "text",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "movement",
+              "op": "push",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-studio.outcome.text"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-studio.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "text"
+    },
+    {
+      "id": "mv-ask-truce",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "movement",
+          "on": true
+        },
+        {
+          "type": "truce",
+          "on": false
+        },
+        {
+          "type": "rivalry",
+          "with": "match",
+          "types": [
+            "rival",
+            "hatred"
+          ]
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 20
+        }
+      ],
+      "actors": {
+        "envoy": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "envoy",
+      "leaderOnly": true,
+      "important": true,
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "truce",
+              "op": "offer"
+            },
+            {
+              "type": "relation",
+              "actor": "envoy",
+              "delta": 4
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "envoy",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.mv-ask-truce.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "mv-broken-word",
+      "phase": "morning",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "truce",
+          "on": false,
+          "brokenBy": "them",
+          "endedWithin": 20
+        }
+      ],
+      "actors": {
+        "hothead": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        },
+        "calm": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4,
+          "minYears": 4
+        }
+      },
+      "subject": "hothead",
+      "important": true,
+      "choices": [
+        {
+          "id": "call",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "calm",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -5
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "practice",
+                      "key": "negotiation",
+                      "amount": 4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.mv-broken-word.outcome.callOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.mv-broken-word.outcome.callBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -3
+            },
+            {
+              "type": "relation",
+              "actor": "calm",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.mv-broken-word.outcome.tell"
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "calm",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-broken-word.outcome.open"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "tell"
+    },
+    {
+      "id": "mv-credit",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "movementOver",
+          "outcomes": [
+            "won",
+            "partial"
+          ],
+          "withinDays": 30
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "names",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "clubRelation",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.mv-credit.outcome.names"
+            }
+          ]
+        },
+        {
+          "id": "dinner",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-credit.outcome.dinner"
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "practice",
+              "key": "determination",
+              "amount": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.mv-credit.outcome.more"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "names"
+    }
+  ]
+}

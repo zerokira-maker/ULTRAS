@@ -23,6 +23,7 @@ import type { Match } from '@/sim/football/types';
 import { practice } from '@/sim/members/growth';
 import { canPay, getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import { changeRelation } from '@/sim/members/relations';
+import { easedTicket } from '@/sim/movement/relief';
 import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { Protagonist } from '@/sim/members/types';
 import { settleWork } from './work';
@@ -88,7 +89,7 @@ function fullCost(world: World, data: GameData, p: Protagonist, m: Match): numbe
   if (isHomeMatch(world, m)) {
     if (p.career.seasonTicketSeason === world.season || standClosed(world, data, p, m)) return 0;
     const tier = tierOfClub(world, data, world.followedClubId);
-    return homeTicket(world, data, cfg.homePriceByTier[tier - 1] ?? cfg.homePriceByTier[cfg.homePriceByTier.length - 1] ?? 0);
+    return easedTicket(world, data, homeTicket(world, data, cfg.homePriceByTier[tier - 1] ?? cfg.homePriceByTier[cfg.homePriceByTier.length - 1] ?? 0));
   }
   // M5: with a group trip the protagonist pays his share (ticket + part of the transport).
   const travel = world.matchdayPlans?.[m.id]?.travel;

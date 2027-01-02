@@ -102,6 +102,8 @@ export const isStale = (world: World, data: GameData, c: Campaign): boolean =>
 export function campaignBlock(world: World, data: GameData): ClubError | null {
   const a = world.clubAffairs;
   if (a?.campaign) return 'campaignOn';
+  // One voice at a time (sim/movement/rules.ts looks here the other way round).
+  if (world.movement?.campaign) return 'movementOn';
   if (a?.nextCampaignOn && world.date < a.nextCampaignOn) return 'campaignPause';
   const { rounds, over } = clubForm(world, data);
   return over || rounds < data.balance.club.campaign.minRounds ? 'tooEarly' : null;

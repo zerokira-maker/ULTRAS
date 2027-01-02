@@ -39,6 +39,8 @@ export const HONOUR_KINDS = [
   'mourningIgnored',
   'wordKept',
   'wordBroken',
+  'truceKept',
+  'truceBroken',
 ] as const;
 export type HonourKind = (typeof HONOUR_KINDS)[number];
 

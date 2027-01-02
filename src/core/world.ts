@@ -9,6 +9,7 @@
  * M4a: liveMatch, matchReports (sim/football/liveTypes.ts).
  * M4b: matchdayPlans, chantKnowledge (sim/support/types.ts).
  * M5: rivalries (sim/rivals), clashes (sim/clashes), law (sim/law), trips (sim/trips).
+ * M11: movement, truces (optional).
  * M7: diplomacy, curva, clubAffairs (optional, filled by their system), media (sim/media).
  * Later phases add the domain state from
  * CLAUDE.md sez. 27 as top-level fields (leagues, clubs, fanbases, groups,
@@ -35,7 +36,8 @@ import { createMedia, emptyMediaState } from '@/sim/media/state';
 import type { MediaState } from '@/sim/media/types';
 import { emptyEventsState, type EventsState } from '@/sim/events/types';
 import { generatePeopleWorld, type ProtagonistSetup } from '@/sim/career/setup';
-import type { DiplomacyState, Rivalry } from '@/sim/rivals/types';
+import type { DiplomacyState, Rivalry, TrucesState } from '@/sim/rivals/types';
+import type { MovementState } from '@/sim/movement/types';
 import type { ClubAffairs } from '@/sim/club/types';
 import type { BannersState } from '@/sim/banners/types';
 import type { CurvaState } from '@/sim/curva/types';
@@ -172,6 +174,10 @@ export interface World {
   rivalries: Record<string, Rivalry>;
   /** Motions on our twinnings (sim/rivals/diplomacy.ts). Absent: none yet. */
   diplomacy?: DiplomacyState;
+  /** Truces of our fanbase with the rival ones (sim/rivals/truces.ts). Absent: never one. */
+  truces?: TrucesState;
+  /** National campaigns against modern football (sim/movement). Absent: never one. */
+  movement?: MovementState;
   /** Life of the followed curva and its common decisions (sim/curva). Absent until its first use. */
   curva?: CurvaState;
   /** Stolen pezze, groups that end and are born for them (sim/banners). Absent until the first one. */

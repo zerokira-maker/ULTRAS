@@ -11,6 +11,7 @@
  *   - otherwise the leader chooses (leaderChoice); if it comes to a fight and the protagonist is
  *     there, he gets a decision on his own stance (front, rear, protect, flee);
  *   - protagonist absent: everything is resolved at once (only messages and news).
+ * A truce with them stops it here, whoever wanted it: { ok: false }, unless somebody breaks it (sim/rivals/truces.ts).
  * Illegal loot: keep / discard decision (decision.lootLevel) or the leader's call.
  * Decisions use the inbox 'decision' messages and the usual resolveDecision command
  * (sim/clashes/decision.ts plugs into sim/events/engine.ts and views.ts).
@@ -29,6 +30,7 @@ import { findMatch } from '@/sim/football/state';
 import { groupLeaderId, protagonistGroupId } from '@/sim/group/queries';
 import { getProtagonist, hasActiveDaspo, isInjured } from '@/sim/members/people';
 import type { Member } from '@/sim/members/types';
+import { truceStops } from '@/sim/rivals/truces';
 import { takenTo } from '@/sim/support/brought';
 import { applyClash, clubName, finalizeClash, helpParams, settleLoot } from './consequences';
 import { alliesFor } from './allies';
@@ -299,6 +301,7 @@ export function openClash(ctx: SimContext, input: OpenClashInput): OpenClashResu
   // A curva left without groups has nobody to send.
   if (world.fanbases[input.opponentClubId] && curvaGroups(world, input.opponentClubId).length === 0)
     return { ok: false, errorKey: `${ERR}.unknownOpponent` };
+  if (truceStops(ctx, input.opponentClubId, input.place)) return { ok: false, errorKey: `${ERR}.truce` };
   const context = buildClashContext(ctx, input, groupId);
   const id = newId(world, 'clash');
   if (protagonistDecidesGroup(ctx, context)) {

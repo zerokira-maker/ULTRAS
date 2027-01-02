@@ -603,7 +603,8 @@
     },
     "clash": {
       "noGroup": "Per prendere parte a uno scontro serve un gruppo.",
-      "unknownOpponent": "Tifoseria avversaria sconosciuta."
+      "unknownOpponent": "Tifoseria avversaria sconosciuta.",
+      "truce": "C'è una tregua con questa tifoseria."
     },
     "noGame": "Nessuna partita in corso.",
     "generic": "Si è verificato un errore.",
@@ -792,12 +793,24 @@
       "leaderOnly": "Lo decide solo chi guida il gruppo.",
       "campaignOn": "C'è già una contestazione in corso.",
       "campaignPause": "L'ultima contestazione è troppo recente: il gruppo non ne reggerebbe subito un'altra.",
+      "movementOn": "C'è già una campagna nazionale contro il calcio moderno: una cosa alla volta.",
       "tooEarly": "Non è il momento: il campionato è appena cominciato, oppure è già finito.",
       "noCampaign": "Non c'è nessuna contestazione in corso.",
       "picketPause": "L'ultimo presidio è troppo recente: serve tempo prima di farne un altro.",
       "matchToday": "Oggi si gioca: il presidio va fatto un altro giorno.",
       "noClosure": "Il settore non è chiuso.",
       "closureLate": "È troppo tardi: si gioca oggi e la decisione è presa."
+    },
+    "movement": {
+      "notMember": "Non fai parte di nessun gruppo.",
+      "role": "Una campagna la decide chi guida il gruppo. La possono proporre i responsabili delle relazioni esterne e della comunicazione.",
+      "leaderOnly": "Lo decide solo chi guida il gruppo.",
+      "on": "Una campagna è già in corso, o aspetta il voto del direttivo.",
+      "clubCampaign": "C'è già una contestazione contro l'allenatore o la presidenza: una cosa alla volta.",
+      "season": "Per questa stagione se n'è già parlato: se ne riparla la prossima.",
+      "noCause": "Adesso non c'è niente contro cui muovere tutta l'Italia.",
+      "tooLate": "Non è il periodo: una campagna dura mesi, e deve finire prima dell'estate.",
+      "none": "Non c'è nessuna campagna in corso."
     },
     "media": {
       "notMember": "Non fai parte di nessun gruppo.",
@@ -16758,6 +16771,511 @@
           "body": "Viene storta, ma si legge. Due giorni dopo il proprietario del muro fa denuncia, e in questura qualcuno chiede chi si trova lì davanti la sera."
         }
       }
+    },
+    "mv-start-leader": {
+      "title": "Chi comincia",
+      "body": {
+        "v1": "Ne parlano in molte curve e nessuno comincia. {proposer} appoggia sul tavolo un foglio con una riga sola: una campagna nazionale contro {cause}, con il gruppo {group} in testa. Ci vorranno mesi, e ogni partita costerà un po' di voce.",
+        "v2": "«Se aspettiamo gli altri, aspettiamo sempre.» {proposer} vuole che sia il gruppo {group} a chiamare le altre curve contro {cause}. Nella lista delle telefonate c'è anche gente con cui di solito non parlate affatto."
+      },
+      "choice": {
+        "start": "Si comincia",
+        "no": "Non tocca a noi"
+      },
+      "outcome": {
+        "start": {
+          "title": "Le prime telefonate",
+          "body": "La prima dura quaranta secondi: «Mandateci due righe e vi diciamo.» {proposer} le scrive, le accorcia e le manda a tutte le curve della lista. Ora tocca a loro."
+        },
+        "no": {
+          "title": "Il foglio resta lì",
+          "body": "Dici che il gruppo ha già abbastanza da fare. {proposer} si riprende il foglio. Se comincerà qualcun altro, chiede, almeno si potrà aderire?"
+        }
+      }
+    },
+    "mv-start-vote": {
+      "title": "Si vota la campagna",
+      "body": {
+        "v1": "{leader} mette ai voti la campagna contro {cause}: si chiamano le altre curve, si espone il gruppo {group}, per qualche mese si canta meno. In direttivo c'è chi sta già contando i favorevoli.",
+        "v2": "«Voglio un sì convinto oppure un no.» {leader} propone al direttivo una campagna nazionale contro {cause}, con il gruppo {group} in testa. Chi è contrario dice che la curva si stanca presto. Chi è a favore dice la stessa cosa dei dirigenti."
+      },
+      "choice": {
+        "yes": "Vota a favore",
+        "no": "Vota contro",
+        "abstain": "Ti astieni"
+      }
+    },
+    "mv-start-propose": {
+      "title": "Una prima mossa",
+      "body": {
+        "v1": "Ti hanno scritto da tre curve, tutte contro {cause}, e tutte in attesa che si muova qualcun altro. I contatti li hai tu. Per mettere in testa il gruppo {group} serve il voto del direttivo.",
+        "v2": "Hai un elenco di chi risponde al telefono, curva per curva. Contro {cause} potrebbero starci in parecchi, se qualcuno facesse la prima mossa. Puoi portare la proposta al direttivo del gruppo {group}, con il tuo nome sopra."
+      },
+      "choice": {
+        "propose": "Porti la proposta in direttivo",
+        "leave": "Lasci perdere"
+      },
+      "outcome": {
+        "leave": {
+          "title": "Non adesso",
+          "body": "A chi ti chiede rispondi che non è il momento. Uno ci resta male, un altro ti ringrazia: non sapeva come dirlo ai suoi."
+        }
+      }
+    },
+    "mv-truce-asked": {
+      "title": "Una tregua a tempo",
+      "body": {
+        "v1": "Il messaggio viene dalla curva {opponent, del}: «Contro {cause} siamo dalla stessa parte. Fra noi ci si ferma fino {truceUntil, al_day}, poi si vedrà.» Vogliono una risposta tua, di persona. {hothead} l'ha letto sopra la tua spalla.",
+        "v2": "Un numero sconosciuto, una voce calma: chiama dalla curva {opponent, del}. Propone una tregua fino {truceUntil, al_day}, per la campagna contro {cause}. «Voi tenete i vostri, noi teniamo i nostri.» {hothead}, lì accanto, fa no con la testa."
+      },
+      "choice": {
+        "accept": "Accetti la tregua",
+        "refuse": "Niente tregue"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Con una scadenza",
+          "body": "«Va bene, fino {truceUntil, al_day}.» Ai vostri lo dici di persona, a uno a uno quando puoi. In parecchi annuiscono. {hothead} chiede che cosa succede se sono loro a cominciare."
+        },
+        "refuse": {
+          "title": "Come prima",
+          "body": "«Peccato», dicono, e non sembrano sorpresi. La campagna va avanti lo stesso, da una parte e dall'altra. {hothead} racconta la telefonata a chiunque entri."
+        }
+      }
+    },
+    "mv-truce-tempted": {
+      "title": "Un'occasione",
+      "body": {
+        "v1": "«Sono in sei, in un parcheggio, e hanno dietro uno striscione.» {hothead} ha ancora il telefono in mano. I sei sono della curva {truceClub, del}, e con loro c'è una tregua fino {truceUntil, al_day}.",
+        "v2": "Stasera alcuni della curva {truceClub, del} passano di qui, con una macchina sola. {hothead} ha saputo a che ora. La tregua scade {truceUntil, il_day}. «Chi vuoi che lo venga a sapere?»"
+      },
+      "choice": {
+        "break": "Dai il via",
+        "hold": "La parola data vale"
+      },
+      "outcome": {
+        "break": {
+          "title": "La tregua è finita",
+          "body": "Dici di sì, e da quel momento con la curva {truceClub, del} la tregua non c'è più. {hothead} sta già telefonando. Nelle altre curve, entro domani, lo sapranno tutti."
+        },
+        "hold": {
+          "title": "Nessuno si muove",
+          "body": "{hothead} ti chiede se stai scherzando. Poi si siede, lontano da te. Quelli della curva {truceClub, del} ripartono senza sapere niente."
+        }
+      }
+    },
+    "mv-flyers": {
+      "title": "Trecento volantini",
+      "body": {
+        "v1": "{leader} ti mette in mano due pacchi di volantini contro {cause}. «Fuori dagli altri settori, non dalla curva. Qui la pensano già come noi.» {mate} viene con te e guarda l'ora.",
+        "v2": "Trecento volantini contro {cause} e un cancello dove di solito non vi fermate mai: quello della tribuna. {leader} li vuole finiti entro mezzogiorno. {mate} propone di lasciarli sui parabrezza e andare a fare colazione."
+      },
+      "choice": {
+        "hand": "Li date a mano, uno per uno",
+        "cars": "Li lasciate sui parabrezza",
+        "half": "Ne distribuite la metà"
+      },
+      "outcome": {
+        "handOk": {
+          "title": "Mani vuote",
+          "body": "Una signora abbonata da trent'anni ne legge uno fino in fondo, poi ne chiede altri cinque per la sua fila. A mezzogiorno i pacchi sono finiti. {leader} manda un altro gruppetto al cancello dopo."
+        },
+        "handBad": {
+          "title": "Nel cestino dopo",
+          "body": "«Fate casino voi e poi paghiamo noi.» Te lo dicono in tre modi diversi. Altri lo prendono per educazione e lo buttano nel cestino più avanti. Qualcuno, pochi, lo mette in tasca."
+        },
+        "cars": {
+          "title": "Carta per terra",
+          "body": "In venti minuti avete finito. La sera il parcheggio è coperto di carta con sopra il nome del gruppo, e una radio locale ne parla."
+        },
+        "half": {
+          "title": "Il secondo pacco",
+          "body": "L'altro pacco resta nel bagagliaio. Due settimane dopo lo trova {leader}, cercando una corda, e te lo ridà davanti a tutti."
+        }
+      }
+    },
+    "mv-silence": {
+      "title": "Un quarto d'ora zitti",
+      "body": {
+        "v1": "Oggi per i primi quindici minuti la curva non canta: è la protesta contro {cause}. {mate} ti telefona presto. «Io allo stadio ci vado per cantare. Tu che fai?»",
+        "v2": "«Niente cori e niente battimani fino al quindicesimo.» L'ordine di {leader} è arrivato stamattina, contro {cause}. {mate} porta un nipote allo stadio per la prima volta, e i cori glieli aveva promessi."
+      },
+      "choice": {
+        "silent": "Starai in silenzio, e lo dici in giro",
+        "sing": "Se viene da cantare, canterai",
+        "late": "Entrate al sedicesimo"
+      },
+      "outcome": {
+        "silent": {
+          "title": "Passaparola",
+          "body": "Scrivi a quelli che stanno di solito nella tua fila: si sta zitti tutti, altrimenti non si capisce. Rispondono quasi tutti di sì. {mate} dice che un quarto d'ora è lungo."
+        },
+        "sing": {
+          "title": "Letto anche da altri",
+          "body": "{mate} è d'accordo con te. Lo avevi scritto nella chat sbagliata, però, e nel giro di dieci minuti {leader} vuole sapere se è uno scherzo. Rispondi di no."
+        },
+        "late": {
+          "title": "Al bar di fronte",
+          "body": "Vi date appuntamento al bar di fronte ai cancelli: si entra a protesta finita. Non è quello che ha chiesto {leader}, che voleva la curva piena e muta."
+        }
+      }
+    },
+    "mv-price": {
+      "title": "Una partita sì e una no",
+      "body": {
+        "v1": "{mate} ha fatto il conto dietro uno scontrino: biglietti, benzina, un panino. «Ai prezzi di adesso, una partita sì e una no.» Nei volantini del gruppo {group} c'è scritto lo stesso, con parole più grosse.",
+        "v2": "«La prossima la sento alla radio.» {mate} lo dice ridendo, ma il posto accanto al tuo resterà vuoto. Con la campagna contro {cause} in corso, è proprio la storia che servirebbe raccontare."
+      },
+      "choice": {
+        "lend": "Metti tu 20 €",
+        "tell": "Chiedi a {mate} di raccontarlo",
+        "pass": "Cambi discorso"
+      },
+      "outcome": {
+        "lend": {
+          "title": "Un foglietto firmato",
+          "body": "{mate} li prende, poi ti scrive la cifra su un foglietto e lo firma. Ti dice di non perderlo, e non sta scherzando."
+        },
+        "tellOk": {
+          "title": "Altri conti",
+          "body": "{mate} detta e tu scrivi. Il testo esce con le cifre una sotto l'altra, e da altre curve cominciano ad arrivare conti simili, qualcuno peggiore."
+        },
+        "tellBad": {
+          "title": "Sotto al testo",
+          "body": "Il testo esce. Fra i commenti c'è chi scrive «e allora stai a casa», e prende più consensi del testo. {mate} ti chiede di toglierlo, ma ormai è stato copiato altrove."
+        },
+        "pass": {
+          "title": "D'altro",
+          "body": "Parlate della formazione. {mate} risponde a tutto e dopo un po' saluta."
+        }
+      }
+    },
+    "mv-tv-hours": {
+      "title": "Il turno delle sei",
+      "body": {
+        "v1": "{mate} ha finito i permessi. Ti mostra il calendario con le partite spostate dalla TV, cerchiate in rosso, e accanto i turni delle sei di mattina. «A loro serve il tifoso sul divano. Io il divano ce l'ho, ma non è quello.»",
+        "v2": "«Chi lavora alle sei?» {mate} l'ha scritto sul retro di una richiesta di ferie respinta. Dice che la campagna contro {cause} dovrebbe partire da lì, e intanto cerca qualcuno con cui dividere il ritorno della prossima notturna."
+      },
+      "choice": {
+        "banner": "Ne fate uno striscione (10 €)",
+        "drive": "Ti offri di guidare tu al ritorno",
+        "shrug": "«Tanto decidono loro»"
+      },
+      "outcome": {
+        "banner": {
+          "title": "Dieci euro di vernice",
+          "body": "Ci passate una sera intera, sul pavimento di un garage. «Chi lavora alle sei?», in nero, senza firma. {mate} vuole tenerlo da un angolo alla prima occasione, turno permettendo."
+        },
+        "drive": {
+          "title": "Guidi tu",
+          "body": "Vi accordate: al ritorno {mate} dorme e tu guidi. Ti tocca fare lo stesso conto delle ore di sonno, e non torna nemmeno a te."
+        },
+        "shrug": {
+          "title": "Niente da aggiungere",
+          "body": "{mate} annuisce e mette via il foglio. Chi era lì vicino ti dà ragione, e non è una buona notizia per la campagna."
+        }
+      }
+    },
+    "mv-card": {
+      "title": "Nel portafoglio",
+      "body": {
+        "v1": "{mate} paga da bere, e dal portafoglio scivola fuori la tessera, con la foto. È quella contro cui il gruppo {group} sta facendo campagna. {mate} la raccoglie in fretta. L'hai vista soltanto tu.",
+        "v2": "Cerchi una penna nello zaino di {mate} e trovi la tessera contro cui il gruppo {group} fa campagna. «Non volevo perdermi le trasferte.» {mate} è alle tue spalle, e parla piano."
+      },
+      "choice": {
+        "keep": "Non hai visto niente",
+        "tell": "Lo dici a {leader}",
+        "talk": "Provi a convincere {mate} a rinunciarci"
+      },
+      "outcome": {
+        "keep": {
+          "title": "Da bere",
+          "body": "Il giro dopo lo paga di nuovo {mate}. Della tessera non parlate più, ma non c'è solo la sua: in curva cominci a notare chi la trasferta non la salta mai."
+        },
+        "tell": {
+          "title": "Da parte",
+          "body": "{leader} ascolta, chiede se lo sa qualcun altro, poi prende da parte {mate}. Parlano cinque minuti. Dopo, {mate} passa a prendere il giubbotto e non ti guarda."
+        },
+        "talkOk": {
+          "title": "Tagliata in due",
+          "body": "Ci vuole mezz'ora, e delle frasi del volantino non ne usi nemmeno una. {mate} la taglia in due con le forbici. Qualche trasferta la perderà, e te lo ricorda."
+        },
+        "talkBad": {
+          "title": "Facile a dirsi",
+          "body": "«Facile parlare.» La tessera torna dov'era, e {mate} non ha più voglia di stare lì."
+        }
+      }
+    },
+    "mv-truce-match": {
+      "title": "Anche oggi",
+      "body": {
+        "v1": "Oggi ci sarà la curva {truceClub, del}, e l'ordine è di non fare niente. {hothead} non riesce a stare fermo. «E se uno di loro mi guarda male?» Lo chiede a te, non a {leader}.",
+        "v2": "«Tregua fino {truceUntil, al_day}. Vale anche oggi.» Il messaggio di {leader} è di stamattina. {hothead} lo legge ad alta voce due volte, la seconda cambiando tono. Fra poco avrete davanti quelli della curva {truceClub, del}."
+      },
+      "choice": {
+        "near": "Oggi stai con {hothead}",
+        "warn": "Avvisi {leader}",
+        "joke": "«Guardalo male anche tu»"
+      },
+      "outcome": {
+        "near": {
+          "title": "Un passo dietro",
+          "body": "Gli altri vanno avanti, voi due fate la strada insieme, più lenti. Parlate di motori e di lavoro. {leader} se ne accorge e ti fa un cenno."
+        },
+        "warn": {
+          "title": "Due accompagnatori",
+          "body": "{leader} manda due del gruppo a fare la strada con {hothead}, che capisce subito a chi dire grazie."
+        },
+        "joke": {
+          "title": "Presa sul serio",
+          "body": "{hothead} ride, poi lo ripete in giro come se fosse un permesso. {leader} deve spiegarsi una seconda volta, più forte, e vuole sapere chi l'ha detto per primo."
+        }
+      }
+    },
+    "mv-after-failed": {
+      "title": "Quattro scatoloni",
+      "body": {
+        "v1": "La campagna contro {cause} è finita senza ottenere niente. Restano quattro scatoloni di volantini, e {leader} ti chiede di farli sparire. {mate} solleva un coperchio: «Erano anche scritti bene.»",
+        "v2": "«Ci abbiamo provato.» {mate} lo dice agli scatoloni. Contro {cause} non è cambiato niente, i volantini avanzati sono ancora lì, e {leader} vuole che li buttiate voi due entro domenica."
+      },
+      "choice": {
+        "bin": "Li portate alla raccolta della carta",
+        "reuse": "Li tenete: dietro sono bianchi",
+        "keep": "Ne salvate uno, con la data"
+      },
+      "outcome": {
+        "bin": {
+          "title": "Due viaggi",
+          "body": "Fate due viaggi. {mate} ne parla ancora al ritorno: quali curve si erano tirate indietro, e in che ordine. La stanza adesso è libera e {leader} ringrazia."
+        },
+        "reuse": {
+          "title": "Elenchi e turni",
+          "body": "Per mesi gli elenchi delle trasferte avranno sul retro la campagna contro {cause}. Il primo che capita in mano a {leader} torna indietro con un punto interrogativo."
+        },
+        "keep": {
+          "title": "In una busta di plastica",
+          "body": "{mate} ci scrive sopra la data e lo infila in una busta di plastica. Gli altri finiscono alla carta. Ne parlerete ancora, ma non stasera."
+        }
+      }
+    },
+    "mv-who-else": {
+      "title": "«Chi altro c'è?»",
+      "body": {
+        "v1": "Una curva che di solito non sentite mai è quasi convinta. Vuole sapere una cosa sola: «Contro {cause} quanti siete, finora?» Pochi, e lo sai.",
+        "v2": "«Noi ci stiamo, se ci stanno anche gli altri.» È la quarta curva che te lo dice, e gli altri sono le prime tre. La campagna contro {cause} per ora si regge su chi l'ha cominciata e poco più."
+      },
+      "choice": {
+        "truth": "Dici il numero vero",
+        "inflate": "Ne dici il doppio",
+        "visit": "Vai a parlarne di persona (60 €)"
+      },
+      "outcome": {
+        "truthOk": {
+          "title": "Un elenco corto",
+          "body": "Dici i nomi, uno per uno, e finisci presto. Dall'altra parte qualcuno ride, poi chiede che cosa c'è da firmare. Di elenchi lunghi, spiega, gliene avevano già letti parecchi."
+        },
+        "truthBad": {
+          "title": "«Fateci sapere»",
+          "body": "Dici i nomi, e sono pochi davvero. «Fateci sapere», rispondono. Per adesso è un no."
+        },
+        "inflateOk": {
+          "title": "Un numero tondo",
+          "body": "Ci credono, aderiscono e lo ripetono ad altre due curve, che si aggiungono. Il numero che avevi detto adesso è un po' meno lontano."
+        },
+        "inflateBad": {
+          "title": "Il conto non torna",
+          "body": "Fanno un giro di telefonate e il conto non torna. Ti richiamano per dirtelo. Non aderiscono, e agli altri spiegano il motivo."
+        },
+        "visit": {
+          "title": "Quattro ore di strada",
+          "body": "Quattro ore all'andata, una cena, quattro al ritorno. Vogliono sapere chi paga la stampa e che cosa succede a chi si prende una diffida. Quando vi salutate hanno già deciso di esserci."
+        }
+      }
+    },
+    "mv-microphone": {
+      "title": "Un solo microfono",
+      "body": {
+        "v1": "Le curve dentro la campagna contro {cause} adesso sono molte, e si trovano tutte nella sala di un albergo. Dal gruppo {group} deve parlare una persona sola. I nomi che girano sono il tuo e quello di {second}.",
+        "v2": "Ci sono anche curve che fra loro non si salutano. Hanno accettato la stessa sala, contro {cause}, e vogliono sapere chi parlerà per il gruppo {group}. {second} ha già cominciato a prendere appunti."
+      },
+      "choice": {
+        "you": "Parli tu",
+        "second": "Parla {second}",
+        "paper": "Nessun discorso: un testo firmato da tutti"
+      },
+      "outcome": {
+        "youOk": {
+          "title": "Sette minuti",
+          "body": "Parli sette minuti, quasi solo di date e di cose da fare. Applaudono anche in fondo, dove stanno quelli che non volevano sedersi vicino a nessuno. {second} ti chiede gli appunti."
+        },
+        "youBad": {
+          "title": "Il tono sbagliato",
+          "body": "Il microfono fischia, alzi la voce, e da quel momento sembra che tu stia litigando con la sala. Due curve vanno via prima della fine."
+        },
+        "second": {
+          "title": "A braccio",
+          "body": "{second} comincia leggendo, poi mette via i fogli. La seconda parte è migliore della prima. In macchina, al ritorno, la ripete per chi era seduto lontano."
+        },
+        "paper": {
+          "title": "Una parola per curva",
+          "body": "Il foglio gira fra le sedie per un'ora, e ogni curva vuole cambiare una parola. Il testo finale è molto prudente. Le firme, però, ci sono tutte."
+        }
+      }
+    },
+    "mv-tired": {
+      "title": "Una curva stanca",
+      "body": {
+        "v1": "«Vengo qui da una vita, e così poco non si era mai cantato.» {veteran} lo dice senza rabbia. La campagna contro {cause} va avanti da un pezzo e la gente comincia a guardare il telefono. {keen} ha già pronte le iniziative delle prossime settimane.",
+        "v2": "Al giro di presenze rispondono in meno, e chi risponde chiede se ci sarà ancora da stare zitti. {keen} vuole continuare contro {cause}, senza pause. {veteran} vorrebbe una partita normale, una sola."
+      },
+      "choice": {
+        "stop": "Il gruppo si ritira dalla campagna",
+        "rest": "Due partite senza iniziative",
+        "on": "Si va avanti"
+      },
+      "outcome": {
+        "stop": {
+          "title": "Un messaggio a tutti",
+          "body": "Lo scrivi alle altre curve prima che lo leggano altrove. Rispondono quasi tutte con una parola sola. {keen} porta a casa quello che resta dei volantini."
+        },
+        "rest": {
+          "title": "Due partite",
+          "body": "«Per due partite si canta e basta.» {veteran} te lo fa ripetere. {keen} sposta tutto in avanti e avverte le altre curve, che non la prendono bene."
+        },
+        "on": {
+          "title": "I turni",
+          "body": "Lo dici a tutti, e in fondo qualcuno si sta già infilando il giubbotto. {keen} distribuisce i turni. Quello di {veteran} resta sul tavolo."
+        }
+      }
+    },
+    "mv-club-call": {
+      "title": "Una telefonata cortese",
+      "body": {
+        "v1": "{slo} chiama a nome della società e all'inizio parla d'altro. Poi ci arriva: sulla campagna contro {cause} nessuna obiezione, purché gli striscioni restino fuori dalle inquadrature.",
+        "v2": "«Avete ragione al novanta per cento.» {slo} lo dice a nome della società e passa subito al resto: meno striscioni contro {cause} quando ci sono le telecamere, e in cambio più attenzione alle vostre richieste."
+      },
+      "choice": {
+        "move": "Spostate gli striscioni",
+        "stay": "Gli striscioni restano dove sono",
+        "public": "Rendi pubblica la telefonata"
+      },
+      "outcome": {
+        "move": {
+          "title": "Dodici metri più in là",
+          "body": "Bastano dodici metri, e in televisione non si vedranno più. Da due curve della campagna ti scrivono per chiedere se è vero. La società manda un messaggio di ringraziamento."
+        },
+        "stay": {
+          "title": "Presa nota",
+          "body": "{slo} ringrazia e chiude. Alla vostra richiesta successiva, un cancello da aprire prima, la risposta ci mette nove giorni."
+        },
+        "public": {
+          "title": "Parola per parola",
+          "body": "La riporti com'è stata, senza commenti. In due ore l'hanno ripresa altre curve e un giornale. {slo} ti fa sapere che d'ora in poi con te parlerà soltanto per iscritto."
+        }
+      }
+    },
+    "mv-studio": {
+      "title": "Un posto in studio",
+      "body": {
+        "v1": "Tele Provincia vuole parlare della campagna contro {cause} e ha un posto libero in studio. Gli altri ospiti sono un dirigente, un avvocato e un opinionista che di solito urla.",
+        "v2": "«Dodici minuti, domande concordate.» La redazione di Tele Provincia invita il gruppo {group} a spiegare in diretta la campagna contro {cause}. Le domande concordate, per ora, non le ha mandate nessuno."
+      },
+      "choice": {
+        "go": "Ci vai",
+        "text": "Mandi un testo da leggere",
+        "no": "In televisione non ci andate"
+      },
+      "outcome": {
+        "goOk": {
+          "title": "Il pezzo che gira",
+          "body": "Un ospite ti interrompe quattro volte. Alla quinta aspetti che finisca e riprendi dalla stessa parola. Il giorno dopo gira soprattutto quel minuto, e dentro c'è quasi tutto quello che volevi dire."
+        },
+        "goBad": {
+          "title": "La seconda domanda",
+          "body": "Alla prima domanda rispondi bene. La seconda è sugli scontri, la terza pure, e della campagna non si parla più. Sotto il tuo nome, sullo schermo, c'è scritto soltanto «ultras»."
+        },
+        "text": {
+          "title": "Dopo la pubblicità",
+          "body": "Lo leggono dopo la pubblicità, saltando due righe. Gli ospiti annuiscono e passano al rigore di domenica. Qualche curva però lo riprende per intero."
+        },
+        "no": {
+          "title": "Ne parlano lo stesso",
+          "body": "Ringrazi e declini. In studio ne discutono lo stesso, fra persone che in curva non ci sono mai state. A molti dei vostri il rifiuto è piaciuto."
+        }
+      }
+    },
+    "mv-ask-truce": {
+      "title": "Un numero in rubrica",
+      "body": {
+        "v1": "«Contro {cause} dicono le stesse cose che diciamo noi.» {envoy} parla della curva {opponent, del}, che fra poco avrete di fronte. Ha il numero di uno di loro, e vuole sapere se può usarlo.",
+        "v2": "La partita con la curva {opponent, del} è vicina. {envoy} ti propone di chiedere una tregua, a termine, finché si lavora contro {cause}. «Possono dire di no. In quel caso lo racconteranno.»"
+      },
+      "choice": {
+        "ask": "Chiedi la tregua",
+        "leave": "Le idee in comune bastano"
+      },
+      "outcome": {
+        "leave": {
+          "title": "Ognuno per conto suo",
+          "body": "{envoy} rimette via il telefono. La campagna continua da una parte e dall'altra, ognuno per conto suo. Quando vi troverete di fronte, varranno le regole di sempre."
+        }
+      }
+    },
+    "mv-broken-word": {
+      "title": "L'hanno rotta loro",
+      "body": {
+        "v1": "La tregua con la curva {truceClub, del} è durata meno del previsto, e a romperla sono stati loro. {hothead} non vuole sapere com'è andata, vuole una data. {calm} prima li chiamerebbe.",
+        "v2": "«Ci avevano dato la parola.» {hothead} lo ripete a chiunque arrivi. A rompere la tregua è stata la curva {truceClub, del}: forse tutta, forse tre o quattro per conto loro. Secondo {calm} la differenza conta."
+      },
+      "choice": {
+        "call": "Chiedi spiegazioni",
+        "tell": "Lo fate sapere alle altre curve",
+        "open": "«Da oggi vale tutto»"
+      },
+      "outcome": {
+        "callOk": {
+          "title": "Una voce stanca",
+          "body": "Risponde uno con la voce stanca: erano in quattro, non avevano avvisato nessuno, e da loro se ne sta già parlando. Non sono scuse. La tregua non torna, ma almeno sai com'è andata."
+        },
+        "callBad": {
+          "title": "«Con voi abbiamo finito»",
+          "body": "Il telefono squilla a vuoto. Più tardi arriva un messaggio: «Con voi abbiamo finito.» {hothead} se lo fa mostrare, e poi lo mostra a tutti."
+        },
+        "tell": {
+          "title": "Due date",
+          "body": "Tre righe, senza insulti: la data che avevate concordato e quella in cui è finita. Da altre curve arrivano risposte brevi. La prossima volta che la curva {truceClub, del} chiederà una tregua, qualcuno se ne ricorderà."
+        },
+        "open": {
+          "title": "Prima di finire la frase",
+          "body": "{hothead} si alza prima che tu abbia finito, e altri tre vanno dietro. {calm} resta al suo posto e chiede chi pagherà gli avvocati."
+        }
+      }
+    },
+    "mv-credit": {
+      "title": "Di chi è il merito",
+      "body": {
+        "v1": "Contro {cause} qualcosa si è ottenuto, e da stamattina hanno vinto tutti. Una radio ringrazia la società, la società ringrazia la lega. {mate} spegne e vuole rispondere.",
+        "v2": "«Un risultato della buona volontà di tutti.» Nel comunicato ufficiale le curve non compaiono. {mate} te lo legge due volte, la seconda più piano. La campagna contro {cause} si è chiusa meglio di quanto molti credessero."
+      },
+      "choice": {
+        "names": "Scrivete chi c'era",
+        "dinner": "Vi trovate a cena e basta (15 €)",
+        "more": "«È solo l'inizio»"
+      },
+      "outcome": {
+        "names": {
+          "title": "In ordine alfabetico",
+          "body": "Un elenco di curve, in ordine alfabetico, e nient'altro. Lo riprendono quasi tutte quelle che ci sono dentro. In società qualcuno chiede se ce n'era bisogno."
+        },
+        "dinner": {
+          "title": "Un tavolo lungo",
+          "body": "Quindici euro a testa. Si rifà la storia di tutte le riunioni, comprese quelle che nessuno ammetteva di aver saltato. {mate} arriva tardi, con una bozza di risposta che resta in tasca."
+        },
+        "more": {
+          "title": "Un foglio nuovo",
+          "body": "Al tavolo c'è chi sperava in qualche settimana tranquilla, e si vede. {mate} invece sta già facendo l'elenco di quello che manca."
+        }
+      }
     }
   },
   "newGame": {
@@ -17335,7 +17853,9 @@
       "mourningRespected": "Rispettato un lutto degli altri",
       "mourningIgnored": "Mancato rispetto a un lutto",
       "wordKept": "Mantenuta la parola",
-      "wordBroken": "Parola non mantenuta"
+      "wordBroken": "Parola non mantenuta",
+      "truceKept": "Tregua rispettata fino in fondo",
+      "truceBroken": "Tregua rotta"
     },
     "clash": {
       "outnumbered": "eravate almeno il doppio. Così vince chiunque, e lo sanno tutti.",
@@ -17724,7 +18244,8 @@
       },
       "pendingVote": "Il direttivo deve ancora votare. Ultimo giorno: {date}.",
       "pendingAnswer": "Proposta inviata. Risposta attesa per: {date}."
-    }
+    },
+    "truce": "Tregua fino {until, al_day}"
   },
   "groupMsg": {
     "memberLeft": {
@@ -17866,6 +18387,127 @@
         "title": "Li avete lasciati soli",
         "body": "La curva {friend, del} contava sul gruppo {group} e si è trovata da sola davanti alla curva {opponent, del}. Un no, al telefono, lo avrebbero capito. Questo no."
       }
+    }
+  },
+  "movementUi": {
+    "title": "Contro il calcio moderno",
+    "cause": {
+      "prices": "il caro biglietti",
+      "tv": "gli orari decisi dalla televisione",
+      "card": "la schedatura dei tifosi",
+      "guests": "i divieti di trasferta"
+    },
+    "about": "Una campagna nazionale: una curva comincia, le altre decidono se starci. Dura mesi e costa fatica, voce in casa e rapporto con la società.",
+    "vote": "Il direttivo deve ancora votare: campagna contro {cause}.",
+    "on": "Il gruppo {group} guida la campagna contro {cause}. Inizio: {since, day}. Si tirano le somme {until, il_day}.",
+    "nobody": "Per ora nessun'altra curva ha aderito.",
+    "joined": "Curve che hanno aderito: {joined} su {others}. Le più grandi: {names}.",
+    "withUs": "Nella nostra curva ci stanno anche: {groups}.",
+    "pressure": "Quanto si fa sentire",
+    "wear": "Stanchezza dei nostri",
+    "word": {
+      "low": "poco",
+      "medium": "abbastanza",
+      "high": "molto"
+    },
+    "last": "L'ultima, contro {cause}: {outcome}, {on, day}.",
+    "outcome": {
+      "won": "vinta",
+      "partial": "vinta a metà",
+      "compromise": "chiusa con un compromesso",
+      "failed": "finita nel nulla",
+      "withdrawn": "ritirata"
+    },
+    "board": {
+      "low": "Il direttivo, a sentirlo oggi, è contrario.",
+      "medium": "Il direttivo, a sentirlo oggi, è diviso.",
+      "high": "Il direttivo, a sentirlo oggi, è favorevole."
+    },
+    "start": {
+      "button": "Comincia",
+      "propose": "Proponi",
+      "name": "Campagna contro {cause}",
+      "hint": {
+        "prices": "Può strappare biglietti meno cari, per qualche mese.",
+        "tv": "Può riportare un po' di gente in curva, per qualche mese.",
+        "card": "Può accorciare la misura in vigore e allontanare le prossime.",
+        "guests": "Può accorciare i divieti in vigore e allontanare i prossimi."
+      },
+      "confirm": {
+        "alone": "Il gruppo si mette in testa alla campagna contro {cause}. Durerà da due a quattro mesi: in casa si canterà meno, la società non gradirà e la gente si stancherà. Chi nel direttivo è contrario se lo ricorderà. Per questa stagione non se ne potrà fare un'altra.",
+        "board": "Il direttivo vota subito la tua proposta: una campagna contro {cause}, da due a quattro mesi, con il gruppo in testa. Se dice di no, per questa stagione non se ne parla più."
+      }
+    },
+    "stop": {
+      "button": "Ritirati",
+      "name": "Ritirarsi dalla campagna",
+      "hint": "Finisce oggi, senza aver ottenuto niente. Il gruppo perde un po' di Rispetto e di nome.",
+      "confirm": "La campagna finisce oggi e le altre curve lo verranno a sapere. Il gruppo perde un po' di Rispetto e di reputazione, e per questa stagione non potrà cominciarne un'altra."
+    },
+    "plan": "La campagna nazionale toglie {points} punti al tifo nelle partite in casa."
+  },
+  "movementMsg": {
+    "voteYes": {
+      "title": "Il direttivo dice sì",
+      "body": "Campagna contro {cause}: {yes} a favore, {no} contro. Il gruppo {group} si mette in testa. Da domani si telefona alle altre curve, e in casa si canterà un po' meno."
+    },
+    "voteNo": {
+      "title": "Il direttivo dice no",
+      "body": "Campagna contro {cause}: {yes} a favore, {no} contro. Il gruppo {group} resta fuori, e per questa stagione la cosa finisce qui."
+    },
+    "withdrawn": {
+      "title": "Una riga a tutte le curve",
+      "body": "Il gruppo {group} si ritira dalla campagna contro {cause}. Qualcuno risponde «capito», qualcuno non risponde. Dalla prossima partita si torna a cantare come prima."
+    },
+    "end": {
+      "won": {
+        "title": "Hanno ceduto",
+        "measure": "La campagna contro {cause} è arrivata in fondo, e stavolta ha vinto: la misura in vigore finirà molto prima del previsto, e prima di rifarne una ci penseranno. In tutta Italia sanno che ha cominciato il gruppo {group}.",
+        "next": "La campagna contro {cause} è arrivata in fondo, e stavolta ha vinto: la misura era già scaduta, e prima di rifarne una ci penseranno. In tutta Italia sanno che ha cominciato il gruppo {group}.",
+        "prices": "La campagna contro {cause} è arrivata in fondo, e stavolta ha vinto: per qualche mese un biglietto di curva costerà un quarto in meno. In tutta Italia sanno che ha cominciato il gruppo {group}.",
+        "tv": "La campagna contro {cause} è arrivata in fondo, e stavolta ha vinto: per qualche mese si giocherà a orari più umani, e in casa si vedrà più gente. In tutta Italia sanno che ha cominciato il gruppo {group}."
+      },
+      "partial": {
+        "title": "Qualcosa si è mosso",
+        "measure": "La campagna contro {cause} finisce con un risultato a metà: la misura resta, ma durerà meno del previsto. Il gruppo {group} ci ha messo la faccia, e si è visto.",
+        "next": "La campagna contro {cause} finisce con un risultato a metà: la misura era già scaduta, e per qualche mese sarà più difficile vederne un'altra. Il gruppo {group} ci ha messo la faccia, e si è visto.",
+        "prices": "La campagna contro {cause} finisce con un risultato a metà: per qualche mese un biglietto di curva costerà un po' meno. Il gruppo {group} ci ha messo la faccia, e si è visto.",
+        "tv": "La campagna contro {cause} finisce con un risultato a metà: qualche partita torna a un orario decente, e qualcuno in più si rivede in curva. Il gruppo {group} ci ha messo la faccia, e si è visto."
+      },
+      "compromise": {
+        "title": "Un tavolo, una stretta di mano",
+        "body": "La campagna contro {cause} si chiude con un incontro e una promessa scritta larga. Di concreto non cambia niente, ma con la società si parla meglio. Nel gruppo {group} più di uno si aspettava altro."
+      },
+      "failed": {
+        "title": "Nessuno ha risposto",
+        "body": "La campagna contro {cause} è finita, e non è cambiato niente. Troppo poche curve, o troppo poco rumore. Nel gruppo {group} adesso ci si chiede chi l'ha voluta."
+      }
+    }
+  },
+  "truceMsg": {
+    "yes": {
+      "title": "Dicono di sì",
+      "body": "La curva {truceClub, del} accetta: fino {truceUntil, al_day} nessuno cerca nessuno. «I vostri li tenete voi.» Il gruppo {group} ha dato la sua parola, e adesso va fatta rispettare."
+    },
+    "no": {
+      "title": "Niente tregua",
+      "body": "La risposta della curva {truceClub, del} è di tre parole, e nessuna è gentile. Fra voi e loro non cambia niente. Che il gruppo {group} l'abbia chiesta, però, da oggi lo sa anche qualcun altro."
+    },
+    "ours": {
+      "title": "Una tregua con la curva {truceClub, del}",
+      "body": "L'hanno chiesta loro, e chi guida il gruppo {group} ha detto sì: fino {truceUntil, al_day} nessuno li cerca. Chi non è d'accordo è pregato di tenerselo per sé."
+    },
+    "over": {
+      "title": "La tregua è scaduta",
+      "body": "Con la curva {truceClub, del} è finita com'era stato detto, e nessuno l'ha rotta. Il gruppo {group} ha mantenuto la parola, e loro anche. Da oggi ognuno torna per conto suo."
+    },
+    "brokenUs": {
+      "title": "Uno dei nostri non ha aspettato",
+      "body": "Nessuno aveva deciso niente, ma qualcuno dei vostri è andato a cercare quelli della curva {truceClub, del}. La tregua è finita, e la parola che non vale più è quella del gruppo {group}."
+    },
+    "brokenThem": {
+      "title": "Hanno rotto la tregua",
+      "body": "Qualcuno della curva {truceClub, del} è venuto a cercare i vostri, come se nessuno avesse promesso niente. La tregua finisce qui. Il gruppo {group} la sua parola l'aveva mantenuta."
     }
   },
   "groupScreen": {
@@ -20636,6 +21278,42 @@
           "v1": "Nel mese in cui le due squadre si sono affrontate ci sono stati incidenti tra i tifosi {club, del} e quelli {other, del}. Il rapporto tra le due curve è peggiorato.",
           "v2": "Dopo la partita di questo mese tra i tifosi {club, del} e quelli {other, del} i conti restano aperti: ci sono stati incidenti, e nessuno parla di abbassare i toni."
         }
+      }
+    },
+    "movement": {
+      "start": {
+        "title": "Le curve contro {cause}",
+        "body": "Parte dal gruppo {group} una campagna nazionale contro {cause}. Le altre tifoserie decideranno nelle prossime settimane se aderire."
+      },
+      "wave": {
+        "title": "Cresce la protesta contro {cause}",
+        "body": "Le curve che hanno aderito alla campagna contro {cause}, cominciata dal gruppo {group}, adesso sono {curves}. Negli stadi i primi minuti di silenzio non passano più inosservati."
+      },
+      "won": {
+        "title": "Passo indietro dopo la protesta delle curve",
+        "body": "La campagna contro {cause} ottiene quello che chiedeva. Era cominciata dal gruppo {group}, e all'inizio pochi ci avevano creduto."
+      },
+      "partial": {
+        "title": "Le curve ottengono qualcosa",
+        "body": "Si chiude con una concessione la campagna contro {cause}. Il gruppo {group}, che l'aveva cominciata, parla di un primo passo."
+      },
+      "compromise": {
+        "title": "Protesta delle curve, si chiude con un incontro",
+        "body": "La campagna contro {cause} finisce attorno a un tavolo. Molte parole sul dialogo, nessun impegno con una data. Il gruppo {group} non commenta."
+      },
+      "failed": {
+        "title": "La protesta delle curve si spegne",
+        "body": "Finisce senza risultati la campagna contro {cause}, cominciata dal gruppo {group}. Gli stadi tornano a cantare dal primo minuto."
+      }
+    },
+    "truce": {
+      "made": {
+        "title": "Tregua fra le curve {club, del} e {truceClub, del}",
+        "body": "Le due tifoserie si sono accordate: fino {truceUntil, al_day} nessuno cercherà l'altro. La questura prende atto e non cambia i suoi piani."
+      },
+      "broken": {
+        "title": "Salta la tregua fra le curve {club, del} e {truceClub, del}",
+        "body": "L'accordo doveva durare fino {truceUntil, al_day}. Non ci è arrivato, e fra le due tifoserie adesso l'aria è peggiore di prima."
       }
     },
     "host-friends-feast": {
@@ -24491,7 +25169,8 @@
       "equipment": "l'attrezzatura",
       "hq": "il cambio di sede",
       "ties": "i gemellaggi",
-      "allies": "l'aiuto agli amici"
+      "allies": "l'aiuto agli amici",
+      "movement": "la campagna nazionale"
     },
     "attribute": {
       "voice": "Quanto arriva lontano la voce. Con la Resistenza fa il volume della curva, con la Conoscenza cori decide come esce un coro, con la Leadership quanto vale il lanciacori. Cresce stando in curva; passati i quarant'anni può calare.",
@@ -24745,7 +25424,8 @@
         "mediate": "Metti due gruppi allo stesso tavolo. Se va bene si riavvicinano, se va male peggiorano un po', e anche i capi con te.",
         "common": "Quello che la curva fa insieme alla prossima partita. Vota un capo per gruppo; chi è in conflitto aperto con voi resta fuori. Il Capo ultras può decidere da solo.",
         "mood": "Cosa pensano i capi degli altri gruppi, a sentirli oggi. Contano i rapporti fra i gruppi e quelli con te.",
-        "story": "Quello che è successo fra i gruppi della curva, dal più recente."
+        "story": "Quello che è successo fra i gruppi della curva, dal più recente.",
+        "movement": "Una campagna contro il calcio moderno, con una delle curve in testa e le altre che decidono se starci. Costa fatica e un po' di voce nelle partite in casa; quanta gente si porta dietro dipende dai rapporti, dal nome del gruppo e da come si è comportato. Una a stagione, e mai insieme a una contestazione."
       },
       "fanbases": {
         "type": "Il nome del rapporto dipende dal suo valore: gemellaggio, amicizia, neutralità, rivalità, odio storico.",
@@ -24762,7 +25442,8 @@
         "answer": "Quanto è probabile che dicano di sì. Contano il rapporto, le idee, il nome del gruppo e chi tratta.",
         "history": "Gli episodi che hanno fatto salire o scendere il rapporto.",
         "changes": "I rapporti che di recente hanno cambiato nome, in tutta Italia.",
-        "honour": "Cosa si dice di chi guida quella curva: se si batte alla pari, se fa agguati, se mantiene la parola."
+        "honour": "Cosa si dice di chi guida quella curva: se si batte alla pari, se fa agguati, se mantiene la parola.",
+        "truce": "Le due tifoserie si sono date la parola: fino a quel giorno nessuno cerca l'altro. Qualcuno può farlo lo stesso, e allora è finita. Romperla costa moltissimo Onore."
       },
       "society": {
         "president": "Il posto dell'allenatore dipende da chi sta qui. Più è paziente, meno conta la contestazione.",

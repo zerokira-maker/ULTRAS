@@ -38,6 +38,8 @@ import { MERCH_MESSAGES, MERCH_NEWS } from '@/sim/economy/merchMessages';
 import { EQUIPMENT_ERRORS, unitsOf } from '@/sim/group/equipment';
 import { EQUIPMENT_MESSAGES, equipmentNamesKey } from '@/sim/group/equipmentMessages';
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
+import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES } from '@/data/schemas/movementBalance';
+import { MOVEMENT_ERRORS, movementErrorKey } from '@/sim/movement/rules';
 import { TIE_ERRORS } from '@/sim/rivals/ties';
 import { RIVALRY_TYPES, TIE_FACTORS } from '@/sim/rivals/types';
 
@@ -92,6 +94,18 @@ function m5Keys(): string[] {
   // A friend who calls for help (sim/rivals/allyCall.ts), and the honour of the groups.
   for (const k of ['yes', 'no', 'silent', 'helped', 'betrayed']) titleBody(`rivalsMsg.call.${k}`);
   for (const k of HONOUR_KINDS) keys.push(`honourUi.kind.${k}`);
+  // National campaign and truces (sim/movement, sim/rivals/truces.ts).
+  for (const k of MOVEMENT_ERRORS) keys.push(movementErrorKey(k));
+  for (const k of MOVEMENT_CAUSES) keys.push(`movementUi.cause.${k}`, `movementUi.start.hint.${k}`);
+  for (const k of [...MOVEMENT_OUTCOMES, 'withdrawn']) keys.push(`movementUi.outcome.${k}`);
+  for (const k of ['low', 'medium', 'high']) keys.push(`movementUi.word.${k}`, `movementUi.board.${k}`);
+  for (const k of ['alone', 'board']) keys.push(`movementUi.start.confirm.${k}`);
+  for (const k of ['voteYes', 'voteNo', 'withdrawn', 'end.compromise', 'end.failed']) titleBody(`movementMsg.${k}`);
+  for (const k of ['won', 'partial']) for (const b of ['title', 'measure', 'next', 'prices', 'tv']) keys.push(`movementMsg.end.${k}.${b}`);
+  for (const k of ['start', 'wave', ...MOVEMENT_OUTCOMES]) titleBody(`news.movement.${k}`);
+  for (const k of ['yes', 'no', 'ours', 'over', 'brokenUs', 'brokenThem']) titleBody(`truceMsg.${k}`);
+  for (const k of ['made', 'broken']) titleBody(`news.truce.${k}`);
+  keys.push('error.clash.truce');
   for (const k of HONOUR_WORDS) keys.push(`honourUi.word.${k}`);
   // Cash movements of the group (GroupScreen).
   for (const k of CASH_KINDS) keys.push(`groupUi.finance.${k}`);

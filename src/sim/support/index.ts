@@ -4,7 +4,7 @@
  * Simula and Gioca see the same IT and queries can show it.
  *
  *   IT = w.presence * presence + w.vocal * vocal + w.coordination * coordination
- *      + w.choreography * choreography + w.morale * morale + w.flags * flags + weather + moment
+ *      + w.choreography * choreography + w.morale * morale + w.flags * flags + weather + movement + moment
  *
  * Terms (0-1 unless noted), balance/support.json:
  *   presence      expected headcount / reference (tier; away sector = reference * awayReferenceShare)
@@ -14,6 +14,7 @@
  *   morale        mean morale of the present / 100
  *   flags         flag wavers (Flag waving, count, one per flag) and the weather
  *   weather       signed IT points (sim/weather/effects.ts), the same for both curve
+ *   movement      signed IT points: a national campaign of ours, at home (sim/movement/rules.ts supportLoss)
  *   moment        signed IT points, live only (sim/support/barometer.ts)
  *
  * Followed club: computed from the Member records of the curva's detailed groups, each with the flags, drums and
@@ -25,6 +26,8 @@ import type { GameData } from '@/data/loader';
 import type { SupportBalance } from '@/data/schemas/supportBalance';
 import { clubDistanceKm } from '@/sim/career/attendance';
 import { curvaOutOf } from '@/sim/club/sector';
+import { easedTurnout } from '@/sim/movement/relief';
+import { supportLoss } from '@/sim/movement/rules';
 import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { ClosureChoice } from '@/sim/club/types';
 import { commonCoordination } from '@/sim/curva/common';
@@ -53,6 +56,8 @@ export interface SupportTerms {
   flags: number;
   /** Signed IT points. */
   weather: number;
+  /** Signed IT points. Absent without a campaign. */
+  movement?: number;
   /** Signed IT points. */
   moment: number;
   /** Expected headcount (UI, chronicle "{count} in curva"). */
@@ -82,6 +87,7 @@ export function computeSupportIndex(cfg: SupportBalance, t: SupportTerms): numbe
     w.morale * t.morale +
     w.flags * t.flags +
     t.weather +
+    (t.movement ?? 0) +
     t.moment;
   return round1(clamp(it, 0, 100));
 }
@@ -95,7 +101,7 @@ export function turnoutFor(world: World, data: GameData, match: Match, side: Cur
   if (match.neutral) return cfg.neutralTurnout * weatherPresence(world, data, match, 'away');
   const weather = weatherPresence(world, data, match, side);
   const { homeShare, tripShare } = rulesFor(world, data, match);
-  if (side === 'home') return weather * homeShare;
+  if (side === 'home') return weather * homeShare * (match.home === world.followedClubId ? easedTurnout(world, data) : 1);
   const km = clubDistanceKm(data, match.home, match.away);
   return clamp(cfg.awayBase * Math.exp(-km / cfg.awayDecayKm), cfg.awayMin, 1) * weather * tripShare;
 }
@@ -313,7 +319,8 @@ export function baseSupportTerms(world: World, data: GameData, match: Match, sid
 /** IT terms of one curva for a match (moment = 0: pre-match). */
 export function supportTermsFor(world: World, data: GameData, match: Match, side: CurvaSide): SupportTerms {
   const terms = baseSupportTerms(world, data, match, side, true);
-  return { ...terms, ...planModifiers(world, data, match, side, terms) };
+  const loss = side === 'home' ? supportLoss(world, data, match) : 0;
+  return { ...terms, ...planModifiers(world, data, match, side, terms), ...(loss > 0 && { movement: -loss }) };
 }
 
 /** Our curva is not in its sector: the rest of the stadium, and what comes over the wall from outside. */

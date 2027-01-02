@@ -1104,8 +1104,8 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 0A | Focus che salta dopo «Segui» (`useKeptFocus`) | fatto, `289aab4` |
 | 0B | Capo ultras: resta 90, regola coerente | fatto, `289aab4`; frequenza da rivedere nel blocco 7 |
 | 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, `289aab4` |
-| 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti, **non ancora provato** |
-| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | da iniziare |
+| 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), **non ancora provato** |
+| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti, **non ancora provato** |
 | 3 | Diffidati | da iniziare |
 | 4 | Solidarietà | da iniziare |
 | 5 | Affari in curva | da iniziare |
@@ -1120,6 +1120,8 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Lutto:** fiori e due righe +4, negare di averlo fatto -4, non fare niente 0 (il testo dice che dall'altra parte non si aspettavano altro).
 - **Gemellati che chiamano:** anche gli amici, più di rado, entro 700 km e con 5–8 giorni di preavviso; il gruppo paga il 25% del viaggio. Risponde anche il vice. Sul posto, ritirarsi vale come aiuto promesso e non dato. Un capo NPC che ha detto sì va sempre.
 - **Chi paga l'Onore in uno scontro:** il gruppo che combatte e quello che guida la curva avversaria, non i rinforzi.
+- **Campagna nazionale:** parte da settembre a marzo e finisce entro il 10 giugno. Anche il «no» del direttivo consuma la stagione. Costi: fino a 3 punti di tifo in casa, società -0,5 a settimana, stanchezza. Vinta: resta il 15% della misura vera (a metà: 50%), biglietti -25% (-10%), presenze +4% (+2%).
+- **Tregue:** a ogni incontro 10% che qualcuno la rompa, più un 15% una volta per tregua; nel 60% dei casi sono loro. Se la rompe uno dei nostri di testa sua, -5 di Onore invece di -10. Mantenuta fino in fondo: +3 a tutti e due.
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.
@@ -1137,6 +1139,8 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 3. Costi: meno tifo, rapporto con la società, fazione contraria, stanchezza. Esiti: vittoria piena rara, parziale, compromesso, fallimento.
 4. `sim/rivals/truces.ts`: tregua di 60–120 giorni, una alla volta; sospende quasi tutti gli scontri fra i due; romperla costa molto Onore, mantenerla ne dà poco; piccola probabilità che qualcuno la rompa per conto suo.
 5. Schermate Curva, Tifoserie, Media, Piano partita. 20 eventi.
+
+**Fatto**, solo `typecheck`, non ancora provato. Lo stop agli scontri è in un punto solo (`openClash`). Test nuovi `movement` e `truces`; `eventContext` e `i18nM5` hanno solo aggiunte. **Manca:** un riquadro in Media (le notizie ci arrivano già); collegare lutto e solidarietà alle tregue (blocco 4); vedere a schermo Curva, Tifoserie e Piano partita; frequenze nel blocco 6.
 
 ##### Blocco 3, diffidati: piano breve
 1. `sim/law/banned.ts` + `balance/banned.json`: quattro gesti (striscione e coro, colletta, visita, incarico fuori), con la memoria dell'ultimo; nessuna spesa automatica.

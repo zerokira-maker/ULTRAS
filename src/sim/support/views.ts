@@ -169,6 +169,8 @@ export interface MatchdayPlanView {
   arrivals: readonly Arrival[];
   /** IT preview (0-100): without the plan and with it. */
   it: { base: number; planned: number };
+  /** IT points the national campaign of our curva costs at this match. Absent: none. */
+  campaignLoss?: number;
   clubRelation: number;
   groupHeat: number;
   prematch: PrematchOutcome | null;
@@ -296,6 +298,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
   let it = { base: 0, planned: 0 };
+  let campaignLoss = 0;
   if (target && (closed || banned)) {
     // Nothing in the plan reaches the stand: when it is closed the choice of the curva alone counts.
     const value = supportIndexForMatch(world, data, target)[side];
@@ -303,6 +306,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
   } else if (target) {
     const sup = data.balance.support;
     const planned = supportTermsFor(world, data, target, side);
+    campaignLoss = -(planned.movement ?? 0);
     it = {
       base: computeSupportIndex(sup, { ...planned, choreography: 0, coordination: base?.coordination ?? 0, presence: base?.presence ?? 0, flags: base?.flags ?? 0 }),
       planned: computeSupportIndex(sup, planned),
@@ -356,6 +360,7 @@ export function getMatchdayPlanView(world: World, data: GameData, matchId?: stri
     protests: [...PROTEST_TYPES],
     arrivals: ARRIVALS,
     it,
+    ...(campaignLoss > 0 && { campaignLoss }),
     clubRelation: group ? Math.round(clubRelation(world, group.id)) : 0,
     groupHeat: group ? Math.round(group.stats.heat) : 0,
     prematch: plan?.prematch ?? null,

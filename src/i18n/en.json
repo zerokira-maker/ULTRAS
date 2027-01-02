@@ -603,7 +603,8 @@
     },
     "clash": {
       "noGroup": "You need a group to take part in a clash.",
-      "unknownOpponent": "Unknown opposing fanbase."
+      "unknownOpponent": "Unknown opposing fanbase.",
+      "truce": "There is a truce with this fanbase."
     },
     "noGame": "No game in progress.",
     "generic": "Something went wrong.",
@@ -792,12 +793,24 @@
       "leaderOnly": "Only whoever leads the group can decide this.",
       "campaignOn": "There is already a protest campaign under way.",
       "campaignPause": "The last protest campaign is too recent: the group could not carry another one right away.",
+      "movementOn": "There is already a national campaign against modern football: one thing at a time.",
       "tooEarly": "This is not the time: the league has only just started, or is already over.",
       "noCampaign": "There is no protest campaign under way.",
       "picketPause": "The last picket is too recent: it takes time before holding another.",
       "matchToday": "There is a match today: the picket has to be held another day.",
       "noClosure": "The sector is not closed.",
       "closureLate": "It is too late: the match is today and the decision has been made."
+    },
+    "movement": {
+      "notMember": "You are not part of any group.",
+      "role": "Whoever leads the group decides on a campaign. The heads of external relations and of communications can propose one.",
+      "leaderOnly": "Only whoever leads the group can decide this.",
+      "on": "A campaign is already under way, or waiting for the vote of the board.",
+      "clubCampaign": "There is already a protest campaign against the coach or the president: one thing at a time.",
+      "season": "This season it has already been discussed: wait for the next one.",
+      "noCause": "Right now there is nothing that would move the whole of Italy.",
+      "tooLate": "This is not the time: a campaign takes months, and has to be over before the summer.",
+      "none": "There is no campaign under way."
     },
     "media": {
       "notMember": "You are not part of any group.",
@@ -16758,6 +16771,511 @@
           "body": "It comes out crooked, but readable. Two days later the owner of the wall reports it, and at the questura somebody asks who meets out front in the evenings."
         }
       }
+    },
+    "mv-start-leader": {
+      "title": "Who goes first",
+      "body": {
+        "v1": "Many curvas are talking about it and nobody makes a start. {proposer} puts a sheet on the table with a single line on it: a national campaign against {cause}, with {group} at the front. It will take months, and every match will cost some of your voice.",
+        "v2": "\"If we wait for the others, we'll be waiting for ever.\" {proposer} wants {group} to be the one calling the other curvas against {cause}. The list of phone calls includes people you don't normally speak to at all."
+      },
+      "choice": {
+        "start": "Get it started",
+        "no": "It's not up to us"
+      },
+      "outcome": {
+        "start": {
+          "title": "The first phone calls",
+          "body": "The first one lasts forty seconds: \"Send us a couple of lines and we'll let you know.\" {proposer} writes them, shortens them and sends them to every curva on the list. Now it's their turn."
+        },
+        "no": {
+          "title": "The sheet stays there",
+          "body": "You say the group has enough on its hands. {proposer} takes the sheet back. If somebody else makes a start, can you at least join in?"
+        }
+      }
+    },
+    "mv-start-vote": {
+      "title": "The campaign goes to the vote",
+      "body": {
+        "v1": "{leader} puts the campaign against {cause} to the vote: the other curvas get called, {group} sticks its neck out, and for a few months there is less singing. On the board somebody is already counting the ayes.",
+        "v2": "\"I want a yes you believe in, or a no.\" {leader} proposes to the board a national campaign against {cause}, with {group} at the front. Those against say the curva tires quickly. Those in favour say the same of the people in charge."
+      },
+      "choice": {
+        "yes": "Vote in favour",
+        "no": "Vote against",
+        "abstain": "Abstain"
+      }
+    },
+    "mv-start-propose": {
+      "title": "A first move",
+      "body": {
+        "v1": "Three curvas have written to you, all of them against {cause}, and all waiting for somebody else to move. You are the one with the contacts. To put {group} at the front it takes a vote of the board.",
+        "v2": "You have a list of who picks up the phone, curva by curva. Against {cause} quite a few might be in, if somebody made the first move. You can take the proposal to the board of {group}, with your name on it."
+      },
+      "choice": {
+        "propose": "Take the proposal to the board",
+        "leave": "Let it go"
+      },
+      "outcome": {
+        "leave": {
+          "title": "Not now",
+          "body": "You tell anyone who asks that this isn't the moment. One of them is disappointed, another thanks you: he didn't know how to tell his own people."
+        }
+      }
+    },
+    "mv-truce-asked": {
+      "title": "A truce with a date on it",
+      "body": {
+        "v1": "The message comes from the {opponent} curva: \"Against {cause} we're on the same side. Between us we stop until {truceUntil, day}, then we'll see.\" They want an answer from you personally. {hothead} has read it over your shoulder.",
+        "v2": "An unknown number, a calm voice: it is somebody from the {opponent} curva. He proposes a truce until {truceUntil, day}, for the campaign against {cause}. \"You keep your people in line, we keep ours.\" {hothead}, next to you, is already saying no."
+      },
+      "choice": {
+        "accept": "Accept the truce",
+        "refuse": "No truces"
+      },
+      "outcome": {
+        "accept": {
+          "title": "With an end date",
+          "body": "\"All right, until {truceUntil, day}.\" You tell your people in person, one by one where you can. Quite a few nod. {hothead} asks what happens if the other side starts it."
+        },
+        "refuse": {
+          "title": "As before",
+          "body": "\"Pity,\" they say, and don't sound surprised. The campaign goes on all the same, on both sides. {hothead} tells everybody who comes in about it."
+        }
+      }
+    },
+    "mv-truce-tempted": {
+      "title": "An opening",
+      "body": {
+        "v1": "\"There are six of them, in a car park, and they've got a banner with them.\" {hothead} is still holding the phone. The six are from the {truceClub} curva, and with them there is a truce until {truceUntil, day}.",
+        "v2": "This evening a few people from the {truceClub} curva are passing through, in a single car. {hothead} has found out when. The truce ends on {truceUntil, day}. \"Who's ever going to know?\""
+      },
+      "choice": {
+        "break": "Give the go-ahead",
+        "hold": "A given word stands"
+      },
+      "outcome": {
+        "break": {
+          "title": "The truce is over",
+          "body": "You say yes, and from that moment the truce with the {truceClub} curva no longer exists. {hothead} is already on the phone. By tomorrow every other curva will know."
+        },
+        "hold": {
+          "title": "Nobody moves",
+          "body": "{hothead} asks whether you're joking, then sits down, away from you. The {truceClub} people drive off without knowing a thing."
+        }
+      }
+    },
+    "mv-flyers": {
+      "title": "Three hundred flyers",
+      "body": {
+        "v1": "{leader} hands you two packs of flyers against {cause}. \"Outside the other stands, not the curva. Here they already think like us.\" {mate} comes along, with an eye on the time.",
+        "v2": "Three hundred flyers against {cause} and a gate where you never normally stop: the one to the main stand. {leader} wants them gone by noon. {mate} suggests leaving them on windscreens and going for breakfast."
+      },
+      "choice": {
+        "hand": "Hand them out one by one",
+        "cars": "Leave them on the windscreens",
+        "half": "Hand out half of them"
+      },
+      "outcome": {
+        "handOk": {
+          "title": "Empty hands",
+          "body": "A woman with thirty years of season tickets reads one to the end, then asks for five more for her row. By noon the packs are gone. {leader} sends a few more people to the next gate."
+        },
+        "handBad": {
+          "title": "In the next bin",
+          "body": "\"You lot cause trouble and we pay for it.\" You hear it in three different versions. Others take one to be polite and drop it in the next bin. A few put it in their pocket."
+        },
+        "cars": {
+          "title": "Paper on the ground",
+          "body": "You're done in twenty minutes. By evening the car park is covered in paper with the group's name on it, and a local radio station brings it up."
+        },
+        "half": {
+          "title": "The second pack",
+          "body": "The other pack stays in the boot. Two weeks later {leader} finds it while looking for a rope, and gives it back to you in front of everybody."
+        }
+      }
+    },
+    "mv-silence": {
+      "title": "A quarter of an hour in silence",
+      "body": {
+        "v1": "Today the curva won't sing for the first fifteen minutes: it is the protest against {cause}. {mate} phones you early. \"I go to the ground to sing. What are you going to do?\"",
+        "v2": "\"No chants and no handclaps until the fifteenth minute.\" The order from {leader} came this morning, against {cause}. {mate} is bringing a nephew to the ground for the first time, and had promised him the chants."
+      },
+      "choice": {
+        "silent": "You'll keep silent, and spread the word",
+        "sing": "If you feel like singing, you'll sing",
+        "late": "Go in at the sixteenth minute"
+      },
+      "outcome": {
+        "silent": {
+          "title": "Word of mouth",
+          "body": "You write to the people who usually stand in your row: everybody keeps quiet, or it won't be clear. Nearly all of them say yes. {mate} says that a quarter of an hour is a long time."
+        },
+        "sing": {
+          "title": "Read by others too",
+          "body": "{mate} agrees with you. You had written it in the wrong chat, though, and within ten minutes {leader} wants to know if it's a joke. You answer that it isn't."
+        },
+        "late": {
+          "title": "At the bar across the road",
+          "body": "You agree to meet at the bar opposite the gates: you'll go in once the protest is over. It isn't what {leader} asked for, which was a curva full and mute."
+        }
+      }
+    },
+    "mv-price": {
+      "title": "Every other match",
+      "body": {
+        "v1": "{mate} has done the sums on the back of a receipt: tickets, petrol, a sandwich. \"At today's prices, every other match.\" The flyers of {group} say the same thing, in bigger words.",
+        "v2": "\"I'll catch the next one on the radio.\" {mate} laughs about it, but the place next to yours will be empty. With the campaign against {cause} under way, it is exactly the story that would be worth telling."
+      },
+      "choice": {
+        "lend": "Put in €20 yourself",
+        "tell": "Ask {mate} to tell the story",
+        "pass": "Change the subject"
+      },
+      "outcome": {
+        "lend": {
+          "title": "A signed slip",
+          "body": "{mate} takes it, then writes the sum on a slip of paper and signs it. You're told not to lose it, and it isn't a joke."
+        },
+        "tellOk": {
+          "title": "Other people's sums",
+          "body": "{mate} dictates and you write. The text comes out with the figures one under the other, and similar sums start coming in from other curvas, some of them worse."
+        },
+        "tellBad": {
+          "title": "Under the post",
+          "body": "The text comes out. Among the comments somebody writes \"stay at home, then\", and gets more approval than the text. {mate} asks you to take it down, but by now it has been copied elsewhere."
+        },
+        "pass": {
+          "title": "Something else",
+          "body": "You talk about the line-up. {mate} answers everything and after a while says goodbye."
+        }
+      }
+    },
+    "mv-tv-hours": {
+      "title": "The six o'clock shift",
+      "body": {
+        "v1": "{mate} has run out of leave. You get shown a calendar with the matches moved for television ringed in red, and next to them the shifts that start at six in the morning. \"What they need is the fan on the sofa. I do have a sofa, but that's not it.\"",
+        "v2": "\"Who's working at six?\" {mate} wrote it on the back of a rejected leave request. The campaign against {cause} should start from there, {mate} says, while looking for somebody to share the drive back from the next night match."
+      },
+      "choice": {
+        "banner": "Make a banner out of it (€10)",
+        "drive": "Offer to do the driving back",
+        "shrug": "\"They decide anyway\""
+      },
+      "outcome": {
+        "banner": {
+          "title": "Ten euros' worth of paint",
+          "body": "It takes you a whole evening, on the floor of a garage. \"Who's working at six?\", in black, unsigned. {mate} wants to hold one corner of it at the first chance, shifts permitting."
+        },
+        "drive": {
+          "title": "You're driving",
+          "body": "You have a deal: on the way back {mate} sleeps and you drive. You end up doing the same sum of hours of sleep, and it doesn't add up for you either."
+        },
+        "shrug": {
+          "title": "Nothing to add",
+          "body": "{mate} nods and puts the sheet away. The people nearby agree with you, which isn't good news for the campaign."
+        }
+      }
+    },
+    "mv-card": {
+      "title": "In the wallet",
+      "body": {
+        "v1": "{mate} is paying for the drinks, and out of the wallet slides the fan card, with the photo on it. It is the one {group} is campaigning against. {mate} picks it up quickly. You are the only one who saw it.",
+        "v2": "You are looking for a pen in {mate}'s rucksack and you find the fan card {group} is campaigning against. \"I didn't want to miss the away trips.\" {mate} is standing behind you, speaking quietly."
+      },
+      "choice": {
+        "keep": "You saw nothing",
+        "tell": "Tell {leader}",
+        "talk": "Try to talk {mate} into giving it up"
+      },
+      "outcome": {
+        "keep": {
+          "title": "A drink",
+          "body": "{mate} pays for the next round too. You don't mention the card again, but it isn't the only one: in the curva you begin to notice who never misses an away trip."
+        },
+        "tell": {
+          "title": "To one side",
+          "body": "{leader} listens, asks whether anybody else knows, then takes {mate} to one side. They talk for five minutes. Afterwards {mate} comes by for a jacket and doesn't look at you."
+        },
+        "talkOk": {
+          "title": "Cut in two",
+          "body": "It takes half an hour, and you don't use a single line from the flyers. {mate} cuts it in two with a pair of scissors. It will mean missing some away trips, and you are reminded of that."
+        },
+        "talkBad": {
+          "title": "Easy to say",
+          "body": "\"That's easy to say.\" The card goes back where it was, and {mate} no longer feels like staying."
+        }
+      }
+    },
+    "mv-truce-match": {
+      "title": "Today as well",
+      "body": {
+        "v1": "The {truceClub} curva will be there today, and the orders are to do nothing. {hothead} can't keep still. \"And if one of them gives me a dirty look?\" The question is for you, not for {leader}.",
+        "v2": "\"Truce until {truceUntil, day}. That includes today.\" The message from {leader} came this morning. {hothead} reads it out twice, the second time in a different tone. Before long you'll have the {truceClub} curva in front of you."
+      },
+      "choice": {
+        "near": "Stick with {hothead} today",
+        "warn": "Warn {leader}",
+        "joke": "\"Give him one back\""
+      },
+      "outcome": {
+        "near": {
+          "title": "One step behind",
+          "body": "The others go ahead, the two of you walk together, more slowly. You talk about engines and work. {leader} notices and gives you a nod."
+        },
+        "warn": {
+          "title": "Two escorts",
+          "body": "{leader} sends two people from the group to walk with {hothead}, who knows at once who to thank for it."
+        },
+        "joke": {
+          "title": "Taken seriously",
+          "body": "{hothead} laughs, then repeats it to others as if it were permission. {leader} has to explain it all a second time, louder, and wants to know who said it first."
+        }
+      }
+    },
+    "mv-after-failed": {
+      "title": "Four boxes",
+      "body": {
+        "v1": "The campaign against {cause} has ended with nothing to show for it. Four boxes of flyers are left over, and {leader} asks you to make them disappear. {mate} lifts a lid: \"They were well written, too.\"",
+        "v2": "\"We gave it a try.\" {mate} says it to the boxes. The campaign against {cause} has changed nothing, the leftover flyers are still there, and {leader} wants the two of you to throw them out by Sunday."
+      },
+      "choice": {
+        "bin": "Take them to the paper bank",
+        "reuse": "Keep them: the back is blank",
+        "keep": "Save one, with the date on it"
+      },
+      "outcome": {
+        "bin": {
+          "title": "Two trips",
+          "body": "You make two trips. {mate} is still going over it on the way back: which curvas had pulled out, and in what order. The room is free now and {leader} says thanks."
+        },
+        "reuse": {
+          "title": "Lists and shifts",
+          "body": "For months the lists for away trips will have the campaign against {cause} on the back. The first one to reach {leader} comes back with a question mark on it."
+        },
+        "keep": {
+          "title": "In a plastic sleeve",
+          "body": "{mate} writes the date on it and slips it into a plastic sleeve. The rest go for recycling. You'll talk about it again, but not tonight."
+        }
+      }
+    },
+    "mv-who-else": {
+      "title": "\"Who else is in?\"",
+      "body": {
+        "v1": "A curva you normally never hear from is almost persuaded. They want to know one thing: \"Against {cause}, how many of you are there so far?\" Few, and you know it.",
+        "v2": "\"We're in, if the others are in.\" It is the fourth curva to tell you that, and the others are the first three. For now the campaign against {cause} rests on those who started it and not many more."
+      },
+      "choice": {
+        "truth": "Give the real number",
+        "inflate": "Say it's twice as many",
+        "visit": "Go and talk it over in person (€60)"
+      },
+      "outcome": {
+        "truthOk": {
+          "title": "A short list",
+          "body": "You give the names, one by one, and are soon done. On the other end somebody laughs, then asks what there is to sign. They had already been read plenty of long lists, he explains."
+        },
+        "truthBad": {
+          "title": "\"Let us know\"",
+          "body": "You give the names, and there really aren't many. \"Let us know,\" they answer. For now it's a no."
+        },
+        "inflateOk": {
+          "title": "A round number",
+          "body": "They believe you, join, and repeat it to two other curvas, who join as well. The number you gave is now a little less far off."
+        },
+        "inflateBad": {
+          "title": "It doesn't add up",
+          "body": "They phone around and it doesn't add up. They call you back to say so. They aren't joining, and they tell the others why."
+        },
+        "visit": {
+          "title": "Four hours on the road",
+          "body": "Four hours there, a dinner, four hours back. They want to know who pays for the printing and what happens to anyone who gets banned. By the time you say goodbye they have already decided to join."
+        }
+      }
+    },
+    "mv-microphone": {
+      "title": "One microphone",
+      "body": {
+        "v1": "There are now a lot of curvas in the campaign against {cause}, and they are all meeting in a hotel function room. One person only is to speak for {group}. The names going round are yours and that of {second}.",
+        "v2": "There are even curvas that don't acknowledge each other. They have agreed to share a room, against {cause}, and want to know who will speak for {group}. {second} has already started taking notes."
+      },
+      "choice": {
+        "you": "You speak",
+        "second": "{second} speaks",
+        "paper": "No speech: a text signed by all"
+      },
+      "outcome": {
+        "youOk": {
+          "title": "Seven minutes",
+          "body": "You speak for seven minutes, almost entirely about dates and things to do. There is applause even at the back, where the ones who didn't want to sit near anybody are standing. {second} asks for your notes."
+        },
+        "youBad": {
+          "title": "The wrong tone",
+          "body": "The microphone whistles, you raise your voice, and from then on you sound as if you were quarrelling with the room. Two curvas leave before the end."
+        },
+        "second": {
+          "title": "Off the cuff",
+          "body": "{second} starts by reading, then puts the sheets away. The second part is better than the first. In the car on the way back it gets repeated for those who were sitting too far away."
+        },
+        "paper": {
+          "title": "One word per curva",
+          "body": "The sheet goes round the chairs for an hour, and every curva wants to change a word. The final text is very cautious. But all the signatures are there."
+        }
+      }
+    },
+    "mv-tired": {
+      "title": "A tired curva",
+      "body": {
+        "v1": "\"I've been coming here all my life, and there's never been so little singing.\" {veteran} says it without anger. The campaign against {cause} has been going on for a while and people are starting to look at their phones. {keen} already has the next weeks' initiatives ready.",
+        "v2": "Fewer people answer when you ask who's coming, and those who do want to know whether they'll have to keep quiet again. {keen} wants to carry on against {cause}, without a break. {veteran} would like one normal match, just one."
+      },
+      "choice": {
+        "stop": "The group pulls out of the campaign",
+        "rest": "Two matches with no initiatives",
+        "on": "Keep going"
+      },
+      "outcome": {
+        "stop": {
+          "title": "A message to everybody",
+          "body": "You write to the other curvas before they can read it somewhere else. Nearly all of them answer with a single word. {keen} takes what is left of the flyers home."
+        },
+        "rest": {
+          "title": "Two matches",
+          "body": "\"For two matches we sing and that's it.\" {veteran} makes you say it again. {keen} moves everything back and warns the other curvas, who don't take it well."
+        },
+        "on": {
+          "title": "The shifts",
+          "body": "You tell everybody, and at the back somebody is already putting a jacket on. {keen} hands out the shifts. The one for {veteran} stays on the table."
+        }
+      }
+    },
+    "mv-club-call": {
+      "title": "A courteous phone call",
+      "body": {
+        "v1": "{slo} is calling on behalf of the club, and begins by talking about something else. Then it comes: no objections to the campaign against {cause}, provided the banners stay out of the camera shots.",
+        "v2": "\"You're ninety per cent right.\" {slo} says it on behalf of the club and goes straight on to the rest: fewer banners against {cause} when the cameras are there, and in return more attention to your requests."
+      },
+      "choice": {
+        "move": "Move the banners",
+        "stay": "The banners stay where they are",
+        "public": "Make the call public"
+      },
+      "outcome": {
+        "move": {
+          "title": "Twelve metres along",
+          "body": "Twelve metres are enough, and they won't be seen on television any more. Two curvas in the campaign write to ask whether it's true. The club sends a message of thanks."
+        },
+        "stay": {
+          "title": "Noted",
+          "body": "{slo} says thank you and hangs up. Your next request, a gate to be opened earlier, takes nine days to get an answer."
+        },
+        "public": {
+          "title": "Word for word",
+          "body": "You report it as it was, with no comment. Within two hours other curvas and a newspaper have picked it up. {slo} lets you know that from now on you will only be dealt with in writing."
+        }
+      }
+    },
+    "mv-studio": {
+      "title": "A seat in the studio",
+      "body": {
+        "v1": "Tele Provincia wants to talk about the campaign against {cause} and has a seat free in the studio. The other guests are a club executive, a lawyer and a pundit who usually shouts.",
+        "v2": "\"Twelve minutes, questions agreed in advance.\" The newsroom of Tele Provincia invites {group} to explain the campaign against {cause} live on air. The agreed questions, so far, haven't been sent by anybody."
+      },
+      "choice": {
+        "go": "Go",
+        "text": "Send a text to be read out",
+        "no": "You don't do television"
+      },
+      "outcome": {
+        "goOk": {
+          "title": "The clip that goes round",
+          "body": "One guest interrupts you four times. The fifth time you wait for the end and pick up from the same word. The next day it is mostly that minute that goes round, and nearly everything you wanted to say is in it."
+        },
+        "goBad": {
+          "title": "The second question",
+          "body": "You answer the first question well. The second is about clashes, so is the third, and nobody talks about the campaign any more. Under your name, on the screen, it only says \"ultra\"."
+        },
+        "text": {
+          "title": "After the break",
+          "body": "They read it out after the break, skipping two lines. The guests nod and move on to Sunday's penalty. Some curvas, though, repost it in full."
+        },
+        "no": {
+          "title": "They talk about it anyway",
+          "body": "You say thank you and decline. In the studio they discuss it all the same, among people who have never been in a curva. Many of yours liked the refusal."
+        }
+      }
+    },
+    "mv-ask-truce": {
+      "title": "A number in the contacts",
+      "body": {
+        "v1": "\"Against {cause} they're saying the same things we are.\" {envoy} means the {opponent} curva, which you'll soon have in front of you. There is a number for one of them in {envoy}'s phone, and the question is whether to use it.",
+        "v2": "The match against {opponent} is close. {envoy} suggests asking their curva for a truce, with an end date, while the work against {cause} goes on. \"They may say no. In that case they'll tell people.\""
+      },
+      "choice": {
+        "ask": "Ask for the truce",
+        "leave": "Common ideas are enough"
+      },
+      "outcome": {
+        "leave": {
+          "title": "Each on their own",
+          "body": "{envoy} puts the phone away. The campaign goes on on both sides, each on their own. When you come face to face, the usual rules will apply."
+        }
+      }
+    },
+    "mv-broken-word": {
+      "title": "They broke it",
+      "body": {
+        "v1": "The truce with the {truceClub} curva lasted less than planned, and they were the ones to break it. {hothead} doesn't want to know how it happened, only when you'll answer. {calm} would call them first.",
+        "v2": "\"They gave us their word.\" {hothead} repeats it to everyone who arrives. It was the {truceClub} curva that broke the truce: perhaps all of them, perhaps three or four on their own account. {calm} thinks the difference matters."
+      },
+      "choice": {
+        "call": "Ask for an explanation",
+        "tell": "Let the other curvas know",
+        "open": "\"From today anything goes\""
+      },
+      "outcome": {
+        "callOk": {
+          "title": "A tired voice",
+          "body": "The man who answers sounds tired: there were four of them, they hadn't told anybody, and it is already being discussed on their side. It isn't an apology. The truce won't be back, but at least you know what happened."
+        },
+        "callBad": {
+          "title": "\"We're done with you\"",
+          "body": "The phone rings and rings. Later a message comes: \"We're done with you.\" {hothead} asks to see it, then shows it to everybody."
+        },
+        "tell": {
+          "title": "Two dates",
+          "body": "Three lines, with no insults: the date you had agreed and the date it ended. Short answers come from other curvas. Next time the {truceClub} curva asks for a truce, somebody will remember."
+        },
+        "open": {
+          "title": "Before the end of the sentence",
+          "body": "{hothead} is up before you've finished, and three others follow. {calm} doesn't move, and asks who is going to pay for the lawyers."
+        }
+      }
+    },
+    "mv-credit": {
+      "title": "Who gets the credit",
+      "body": {
+        "v1": "Something has been won against {cause}, and since this morning everybody has won. A radio station thanks the club, the club thanks the league. {mate} switches it off and wants to answer.",
+        "v2": "\"A result achieved through everybody's good will.\" The curvas don't appear in the official statement. {mate} reads it to you twice, the second time more slowly. The campaign against {cause} has ended better than many had expected."
+      },
+      "choice": {
+        "names": "Write down who was there",
+        "dinner": "Meet for dinner and leave it at that (€15)",
+        "more": "\"It's only the beginning\""
+      },
+      "outcome": {
+        "names": {
+          "title": "In alphabetical order",
+          "body": "A list of curvas, in alphabetical order, and nothing else. Nearly all those on it share it. Somebody at the club asks whether it was really necessary."
+        },
+        "dinner": {
+          "title": "A long table",
+          "body": "Fifteen euros each. You go back over every meeting, including the ones nobody would admit to having missed. {mate} arrives late, with a draft answer that stays in a pocket."
+        },
+        "more": {
+          "title": "A new sheet",
+          "body": "Some at the table had been hoping for a few quiet weeks, and it shows. {mate}, on the other hand, is already listing what is still missing."
+        }
+      }
     }
   },
   "newGame": {
@@ -17335,7 +17853,9 @@
       "mourningRespected": "Respected the mourning of others",
       "mourningIgnored": "Showed no respect for a mourning",
       "wordKept": "Kept their word",
-      "wordBroken": "Did not keep their word"
+      "wordBroken": "Did not keep their word",
+      "truceKept": "Kept a truce to its last day",
+      "truceBroken": "Broke a truce"
     },
     "clash": {
       "outnumbered": "you were at least twice as many. Anybody wins like that, and everybody knows.",
@@ -17724,7 +18244,8 @@
       },
       "pendingVote": "The board has yet to vote. Last day: {date}.",
       "pendingAnswer": "Proposal sent. Answer expected on: {date}."
-    }
+    },
+    "truce": "Truce until {until, day}"
   },
   "groupMsg": {
     "memberLeft": {
@@ -17866,6 +18387,127 @@
         "title": "You left them on their own",
         "body": "The {friend} fans were counting on {group} and found themselves alone in front of the {opponent} fans. A no on the phone they would have understood. Not this."
       }
+    }
+  },
+  "movementUi": {
+    "title": "Against modern football",
+    "cause": {
+      "prices": "ticket prices",
+      "tv": "kick-off times set for television",
+      "card": "the registration of fans",
+      "guests": "the bans on away fans"
+    },
+    "about": "A national campaign: one curva starts, the others decide whether to join. It lasts months and costs effort, voice at home and relations with the club.",
+    "vote": "The board still has to vote: campaign against {cause}.",
+    "on": "{group} lead the campaign against {cause}. Started: {since, day}. It will be judged on {until, day}.",
+    "nobody": "No other curva has joined so far.",
+    "joined": "Curvas that have joined: {joined} out of {others}. The largest: {names}.",
+    "withUs": "In our own curva it also has: {groups}.",
+    "pressure": "How much it is heard",
+    "wear": "How tired our people are",
+    "word": {
+      "low": "a little",
+      "medium": "fairly",
+      "high": "very much"
+    },
+    "last": "The last one, against {cause}: {outcome}, {on, day}.",
+    "outcome": {
+      "won": "won",
+      "partial": "half won",
+      "compromise": "closed with a compromise",
+      "failed": "came to nothing",
+      "withdrawn": "withdrawn"
+    },
+    "board": {
+      "low": "The board, as it sounds today, is against it.",
+      "medium": "The board, as it sounds today, is divided.",
+      "high": "The board, as it sounds today, is for it."
+    },
+    "start": {
+      "button": "Start",
+      "propose": "Propose",
+      "name": "Campaign against {cause}",
+      "hint": {
+        "prices": "It may win cheaper tickets, for a few months.",
+        "tv": "It may bring some people back to the curva, for a few months.",
+        "card": "It may shorten the measure in force and keep the next ones away.",
+        "guests": "It may shorten the bans in force and keep the next ones away."
+      },
+      "confirm": {
+        "alone": "The group puts itself at the front of the campaign against {cause}. It will last two to four months: there will be less singing at home, the club will not like it and people will get tired. Those on the board who are against it will remember. There can be no other one this season.",
+        "board": "The board votes on your proposal right away: a campaign against {cause}, two to four months, with the group at the front. If it says no, that is the end of it for this season."
+      }
+    },
+    "stop": {
+      "button": "Withdraw",
+      "name": "Withdraw from the campaign",
+      "hint": "It ends today, with nothing to show for it. The group loses a little respect and some of its name.",
+      "confirm": "The campaign ends today and the other curvas will hear about it. The group loses a little respect and reputation, and cannot start another one this season."
+    },
+    "plan": "The national campaign takes {points} points off the support at home matches."
+  },
+  "movementMsg": {
+    "voteYes": {
+      "title": "The board says yes",
+      "body": "Campaign against {cause}: {yes} for, {no} against. {group} will be at the front. From tomorrow the other curvas get a call, and there will be a little less singing at home."
+    },
+    "voteNo": {
+      "title": "The board says no",
+      "body": "Campaign against {cause}: {yes} for, {no} against. {group} stay out of it, and for this season that is the end of the matter."
+    },
+    "withdrawn": {
+      "title": "One line to every curva",
+      "body": "{group} withdraw from the campaign against {cause}. Some reply “understood”, some do not reply. From the next match the singing is back to what it was."
+    },
+    "end": {
+      "won": {
+        "title": "They gave in",
+        "measure": "The campaign against {cause} has reached its end, and this time it has won: the measure in force will be over much sooner than planned, and they will think twice before the next one. All over Italy they know that {group} started it.",
+        "next": "The campaign against {cause} has reached its end, and this time it has won: the measure had already run out, and they will think twice before the next one. All over Italy they know that {group} started it.",
+        "prices": "The campaign against {cause} has reached its end, and this time it has won: for a few months a ticket for the curva will cost a quarter less. All over Italy they know that {group} started it.",
+        "tv": "The campaign against {cause} has reached its end, and this time it has won: for a few months matches will be at more humane hours, and more people will turn up at home. All over Italy they know that {group} started it."
+      },
+      "partial": {
+        "title": "Something has moved",
+        "measure": "The campaign against {cause} ends with half a result: the measure stays, but for less time than planned. {group} put their name to it, and people noticed.",
+        "next": "The campaign against {cause} ends with half a result: the measure had already run out, and for a few months another one will be less likely. {group} put their name to it, and people noticed.",
+        "prices": "The campaign against {cause} ends with half a result: for a few months a ticket for the curva will cost a little less. {group} put their name to it, and people noticed.",
+        "tv": "The campaign against {cause} ends with half a result: some matches go back to a decent hour, and a few more people are seen in the curva again. {group} put their name to it, and people noticed."
+      },
+      "compromise": {
+        "title": "A table and a handshake",
+        "body": "The campaign against {cause} closes with a meeting and a loosely worded promise. Nothing really changes, but talking to the club is easier. In {group} more than one person expected something else."
+      },
+      "failed": {
+        "title": "Nobody answered",
+        "body": "The campaign against {cause} is over, and nothing has changed. Too few curvas, or too little noise. In {group} people are now asking whose idea it was."
+      }
+    }
+  },
+  "truceMsg": {
+    "yes": {
+      "title": "They say yes",
+      "body": "The {truceClub} curva accepts: until {truceUntil, day} nobody goes looking for anybody. “You keep your people in line.” {group} have given their word, and now it has to be respected."
+    },
+    "no": {
+      "title": "No truce",
+      "body": "The answer of the {truceClub} curva is three words long, and none of them is kind. Nothing changes between you and them. But from today somebody else knows that {group} asked for one."
+    },
+    "ours": {
+      "title": "A truce with the {truceClub} curva",
+      "body": "They asked for it, and whoever leads {group} has said yes: until {truceUntil, day} nobody goes looking for them. Those who disagree are kindly asked to keep it to themselves."
+    },
+    "over": {
+      "title": "The truce has run out",
+      "body": "With the {truceClub} curva it ended as agreed, and nobody broke it. {group} kept their word, and so did they. From today everybody goes their own way."
+    },
+    "brokenUs": {
+      "title": "One of ours could not wait",
+      "body": "Nobody had decided anything, but some of your people went looking for the {truceClub} curva. The truce is over, and the word that no longer counts is that of {group}."
+    },
+    "brokenThem": {
+      "title": "They broke the truce",
+      "body": "Somebody from the {truceClub} curva came looking for your people, as if nobody had promised anything. The truce ends here. {group} had kept their word."
     }
   },
   "groupScreen": {
@@ -20636,6 +21278,42 @@
           "v1": "In the month in which the two teams met there was trouble between {club} and {other} fans. The relation between the two curvas has got worse.",
           "v2": "After this month's match the score between {club} and {other} fans stays open: there was trouble, and nobody talks of toning it down."
         }
+      }
+    },
+    "movement": {
+      "start": {
+        "title": "The curvas against {cause}",
+        "body": "A national campaign against {cause} starts from {group}. The other fanbases will decide in the coming weeks whether to join."
+      },
+      "wave": {
+        "title": "The protest against {cause} grows",
+        "body": "The campaign against {cause}, started by {group}, now counts {curves} other curvas. In the stadiums the first minutes of silence no longer go unnoticed."
+      },
+      "won": {
+        "title": "A step back after the protest of the curvas",
+        "body": "The campaign against {cause} gets what it was asking for. It had started from {group}, and few had believed in it at first."
+      },
+      "partial": {
+        "title": "The curvas get something",
+        "body": "The campaign against {cause} closes with a concession. {group}, who had started it, speak of a first step."
+      },
+      "compromise": {
+        "title": "Protest of the curvas closes with a meeting",
+        "body": "The campaign against {cause} ends around a table. Many words about dialogue, no commitment with a date on it. {group} have no comment."
+      },
+      "failed": {
+        "title": "The protest of the curvas dies down",
+        "body": "The campaign against {cause}, started by {group}, ends without results. The stadiums are singing again from the first minute."
+      }
+    },
+    "truce": {
+      "made": {
+        "title": "Truce between the {club} and {truceClub} curvas",
+        "body": "The two fanbases have agreed: until {truceUntil, day} nobody will go looking for the other. The questura takes note and does not change its plans."
+      },
+      "broken": {
+        "title": "The truce between the {club} and {truceClub} curvas is off",
+        "body": "The agreement was to last until {truceUntil, day}. It did not get there, and the air between the two fanbases is now worse than before."
       }
     },
     "host-friends-feast": {
@@ -24491,7 +25169,8 @@
       "equipment": "the equipment",
       "hq": "the move to another clubhouse",
       "ties": "the twinnings",
-      "allies": "help to friends"
+      "allies": "help to friends",
+      "movement": "the national campaign"
     },
     "attribute": {
       "voice": "How far the voice carries. With Stamina it makes the volume of the curva, with Chant knowledge it decides how a chant comes out, with Leadership how good the chant leader is. It grows by standing with the group; past forty it may drop.",
@@ -24745,7 +25424,8 @@
         "mediate": "You sit two groups at the same table. If it goes well they come closer, if it goes badly things get a little worse, also between their leaders and you.",
         "common": "What the curva does together at the next match. One leader votes for each group; those in open conflict with you stay out. The Capo ultras can decide alone.",
         "mood": "What the leaders of the other groups think, as they sound today. Relations between the groups and with you both count.",
-        "story": "What has happened between the groups of the curva, latest first."
+        "story": "What has happened between the groups of the curva, latest first.",
+        "movement": "A campaign against modern football, with one curva at the front and the others deciding whether to join. It costs effort and some of your voice at home matches; how many people it brings along depends on relations, on the name of the group and on how it has behaved. One a season, and never together with a protest campaign."
       },
       "fanbases": {
         "type": "The name of the relation depends on its value: twinning, friendship, neutrality, rivalry, historic hatred.",
@@ -24762,7 +25442,8 @@
         "answer": "How likely they are to say yes. The relation, the ideas, the name of the group and who does the talking all count.",
         "history": "The episodes that moved the relation up or down.",
         "changes": "The relations that have recently changed name, all over Italy.",
-        "honour": "What is said of whoever leads that curva: whether they fight on even terms, set ambushes, keep their word."
+        "honour": "What is said of whoever leads that curva: whether they fight on even terms, set ambushes, keep their word.",
+        "truce": "The two fanbases have given their word: until that day nobody goes looking for the other. Somebody may do it all the same, and then it is over. Breaking it costs a great deal of Honour."
       },
       "society": {
         "president": "The coach's job depends on who sits here. The more patient, the less a protest counts.",

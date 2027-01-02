@@ -6,27 +6,28 @@ import { FocusRegion } from '../components/FocusRegion';
 import { QueryView } from './football/common';
 import { CommonDecisions, PLAN_FOCUS_KEY } from './curva/CommonDecisions';
 import { GroupsTable, openFocusKey } from './curva/GroupsTable';
+import { Movement } from './curva/Movement';
 import { Relations } from './curva/Relations';
 import { Story } from './curva/Story';
 import styles from './screens.module.css';
 import cstyles from './curva/curva.module.css';
 
-/** The followed curva (sez. 13): groups and their trend, common decisions, relations, story. */
+/** The followed curva (sez. 13): groups and their trend, common decisions, national campaign, relations, story. */
 export function CurvaScreen() {
   const { t } = useTranslation();
   const snapshot = useGameStore((s) => s.snapshot);
   const q = useSimQuery(
-    (c) => Promise.all([c.getCurva(), c.getCurvaLife(), c.getProtagonist()]),
+    (c) => Promise.all([c.getCurva(), c.getCurvaLife(), c.getProtagonist(), c.getMovement()]),
     [snapshot],
   );
-  const [curva, life, protagonist] = q.data ?? [];
+  const [curva, life, protagonist, movement] = q.data ?? [];
   const names = new Map((curva?.groups ?? []).map((g) => [g.id, g.name]));
   const openKeys = (curva?.groups ?? []).map((g) => openFocusKey(g.id));
   return (
     <section className={styles.screen} aria-labelledby="curva-title">
       <h1 id="curva-title"><ScreenWord screen="curva" label={t('curvaUi.title')} /></h1>
       <QueryView loading={q.loading} errorKey={q.errorKey} hasData={q.data !== null} retry={q.retry}>
-        {curva && life && (
+        {curva && life && movement && (
           <>
             <p className={styles.dim}>
               {t('curvaUi.aggregate', {
@@ -42,6 +43,7 @@ export function CurvaScreen() {
             <FocusRegion focusKey="curva-life" className={cstyles.layout} preferredChildFocusKey={PLAN_FOCUS_KEY}>
               <div className={cstyles.column}>
                 <CommonDecisions table={life.table} fallback={openKeys} />
+                <Movement view={movement} fallback={[PLAN_FOCUS_KEY, ...openKeys]} />
                 <Relations
                   relations={curva.relations}
                   mediations={life.mediations}

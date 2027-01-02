@@ -26,6 +26,8 @@
  *     politics first of all: trips, gates and events of the morning already know the measures of the government.
  * M10: goals between career and events: attendance, tasks and roles of the day are known, and what is reached on
  *     30 June counts at the assembly of that evening (group, onSeasonEnd).
+ * M11: movement right after rivals: measures, club and ties of the day are known, and it steps the truces too: trips and
+ *     clashes of the day already see them.
  * pet last: the animal of the group, nothing depends on it.
  */
 import type { SimSystem } from './system';
@@ -47,6 +49,7 @@ import { hqSystem } from '@/sim/group/hqSystem';
 import { curvaSystem } from '@/sim/curva/system';
 import { ideologySystem } from '@/sim/ideology/system';
 import { rivalsSystem } from '@/sim/rivals/system';
+import { movementSystem } from '@/sim/movement/system';
 import { tripsSystem } from '@/sim/trips/system';
 import { clashesSystem } from '@/sim/clashes/system';
 import { lawSystem } from '@/sim/law/system';
@@ -62,6 +65,7 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   groupSystem,
   curvaSystem,
   rivalsSystem,
+  movementSystem,
   ideologySystem,
   tripsSystem,
   clashesSystem,

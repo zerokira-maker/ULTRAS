@@ -40,6 +40,7 @@ import { getProtagonist } from '@/sim/members/people';
 import { defaultTransport, quote } from '@/sim/trips/plan';
 import { changeRivalry, getRivalry } from './relations';
 import { actingGroup, allyCallParams, isEnemy, isFriend } from './ties';
+import { truceWith } from './truces';
 import type { AllyCall, DiplomacyState } from './types';
 
 const MSG = ['rivalsMsg', 'call'].join('.');
@@ -79,7 +80,7 @@ interface Candidate {
   weight: number;
 }
 
-/** Who could call, and against whom: near enough to get there, and their enemy is no friend of ours. */
+/** Who could call, and against whom: near enough to get there, and their enemy is no friend of ours, nor in truce with us. */
 function candidates({ world, data }: Pick<SimContext, 'world' | 'data'>, numbers: number): Candidate[] {
   const cfg = data.balance.honour.allyCall;
   const us = world.followedClubId;
@@ -91,7 +92,7 @@ function candidates({ world, data }: Pick<SimContext, 'world' | 'data'>, numbers
     const enemies = clubs.flatMap((id) => {
       if (id === us || id === friend || curvaGroups(world, id).length === 0) return [];
       const { type } = getRivalry(world, data, friend, id);
-      if (!isEnemy(type) || isFriend(getRivalry(world, data, us, id).type)) return [];
+      if (!isEnemy(type) || isFriend(getRivalry(world, data, us, id).type) || truceWith(world, id)) return [];
       return [{ id, weight: type === 'hatred' ? cfg.hatredWeight : 1 }];
     });
     if (enemies.length === 0 || !defaultTransport(world, data, friend, numbers)) continue;

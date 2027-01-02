@@ -27,6 +27,7 @@ import {
   type TieProposal,
 } from './ties';
 import { pairKey } from '@/sim/members/relations';
+import { truceWith } from './truces';
 import type { RivalryEventKind, RivalryType, TieAction, TieFactorKey, TieMood } from './types';
 
 /** Latest changes of type listed by the screen. */
@@ -87,6 +88,8 @@ export interface FanbasePairView {
   history: RivalryEpisodeView[];
   /** Own pairs only. */
   tie: TieView | null;
+  /** Own pairs only: the truce in force, its last day. */
+  truceUntil?: GameDate;
 }
 
 export interface RivalryChangeView {
@@ -198,6 +201,7 @@ export function getFanbases(world: World, data: GameData): FanbasesView {
           .map((h) => ({ date: h.date, kind: h.kind, delta: h.delta, change: h.change ? { ...h.change } : null }))
           .reverse(),
         tie: a.club.id === mine ? tieView(world, data, b.club.id, type) : null,
+        ...(a.club.id === mine && truceWith(world, b.club.id) && { truceUntil: world.truces!.active!.until }),
       });
     }
   });

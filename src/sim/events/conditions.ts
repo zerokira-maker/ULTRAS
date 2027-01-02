@@ -22,6 +22,7 @@ import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
 import { closestFriend, getRivalry } from '@/sim/rivals/relations';
 import { clubCondition } from '@/sim/club/eventEffects';
+import { movementCondition, truceCondition } from '@/sim/movement/events';
 import { lawCondition } from '@/sim/law/eventEffects';
 import { mediaCondition } from '@/sim/media/eventEffects';
 import { politicsCondition } from '@/sim/politics/events';
@@ -166,6 +167,11 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
     }
     case 'honourReason':
       return recentDeed(world, affiliatedGroup(world), c.kinds, c.withinDays) !== null;
+    case 'movement':
+    case 'movementOver':
+      return movementCondition(world, data, c);
+    case 'truce':
+      return truceCondition(world, c, c.with === 'match' ? (scope.clubs?.opponent ?? resolveOpponent(world, data, 'auto')) : null);
     case 'hegemony': {
       const ours = affiliatedGroup(world)?.id;
       return (ours !== undefined && world.fanbases[world.followedClubId]?.hegemonGroupId === ours) === c.value;

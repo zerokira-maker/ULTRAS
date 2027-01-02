@@ -16,7 +16,9 @@
     "mourningRespected": 4,
     "mourningIgnored": -4,
     "wordKept": 2,
-    "wordBroken": -3
+    "wordBroken": -3,
+    "truceKept": 3,
+    "truceBroken": -10
   },
   "clash": { "outnumbered": 2, "fair": 1.5, "underdog": 0.67, "pezzaShare": 0.5 },
   "words": { "none": 20, "poor": 40, "good": 60, "high": 80 },

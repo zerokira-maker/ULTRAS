@@ -74,6 +74,39 @@ export interface DiplomacyState {
   call?: AllyCall | null;
 }
 
+/** Our fanbase and a hostile one leave each other alone until a day (sim/rivals/truces.ts). */
+export interface Truce {
+  clubId: ID;
+  /** Group of our curva that gave its word. */
+  groupId: ID;
+  since: GameDate;
+  /** Last day. */
+  until: GameDate;
+  /** The leader has already been tempted. */
+  tempted: boolean;
+}
+
+/** One waiting for an answer: ours (they asked) or theirs (we did). */
+export interface TruceAsk {
+  by: 'them' | 'us';
+  clubId: ID;
+  groupId: ID;
+  askedOn: GameDate;
+  /** us: day of their answer. */
+  dueOn: GameDate;
+  until: GameDate;
+}
+
+/** world.truces. Absent until the first one is asked. */
+export interface TrucesState {
+  active: Truce | null;
+  ask: TruceAsk | null;
+  /** brokenBy null: it came to its last day. */
+  last: { clubId: ID; until: GameDate; endedOn: GameDate; brokenBy: 'us' | 'them' | null } | null;
+  /** Start of the campaign during which they asked: once each. */
+  askedIn: GameDate | null;
+}
+
 /** Shown moods and reasons: never the exact numbers (sez. 24). */
 export type TieMood = 'low' | 'medium' | 'high';
 export const TIE_FACTORS = ['bond', 'ideology', 'conflict', 'reputation', 'standing', 'negotiation', 'twins', 'honour'] as const;
