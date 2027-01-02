@@ -14,7 +14,7 @@
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
-- **Prossimo passo: M11, preparazione del blocco 7 (0.29), poi le scelte di David e il blocco 8.** Il 6 è fatto. Blocchi 1–5 e giro unico fatti nella notte del 2027-01-02, solo commit locali: niente è pubblicato. Il lavoro si è fermato lì per il limite di utilizzo.
+- **Prossimo passo: la risposta di David su M11 e M9c («completata» o no), poi M9b con `/fase-m9b`, solo quando la chiede.** M11 è chiusa in versione breve (0.29, «Blocco 8»): il blocco 7 è stato interrotto senza dati, le verifiche finali non sono state fatte. Solo commit locali: niente è pubblicato.
 - **Da prima di M11:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c si fanno nei blocchi 0 e 7 di M11: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Riquadri ovunque in `9d3afcd`. Pubblicato tutto fino a `9d3afcd` (2026-12-31). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
@@ -1102,7 +1102,7 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | Blocco | Contenuto | Stato |
 |---|---|---|
 | 0A | Focus che salta dopo «Segui» (`useKeptFocus`) | fatto, `289aab4` |
-| 0B | Capo ultras: resta 90, regola coerente | fatto, `289aab4`; frequenza da rivedere nel blocco 7 |
+| 0B | Capo ultras: resta 90, regola coerente | fatto, `289aab4`; frequenza mai rivista (blocco 7 interrotto) |
 | 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, `289aab4` |
 | 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), provato nel giro unico |
 | 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti (`0c2f700`), provato nel giro unico |
@@ -1110,8 +1110,8 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 4 | Solidarietà | codice e testi fatti (`c06afd6`), provato nel giro unico |
 | 5 | Affari in curva | codice e testi fatti (`1fa9a02`), provato nel giro unico |
 | 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | **fatto**: una correzione, una conferma; traguardi mancati qui sotto |
-| 7 | Preparazione delle ultime scelte di M9c, solo su copie (capo ultras, incarichi vuoti, ritmi di carriera) | da iniziare |
-| 8 | Scelte di David, verifica finale, chiusura di M11 e M9c | da iniziare |
+| 7 | Preparazione delle ultime scelte di M9c, solo su copie (capo ultras, incarichi vuoti, ritmi di carriera) | **interrotto da David**, nessun dato: niente entra in `src` |
+| 8 | Scelte di David, verifica finale, chiusura di M11 e M9c | **chiuso in versione breve** per scelta di David; cosa manca: «Blocco 8» qui sotto |
 
 #### Notte fra il 2 e il 3 gennaio 2027: blocchi 1–7 di seguito (David: «non fermarti tra un blocco e l'altro»)
 Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, un solo giro di revisione e test dopo il blocco 5, commit locali uno per blocco, **niente push**. I nomi condivisi fra codice e testi (condizioni, effetti, eventi) sono in `prove.local/contratti/m11.md`; le bozze dei testi in `prove.local/bozze-m11/`.
@@ -1156,6 +1156,7 @@ Sette stili, 28 carriere da 20 stagioni per giro, sempre su copie di `src`: `dop
 | Misura | Partenza M11 | Prima della correzione | **Dopo il blocco 6** | Traguardo | Esito |
 |---|---|---|---|---|---|
 | Cassa al 10° anno, dal basso / da capo | 1.306 / 608 € | 2.633 / 1.082 € | **2.319 / 833 €** | sotto 8.000 | raggiunto |
+| Cassa al 20° anno, dal basso | 5.435 € | 3.584 € | **2.424 €** | — | — |
 | Persone al 10° anno | 179 (53) | 195 (56) | **179** (55) | circa 210 | **mancato**, come alla partenza |
 | Persone al 20° anno | 243 (87) | 237 (72) | **212** (57) | circa 270 | **mancato**, più basso della partenza |
 | Rispetto del gruppo, capo che concilia | 59,1 | 53,4 | **49,7** | 35–55 | raggiunto |
@@ -1164,8 +1165,8 @@ Sette stili, 28 carriere da 20 stagioni per giro, sempre su copie di `src`: `dop
 | Obiettivi personali riusciti | 61% | 64% | **65%** | 50–75% | raggiunto |
 | Altri gruppi in curva, 20° anno | 1,8 (0,6) | 1,9 (0,7) | **1,9** (0,7) | almeno 2 | **mancato di poco** (mediana 2) |
 | Decisioni a stagione | 46,5 | 49,5 | **49,9** | al massimo 53,5 | raggiunto; nelle prime 5 stagioni 54,3 (partenza 49,2) |
-| Incarichi vuoti degli altri gruppi, 10° anno | 5,3 | 5,5 | **5,5** | al massimo 5 | **mancato**: blocco 7 |
-| Livello 3 / 4 / capo, dal basso (mediana) | 3,6 / 6,5 / 12 | 2,5 / 4,1 / 10,3 | **2,9 / 3,9 / 11,4 anni** | capo 7–12 | raggiunto; 9 su 10 ci arrivano |
+| Incarichi vuoti degli altri gruppi, 10° anno | 5,3 | 5,5 | **5,5** | al massimo 5 | **mancato**, resta così |
+| Livello 3 / 4 / capo, dal basso (mediana) | 3,6 / 6,5 / 12 | 2,5 / 4,1 / 10,3 | **2,9 / 3,9 / 11,4 anni** | capo 7–12 | raggiunto; diventano capo 9 su 10, alla partenza 10 su 10 |
 
 **La sola correzione, due numeri:** `mv-tired` parte da stanchezza 42 invece di 60 (`events/movement.json`; nelle 13 campagne di una prova la punta è stata fra 30 e 62); dimenticare i diffidati costa 2 di Onore invece di 3 (`honour.json`), perché un capo normale scendeva verso 15–20 senza aver fatto niente di grave.
 
@@ -1180,13 +1181,25 @@ Sette stili, 28 carriere da 20 stagioni per giro, sempre su copie di `src`: `dop
 - **Nessuno dei due stili nuovi vince sempre.** Chi sta con l'Onore non guadagna quasi niente negli altri valori; l'affarista incassa circa 110 € al mese e al 20° anno non ha più soldi dell'apolitico. Con 4 carriere per stile le differenze di cassa e persone sono rumore.
 - **Tregue rare:** 42 in 560 stagioni, 22 dello stile `onore` (circa una ogni 4 stagioni). Gli scontri non calano (7,1 contro 6,6).
 - **Campagne:** 162 in 560 stagioni; vinte 8, a metà 35, compromesso 78, fallite 39, ritirate 2.
-- **`mv-tired` e `mv-microphone`:** prima 1 e 10 in 560 stagioni, dopo 6 e 13. Restano rari, ma si vedono: 4 e 7 nelle 80 stagioni di `onore`.
-- **Velocità:** una carriera da 20 stagioni passa da 138 a circa 152 secondi, +10%. Parte può essere la macchina. I sistemi nuovi rallentano poco: non spiegano da soli i 240 s di `trips`.
-- **Politica:** specchio identico in tutti i 20 anni su `dopo6` (`bolognia` 1, `atalanda` 2). Non rifatto dopo la correzione: si rifà nel blocco 8.
-- **Strumento corretto, da sapere quando si confrontano i giri:** in `dopo6` lo stile `onore` andava ad aiutare gli amici e poi si ritirava (-8) e non faceva gesti per i diffidati: il suo Onore era 52. Dalla conferma mantiene la promessa e li aiuta, quindi il salto a 69 viene dallo strumento, non dai due numeri. Gli altri stili non sono stati toccati.
+- **`mv-tired` e `mv-microphone`:** prima 1 e 10 in 560 stagioni, dopo 6 e 13. Nelle 80 stagioni di `onore` sono 4 e 7; **fuori da quello stile passano da 1 e 7 a 2 e 6 in 480 stagioni**. La soglia 42 quindi non mostra un effetto dimostrabile, e `mv-tired` resta quasi invisibile.
+- **Velocità:** una carriera da 20 stagioni passa da 136 a 156 secondi, circa +14% (151 prima della correzione). Una parte può dipendere dal computer. I sistemi nuovi rallentano poco: non spiegano da soli i 240 s di `trips`.
+- **Politica:** specchio identico in tutti i 20 anni su `dopo6` (`bolognia` 1, `atalanda` 2). Non rifatto dopo la correzione.
+- **Strumento corretto, da sapere quando si confrontano i giri:** in `dopo6` lo stile `onore` andava ad aiutare gli amici e poi si ritirava (-8) e non faceva gesti per i diffidati: il suo Onore era 52. Dalla conferma mantiene la promessa e li aiuta, quindi il 69 viene soprattutto dallo strumento; l'effetto dei due numeri non è stato separato. Gli altri stili non sono stati toccati.
 - **Da guardare:** l'Onore degli altri gruppi della nostra curva resta quasi fermo a 50. Le persone calano rispetto alla partenza, ma la differenza (31) è circa quanto ci si aspetta dal caso con 20 carriere; causa non cercata.
-- **Controlli:** typecheck pulito; 310 test veloci in 12 file e 99 lenti in 3 (`stadiumEvents`, `choiceDates`, `blocking`), tutti verdi. Nessun test cambiato. Il resto si prova nel blocco 8.
+- **Controlli:** typecheck pulito; 310 test veloci in 12 file e 99 lenti in 3 (`stadiumEvents`, `choiceDates`, `blocking`), tutti verdi. Nessun test cambiato. Il resto non è stato provato («Blocco 8»).
 - **Strumenti nuovi:** `stili7.cjs <TAG>` (una riga per stile), `stili-m11.cjs <TAG> [stile]` (stagione per stagione con `V=1`).
+
+##### Blocco 7: interrotto da David, nessun dato (2027-01-02)
+Nessuna misura, niente entra in `src`: capo ultras, incarichi vuoti e ritmi di carriera restano come sono. Pronti e mai misurati, in `prove.local`: gli strumenti `blocco7.sh`, `strategie7.measure.ts` e `capo7.cjs`, le copie `m11-b7-incarichi`, `m11-b7-svelto` e `m11-b7-lungo`.
+
+##### Blocco 8: chiuso in versione breve, per scelta di David (2027-01-02)
+- **Non fatti dopo il blocco 6:** misura finale con semi nuovi, specchio politico, suite veloce e lenta complete, Playwright, salvataggi. Gli ultimi test verdi sono i 310 veloci e i 99 lenti del blocco 6.
+- **Revisione del blocco 6:** niente da cambiare in `src`. Typecheck, lint e build verdi su `ddd1668`.
+- **Traguardi ancora mancati:** persone al 10° e al 20° anno, incarichi vuoti degli altri gruppi (5,5 su 17), altri gruppi in curva (1,9), capo ultras troppo frequente (9 su 10 nell'ultima misura).
+- **Schermate guardate** (1280×720, italiano e inglese): Gruppo, Curva, Tifoserie con la tregua, Questura con dieci diffidati, Economia con gli affari. Nessuno sbordo, nessuna chiave mancante, nessun errore di pagina.
+- **Corretto:** in Curva, «Stanchezza dei nostri: poco» è diventato «Quanto sono stanchi i nostri: poco» (solo `it.json`). Dopo: typecheck e lint verdi; build, test e schermata non rifatti.
+- **Difetto annotato, non corretto:** in Questura, «Membri sotto osservazione» mostra al massimo 12 persone in ordine di attenzione (`law/views.ts`): con molti diffidati qualcuno con il DASPO resta fuori. La scheda «Gruppo» li elenca tutti.
+- **Strumenti:** `salvataggio-m11.measure.ts` crea il salvataggio di prova, `schermate-m11.cjs` e `schermate-m11-extra.cjs` (tregua, schede di Economia) fanno le immagini in `prove.local/schermate/m11`.
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.
