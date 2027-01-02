@@ -1109,15 +1109,20 @@ Vite + React 18 + Zustand + TypeScript strict; simulazione in Web Worker (Comlin
 
 ```powershell
 npm run dev          # server di sviluppo (porta 5173)
-npm run build        # tsc --noEmit + vite build
-npm run typecheck
+npm run build        # typecheck + vite build
+npm run typecheck    # TypeScript 7, ~5 s (con la 6: ~32 s)
 npx eslint . --ignore-pattern prove.local   # gli strumenti locali non seguono le regole
-npm run test:fast    # ~5 min, 95 file: a ogni blocco
+npm run test:fast    # 113 file, ~5 min con --maxWorkers=2: a ogni blocco
 npm run test:slow    # i 12 file che simulano stagioni intere
 npx vitest run       # ~9 min, tutta la suite: giro completo, da sola
 npx vitest run tests/<file>.test.ts   # singoli file (usali durante il lavoro)
-npx playwright test  # 89 test, ~6 min (senza suono: --mute-audio)
+npx playwright test  # 133 test, tempo da rimisurare (senza suono: --mute-audio)
+npx playwright test e2e/smoke.spec.ts   # 7 test, ~1 min
 ```
+
+**Due TypeScript, apposta:** `@typescript/native` (7) controlla i tipi; `typescript` (6) serve a typescript-eslint e non va tolto. Installano entrambi un comando `tsc`: usa `npm run typecheck`, non `npx tsc`.
+
+**Regola:** I test veloci condividono i moduli: un test che modifica dati importati deve lavorare su una copia o rimettere tutto com'era. (`isolate: false`, solo nel progetto `fast`; per provare ordini diversi: `--sequence.shuffle.files --sequence.seed=11`.)
 
 **Trabocchetti noti (Windows, PowerShell/Git Bash):**
 - Playwright avvia da solo `npm run build && vite preview` su `127.0.0.1:4173` (`reuseExistingServer: true`). Se la 4173 è occupata o una build fallisce, parte con "exit code 2". Se serve, avvia tu `npx vite preview --host 127.0.0.1 --port 4173 --strictPort` e poi `npx playwright test`; **fermalo a fine lavoro**.

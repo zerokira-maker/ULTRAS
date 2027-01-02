@@ -70,7 +70,8 @@ export default defineConfig({
     // Long simulations (hundreds of days over a full curva) are slow when the whole suite runs in parallel.
     testTimeout: 30_000,
     projects: [
-      { extends: true, test: { name: 'fast', include: ['tests/**/*.test.ts'], exclude: SLOW_TESTS } },
+      // The fast tests share their modules (no isolation): one that changes imported data works on a copy or puts it back.
+      { extends: true, test: { name: 'fast', include: ['tests/**/*.test.ts'], exclude: SLOW_TESTS, isolate: false } },
       { extends: true, test: { name: 'slow', include: SLOW_TESTS } },
     ],
   },

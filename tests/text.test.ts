@@ -51,7 +51,8 @@ describe('i18next rendering of simulation texts', () => {
   it('handles context, plurals, gender formatter and nested content names', async () => {
     const i18n = i18next.createInstance();
     await i18n.init({
-      resources,
+      // i18next keeps the object it is given, and this test adds texts to it.
+      resources: structuredClone(resources),
       lng: 'it',
       interpolation: { prefix: '{', suffix: '}', escapeValue: false },
     });

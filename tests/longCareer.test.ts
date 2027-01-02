@@ -1,7 +1,7 @@
 /** What keeps a long career alive (M10, block E): decisions that look back, a draw that does not repeat itself, a body that rests. */
 import { describe, expect, it } from 'vitest';
 import { addDays, DAYS_PER_YEAR, weekday } from '@/core/date';
-import { initI18n } from '@/i18n';
+import { initI18n, resources } from '@/i18n';
 import enTexts from '@/i18n/en.json';
 import itTexts from '@/i18n/it.json';
 import { PAST_FACTS, PAST_WORDS, type Condition, type EventDef } from '@/data/schemas/events';
@@ -315,6 +315,8 @@ describe('names of the groups', () => {
     it.addResourceBundle('it', 'translation', { test: { hands: 'La pezza è in mano a {group}, del gruppo {group}.' } }, true);
     expect(it.t('test.hands', { group: 'The Bozyz' })).toBe('La pezza è in mano a The Bozyz, del gruppo The Bozyz.');
     expect(it.t('test.hands', { group: 'Gruppo Caruggi' })).toBe('La pezza è in mano a Gruppo Caruggi, del Gruppo Caruggi.');
+    // The texts of this test go away again: the other files share these resources.
+    for (const { translation } of Object.values(resources)) delete (translation as Record<string, unknown>).test;
   });
 
   it('no article in front of the name of a group, in either language', () => {
