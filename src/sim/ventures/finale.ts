@@ -7,10 +7,11 @@
  *                           - fear * threat / 100, within move.min..max
  *   push    progress += gain[kind] * (1 worked, `failed` not, `wrong` for a key of another truth)
  *   shield  threat -= shield[kind] * the same;  time: minutes += time[kind] * the same
+ *   an open move can be made again, for `again` of its worth each time; the others only once
  *   a move that fails raises the threat by ko[risk], a wrong key by wrongThreat
  *   then one reply of the adversary, drawn: minutes, threat, or a card (nothing to burn: threat)
  *
- * Over: progress at `target` (won, before any reply), threat 100, turns or minutes spent, nothing left to play.
+ * Over: progress at `target` (won, before any reply), threat 100, turns or minutes spent.
  * triumph: won with the threat below `calm` and a key that worked. costly: won otherwise. saved: progress from `savedFrom`.
  */
 import { lotKey } from '@/core/lots';
@@ -44,14 +45,19 @@ export function finaleChance(world: World, data: GameData, f: FinaleRun, m: Pick
   return clamp(cfg.chance[m.risk] + (cfg.attribute * (skill - 10)) / 10 - (cfg.fear * f.threat) / 100, move.min, move.max);
 }
 
-/** Of a move not used yet. */
+/** Times it has been made. */
+export const finaleUses = (f: FinaleRun, m: FinaleMoveDef): number => f.used.filter((id) => id === m.id).length;
+/** Cards are played once; what needs none can be tried again. */
+export const finaleSpent = (f: FinaleRun, m: FinaleMoveDef): boolean => m.kind !== 'open' && f.used.includes(m.id);
+
 export function finaleBlock(run: VentureRun, f: FinaleRun, m: FinaleMoveDef): VentureError | null {
+  if (finaleSpent(f, m)) return 'done';
   if (!m.needs.every((c) => holds(run, c))) return 'cards';
   return m.minutes > f.minutes ? 'minutes' : null;
 }
 
 export const finaleLeft = (def: VentureDef, run: VentureRun, f: FinaleRun): FinaleMoveDef[] =>
-  def.finale.moves.filter((m) => !f.used.includes(m.id) && finaleBlock(run, f, m) === null);
+  def.finale.moves.filter((m) => finaleBlock(run, f, m) === null);
 
 export function finaleOutcome(data: GameData, def: VentureDef, f: FinaleRun): VentureOutcome {
   const cfg = data.balance.ventures.finale;
@@ -90,13 +96,13 @@ export function playFinaleMove(ctx: SimContext, moveId: string): VentureError | 
   if (run.stage !== 'finale' || !f) return 'stage';
   const m = def.finale.moves.find((x) => x.id === moveId);
   if (!m) return 'unknown';
-  if (f.used.includes(m.id)) return 'done';
   const why = finaleBlock(run, f, m);
   if (why) return why;
   const cfg = data.balance.ventures.finale;
   const wrong = m.kind === 'key' && !m.truths?.includes(run.truth);
   const ok = !wrong && lot(world.seed, def.id, lotKey('ventures', 'finale'), m.id, f.turn) < finaleChance(world, data, f, m);
-  const worth = ok ? 1 : wrong ? cfg.wrong : cfg.failed;
+  const uses = finaleUses(f, m);
+  const worth = (ok ? 1 : wrong ? cfg.wrong : cfg.failed) * cfg.again ** uses;
   f.used.push(m.id);
   f.turn += 1;
   f.minutes -= m.minutes;
@@ -105,7 +111,7 @@ export function playFinaleMove(ctx: SimContext, moveId: string): VentureError | 
   else if (m.aim === 'shield') f.threat = round1(Math.max(0, f.threat - cfg.shield[plain] * worth));
   else f.minutes += Math.round(cfg.time[plain] * worth);
   if (!ok) f.threat = round1(Math.min(100, f.threat + (wrong ? cfg.wrongThreat : cfg.ko[m.risk])));
-  const line: FinaleLine = { moveId: m.id, how: ok ? 'ok' : wrong ? 'wrong' : 'ko', reply: null, hit: null, lost: null };
+  const line: FinaleLine = { moveId: m.id, how: ok ? 'ok' : wrong ? 'wrong' : 'ko', reply: null, hit: null, lost: null, ...(uses > 0 && { again: true as const }) };
   f.log.push(line);
   const over = (): boolean => f.progress >= cfg.target[def.id] || f.threat >= 100 || f.turn >= cfg.turns || finaleLeft(def, run, f).length === 0;
   if (!over()) reply(ctx, def, run, f, line);

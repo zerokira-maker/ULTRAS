@@ -64,6 +64,8 @@ export const venturesBalanceSchema = z.strictObject({
     gain: z.strictObject({ open: z.number(), card: z.number(), key: z.number() }),
     shield: z.strictObject({ open: z.number(), card: z.number() }),
     time: z.strictObject({ open: z.number(), card: z.number() }),
+    /** Worth of an open move made once more, each time. */
+    again: unit,
     failed: unit,
     wrong: unit,
     ko: byRisk(z.number()),

@@ -19,6 +19,7 @@ import football from '@/data/balance/football.json';
 import { PRESENTATION } from '@/data/presentation';
 import { PLAY_SPEEDS, clockOf, isDone, minuteText, playsToday, tabellinoOf, type Restart, type Speed } from './match/logic';
 import { startPlay, startSimulate } from './match/actions';
+import { ToFinale, useHeld } from './MatchDayActions';
 import type { Topic } from '../guide/rules';
 import { FactWord, ScreenWord } from '../guide/Words';
 import { CurvaPanel, LastAction } from './match/CurvaPanel';
@@ -568,6 +569,7 @@ export function MatchScreen() {
   const matchId = useUiStore((s) => s.matchId);
   const [version, setVersion] = useState(0);
   const plan = useTodayPlan();
+  const held = useHeld(plan?.matchId);
   const chronicle = useSimQuery((c) => c.getMatchChronicle(matchId ?? undefined), [matchId, snapshot?.date, version]);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -611,19 +613,18 @@ export function MatchScreen() {
             </p>
             <p data-testid="match-weather">{forecastText(t, plan.weather)}</p>
             <div className={styles.actions}>
-              <FocusButton
-                variant="primary"
-                disabled={busy}
-                onPress={() => run(startPlay, plan.matchId)}
-              >
-                {t(onTv ? 'liveMatch.watch' : 'liveMatch.play')}
-              </FocusButton>
-              <FocusButton
-                disabled={busy}
-                onPress={() => run(startSimulate, plan.matchId)}
-              >
-                {t('liveMatch.simulate')}
-              </FocusButton>
+              {held ? (
+                <ToFinale />
+              ) : (
+                <>
+                  <FocusButton variant="primary" disabled={busy} onPress={() => run(startPlay, plan.matchId)}>
+                    {t(onTv ? 'liveMatch.watch' : 'liveMatch.play')}
+                  </FocusButton>
+                  <FocusButton disabled={busy} onPress={() => run(startSimulate, plan.matchId)}>
+                    {t('liveMatch.simulate')}
+                  </FocusButton>
+                </>
+              )}
             </div>
             {actionError && <p role="alert">{t(actionError)}</p>}
           </>

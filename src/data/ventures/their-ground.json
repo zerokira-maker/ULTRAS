@@ -12,7 +12,7 @@
 {"id":"their-avenue","icon":"stand","x":88,"y":18}
 ],
 "people":[
-{"id":"tullio","name":"Tullio Brega","gender":"m","age":47,"place":"their-avenue","known":true,"foe":true,"rival":true},
+{"id":"tullio","name":"Fulvio Brega","gender":"m","age":47,"place":"their-avenue","known":true,"foe":true,"rival":true},
 {"id":"sergio","name":"Sergio Bonfanti","gender":"m","age":44,"place":"depot","known":true},
 {"id":"mattia","name":"Mattia Bressan","gender":"m","age":18,"place":"square","known":true},
 {"id":"olindo","name":"Olindo Ferri","gender":"m","age":71,"place":"bar","known":true},

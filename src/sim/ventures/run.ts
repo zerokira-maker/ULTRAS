@@ -16,12 +16,16 @@ import type { VentureDef } from '@/data/schemas/ventures';
 import { movePurse } from '@/sim/economy/purse';
 import { lot } from '@/sim/football/math';
 import { findMatch } from '@/sim/football/state';
+import { getProtagonist } from '@/sim/members/people';
 import { guestsOut } from '@/sim/politics/measures';
 import type { VentureError } from './commands';
 import { applyEffects, close, conclude } from './consequences';
 import { missedOutcome, openFinale } from './finale';
 import { burned, chanceOf, moveBlock, resultOf, storyDay, ventureDef, ventureParams, weekEvenings } from './rules';
 import type { VentureLine, VentureRun } from './types';
+
+/** Texts for a move that fails again: ventureUi.again.<mode>1... */
+const AGAIN_TEXTS = 2;
 
 export { playFinaleMove } from './finale';
 
@@ -112,6 +116,7 @@ export function playMove(ctx: SimContext, moveId: string): VentureError | null {
     run.alarm = Math.min(100, run.alarm + cfg.failAlarm[m.risk]);
     applyEffects(ctx, cfg.fail[m.mode]);
     note(ctx, run, 'move', `moves.${m.id}.ko`, false);
+    if (tries > 1) run.log.at(-1)!.again = ((tries - 2) % AGAIN_TEXTS) + 1;
     return null;
   }
   const { index, result } = resultOf(m, run.truth);
@@ -137,6 +142,7 @@ export function chooseSacrifice(ctx: SimContext, optionId: string): VentureError
   lose(run, option.loses);
   give(ctx, def, run, option.gives);
   run.sacrifice = option.id;
+  goesToMatch(ctx, run);
   note(ctx, run, 'sacrifice', `sacrifice.${option.id}.text`, true);
   run.stage = 'finale';
   run.finale = openFinale(data, def, run);
@@ -150,6 +156,11 @@ function matchLost(ctx: SimContext, run: VentureRun): boolean {
   if (!match || (match.away === ctx.world.followedClubId && guestsOut(ctx.world, ctx.data, match))) return true;
   run.endsOn = match.date;
   return match.date < ctx.world.date;
+}
+
+/** The finale takes place on the way to the match: who plays it is going there. */
+function goesToMatch(ctx: SimContext, run: VentureRun): void {
+  if (run.matchId) getProtagonist(ctx.world).career.matchPlan[run.matchId] = true;
 }
 
 export function stepRun(ctx: SimContext, run: VentureRun): void {
@@ -187,6 +198,7 @@ export function stepRun(ctx: SimContext, run: VentureRun): void {
   }
   if (world.date >= run.endsOn) {
     run.stage = 'sacrifice';
+    goesToMatch(ctx, run);
     run.evenings = { total: 0, left: 0 };
     ctx.interrupt('deadline');
   } else if (run.weekOf && diffDays(run.weekOf, world.date) >= 7) {

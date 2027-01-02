@@ -11,12 +11,16 @@ export interface VentureLine {
   kind: 'move' | 'plan' | 'twist' | 'legacy' | 'sacrifice';
   key: string;
   good: boolean;
+  /** A move that failed once more: which of the texts for it, from 1. */
+  again?: number;
 }
 
 /** An exchange of the finale: what he did, what came back. */
 export interface FinaleLine {
   moveId: ID;
   how: 'ok' | 'ko' | 'wrong';
+  /** Made before in this finale. */
+  again?: true;
   reply: ID | null;
   hit: ReplyHit | null;
   /** Card lost to the reply. */
@@ -29,6 +33,7 @@ export interface FinaleRun {
   /** 0-100 both. */
   progress: number;
   threat: number;
+  /** Moves made, one entry each time. */
   used: ID[];
   log: FinaleLine[];
 }

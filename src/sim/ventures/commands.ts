@@ -13,7 +13,7 @@ import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
 import { acceptVenture, dropVenture, playFinaleMove, playMove, refuseVenture, chooseSacrifice } from './run';
 
-export const VENTURE_ERRORS = ['none', 'stage', 'unknown', 'done', 'evenings', 'money', 'cards', 'notYet', 'gone', 'minutes'] as const;
+export const VENTURE_ERRORS = ['none', 'stage', 'unknown', 'done', 'evenings', 'money', 'cards', 'notYet', 'later', 'gone', 'minutes'] as const;
 export type VentureError = (typeof VENTURE_ERRORS)[number];
 
 const moveId = z.string().min(1);

@@ -18,6 +18,9 @@ import type { TextParams, World } from './world';
 import type { GameData } from '@/data/loader';
 import type { Gender } from '@/data/schemas/people';
 
+/** Follows the name of the protagonist in the params of a text where somebody else has the same one: params.alias, src/i18n/index.ts. Never shown. */
+export const OWN_NAME = '\u2060';
+
 export interface TextContext {
   world: World;
   data: GameData;

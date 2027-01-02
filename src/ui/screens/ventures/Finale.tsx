@@ -44,6 +44,7 @@ function Exchange({ line: l }: { line: FinaleView['log'][number] }) {
   return (
     <>
       <strong className={l.how === 'ok' ? vstyles.better : vstyles.worse}>{t(`ventureUi.finale.how.${l.how}`)}</strong>
+      <span className={vstyles.small}>{say(l.title)}</span>
       <p>{say(l.text)}</p>
       {l.reply && (
         <p>
@@ -84,6 +85,7 @@ function Move({ move: m, places, onPress }: { move: FinaleMoveView; places: Acti
           </span>
           <Risk risk={m.risk} />
           <span>{t('ventureUi.finale.cost', { minutes: m.minutes })}</span>
+          {m.again && <span>{t('ventureUi.finale.less')}</span>}
           {place && (
             <span>
               <Icon name={place.icon as IconName} size={16} />
@@ -106,7 +108,7 @@ export function Finale({ v, finale: f, play }: { v: ActiveVentureView; finale: F
   const before = f.log.slice(0, -1).reverse();
   return (
     <>
-      <section className={styles.panel} aria-labelledby="venture-finale">
+      <section className={`${styles.panel} ${vstyles.pinned}`} aria-labelledby="venture-finale" data-testid="venture-meters">
         <div className={vstyles.clockRow}>
           <Clock minutes={f.minutes} total={f.totalMinutes} />
           <div>
@@ -133,7 +135,7 @@ export function Finale({ v, finale: f, play }: { v: ActiveVentureView; finale: F
           </div>
         </div>
       </section>
-      <div className={vstyles.columns}>
+      <div className={`${vstyles.columns} ${vstyles.finale}`}>
         <FocusRegion focusKey="venture-exchanges" className={vstyles.side}>
           {last ? (
             <Told good={last.how === 'ok'} testId="venture-exchange">

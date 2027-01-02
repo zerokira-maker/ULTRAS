@@ -21,7 +21,7 @@
     "gain": { "open": 9, "card": 14, "key": 27 },
     "shield": { "open": 14, "card": 24 },
     "time": { "open": 14, "card": 22 },
-    "failed": 0.35, "wrong": 0.1,
+    "again": 0.5, "failed": 0.35, "wrong": 0.1,
     "ko": { "low": 3, "medium": 5, "high": 8 },
     "wrongThreat": 14,
     "reply": { "time": 7, "threat": 10 }

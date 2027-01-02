@@ -1,7 +1,8 @@
 {
   "none": {
     "lead": "There is no story open right now.",
-    "hint": "They come on their own, one at a time: you play them on the evenings free from work and matches."
+    "hint": "They come on their own, one at a time: you play them on the evenings free from work and matches.",
+    "over": "You have lived through all of them: no more will come."
   },
   "doneCount": "Stories closed: {done} of {total}",
   "doneTitle": "Past stories",
@@ -69,7 +70,7 @@
   "cost_one": "{count} evening",
   "cost_other": "{count} evenings",
   "withPerson": "with {name}",
-  "failed": "You have already tried, and it went badly. You can try again.",
+  "failed": "You have tried this already, and it went badly. You can try again next week.",
   "needs": "You need",
   "plays": "You play",
   "held": "you have it",
@@ -105,7 +106,12 @@
     "once": "You choose only once.",
     "gives": "You get",
     "loses": "You lose",
-    "nothing": "nothing"
+    "nothing": "nothing",
+    "idle": {
+      "had": "you have it already",
+      "never": "you do not have it",
+      "lost": "it is gone"
+    }
   },
   "finale": {
     "turn": "Turn {turn} of {turns}",
@@ -133,7 +139,22 @@
       "threat": "The threat rises",
       "card": "You lose a card"
     },
-    "lostCard": "You lose: {card}"
+    "lostCard": "You lose: {card}",
+    "less": "Done before: worth less",
+    "again": {
+      "push": {
+        "ok": "You try it again. Another step forward, shorter than the first.",
+        "ko": "You try it again, but they see it coming. You gain little and get noticed."
+      },
+      "shield": {
+        "ok": "It still works, if less than before. For a while they let you breathe.",
+        "ko": "The second time hardly anybody falls for it."
+      },
+      "time": {
+        "ok": "You scrape together a few more minutes.",
+        "ko": "You try to buy more time, and waste it arguing."
+      }
+    }
   },
   "drop": {
     "button": "Give up",
@@ -153,7 +174,18 @@
       "offer": "A story is waiting for your answer",
       "evenings": "Evenings still free: {count}",
       "finale": "The finale is still to be played"
-    }
+    },
+    "held": "Played after the finale of your venture."
   },
-  "lostGround": "Campo Nord has been gone since {date}: a few less people come to home matches."
+  "lostGround": "Campo Nord has been gone since {date}: a few less people come to home matches.",
+  "again": {
+    "calm1": "You try again in other words. They hear you out, and the answer is the same as last time.",
+    "calm2": "By now they know what you are about to ask. They say hello, and change the subject before you start.",
+    "hard1": "You go back, and this time they were waiting. Voices go up on both sides, and nobody takes a step back.",
+    "hard2": "Same face, same wall. You leave, and hear somebody laughing behind you.",
+    "offer1": "You raise the offer. They look at it for a long time, then push it back to you.",
+    "offer2": "\"Again?\" They do not even count what you have brought.",
+    "stealth1": "You go back unseen, but something has changed: a light is on where there was none. You wait, then let it go.",
+    "stealth2": "Half way there you hear footsteps. Whoever almost saw you last time is doing the rounds now."
+  }
 }

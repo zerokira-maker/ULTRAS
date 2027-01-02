@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { asRole, exportGame, openSave } from './helpers';
+import { asRole, exportGame, openSave, simulateToday } from './helpers';
 
 /** The Work screen: the week hour by hour, the matches on it, and the leave. */
 test.setTimeout(120_000);
@@ -14,6 +14,8 @@ const as = (kind: string) =>
   });
 const open = async (page: Page, kind: string) => {
   await openSave(page, as(kind));
+  // On the day of a match its bar takes room above every screen.
+  await simulateToday(page);
   await page.getByRole('navigation').getByRole('button', { name: 'Lavoro', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Lavoro', level: 1 })).toBeVisible();
 };

@@ -9,6 +9,7 @@ import { Failure, Loading } from '../components/States';
 import { formatCurrency, formatShortDateWithDay } from '../format';
 import { uiStore } from '../uiStore';
 import { startPlay, startSimulate } from './match/actions';
+import { ToFinale } from './MatchDayActions';
 import { commitmentText, forecastText, useLanguage, whenText } from './shared';
 import styles from './screens.module.css';
 import hstyles from './home/home.module.css';
@@ -35,7 +36,8 @@ export function MatchPlanList({ limit, featured = false }: { limit: number; feat
 
   const buttons = (m: MatchPlanView) => (
     <div className={styles.actions}>
-      {m.date === snapshot?.date && (
+      {m.date === snapshot?.date && m.matchId === snapshot.venture?.holdsMatch && <ToFinale />}
+      {m.date === snapshot?.date && m.matchId !== snapshot.venture?.holdsMatch && (
         <>
           <FocusButton variant="primary" disabled={busy} onPress={() => run(startPlay, m.matchId)}>
             {t(onTv ? 'liveMatch.watch' : 'liveMatch.play')}

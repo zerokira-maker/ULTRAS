@@ -358,6 +358,10 @@
   border-left: 4px solid var(--border);
 }
 
+.entry .small {
+  display: block;
+}
+
 .entry p {
   margin: 0;
 }
@@ -398,6 +402,20 @@
   color: #ff8a80;
 }
 
+/* Clock, goal and threat stay in sight while the moves are read. */
+.pinned.pinned {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 0.375rem 0.75rem rgb(0 0 0 / 45%);
+}
+
+.finale button,
+.finale li {
+  scroll-margin-top: 7.5rem;
+}
+
 .clockRow {
   display: flex;
   flex-wrap: wrap;
@@ -407,8 +425,8 @@
 
 .clock {
   flex: none;
-  width: 6rem;
-  height: 6rem;
+  width: 5rem;
+  height: 5rem;
 }
 
 .meters {

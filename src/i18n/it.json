@@ -635,6 +635,7 @@
         "alreadyPlayed": "La partita è già stata giocata.",
         "notFollowed": "Puoi seguire dal vivo solo le partite della tua squadra.",
         "notToday": "La partita non si gioca oggi.",
+        "finaleFirst": "Prima c'è il finale della tua impresa: la partita viene dopo.",
         "alreadyLive": "C'è già un'altra partita in corso.",
         "noLiveMatch": "Nessuna partita in corso dal vivo."
       }
@@ -949,6 +950,7 @@
       "money": "Non hai abbastanza soldi.",
       "cards": "Ti manca qualcosa per farlo.",
       "notYet": "È ancora presto.",
+      "later": "Per questa settimana basta: riprova la prossima.",
       "gone": "Questa strada non c'è più.",
       "minutes": "Non c'è più tempo."
     }

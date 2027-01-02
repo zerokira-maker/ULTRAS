@@ -95,12 +95,13 @@ function None({ view, today }: { view: VenturesView; today: string }) {
   const { t } = useTranslation();
   const end = freshEnd(view.done, today);
   const older = view.done.filter((r) => r !== end);
+  const over = view.done.length >= view.total;
   return (
     <>
       {end && <Outcome record={end} />}
       <div className={styles.panel}>
         <p>{t('ventureUi.none.lead')}</p>
-        <p className={styles.dim}>{t('ventureUi.none.hint')}</p>
+        <p className={styles.dim}>{t(over ? 'ventureUi.none.over' : 'ventureUi.none.hint')}</p>
       </div>
       {older.length > 0 && <Done records={older} count={view.done.length} total={view.total} />}
     </>

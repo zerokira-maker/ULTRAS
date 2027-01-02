@@ -53,6 +53,8 @@ function withMeasure(): { save: Buffer; opponent: Club } {
     .flatMap((r: any) => r.matches);
   const trip = matches.filter((m) => m.away === us && m.date > world.date).sort((a, b) => (a.date < b.date ? -1 : 1))[0];
   const opponent = club(trip.home);
+  // A plan made before the measure keeps the old prescriptions until the day goes on: here it is announced today, by hand.
+  if (world.matchdayPlans[trip.id]) world.matchdayPlans[trip.id].travel = null;
   const measure = {
     id: 'e2e-measure',
     kind: 'regionTrips',

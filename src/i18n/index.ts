@@ -9,6 +9,7 @@
  */
 import i18next, { type PostProcessorModule } from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { OWN_NAME } from '@/core/text';
 import it from './it.json';
 import en from './en.json';
 import { ARTICLE_FORMATS, withArticle } from './articles';
@@ -58,9 +59,20 @@ const groupNames: PostProcessorModule = {
   },
 };
 
+/** Somebody of a story of «Imprese» has the first name of the protagonist (params.alias, "from>to"): he goes by another one. */
+const namesakes: PostProcessorModule = {
+  type: 'postProcessor',
+  name: 'namesakes',
+  process: (value: string, _key, options: { alias?: string }) => {
+    if (typeof value !== 'string' || !options.alias) return value;
+    const [from = '', to = ''] = options.alias.split('>');
+    return value.replace(new RegExp(`(?<!\\p{L})${from}(?![\\p{L}${OWN_NAME}])`, 'gu'), to).replaceAll(OWN_NAME, '');
+  },
+};
+
 export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<typeof i18next> {
   const { VENTURE_TEXTS } = await import('./ventures');
-  await i18next.use(initReactI18next).use(groupNames).init({
+  await i18next.use(initReactI18next).use(groupNames).use(namesakes).init({
     resources: {
       it: { translation: { ...it, ...VENTURE_TEXTS.it } },
       en: { translation: { ...en, ...VENTURE_TEXTS.en } },
@@ -70,7 +82,7 @@ export async function initI18n(language: Language = DEFAULT_LANGUAGE): Promise<t
     // skipOnVariables off: params may carry content references, e.g. { place: "$t(clash.place.station)" }.
     interpolation: { prefix: '{', suffix: '}', escapeValue: false, skipOnVariables: false },
     returnNull: false,
-    postProcess: [groupNames.name],
+    postProcess: [groupNames.name, namesakes.name],
   });
   registerFormatters(i18next);
   return i18next;

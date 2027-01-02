@@ -106,7 +106,7 @@ export class GameEngine {
    * Advances day by day until an enabled interrupt is raised or the
    * balance time.continue.maxDays cap is reached. It never advances past a choice
    * the protagonist has not made (core/pending.ts), whatever the interrupt
-   * settings: with one already waiting, daysAdvanced is 0.
+   * settings: with one already waiting, daysAdvanced is 0. It always stops on the day of a finale.
    */
   continue(): ContinueResult {
     const { maxDays } = this.data.balance.time.continue;
@@ -122,7 +122,9 @@ export class GameEngine {
       daysAdvanced += 1;
       const freq = this.worldRef.settings.autosave;
       if ((freq === 'weekly' && day.weekEnded) || (freq === 'monthly' && day.monthEnded)) autosaveDue = true;
-      const enabled = day.interrupts.filter((i) => this.worldRef.settings.interrupts[i.reason]);
+      // The finale of a story (sim/ventures) is lost if its day goes by: it stops here even with the deadlines turned off.
+      const finale = this.worldRef.ventures?.active?.stage === 'sacrifice';
+      const enabled = day.interrupts.filter((i) => this.worldRef.settings.interrupts[i.reason] || (finale && i.reason === 'deadline'));
       if (enabled.length > 0) {
         const stoppedBy = [...new Set(enabled.map((i) => i.reason))];
         return { daysAdvanced, stoppedBy, interrupts: enabled, autosaveDue, snapshot: this.getSnapshot() };

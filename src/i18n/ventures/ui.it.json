@@ -1,7 +1,8 @@
 {
   "none": {
     "lead": "Adesso non c'è nessuna storia aperta.",
-    "hint": "Arrivano da sole, una alla volta: si giocano nelle serate libere dal lavoro e dalle partite."
+    "hint": "Arrivano da sole, una alla volta: si giocano nelle serate libere dal lavoro e dalle partite.",
+    "over": "Le hai vissute tutte: non ne arriveranno altre."
   },
   "doneCount": "Storie chiuse: {done} su {total}",
   "doneTitle": "Le storie passate",
@@ -21,7 +22,7 @@
     "finale": "È il momento della resa dei conti"
   },
   "offer": {
-    "until": "Devi rispondere entro il {date}.",
+    "until": "Devi rispondere entro {date}.",
     "accept": "Ci sto",
     "refuse": "Lascio perdere",
     "refuseTitle": "Lasci perdere?",
@@ -69,7 +70,7 @@
   "cost_one": "{count} serata",
   "cost_other": "{count} serate",
   "withPerson": "con {name}",
-  "failed": "Ci hai già provato, ed è andata male. Puoi ritentare.",
+  "failed": "Ci hai già provato, ed è andata male. La settimana dopo puoi ritentare.",
   "needs": "Serve",
   "plays": "Ti giochi",
   "held": "ce l'hai",
@@ -105,7 +106,12 @@
     "once": "Si sceglie una volta sola.",
     "gives": "Ottieni",
     "loses": "Perdi",
-    "nothing": "niente"
+    "nothing": "niente",
+    "idle": {
+      "had": "ce l'hai già",
+      "never": "non ce l'hai",
+      "lost": "non c'è più"
+    }
   },
   "finale": {
     "turn": "Turno {turn} di {turns}",
@@ -133,7 +139,22 @@
       "threat": "La minaccia sale",
       "card": "Perdi una carta"
     },
-    "lostCard": "Perdi: {card}"
+    "lostCard": "Perdi: {card}",
+    "less": "Già fatta: rende meno",
+    "again": {
+      "push": {
+        "ok": "Ci riprovate. Un altro passo avanti, più corto del primo.",
+        "ko": "Ci riprovate, ma ormai se l'aspettano. Guadagnate poco e vi fate notare."
+      },
+      "shield": {
+        "ok": "Funziona ancora, anche se meno di prima. Per un po' vi lasciano respirare.",
+        "ko": "La seconda volta non ci casca quasi nessuno."
+      },
+      "time": {
+        "ok": "Strappate qualche altro minuto.",
+        "ko": "Provate a prendere altro tempo, e ne perdete a discutere."
+      }
+    }
   },
   "drop": {
     "button": "Molla",
@@ -153,7 +174,18 @@
       "offer": "Una storia aspetta la tua risposta",
       "evenings": "Serate ancora libere: {count}",
       "finale": "Il finale è da giocare"
-    }
+    },
+    "held": "Si gioca dopo il finale della tua impresa."
   },
-  "lostGround": "Campo Nord non c'è più dal {date}: in casa viene un po' meno gente."
+  "lostGround": "Campo Nord non c'è più dal {date}: in casa viene un po' meno gente.",
+  "again": {
+    "calm1": "Ci riprovi con altre parole. Ti ascoltano fino in fondo, poi la risposta è la stessa dell'altra volta.",
+    "calm2": "Ormai sanno che cosa stai per chiedere. Ti salutano, e cambiano discorso prima che cominci.",
+    "hard1": "Torni, e questa volta ti aspettavano. Alzate la voce in due, e nessuno fa un passo indietro.",
+    "hard2": "Stesso muso, stesso muro. Te ne vai sentendo che dietro di te qualcuno ride.",
+    "offer1": "Alzi l'offerta. La guardano a lungo, poi la spingono indietro verso di te.",
+    "offer2": "«Ancora?» Non contano nemmeno quello che hai portato.",
+    "stealth1": "Ci torni di nascosto, ma qualcosa è cambiato: una luce accesa dove prima non c'era. Aspetti, poi lasci stare.",
+    "stealth2": "Arrivi a metà strada e senti dei passi. Chi ti ha quasi visto l'altra volta adesso fa il giro."
+  }
 }

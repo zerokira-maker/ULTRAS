@@ -635,6 +635,7 @@
         "alreadyPlayed": "The match has already been played.",
         "notFollowed": "You can only follow your own club's matches live.",
         "notToday": "The match is not played today.",
+        "finaleFirst": "The finale of your venture comes first: the match is played after it.",
         "alreadyLive": "Another match is already in progress.",
         "noLiveMatch": "No live match in progress."
       }
@@ -949,6 +950,7 @@
       "money": "You do not have enough money.",
       "cards": "You are missing something for this.",
       "notYet": "It is still too early.",
+      "later": "Enough for this week: try again next week.",
       "gone": "This road is closed.",
       "minutes": "There is no time left."
     }

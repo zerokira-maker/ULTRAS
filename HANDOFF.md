@@ -11,7 +11,7 @@
 
 ### 0.0 Dove siamo (ripartire da qui)
 - **Fatto e committato:** MVP, correzioni della prova del 2026-12-23, M7 intera, M8 intera (blocchi 1–11), M9a intera (blocchi A, B, C). I dettagli delle parti chiuse sono in `HANDOFF-STORICO.md`. **P13 (allenamento) è rimandata:** non proporla se David non la chiede.
-- **M12 «Imprese» in corso** (0.30): le cinque storie sono online, manca il blocco 7 (suite complete e misure).
+- **M12 «Imprese» in corso** (0.30): le cinque storie sono online, blocco 7: suite e misure fatte, i nove difetti trovati giocando sono corretti e pubblicati (David, 2027-01-02).
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
@@ -1349,7 +1349,44 @@ Cinque storie lunghe che il protagonista gioca nelle serate libere, con finale a
 
 **Fatto:** typecheck, lint dei file toccati, build, 97 test (storie, testi, dati, salvataggi), tre salvataggi avanti di 30 giorni, Playwright `smoke` e `ventures`.
 
-**Blocco 7, da fare quando David lo dice:** suite veloce completa, test lenti, Playwright completo; effetto del richiamo e di Campo Nord su più stagioni; ritmo di carriera di chi vince tutto; le storie 2–5 mai giocate nell'interfaccia; controller vero; con la fermata «scadenze» spenta nelle impostazioni il finale può passare senza avviso; rilettura dei testi.
+**Blocco 7, suite e misure (2027-01-02, codice di `9c57bbe`):**
+- **Veloce:** 1.998 su 1.999; `determinism` fuori tempo (30 s) mentre girava anche una misura, ripetuto da solo passa. **Lenti:** 207 su 207.
+- **Playwright completo:** 132 su 134. I due rossi erano la preparazione dei test, non il gioco: la partita di prova ora si ferma in un altro giorno. `work` si apriva il giorno della partita (la barra sposta il calendario), `politics` aggiungeva un divieto a un piano di viaggio già fatto. Corretti e verdi ripetuti da soli; il giro completo non è stato rifatto.
+- **Misure:** 24 carriere da 8 stagioni, 6 squadre per 4 casi: senza storie, giocate con metodo, finali forzati a trionfo, finali forzati a disfatta. Con 6 carriere per caso le differenze piccole sono rumore.
+
+| A fine 8ª stagione | Senza storie | Con metodo | Sempre trionfo | Sempre disfatta |
+|---|---|---|---|---|
+| Persone del gruppo, media | 204 | 217 | 190 | 178 |
+| — senza `pisana` | 197 | 199 | 197 | 191 |
+| Rispetto suo, media di tutte le stagioni | 67 | 64 | 70 | 52 |
+| Indice di tifo in casa | 53,5 | 55,3 | 55,1 | 54,6 |
+| Diventano capo | 1 su 6 | 1 su 6 | 0 su 6 | 2 su 6 |
+| Giorni a stagione in cui «Continua» si ferma | 135 | 141 | 141 | 138 |
+
+- **Richiamo** (totale +11–14% per chi vince tutto) **e Campo Nord perso:** nessun effetto visibile. Numeri non toccati.
+- **Chi vince tutto non corre:** nessuna carriera accelerata. Perdere sempre costa Rispetto nei primi anni.
+- **Le cinque storie finiscono entro l'inizio della 4ª stagione** (ultima fra settembre 2028 e ottobre 2029): dopo, di «Imprese» non arriva più niente.
+- **Ingresso nel gruppo:** nelle 6 carriere sembrava più difficile con le storie; su 15 squadre è caso (13 su 15 in entrambi i casi entro 4 anni; prima in 7, dopo in 4, uguale in 4).
+- **Non spiegato:** `pisana` crolla una volta con le disfatte (190 → 58 persone, 4ª stagione) e una con i trionfi (271 → 155, 8ª). Causa non cercata.
+- **Strumenti:** `m12.sh [stagioni]`, `m12-ingresso.sh`, `riassunto-m12.cjs`, `imprese.measure.ts` (in `prove.local/strumenti`).
+
+**Finale senza avviso: corretto** (`core/engine.ts`): «Continua» si ferma sempre il giorno del finale, anche con tutte le fermate spente. Visto nel browser; test non rifatti e nessun test nuovo (David: «senza fare test»).
+
+**I nove difetti trovati giocando le storie 2-5: corretti e pubblicati** (David, 2027-01-02):
+
+1. Storie 2 e 5: la partita del finale non si gioca né si simula finché la storia è aperta (`finaleBefore`, errore `finaleFirst`, `VentureBrief.holdsMatch`); i pulsanti diventano «Vai al finale»; il giorno del finale il protagonista risulta diretto allo stadio. Testi: «il giorno del derby».
+2. Finale: orologio, traguardo e minaccia restano in cima alla pagina.
+3. Scelta: ogni carta è sempre nominata, con «ce l'hai già», «non ce l'hai», «non c'è più».
+4. Finale: le mosse senza carte si rifanno, a metà resa ogni volta (`finale.again`), con altre frasi.
+5. Una mossa fallita si ritenta dalla settimana dopo; dal secondo fallimento altre frasi (`ventureUi.again`, due per modo).
+6. Storia 4: le mosse da due serate sono 17 su 31 (erano 27). Una serata può ancora avanzare verso la fine, se restano poche mosse e sono già fallite.
+7. Storie finite: «Le hai vissute tutte: non ne arriveranno altre.»
+8. «Devi rispondere entro mercoledì…».
+9. Nomi: Renato Tonda, Osvaldo Telesca, Gina Furlan (3); Armando Reggiani, i Monari, Carlo Zaniboni (2); Fulvio Brega, Piero Tosi, Duilio il barista (5). Chi ha il nome di battesimo del protagonista ne prende un altro in quella partita (`namesake`, `OWN_NAME`): vale per le persone della schermata, non per chi è solo citato nei testi.
+
+Vinte a caso / con metodo ora: 1/84, 6/67, 7/81, 17/73, 13/58% (storie 1-5). Attrezzo `check-venture.mjs`: la storia 4 non rispetta più la sua soglia di serate (48 contro 58), è voluto.
+
+**Resta aperto:** storie in inglese e con un controller vero; rilettura completa dei testi; il crollo di `pisana`.
 
 ## 1. Stato del progetto
 

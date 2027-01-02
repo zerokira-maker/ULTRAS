@@ -125,6 +125,9 @@ describe('Continue', () => {
     const flags = (matchToPlay: boolean) => ({ isMatchday: true, matchToPlay, matchOnTv: false, hasPendingDecision: false, hasImportantUnread: false });
     expect(continueState({ blockedBy: null, flags: flags(false) })).toBe('ready');
     expect(continueState({ blockedBy: null, flags: flags(true) })).toBe('match');
+    // A match at the end of his story waits for the finale; any other one comes first.
+    expect(continueState({ blockedBy: null, flags: flags(true), venture: { stage: 'finale', eveningsLeft: 0, holdsMatch: 'x' } })).toBe('venture');
+    expect(continueState({ blockedBy: null, flags: flags(true), venture: { stage: 'finale', eveningsLeft: 0, holdsMatch: null } })).toBe('match');
     expect(continueState({ blockedBy: 'm1', flags: flags(true) })).toBe('decide');
   });
 

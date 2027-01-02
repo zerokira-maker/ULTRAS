@@ -5,8 +5,8 @@ import type { GameData } from '@/data/loader';
 import type { Gender } from '@/data/schemas/people';
 import type { CardKind, FinaleAim, ReplyHit, VentureId, VentureMode, VentureRisk } from '@/data/schemas/ventures';
 import type { VentureError } from './commands';
-import { finaleBlock, finaleChance } from './finale';
-import { chanceOf, holds, moveBlock, riskOf, ventureDef, ventureParams } from './rules';
+import { finaleBlock, finaleChance, finaleSpent, finaleUses } from './finale';
+import { chanceOf, finaleBefore, holds, moveBlock, namesake, riskOf, ventureDef, ventureParams } from './rules';
 import type { VentureLine, VentureRecord, VentureRun } from './types';
 
 type ID = string;
@@ -81,6 +81,8 @@ export interface FinaleMoveView {
   aim: FinaleAim;
   risk: VentureRisk;
   minutes: number;
+  /** Made before: it is worth less. */
+  again: boolean;
   title: TextRef;
   /** Cards it plays. Empty: always there. */
   needs: { name: TextRef; held: boolean }[];
@@ -100,10 +102,17 @@ export interface FinaleView {
   /** Progress that wins. */
   target: number;
   threat: number;
-  /** Not used yet, those without their cards included. */
+  /** Those he can still make, those without their cards included. */
   moves: FinaleMoveView[];
   /** Oldest first. */
-  log: { text: TextRef; how: 'ok' | 'ko' | 'wrong'; reply: TextRef | null; hit: ReplyHit | null; lost: TextRef | null }[];
+  log: { title: TextRef; text: TextRef; how: 'ok' | 'ko' | 'wrong'; reply: TextRef | null; hit: ReplyHit | null; lost: TextRef | null }[];
+}
+
+/** A card at stake in the sacrifice. */
+export interface StakeView {
+  name: TextRef;
+  /** Nothing changes for it, and why. had: he holds it already. never: he has not got it. lost: it is gone for good. */
+  idle: 'had' | 'never' | 'lost' | null;
 }
 
 export interface ActiveVentureView {
@@ -132,7 +141,7 @@ export interface ActiveVentureView {
   /** Newest first. */
   log: { on: GameDate; kind: VentureLine['kind']; good: boolean; title: TextRef | null; text: TextRef }[];
   twist: TextRef | null;
-  sacrifice: { text: TextRef; options: { id: ID; title: TextRef; text: TextRef; gives: TextRef[]; loses: TextRef[] }[] } | null;
+  sacrifice: { text: TextRef; options: { id: ID; title: TextRef; text: TextRef; gives: StakeView[]; loses: StakeView[] }[] } | null;
   finale: FinaleView | null;
 }
 
@@ -161,6 +170,7 @@ function activeView(world: World, data: GameData, run: VentureRun): ActiveVentur
   const def = ventureDef(data, run.id);
   if (!def) return null;
   const params = ventureParams(world, data, run);
+  const same = namesake(world, data, run.id);
   const text = (key: string): TextRef => ({ key: `venture.${def.id}.${key}`, params });
   const cardName = (id: string): TextRef => text(`cards.${id}.name`);
   const needs = (list: readonly string[]) => list.map((c) => ({ name: cardName(c), held: holds(run, c) }));
@@ -186,6 +196,10 @@ function activeView(world: World, data: GameData, run: VentureRun): ActiveVentur
   const f = run.finale;
   const cfg = data.balance.ventures.finale;
   const titleOf = (l: VentureLine): TextRef | null => (l.kind === 'move' || l.kind === 'sacrifice' ? text(l.key.replace(/\.[^.]+$/, '.title')) : null);
+  const lineText = (l: VentureLine): TextRef => {
+    const mode = l.again && def.moves.find((m) => l.key === `moves.${m.id}.ko`)?.mode;
+    return mode ? { key: `ventureUi.again.${mode}${l.again}`, params } : text(l.key);
+  };
   return {
     id: def.id,
     stage: run.stage,
@@ -205,7 +219,7 @@ function activeView(world: World, data: GameData, run: VentureRun): ActiveVentur
       .filter((p) => run.met.includes(p.id))
       .map((p) => ({
         id: p.id,
-        name: p.name,
+        name: same ? p.name.replace(same.from, same.to) : p.name,
         gender: p.gender,
         age: p.age,
         foe: p.foe ?? false,
@@ -224,7 +238,7 @@ function activeView(world: World, data: GameData, run: VentureRun): ActiveVentur
       text: text(`truths.${t.id}.theory`),
       clues: held.filter((c) => c.kind === 'clue' && c.points?.includes(t.id)).map((c) => cardName(c.id)),
     })),
-    log: run.log.map((l) => ({ on: l.on, kind: l.kind, good: l.good, title: titleOf(l), text: text(l.key) })).reverse(),
+    log: run.log.map((l) => ({ on: l.on, kind: l.kind, good: l.good, title: titleOf(l), text: lineText(l) })).reverse(),
     twist: run.twisted ? text(`twist.${run.truth}`) : null,
     sacrifice:
       run.stage === 'sacrifice'
@@ -234,8 +248,8 @@ function activeView(world: World, data: GameData, run: VentureRun): ActiveVentur
               id: s.id,
               title: text(`sacrifice.${s.id}.title`),
               text: text(`sacrifice.${s.id}.text`),
-              gives: s.gives.filter((c) => !run.cards[c]).map(cardName),
-              loses: s.loses.filter((c) => holds(run, c)).map(cardName),
+              gives: s.gives.map((c) => ({ name: cardName(c), idle: !run.cards[c] ? null : holds(run, c) ? 'had' : 'lost' })),
+              loses: s.loses.map((c) => ({ name: cardName(c), idle: holds(run, c) ? null : run.cards[c] ? 'lost' : 'never' })),
             })),
           }
         : null,
@@ -252,19 +266,21 @@ function activeView(world: World, data: GameData, run: VentureRun): ActiveVentur
       target: cfg.target[def.id],
       threat: Math.round(f.threat),
       moves: def.finale.moves
-        .filter((m) => !f.used.includes(m.id))
+        .filter((m) => !finaleSpent(f, m))
         .map((m) => ({
           id: m.id,
           place: m.place,
           aim: m.aim,
           risk: riskOf(data, finaleChance(world, data, f, m)),
           minutes: m.minutes,
+          again: finaleUses(f, m) > 0,
           title: text(`finale.moves.${m.id}.title`),
           needs: needs(m.needs),
           blocked: finaleBlock(run, f, m),
         })),
       log: f.log.map((l) => ({
-        text: text(`finale.moves.${l.moveId}.${l.how}`),
+        title: text(`finale.moves.${l.moveId}.title`),
+        text: l.again ? { key: `ventureUi.finale.again.${def.finale.moves.find((m) => m.id === l.moveId)?.aim ?? 'push'}.${l.how}`, params } : text(`finale.moves.${l.moveId}.${l.how}`),
         how: l.how,
         reply: l.reply ? text(`finale.replies.${l.reply}`) : null,
         hit: l.hit,
@@ -302,9 +318,11 @@ export function getVentures(world: World, data: GameData): VenturesView {
 export interface VentureBrief {
   stage: VentureRun['stage'];
   eveningsLeft: number;
+  /** The match of today that can only be played after the finale. */
+  holdsMatch: string | null;
 }
 
 export function ventureBrief(world: World): VentureBrief | null {
   const a = world.ventures?.active;
-  return a ? { stage: a.stage, eveningsLeft: a.stage === 'running' ? a.evenings.left : 0 } : null;
+  return a ? { stage: a.stage, eveningsLeft: a.stage === 'running' ? a.evenings.left : 0, holdsMatch: finaleBefore(world) } : null;
 }

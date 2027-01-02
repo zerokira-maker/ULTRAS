@@ -22,6 +22,7 @@
 import { z } from 'zod';
 import type { CommandResult } from '@/core/commands';
 import type { SimContext } from '@/core/system';
+import { finaleBefore } from '@/sim/ventures/rules';
 import { engineConfig, isFollowedMatch, liveSetupFor, recordLiveMatch } from './day';
 import { advanceLiveMatch, createLiveMatch, isFinished, runToEnd } from './liveEngine';
 import type { EventWeight } from './liveTypes';
@@ -54,6 +55,8 @@ export function startLiveMatch(ctx: SimContext, matchId: string): CommandResult 
   if (loc.match.result !== null) return fail('alreadyPlayed');
   if (!isFollowedMatch(world, loc.match)) return fail('notFollowed');
   if (loc.match.date !== world.date) return fail('notToday');
+  // The finale of his story is played on the way to this match: it comes first.
+  if (finaleBefore(world) === matchId) return fail('finaleFirst');
   world.liveMatch = createLiveMatch(engineConfig(data), liveSetupFor(world, data, loc, true));
   return { ok: true };
 }

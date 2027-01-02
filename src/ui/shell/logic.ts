@@ -14,7 +14,8 @@ export type ContinueState = 'ready' | 'decide' | 'match' | 'venture';
 
 export function continueState(snapshot: Pick<Snapshot, 'blockedBy' | 'flags'> & Partial<Pick<Snapshot, 'venture'>>): ContinueState {
   if (snapshot.blockedBy !== null) return 'decide';
-  if (snapshot.flags.matchToPlay) return 'match';
+  // The match that waits for the finale comes after it.
+  if (snapshot.flags.matchToPlay && !snapshot.venture?.holdsMatch) return 'match';
   return finaleWaits(snapshot.venture) ? 'venture' : 'ready';
 }
 

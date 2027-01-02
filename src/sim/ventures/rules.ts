@@ -19,6 +19,7 @@ import { findMatch } from '@/sim/football/state';
 import { activeGroup, protagonistGroupId } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { canPay, getProtagonist } from '@/sim/members/people';
+import { OWN_NAME } from '@/core/text';
 import type { VentureError } from './commands';
 import type { VentureRecord, VentureRun } from './types';
 
@@ -35,14 +36,32 @@ export function leadingName(world: World, data: GameData, clubId: string): strin
   return (all.find((g) => g.id === fb?.hegemonGroupId) ?? all[0])?.name ?? clubDef(data, clubId).name;
 }
 
+const given = (name: string): string => name.split(' ')[0]!;
+const vowel = (name: string): boolean => /^[aeiou]/i.test(name);
+
+/** Somebody of the story has his first name: who, and the name he goes by in this game. An initial of the same kind keeps the sentences right. */
+export function namesake(world: World, data: GameData, id: VentureId): { from: string; to: string } | null {
+  const me = getProtagonist(world).firstName.trim().toLowerCase();
+  const who = ventureDef(data, id)?.people.find((p) => given(p.name).toLowerCase() === me);
+  if (!who) return null;
+  const from = given(who.name);
+  const taken = new Set(data.ventures.flatMap((v) => v.people.map((p) => given(p.name))));
+  const pool = data.names.it.find((n) => n.nationality === 'IT');
+  const to = (who.gender === 'f' ? pool?.givenFemale : pool?.given)?.find((n) => !taken.has(n) && vowel(n) === vowel(from));
+  return to ? { from, to } : null;
+}
+
 /** VENTURE_PARAMS of a story, under way or over. Never an undefined one. */
-export function ventureParams(world: World, data: GameData, run: Pick<VentureRun | VentureRecord, 'rivalId' | 'rivalGroup' | 'goal'>): TextParams {
+export function ventureParams(world: World, data: GameData, run: Pick<VentureRun | VentureRecord, 'id' | 'rivalId' | 'rivalGroup' | 'goal'>): TextParams {
   const p = getProtagonist(world);
   const us = clubDef(data, world.followedClubId);
+  const same = namesake(world, data, run.id);
   const them = run.rivalId ? clubDef(data, run.rivalId) : null;
   return {
     context: p.gender,
-    me: p.firstName,
+    // Marked, so that his own name is told from that of his namesake (i18n/index.ts, namesakes).
+    me: same ? p.firstName + OWN_NAME : p.firstName,
+    ...(same && { alias: `${same.from}>${same.to}` }),
     club: us.name,
     city: us.city,
     group: hisGroup(world)?.name ?? us.name,
@@ -77,6 +96,12 @@ export function weekEvenings(world: World, data: GameData, from: GameDate, endsO
   return Math.min(days, clamp(free - Math.round((cfg.own * days) / 7), cfg.min, cfg.max));
 }
 
+/** The match of today that waits for the finale of his story: it starts two hours before kick-off. */
+export function finaleBefore(world: World): string | null {
+  const run = world.ventures?.active;
+  return run && (run.stage === 'sacrifice' || run.stage === 'finale') ? run.matchId : null;
+}
+
 export const holds = (run: VentureRun, card: string): boolean => !!run.cards[card] && !run.cards[card]!.lost;
 export const heldCards = (run: VentureRun): string[] => Object.keys(run.cards).filter((c) => holds(run, c));
 
@@ -93,6 +118,9 @@ export function moveBlock(world: World, def: VentureDef, run: VentureRun, m: Ven
   const blocked = (why: VentureError | null) => ({ listed: true, why });
   if (run.stage !== 'running') return blocked('stage');
   if (m.from !== undefined && day < m.from) return blocked('notYet');
+  // Gone wrong: another week must come.
+  const last = run.moves[m.id];
+  if (last && run.weekOf && last.on >= run.weekOf) return blocked('later');
   if (!m.needs.every((c) => holds(run, c))) return blocked('cards');
   if (m.evenings > run.evenings.left) return blocked('evenings');
   return blocked(m.money && !canPay(getProtagonist(world), m.money) ? 'money' : null);

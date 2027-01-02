@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { ActiveVentureView, TextRef } from '@/sim/ventures/views';
+import type { ActiveVentureView, StakeView } from '@/sim/ventures/views';
 import { FocusButton } from '../../components/FocusButton';
 import { formatList } from '../../format';
 import { useLanguage } from '../shared';
@@ -12,7 +12,11 @@ export function Sacrifice({ sacrifice, play }: { sacrifice: NonNullable<ActiveVe
   const { t } = useTranslation();
   const language = useLanguage();
   const say = useSay();
-  const names = (list: readonly TextRef[]) => (list.length > 0 ? formatList(list.map(say), language) : t('ventureUi.sacrifice.nothing'));
+  // A card that does not change hands is still named, and why: the text speaks of it all the same.
+  const names = (list: readonly StakeView[]) =>
+    list.length > 0
+      ? formatList(list.map((s) => (s.idle ? `${say(s.name)} (${t(`ventureUi.sacrifice.idle.${s.idle}`)})` : say(s.name))), language)
+      : t('ventureUi.sacrifice.nothing');
   return (
     <section className={styles.panel} aria-labelledby="venture-sacrifice">
       <h2 id="venture-sacrifice">{t('ventureUi.sacrifice.title')}</h2>

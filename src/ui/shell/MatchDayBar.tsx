@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import type { MatchPlanView } from '@/sim/career/views';
 import { useGameStore } from '../store/gameStore';
-import { FocusButton } from '../components/FocusButton';
 import { FocusRegion } from '../components/FocusRegion';
-import { MatchDayActions } from '../screens/MatchDayActions';
+import { MatchDayActions, ToFinale, useHeld } from '../screens/MatchDayActions';
 import { finaleWaits } from '../screens/ventures/logic';
-import { uiStore, useUiStore } from '../uiStore';
+import { useUiStore } from '../uiStore';
 import styles from '../screens/screens.module.css';
 
 /**
@@ -15,20 +14,19 @@ import styles from '../screens/screens.module.css';
 export function MatchDayBar({ plan, live }: { plan: MatchPlanView; live: boolean }) {
   const { t } = useTranslation();
   const onTv = useGameStore((s) => s.snapshot?.flags.matchOnTv ?? false);
-  // The finale of his story falls on the same day: said before Play and Simulate, which stay.
+  // The finale of his story falls on the same day. When it leads to this match, Play and Simulate come after it.
   const finale = useGameStore((s) => finaleWaits(s.snapshot?.venture));
+  const held = useHeld(plan.matchId);
   const there = useUiStore((s) => s.screen === 'ventures');
-  return (
-    <FocusRegion focusKey="matchday">
+  const bars = (
+    <>
       {finale && !there && (
         <div data-testid="matchday-venture" className={styles.matchdayBar}>
           <div>
             <strong>{t('ventureUi.shell.matchday')}</strong>
             <div className={styles.dim}>{t('ventureUi.shell.matchdayHint')}</div>
           </div>
-          <FocusButton variant="primary" focusKey="matchday-venture" onPress={() => uiStore.getState().setScreen('ventures')}>
-            {t('ventureUi.shell.button')}
-          </FocusButton>
+          <ToFinale focusKey="matchday-venture" />
         </div>
       )}
       <div data-testid="matchday-bar" className={styles.matchdayBar}>
@@ -39,12 +37,16 @@ export function MatchDayBar({ plan, live }: { plan: MatchPlanView; live: boolean
               kickoff: plan.kickoff,
             })}
           </strong>
-          <div className={styles.dim}>{t(live ? 'matchdayBar.live' : onTv ? 'matchdayBar.hintTv' : 'matchdayBar.hint')}</div>
+          <div className={styles.dim}>{t(held ? 'ventureUi.shell.held' : live ? 'matchdayBar.live' : onTv ? 'matchdayBar.hintTv' : 'matchdayBar.hint')}</div>
         </div>
-        <div className={styles.actions}>
-          <MatchDayActions matchId={plan.matchId} />
-        </div>
+        {!held && (
+          <div className={styles.actions}>
+            <MatchDayActions matchId={plan.matchId} />
+          </div>
+        )}
       </div>
-    </FocusRegion>
+    </>
   );
+  // With nothing to press it is no stop for the focus.
+  return held && there ? <div>{bars}</div> : <FocusRegion focusKey="matchday">{bars}</FocusRegion>;
 }

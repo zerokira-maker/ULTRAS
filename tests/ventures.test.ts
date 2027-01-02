@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, diffDays } from '@/core/date';
 import { GameEngine } from '@/core/engine';
+import { initI18n } from '@/i18n';
 import { VENTURE_TEXTS } from '@/i18n/ventures';
 import { keysOf, VENTURE_OUTCOMES, VENTURE_PARAMS, ventureTextKeys, type VentureDef, type VentureOutcome } from '@/data/schemas/ventures';
 import { followedGroups } from '@/sim/curva/queries';
@@ -12,6 +13,7 @@ import { turnoutFor } from '@/sim/support';
 import { ensureTripPlan } from '@/sim/trips/plan';
 import { offerVenture } from '@/sim/ventures/arrival';
 import { conclude } from '@/sim/ventures/consequences';
+import { ventureParams } from '@/sim/ventures/rules';
 import { venturePull } from '@/sim/ventures/relief';
 import { venturesSystem } from '@/sim/ventures/system';
 import { getVentures } from '@/sim/ventures/views';
@@ -174,6 +176,99 @@ describe('the weeks', () => {
       expect(view.moves.filter((m) => !m.blocked).length).toBeGreaterThanOrEqual(7);
     }
   });
+});
+
+describe('the finale and around it', () => {
+  const atTheEnd = (id: string, seed = 41) => {
+    const ctx = autumnWorld(seed);
+    offered(ctx, story(id));
+    send(ctx, 'acceptVenture');
+    const run = ctx.world.ventures!.active!;
+    for (let i = 0; i < 200 && run.stage === 'running'; i++) nextDay(ctx);
+    return { ctx, run };
+  };
+
+  it('the match it leads to waits for it, and he goes there', () => {
+    const { ctx, run } = atTheEnd('old-band');
+    const first = { ok: false, errorKey: 'error.football.live.finaleFirst' };
+    expect(getProtagonist(ctx.world).career.matchPlan[run.matchId!]).toBe(true);
+    expect(send(ctx, 'startLiveMatch', { matchId: run.matchId! })).toEqual(first);
+    send(ctx, 'ventureSacrifice', { optionId: story('old-band').sacrifice[0]!.id });
+    expect(send(ctx, 'startLiveMatch', { matchId: run.matchId! })).toEqual(first);
+    expect(send(ctx, 'dropVenture')).toEqual({ ok: true });
+    expect(send(ctx, 'startLiveMatch', { matchId: run.matchId! })).toEqual({ ok: true });
+  });
+
+  it('a card that does not change hands is named all the same', () => {
+    for (const v of stories) {
+      const { ctx, run } = atTheEnd(v.id);
+      const { options } = getVentures(ctx.world, data).active!.sacrifice!;
+      expect(options.map((o) => [o.gives.length, o.loses.length])).toEqual(v.sacrifice.map((s) => [s.gives.length, s.loses.length]));
+      const held = (c: string) => !!run.cards[c] && !run.cards[c]!.lost;
+      expect(options.flatMap((o) => o.loses.map((l) => l.idle === null))).toEqual(v.sacrifice.flatMap((s) => s.loses.map(held)));
+    }
+  });
+
+  it('with no cards at all there is a choice at every turn, and a move made again is worth less', () => {
+    for (const v of stories) {
+      const { ctx, run } = atTheEnd(v.id);
+      run.cards = {};
+      send(ctx, 'ventureSacrifice', { optionId: v.sacrifice[0]!.id });
+      const f = run.finale!;
+      f.minutes = 500;
+      const open = v.finale.moves.find((m) => m.kind === 'open' && m.aim === 'push')!;
+      const gains: number[] = [];
+      while (ctx.world.ventures!.active && f.turn < 3) {
+        expect(getVentures(ctx.world, data).active!.finale!.moves.filter((m) => !m.blocked).length).toBeGreaterThanOrEqual(4);
+        const before = f.progress;
+        expect(send(ctx, 'ventureFinaleMove', { moveId: open.id })).toEqual({ ok: true });
+        gains.push((f.progress - before) / (f.log.at(-1)!.how === 'ok' ? 1 : data.balance.ventures.finale.failed));
+      }
+      expect(gains[1]).toBeLessThan(gains[0]!);
+      expect(f.log.map((l) => l.again)).toEqual([undefined, true, true]);
+    }
+  });
+});
+
+it('a move gone wrong waits for another week, and fails with other words', () => {
+  const def = stories[0]!;
+  const ctx = autumnWorld(21);
+  offered(ctx, def);
+  send(ctx, 'acceptVenture');
+  const run = ctx.world.ventures!.active!;
+  const m = def.moves.find((x) => x.needs.length === 0 && !x.person && !x.money && (x.from ?? 1) === 1)!;
+  // Nobody manages it: the alarm and the attributes are at their worst, and the lots that work are skipped.
+  let fails = 0;
+  for (let i = 0; i < 400 && fails < 2; i++) {
+    run.evenings = { total: 4, left: 4 };
+    run.moves[m.id] = { on: '2026-01-01', ok: false, tries: i };
+    run.log = [];
+    send(ctx, 'ventureMove', { moveId: m.id });
+    if (run.moves[m.id]!.ok) continue;
+    fails += 1;
+    if (i > 0) expect(getVentures(ctx.world, data).active!.log[0]!.text.key).toMatch(/^ventureUi\.again\./);
+    expect(send(ctx, 'ventureMove', { moveId: m.id })).toEqual(error('later'));
+  }
+  expect(fails).toBe(2);
+});
+
+it('nobody in a story goes by the first name of the protagonist, and no name comes twice in different people', async () => {
+  const t = (await initI18n('it')).t;
+  const ctx = autumnWorld(22);
+  const me = getProtagonist(ctx.world);
+  me.firstName = 'Fausto';
+  me.gender = 'm';
+  offered(ctx, story('old-band'));
+  ctx.world.ventures!.active!.met = story('old-band').people.map((p) => p.id);
+  const params = ventureParams(ctx.world, data, ctx.world.ventures!.active!);
+  const said = t('venture.old-band.sacrifice.text', params);
+  expect(said).not.toMatch(/Fausto|\u2060/);
+  expect(said).toContain(params.alias!.toString().split('>')[1]);
+  expect(t('venture.old-band.offer', params)).toContain('Fausto, hai due mesi');
+  expect(getVentures(ctx.world, data).active!.people.map((p) => p.name)).not.toContain('Fausto Bellei');
+  const who = new Map<string, Set<string>>();
+  for (const v of stories) for (const p of v.people) who.set(p.name.split(' ')[0]!, (who.get(p.name.split(' ')[0]!) ?? new Set()).add(p.name));
+  expect([...who.values()].filter((s) => s.size > 1).map((s) => [...s])).toEqual([]);
 });
 
 describe('what is left', () => {

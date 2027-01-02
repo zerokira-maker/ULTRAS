@@ -107,7 +107,7 @@ export function createGameStore(getClient: () => SimWorkerApi) {
             return;
           }
           // Today's match is played or simulated by choice, never by going on.
-          if (get().snapshot?.flags.matchToPlay) return;
+          if (get().snapshot?.flags.matchToPlay && !get().snapshot?.venture?.holdsMatch) return;
           // The finale of his story is today: no day goes by before it is played, or given up there.
           if (finaleWaits(get().snapshot?.venture)) {
             uiStore.getState().setScreen('ventures');

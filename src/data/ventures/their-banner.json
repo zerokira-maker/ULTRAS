@@ -13,11 +13,11 @@
 "people":[
 {"id":"maran","name":"Ivo Maran","gender":"m","age":38,"place":"market","known":false,"foe":true},
 {"id":"noemi","name":"Noemi Sartor","gender":"f","age":34,"place":"hostel","known":true,"rival":true},
-{"id":"bruno","name":"Bruno Telesca","gender":"m","age":61,"place":"hostel","known":false,"rival":true},
+{"id":"bruno","name":"Osvaldo Telesca","gender":"m","age":61,"place":"hostel","known":false,"rival":true},
 {"id":"delio","name":"Delio Frassi","gender":"m","age":49,"place":"hq","known":true},
 {"id":"mirko","name":"Mirko Savelli","gender":"m","age":23,"place":"hq","known":true},
-{"id":"gina","name":"Gina Pavan","gender":"f","age":52,"place":"bar","known":true},
-{"id":"saverio","name":"Saverio Tonda","gender":"m","age":47,"place":"depot","known":false}
+{"id":"gina","name":"Gina Furlan","gender":"f","age":52,"place":"bar","known":true},
+{"id":"saverio","name":"Renato Tonda","gender":"m","age":47,"place":"depot","known":false}
 ],
 "cards":[
 {"id":"our-colours","kind":"clue","points":["third-curva","one-of-ours"]},
