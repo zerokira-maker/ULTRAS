@@ -15,6 +15,7 @@ import { isEveningKickoff } from '@/sim/football/fixtures';
 import { accountsCondition } from '@/sim/economy/accountsEvents';
 import { fundraiserCondition, merchCondition } from '@/sim/economy/merchEvents';
 import { equipmentCondition } from '@/sim/group/equipmentEvents';
+import { honourOf, recentDeed } from '@/sim/group/honour';
 import { hqCondition } from '@/sim/group/hqEvents';
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
@@ -159,6 +160,12 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       if (other.baseMembers < (c.minPeople ?? 0)) return false;
       return inRange(Math.abs(ours.stats.respect - other.stats.respect), undefined, c.maxGap);
     }
+    case 'honour': {
+      const ours = affiliatedGroup(world);
+      return ours !== null && inRange(honourOf(data, ours), c.min, c.max);
+    }
+    case 'honourReason':
+      return recentDeed(world, affiliatedGroup(world), c.kinds, c.withinDays) !== null;
     case 'hegemony': {
       const ours = affiliatedGroup(world)?.id;
       return (ours !== undefined && world.fanbases[world.followedClubId]?.hegemonGroupId === ours) === c.value;

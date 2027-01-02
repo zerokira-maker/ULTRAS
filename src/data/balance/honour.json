@@ -1,0 +1,45 @@
+{
+  "neutral": 50,
+  "driftRate": 0.04,
+  "monthMax": 10,
+  "reasonsMax": 8,
+  "deeds": {
+    "outnumbered": -4,
+    "ambush": -5,
+    "ambushUnderdog": -2,
+    "fairFight": 3,
+    "braveFight": 5,
+    "allyHelped": 5,
+    "allyRefused": -3,
+    "allyIgnored": -6,
+    "allyBetrayed": -8,
+    "mourningRespected": 4,
+    "mourningIgnored": -4,
+    "wordKept": 2,
+    "wordBroken": -3
+  },
+  "clash": { "outnumbered": 2, "fair": 1.5, "underdog": 0.67, "pezzaShare": 0.5 },
+  "words": { "none": 20, "poor": 40, "good": 60, "high": 80 },
+  "weights": {
+    "tie": 0.3,
+    "cohesion": 3,
+    "curvaRelation": 6,
+    "newcomer": 1,
+    "mood": { "deed": 0.04, "month": 0.2, "oldGuard": 2.5 }
+  },
+  "allyCall": {
+    "months": [9, 10, 11, 1, 2, 3, 4],
+    "secondChance": 0.5,
+    "friendlyWeight": 0.3,
+    "hatredWeight": 3,
+    "maxKm": 700,
+    "days": { "min": 5, "max": 8 },
+    "numbers": {
+      "own": { "share": 0.12, "min": 10, "max": 40 },
+      "friend": { "share": 0.1, "min": 10, "max": 60 },
+      "opponent": { "min": 0.7, "max": 1.5 }
+    },
+    "npc": { "base": 0.35, "relation": 0.4, "aggression": 0.3, "cash": -0.4, "cashTimes": 4, "advice": 0.25, "noise": 0.3, "yes": 0.5 },
+    "rivalry": { "helped": 1, "refused": 0.5, "ignored": 1, "betrayed": 2, "sided": 0.5 }
+  }
+}

@@ -7,6 +7,8 @@ import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import type { Ideology } from '@/data/schemas/people';
 import { clubRef, type ClubRef } from '@/sim/football/views';
+import type { HonourWord } from '@/data/schemas/honourBalance';
+import { honourOf, honourWord, leadingGroup } from '@/sim/group/honour';
 import { getRivalry } from './relations';
 import {
   actingGroup,
@@ -35,6 +37,8 @@ export interface FanbaseSideView {
   /** Members of every group of the curva. */
   numbers: number;
   ideology: Ideology | null;
+  /** What is said of the group that leads their curva. Label: honourUi.word.<word>. */
+  honour: HonourWord;
 }
 
 export interface RivalryEpisodeView {
@@ -109,6 +113,7 @@ function side(world: World, data: GameData, clubId: string): FanbaseSideView {
     club: clubRef(data, clubId),
     numbers: aggregate?.numbers ?? 0,
     ideology: aggregate ? { ...aggregate.ideology } : null,
+    honour: honourWord(data, honourOf(data, leadingGroup(world, clubId))),
   };
 }
 

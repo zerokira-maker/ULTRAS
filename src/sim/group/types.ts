@@ -18,6 +18,7 @@ import type { HqLevel } from '@/data/schemas/hqBalance';
 import type { Merch } from '@/data/schemas/merchBalance';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
+import type { HonourState } from './honour';
 
 export type { ItemStorage };
 
@@ -160,6 +161,8 @@ export interface CohesionTerms {
   ideology: number;
   /** Points the meeting room of the hq adds to the target. */
   meetingRoom: number;
+  /** Points its honour adds or takes away; missing = none. */
+  honour?: number;
   target: number;
 }
 
@@ -227,6 +230,8 @@ export interface Group {
   /** What a faction asks, and the last day one did (not in the older saves). */
   demand?: FactionDemand | null;
   lastDemandOn?: GameDate;
+  /** How it behaves towards the others (sim/group/honour.ts, its only writer). Missing = 50. */
+  honour?: HonourState;
 }
 
 /** Labels: faction.kind.<kind>. */

@@ -13,12 +13,14 @@ import { diffDays, toDayNumber } from '@/core/date';
 import type { GameDate } from '@/core/date';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
+import type { HonourKind } from '@/data/schemas/honourBalance';
 import { HIDDEN_KEYS, type HiddenKey, type Ideology, type RelationLabel } from '@/data/schemas/people';
 import { isEligible, hasVacancyFor } from '@/sim/career/appointments';
 import { getMemberView, personRef, type MemberView, type PersonRef } from '@/sim/career/views';
 import { memberLevel, officeLeftFor, roleCapacity, roleDef, roleHolders } from '@/sim/career/roles';
 import { affiliatedGroup } from '@/sim/events/context';
 import { financeBreakdown, groupSize, type FinanceBreakdown } from '@/sim/economy/groupFinance';
+import { clubDef } from '@/sim/football/defs';
 import { curvaGroups, getFanbase } from '@/sim/curva/queries';
 import { pairIds, relationsOf } from '@/sim/members/relations';
 import { hiddenAttributeView, type HiddenAttributeView } from '@/sim/members/knowledge';
@@ -28,6 +30,7 @@ import { DISCIPLINE_ACTIONS, MOTION_FLAG, SUSPENDED_FLAG_PREFIX, type Discipline
 import { boardMemberIds, groupLeaderId, protagonistGroupId } from './queries';
 import type { FormerMember } from '@/sim/members/types';
 import { moodOf } from './demands';
+import { honourOf } from './honour';
 import type { CohesionTerms, FactionKind, FactionMood, Group, GroupStats, Headquarters } from './types';
 import { month as monthOf } from '@/core/date';
 
@@ -113,6 +116,9 @@ export interface VoteRecordView {
   won: boolean;
 }
 
+/** Last deeds the page of the group lists. */
+const HONOUR_SHOWN = 4;
+
 export interface GroupDetailView {
   id: string;
   name: string;
@@ -120,6 +126,8 @@ export interface GroupDetailView {
   colors: [string, string];
   hq: Headquarters | null;
   stats: GroupStats;
+  /** How it behaves towards the others, and the last things it did, newest first (sim/group/honour.ts). */
+  honour: { value: number; reasons: { kind: HonourKind; delta: number; date: GameDate; club: string | null }[] };
   cohesionTerms: CohesionTerms | null;
   ideology: Ideology & { position: number };
   push: { position: number; intensity: number; onCooldown: boolean };
@@ -169,6 +177,13 @@ export function getGroupDetail(world: World, data: GameData, groupId?: string): 
     colors: [group.colors[0], group.colors[1]],
     hq: group.hq ? { ...group.hq } : null,
     stats: { ...group.stats },
+    honour: {
+      value: Math.round(honourOf(data, group)),
+      reasons: (group.honour?.reasons ?? [])
+        .slice(-HONOUR_SHOWN)
+        .reverse()
+        .map(({ kind, delta, date, clubId }) => ({ kind, delta, date, club: clubId ? clubDef(data, clubId).name : null })),
+    },
     cohesionTerms: group.cohesionTerms ? { ...group.cohesionTerms } : null,
     ideology: { ...group.ideology, position: group.ideologyPosition },
     push: { ...group.ideologyPush, onCooldown: pushWait } as GroupDetailView['push'],

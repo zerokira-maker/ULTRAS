@@ -20,6 +20,7 @@ import type {
   ClashResolution,
   ClashStance,
 } from '@/data/schemas/clashesBalance';
+import type { HonourKind } from '@/data/schemas/honourBalance';
 
 type ID = string;
 
@@ -60,6 +61,8 @@ export interface ClashContext {
   items: Record<ID, number>;
   /** Who can come from other clubs, fixed here so that messages and fight agree. */
   allies?: ClashAlly[];
+  /** We have gone to help `allies` in a fight of theirs (sim/rivals/allyCall.ts): they are in it whatever we choose. */
+  joint?: boolean;
   /** What the way there did to our people (sim/trips/character.ts): points of morale and cohesion. */
   travel?: { morale: number; cohesion: number };
 }
@@ -138,6 +141,8 @@ export interface ClashRecord {
   rivalryDelta: number;
   /** How the fight went, phase by phase. Not there in the clashes of older saves and where nobody fought. */
   phases?: ClashPhaseResult[];
+  /** What it did to the honour of our group and why (sim/group/honour.ts). Missing: nothing to say. */
+  honour?: { kind: HonourKind; delta: number };
 }
 
 export interface ClashesState {

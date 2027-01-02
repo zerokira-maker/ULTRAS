@@ -36,9 +36,11 @@ import { sectorClosedToday } from '@/sim/club/sector';
 import { tripBannedToday } from '@/sim/politics/events';
 import { withCashNotice } from '@/sim/economy/cashNotice';
 import { pickCurvaGroups } from '@/sim/curva/picks';
+import { recentDeed } from '@/sim/group/honour';
 import { hqOffer } from '@/sim/group/hqEvents';
 import { protagonistLeads } from '@/sim/group/queries';
 import { closestFriend } from '@/sim/rivals/relations';
+import { clubDef } from '@/sim/football/defs';
 import { findMatch } from '@/sim/football/state';
 import { affiliatedGroup, bindActors, buildParams, matchOfEffect, missingParams, peopleNamed, resolveOpponent, type OpponentSource } from './context';
 import { conditionsHold } from './conditions';
@@ -72,6 +74,8 @@ interface EventMeta {
   offers: Extract<Effect, { type: 'attendMatch' }>[];
   /** What of the past its texts name (the first one with a name). */
   past: PastCondition[];
+  /** Deeds of the group its texts can name the other club of ({honourClub}). */
+  deeds: Extract<Condition, { type: 'honourReason' }>[];
   /** It is about a trip that has been forbidden. */
   tripBan: boolean;
 }
@@ -111,10 +115,12 @@ function index(data: GameData): EventIndex {
       const curvaPicks: CurvaGroupPick[] = [];
       const offers: EventMeta['offers'] = [];
       const past: PastCondition[] = [];
+      const deeds: EventMeta['deeds'] = [];
       let hqOffer: HqOffer | null = null;
       walkConditions(e.conditions, (c) => {
         if (c.type === 'recentResult') postMatch = true;
         if (c.type === 'past') past.push(c);
+        if (c.type === 'honourReason') deeds.push(c);
         if (c.type === 'curvaGroup') curvaPicks.push(c.pick);
         if (c.type === 'hq') hqOffer ??= c.offer ?? null;
         if (c.type === 'rivalry') conditionClubs.add(c.with === 'friend' ? 'friend' : 'opponent');
@@ -134,6 +140,7 @@ function index(data: GameData): EventIndex {
         hqOffer,
         ...happensInStand(e.conditions),
         past,
+        deeds,
         tripBan: e.conditions.some((c) => c.type === 'guests' && !c.value),
         offers,
       });
@@ -215,6 +222,10 @@ export function prepareEvent(ctx: SimContext, def: EventDef, inherited?: EffectS
   // The first condition that has a name for a word keeps it.
   const past: TextParams = {};
   for (const c of meta?.past ?? []) Object.assign(past, { ...pastEpisode(ctx.world, ctx.data, c)?.params, ...past });
+  for (const c of meta?.deeds ?? []) {
+    const clubId = recentDeed(ctx.world, affiliatedGroup(ctx.world), c.kinds, c.withinDays)?.clubId;
+    if (clubId) past.honourClub ??= clubDef(ctx.data, clubId).name;
+  }
   scope.params = buildParams(ctx, actors, {
     subject: def.subject,
     opponent,

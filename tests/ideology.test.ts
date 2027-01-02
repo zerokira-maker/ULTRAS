@@ -127,6 +127,10 @@ function mirrorWorld(w: World): World {
       g.ideologyPosition = mirrorPos(g.ideologyPosition);
     }
   }
+  for (const r of w.banners?.rebirths ?? []) {
+    r.ideology.axis = mirrorAxis(r.ideology.axis);
+    r.ideologyPosition = mirrorPos(r.ideologyPosition);
+  }
   return w;
 }
 

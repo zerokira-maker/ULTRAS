@@ -5,7 +5,8 @@
  *                            answers it; who does not can only take a side, and the leader decides
  *   answerDemand             the answer moves the faction's mood, its relations with the leader, and what was asked
  *   feelMoods (monthly)      a mood weighs on morale and on what they think of the leader, then fades
- *   reactToClash             the young do not forgive a retreat, the old guard does not forgive the arrests
+ *   reactToClash             the young do not forgive a retreat, the old guard does not forgive the arrests;
+ *                            how it was fought weighs on everybody, on the old guard most (honour.ts)
  *
  * Mood: Faction.mood, -3..3 (missing = 0); a bad one makes a split likelier (split.ts). Numbers: balance group.demands.
  * The draws are pure lots. Decisions go through the inbox like those of the clashes (sim/events/engine.ts).
@@ -22,6 +23,7 @@ import { moveCash } from '@/sim/economy/ledger';
 import { clamp, lot, round1 } from '@/sim/football/math';
 import { fullName, getProtagonist } from '@/sim/members/people';
 import { changeRelation, getRelation } from '@/sim/members/relations';
+import { honourPull } from './honour';
 import { groupLeaderId, protagonistGroupId } from './queries';
 import { DEMAND_KINDS, type Faction, type FactionDemand, type FactionMood, type Group } from './types';
 
@@ -55,12 +57,20 @@ export function monthOfFactions(ctx: SimContext, group: Group): void {
   askSomething(ctx, group);
 }
 
+/** The old guard looks at how things are done more than the others do. */
+const honourShare = (data: GameData, f: Faction): number => (f.kind === 'oldGuard' ? data.balance.honour.weights.mood.oldGuard : 1);
+
 function feelMoods({ world, data }: SimContext, group: Group): void {
   const cfg = data.balance.group.demands;
   const leader = groupLeaderId(group);
+  const honour = honourPull(data, group) * data.balance.honour.weights.mood.month;
   for (const f of factionsOf(world, group)) {
     const mood = f.mood ?? 0;
-    if (mood === 0) continue;
+    if (mood !== 0) weigh(f, mood);
+    if (honour !== 0) shiftMood(f, honour * honourShare(data, f));
+  }
+
+  function weigh(f: Faction, mood: number): void {
     for (const id of f.memberIds) {
       const m = world.members[id];
       if (!m) continue;
@@ -198,5 +208,6 @@ export function reactToClash({ world, data }: SimContext, clashId: string): void
   for (const f of factionsOf(world, group)) {
     if (f.kind === 'youth' && (won || backedOff)) shiftMood(f, won ? cfg.won : cfg.backedOff);
     if (f.kind === 'oldGuard' && c.arrested >= cfg.arrests) shiftMood(f, cfg.arrested);
+    if (c.honour?.delta) shiftMood(f, c.honour.delta * data.balance.honour.weights.mood.deed * honourShare(data, f));
   }
 }

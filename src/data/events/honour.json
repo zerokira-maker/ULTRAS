@@ -1,0 +1,1431 @@
+{
+  "events": [
+    {
+      "id": "hn-call-leader",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "expiresInDays": 3,
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "go"
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-leader.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "refuse"
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-leader.outcome.refuse"
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "silent"
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-leader.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "hn-call-advice",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "expiresInDays": 2,
+      "choices": [
+        {
+          "id": "push",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "advise"
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-advice.outcome.push"
+            }
+          ]
+        },
+        {
+          "id": "against",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "adviseNo"
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-advice.outcome.against"
+            }
+          ]
+        },
+        {
+          "id": "neutral",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.hn-call-advice.outcome.neutral"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "neutral"
+    },
+    {
+      "id": "hn-call-day",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "expiresInDays": 1,
+      "choices": [
+        {
+          "id": "leave",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "leave"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "stay"
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-day.outcome.stay"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay"
+    },
+    {
+      "id": "hn-call-member",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        }
+      },
+      "subject": "mate",
+      "expiresInDays": 2,
+      "choices": [
+        {
+          "id": "join",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "join"
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-member.outcome.join"
+            }
+          ]
+        },
+        {
+          "id": "skip",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "allyCall",
+              "answer": "skip"
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-call-member.outcome.skip"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "skip"
+    },
+    {
+      "id": "hn-how-many",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "outnumbered"
+          ],
+          "withinDays": 25
+        }
+      ],
+      "actors": {
+        "youth": {
+          "pick": "groupMember",
+          "maxLevel": 1,
+          "maxYears": 2
+        },
+        "veteran": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4,
+          "minYears": 6
+        }
+      },
+      "subject": "youth",
+      "choices": [
+        {
+          "id": "story",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.hn-how-many.outcome.story"
+            }
+          ]
+        },
+        {
+          "id": "number",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "youth",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-how-many.outcome.number"
+            }
+          ]
+        },
+        {
+          "id": "change",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hn-how-many.outcome.change"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "change"
+    },
+    {
+      "id": "hn-not-like-that",
+      "phase": "morning",
+      "weight": 13,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "ambush",
+            "ambushUnderdog"
+          ],
+          "withinDays": 25
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "raise",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "courage",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "leader",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-not-like-that.outcome.raiseOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "leader",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-not-like-that.outcome.raiseBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agree",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-not-like-that.outcome.agree"
+            }
+          ]
+        },
+        {
+          "id": "shut",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-not-like-that.outcome.shut"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shut"
+    },
+    {
+      "id": "hn-photo",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "outnumbered"
+          ],
+          "withinDays": 12
+        }
+      ],
+      "actors": {
+        "sender": {
+          "pick": "groupMember",
+          "maxLevel": 2
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "sender",
+      "choices": [
+        {
+          "id": "forward",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "sender",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "groupImage",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hn-photo.outcome.forward"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "sender",
+              "delta": -5
+            },
+            {
+              "type": "practice",
+              "key": "discretion",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-photo.outcome.ask"
+            }
+          ]
+        },
+        {
+          "id": "leader",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "sender",
+              "delta": -9
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.hn-photo.outcome.leader"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "ask"
+    },
+    {
+      "id": "hn-bad-name",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "honour",
+          "max": 35
+        }
+      ],
+      "actors": {
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "choices": [
+        {
+          "id": "argue",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-bad-name.outcome.argueOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-bad-name.outcome.argueBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "admit",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "communication",
+              "amount": 4
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-bad-name.outcome.admit"
+            }
+          ]
+        },
+        {
+          "id": "drop",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hn-bad-name.outcome.drop"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drop"
+    },
+    {
+      "id": "hn-shared-chat",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "allyRefused",
+            "allyIgnored",
+            "allyBetrayed"
+          ],
+          "withinDays": 60
+        },
+        {
+          "type": "rivalry",
+          "with": "friend",
+          "types": [
+            "twinned",
+            "friendly"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "leader": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "sorry",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend",
+              "scale": 0.2
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.hn-shared-chat.outcome.sorry"
+            }
+          ]
+        },
+        {
+          "id": "defend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "rivalry",
+              "kind": "snub",
+              "opponent": "friend",
+              "scale": 0.2
+            },
+            {
+              "type": "relation",
+              "actor": "leader",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.hn-shared-chat.outcome.defend"
+            }
+          ]
+        },
+        {
+          "id": "visit",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -40
+            },
+            {
+              "type": "rivalry",
+              "kind": "favour",
+              "opponent": "friend",
+              "scale": 0.5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-shared-chat.outcome.visit"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hn-shared-chat.outcome.leave"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    },
+    {
+      "id": "hn-house-rules",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 800,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "honour",
+          "max": 35
+        }
+      ],
+      "actors": {
+        "elder": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        },
+        "hothead": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        }
+      },
+      "subject": "elder",
+      "leaderOnly": true,
+      "important": true,
+      "choices": [
+        {
+          "id": "rules",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": -6
+            },
+            {
+              "type": "practice",
+              "key": "leadership",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.hn-house-rules.outcome.rules"
+            }
+          ]
+        },
+        {
+          "id": "round",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-house-rules.outcome.roundOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -2
+                },
+                {
+                  "type": "relation",
+                  "actor": "elder",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-house-rules.outcome.roundBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "results",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "elder",
+              "delta": -7
+            },
+            {
+              "type": "relation",
+              "actor": "hothead",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.hn-house-rules.outcome.results"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "results"
+    },
+    {
+      "id": "hn-arbiter",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 700,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "honour",
+          "min": 65
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "pair"
+        }
+      ],
+      "leaderOnly": true,
+      "important": true,
+      "choices": [
+        {
+          "id": "sit",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "curvaRelation",
+                  "between": "pair",
+                  "delta": 12
+                },
+                {
+                  "type": "groupRespect",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-arbiter.outcome.sitOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "between": "pair",
+                  "delta": -4
+                },
+                {
+                  "type": "curvaRelation",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.hn-arbiter.outcome.sitBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 10
+            },
+            {
+              "type": "curvaRelation",
+              "between": "pair",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-arbiter.outcome.side"
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.hn-arbiter.outcome.out"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "out"
+    },
+    {
+      "id": "hn-in-writing",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "wordBroken",
+            "allyBetrayed"
+          ],
+          "withinDays": 60
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "ally"
+        }
+      ],
+      "choices": [
+        {
+          "id": "pay",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 80
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -80
+            },
+            {
+              "type": "honour",
+              "kind": "wordKept",
+              "scale": 0.5
+            },
+            {
+              "type": "curvaRelation",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-in-writing.outcome.pay"
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 80
+            }
+          ],
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "curvaRelation",
+              "delta": 2
+            },
+            {
+              "type": "delay",
+              "days": 20,
+              "effects": [
+                {
+                  "type": "treasury",
+                  "delta": -80
+                }
+              ]
+            },
+            {
+              "type": "message",
+              "key": "event.hn-in-writing.outcome.sign"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -8
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-in-writing.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse"
+    },
+    {
+      "id": "hn-rival-nod",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "fairFight",
+            "braveFight"
+          ],
+          "withinDays": 30
+        }
+      ],
+      "choices": [
+        {
+          "id": "nod",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-rival-nod.outcome.nod"
+            }
+          ]
+        },
+        {
+          "id": "hand",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.hn-rival-nod.outcome.handOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.hn-rival-nod.outcome.handSeen"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "provoke",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.hn-rival-nod.outcome.provoke"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "nod"
+    },
+    {
+      "id": "hn-parcel",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "allyHelped"
+          ],
+          "withinDays": 60
+        }
+      ],
+      "choices": [
+        {
+          "id": "went",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-parcel.outcome.went"
+            }
+          ]
+        },
+        {
+          "id": "all",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-parcel.outcome.all"
+            }
+          ]
+        },
+        {
+          "id": "raffle",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": 60
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.hn-parcel.outcome.raffle"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "all"
+    },
+    {
+      "id": "hn-wall",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "honourReason",
+          "kinds": [
+            "outnumbered"
+          ],
+          "withinDays": 45
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 4
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "cover",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -15
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.hn-wall.outcome.cover"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-wall.outcome.leave"
+            }
+          ]
+        },
+        {
+          "id": "answer",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "groupImage",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.hn-wall.outcome.answer"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "leave"
+    }
+  ]
+}

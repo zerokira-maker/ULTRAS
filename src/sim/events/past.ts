@@ -18,8 +18,8 @@ import { storedRivalriesOf } from '@/sim/rivals/relations';
 export type PastCondition = Extract<Condition, { type: 'past' }>;
 export type TenureCondition = Extract<Condition, { type: 'tenure' }>;
 
-/** Params a `past` condition gives to the texts: a story keeps them to its end. */
-export const PAST_PARAMS = ['former', 'former_g', 'pastClub'] as const;
+/** Params a condition `past` or `honourReason` and an open call give to the texts: a story keeps them to its end. */
+export const PAST_PARAMS = ['former', 'former_g', 'pastClub', 'honourClub', 'callDay', 'callCost'] as const;
 
 interface Episode {
   on: GameDate;

@@ -32,11 +32,13 @@ import { applyAccountsEffect } from '@/sim/economy/accountsEvents';
 import { applyMerchEffect } from '@/sim/economy/merchEvents';
 import { buyMissing } from '@/sim/group/equipmentEvents';
 import { takeOffer } from '@/sim/group/hqEvents';
+import { changeHonour } from '@/sim/group/honour';
 import { addItems, removeItems } from '@/sim/group/inventory';
 import { announcedSplit } from '@/sim/group/split';
 import { applyLawEffect } from '@/sim/law/eventEffects';
 import { searchHome } from '@/sim/law/homeSearch';
 import { assignDaspo } from '@/sim/law/justice';
+import { answerAllyCall } from '@/sim/rivals/allyCall';
 import { answerTieVote } from '@/sim/rivals/diplomacy';
 import { changeRivalry, closestFriend, strongestRival } from '@/sim/rivals/relations';
 import { getProtagonist } from '@/sim/members/people';
@@ -263,6 +265,14 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     }
     case 'tieVote':
       answerTieVote(ctx, e.vote);
+      return;
+    case 'honour': {
+      const group = affiliatedGroup(world);
+      if (group) changeHonour(world, data, group, e.kind, { scale: e.scale ?? 1, ...(scope.clubs?.opponent && { clubId: scope.clubs.opponent }) });
+      return;
+    }
+    case 'allyCall':
+      answerAllyCall(ctx, e.answer);
       return;
     case 'curvaRelation':
     case 'groupRespect':

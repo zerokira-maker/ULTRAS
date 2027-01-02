@@ -44,6 +44,7 @@ export const GROUP_AREAS = [
   'equipment',
   'hq',
   'ties',
+  'allies',
 ] as const;
 export type GroupArea = (typeof GROUP_AREAS)[number];
 

@@ -12,6 +12,7 @@ import politicsBalance from '@/data/balance/politics.json';
 import powersJson from '@/data/balance/powers.json';
 import purseBalance from '@/data/balance/purse.json';
 import rivalsBalance from '@/data/balance/rivals.json';
+import honourBalance from '@/data/balance/honour.json';
 import rolesJson from '@/data/content/roles.json';
 import type { GameData } from '@/data/loader';
 import { rolesFileSchema, type RoleDef } from '@/data/schemas/content';
@@ -111,6 +112,7 @@ export const NUMBERS = {
   evictionMonths: hqBalance.evictionMonths,
   suspendDays: groupBalance.commands.discipline.suspend.days,
   maxTwins: rivalsBalance.twinning.maxOwn,
+  honourMonth: honourBalance.monthMax,
   silence: matchdayBalance.protests.silence.minutes,
   strike: matchdayBalance.protests.strike.minutes,
   walkout: matchdayBalance.protests.walkout.minutes,

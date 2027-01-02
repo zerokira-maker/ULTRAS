@@ -6,6 +6,7 @@
  *   factions  = 100 - group.factionTension
  *   ideology  = 100 - mean friction(member, group) * 100
  *   target    = sum(weight * term) / sum(weights) + meeting room of the hq (balance hq.meetingRoom)
+ *               + what its honour is worth, either way (balance honour.weights.cohesion)
  *   cohesion += (target - cohesion) * inertia
  * The terms are stored in group.cohesionTerms for the UI. No RNG.
  */
@@ -15,6 +16,7 @@ import { clamp, round1 } from '@/sim/football/math';
 import { allTables } from '@/sim/football/state';
 import { friction } from '@/sim/ideology/math';
 import { getRelation } from '@/sim/members/relations';
+import { honourPull } from './honour';
 import { groupMembers } from './queries';
 import type { CohesionTerms, Group } from './types';
 
@@ -63,6 +65,8 @@ export function cohesionTerms(world: World, data: GameData, group: Group): Cohes
   const w = cfg.weights;
   const wSum = w.relations + w.results + w.morale + w.factions + w.ideology || 1;
   const meetingRoom = data.balance.hq.meetingRoom[group.hq?.level ?? 'none'];
+  // Nothing at all while it is neutral.
+  const honour = round1(honourPull(data, group) * data.balance.honour.weights.cohesion);
   const mean =
     (w.relations * terms.relations +
       w.results * terms.results +
@@ -77,7 +81,8 @@ export function cohesionTerms(world: World, data: GameData, group: Group): Cohes
     factions: round1(terms.factions),
     ideology: round1(terms.ideology),
     meetingRoom,
-    target: round1(clamp(mean + meetingRoom, 0, 100)),
+    ...(honour !== 0 && { honour }),
+    target: round1(clamp(mean + meetingRoom + honour, 0, 100)),
   };
 }
 

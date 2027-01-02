@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { GroupDetailView } from '@/sim/group/views';
 import { FocusButton } from '../components/FocusButton';
 import { Figure } from '../components/Figure';
+import { FocusStop } from '../components/FocusStop';
 import { GroupCash, LegalFund } from '../components/Money';
 import { NameText } from '../components/NameLink';
 import { FactWord, ScreenWord } from '../guide/Words';
@@ -14,6 +15,7 @@ import { useGameActions, useGameStore } from '../store/gameStore';
 import { uiStore, useUiStore } from '../uiStore';
 import { useSimQuery } from '../sim/useSimQuery';
 import { QueryView } from './football/common';
+import { signedDelta } from './fanbases/logic';
 import { GroupGoalsPanel } from './goals/GroupGoalsPanel';
 import { NoGroup, RestartPanel } from './group/RestartPanel';
 import { JoinNotice } from './group/JoinNotice';
@@ -41,6 +43,7 @@ const TERM_TOPIC = {
 
 function Stats({ g }: { g: GroupDetailView }) {
   const { t } = useTranslation();
+  const language = useLanguage();
   return (
     <div className={styles.panel}>
       <h2>{t('groupUi.statsTitle')}</h2>
@@ -59,12 +62,35 @@ function Stats({ g }: { g: GroupDetailView }) {
           </div>
         ))}
         <div>
+          <dt><FactWord topic="stat.honour" label={t('honourUi.title')} /></dt>
+          <dd>
+            <Figure id={`group:${g.id}:honour`} value={g.honour.value} better={g.ours ? 'higher' : 'neither'} />
+          </dd>
+        </div>
+        <div>
           <dt><FactWord topic="stat.tension" label={t('groupUi.factionTension')} /></dt>
           <dd>
             <Figure id={`group:${g.id}:tension`} value={g.factionTension} better={g.ours ? 'lower' : 'neither'} />
           </dd>
         </div>
       </dl>
+      {g.honour.reasons.length > 0 && (
+        <>
+          <h3><FactWord topic="word.group.honourReasons" label={t('honourUi.reasonsTitle')} /></h3>
+          <ul className={styles.list} data-testid="group-honour">
+            {g.honour.reasons.map((r, i) => (
+              <FocusStop key={`${r.date}:${r.kind}:${i}`}>
+                {t(`honourUi.kind.${r.kind}`)} ({signedDelta(r.delta)})
+                <span className={styles.dim}>
+                  {' '}
+                  {formatDate(r.date, language, false)}
+                  {r.club && ` · ${r.club}`}
+                </span>
+              </FocusStop>
+            ))}
+          </ul>
+        </>
+      )}
       {/* The media screen is about our group only. */}
       {g.permissions.member && (
         <div className={styles.actions}>
@@ -87,6 +113,12 @@ function Stats({ g }: { g: GroupDetailView }) {
               <div>
                 <dt><FactWord topic="word.group.meetingRoom" label={t('groupUi.meetingRoom')} /></dt>
                 <dd>+{g.cohesionTerms.meetingRoom}</dd>
+              </div>
+            )}
+            {g.cohesionTerms.honour !== undefined && (
+              <div>
+                <dt><FactWord topic="word.group.honourTerm" label={t('honourUi.title')} /></dt>
+                <dd>{g.cohesionTerms.honour > 0 ? '+' : ''}{g.cohesionTerms.honour}</dd>
               </div>
             )}
           </dl>

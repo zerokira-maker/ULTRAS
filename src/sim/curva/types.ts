@@ -12,6 +12,7 @@
 import type { GameDate } from '@/core/date';
 import type { CommonKind } from '@/data/schemas/curvaBalance';
 import type { Ideology } from '@/data/schemas/people';
+import type { HonourState } from '@/sim/group/honour';
 import type { GroupStats } from '@/sim/group/types';
 
 type ID = string;
@@ -29,6 +30,8 @@ export interface AggregateGroup {
   ideologyPosition: number;
   /** M5: false once its pezza was taken (sim/clashes). */
   bannerHeld: boolean;
+  /** As for the detailed groups (sim/group/honour.ts). Missing = 50. */
+  honour?: HonourState;
 }
 
 /** Labels: curva.relation.<type>. Derived from value by balance group.curva.relations.thresholds. */

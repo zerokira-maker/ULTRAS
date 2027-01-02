@@ -214,6 +214,8 @@ export function reinforcementsFor(world: World, data: GameData, context: ClashCo
   const allies = context.allies ?? alliesFor(world, data, context);
   let numbers = allies.reduce((a, x) => a + x.numbers, 0);
   const curvaGroupIds: string[] = [];
+  // Far from home, for a fight of theirs: only them.
+  if (context.joint) return { numbers, allies, curvaGroupIds };
   const fb = world.fanbases[club];
   for (const id of fb?.groupIds ?? []) {
     if (id === context.groupId) continue;
@@ -257,7 +259,7 @@ export function sidePowers(
   const cfg = data.balance.clashes.power;
   const group = world.groups[context.groupId] as Group;
   let numbers = context.ownNumbers;
-  if (choice === 'reinforcements') numbers += reinforcementsFor(world, data, context).numbers;
+  if (choice === 'reinforcements' || context.joint) numbers += reinforcementsFor(world, data, context).numbers;
   const participants = pickParticipants(world, data, group, context.ownNumbers);
   const people = opts.protagonist ? [opts.protagonist, ...participants] : participants;
   const own = ownProfile(data, group, numbers, people);

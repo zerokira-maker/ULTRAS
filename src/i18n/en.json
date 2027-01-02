@@ -16357,6 +16357,407 @@
           "body": "You answer that you already have somebody. {otherGroup} thank you for being frank, and carry on round the other groups without you. {careful} breathes again, and tells you what's in the legal fund, down to the last cent."
         }
       }
+    },
+    "hn-call-leader": {
+      "title": "A call from friends",
+      "body": {
+        "v1": "The {friend} curva is on the phone: on {callDay, day} they will have the {opponent} fans in front of them, and on their own they are too few. They want to know how many people {group} can bring. The trip costs €{callCost}, out of the group fund.",
+        "v2": "\"We're not calling to say hello.\" The {friend} curva explains it in two minutes: {callDay, day}, the {opponent} fans, numbers that don't add up. Between vehicles and petrol it takes €{callCost} from the group fund. They want a yes or a no, not a \"we'll see\"."
+      },
+      "choice": {
+        "go": "Give your word: you'll be there (€{callCost})",
+        "refuse": "Say no, and explain why",
+        "silent": "Don't answer"
+      },
+      "outcome": {
+        "go": {
+          "title": "Word given",
+          "body": "The other side wastes no time on thanks: they ask about the schedule. In the group people start counting seats, and those who can ask for time off work do so."
+        },
+        "refuse": {
+          "title": "A no on the phone",
+          "body": "They hear your reasons out. \"At least you said it straight away.\" Then they say goodbye, because they have other calls to make."
+        },
+        "silent": {
+          "title": "Two missed calls",
+          "body": "You let it ring. They try a second time, then no more. The {friend} curva will work out an explanation by themselves."
+        }
+      }
+    },
+    "hn-call-advice": {
+      "title": "{leader} wants an opinion",
+      "body": {
+        "v1": "The {friend} curva has asked for a hand against the {opponent} fans, on {callDay, day}. {leader} still has to answer, and wants to hear from you first, since you are the one in touch with them. The trip would cost €{callCost}.",
+        "v2": "{leader} forwards you a message from the {friend} curva and adds nothing. There is a date, {callDay, day}, there is the name of {opponent}, and there is a question: how many are you? You have already worked out the vehicles: €{callCost}."
+      },
+      "choice": {
+        "push": "Advise going",
+        "against": "Advise staying at home",
+        "neutral": "Leave the choice to {leader}"
+      },
+      "outcome": {
+        "push": {
+          "title": "\"What if it were us calling?\"",
+          "body": "You put it that way, and {leader} thinks it over. You aren't told what the decision will be. But you are asked how many seats it would take, and what time you would have to leave."
+        },
+        "against": {
+          "title": "The reasons, one by one",
+          "body": "You line them up: the road, those who risk a ban, those who work the next day. Halfway through the list {leader} nods. If it is a no, you'll be the one to tell the {friend} curva."
+        },
+        "neutral": {
+          "title": "An opinion, not permission",
+          "body": "You say the decision isn't yours. That is true. \"I knew that already,\" says {leader}, putting the phone away. \"I wanted an opinion.\""
+        }
+      }
+    },
+    "hn-call-day": {
+      "title": "The morning you leave",
+      "body": {
+        "v1": "The vehicles are here, and so are nearly all the people. The {friend} curva has already written twice to ask how far along you are. Facing you today will be the {opponent} fans.",
+        "v2": "In the car park are those who had said yes, plus two who hadn't said anything. The {friend} curva is expecting you, and the {opponent} fans will be there in full. If you want to send everybody home, this is the last moment to do it."
+      },
+      "choice": {
+        "leave": "Set off",
+        "stay": "Call it off"
+      },
+      "outcome": {
+        "stay": {
+          "title": "The car park empties",
+          "body": "It is off. Some get back in their cars without a goodbye, others ask whether this is a joke. You had told the {friend} curva you would be there, and you rewrite the message to warn them three times, shorter each time."
+        }
+      }
+    },
+    "hn-call-member": {
+      "title": "Your name on the list",
+      "body": {
+        "v1": "{leader} has said yes to the {friend} curva: on {callDay, day} you set off to lend a hand, and facing you will be the {opponent} fans. {mate} is keeping a seat for you, but needs to know whether you're in.",
+        "v2": "The list goes from phone to phone: who is coming on {callDay, day}, who isn't. The {friend} curva has asked for help against the {opponent} fans, and {group} is going. \"Yours is missing,\" writes {mate}. \"Yes or no, one word will do.\""
+      },
+      "choice": {
+        "join": "You're in",
+        "skip": "Not this time"
+      },
+      "outcome": {
+        "join": {
+          "title": "Put down",
+          "body": "You write yes. {mate} answers with the time and nothing else: you leave early and nobody waits for anybody."
+        },
+        "skip": {
+          "title": "One line fewer",
+          "body": "{mate} takes your name off and doesn't ask why. In the chat, a little later, somebody else does."
+        }
+      }
+    },
+    "hn-how-many": {
+      "title": "How many were there?",
+      "body": {
+        "v1": "{youth} is telling the story of the clash with the {honourClub} fans for the third time, and with each round there are more of them. {veteran} listens to the end. \"And how many were we?\" Twice as many, at least. Nobody feels like saying it.",
+        "v2": "\"You tell them how it went with the {honourClub} lot.\" {youth} stands up, acts it out, drags you into it. {veteran} stirs a coffee: \"We were twice as many. That's how it went.\""
+      },
+      "choice": {
+        "story": "Play along with {youth}",
+        "number": "Say how many you were",
+        "change": "Change the subject"
+      },
+      "outcome": {
+        "story": {
+          "title": "The fourth version",
+          "body": "You add a detail of your own, a true one, and the table laughs. {youth} buys you a drink. {veteran} pays for the coffee and goes to sit outside."
+        },
+        "number": {
+          "title": "Two numbers",
+          "body": "You say how many you were and how many they were, with no comment. {youth} sits down. The talk moves on to the next away trip, but for the rest of the evening that side of the table answers you in monosyllables."
+        },
+        "change": {
+          "title": "The van keys",
+          "body": "You ask who has the van keys, and for ten minutes nobody talks about anything else. {veteran} finishes the coffee and doesn't ask again."
+        }
+      }
+    },
+    "hn-not-like-that": {
+      "title": "Something said quietly",
+      "body": {
+        "v1": "{mate} is driving you home and halfway there turns the radio off. \"The {honourClub} lot never even saw us coming. Is that all right with you?\" At the meeting {leader} said that the ambush is not to be discussed any more.",
+        "v2": "\"Lying in wait for them like that was a coward's trick, if you ask me.\" {mate} says it to you and to nobody else, and not out of any fondness for the {honourClub} fans. {leader} has asked everybody to leave it there."
+      },
+      "choice": {
+        "raise": "Raise it at the meeting",
+        "agree": "You agree, but it stays between you",
+        "shut": "\"It's done, enough\""
+      },
+      "outcome": {
+        "raiseOk": {
+          "title": "Two others as well",
+          "body": "You don't mention {mate}. You say that next time you would like them to see you coming. After a while two others say so too. {leader} doesn't answer, and ends the meeting earlier than usual."
+        },
+        "raiseBad": {
+          "title": "Halfway through",
+          "body": "{leader} doesn't let you finish: you decide together and keep quiet together, even when you don't like it. Nobody speaks after you. {mate} looks at the floor."
+        },
+        "agree": {
+          "title": "Another quarter of an hour",
+          "body": "You talk about it a little longer, then about work, then about nothing. {mate} says that next time a yes won't come so quickly."
+        },
+        "shut": {
+          "title": "All right",
+          "body": "\"All right,\" says {mate}. In the days that follow you only get messages about things that need doing."
+        }
+      }
+    },
+    "hn-photo": {
+      "title": "A photo going round",
+      "body": {
+        "v1": "A photo of the clash lands in the chat: somebody from the {honourClub} curva on the ground, hands over his head, and three of yours standing. {sender} sent it. It already has eighteen reactions.",
+        "v2": "{sender} forwards you a photo in private: somebody from the {honourClub} curva on the ground, with your people around him. \"Send it to whoever you like.\" In the background, slightly blurred, you can read a number plate."
+      },
+      "choice": {
+        "forward": "Pass it on yourself",
+        "ask": "Ask {sender} to take it down",
+        "leader": "Show it to {leader}"
+      },
+      "outcome": {
+        "forward": {
+          "title": "On a page you don't know",
+          "body": "You send it to two people. The next evening it is on a page you don't know, with a headline, and in the comments somebody is trying to put names to the faces. {sender} is pleased with the result."
+        },
+        "ask": {
+          "title": "Gone within the hour",
+          "body": "You get a curt reply, and an hour later the photo is gone. Anyone who wanted to save it has saved it, but nothing more comes out of your side."
+        },
+        "leader": {
+          "title": "Delete everything",
+          "body": "{leader} looks at it for a long time, then writes in the chat that everything is to be deleted, now, and that next time phones stay at home. It doesn't take {sender} long to work out where the warning came from."
+        }
+      }
+    },
+    "hn-bad-name": {
+      "title": "He asked around",
+      "body": {
+        "v1": "The lad you wanted to bring into the group has changed his mind. It takes him a while to tell you why: \"I asked around. They say {group} can't be trusted.\"",
+        "v2": "The lad you had told about {group} stops you outside your door. \"My uncle used to go to the curva. I told him about you lot and he shook his head.\" He isn't looking for an argument. He wants to know whether his uncle is right."
+      },
+      "choice": {
+        "argue": "Defend the group",
+        "admit": "\"Partly, it's true\"",
+        "drop": "Let it go"
+      },
+      "outcome": {
+        "argueOk": {
+          "title": "Just to have a look",
+          "body": "You tell him what doesn't get told around: the nights spent painting, the collections, the trips with ten people. He listens with his hands in his pockets. He'll come to the next home match, he says. Just to have a look."
+        },
+        "argueBad": {
+          "title": "Raised voice",
+          "body": "You get heated, and the more you do the less he listens. In the end he says he'll think about it, in the tone of somebody who already has."
+        },
+        "admit": {
+          "title": "Which stories are true",
+          "body": "You tell him which stories are true and which aren't. He didn't expect it, and thanks you. He doesn't join, though, and a few days later {leader} wants to know why you are telling such things to outsiders."
+        },
+        "drop": {
+          "title": "No hard feelings",
+          "body": "You part on good terms. Nothing changes between you and him, but the seat you had kept for him in the car stays empty."
+        }
+      }
+    },
+    "hn-shared-chat": {
+      "title": "The shared chat",
+      "body": {
+        "v1": "In the chat you share with the friendly curva somebody used to write at all hours. Then they asked for people, {group} didn't go, and now only {mate} writes. The messages are read, the answers don't come.",
+        "v2": "\"Nothing personal.\" It comes from somebody in the friendly curva, one of those you heard from most. They had asked for a hand and nobody set off from your side. In the shared chat {mate} is still there, posting photos of away trips."
+      },
+      "choice": {
+        "sorry": "Write that you're sorry",
+        "defend": "Defend the group's choice",
+        "visit": "Go and see them, at your own expense (€40)",
+        "leave": "Write nothing"
+      },
+      "outcome": {
+        "sorry": {
+          "title": "The next day",
+          "body": "The answer comes the next day: \"I know it wasn't up to you.\" It is a kind one. Meanwhile a screenshot of your message has reached {leader}, who didn't take it well."
+        },
+        "defend": {
+          "title": "Read by thirty",
+          "body": "You explain that a trip is decided with an eye to those who work on Mondays and those with a trial already. Thirty people read it and nobody answers. {leader}, on the other hand, thanks you in person."
+        },
+        "visit": {
+          "title": "One more plate",
+          "body": "They sit you down and fill your plate. The call comes up at the end, for ten minutes, in low voices. When you leave somebody asks you to write once you're home. {mate} wants to know how it went, too."
+        },
+        "leave": {
+          "title": "Only photos",
+          "body": "The chat stays where it is. {mate} posts two more photos, then stops."
+        }
+      }
+    },
+    "hn-house-rules": {
+      "title": "How we have been behaving",
+      "body": {
+        "v1": "{elder} waits for the others to go. \"Out there, when you mention {group}, people change the subject.\" It isn't a request for apologies. The question is what you intend to do. {hothead}, in the doorway, has heard everything.",
+        "v2": "\"We're always talking about numbers. About how we've been behaving, never.\" {elder} says it in the middle of a discussion about coaches, and that is the end of the coaches. {hothead}, two chairs away, huffs. Then they both look at you."
+      },
+      "choice": {
+        "rules": "Put down in writing what is no longer done",
+        "round": "Let everybody speak, one at a time",
+        "results": "\"Results are what counts\""
+      },
+      "outcome": {
+        "rules": {
+          "title": "Four lines",
+          "body": "In the end there are four lines: never two against one, never from behind, whoever calls gets an answer, a given word stands. {elder} makes a fair copy. {hothead} reads as far as the second and hands the sheet back."
+        },
+        "roundOk": {
+          "title": "Two hours",
+          "body": "The round takes two hours. Some say one thing only, some have been saving things up for months. {elder} takes notes. On some points you are still far apart, but now you know which ones."
+        },
+        "roundBad": {
+          "title": "An old story",
+          "body": "By the third speaker you are already arguing over an old story, and the people it concerns aren't even in the room. {elder} puts the cap back on the pen. You wind it up, late, with nothing decided."
+        },
+        "results": {
+          "title": "What counts",
+          "body": "{hothead} knocks twice on the table. {elder} makes no reply, and at the next meeting is on time, listens and doesn't ask to speak."
+        }
+      }
+    },
+    "hn-arbiter": {
+      "title": "They want you in the middle",
+      "body": {
+        "v1": "{otherGroup} and {thirdGroup} are at daggers drawn, but they agree on one thing: if somebody has to step in, it should be you. \"{group} has never taken anybody for a ride,\" they write.",
+        "v2": "\"We trust you, we don't trust them.\" {otherLeader} leads {otherGroup} and asks you to sit down at a table with them and {thirdGroup}, before the matter gets settled some other way."
+      },
+      "choice": {
+        "sit": "Sit down at the table",
+        "side": "Side with {otherGroup}",
+        "out": "Stay out of it"
+      },
+      "outcome": {
+        "sitOk": {
+          "title": "Two rounds of tape",
+          "body": "It all comes from a stretch of railing taken without asking. It takes two hours to get to that and ten minutes to fix it: the railing is split with two rounds of tape, and {group} provides the tape."
+        },
+        "sitBad": {
+          "title": "Wrongs in return",
+          "body": "You hear one side, then the other, and for every wrong an earlier one turns up. When you try to conclude they get to their feet, and {otherGroup} tell you they expected more."
+        },
+        "side": {
+          "title": "A referee with a side",
+          "body": "You say which side you're on before you even sit down. {otherGroup} thank you. {thirdGroup} let you know that this wasn't what they had asked for."
+        },
+        "out": {
+          "title": "Their business",
+          "body": "You answer that it is their business. {otherGroup} take note. On your own side some think you could have tried."
+        }
+      }
+    },
+    "hn-in-writing": {
+      "title": "This time in writing",
+      "body": {
+        "v1": "There is an expense to share with {otherGroup}: a cloth that costs €160, half each. Usually a phone call was enough. {otherLeader} sends you a sheet to sign. \"After what happened, you'll understand.\"",
+        "v2": "\"Nothing personal, but we need a signature.\" {otherLeader} leads {otherGroup}, with whom you are on good terms, and your group owes €80 for the cloth you are sharing. That you recently went back on your word is known to them too."
+      },
+      "choice": {
+        "pay": "Pay at once (€80)",
+        "sign": "Sign the sheet",
+        "refuse": "Let them pay for the cloth themselves"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Counted on the table",
+          "body": "You bring the €80 the same day. {otherLeader} counts it in front of you, then tears up the sheet. Next time, you are told, we'll see."
+        },
+        "sign": {
+          "title": "Two copies",
+          "body": "{otherLeader} makes two copies and gives you one. The €80 will leave the group fund on delivery, in about twenty days. Your people want to know since when signatures are needed."
+        },
+        "refuse": {
+          "title": "One name on the cloth",
+          "body": "You hand the sheet back blank. They will pay for the cloth, and there will be only one name on it. Some of yours approve: among people of the curva you don't ask for signatures."
+        }
+      }
+    },
+    "hn-rival-nod": {
+      "title": "In the queue, ahead of you",
+      "body": {
+        "v1": "In the queue at the post office a man is staring at your keyring in {club} colours. Then he speaks, without raising his voice: he is from the {honourClub} curva. \"Last time you didn't budge. It has to be said.\"",
+        "v2": "At the hardware counter the man ahead of you pays, turns round and sees the {club} colours on your jacket. He is from the {honourClub} curva, and says so at once. \"You stayed that day. We've talked about it on our side.\""
+      },
+      "choice": {
+        "nod": "A nod and nothing more",
+        "hand": "Shake his hand",
+        "provoke": "\"Whenever you like, we're here\""
+      },
+      "outcome": {
+        "nod": {
+          "title": "Ten seconds",
+          "body": "He nods back and goes on his way. It took ten seconds, and nobody around understood what it was about."
+        },
+        "handOk": {
+          "title": "A short handshake",
+          "body": "\"Good luck. Except against us.\" You tell one person only, from the group, who asks whether there was anything else. There wasn't."
+        },
+        "handSeen": {
+          "title": "Seen from the street",
+          "body": "One of yours was passing by. In the evening two people ask you about it, and they don't care what was said: they want to know why you shook his hand."
+        },
+        "provoke": {
+          "title": "Passed on",
+          "body": "He nods and doesn't answer. By the next day the line has reached both their side and yours, and has grown on the way. Quite a few of your people like it, grown as it is."
+        }
+      }
+    },
+    "hn-parcel": {
+      "title": "A parcel tied with string",
+      "body": {
+        "v1": "A box arrives from the friendly curva: two whole cheeses, three salamis, six bottles without a label. The note says: \"For those who came to lend us a hand.\" You are the one holding the knife, and a crowd has already gathered.",
+        "v2": "\"Sign here.\" The courier leaves the parcel with you, the first person he found. It is from the friendly curva, for the help you gave, and there is food for twelve inside. There are a lot more of you."
+      },
+      "choice": {
+        "went": "Share it among those who went",
+        "all": "Put it on the table for everybody",
+        "raffle": "Raffle it for the group fund"
+      },
+      "outcome": {
+        "went": {
+          "title": "Out loud",
+          "body": "You read the names out loud and each one takes a share. Those who had stayed at home look elsewhere, and a couple of remarks are aimed at you."
+        },
+        "all": {
+          "title": "Only the string is left",
+          "body": "Twenty minutes and everything is gone. One of those who went had wanted to take a bottle to his father, and tells you when they are already empty."
+        },
+        "raffle": {
+          "title": "Sixty euros in tickets",
+          "body": "Thirty tickets at two euros, sold in an hour. You write to the friendly curva that it was all delicious. Those who went had been expecting a slice of it."
+        }
+      }
+    },
+    "hn-wall": {
+      "title": "The writing on the wall",
+      "body": {
+        "v1": "During the night somebody has written on the wall opposite your meeting place: \"AND WHEN WE'RE EVEN?\" Below is the signature of the {honourClub} curva. {mate} has already asked where to buy white paint.",
+        "v2": "\"AND WHEN WE'RE EVEN?\" Letters a metre high, signed by the {honourClub} curva, on the wall you see every day. Passers-by read it, then look at you. \"Well?\" asks {mate}."
+      },
+      "choice": {
+        "cover": "Paint over it (€15)",
+        "leave": "Leave it there",
+        "answer": "Write an answer below"
+      },
+      "outcome": {
+        "cover": {
+          "title": "Third coat",
+          "body": "After the second coat you can still read it, after the third you can't. What is left is a rectangle lighter than the rest, and {mate} throws the brush away."
+        },
+        "leave": {
+          "title": "Left to fade",
+          "body": "Nobody touches it. Among the older ones some say it isn't a wrong question. {mate} has started coming by the other street."
+        },
+        "answer": {
+          "title": "\"Whenever you like\"",
+          "body": "It comes out crooked, but readable. Two days later the owner of the wall reports it, and at the questura somebody asks who meets out front in the evenings."
+        }
+      }
     }
   },
   "newGame": {
@@ -16910,6 +17311,40 @@
       "pleased": "Pleased"
     }
   },
+  "honourUi": {
+    "title": "Honour",
+    "of": "Honour, {club} fans",
+    "reasonsTitle": "Why",
+    "word": {
+      "none": "No honour",
+      "poor": "Little honour",
+      "plain": "Neither good nor bad",
+      "good": "People of honour",
+      "high": "Honour beyond question"
+    },
+    "kind": {
+      "outnumbered": "Won with twice the people",
+      "ambush": "Ambush",
+      "ambushUnderdog": "Ambush, with few people",
+      "fairFight": "Even fight",
+      "braveFight": "Outnumbered, and did not run",
+      "allyHelped": "Went to help friends",
+      "allyRefused": "Said no to friends",
+      "allyIgnored": "Left a call unanswered",
+      "allyBetrayed": "Promised help and did not give it",
+      "mourningRespected": "Respected the mourning of others",
+      "mourningIgnored": "Showed no respect for a mourning",
+      "wordKept": "Kept their word",
+      "wordBroken": "Did not keep their word"
+    },
+    "clash": {
+      "outnumbered": "you were at least twice as many. Anybody wins like that, and everybody knows.",
+      "ambush": "you waited for them where they could not see you. However it ended, there is no merit in it.",
+      "ambushUnderdog": "it was an ambush, but there were many more of them. Some people understand.",
+      "fairFight": "similar numbers, face to face, and nobody ran.",
+      "braveFight": "there were many more of them and you stayed. However it ended, people will tell it."
+    }
+  },
   "membersUi": {
     "clearFilters": "Clear the filters",
     "noMatch": "No member matches the filters.",
@@ -17261,6 +17696,10 @@
         },
         "twins": {
           "bad": "They already have at least one twinning"
+        },
+        "honour": {
+          "good": "The group behaves well",
+          "bad": "The group behaves badly"
         }
       },
       "worsens": "Relations get worse with: {clubs}",
@@ -17386,7 +17825,8 @@
         "reputation": "They say the name of the group does not carry enough weight yet outside its own city.",
         "standing": "They want to deal with whoever leads the curva, and today another group counts for more.",
         "negotiation": "Whoever brought the proposal did not find a way to convince them.",
-        "twins": "They already have a twinning, and do not feel up to another commitment."
+        "twins": "They already have a twinning, and do not feel up to another commitment.",
+        "honour": "They have heard stories they do not like about the way the group behaves."
       }
     },
     "broken": {
@@ -17403,6 +17843,28 @@
           "v1": "{group} has ended the friendship with the {club} fans. The decision is the leader's, with no vote. No hostility: each goes their own way.",
           "v2": "Relations with the {club} fans are neutral again: the leader of {group} decided alone. They are not enemies, but they are no longer friends."
         }
+      }
+    },
+    "call": {
+      "yes": {
+        "title": "Off to lend a hand",
+        "body": "Whoever leads {group} has said yes to the {friend} fans: you leave on {callDay, day}, and the {opponent} fans will be on the other side. The cash puts in €{callCost} for the trip."
+      },
+      "no": {
+        "title": "The group stays home",
+        "body": "The {friend} fans wanted people against the {opponent} fans, on {callDay, day}. Whoever leads {group} has said no."
+      },
+      "silent": {
+        "title": "Nobody answered",
+        "body": "The call from the {friend} fans was left there. They will face the {opponent} fans on their own, and what they will remember of {group} is the silence."
+      },
+      "helped": {
+        "title": "The {friend} fans say thanks",
+        "body": "“You were there.” The {friend} fans write nothing else. People will talk about how it went with the {opponent} fans, but everybody saw that {group} was there."
+      },
+      "betrayed": {
+        "title": "You left them on their own",
+        "body": "The {friend} fans were counting on {group} and found themselves alone in front of the {opponent} fans. A no on the phone they would have understood. Not this."
       }
     }
   },
@@ -24028,7 +24490,8 @@
       "merch": "the merchandise",
       "equipment": "the equipment",
       "hq": "the move to another clubhouse",
-      "ties": "the twinnings"
+      "ties": "the twinnings",
+      "allies": "help to friends"
     },
     "attribute": {
       "voice": "How far the voice carries. With Stamina it makes the volume of the curva, with Chant knowledge it decides how a chant comes out, with Leadership how good the chant leader is. It grows by standing with the group; past forty it may drop.",
@@ -24071,6 +24534,7 @@
       "reputation": "How the fans in the rest of Italy see you. It rises above all with away trips. It counts in twinnings, in the followers of the page and in how strong the others think you are.",
       "publicImage": "What the city and the papers think of you. If it is low, the police get suspicious sooner, the papers are harsher and the club trusts you less.",
       "cohesion": "How united the group is. It comes from relations, results, morale, factions and the distance between ideas. If it is high you hold together better in a clash, raise more and grow; if it is low the group may split.",
+      "honour": "How the group behaves with the others, not how strong it is. It falls if you win with too many people, with an ambush, or if you break your word; it rises if you stand your ground in an even fight and if you help your friends. It starts from 50 and slowly goes back there. It counts a little in twinnings, in the curva and in the mood of your people.",
       "groupHeat": "How closely the police watch the group. The higher it is, the more checks at the gates, searches and banned away trips. If nothing happens it goes down by itself, slowly.",
       "tension": "How far apart the factions of the group are. It lowers cohesion, and if it is high it may lead to a split.",
       "treasury": "The money of the group, not yours. It pays for rent, equipment, choreographies and transport to away matches.",
@@ -24193,6 +24657,8 @@
         "factionsTerm": "How well the factions manage to live together: the more tension there is, the lower this goes.",
         "ideologyTerm": "How much the members recognise themselves in the political line of the group.",
         "meetingRoom": "Extra points of cohesion from a clubhouse big enough to meet in.",
+        "honourTerm": "Points of cohesion the honour of the group adds or takes away.",
+        "honourReasons": "The latest things people talk about, and how much they moved the honour of the group. In a month it does not move more than {honourMonth} points.",
         "projection": "What comes in and goes out every month with today's members and clubhouse. Away trips, choreographies and the unexpected are not in it.",
         "movements": "Everything that went through the cash, the unexpected included.",
         "line": "Which side the group is on and how much politics matters. Whoever leads decides it, once in a while. Those who do not recognise themselves in the new line lose morale and attachment to the group, and may leave.",
@@ -24295,7 +24761,8 @@
         "board": "What the board would vote, as it sounds today.",
         "answer": "How likely they are to say yes. The relation, the ideas, the name of the group and who does the talking all count.",
         "history": "The episodes that moved the relation up or down.",
-        "changes": "The relations that have recently changed name, all over Italy."
+        "changes": "The relations that have recently changed name, all over Italy.",
+        "honour": "What is said of whoever leads that curva: whether they fight on even terms, set ambushes, keep their word."
       },
       "society": {
         "president": "The coach's job depends on who sits here. The more patient, the less a protest counts.",

@@ -242,7 +242,8 @@ describe('relations between fanbases: condition, {friend}, effects', () => {
   it('the shipped events about friends need one', () => {
     const data = realData();
     const usesFriend = data.events.filter(
-      (e) => !('friend' in e.actors) && paramsOfKeys(data.text, eventTextKeys(e)).includes('friend'),
+      // A call for help is asked from code, which says who the friend is (sim/rivals/allyCall.ts, tests/honour.test.ts).
+      (e) => !e.id.startsWith('hn-call-') && !('friend' in e.actors) && paramsOfKeys(data.text, eventTextKeys(e)).includes('friend'),
     );
     expect(usesFriend.map((e) => e.id)).toEqual(
       expect.arrayContaining(['friends-call', 'friends-call-ride', 'friends-doubt', 'friends-dinner', 'friendly-visit']),
@@ -348,6 +349,9 @@ describe('shipped texts render without raw placeholders', () => {
       ...(e.conditions.some((c) => c.type === 'merch' && c.old) && { oldPieces: 40 }),
       ...(e.conditions.some((c) => c.type === 'fundraiser' && c.partyIn) && { partyDay: '2026-10-08' }),
       ...(e.conditions.some((c) => c.type === 'measure') && { measure: '$t(politics.kind.fanCard.name)' }),
+      ...(e.conditions.some((c) => c.type === 'honourReason') && { honourClub: data.world.clubs.clubs[4]?.name ?? 'U' }),
+      // Asked from code (sim/rivals/allyCall.ts).
+      ...(e.id.startsWith('hn-call-') && { callDay: '2026-10-08', callCost: 240 }),
       // What the match offered costs him (prepareEvent).
       ...(JSON.stringify(e.choices).includes('"price":"fare"') && { fare: 51 }),
       ...(asked.some((c) => c.offer) && { newPlace: '$t(hqPlace.a.small)', newRent: 150, newCost: 450 }),

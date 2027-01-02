@@ -47,6 +47,13 @@ export const LOT_SALTS = {
     motionVote: 'rivals.motion-vote',
     answerDay: 'rivals.answer-day',
     answer: 'rivals.answer',
+    callCount: 'rivals.call-count',
+    callMonth: 'rivals.call-month',
+    callDay: 'rivals.call-day',
+    callPair: 'rivals.call-pair',
+    callWhen: 'rivals.call-when',
+    callAnswer: 'rivals.call-answer',
+    callEnemies: 'rivals.call-enemies',
   },
   banners: { rebirth: 'banners.rebirth', npcBurn: 'banners.npc-burn', theft: 'banners.theft', victim: 'banners.victim', born: 'banners.born' },
   curva: {

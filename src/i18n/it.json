@@ -16357,6 +16357,407 @@
           "body": "Rispondi che voi avete già chi vi segue. Quelli di {otherGroup} ringraziano per la franchezza, e il giro degli altri gruppi lo continuano senza di voi. {careful} respira, e ti dice quanto c'è nella cassa legale, centesimi compresi."
         }
       }
+    },
+    "hn-call-leader": {
+      "title": "Una chiamata da amici",
+      "body": {
+        "v1": "Chiamano dalla curva {friend, del}: {callDay, il_day} si trovano davanti la curva {opponent, del}, e da soli sono pochi. Chiedono quanti ne può portare il gruppo {group}. Il viaggio costa {callCost} €, e li mette la cassa.",
+        "v2": "«Non vi chiamiamo per un saluto.» Dalla curva {friend, del} te la spiegano in due minuti: {callDay, il_day}, la curva {opponent, del}, numeri che non tornano. Fra mezzi e benzina la cassa ci mette {callCost} €. Vogliono un sì o un no, non un «vediamo»."
+      },
+      "choice": {
+        "go": "Dai la tua parola: ci sarete ({callCost} €)",
+        "refuse": "Dici di no, e spieghi perché",
+        "silent": "Non rispondi"
+      },
+      "outcome": {
+        "go": {
+          "title": "Parola data",
+          "body": "Dall'altra parte non perdono tempo a ringraziare: chiedono gli orari. Nel gruppo si cominciano a contare i posti, e chi può chiedere un permesso lo chiede."
+        },
+        "refuse": {
+          "title": "Un no al telefono",
+          "body": "Ascoltano i motivi fino in fondo. «Almeno l'hai detto subito.» Poi salutano, perché hanno altre telefonate da fare."
+        },
+        "silent": {
+          "title": "Due chiamate perse",
+          "body": "Lasci squillare. Richiamano una seconda volta, poi più. Nella curva {friend, del} una spiegazione se la daranno da soli."
+        }
+      }
+    },
+    "hn-call-advice": {
+      "title": "{leader} vuole un parere",
+      "body": {
+        "v1": "La curva {friend, del} ha chiesto una mano contro la curva {opponent, del}, {callDay, il_day}. {leader} deve ancora rispondere, e prima vuole sentire te, che con loro tieni i contatti. Il viaggio costerebbe {callCost} €.",
+        "v2": "{leader} ti gira un messaggio della curva {friend, del} senza aggiungere niente. C'è una data, {callDay, day}, c'è il nome {opponent, del} e c'è una domanda: quanti siete? Il conto dei mezzi l'hai già fatto: {callCost} €."
+      },
+      "choice": {
+        "push": "Consigli di partire",
+        "against": "Consigli di restare a casa",
+        "neutral": "Lasci la scelta a {leader}"
+      },
+      "outcome": {
+        "push": {
+          "title": "«E se chiamassimo noi?»",
+          "body": "Glielo chiedi così, e {leader} ci pensa sopra. Non ti dice che cosa farà. Ti chiede però quanti posti servirebbero, e a che ora bisognerebbe muoversi."
+        },
+        "against": {
+          "title": "I motivi, in fila",
+          "body": "Li metti in fila: la strada, chi rischia una diffida, chi il giorno dopo lavora. {leader} annuisce a metà elenco. Se sarà un no, dice, con la curva {friend, del} ci parli tu."
+        },
+        "neutral": {
+          "title": "Un parere, non un permesso",
+          "body": "Dici che la decisione non è tua. È vero. «Lo sapevo già», risponde {leader}, e rimette via il telefono. «Volevo un parere.»"
+        }
+      }
+    },
+    "hn-call-day": {
+      "title": "La mattina della partenza",
+      "body": {
+        "v1": "I mezzi ci sono, la gente quasi tutta. Dalla curva {friend, del} hanno già scritto due volte per sapere a che punto siete. Di fronte, oggi, ci sarà la curva {opponent, del}.",
+        "v2": "Al piazzale ci sono quelli che avevano detto sì, più due che non avevano detto niente. La curva {friend, del} vi aspetta, e quella {opponent, del} sarà al completo. Se vuoi mandare tutti a casa, questo è l'ultimo momento per farlo."
+      },
+      "choice": {
+        "leave": "Si parte",
+        "stay": "Non partite più"
+      },
+      "outcome": {
+        "stay": {
+          "title": "Il piazzale si svuota",
+          "body": "Non se ne fa niente. C'è chi risale in macchina senza salutare e chi chiede se è uno scherzo. Alla curva {friend, del} avevi detto che sareste arrivati, e il messaggio per avvisarli lo riscrivi tre volte, sempre più corto."
+        }
+      }
+    },
+    "hn-call-member": {
+      "title": "Il tuo nome nell'elenco",
+      "body": {
+        "v1": "{leader} ha detto sì alla curva {friend, del}: {callDay, il_day} si parte per dare una mano, e di fronte ci sarà la curva {opponent, del}. {mate} ti tiene un posto, ma deve sapere se ci sei.",
+        "v2": "L'elenco passa da un telefono all'altro: chi viene {callDay, il_day}, chi no. La curva {friend, del} ha chiesto aiuto contro quella {opponent, del}, e il gruppo {group} va. «Manca il tuo», scrive {mate}. «Sì o no, basta una parola.»"
+      },
+      "choice": {
+        "join": "Ci sei",
+        "skip": "Questa volta no"
+      },
+      "outcome": {
+        "join": {
+          "title": "Segnato",
+          "body": "Scrivi sì. {mate} risponde con l'orario e nient'altro: si parte presto e non si aspetta nessuno."
+        },
+        "skip": {
+          "title": "Una riga in meno",
+          "body": "{mate} toglie il tuo nome e non chiede il motivo. In chat, poco dopo, lo chiede qualcun altro."
+        }
+      }
+    },
+    "hn-how-many": {
+      "title": "Quanti erano?",
+      "body": {
+        "v1": "{youth} racconta per la terza volta lo scontro con la curva {honourClub, del}, e a ogni giro gli altri diventano di più. {veteran} ascolta fino in fondo. «E noi quanti eravamo?» Il doppio, almeno. Nessuno ha voglia di dirlo.",
+        "v2": "«Diglielo anche tu com'è andata con quelli {honourClub, del}.» {youth} si alza, fa i gesti, ti tira in mezzo. {veteran} gira il cucchiaino nel caffè: «Eravamo il doppio. È andata così.»"
+      },
+      "choice": {
+        "story": "Dai corda a {youth}",
+        "number": "Dici quanti eravate",
+        "change": "Cambi discorso"
+      },
+      "outcome": {
+        "story": {
+          "title": "La quarta versione",
+          "body": "Aggiungi un particolare anche tu, uno vero, e il tavolo ride. {youth} ti offre da bere. {veteran} paga il suo caffè e va a sedersi fuori."
+        },
+        "number": {
+          "title": "Due numeri",
+          "body": "Dici quanti eravate voi e quanti loro, senza commenti. {youth} si siede. Si passa a parlare della prossima trasferta, ma per il resto della sera da quella parte del tavolo ti arrivano solo monosillabi."
+        },
+        "change": {
+          "title": "Le chiavi del furgone",
+          "body": "Chiedi chi ha le chiavi del furgone, e per dieci minuti si parla solo di quelle. {veteran} finisce il caffè senza ripetere la domanda."
+        }
+      }
+    },
+    "hn-not-like-that": {
+      "title": "Una cosa detta piano",
+      "body": {
+        "v1": "{mate} ti accompagna a casa e a metà strada spegne la radio. «Quelli {honourClub, del} non ci hanno nemmeno visti arrivare. A te sta bene?» In riunione {leader} ha detto che dell'agguato non si parla più.",
+        "v2": "«Aspettarli così, per me, è stata una vigliaccata.» {mate} lo dice a te e a nessun altro, e non perché abbia simpatia per la curva {honourClub, del}. {leader} ha chiesto a tutti di chiuderla lì."
+      },
+      "choice": {
+        "raise": "Ne parli alla riunione",
+        "agree": "Sei d'accordo, ma resta fra voi",
+        "shut": "«È andata così, basta»"
+      },
+      "outcome": {
+        "raiseOk": {
+          "title": "Anche altri due",
+          "body": "Non fai il nome di {mate}. Dici che la prossima volta vorresti che vi vedessero arrivare. Dopo un po' lo dicono anche altri due. {leader} non risponde, e chiude la riunione prima del solito."
+        },
+        "raiseBad": {
+          "title": "A metà frase",
+          "body": "{leader} non ti lascia finire: si decide insieme e si sta zitti insieme, anche quando non piace. Nessuno prende la parola dopo di te. {mate} guarda il pavimento."
+        },
+        "agree": {
+          "title": "Un altro quarto d'ora",
+          "body": "Ne parlate ancora un po', poi di lavoro, poi di niente. {mate} dice che alla prossima ci penserà prima di dire sì."
+        },
+        "shut": {
+          "title": "Va bene",
+          "body": "«Va bene», dice {mate}. Nei giorni dopo ti scrive solo per le cose da fare."
+        }
+      }
+    },
+    "hn-photo": {
+      "title": "Una foto che gira",
+      "body": {
+        "v1": "Nella chat arriva una foto dello scontro: uno della curva {honourClub, del} a terra, le mani sulla testa, e tre dei vostri in piedi. L'ha mandata {sender}. Ha già diciotto reazioni.",
+        "v2": "{sender} ti gira una foto in privato: uno della curva {honourClub, del} per terra e i vostri intorno. «Mandala a chi vuoi.» Dietro, un po' sfocata, si legge una targa."
+      },
+      "choice": {
+        "forward": "La mandi in giro anche tu",
+        "ask": "Chiedi a {sender} di toglierla",
+        "leader": "La fai vedere a {leader}"
+      },
+      "outcome": {
+        "forward": {
+          "title": "Su una pagina sconosciuta",
+          "body": "La mandi a due persone. La sera dopo è su una pagina che non conosci, con un titolo sotto, e nei commenti c'è chi prova a dare un nome alle facce. {sender} è felice del risultato."
+        },
+        "ask": {
+          "title": "Tolta dopo un'ora",
+          "body": "Ti arriva una risposta secca, e un'ora dopo la foto non c'è più. Chi voleva salvarla l'ha salvata, ma da voi non esce altro."
+        },
+        "leader": {
+          "title": "Si cancella tutto",
+          "body": "{leader} la guarda a lungo, poi scrive nella chat che si cancella tutto, subito, e che la prossima volta i telefoni restano a casa. {sender} ci mette poco a capire da dove è partito l'avviso."
+        }
+      }
+    },
+    "hn-bad-name": {
+      "title": "Ha chiesto in giro",
+      "body": {
+        "v1": "Il ragazzo che volevi portare nel gruppo ha cambiato idea. Ci mette un po' a dirti perché: «Ho chiesto in giro. Del gruppo {group} dicono che non c'è da fidarsi.»",
+        "v2": "Il ragazzo a cui avevi parlato del gruppo {group} ti ferma sotto casa. «Mio zio in curva ci andava. Gli ho detto di voi e ha scosso la testa.» Non vuole litigare. Vuole sapere se ha ragione lo zio."
+      },
+      "choice": {
+        "argue": "Difendi il gruppo",
+        "admit": "«In parte è vero»",
+        "drop": "Non insisti"
+      },
+      "outcome": {
+        "argueOk": {
+          "title": "A vedere e basta",
+          "body": "Gli racconti quello che in giro non si racconta: le notti a dipingere, le collette, i viaggi in dieci. Ascolta con le mani in tasca. Alla prossima in casa viene, dice. A vedere e basta."
+        },
+        "argueBad": {
+          "title": "A voce alta",
+          "body": "Ti scaldi, e più ti scaldi meno ti ascolta. Alla fine dice che ci penserà, con il tono di chi ha già pensato."
+        },
+        "admit": {
+          "title": "Le storie vere e quelle no",
+          "body": "Gli dici quali storie sono vere e quali no. Non se l'aspettava, e ti ringrazia. Nel gruppo però non entra, e pochi giorni dopo {leader} vuole sapere perché certe cose le racconti fuori."
+        },
+        "drop": {
+          "title": "Nessun rancore",
+          "body": "Vi salutate bene. Fra te e lui non cambia niente, ma il posto che gli avevi tenuto in macchina resta libero."
+        }
+      }
+    },
+    "hn-shared-chat": {
+      "title": "La chat in comune",
+      "body": {
+        "v1": "Nella chat in comune con la curva amica prima si scriveva a ogni ora. Poi hanno chiesto gente, il gruppo {group} non è andato, e adesso scrive solo {mate}. Le spunte sono blu, le risposte non arrivano.",
+        "v2": "«Niente di personale.» Te lo scrive uno della curva amica, di quelli che sentivi più spesso. Avevano chiesto una mano e da voi non è partito nessuno. Nella chat in comune è rimasto {mate} a mandare fotografie di trasferte."
+      },
+      "choice": {
+        "sorry": "Scrivi che ti dispiace",
+        "defend": "Difendi la scelta del gruppo",
+        "visit": "Vai a trovarli, a spese tue (40 €)",
+        "leave": "Non scrivi niente"
+      },
+      "outcome": {
+        "sorry": {
+          "title": "Il giorno dopo",
+          "body": "La risposta arriva il giorno dopo: «Lo so che non dipendeva da te.» È gentile. Una schermata del tuo messaggio, intanto, è arrivata fino a {leader}, che non l'ha presa bene."
+        },
+        "defend": {
+          "title": "Letto da trenta",
+          "body": "Spieghi che una partenza si decide guardando anche a chi il lunedì lavora e a chi ha già un processo. Ti leggono in trenta e non risponde nessuno. {leader} invece ti ringrazia, a voce."
+        },
+        "visit": {
+          "title": "Un piatto in più",
+          "body": "Ti fanno sedere e ti riempiono il piatto. Della chiamata si parla alla fine, dieci minuti, a voce bassa. Quando riparti uno ti chiede di scrivere all'arrivo. Anche {mate} vuole sapere com'è andata."
+        },
+        "leave": {
+          "title": "Solo fotografie",
+          "body": "La chat resta lì. {mate} manda altre due fotografie, poi smette."
+        }
+      }
+    },
+    "hn-house-rules": {
+      "title": "Come ci stiamo comportando",
+      "body": {
+        "v1": "{elder} aspetta che se ne vadano gli altri. «Fuori di qui, quando fai il nome del gruppo {group}, la gente cambia discorso.» Non vuole scuse. Vuole sapere che cosa pensi di fare. {hothead}, sulla porta, ha sentito tutto.",
+        "v2": "«Dei numeri parliamo sempre. Di come ci stiamo comportando, mai.» {elder} lo dice mentre si discute di pullman, e i pullman finiscono lì. {hothead}, a due sedie di distanza, sbuffa. Poi guardano tutti e due te."
+      },
+      "choice": {
+        "rules": "Mettete per iscritto cosa non si fa più",
+        "round": "Fai parlare tutti, uno alla volta",
+        "results": "«Contano i risultati»"
+      },
+      "outcome": {
+        "rules": {
+          "title": "Quattro righe",
+          "body": "Alla fine le righe sono quattro: mai in due contro uno, mai alle spalle, chi chiama riceve una risposta, la parola data vale. {elder} le ricopia in bella. {hothead} legge fino alla seconda e restituisce il foglio."
+        },
+        "roundOk": {
+          "title": "Due ore",
+          "body": "Il giro dura due ore. C'è chi dice una cosa sola e chi ne aveva da parte da mesi. {elder} prende appunti. Su qualche punto restate lontani, ma adesso sapete quali sono."
+        },
+        "roundBad": {
+          "title": "Una storia vecchia",
+          "body": "Al terzo intervento si sta già litigando su una storia vecchia, e chi c'entra non è nemmeno in sala. {elder} rimette il cappuccio alla penna. Chiudi tu, tardi, senza una conclusione."
+        },
+        "results": {
+          "title": "Per chi conta",
+          "body": "{hothead} batte due colpi sul tavolo. {elder} non replica. Alla riunione dopo arriva puntuale, ascolta e non chiede la parola."
+        }
+      }
+    },
+    "hn-arbiter": {
+      "title": "Vogliono te in mezzo",
+      "body": {
+        "v1": "I gruppi {otherGroup} e {thirdGroup} sono ai ferri corti, ma su una cosa vanno d'accordo: se qualcuno deve mettersi in mezzo, quel qualcuno sei tu. «Il gruppo {group} non ha mai preso in giro nessuno», scrivono.",
+        "v2": "«Di te ci fidiamo, di loro no.» {otherLeader} guida il gruppo {otherGroup} e ti chiede di sederti a un tavolo con loro e con il gruppo {thirdGroup}, prima che la faccenda si risolva in un altro modo."
+      },
+      "choice": {
+        "sit": "Ti siedi al tavolo",
+        "side": "Dai ragione al gruppo {otherGroup}",
+        "out": "Ne restate fuori"
+      },
+      "outcome": {
+        "sitOk": {
+          "title": "Due giri di nastro",
+          "body": "Parte tutto da un pezzo di transenna occupato senza chiedere. Ci vogliono due ore per arrivarci e dieci minuti per risolverlo: la transenna si divide con due giri di nastro, e il nastro lo mette il gruppo {group}."
+        },
+        "sitBad": {
+          "title": "Torti di ritorno",
+          "body": "Ascolti gli uni, poi gli altri, e per ogni torto ne salta fuori uno precedente. Quando provi a concludere si alzano, e quelli del gruppo {otherGroup} ti dicono che si aspettavano di più."
+        },
+        "side": {
+          "title": "Un arbitro di parte",
+          "body": "Dici da che parte stai prima ancora di sederti. Il gruppo {otherGroup} ringrazia. Dal gruppo {thirdGroup} ti fanno sapere che avevano chiesto un'altra cosa."
+        },
+        "out": {
+          "title": "Cose loro",
+          "body": "Rispondi che sono cose loro. Il gruppo {otherGroup} ne prende atto. In casa vostra c'è chi pensa che avreste potuto provarci."
+        }
+      }
+    },
+    "hn-in-writing": {
+      "title": "Stavolta si scrive",
+      "body": {
+        "v1": "C'è da dividere una spesa con il gruppo {otherGroup}: un telo da 160 €, metà per uno. Di solito bastava una telefonata. {otherLeader} ti manda un foglio da firmare. «Dopo quello che è successo, capirai.»",
+        "v2": "«Niente di personale, ma ci serve una firma.» {otherLeader} guida il gruppo {otherGroup}, con cui siete in buoni rapporti, e per il telo in comune il vostro gruppo deve 80 €. Che di recente abbiate mancato alla parola data lo sanno anche loro."
+      },
+      "choice": {
+        "pay": "Pagate subito (80 €)",
+        "sign": "Firmi il foglio",
+        "refuse": "Il telo se lo paghino da soli"
+      },
+      "outcome": {
+        "pay": {
+          "title": "Contati sul tavolo",
+          "body": "Porti gli 80 € il giorno stesso. {otherLeader} li conta davanti a te, poi strappa il foglio. La prossima volta, dice, si vede."
+        },
+        "sign": {
+          "title": "Due copie",
+          "body": "{otherLeader} fa due copie e te ne dà una. Gli 80 € usciranno dalla cassa alla consegna, fra una ventina di giorni. I vostri vogliono sapere da quando servono le firme."
+        },
+        "refuse": {
+          "title": "Un nome solo sul telo",
+          "body": "Restituisci il foglio in bianco. Il telo lo pagheranno loro, e sopra ci sarà un nome solo. Da voi qualcuno approva: una firma, fra gente di curva, non si chiede."
+        }
+      }
+    },
+    "hn-rival-nod": {
+      "title": "In fila, davanti a te",
+      "body": {
+        "v1": "In fila alla posta un uomo fissa il tuo portachiavi con i colori {club, del}. Poi parla, senza alzare la voce: è della curva {honourClub, del}. «L'altra volta non vi siete mossi da lì. Va detto.»",
+        "v2": "Al banco del ferramenta quello prima di te paga, si gira e vede i colori {club, del} sulla tua giacca. È della curva {honourClub, del}, e lo dice subito. «Quel giorno siete rimasti. Da noi se n'è parlato.»"
+      },
+      "choice": {
+        "nod": "Un cenno e basta",
+        "hand": "Gli dai la mano",
+        "provoke": "«Quando volete, siamo qui»"
+      },
+      "outcome": {
+        "nod": {
+          "title": "Dieci secondi",
+          "body": "Ricambia il cenno e se ne va per la sua strada. Tutto è durato dieci secondi, e nessuno intorno ha capito di cosa si parlasse."
+        },
+        "handOk": {
+          "title": "Una stretta corta",
+          "body": "«In bocca al lupo. Tranne con noi.» Lo racconti a una persona sola, del gruppo, che ti chiede se ci fosse altro. Non c'era altro."
+        },
+        "handSeen": {
+          "title": "Visto dalla strada",
+          "body": "Qualcuno dei vostri passava di lì. La sera te lo chiedono in due, e di quello che vi siete detti non gli importa niente: vogliono sapere perché gli hai dato la mano."
+        },
+        "provoke": {
+          "title": "Riferito",
+          "body": "Lui annuisce e non risponde. Il giorno dopo la frase è arrivata sia da loro sia da voi, e in viaggio si è allungata. A diversi dei vostri piace, così allungata."
+        }
+      }
+    },
+    "hn-parcel": {
+      "title": "Un pacco legato con lo spago",
+      "body": {
+        "v1": "Dalla curva amica arriva uno scatolone: due forme di formaggio, tre salami, sei bottiglie senza etichetta. Il biglietto dice: «Per chi è venuto a darci una mano.» Il coltello ce l'hai tu, e intorno si è già fatta gente.",
+        "v2": "«Da firmare.» Il corriere lascia il pacco a te, la prima persona che ha trovato. Lo manda la curva amica, per l'aiuto che avete dato, e dentro c'è da mangiare per dodici. Voi siete molti di più."
+      },
+      "choice": {
+        "went": "Lo dividi fra chi è partito",
+        "all": "Lo metti in mezzo per tutti",
+        "raffle": "Lo metti in palio per la cassa"
+      },
+      "outcome": {
+        "went": {
+          "title": "Ad alta voce",
+          "body": "Fai i nomi ad alta voce e ognuno prende la sua parte. Chi era rimasto a casa guarda altrove, e un paio di battute sono per te."
+        },
+        "all": {
+          "title": "Resta lo spago",
+          "body": "In venti minuti è finito tutto. Uno di quelli che erano partiti voleva portare una bottiglia a suo padre, e te lo dice quando sono già vuote."
+        },
+        "raffle": {
+          "title": "Sessanta euro in biglietti",
+          "body": "Trenta biglietti da due euro, venduti in un'ora. Alla curva amica scrivete che era tutto buono. Chi era partito, in quel pacco, una fetta se l'aspettava."
+        }
+      }
+    },
+    "hn-wall": {
+      "title": "La scritta sul muro",
+      "body": {
+        "v1": "Sul muro davanti al vostro ritrovo, stanotte, qualcuno ha scritto: «QUANDO SIAMO PARI?» Sotto c'è la firma della curva {honourClub, del}. {mate} ha già chiesto dove si compra il bianco.",
+        "v2": "«QUANDO SIAMO PARI?» Tre parole alte un metro, firmate dalla curva {honourClub, del}, sul muro che vedete tutti i giorni. Chi passa le legge, poi guarda voi. «Allora?», chiede {mate}."
+      },
+      "choice": {
+        "cover": "La coprite di bianco (15 €)",
+        "leave": "La lasciate lì",
+        "answer": "Scrivete una risposta sotto"
+      },
+      "outcome": {
+        "cover": {
+          "title": "Terza mano",
+          "body": "Dopo la seconda mano si legge ancora, alla terza non più. Rimane un rettangolo più chiaro del resto, e il pennello lo butta via {mate}."
+        },
+        "leave": {
+          "title": "Si stinge da sola",
+          "body": "Nessuno la tocca. Fra i più anziani c'è chi dice che la domanda non è sbagliata. {mate} ha cominciato ad arrivare dall'altra strada."
+        },
+        "answer": {
+          "title": "«Quando volete»",
+          "body": "Viene storta, ma si legge. Due giorni dopo il proprietario del muro fa denuncia, e in questura qualcuno chiede chi si trova lì davanti la sera."
+        }
+      }
     }
   },
   "newGame": {
@@ -16910,6 +17311,40 @@
       "pleased": "Soddisfatta"
     }
   },
+  "honourUi": {
+    "title": "Onore",
+    "of": "Onore, curva {club, del}",
+    "reasonsTitle": "Perché",
+    "word": {
+      "none": "Nessun onore",
+      "poor": "Poco onore",
+      "plain": "Né bene né male",
+      "good": "Gente d'onore",
+      "high": "Onore fuori discussione"
+    },
+    "kind": {
+      "outnumbered": "Vinto con il doppio della gente",
+      "ambush": "Agguato",
+      "ambushUnderdog": "Agguato, in pochi",
+      "fairFight": "Scontro alla pari",
+      "braveFight": "In inferiorità, senza scappare",
+      "allyHelped": "Partiti per aiutare degli amici",
+      "allyRefused": "Detto di no a degli amici",
+      "allyIgnored": "Lasciata una chiamata senza risposta",
+      "allyBetrayed": "Aiuto promesso e non dato",
+      "mourningRespected": "Rispettato un lutto degli altri",
+      "mourningIgnored": "Mancato rispetto a un lutto",
+      "wordKept": "Mantenuta la parola",
+      "wordBroken": "Parola non mantenuta"
+    },
+    "clash": {
+      "outnumbered": "eravate almeno il doppio. Così vince chiunque, e lo sanno tutti.",
+      "ambush": "li avete aspettati dove non vi vedevano. Comunque sia finita, non è un merito.",
+      "ambushUnderdog": "è stato un agguato, ma loro erano molti di più. C'è chi lo capisce.",
+      "fairFight": "numeri simili, a viso aperto, e nessuno è scappato.",
+      "braveFight": "erano molti più di voi e siete rimasti lì. Comunque sia finita, si racconta."
+    }
+  },
   "membersUi": {
     "clearFilters": "Togli i filtri",
     "noMatch": "Nessun membro corrisponde ai filtri.",
@@ -17261,6 +17696,10 @@
         },
         "twins": {
           "bad": "Hanno già almeno un gemellaggio"
+        },
+        "honour": {
+          "good": "Il gruppo si comporta bene",
+          "bad": "Il gruppo si comporta male"
         }
       },
       "worsens": "Peggiorano i rapporti con: {clubs}",
@@ -17386,7 +17825,8 @@
         "reputation": "Dicono che il nome del gruppo, fuori dalla sua città, non pesa ancora abbastanza.",
         "standing": "Vogliono trattare con chi guida la curva, e oggi il gruppo che pesa di più è un altro.",
         "negotiation": "Chi ha portato la proposta non ha trovato il modo di convincerli.",
-        "twins": "Un gemellaggio lo hanno già, e non se la sentono di prendere un altro impegno."
+        "twins": "Un gemellaggio lo hanno già, e non se la sentono di prendere un altro impegno.",
+        "honour": "Di come si comporta il gruppo, in giro, hanno sentito storie che non gli piacciono."
       }
     },
     "broken": {
@@ -17403,6 +17843,28 @@
           "v1": "Il gruppo {group} ha chiuso l'amicizia con la curva {club, del}. La decisione è del capo, senza voto. Nessuna ostilità: ognuno per la propria strada.",
           "v2": "Con la curva {club, del} i rapporti tornano neutrali. Il capo del gruppo {group} non ha chiesto un voto. Non sono nemici, ma non sono più amici."
         }
+      }
+    },
+    "call": {
+      "yes": {
+        "title": "Si va a dare una mano",
+        "body": "Chi guida il gruppo {group} ha detto sì alla curva {friend, del}: {callDay, il_day} si parte, e di fronte ci sarà la curva {opponent, del}. La cassa mette {callCost} € per il viaggio."
+      },
+      "no": {
+        "title": "Il gruppo resta a casa",
+        "body": "La curva {friend, del} chiedeva gente contro la curva {opponent, del}, {callDay, il_day}. Chi guida il gruppo {group} ha risposto di no."
+      },
+      "silent": {
+        "title": "Nessuno ha risposto",
+        "body": "La chiamata della curva {friend, del} è rimasta lì. Contro la curva {opponent, del} ci andranno da soli, e del gruppo {group} si ricorderanno il silenzio."
+      },
+      "helped": {
+        "title": "La curva {friend, del} ringrazia",
+        "body": "«Ci siete stati.» Dalla curva {friend, del} non scrivono altro. Di com'è andata con la curva {opponent, del} si parlerà, ma che il gruppo {group} c'era lo hanno visto tutti."
+      },
+      "betrayed": {
+        "title": "Li avete lasciati soli",
+        "body": "La curva {friend, del} contava sul gruppo {group} e si è trovata da sola davanti alla curva {opponent, del}. Un no, al telefono, lo avrebbero capito. Questo no."
       }
     }
   },
@@ -24028,7 +24490,8 @@
       "merch": "il materiale in vendita",
       "equipment": "l'attrezzatura",
       "hq": "il cambio di sede",
-      "ties": "i gemellaggi"
+      "ties": "i gemellaggi",
+      "allies": "l'aiuto agli amici"
     },
     "attribute": {
       "voice": "Quanto arriva lontano la voce. Con la Resistenza fa il volume della curva, con la Conoscenza cori decide come esce un coro, con la Leadership quanto vale il lanciacori. Cresce stando in curva; passati i quarant'anni può calare.",
@@ -24071,6 +24534,7 @@
       "reputation": "Come vi vedono le tifoserie del resto d'Italia. Sale soprattutto con le trasferte. Conta nei gemellaggi, nei seguaci della pagina e in quanto forti vi credono gli altri.",
       "publicImage": "Cosa pensano di voi la città e i giornali. Se è bassa, la questura si insospettisce prima, i giornali sono più duri e la società si fida meno.",
       "cohesion": "Quanto il gruppo è unito. Viene dalle relazioni, dai risultati, dal morale, dalle fazioni e dalla distanza fra le idee. Se è alta ci si batte meglio, si raccoglie di più e si cresce; se è bassa il gruppo può spaccarsi.",
+      "honour": "Come si comporta il gruppo con gli altri, non quanto è forte. Scende se vincete in troppi, con un agguato, o se mancate alla parola; sale se reggete uno scontro alla pari e se aiutate gli amici. Parte da 50 e piano piano ci torna. Conta un poco nei gemellaggi, in curva e nell'umore dei vostri.",
       "groupHeat": "Quanto la questura guarda il gruppo. Più è alta, più controlli ai cancelli, perquisizioni e trasferte vietate. Se non succede niente cala da sola, piano.",
       "tension": "Quanto sono lontane fra loro le fazioni del gruppo. Abbassa la coesione, e se è alta può portare a una scissione.",
       "treasury": "I soldi del gruppo, non i tuoi. Pagano l'affitto, il materiale, le coreografie e i mezzi per le trasferte.",
@@ -24193,6 +24657,8 @@
         "factionsTerm": "Quanto le fazioni riescono a convivere: più sono in tensione, più questa voce scende.",
         "ideologyTerm": "Quanto i membri si riconoscono nella linea politica del gruppo.",
         "meetingRoom": "Punti di coesione in più che dà una sede abbastanza grande da riunirsi.",
+        "honourTerm": "Punti di coesione che l'onore del gruppo aggiunge o toglie.",
+        "honourReasons": "Le ultime cose per cui si parla del gruppo, e quanto hanno spostato l'onore. In un mese non si muove più di {honourMonth} punti.",
         "projection": "Quello che entra ed esce ogni mese con i membri e la sede di oggi. Trasferte, coreografie e imprevisti non ci sono.",
         "movements": "Tutto quello che è passato dalla cassa, imprevisti compresi.",
         "line": "Da che parte sta il gruppo e quanto la politica conta. La decide chi guida, una volta ogni tanto. Chi non si riconosce nella nuova linea perde morale e legame col gruppo, e può andarsene.",
@@ -24295,7 +24761,8 @@
         "board": "Cosa voterebbe il direttivo, a sentirlo oggi.",
         "answer": "Quanto è probabile che dicano di sì. Contano il rapporto, le idee, il nome del gruppo e chi tratta.",
         "history": "Gli episodi che hanno fatto salire o scendere il rapporto.",
-        "changes": "I rapporti che di recente hanno cambiato nome, in tutta Italia."
+        "changes": "I rapporti che di recente hanno cambiato nome, in tutta Italia.",
+        "honour": "Cosa si dice di chi guida quella curva: se si batte alla pari, se fa agguati, se mantiene la parola."
       },
       "society": {
         "president": "Il posto dell'allenatore dipende da chi sta qui. Più è paziente, meno conta la contestazione.",

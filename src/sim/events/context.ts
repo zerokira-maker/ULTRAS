@@ -23,6 +23,7 @@ import { getRelation } from '@/sim/members/relations';
 import { accusedAmong } from '@/sim/law/eventEffects';
 import { measureParams } from '@/sim/politics/texts';
 import { closestFriend } from '@/sim/rivals/relations';
+import { allyCallParams } from '@/sim/rivals/ties';
 import type { Protagonist } from '@/sim/members/types';
 import type { EffectScope, ScopeClubs, ScopeGroups, ScopeStrangers } from './types';
 
@@ -264,7 +265,7 @@ export interface ParamOptions {
  * {city} {group} {leader} {opponent} {friend} (closest friendly fanbase), {otherGroup} {otherLeader}
  * {thirdGroup} (condition curvaGroup), {rent} {owed} {newPlace} {newRent} {newCost} (condition hq),
  * {missing} {missingCost} (condition equipment), {scarfCost} {hoodieCost} {tshirtCost} {pieces} {oldPieces} (condition merch),
- * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {measure} (condition measure), {president} {coach} {slo} of the followed club, {partner} (first name) while he
+ * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {measure} (condition measure), {callDay} {callCost} (a fanbase asks for help: sim/rivals/allyCall.ts), {honourClub} (condition honourReason), {president} {coach} {slo} of the followed club, {partner} (first name) while he
  * has one, {former} {former_g} {pastClub} (condition past), {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
@@ -316,7 +317,7 @@ export function buildParams(
   if (third) params.thirdGroup = third.name;
   const { person } = p.personalLife;
   if (person) Object.assign(params, personParams('partner', person.firstName, person.gender));
-  Object.assign(params, measureParams(world));
+  Object.assign(params, measureParams(world), allyCallParams(world));
   if (past) Object.assign(params, past);
   if (strangers) Object.assign(params, { woman: strangers.woman.firstName, man: strangers.man.firstName });
   for (const [name, id] of Object.entries(actors)) {

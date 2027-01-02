@@ -4,12 +4,13 @@
  *   onDayStart   common decisions of the curva: bond after the match, late ballots, NPC proposals
  *   onDayEnd     the other groups pay the choreography they have shown today
  *   onSeasonEnd  the other groups confirm the protagonist in his curva roles (after the assembly)
- *   onMonthEnd   followed curva: phases, contest, endings and births, then relations, hegemony,
+ *   onMonthEnd   followed curva: phases, contest, honour (of every group), endings and births, then relations, hegemony,
  *                points of the trend. Other clubs: numbers only (aggregate.ts), then the same.
  */
 import { tellBorn, tellMerged } from '@/sim/banners/tell';
 import type { SimContext, SimSystem } from '@/core/system';
 import { clamp, round1 } from '@/sim/football/math';
+import { driftHonour } from '@/sim/group/honour';
 import { groupMembers } from '@/sim/group/queries';
 import { liveAggregate } from './aggregate';
 import { confirmCurvaRoles } from './confirmation';
@@ -63,6 +64,7 @@ export const curvaSystem: SimSystem = {
     const { world, data } = ctx;
     livePhases(ctx);
     contestHegemony(world, data);
+    driftHonour(world, data);
     liveCycle(ctx);
     for (const clubId of Object.keys(world.fanbases)) {
       const { merged, born } = liveAggregate(world, data, clubId);

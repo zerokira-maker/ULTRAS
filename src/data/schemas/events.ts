@@ -24,6 +24,7 @@ import { ACCOUNTS_OPS, type AccountsOp } from './accountsBalance';
 import { MERCH, type Merch } from './merchBalance';
 import { MEASURE_KINDS, type MeasureKind } from './politicsBalance';
 import { GIVE_TO, type GiveTo } from './purseBalance';
+import { HONOUR_KINDS, type HonourKind } from './honourBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
 import { INFORMER_OPS, TRIAL_CHARGES, type InformerOp, type TrialCharge } from './justiceBalance';
 import { WEATHER_PLACES, WEATHER_TRAITS, type WeatherTrait } from './weatherBalance';
@@ -101,6 +102,10 @@ export type PastFact = (typeof PAST_FACTS)[number];
 export const PAST_WORDS: Partial<Record<PastFact, 'former' | 'pastClub'>> = {
   pezzaTaken: 'pastClub', tieMade: 'pastClub', tieBroken: 'pastClub', expelled: 'former', retired: 'former', quit: 'former',
 };
+
+/** Answers to a fanbase that asks for help (effect allyCall). */
+export const ALLY_ANSWERS = ['go', 'refuse', 'silent', 'advise', 'adviseNo', 'leave', 'stay', 'join', 'skip'] as const;
+export type AllyAnswer = (typeof ALLY_ANSWERS)[number];
 
 /** Which open trials a condition is about, every field given must hold. maxDays: days left to the next date. */
 export interface TrialFilter {
@@ -203,6 +208,13 @@ export type Condition =
    * those we know by name (the ones the effect curvaPeople moves). False when there is no such group.
    */
   | { type: 'curvaGroup'; pick: CurvaGroupPick; maxGap?: number; minPeople?: number }
+  /** M11: honour of the protagonist's group, 0-100 (sim/group/honour.ts): 50 for who never did anything. False without a group. */
+  | { type: 'honour'; min?: number; max?: number }
+  /**
+   * M11: the protagonist's group did one of these in the last N days (0 = today). {honourClub}: the fanbase it was about,
+   * to the end of a story. False without a group; the event does not fire when its texts name a club and there was none.
+   */
+  | { type: 'honourReason'; kinds: HonourKind[]; withinDays: number }
   /** M7: the protagonist's group leads (true) / does not lead (false) the curva. */
   | { type: 'hegemony'; value: boolean }
   /** M7: relation of the followed club with the protagonist's group (-100..100). False without a group. */
@@ -419,6 +431,8 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       maxGap: z.number().min(0).optional(),
       minPeople: z.number().int().min(1).optional(),
     }),
+    z.object({ type: z.literal('honour'), ...range }),
+    z.object({ type: z.literal('honourReason'), kinds: z.array(z.enum(HONOUR_KINDS)).min(1), withinDays: z.number().int().min(0) }),
     z.object({ type: z.literal('hegemony'), value: z.boolean() }),
     z.object({ type: z.literal('clubRelation'), ...range }),
     z.object({
@@ -578,6 +592,14 @@ export type Effect =
   | { type: 'rivalry'; kind: RivalryEventKind; opponent?: 'match' | 'rival' | 'friend'; scale?: number }
   /** M7: the protagonist's answer to the pending motion on a tie (sim/rivals/diplomacy.ts). */
   | { type: 'tieVote'; vote: 'yes' | 'no' | 'abstain' }
+  /** M11: a deed of the protagonist's group (balance honour.deeds), towards the {opponent} of a rivalry condition when there is one. */
+  | { type: 'honour'; kind: HonourKind; scale?: number }
+  /**
+   * M11: the protagonist's answer to the fanbase that asks for help (sim/rivals/allyCall.ts). Texts can use {friend},
+   * {opponent}, {callDay} and {callCost}. go / refuse / silent: he decides; advise / adviseNo: what he tells the leader;
+   * leave / stay: on the morning of the day; join / skip: whether he goes with the others.
+   */
+  | { type: 'allyCall'; answer: AllyAnswer }
   /** M10: in the days before the vote of no confidence he has called: added to what every voter thinks of him (sim/career/motion.ts). */
   | { type: 'motionPush'; delta: number }
   /**
@@ -767,6 +789,8 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       scale: z.number().min(0).max(3).optional(),
     }),
     z.object({ type: z.literal('tieVote'), vote: z.enum(['yes', 'no', 'abstain']) }),
+    z.object({ type: z.literal('honour'), kind: z.enum(HONOUR_KINDS), scale: z.number().min(0).max(2).optional() }),
+    z.object({ type: z.literal('allyCall'), answer: z.enum(ALLY_ANSWERS) }),
     z.object({ type: z.literal('motionPush'), delta: z.number().min(-1).max(1) }),
     z.object({
       type: z.literal('curvaRelation'),

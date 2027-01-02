@@ -14,7 +14,7 @@
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
-- **Prossimo passo: M11, blocco 1 «Onore» (0.29): prima il piano breve, poi la conferma di David.** Il blocco 0 è chiuso (A, B e C), non committato.
+- **Prossimo passo: M11, blocco 1 «Onore» (0.29): prima il piano breve, poi la conferma di David.** Il blocco 0 è chiuso (`289aab4`).
 - **Da prima di M11:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c si fanno nei blocchi 0 e 7 di M11: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Riquadri ovunque in `9d3afcd`. Pubblicato tutto fino a `9d3afcd` (2026-12-31). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
@@ -1101,16 +1101,59 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 
 | Blocco | Contenuto | Stato |
 |---|---|---|
-| 0A | Focus che salta dopo «Segui» (`useKeptFocus`) | fatto, non committato |
-| 0B | Capo ultras: resta 90, regola coerente | fatto, non committato; frequenza da rivedere nel blocco 7 |
-| 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, non committato |
-| 1 | Onore (`honour`, 0–100, neutro 50) | da iniziare |
+| 0A | Focus che salta dopo «Segui» (`useKeptFocus`) | fatto, `289aab4` |
+| 0B | Capo ultras: resta 90, regola coerente | fatto, `289aab4`; frequenza da rivedere nel blocco 7 |
+| 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, `289aab4` |
+| 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti, **non ancora provato** |
 | 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | da iniziare |
 | 3 | Diffidati | da iniziare |
 | 4 | Solidarietà | da iniziare |
 | 5 | Affari in curva | da iniziare |
 | 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
 | 7 | Chiusura di M9c | da iniziare |
+
+#### Notte fra il 2 e il 3 gennaio 2027: blocchi 1–7 di seguito (David: «non fermarti tra un blocco e l'altro»)
+Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, un solo giro di revisione e test dopo il blocco 5, commit locali uno per blocco, **niente push**. I nomi condivisi fra codice e testi (condizioni, effetti, eventi) sono in `prove.local/contratti/m11.md`; le bozze dei testi in `prove.local/bozze-m11/`.
+
+##### Da confermare con David
+- **Onore, soglie degli scontri:** «in troppi» da 2 a 1 in su; «alla pari» fino a 1,5 a 1; «in inferiorità» da circa 2 contro 3. Fra 1,5 e 2 a 1 non cambia niente. Se arriva la polizia nessuno guadagna né perde Onore.
+- **Lutto:** fiori e due righe +4, negare di averlo fatto -4, non fare niente 0 (il testo dice che dall'altra parte non si aspettavano altro).
+- **Gemellati che chiamano:** anche gli amici, più di rado, entro 700 km e con 5–8 giorni di preavviso; il gruppo paga il 25% del viaggio. Risponde anche il vice. Sul posto, ritirarsi vale come aiuto promesso e non dato. Un capo NPC che ha detto sì va sempre.
+- **Chi paga l'Onore in uno scontro:** il gruppo che combatte e quello che guida la curva avversaria, non i rinforzi.
+
+##### Blocco 1, Onore: piano breve
+1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.
+2. Scontri: `applyClash` chiama l'Onore con i numeri, rinforzi compresi; una pezza presa in uno scontro impari vale metà; variazione e motivo su `ClashRecord`, detti in «Com'è andata». Pagano anche i gruppi guidati da NPC e la tifoseria avversaria.
+3. Chiamata dei gemellati (`sim/rivals/allyCall.ts`): una o due a stagione, risposta, viaggio pagato, scontro col motore di oggi; promessa non mantenuta -8.
+4. Lutto: la storia `st-mourning-*` riusata, con l'effetto `honour`.
+5. Pesi piccoli: `answerTerms` (gemellaggi), umore delle fazioni (`reactToClash` e mese), coesione (±3), lealtà e affidabilità dei nuovi (±1), rapporti in curva.
+6. Schermate: Gruppo e Tifoserie con riquadro. 15 eventi. Test nuovi; `mirrorWorld` con le rinascite.
+
+**Fatto** tutto quanto sopra; solo `typecheck`, il resto non ancora provato. Test nuovo `tests/honour.test.ts`. Test vecchi ritoccati: `ideology` (rinascite nello specchio), `fanbasesUi` e `i18nM5` (campi e chiavi nuovi), `eventContext` (parametri nuovi; il controllo «gli eventi sugli amici ne richiedono uno» esclude `hn-call-*`, che il codice fa partire solo quando l'amico c'è: lo copre `honour.test.ts`). **Manca:** vedere a schermo Gruppo, Tifoserie e «Com'è andata»; pesi e frequenza delle chiamate si misurano nel blocco 6.
+
+##### Blocco 2, calcio moderno e tregue: piano breve
+1. `sim/movement/` + `balance/movement.json`, stato in `world.movement`: una causa vera (caro biglietti, orari TV, tessera, settori ospiti chiusi; le ultime due dalle misure di `sim/politics`), al massimo una campagna a stagione, mai insieme a quella contro allenatore o presidente.
+2. Il capo decide, il direttivo vota; relazioni esterne e comunicazione propongono. Le altre tifoserie aderiscono secondo Onore, rapporti e reputazione.
+3. Costi: meno tifo, rapporto con la società, fazione contraria, stanchezza. Esiti: vittoria piena rara, parziale, compromesso, fallimento.
+4. `sim/rivals/truces.ts`: tregua di 60–120 giorni, una alla volta; sospende quasi tutti gli scontri fra i due; romperla costa molto Onore, mantenerla ne dà poco; piccola probabilità che qualcuno la rompa per conto suo.
+5. Schermate Curva, Tifoserie, Media, Piano partita. 20 eventi.
+
+##### Blocco 3, diffidati: piano breve
+1. `sim/law/banned.ts` + `balance/banned.json`: quattro gesti (striscione e coro, colletta, visita, incarico fuori), con la memoria dell'ultimo; nessuna spesa automatica.
+2. Sostenuti: lealtà, morale, coesione, Onore. Dimenticati, solo dopo un abbandono prolungato: abbandoni, rancore, più rischio che qualcuno parli.
+3. Costi: soldi, attenzione della questura, società. Se il diffidato è il protagonista si vede come lo tratta il gruppo; i capi NPC fanno i gesti con una regola semplice.
+4. Schermata Questura, scheda del gruppo. 15 eventi.
+
+##### Blocco 4, solidarietà: piano breve
+1. `sim/group/solidarity.ts` + `balance/solidarity.json`: una o due occasioni a stagione, `ld-ward` e `ld-park` comprese; soldi, materiale o volontari; resa decrescente.
+2. Effetti su immagine, Onore, società; per pubblicità immagine sì, Onore no. Con una tifoseria rivale può aprire una tregua.
+3. Si vede in Gruppo. 12 eventi.
+
+##### Blocco 5, affari: piano breve
+1. `sim/economy/dealings.ts` + `balance/dealings.json`: offerte crescenti (merce, biglietti, servizi, prestiti), entrate mensili limitate, dipendenza detta solo a parole.
+2. Poi favori, pressioni, fratture, indagini e perdita di Onore. Si esce sempre, più tardi costa di più. Accettano anche i capi NPC poco onesti.
+3. Ai livelli bassi: tacere, parlarne dentro, opporsi, approfittarne. Solo scelte astratte.
+4. Economia, conti. 20 eventi.
 
 #### Cosa chiede ogni blocco
 - **0B.** Stessi semi e 20 stagioni. Per ogni valore: quanti capi diventano capo ultras, dopo quanti anni, per quanto tengono il ruolo, e quale ostacolo pesa davvero. Traguardo 6–9 su 20. Non deve accelerare gli altri ruoli né cambiare gli altri gruppi (`minRespect` conta anche in `discipline.ts`, `appointments.ts`, `motion.ts`). Valore applicato solo dopo il sì di David.

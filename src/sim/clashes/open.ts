@@ -36,6 +36,7 @@ import { fanbaseNumbers, groupSize, reinforcementsFor, sidePowers } from './powe
 import { groupChoiceOutcome, winOdds, drawFight } from './resolve';
 import { factorEdges } from './phases';
 import type {
+  ClashAlly,
   ClashContext,
   ClashGround,
   ClashGroupChoice,
@@ -73,6 +74,8 @@ export interface OpenClashInput {
   protagonistPresent?: boolean;
   /** Material with the group (item id -> units). Default: what it takes to matchId (sim/support/brought.ts). */
   items?: Record<string, number>;
+  /** We have come to help them (ClashContext.joint). */
+  jointWith?: ClashAlly;
   /** What the way there did to our people (ClashContext.travel). */
   travel?: ClashContext['travel'];
 }
@@ -139,7 +142,8 @@ export function buildClashContext(ctx: SimContext, input: OpenClashInput, groupI
     items: { ...(input.items ?? (matchId ? takenTo(world, data, group, matchId) : {})) },
   };
   if (input.travel) context.travel = { ...input.travel };
-  context.allies = alliesFor(world, data, context);
+  if (input.jointWith) Object.assign(context, { joint: true, allies: [{ ...input.jointWith }] });
+  else context.allies = alliesFor(world, data, context);
   return context;
 }
 
@@ -149,6 +153,8 @@ function protagonistDecidesGroup(ctx: SimContext, context: ClashContext): boolea
 
 /** Group choices open in this context. */
 export function availableGroupChoices(ctx: Pick<SimContext, 'world' | 'data'>, context: ClashContext): ClashGroupChoice[] {
+  // They asked us to be there: either we are, or we leave them on their own.
+  if (context.joint) return ['confront', 'withdraw'];
   const out: ClashGroupChoice[] = context.opportunity
     ? ['confront', 'letPass']
     : ['confront', 'avoid', 'withdraw', 'negotiate'];
@@ -167,6 +173,8 @@ export function leaderChoice(ctx: SimContext, context: ClashContext): ClashGroup
   const f = Math.max(0.2, 1 - (aggression - 10) * cfg.aggressionWeight);
   const choices = availableGroupChoices(ctx, context);
   // Our own chance: judged with the surprise on our side, and dropped if it is not good enough.
+  // He gave his word to who is standing next to him.
+  if (context.joint) return 'confront';
   const base = sidePowers(world, data, context, context.opportunity ? 'ambush' : 'confront');
   const ratio = base.own / Math.max(1e-6, base.opponent);
   if (ratio >= cfg.confrontRatio * f) return choices.includes('ambush') ? 'ambush' : 'confront';
@@ -208,7 +216,7 @@ function openDecision(
   };
   world.clashes.pending.push(pending);
   // Who may come when the group is asked, who is coming once reinforcements are called.
-  const help = stage === 'group' ? 'offer' : stage === 'stance' && pending.groupChoice === 'reinforcements' ? 'coming' : null;
+  const help = context.joint && stage !== 'loot' ? 'coming' : stage === 'group' ? 'offer' : stage === 'stance' && pending.groupChoice === 'reinforcements' ? 'coming' : null;
   const msg = pushMessage(ctx, {
     kind: 'decision',
     titleKey: `${INBOX}.${textKey}.title`,

@@ -11,6 +11,8 @@
  *     intensity = N(group intensity, ideology.members.intensityStdev)
  *   joins with p = 1 - ideologyReject * friction(candidate, group);
  *   detailed (generateNpcMember, card-holder) while below detailedCap, else baseMembers += 1.
+ *   its honour: a point more or less of loyalty and reliability for who is on file, never more people
+ *   (balance honour.weights.newcomer);
  *   baseMembers += round(baseMembersDrift * (respect - 50) / 50), >= 0.
  * Sonnet: per-city ideology composition (sez. 14.1 "quartiere/città") can bias the
  * candidates later by changing the lean passed here.
@@ -20,9 +22,10 @@ import type { Ideology } from '@/data/schemas/people';
 import { ROLE } from '@/data/schemas/content';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, normal } from '@/sim/football/math';
-import { friction, positionAxis, radialStep } from '@/sim/ideology/math';
+import { friction, positionAxis, radialStep, symmetricRound } from '@/sim/ideology/math';
 import { reachOf } from '@/sim/media/state';
 import { generateNpcMember } from '@/sim/members/generate';
+import { honourPull } from './honour';
 import { addMemberToGroup } from './membership';
 import { detailedCap } from './queries';
 import type { Group } from './types';
@@ -58,6 +61,7 @@ export function runRecruitment(ctx: SimContext, group: Group): RecruitmentReport
   const candidates = Math.max(0, Math.round(raw));
   const report: RecruitmentReport = { candidates, joined: 0, detailed: 0 };
   const city = clubDef(data, group.clubId).city;
+  const better = symmetricRound(honourPull(data, group) * data.balance.honour.weights.newcomer);
   for (let i = 0; i < candidates; i++) {
     const ideology = newcomerIdeology(ctx, group);
     if (!rng.chance(1 - cfg.ideologyReject * friction(data, ideology, group))) continue;
@@ -75,6 +79,8 @@ export function runRecruitment(ctx: SimContext, group: Group): RecruitmentReport
       ideology,
       ageRange: cfg.age,
     });
+    m.attributes.loyalty = clamp(m.attributes.loyalty + better, 1, 20);
+    m.hidden.reliability = clamp(m.hidden.reliability + better, 1, 20);
     addMemberToGroup(world, m.id, group.id);
     // Generated with the role already in m.roles: keep Group.roles in sync by hand (as generation does).
     (group.roles[ROLE.cardHolder] ??= []).push(m.id);

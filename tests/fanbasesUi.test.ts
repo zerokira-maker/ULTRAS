@@ -26,8 +26,8 @@ import { SCREENS, uiStore } from '@/ui/uiStore';
 const club = (id: string) => ({ id, name: id }) as FanbasePairView['a']['club'];
 const pair = (a: string, b: string, type: RivalryType, own = false): FanbasePairView => ({
   key: `${a}|${b}`,
-  a: { club: club(a), numbers: 100, ideology: null },
-  b: { club: club(b), numbers: 100, ideology: null },
+  a: { club: club(a), numbers: 100, ideology: null, honour: 'plain' },
+  b: { club: club(b), numbers: 100, ideology: null, honour: 'plain' },
   own,
   value: 0,
   type,

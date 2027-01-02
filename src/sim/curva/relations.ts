@@ -6,6 +6,7 @@
  *   target = base - ideology * distance/4 * Ia*Ib/10^4 * 100 - rivalry * closeness - grudge + bond
  *   closeness = max(0, 1 - |respectA - respectB| / cfg.closenessRange) * min(respectA, respectB) / 100
  *   value += (target - value) * rate
+ * plus a little for their honour: the mean of the two (balance honour.weights.curvaRelation).
  * Symmetric in ideology (distance and intensities only). Events and the leader's
  * diplomacy (Sonnet, later phases) move values with changeCurvaRelation().
  * The grudge of a split (setSplitRivalry) fades every month (afterSplit.grudgeDecay), and so does
@@ -16,6 +17,7 @@ import type { Rng } from '@/core/rng';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { clamp, round1 } from '@/sim/football/math';
+import { groupWithHonour, honourPull } from '@/sim/group/honour';
 import { ideologyDistance, MAX_DISTANCE } from '@/sim/ideology/math';
 import { pairIds, pairKey } from '@/sim/members/relations';
 import { curvaGroups } from './queries';
@@ -122,7 +124,9 @@ export function updateCurvaRelations(world: World, data: GameData, clubId: strin
       const before = getCurvaRelation(world, clubId, a.id, b.id);
       const grudge = before?.grudge ?? 0;
       const bond = before?.bond ?? 0;
-      const target = cfg.base - ideology - cfg.rivalry * closeness - grudge + bond;
+      const pull = honourPull(data, groupWithHonour(world, clubId, a.id)) + honourPull(data, groupWithHonour(world, clubId, b.id));
+      const honour = (data.balance.honour.weights.curvaRelation * pull) / 2;
+      const target = cfg.base - ideology - cfg.rivalry * closeness - grudge + bond + honour;
       const cur = before?.value ?? cfg.base;
       setCurvaRelation(world, data, clubId, a.id, b.id, cur + (target - cur) * cfg.rate);
       const after = getCurvaRelation(world, clubId, a.id, b.id);

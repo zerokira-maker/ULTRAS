@@ -42,18 +42,41 @@ export interface TieMotion {
   dueOn: GameDate;
 }
 
-/** world.diplomacy. Absent until the first motion. */
+/** A friendly fanbase asks our people for help (sim/rivals/allyCall.ts). */
+export interface AllyCall {
+  /** Who asks, and the rival of theirs it is about. */
+  friend: ID;
+  opponent: ID;
+  /** Group of our curva it was asked to. */
+  groupId: ID;
+  /** When they have to be there, how many of ours, what the trip costs the cash. */
+  day: GameDate;
+  numbers: number;
+  cost: number;
+  /** asked: no answer yet. promised: we said we would come. there: the fight is on. */
+  stage: 'asked' | 'promised' | 'there';
+  /** What the protagonist has been asked last: to decide, to advise the leader, to leave on the morning. */
+  asked: 'leader' | 'advice' | 'day' | null;
+  /** -1, 0 or 1: what he told the leader. */
+  advice: number;
+  /** He goes too (who decides always does). */
+  joins: boolean;
+}
+
+/** world.diplomacy. Absent until the first motion or call. */
 export interface DiplomacyState {
   motion: TieMotion | null;
   /** No new motion before this day. */
   nextMotionOn: GameDate | null;
   /** Fanbase -> no motion about it before this day. */
   restUntil: Record<ID, GameDate>;
+  /** The call for help that is open. Absent in the older saves. */
+  call?: AllyCall | null;
 }
 
 /** Shown moods and reasons: never the exact numbers (sez. 24). */
 export type TieMood = 'low' | 'medium' | 'high';
-export const TIE_FACTORS = ['bond', 'ideology', 'conflict', 'reputation', 'standing', 'negotiation', 'twins'] as const;
+export const TIE_FACTORS = ['bond', 'ideology', 'conflict', 'reputation', 'standing', 'negotiation', 'twins', 'honour'] as const;
 export type TieFactorKey = (typeof TIE_FACTORS)[number];
 
 export interface Rivalry {

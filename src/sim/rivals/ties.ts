@@ -8,14 +8,16 @@
  *   tieBlock(...)                       why a motion is not possible now (error.rivals.<key>), null = it is
  *   tieConflict(world, data, clubId)    friends of one side who are enemies of the other
  *   boardLeaning(world, data, p)        utility of each voter without noise, >= 0 is a yes
+ *   allyCallParams(world)               {callDay} and {callCost} of a call for help
  *   answerTerms / answerOdds            sum of the terms = s, P(they accept)
  */
-import type { World } from '@/core/world';
+import type { TextParams, World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { ROLE } from '@/data/schemas/content';
 import { votersFor } from '@/sim/career/votes';
 import { curvaGroups } from '@/sim/curva/queries';
 import { hasClub } from '@/sim/football/defs';
+import { honourPull } from '@/sim/group/honour';
 import { activeGroup, findRoleHolder, groupLeaderId, groupRunBy, protagonistLeads } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { axisPosition, ideologyDistance, MAX_DISTANCE } from '@/sim/ideology/math';
@@ -94,6 +96,12 @@ export function tieBlock(world: World, data: GameData, action: TieAction, clubId
   if (d?.nextMotionOn && world.date < d.nextMotionOn) return 'cooldown';
   const rest = d?.restUntil[clubId];
   return rest !== undefined && world.date < rest ? 'rest' : null;
+}
+
+/** What a fanbase that asks for help gives to the texts while its call is open (allyCall.ts). */
+export function allyCallParams(world: World): TextParams {
+  const call = world.diplomacy?.call;
+  return call ? { callDay: call.day, callCost: call.cost } : {};
 }
 
 /* -------------------------------------------------------------- formulas */
@@ -180,6 +188,7 @@ export function answerTerms(world: World, data: GameData, p: TieProposal): Recor
     standing: group && top > 0 ? cfg.standing * (group.stats.respect / top - 1) : 0,
     negotiation: cfg.negotiation * ((skill - AVERAGE_ATTRIBUTE) / AVERAGE_ATTRIBUTE),
     twins: -cfg.perTwin * twinnedClubs(world, p.clubId).length,
+    honour: (data.balance.honour.weights.tie * honourPull(data, group)) / 2,
   };
 }
 

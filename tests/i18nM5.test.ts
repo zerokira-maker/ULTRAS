@@ -1,3 +1,4 @@
+import { HONOUR_KINDS, HONOUR_WORDS } from '@/data/schemas/honourBalance';
 import { describe, expect, it } from 'vitest';
 import en from '@/i18n/en.json';
 import it_ from '@/i18n/it.json';
@@ -87,7 +88,11 @@ function m5Keys(): string[] {
   for (const k of ['twinned', 'friendly']) titleBody(`rivalsMsg.broken.${k}`);
   for (const k of TIE_FACTORS) keys.push(`rivalsMsg.refused.reason.${k}`, `fanbasesUi.tie.factor.${k}.bad`);
   // The other terms are never in favour (sim/rivals/ties.ts answerTerms).
-  for (const k of ['bond', 'reputation', 'negotiation']) keys.push(`fanbasesUi.tie.factor.${k}.good`);
+  for (const k of ['bond', 'reputation', 'negotiation', 'honour']) keys.push(`fanbasesUi.tie.factor.${k}.good`);
+  // A friend who calls for help (sim/rivals/allyCall.ts), and the honour of the groups.
+  for (const k of ['yes', 'no', 'silent', 'helped', 'betrayed']) titleBody(`rivalsMsg.call.${k}`);
+  for (const k of HONOUR_KINDS) keys.push(`honourUi.kind.${k}`);
+  for (const k of HONOUR_WORDS) keys.push(`honourUi.word.${k}`);
   // Cash movements of the group (GroupScreen).
   for (const k of CASH_KINDS) keys.push(`groupUi.finance.${k}`);
   // Life of the curva and its common decisions (sim/curva).

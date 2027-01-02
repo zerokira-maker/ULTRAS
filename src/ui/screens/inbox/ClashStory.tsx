@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useSimQuery } from '../../sim/useSimQuery';
 import { FactWord } from '../../guide/Words';
+import { signedDelta } from '../fanbases/logic';
 import styles from './inbox.module.css';
 
 /** Points of a phase at which the bar is full. */
@@ -31,6 +32,11 @@ export function ClashStory({ clashId }: { clashId: string }) {
           );
         })}
       </ol>
+      {story.honour && (
+        <p className={styles.note} data-testid="clash-honour">
+          <FactWord topic="stat.honour" label={t('honourUi.title')} /> ({signedDelta(story.honour.delta)}): {t(`honourUi.clash.${story.honour.kind}`)}
+        </p>
+      )}
       {story.phases.length < 3 && story.resolution !== 'police' && <p className={styles.note}>{t('clashStory.early')}</p>}
     </section>
   );

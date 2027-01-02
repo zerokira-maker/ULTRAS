@@ -2167,6 +2167,10 @@
               "scale": 0.6
             },
             {
+              "type": "honour",
+              "kind": "mourningRespected"
+            },
+            {
               "type": "message",
               "key": "event.st-mourning-news.outcome.flowers"
             },
@@ -2197,6 +2201,10 @@
               "kind": "solidarity",
               "opponent": "match",
               "scale": 1
+            },
+            {
+              "type": "honour",
+              "kind": "mourningRespected"
             },
             {
               "type": "groupImage",
@@ -2356,6 +2364,10 @@
           "id": "deny",
           "riskHint": "high",
           "effects": [
+            {
+              "type": "honour",
+              "kind": "mourningIgnored"
+            },
             {
               "type": "stat",
               "key": "respect",

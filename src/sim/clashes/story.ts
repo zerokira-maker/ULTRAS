@@ -11,6 +11,7 @@ export interface ClashStoryView {
   respect: number;
   reputation: number;
   lost: LootEntry[];
+  honour: ClashRecord['honour'] | null;
 }
 
 /** Null for the clashes of older saves, for those too old to be kept and where nobody fought. */
@@ -27,5 +28,6 @@ export function getClashStory(world: World, clashId: string): ClashStoryView | n
     respect: r.respect,
     reputation: r.reputation,
     lost: r.lost,
+    honour: r.honour ?? null,
   };
 }

@@ -10,6 +10,7 @@ import { Diplomacy } from './Diplomacy';
 import { signedDelta } from './logic';
 import { pairName } from './PairTable';
 import styles from '../screens.module.css';
+import cstyles from '../career/career.module.css';
 import fstyles from './fanbases.module.css';
 
 /** The two clubs, how they get on now and what happened between them, newest first. */
@@ -43,6 +44,17 @@ export function PairCard({
         </strong>{' '}
         ({pair.value})
       </p>
+      <dl className={cstyles.stats}>
+        {/* Of our own curva the page of the group says more. */}
+        {[pair.a, pair.b].slice(pair.own ? 1 : 0).map(({ club, honour }) => (
+          <div key={club.id}>
+            <dt>
+              <FactWord topic="word.fanbases.honour" label={t('honourUi.of', { club: club.name })} />
+            </dt>
+            <dd>{t(`honourUi.word.${honour}`)}</dd>
+          </div>
+        ))}
+      </dl>
       <Diplomacy pair={pair} onAct={onAct} />
       <h2><FactWord topic="word.fanbases.history" label={t('fanbasesUi.historyTitle')} /></h2>
       {pair.history.length === 0 ? (

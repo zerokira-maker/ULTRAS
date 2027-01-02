@@ -10,7 +10,8 @@
  *     condition raises his injury and arrest risks (sim/career/condition.ts)
  *     material: clash items used up; carried material lost; the pezza (captured by them)
  *     loot: legal material kept at once; illegal items returned for the keep/discard choice
- *     their pezza taken (trophy), rivalry change (sim/rivals), questore incident (sim/law)
+ *     honour: how it was fought, for our group and for the one that leads them (sim/group/honour.ts)
+ *     their pezza taken (trophy, worth half in an unequal fight), rivalry change (sim/rivals), questore incident (sim/law)
  *   finalizeClash(ctx, record)  history + 'clash:resolved' (after the loot choice, if any)
  *
  * Text keys (content agent; params {opponent} {place} {injured} {arrested} {group} {holder}):
@@ -30,11 +31,13 @@ import type { Rng } from '@/core/rng';
 import type { SimContext } from '@/core/system';
 import { resolveText } from '@/core/text';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
+import type { HonourKind } from '@/data/schemas/honourBalance';
 import type { RivalryEventKind } from '@/data/schemas/rivalsBalance';
 import { clashRiskFactor, injureProtagonist } from '@/sim/career/condition';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, round1 } from '@/sim/football/math';
 import { addItems, findItem, hasUse, removeItems } from '@/sim/group/inventory';
+import { changeHonour, clashHonour, isUnequal, leadingGroup } from '@/sim/group/honour';
 import type { Group } from '@/sim/group/types';
 import { addGroupHeat, addMemberHeat, noteIncident } from '@/sim/law/heat';
 import { arrestMember, stopMember, type Roll } from '@/sim/law/justice';
@@ -206,6 +209,8 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
   }
   addGroupHeat(group, heat);
 
+  const honour = fight ? honourOfClash(ctx, input, group) : null;
+
   // Our pezza.
   let pezzaLost = false;
   if (fight && context.pezzaPresent && group.historicBanner.state === 'held' && rng.float() < fx.pezzaLoss) {
@@ -256,9 +261,10 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
     const agg = theirs ? world.fanbases[context.opponentClubId]?.aggregateGroups.find((g) => g.id === theirs.id) : undefined;
     if (theirs && agg) {
       pezzaTaken = true;
+      const worth = isUnequal(honour?.kind ?? null) ? data.balance.honour.clash.pezzaShare : 1;
       agg.bannerHeld = false;
-      s.respect = round1(clamp(s.respect + cfg.pezza.captureRespect, 0, 100));
-      s.reputation = round1(clamp(s.reputation + cfg.pezza.captureReputation, 0, 100));
+      s.respect = round1(clamp(s.respect + cfg.pezza.captureRespect * worth, 0, 100));
+      s.reputation = round1(clamp(s.reputation + cfg.pezza.captureReputation * worth, 0, 100));
       changeRivalry(world, data, world.followedClubId, context.opponentClubId, 'bannerStolen');
       const theft = recordTheft(world, data, {
         byClubId: group.clubId,
@@ -288,7 +294,7 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
   if (fight && context.place === 'outflow') world.flags['clash.outflow'] = 1;
 
   // Result message and news.
-  const came = fight && input.groupChoice === 'reinforcements' ? 'came' : null;
+  const came = fight && (input.groupChoice === 'reinforcements' || context.joint) ? 'came' : null;
   const resultParams = { ...params, injured, arrested, ...helpParams(ctx, context, came) };
   const text = { world, data, rng };
   pushMessage(ctx, {
@@ -327,8 +333,23 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
     heat: round1(heat),
     rivalryDelta,
     ...(input.phases ? { phases: input.phases } : {}),
+    ...(honour ? { honour } : {}),
   };
   return { record, illegalLoot };
+}
+
+/** How each side has fought. The police end it before anybody can say; the others pay as we do, in the group that leads them. */
+function honourOfClash({ world, data }: SimContext, input: ApplyClashInput, group: Group): { kind: HonourKind; delta: number } | null {
+  const { context, resolution, powers } = input;
+  if (resolution === 'police' || !powers) return null;
+  const own = powers.ownProfile.numbers;
+  const their = powers.opponentProfile.numbers;
+  const won = resolution === 'win' || resolution === 'decisiveWin';
+  const theirs = clashHonour(data, { numbers: their, against: own, ambush: context.ambushed, won: resolution === 'defeat' || resolution === 'flight', fled: resolution === 'decisiveWin' });
+  const them = leadingGroup(world, context.opponentClubId);
+  if (theirs && them) changeHonour(world, data, them, theirs, { clubId: group.clubId });
+  const kind = clashHonour(data, { numbers: own, against: their, ambush: input.groupChoice === 'ambush', won, fled: resolution === 'flight' });
+  return kind && { kind, delta: changeHonour(world, data, group, kind, { clubId: context.opponentClubId }) };
 }
 
 function protagonistEffects(
