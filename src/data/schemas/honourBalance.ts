@@ -6,6 +6,7 @@ import { z } from 'zod';
  * VALUE: who never did anything stands at `neutral`. A deed moves it by `deeds[kind]` (times the scale of who calls it), all
  *   the deeds of a calendar month together by monthMax at most, up or down. Every month it goes back to neutral by driftRate
  *   of the distance. The last reasonsMax deeds are remembered.
+ *   A group born from a split, or again after losing its pezza, starts with `inherit` of the distance of the old one.
  * CLASH (one reason each, both sides; numbers = everybody, allies and reinforcements included; the police end it without honour):
  *   ambush, or ambushUnderdog with at most `underdog` times their numbers; else, for who wins, outnumbered from
  *   `outnumbered` times theirs up; else, for who did not run, braveFight up to `underdog`, fairFight up to `fair`.
@@ -44,6 +45,9 @@ export const HONOUR_KINDS = [
   'bannedHelped',
   'bannedForgotten',
   'solidarity',
+  'dealingsTaken',
+  'dealingsRefused',
+  'dealingsLeft',
 ] as const;
 export type HonourKind = (typeof HONOUR_KINDS)[number];
 
@@ -61,6 +65,7 @@ export const honourBalanceSchema = z.object({
   driftRate: share,
   monthMax: z.number().positive(),
   reasonsMax: z.number().int().min(1),
+  inherit: share,
   deeds: z.record(z.enum(HONOUR_KINDS), num),
   clash: z.object({
     outnumbered: z.number().min(1),

@@ -53,6 +53,7 @@ export function endAggregate(ctx: SimContext, clubId: string, groupId: string): 
       ideology: { ...group.ideology },
       ideologyPosition: group.ideologyPosition,
       stats: { ...group.stats },
+      ...(group.honour && { honour: group.honour.value }),
     });
   }
   updateHegemony(ctx, clubId);

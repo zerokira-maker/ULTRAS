@@ -268,10 +268,14 @@
     "monthlyReport": {
       "title": "Resoconto di cassa {month}/{year}",
       "body": "Chiusura del mese: entrate {income} €, uscite {expenses} €. In cassa ci sono {treasury} €.",
-      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
-      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €.",
-      "detailRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €.",
-      "detailMergerRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €."
+      "detailMerger": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. In cassa ci sono {treasury} €.",
+      "detail": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. In cassa ci sono {treasury} €.",
+      "detailRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €.",
+      "detailMergerRepaid": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Restituiti alla cassa: {repaid} €. In cassa ci sono {treasury} €.",
+      "detailDealings": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Soldi da fuori: {dealings} €. In cassa ci sono {treasury} €.",
+      "detailMergerDealings": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Soldi da fuori: {dealings} €. In cassa ci sono {treasury} €.",
+      "detailRepaidDealings": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Restituiti alla cassa: {repaid} €. Soldi da fuori: {dealings} €. In cassa ci sono {treasury} €.",
+      "detailMergerRepaidDealings": "Chiusura del mese: entrate {income} €, uscite {expenses} €. Quote {dues} €, tessere {cards} €, bar {bar} €. Affitto {rent} €, materiale di consumo {material} €, spese senza ricevuta {noReceipt} €, bandiere, tamburi e megafoni {equipment} €, trasferte {trips} €, spese legali {legal} €, coreografie {choreography} €, diffidati e solidarietà {aid} €. Merchandising: {merch} €. Raccolte, feste e versamenti: {fundraising} €. Eventi e compiti: {events} €. Portati da chi si è unito a noi: {merger} €. Restituiti alla cassa: {repaid} €. Soldi da fuori: {dealings} €. In cassa ci sono {treasury} €."
     },
     "title": "Inbox",
     "empty": "Nessun messaggio.",
@@ -811,6 +815,10 @@
       "noCause": "Adesso non c'è niente contro cui muovere tutta l'Italia.",
       "tooLate": "Non è il periodo: una campagna dura mesi, e deve finire prima dell'estate.",
       "none": "Non c'è nessuna campagna in corso."
+    },
+    "dealings": {
+      "none": "Non c'è niente da chiudere.",
+      "leaderOnly": "Lo decide solo chi guida il gruppo."
     },
     "media": {
       "notMember": "Non fai parte di nessun gruppo.",
@@ -18127,6 +18135,536 @@
           "body": "Passi la serata con {blunt} a fare un elenco: chi lavora, chi ha cambiato numero, chi non risponde. È la prima volta che qualcuno li mette tutti su un foglio. Per adesso il foglio è l'unica cosa che avete fatto."
         }
       }
+    },
+    "df-offer-merch": {
+      "title": "Una sciarpa piegata sul cofano",
+      "body": {
+        "v1": "{broker} ti aspetta fuori dal bar con una sciarpa piegata sul cofano: i colori sono quelli giusti, la cucitura tiene. La merce la fa arrivare {broker}, la gente ce la mettete voi. Al gruppo {group} resterebbero {offerMonthly} € al mese. {witness} tocca la stoffa e chiede da dove viene. «Da chi la sa fare.»",
+        "v2": "«Voi avete la gente, io ho la roba.» {broker} parla di sciarpe e magliette da vendere ai vostri, e mette sul tavolo una cifra: {offerMonthly} € al mese per il gruppo. Una fattura non la nomina. {witness} non tocca il caffè e guarda te."
+      },
+      "choice": {
+        "accept": "Accetti: {offerMonthly} € al mese",
+        "refuse": "Le vostre cose ve le fate da soli"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Il primo scatolone",
+          "body": "Il primo scatolone arriva due giorni dopo, chiuso con il nastro marrone. {broker} lascia un numero di telefono e chiede che risponda sempre la stessa persona. {witness} ha contato i pezzi: sono più di quelli di cui avevate parlato."
+        },
+        "refuse": {
+          "title": "La sciarpa resta lì",
+          "body": "Dici che il materiale del gruppo lo decide il gruppo. Nessuno insiste, e la sciarpa te la lasciano lo stesso, in regalo. {witness} propone di buttarla. In cassa, intanto, c'è quello che c'era ieri."
+        }
+      }
+    },
+    "df-offer-tickets": {
+      "title": "Biglietti che avanzano",
+      "body": {
+        "v1": "{broker} dice che di biglietti ne avanzano sempre, anche quando sono esauriti. Passerebbero dalle vostre mani, e al gruppo ne verrebbero {offerMonthly} € al mese. Ti chiede soltanto di non domandare a chi erano destinati. {witness} ha già fatto il conto di quante trasferte sono.",
+        "v2": "«A voi li chiedono comunque. Tanto vale averli.» La proposta di {broker} sono biglietti, tanti e con regolarità, e {offerMonthly} € al mese che restano al gruppo {group}. {witness} ti dà un colpetto sotto il tavolo: è un sì."
+      },
+      "choice": {
+        "accept": "Accetti: {offerMonthly} € al mese",
+        "refuse": "Sui biglietti non si guadagna"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Una busta ogni volta",
+          "body": "Da questo momento c'è una busta, e qualcuno che la tiene. {witness} si offre subito. Alla seconda settimana chi conosceva soltanto la fila sa che esiste un'altra strada, e sa anche a chi deve chiedere."
+        },
+        "refuse": {
+          "title": "Come fanno gli altri",
+          "body": "Rispondi che i vostri il biglietto lo pagano quello che c'è scritto sopra. {witness} ti accompagna fino alla macchina senza parlare, poi lo dice: con quei soldi si pagava un pullman intero."
+        }
+      }
+    },
+    "df-offer-services": {
+      "title": "Attorno allo stadio si lavora",
+      "body": {
+        "v1": "Parcheggi, banchi, gente che monta e smonta: attorno allo stadio, dice {broker}, c'è lavoro per tutti, se lo si tiene in ordine. Vuole poter dire in giro che il gruppo {group} è d'accordo. Vale {offerMonthly} € al mese. {witness}, che uno di quei banchi lo conosce, ascolta con la testa bassa.",
+        "v2": "«Non dovete fare niente. Basta il nome.» {broker} ha in mano una piantina del piazzale e indica i posti con il cucchiaino. Per il vostro nome offre {offerMonthly} € al mese. {witness} chiede che cosa succede a chi il posto ce l'ha già. «Si parla.»"
+      },
+      "choice": {
+        "accept": "Gli date il nome del gruppo: {offerMonthly} € al mese",
+        "refuse": "Il nome non si presta"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Un nome che apre",
+          "body": "Qualche giorno dopo il signore delle bibite ti saluta per primo, e ti dà del lei. Prima non l'aveva mai fatto. {witness} compra da lui da anni e quella sera fa il giro largo."
+        },
+        "refuse": {
+          "title": "Quattro persone senza un turno",
+          "body": "Il nome resta vostro. Qualcuno del gruppo però contava su un lavoro al piazzale e lo viene a sapere prima che tu possa spiegarlo. {witness} ti dà una mano a dirlo agli altri, uno per uno."
+        }
+      }
+    },
+    "df-offer-lenders": {
+      "title": "Amici che aiutano",
+      "body": {
+        "v1": "{broker} ha degli amici che prestano soldi. «A chi è in difficoltà. Da voi ce ne sono?» Basterebbe far sapere ai vostri a chi rivolgersi, e al gruppo resterebbero {offerMonthly} € al mese. {witness} chiede che cosa succede a chi non riesce a restituire. {broker} gira lo zucchero.",
+        "v2": "«L'affitto, la macchina, l'avvocato. Capita a tutti.» La proposta di {broker} vale {offerMonthly} € al mese: quando uno del gruppo {group} ha bisogno, voi fate un numero di telefono. {witness} di persone che ne avrebbero bisogno ne conosce tre, e vorrebbe che quel numero non l'avessero mai."
+      },
+      "choice": {
+        "accept": "Accetti: {offerMonthly} € al mese",
+        "refuse": "Ai vostri ci pensate voi"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Un numero su un foglietto",
+          "body": "Il numero gira scritto a penna, su un foglietto senza nome. Dopo una settimana qualcuno l'ha già chiamato e ti ringrazia davanti a tutti, stringendoti il braccio. {witness} si alza e va a fumare."
+        },
+        "refuse": {
+          "title": "Chi lo chiederà a te",
+          "body": "«Allora quando vi serve sapete dove trovarci», ti dicono, con molta educazione. {witness} ti dà ragione e aggiunge il resto: la prossima volta che uno dei vostri resta indietro con l'affitto, verrà a bussare da te."
+        }
+      }
+    },
+    "df-favour-silence": {
+      "title": "Una sera da non ricordare",
+      "body": {
+        "v1": "{broker} telefona a te, direttamente. L'altra sera, vicino ai chioschi, c'è stata una discussione e un banco è finito per terra. Il proprietario sta chiedendo chi c'era. Alcuni dei vostri c'erano. «Mi faresti un piacere se non se lo ricordasse nessuno.» {witness}, accanto a te, ha sentito tutto: era lì.",
+        "v2": "«Di quel banco non sapete niente. Giusto?» {broker} non aspetta la risposta e passa a chiedere come sta la famiglia. Il banco rovesciato, vicino ai chioschi, l'hanno visto in parecchi del gruppo, e il proprietario va in giro a cercare una persona che lo dica. {witness} quell'uomo lo conosce da una vita."
+      },
+      "choice": {
+        "do": "Nessuno ha visto niente",
+        "no": "Chi vuole parlare, parla"
+      },
+      "outcome": {
+        "do": {
+          "title": "Non c'eravamo",
+          "body": "Il proprietario del banco viene anche da te. Gli dici che non c'eravate, e lui annuisce a lungo. {witness} era due passi più in là. Quella sera {broker} manda a pagare da bere per tutti."
+        },
+        "no": {
+          "title": "Il piacere non fatto",
+          "body": "Rispondi che ai vostri non detti cosa ricordare. Dall'altra parte un respiro, poi un «capisco» e la linea che cade. {witness} va dal proprietario del banco il giorno dopo. Da {broker}, per una settimana, neanche una chiamata."
+        }
+      }
+    },
+    "df-favour-people": {
+      "title": "Gente in piedi davanti a un locale",
+      "body": {
+        "v1": "{broker} ha bisogno di persone per un'ora, una sera di questa settimana, davanti a un locale. «Non devono fare niente. Devono esserci.» Chi sia il padrone del locale non te lo dice, e nemmeno perché quella sera gli serva compagnia. {keen} ha già detto di sì, senza aspettare te.",
+        "v2": "Un'ora, qualche ragazzo grosso dei vostri, le mani in tasca. È tutto quello che chiede {broker}. «Non li tocca nessuno e loro non toccano nessuno.» {keen} ha già deciso di andarci: sono soldi facili, dice, e si tratta solo di stare in piedi."
+      },
+      "choice": {
+        "do": "Mandi qualcuno",
+        "no": "I vostri non stanno di guardia a una porta"
+      },
+      "outcome": {
+        "do": {
+          "title": "Un'ora precisa",
+          "body": "Ci vanno in cinque e dopo un'ora tornano. Dicono che il padrone ha guardato fuori due volte e poi ha spento l'insegna. {keen} racconta la serata ridendo. Gli altri quattro la raccontano molto meno."
+        },
+        "no": {
+          "title": "Troverà altri",
+          "body": "«Va bene, troverò altri.» {broker} lo dice senza cambiare tono. {keen} ci resta male, e ti fa notare che quei soldi li prenderà qualcuno che in curva non ci ha mai messo piede."
+        }
+      }
+    },
+    "df-favour-curva": {
+      "title": "Quattro file in basso",
+      "body": {
+        "v1": "Questa volta la richiesta riguarda la curva. Alla prossima partita in casa {broker} vuole quattro file libere, in basso, per gente sua. «Ospiti. Si siedono, guardano e vanno via.» In quelle file ci sono i vostri da sempre. {steward} dovrebbe spostarli, e ti chiede con quali parole.",
+        "v2": "«Quattro file, non lo stadio.» {broker} vuole un pezzo del vostro settore, quello in basso, per la prossima volta che si gioca in casa. Chi ci verrà non si sa. {steward} elenca a memoria chi sta lì, fila per fila, e si ferma alla terza."
+      },
+      "choice": {
+        "do": "Fai liberare le quattro file",
+        "no": "In curva i posti non si danno via"
+      },
+      "outcome": {
+        "do": {
+          "title": "Si stringono più in alto",
+          "body": "Lo fai sapere a chi sta in quelle file: la prossima volta, due gradoni più su. Qualcuno chiede se è per una coreografia. {steward} dice di sì, perché è la risposta più corta, e poi viene a dirti che bugie al posto tuo non ne racconta più."
+        },
+        "no": {
+          "title": "Restano dove sono",
+          "body": "Rispondi che quei posti non sono tuoi da dare. {broker} ripete la frase lentamente, come per impararla. {steward} avvisa quelli delle prime file di arrivare presto, senza spiegare perché, e loro capiscono che un perché c'è."
+        }
+      }
+    },
+    "df-exit-door": {
+      "title": "Quanto costa chiudere",
+      "body": {
+        "v1": "{adviser} ha fatto il conto che nessuno voleva fare: per chiudere con {broker} servono {exitCost} €. Dentro c'è la merce, ci sono gli anticipi e una voce che si chiama «disturbo». Si può pagare e finirla qui. Se in cassa non bastano, il resto lo prenderanno in un altro modo.",
+        "v2": "«Uscire si può. Nessuno tiene nessuno.» {broker} scrive una cifra sul tovagliolo e lo gira verso di te: {exitCost} €. {adviser} lo piega e se lo mette in tasca. Per strada ti dice quello che pensi anche tu: fra un anno, sul tovagliolo, ci sarà scritto di più."
+      },
+      "choice": {
+        "leave": "Paghi e chiudi: {exitCost} €",
+        "stay": "Per adesso si va avanti"
+      },
+      "outcome": {
+        "leave": {
+          "title": "Un tovagliolo in meno",
+          "body": "Paghi quello che c'è da pagare, davanti a {adviser}, e non chiedi la ricevuta. Il numero sparisce dalla rubrica. Da domani ci saranno meno soldi, qualche saluto in meno, e forse una visita che non aspettavate."
+        },
+        "stay": {
+          "title": "Il mese prossimo",
+          "body": "Dici che se ne riparla il mese prossimo. {adviser} il tovagliolo non lo butta: lo mette nel quaderno, alla pagina del mese prossimo, e ti fa vedere dove."
+        }
+      }
+    },
+    "df-old-guard-table": {
+      "title": "{veteran} non si siede",
+      "body": {
+        "v1": "{veteran} resta in piedi, con il giubbotto addosso. «Una volta non avevamo una lira e non dovevamo un saluto a nessuno. Adesso quando arriva {broker} gli fate posto.» {keen}, dall'altra parte del tavolo, risponde che una volta in trasferta ci si andava in quindici.",
+        "v2": "«Io non faccio scenate. Ti chiedo solo chi comanda qui dentro, così so a chi dare gli auguri a Natale.» {veteran} è nel gruppo da prima di quasi tutti, e di {broker} non vuole sentir parlare. {keen} con quei soldi ha visto arrivare i pullman, e non capisce il problema."
+      },
+      "choice": {
+        "loosen": "Prometti di prendere le distanze",
+        "explain": "Spieghi a che cosa servono quei soldi",
+        "close": "Decidi tu, e hai deciso"
+      },
+      "outcome": {
+        "loosen": {
+          "title": "Una cosa alla volta",
+          "body": "Dici che da domani con {broker} si parla meno e si chiede meno. {veteran} si siede, finalmente. {keen} fa il conto di quello che salterà, a voce bassa ma non abbastanza."
+        },
+        "explainOk": {
+          "title": "Voce per voce",
+          "body": "Leggi le spese voce per voce: la stoffa, i pullman, gli avvocati. {veteran} non cambia idea, ma ascolta fino in fondo e chiede di vedere il quaderno anche il mese prossimo. Glielo prometti."
+        },
+        "explainBad": {
+          "title": "I conti degli altri",
+          "body": "Parli di stoffa e di pullman, e mentre parli ti accorgi che suona come una scusa. {veteran} ti lascia finire. «Ho capito. Lo dicevano uguale quelli prima di noi, e noi li abbiamo mandati via.»"
+        },
+        "close": {
+          "title": "Il giubbotto già addosso",
+          "body": "{veteran} prende le chiavi. Il giubbotto ce l'aveva già. {keen} ti dice che hai fatto bene, e lo ripete due volte. Sulla sedia di {veteran}, nelle sere dopo, ci appoggiano le giacche."
+        }
+      }
+    },
+    "df-newcomer-errands": {
+      "title": "{young} vuole dare una mano a {broker}",
+      "body": {
+        "v1": "{young} è nel gruppo da poco e ha già il telefono nuovo. «{broker} dice che cerca gente sveglia. Se per te va bene, io ci sono.» Te lo chiede per educazione, con la giacca in mano.",
+        "v2": "Da qualche settimana {young} arriva tardi, saluta in fretta e sa cose che non dovrebbe sapere. Stasera te lo dice chiaro: {broker} ha qualche commissione da dare, pagata, e a {young} quei soldi servono. «Mica vado via dal gruppo.»"
+      },
+      "choice": {
+        "let": "Che ci vada",
+        "inside": "Trovi a {young} qualcosa da fare con voi",
+        "forbid": "Con {broker} ci parli tu e basta"
+      },
+      "outcome": {
+        "let": {
+          "title": "Due telefoni",
+          "body": "Dopo un mese {young} ha due telefoni e paga da bere. In curva c'è ancora, ma nell'intervallo esce a rispondere. {broker} ti fa i complimenti per i ragazzi che tirate su."
+        },
+        "insideOk": {
+          "title": "Le chiavi del materiale",
+          "body": "Affidi a {young} il materiale: aste, teli, un elenco da rifare. Non paga niente e pesa parecchio. La prima sera brontola, la seconda porta un'etichettatrice. Di {broker} non parla più, almeno con te."
+        },
+        "insideBad": {
+          "title": "Un lavoro gratis",
+          "body": "Proponi di riordinare il materiale. {young} chiede quanto si prende, e tu rispondi quello che prendete tutti. Ride, non per cattiveria. Il giorno dopo manda a dire che non riesce a venire."
+        },
+        "forbid": {
+          "title": "Un ordine",
+          "body": "Dici no e dici anche perché, in due parole. {young} guarda gli altri per vedere se ridono. Obbedisce. Da quella sera, quando arrivi, mette il telefono a faccia in giù."
+        }
+      }
+    },
+    "df-police-questions": {
+      "title": "In questura non si parla di cori",
+      "body": {
+        "v1": "Ti convocano in questura alle nove del mattino. L'ispettore ha due fogli davanti e su nessuno dei due c'è scritto il nome di una partita. Vuole sapere da quanto conosci {broker}. {careful} ti aspetta sotto, in macchina, con il motore acceso.",
+        "v2": "«Di striscioni parliamo un'altra volta.» L'ispettore ti offre una sedia e ti chiede di {broker}: dove vi siete conosciuti, quante volte vi siete visti, chi c'era. Alcune risposte, si capisce, le ha già. {careful} ti aveva detto di non presentarti senza un avvocato."
+      },
+      "choice": {
+        "silent": "Non hai niente da dire",
+        "half": "Dici il minimo, per togliervi di mezzo",
+        "lawyer": "Torni con un avvocato: 120 € dalla cassa legale"
+      },
+      "outcome": {
+        "silent": {
+          "title": "Venti minuti di orologio",
+          "body": "Ripeti che non hai niente da dire, e l'ispettore scrive anche quello. Venti minuti in tutto. In macchina {careful} non chiede com'è andata: chiede se hai firmato qualcosa. No. «Allora torneranno loro.»"
+        },
+        "half": {
+          "title": "Il minimo",
+          "body": "Dici il minimo: un nome che avevano già, due date sbagliate apposta di poco. L'ispettore ringrazia, e quel grazie ti resta addosso. {careful} ti legge in faccia che non hai taciuto del tutto. Non servirà dirlo agli altri, perché lo sapranno."
+        },
+        "lawyer": {
+          "title": "La stessa sedia, due giorni dopo",
+          "body": "Ci torni due giorni dopo con l'avvocato, che parla quasi sempre al posto tuo. Dalla cassa legale escono 120 €. Le domande diventano più corte. {careful} segna la spesa e accanto, fra parentesi, il motivo."
+        }
+      }
+    },
+    "df-tickets-wrong-hands": {
+      "title": "Due biglietti, ma non per noi",
+      "body": {
+        "v1": "{newcomer} cercava due biglietti per la prossima partita, per il fratello e per un amico. «Finiti», gli hanno detto. Poi al bar li ha visti passare da una tasca all'altra, a un prezzo che sul biglietto non c'è scritto. Erano quelli che arrivano da {broker}.",
+        "v2": "«Io sono del gruppo e pago come uno che passa per strada. Anzi, di più.» {newcomer} ha in mano il telefono con il messaggio: due posti per la prossima, il doppio del prezzo. Chi li vende lo conoscete tutti. I biglietti sono quelli di {broker}."
+      },
+      "choice": {
+        "ask": "Chiedi a {broker} due posti per {newcomer}",
+        "rule": "Prima i nostri, al prezzo giusto: 60 € in meno in cassa",
+        "shrug": "Funziona così, non ci puoi fare niente"
+      },
+      "outcome": {
+        "askOk": {
+          "title": "Due posti in una busta",
+          "body": "Una telefonata, e i due posti saltano fuori al prezzo giusto. {newcomer} ti abbraccia. {broker} ha detto «per te, questo e altro», e sull'altro non è sceso nei dettagli."
+        },
+        "askBad": {
+          "title": "Un'altra volta",
+          "body": "{broker} ti dice che per questa partita è tardi, ma che se ne ricorderà. Adesso hai un debito per una cortesia che non ti ha fatto nessuno. {newcomer} il fratello lo porterà al bar, a vederla in televisione."
+        },
+        "rule": {
+          "title": "Una riga sul quaderno",
+          "body": "La regola è corta: prima chi è del gruppo, al prezzo scritto sul biglietto. La differenza ce la mette la cassa, 60 € solo questa volta. {newcomer} ha i suoi due posti. Chi li vendeva al bar cambia bar."
+        },
+        "shrug": {
+          "title": "Un amico in meno",
+          "body": "Allarghi le braccia. {newcomer} dice «va bene» e non va bene. Al fratello racconta che erano esauriti. All'amico racconta com'è andata davvero."
+        }
+      }
+    },
+    "df-curva-rumours": {
+      "title": "Quello che dicono di voi a pochi gradoni",
+      "body": {
+        "v1": "Con il gruppo {otherGroup} già vi salutate appena. Adesso {otherLeader} dice in giro che la curva voi la state vendendo un pezzo alla volta, e fa un nome: {broker}. {mate} l'ha sentito con le sue orecchie, in mezzo a gente che annuiva.",
+        "v2": "«Chiedi ai tuoi chi li paga.» La frase è di {otherLeader}, che guida il gruppo {otherGroup}, e a {mate} è arrivata in faccia davanti a mezza curva. Il nome di {broker} lo sapevano già. {mate} vuole sapere che cosa si risponde."
+      },
+      "choice": {
+        "table": "Ti siedi con {otherLeader} e dici come stanno le cose",
+        "deny": "Neghi, con calma",
+        "hard": "Che il gruppo {otherGroup} guardi in casa propria"
+      },
+      "outcome": {
+        "table": {
+          "title": "Due sedie",
+          "body": "Vi sedete in due, senza nessuno intorno, e non racconti storie. {otherLeader} ascolta e non la usa contro di te, almeno per ora. Vuole una cosa sola: che {broker} dalle parti del gruppo {otherGroup} non si veda. Il giorno dopo i vostri ti chiedono che bisogno c'era di dare spiegazioni."
+        },
+        "denyOk": {
+          "title": "Un caffè lungo",
+          "body": "Neghi senza alzare la voce e cambi discorso al momento giusto. {otherLeader} non ti crede del tutto. Ma davanti agli altri non ha niente in mano, e lascia cadere la cosa."
+        },
+        "denyBad": {
+          "title": "Un dettaglio di troppo",
+          "body": "«E allora la macchina fuori dal bar di chi era?» Non avevi preparato una risposta. {otherLeader} non aggiunge altro, perché non serve. La sera la storia della macchina la conoscono anche quelli in alto."
+        },
+        "hard": {
+          "title": "Ognuno a casa sua",
+          "body": "Mandi a dire che ognuno si occupi dei propri, e che i loro sono sempre meno. {mate} riferisce parola per parola e forse ci aggiunge qualcosa. Da quel giorno, sulle scale, con il gruppo {otherGroup} non ci si sposta più per far passare."
+        }
+      }
+    },
+    "df-board-question": {
+      "title": "Un punto che non era all'ordine del giorno",
+      "body": {
+        "v1": "Il direttivo ha finito, le sedie già si spostano. {critic} resta con la penna in mano. «Mettiamo a verbale anche {broker}, o di {broker} non si parla?» {boss} si infila la giacca. Hai parlato poco, stasera, e adesso aspettano te.",
+        "v2": "{critic} ti ha scritto prima della riunione: «Stasera lo dico. Mi serve che non resti in silenzio». Lo dice, infatti: vuole sapere quanto entra da {broker} e che cosa chiede in cambio. {boss} risponde che non è il momento. Poi guarda dalla tua parte."
+      },
+      "choice": {
+        "support": "Dici che è una domanda giusta",
+        "private": "Ne parli dopo, a quattr'occhi con {boss}",
+        "pass": "Guardi l'ora"
+      },
+      "outcome": {
+        "support": {
+          "title": "Le sedie tornano al posto",
+          "body": "Dici che la domanda è giusta, e le sedie tornano sotto al tavolo. {boss} risponde a metà, poi a tre quarti. Si va avanti fino all'una. {critic} scrive tutto. {boss} uscendo saluta ognuno per nome, tranne te."
+        },
+        "privateOk": {
+          "title": "In macchina, con il riscaldamento acceso",
+          "body": "Ne parlate in macchina, sotto casa di {boss}, con il riscaldamento acceso. Non ti dà ragione. Dice però che qualche telefonata si può anche non farla, e il giorno dopo una non la fa. {critic} avrebbe preferito sentirlo a verbale."
+        },
+        "privateBad": {
+          "title": "Il portone",
+          "body": "«Se hai qualcosa da dirmi, me lo dici dentro.» {boss} chiude il portone e la conversazione. {critic} viene a saperlo e scuote la testa: dentro, appunto, era il posto giusto."
+        },
+        "pass": {
+          "title": "L'ora",
+          "body": "È tardi, lo dici tu e lo pensano in tanti. {boss} spegne la luce. {critic} tappa la penna e sul verbale lascia tre righe bianche, che nessuno chiede di riempire."
+        }
+      }
+    },
+    "df-lean-months": {
+      "title": "Una riga in meno fra le entrate",
+      "body": {
+        "v1": "Da quando avete chiuso quella porta, sul quaderno c'è una riga in meno. {counter} l'ha lasciata bianca invece di toglierla. «Si dorme meglio, d'accordo. Ma la stoffa per il prossimo striscione chi la paga?»",
+        "v2": "{counter} mette sul tavolo il quaderno e una calcolatrice con il nastro. Senza i soldi che arrivavano da fuori, le entrate sono quelle di una volta. Le spese no. «A me va bene così, sia chiaro. Però il conto te lo devo far vedere.»"
+      },
+      "choice": {
+        "quota": "Chiedi qualcosa in più a tutti",
+        "pocket": "Metti 100 € tuoi",
+        "cut": "Si fa con quello che c'è"
+      },
+      "outcome": {
+        "quotaOk": {
+          "title": "Quello che ognuno può",
+          "body": "Lo spieghi in cinque minuti, senza giri. Alla fine pagano quasi tutti, e chi non può porta due barattoli di vernice. {counter} scrive nella riga bianca: «noi»."
+        },
+        "quotaBad": {
+          "title": "Prima si stava meglio",
+          "body": "Qualcuno paga, parecchi promettono. Da un tavolo in fondo arriva la frase che aspettavi: prima si stava meglio. {counter} incolonna quaranta euro e chiude la calcolatrice."
+        },
+        "pocket": {
+          "title": "Due banconote",
+          "body": "Lasci 100 € sul quaderno. {counter} ti chiede se è un prestito. Dici di no, e allora li scrive con il tuo nome accanto, anche se gli avevi chiesto di non farlo."
+        },
+        "cut": {
+          "title": "Stoffa corta",
+          "body": "Meno stoffa, meno colori, un furgone invece di due. {counter} taglia le voci con il righello. Dagli altri settori si vede che lo striscione è più piccolo, e qualcuno lo fa notare."
+        }
+      }
+    },
+    "df-boxes-in-the-corner": {
+      "title": "Scatoloni in un angolo della sede",
+      "body": {
+        "v1": "In sede ci sono sei scatoloni che alla riunione nessuno ha nominato. {mate} ne ha aperto uno con le chiavi di casa: sciarpe, nuove, senza un'etichetta. «Le ha mandate {broker}», dice. Lo dice piano, anche se ci siete solo voi due.",
+        "v2": "Per arrivare ai tamburi bisogna spostare gli scatoloni. Ieri non c'erano. {mate} legge ad alta voce quello che c'è scritto sopra, cioè niente, poi alza un lembo: sciarpe. «Roba di {broker}. {boss} ha detto di non toccarle.»"
+      },
+      "choice": {
+        "quiet": "Prendi il tamburo e richiudi",
+        "ask": "Alla prossima riunione chiedi che cosa sono",
+        "take": "Te ne metti qualcuna nello zaino, da rivendere"
+      },
+      "outcome": {
+        "quiet": {
+          "title": "Nastro marrone",
+          "body": "Rimettete il nastro come stava. {mate} ci passa sopra il pollice due volte. La settimana dopo gli scatoloni sono quattro, poi di nuovo sei, e al tamburo ci si arriva di lato."
+        },
+        "ask": {
+          "title": "Una mano alzata",
+          "body": "Alzi la mano e chiedi degli scatoloni. {boss} risponde che sono una cosa temporanea, e qualcuno domanda quanto dura una cosa temporanea. Poi le domande le fanno anche gli altri. {mate} ti siede accanto, e di solito non lo fa."
+        },
+        "takeOk": {
+          "title": "45 € in tasca",
+          "body": "Le vendi in due giorni, fuori dal giro. Sono 45 €. Nessuno ha contato gli scatoloni, o almeno nessuno è venuto a dirtelo."
+        },
+        "takeBad": {
+          "title": "Ne mancavano sei",
+          "body": "Le avevano contate. {boss} non alza la voce, ti chiede solo se i 45 € ti servivano. Puoi tenerli. In sede, da quella sera, quando cerchi qualcosa qualcuno viene a cercarla con te."
+        }
+      }
+    },
+    "df-an-hour-paid": {
+      "title": "Un'ora pagata bene",
+      "body": {
+        "v1": "{mate} ti prende sottobraccio uscendo. «Domani sera serve una persona in più. Un'ora in piedi vicino a un banco, niente di strano. 50 €.» Chi paga è {broker}. Chi c'era la volta scorsa non ha avuto problemi, dice {mate}, e lo dice due volte.",
+        "v2": "Il messaggio di {mate} arriva tardi: «Domani hai un'ora? 50 € in mano». Poi un secondo: «È per {broker}, ma è una cosa tranquilla». Poi un terzo, con il pollice in su, prima che tu abbia risposto."
+      },
+      "choice": {
+        "go": "Ci vai: 50 €",
+        "decline": "Domani non puoi",
+        "raise": "Racconti in riunione che cosa vi chiedono di fare"
+      },
+      "outcome": {
+        "goOk": {
+          "title": "Un'ora e dieci",
+          "body": "Stai in piedi un'ora e dieci accanto a {mate}. La gente passa, guarda il banco, guarda voi, e compra da un'altra parte oppure compra in fretta. I 50 € sono due banconote nuove, piegate in quattro."
+        },
+        "goBad": {
+          "title": "Una foto dal finestrino",
+          "body": "Dopo mezz'ora una macchina rallenta, e dal finestrino qualcuno fa una foto. I 50 € li prendi lo stesso. Due giorni dopo, in curva, ti chiedono se hai cambiato mestiere."
+        },
+        "decline": {
+          "title": "Un pollice in giù",
+          "body": "Dici che hai un impegno, e {mate} non ti chiede quale. Ci va un altro. Per qualche giorno, quando si parla di soldi, {mate} trova il modo di nominarti."
+        },
+        "raise": {
+          "title": "Detto davanti a tutti",
+          "body": "Lo dici in riunione, senza fare il nome di {mate}: in giro si pagano i nostri per stare in piedi davanti ai banchi. Si capisce benissimo di chi parli. {boss} ti ringrazia con una faccia che non ringrazia, e la discussione parte lo stesso."
+        }
+      }
+    },
+    "df-empty-place": {
+      "title": "Il posto vuoto accanto al tuo",
+      "body": {
+        "v1": "Oggi {mate} in curva non c'era. Al deflusso hai capito dov'era: in mezzo al parcheggio, con una pettorina gialla e una mazzetta di tagliandi. «Il lavoro me l'ha trovato {broker}. Solo quando si gioca in casa.» Cioè quando si canta.",
+        "v2": "All'intervallo il posto di {mate} era ancora vuoto. Uscendo hai capito perché: pettorina gialla, braccio alzato, a far girare le macchine nel piazzale. Il lavoro viene da {broker}. {mate} ti fa un cenno e continua, perché dietro suonano."
+      },
+      "choice": {
+        "quiet": "Ricambi il cenno e vai",
+        "talk": "Aspetti la fine del turno",
+        "inside": "Ne parli in riunione: la curva si svuota così",
+        "join": "Chiedi se c'è una pettorina anche per te"
+      },
+      "outcome": {
+        "quiet": {
+          "title": "Un cenno",
+          "body": "Ricambi il cenno. La volta dopo il posto è di nuovo vuoto, e quelli di fianco si sono già allargati."
+        },
+        "talkOk": {
+          "title": "A fine turno",
+          "body": "Aspetti finché il piazzale è vuoto. Parlate di soldi, di affitto, e poi di un coro che senza la sua voce non parte. {mate} promette almeno i secondi tempi. Ti fa vedere le mani: nere di tagliandi."
+        },
+        "talkBad": {
+          "title": "«A te chi lo paga, l'affitto?»",
+          "body": "«A te chi lo paga, l'affitto?» {mate} si sfila la pettorina e la piega con cura, per non guardarti. Non era un rimprovero, ma è arrivato così."
+        },
+        "inside": {
+          "title": "Quanti ne mancano",
+          "body": "Chiedi quanti dei nostri, oggi, erano fuori a lavorare invece che dentro. Si mettono a contare, e il conto non piace a nessuno. {boss} sposta il discorso sulla trasferta, ma la domanda ormai è sul tavolo. {mate} viene a sapere chi l'ha fatta."
+        },
+        "join": {
+          "title": "Una pettorina anche per te",
+          "body": "Per questa sera c'è da far uscire le ultime macchine e da raccogliere i coni: 40 €. {mate} ti insegna il gesto con il braccio. Dei vostri, intanto, ne passano una dozzina a piedi, con le sciarpe al collo, e vi riconoscono tutti."
+        }
+      }
+    },
+    "df-a-debt-in-the-group": {
+      "title": "Una cifra che cresce",
+      "body": {
+        "v1": "{mate} ti racconta tutto insieme, guardando la strada: un momento storto, e un prestito dagli amici di {broker}. È quasi restituito, ma quel «quasi» si sposta ogni mese. «Ieri erano sotto casa. Solo per salutare.»",
+        "v2": "«Duecento euro, e per questo mese sono a posto.» {mate} il numero degli amici di {broker} l'aveva avuto nel gruppo, e sembrava un favore. Adesso risponde al telefono al primo squillo, e quando non squilla lo controlla."
+      },
+      "choice": {
+        "lend": "Tiri fuori 200 €",
+        "along": "Ci vai anche tu, la prossima volta che passano",
+        "inside": "Lo dici nel gruppo: quel numero l'ha avuto qui",
+        "quiet": "Non sai che cosa dire"
+      },
+      "outcome": {
+        "lend": {
+          "title": "Per questo mese",
+          "body": "Li prendi dai tuoi e glieli dai in una busta della farmacia. {mate} vorrebbe scriverti una ricevuta. Per questo mese è a posto. Del prossimo nessuno dei due parla."
+        },
+        "alongOk": {
+          "title": "In due sul marciapiede",
+          "body": "Siete in due sul marciapiede, e loro non se l'aspettavano. Parli poco e ti fai dire una cifra, quella definitiva, e una data. Salutano con educazione. {mate} quella sera riesce a mangiare."
+        },
+        "alongBad": {
+          "title": "Anche il tuo nome",
+          "body": "Ti ascoltano, poi ti chiedono come ti chiami e se abiti in zona. La cifra resta quella. {mate} ti dice grazie lo stesso. Per una settimana, rientrando, guardi le macchine parcheggiate."
+        },
+        "inside": {
+          "title": "Il numero sul foglietto",
+          "body": "Lo dici senza dire chi. Il foglietto con il numero, però, nel gruppo l'hanno avuto in tanti, e qualcuno abbassa gli occhi. {boss} sostiene che siete tutti maggiorenni. {mate} ti aveva chiesto di non parlarne."
+        },
+        "quiet": {
+          "title": "Un momento storto",
+          "body": "Dici che passerà. {mate} annuisce e cambia discorso, e quando vi salutate guarda a destra e a sinistra prima di attraversare, anche se la strada è chiusa al traffico."
+        }
+      }
+    },
+    "df-said-out-loud": {
+      "title": "{critic} lo dice ad alta voce",
+      "body": {
+        "v1": "Riunione, fine serata, metà della gente ha già la sciarpa al collo. {critic} si alza: «Io volevo sapere se siamo ancora un gruppo o se lavoriamo per {broker}». Le sciarpe si fermano. {boss} sorride e chiede chi altro la pensa così.",
+        "v2": "{critic} in riunione non parla mai, e forse per questo si sente ogni parola: ormai si saluta prima {broker} e poi i vecchi, e qualcuno dovrebbe vergognarsi. {boss} fa il giro dei presenti con gli occhi, e arriva a te."
+      },
+      "choice": {
+        "stand": "Dici che la pensi così anche tu",
+        "defend": "Dici che senza quei soldi si sta fermi",
+        "silent": "Ti guardi le scarpe"
+      },
+      "outcome": {
+        "stand": {
+          "title": "In due, poi in cinque",
+          "body": "Ti alzi anche tu. Per qualche secondo siete in due, e sono secondi lunghi, poi una sedia si sposta, e un'altra. {boss} smette di sorridere e comincia a rispondere. Fuori {critic} ti offre una sigaretta, anche se sa che non è il caso di restare lì a parlare."
+        },
+        "defend": {
+          "title": "Il conto dei pullman",
+          "body": "Ricordi a tutti quanto costa un pullman e chi lo ha pagato l'ultima volta. Il discorso funziona, {boss} batte la mano sul tavolo. {critic} si rimette a sedere. All'uscita ti saluta per cognome."
+        },
+        "silent": {
+          "title": "Le scarpe",
+          "body": "Hai i lacci in ordine. Ce li hanno quasi tutti, a giudicare da quanti li controllano. {boss} dice «bene, allora buonanotte». {critic} resta in piedi ancora un momento, poi cerca la giacca."
+        }
+      }
     }
   },
   "newGame": {
@@ -18596,9 +19134,11 @@
       "legalFund": "Versati in cassa legale",
       "banned": "Per i diffidati",
       "solidarity": "Solidarietà",
+      "dealingsOut": "Soldi da fuori, uscite",
       "eventsIn": "Eventi e compiti, entrate",
       "eventsOut": "Eventi e compiti, uscite",
       "merger": "Gruppi uniti a noi",
+      "dealingsIn": "Soldi da fuori, entrate",
       "merchIn": "Merchandising, vendite",
       "merchOut": "Merchandising, produzione",
       "fundraising": "Raccolte e feste",
@@ -18711,7 +19251,10 @@
       "truceBroken": "Tregua rotta",
       "bannedHelped": "Fatto qualcosa per i diffidati",
       "bannedForgotten": "Diffidati lasciati soli",
-      "solidarity": "Aiutato chi non è della curva"
+      "solidarity": "Aiutato chi non è della curva",
+      "dealingsTaken": "Presi soldi da gente di fuori",
+      "dealingsRefused": "Detto di no a certi soldi",
+      "dealingsLeft": "Chiuso con certa gente"
     },
     "clash": {
       "outnumbered": "eravate almeno il doppio. Così vince chiunque, e lo sanno tutti.",
@@ -22181,6 +22724,16 @@
         "body": "Finisce senza risultati la campagna contro {cause}, cominciata dal gruppo {group}. Gli stadi tornano a cantare dal primo minuto."
       }
     },
+    "dealings": {
+      "inquiry": {
+        "title": "Curva, si indaga sui soldi",
+        "body": "Gli investigatori vogliono sapere da dove arriva una parte dei soldi del gruppo {group}. Alcune persone sono state fermate e sentite. Dal gruppo, per ora, nessuna risposta."
+      },
+      "others": {
+        "title": "Controlli su un gruppo della curva",
+        "body": "Sono in corso accertamenti sui conti del gruppo {group}. In curva se ne parlava da settimane, sempre a bassa voce."
+      }
+    },
     "truce": {
       "made": {
         "title": "Tregua fra le curve {club, del} e {truceClub, del}",
@@ -24999,6 +25552,72 @@
     "returnDo": "Rimetti",
     "returnHint": "Li metti di tasca tua, tutti insieme, e solo finché nessuno sta controllando. Le voci restano."
   },
+  "dealingsMsg": {
+    "taken": {
+      "title": "Una voce nuova nei conti",
+      "body": "Il direttivo lo viene a sapere a cose fatte: da questo mese {broker} porta al gruppo {group} {monthly} € al mese. Nei conti la cifra c'è, la spiegazione no."
+    },
+    "over": {
+      "title": "Quel numero non risponde più",
+      "body": "Chi guida il gruppo {group} ha chiuso con {broker}. Ha pagato quello che c'era da pagare e non ne ha parlato volentieri. Da questo mese in cassa entra di meno."
+    },
+    "left": {
+      "title": "Chiuso",
+      "body": "Il gruppo {group} ha pagato {paid} €, e con {broker} è finita. Da questo mese si torna a contare sulle quote e sul banchetto."
+    },
+    "leftShort": {
+      "title": "Chiuso, ma non pari",
+      "body": "In cassa c'erano {paid} €, e ne mancavano {missing}. {broker} ha preso quelli e ha detto che per il resto ci sarà tempo. In giro lo hanno già saputo, e il gruppo {group} non ci ha fatto una bella figura."
+    },
+    "inherited": {
+      "title": "Insieme alle chiavi, un numero di telefono",
+      "body": "Chi guidava il gruppo {group} prima di te prendeva soldi da {broker}: {monthly} € al mese, e ogni tanto un favore in cambio. Per chiudere servono {cost} €. Adesso quel telefono squilla a te."
+    },
+    "inquiry": {
+      "title": "Domande sui soldi del gruppo",
+      "body": "Sono passati da alcuni dei vostri a chiedere di {broker} e dei soldi del gruppo {group}. Persone fermate: {stopped}. Per un po' non arriverà niente, e chi prima chiamava ogni settimana farà finta di non conoscervi."
+    },
+    "trouble": {
+      "place": {
+        "title": "La serratura",
+        "body": "Di notte qualcuno è entrato dove tenete il materiale. Non manca niente: hanno solo messo tutto per terra. Per sistemare se ne vanno {amount} €. Nessuno ha lasciato un biglietto, e nel gruppo {group} nessuno ne ha bisogno."
+      },
+      "people": {
+        "title": "Sotto casa",
+        "body": "Due dei vostri hanno trovato qualcuno ad aspettarli sotto casa. Solo parole, dette con calma, e il nome di {broker} alla fine. Da ieri, nel gruppo {group}, la sera si torna in compagnia."
+      },
+      "law": {
+        "title": "Qualcuno ha parlato",
+        "body": "In questura sanno una cosa che avevate detto in quattro. Chi l'abbia raccontata non si può dimostrare, ma uno dei quattro lavora per {broker}. Sul gruppo {group} adesso ci sono più occhi."
+      }
+    }
+  },
+  "dealingsUi": {
+    "title": "Soldi da fuori",
+    "from": "Arrivano da {broker}: {amount} al mese.",
+    "frozen": "Fino {date, al_day} non arriva niente.",
+    "deal": "{kind}, {since, dal_day}",
+    "kind": {
+      "merch": "Merce da vendere",
+      "tickets": "Biglietti",
+      "services": "Lavori attorno allo stadio",
+      "lenders": "Prestiti alla gente"
+    },
+    "tie": {
+      "loose": "Chiamano di rado, e un no costa ancora poco.",
+      "usual": "Sentirsi è diventata un'abitudine.",
+      "tight": "Contano su di voi, e lo fanno pesare.",
+      "total": "Ormai certe cose le decidono quasi loro."
+    },
+    "leave": {
+      "name": "Chiudere con {broker}",
+      "button": "Chiudi",
+      "hint": "Costa {cost}. Più si aspetta, più costa.",
+      "short": "In cassa mancano {missing}: il resto si paga con il Rispetto e con qualche guaio.",
+      "confirm": "Il gruppo paga {cost} e da questo mese non entra più niente. Per un paio di anni non si farà vivo nessuno.",
+      "confirmShort": "Servono {cost}, e in cassa ne mancano {missing}. Quelli che ci sono se ne vanno tutti, e per il resto il gruppo perde Rispetto e si aspetta qualche guaio. Da questo mese non entra più niente."
+    }
+  },
   "purseUi": {
     "pocket": "In tasca",
     "salary": "Stipendio mensile",
@@ -26105,7 +26724,8 @@
       "allies": "l'aiuto agli amici",
       "movement": "la campagna nazionale",
       "banned": "l'aiuto ai diffidati",
-      "solidarity": "la solidarietà"
+      "solidarity": "la solidarietà",
+      "dealings": "i soldi che arrivano da fuori"
     },
     "attribute": {
       "voice": "Quanto arriva lontano la voce. Con la Resistenza fa il volume della curva, con la Conoscenza cori decide come esce un coro, con la Leadership quanto vale il lanciacori. Cresce stando in curva; passati i quarant'anni può calare.",
@@ -26314,9 +26934,11 @@
         "legalFund": "Soldi passati dalla cassa del gruppo a quella legale.",
         "banned": "Collette e visite per chi dei vostri ha un DASPO.",
         "solidarity": "Quello che il gruppo ha dato a chi, fuori dalla curva, ne aveva bisogno.",
+        "dealingsOut": "Quello che è servito per chiudere, o per rimettere a posto dopo un no.",
         "eventsIn": "Soldi arrivati con una scelta nell'Inbox o con un compito.",
         "eventsOut": "Soldi spesi per una scelta nell'Inbox o per un compito.",
         "merger": "La cassa di un gruppo che si è unito al vostro.",
+        "dealingsIn": "Quello che porta chi con la curva non c'entra. Aiuta la cassa, e costa in altri modi.",
         "merchIn": "Sciarpe, felpe, magliette e adesivi venduti al banchetto.",
         "merchOut": "La merce ordinata. Si paga subito e si vende un po' alla volta.",
         "fundraising": "Quello che hanno portato le raccolte fra i membri, le collette allo stadio e le feste.",
@@ -26513,6 +27135,7 @@
         "thisSeason": "Entrate meno uscite, da luglio a oggi.",
         "expected": "Quanto ci sarà in cassa se non cambia niente. Imprevisti e spese legali non si possono prevedere.",
         "accounts": "Chi tiene la cassa e quanto è in ordine. Molte spese senza ricevuta possono voler dire disordine, o che qualcuno si serve da solo.",
+        "dealings": "Soldi che arrivano da gente che con la curva non c'entra. Entrano ogni mese, ma con il tempo chiedono favori, consumano l'Onore e attirano le indagini. Chiudere si può sempre: più si aspetta, più costa.",
         "own": "Tieni tu la cassa, e puoi servirtene. Ogni volta si parla un po' di più, e un controllo può scoprirti.",
         "merch": "Sciarpe, felpe, magliette e adesivi. Più il gruppo è rispettato, più la gente li vuole; conta anche chi sta al banchetto.",
         "fund": "Una raccolta porta soldi subito e costa un po' di morale. Una festa si paga prima e rende se la gente viene; se riesce, il gruppo ne esce più unito.",

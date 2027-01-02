@@ -33,6 +33,7 @@
     { "prefix": "news.match.supportFlat", "lean": -1 },
     { "prefix": "news.clubLife.campaign", "lean": 0 },
     { "prefix": "news.movement.", "lean": 0 },
+    { "prefix": "news.dealings.inquiry", "lean": -1 },
     { "prefix": "news.clubLife.closed-sector", "lean": -1 },
     { "prefix": "news.clubLife.outside", "lean": 0 },
     { "prefix": "news.clubLife.agreement", "lean": 1 },

@@ -27,6 +27,8 @@ export interface Rebirth {
   ideology: AggregateGroup['ideology'];
   ideologyPosition: number;
   stats: AggregateGroup['stats'];
+  /** Honour it had. Missing = neutral. */
+  honour?: number;
 }
 
 /** The protagonist's group has ended: he can join another one or found his own. */

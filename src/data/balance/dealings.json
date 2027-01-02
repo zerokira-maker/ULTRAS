@@ -1,0 +1,51 @@
+{
+  "minPeople": 60,
+  "minRespect": 30,
+  "kinds": {
+    "merch": { "perPerson": 0.2, "max": 40, "accept": 8, "grow": 1.2, "weight": 1, "npc": 1, "after": { "days": 0, "dependence": 0 } },
+    "tickets": { "perPerson": 0.25, "max": 50, "accept": 10, "grow": 1, "weight": 1.3, "npc": 0.8, "after": { "days": 180, "dependence": 14 } },
+    "services": { "perPerson": 0.35, "max": 60, "accept": 12, "grow": 1, "weight": 1.7, "npc": 0.5, "after": { "days": 240, "dependence": 30 } },
+    "lenders": { "perPerson": 0.45, "max": 70, "accept": 15, "grow": 1.2, "weight": 2.4, "npc": 0.3, "after": { "days": 365, "dependence": 50 } }
+  },
+  "income": { "min": 20, "step": 5 },
+  "offer": { "first": 0.07, "next": 0.3 },
+  "refused": { "days": 540, "dependence": -3 },
+  "words": [20, 45, 70],
+  "month": { "honour": 0.1, "cohesion": -0.5, "mood": -0.15, "oldGuard": 2 },
+  "favour": {
+    "base": 0.05,
+    "dependence": 0.25,
+    "gapDays": 45,
+    "done": {
+      "dependence": 3,
+      "honour": 0.3,
+      "cost": { "silence": { "cohesion": -1.5 }, "people": { "heat": 3 }, "curva": { "curva": -3 } }
+    },
+    "refused": { "dependence": -4, "freezeDays": 45, "trouble": 0.25, "troubleDependence": 0.5 }
+  },
+  "trouble": {
+    "place": { "cash": 90, "cohesion": -1 },
+    "people": { "morale": -3, "cohesion": -2, "respect": -1 },
+    "law": { "heat": 5 }
+  },
+  "door": { "min": 25, "gapDays": 270, "chance": 0.3 },
+  "inquiry": {
+    "base": 0.004,
+    "kind": 0.003,
+    "dependence": 0.02,
+    "heat": 0.015,
+    "gapDays": 300,
+    "freezeDays": 60,
+    "twoFrom": 50,
+    "effects": { "heat": 8, "leaderHeat": 6, "image": -5, "club": -6, "cohesion": -2 }
+  },
+  "exit": {
+    "base": 200,
+    "dependence": 10,
+    "month": 20,
+    "monthsMax": 36,
+    "quietDays": 720,
+    "missing": { "stepsMax": 8, "respect": -1.5, "cohesion": -1, "heat": 2 }
+  },
+  "npc": { "base": 0.25, "honesty": 0.25, "poor": 0.15, "poorBelow": 300, "honour": 0.2, "favour": 0.6, "out": 0.015, "inform": 0.2, "short": 0.4 }
+}

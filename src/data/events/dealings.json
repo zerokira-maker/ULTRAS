@@ -1,0 +1,2097 @@
+{
+  "events": [
+    {
+      "id": "df-offer-merch",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "offer": "merch"
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "accept",
+              "kind": "merch"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-merch.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuse"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-merch.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-offer-tickets",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "offer": "tickets"
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "accept",
+              "kind": "tickets"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-tickets.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuse"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-tickets.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-offer-services",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "offer": "services"
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "accept",
+              "kind": "services"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-services.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuse"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-services.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-offer-lenders",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "offer": "lenders"
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "accept",
+              "kind": "lenders"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -6
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-lenders.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "refuse",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuse"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.df-offer-lenders.outcome.refuse"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "refuse",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-favour-silence",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true
+        }
+      ],
+      "actors": {
+        "witness": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "witness",
+      "choices": [
+        {
+          "id": "do",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "favour"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.df-favour-silence.outcome.do"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuseFavour"
+            },
+            {
+              "type": "relation",
+              "actor": "witness",
+              "delta": 4
+            },
+            {
+              "type": "message",
+              "key": "event.df-favour-silence.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-favour-people",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true
+        }
+      ],
+      "actors": {
+        "keen": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        }
+      },
+      "subject": "keen",
+      "choices": [
+        {
+          "id": "do",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "favour"
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4,
+              "target": "keen"
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.df-favour-people.outcome.do"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuseFavour"
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.df-favour-people.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-favour-curva",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true
+        }
+      ],
+      "actors": {
+        "steward": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "steward",
+      "choices": [
+        {
+          "id": "do",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "favour"
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "relation",
+              "actor": "steward",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.df-favour-curva.outcome.do"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "refuseFavour"
+            },
+            {
+              "type": "relation",
+              "actor": "steward",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.df-favour-curva.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-exit-door",
+      "phase": "chain",
+      "repeatable": true,
+      "cooldownDays": 0,
+      "important": true,
+      "leaderOnly": true,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true
+        }
+      ],
+      "actors": {
+        "adviser": {
+          "pick": "groupMember"
+        }
+      },
+      "subject": "adviser",
+      "choices": [
+        {
+          "id": "leave",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "message",
+              "key": "event.df-exit-door.outcome.leave"
+            },
+            {
+              "type": "relation",
+              "actor": "adviser",
+              "delta": 4
+            },
+            {
+              "type": "dealings",
+              "op": "leave"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "adviser",
+              "delta": -5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.df-exit-door.outcome.stay"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "stay",
+      "expiresInDays": 7
+    },
+    {
+      "id": "df-old-guard-table",
+      "phase": "evening",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "min": 20
+        }
+      ],
+      "actors": {
+        "veteran": {
+          "pick": "groupMember",
+          "minYears": 8
+        },
+        "keen": {
+          "pick": "groupMember",
+          "maxYears": 6
+        }
+      },
+      "subject": "veteran",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "loosen",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.df-old-guard-table.outcome.loosen"
+            }
+          ]
+        },
+        {
+          "id": "explain",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "leadership"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "veteran",
+                  "delta": 2
+                },
+                {
+                  "type": "practice",
+                  "key": "communication",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-old-guard-table.outcome.explainOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "veteran",
+                  "delta": -5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-old-guard-table.outcome.explainBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "close",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "veteran",
+              "delta": -8
+            },
+            {
+              "type": "relation",
+              "actor": "keen",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.df-old-guard-table.outcome.close"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "explain"
+    },
+    {
+      "id": "df-newcomer-errands",
+      "phase": "evening",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "min": 15
+        }
+      ],
+      "actors": {
+        "young": {
+          "pick": "groupMember",
+          "maxYears": 3,
+          "maxLevel": 2
+        }
+      },
+      "subject": "young",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "let",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 6,
+              "target": "young"
+            },
+            {
+              "type": "message",
+              "key": "event.df-newcomer-errands.outcome.let"
+            }
+          ]
+        },
+        {
+          "id": "inside",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": 4
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 4,
+                  "target": "young"
+                },
+                {
+                  "type": "practice",
+                  "key": "leadership",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-newcomer-errands.outcome.insideOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "young",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-newcomer-errands.outcome.insideBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "forbid",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "young",
+              "delta": -7
+            },
+            {
+              "type": "message",
+              "key": "event.df-newcomer-errands.outcome.forbid"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "inside"
+    },
+    {
+      "id": "df-police-questions",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "min": 30
+        }
+      ],
+      "actors": {
+        "careful": {
+          "pick": "groupMember",
+          "minLevel": 2
+        }
+      },
+      "subject": "careful",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "silent",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "careful",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.df-police-questions.outcome.silent"
+            }
+          ]
+        },
+        {
+          "id": "half",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": -4
+            },
+            {
+              "type": "relation",
+              "actor": "careful",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.df-police-questions.outcome.half"
+            }
+          ]
+        },
+        {
+          "id": "lawyer",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "legalFund",
+              "min": 120
+            }
+          ],
+          "effects": [
+            {
+              "type": "legalFund",
+              "delta": -120
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.df-police-questions.outcome.lawyer"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    },
+    {
+      "id": "df-tickets-wrong-hands",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "kinds": [
+            "tickets"
+          ]
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 5,
+          "home": true
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "newcomer": {
+          "pick": "groupMember",
+          "maxLevel": 2
+        }
+      },
+      "subject": "newcomer",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": 4
+            },
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "contacts"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "newcomer",
+                  "delta": 7
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-tickets-wrong-hands.outcome.askOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "newcomer",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-tickets-wrong-hands.outcome.askBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rule",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "treasury",
+              "delta": -60
+            },
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": -4
+            },
+            {
+              "type": "relation",
+              "actor": "newcomer",
+              "delta": 5
+            },
+            {
+              "type": "groupRespect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.df-tickets-wrong-hands.outcome.rule"
+            }
+          ]
+        },
+        {
+          "id": "shrug",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "newcomer",
+              "delta": -7
+            },
+            {
+              "type": "groupRespect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.df-tickets-wrong-hands.outcome.shrug"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "shrug",
+      "expiresInDays": 3
+    },
+    {
+      "id": "df-curva-rumours",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "min": 20
+        },
+        {
+          "type": "curvaGroup",
+          "pick": "tense"
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "minLevel": 2
+        }
+      },
+      "subject": "mate",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "table",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": 5
+            },
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.df-curva-rumours.outcome.table"
+            }
+          ]
+        },
+        {
+          "id": "deny",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "communication"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "curvaRelation",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-curva-rumours.outcome.denyOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "curvaRelation",
+                  "delta": -4
+                },
+                {
+                  "type": "groupRespect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-curva-rumours.outcome.denyBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hard",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "curvaRelation",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.df-curva-rumours.outcome.hard"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "deny"
+    },
+    {
+      "id": "df-board-question",
+      "phase": "evening",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "dealings",
+          "on": true
+        }
+      ],
+      "actors": {
+        "critic": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        },
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "critic",
+      "choices": [
+        {
+          "id": "support",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "inform"
+            },
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -7
+            },
+            {
+              "type": "message",
+              "key": "event.df-board-question.outcome.support"
+            }
+          ]
+        },
+        {
+          "id": "private",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "composure"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "dealings",
+                  "op": "push",
+                  "delta": -4
+                },
+                {
+                  "type": "relation",
+                  "actor": "boss",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-board-question.outcome.privateOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "boss",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-board-question.outcome.privateBad"
+                }
+              ]
+            },
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "pass",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.df-board-question.outcome.pass"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "pass"
+    },
+    {
+      "id": "df-lean-months",
+      "phase": "morning",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "dealings",
+          "on": false,
+          "leftWithin": 150
+        }
+      ],
+      "actors": {
+        "counter": {
+          "pick": "groupMember",
+          "minLevel": 2
+        }
+      },
+      "subject": "counter",
+      "leaderOnly": true,
+      "choices": [
+        {
+          "id": "quota",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "organization"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "treasury",
+                  "delta": 110
+                },
+                {
+                  "type": "relation",
+                  "actor": "counter",
+                  "delta": 4
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-lean-months.outcome.quotaOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "treasury",
+                  "delta": 40
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-lean-months.outcome.quotaBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pocket",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "give",
+              "to": "treasury",
+              "amount": 100
+            },
+            {
+              "type": "relation",
+              "actor": "counter",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.df-lean-months.outcome.pocket"
+            }
+          ]
+        },
+        {
+          "id": "cut",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "groupRespect",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "counter",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.df-lean-months.outcome.cut"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "cut"
+    },
+    {
+      "id": "df-boxes-in-the-corner",
+      "phase": "evening",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "kinds": [
+            "merch"
+          ]
+        },
+        {
+          "type": "hq",
+          "value": true
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.df-boxes-in-the-corner.outcome.quiet"
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "inform"
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.df-boxes-in-the-corner.outcome.ask"
+            }
+          ]
+        },
+        {
+          "id": "take",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "money",
+              "delta": 45
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.df-boxes-in-the-corner.outcome.takeOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -3
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "boss",
+                      "delta": -4
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.df-boxes-in-the-corner.outcome.takeBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "df-an-hour-paid",
+      "phase": "evening",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 450,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "dealings",
+          "on": true
+        },
+        {
+          "type": "injured",
+          "value": false
+        },
+        {
+          "type": "matchday",
+          "value": false
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "money",
+              "delta": 50
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 3
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.df-an-hour-paid.outcome.goOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 5
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.df-an-hour-paid.outcome.goBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decline",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.df-an-hour-paid.outcome.decline"
+            }
+          ]
+        },
+        {
+          "id": "raise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "inform"
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -7
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.df-an-hour-paid.outcome.raise"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "decline",
+      "expiresInDays": 3
+    },
+    {
+      "id": "df-empty-place",
+      "phase": "evening",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "kinds": [
+            "services"
+          ]
+        },
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "activityToday",
+          "activity": "match"
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "groupMember",
+          "maxLevel": 2,
+          "banned": false
+        },
+        "boss": {
+          "pick": "leader",
+          "banned": false
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.df-empty-place.outcome.quiet"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "sociability",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-empty-place.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": -5
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-empty-place.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inside",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "inform"
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -4
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.df-empty-place.outcome.inside"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "money",
+              "delta": 40
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.df-empty-place.outcome.join"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "df-a-debt-in-the-group",
+      "phase": "evening",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 600,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "kinds": [
+            "lenders"
+          ]
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact",
+          "maxLevel": 4
+        },
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "mate",
+      "choices": [
+        {
+          "id": "lend",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 200
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -200
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 9
+            },
+            {
+              "type": "message",
+              "key": "event.df-a-debt-in-the-group.outcome.lend"
+            }
+          ]
+        },
+        {
+          "id": "along",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "composure",
+                "negotiation"
+              ],
+              "difficulty": 12,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 7
+                },
+                {
+                  "type": "practice",
+                  "key": "composure",
+                  "amount": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-a-debt-in-the-group.outcome.alongOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "mate",
+                  "delta": 3
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.df-a-debt-in-the-group.outcome.alongBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inside",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "inform"
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -5
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.df-a-debt-in-the-group.outcome.inside"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.df-a-debt-in-the-group.outcome.quiet"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "df-said-out-loud",
+      "phase": "evening",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "dealings",
+          "on": true,
+          "min": 15
+        }
+      ],
+      "actors": {
+        "critic": {
+          "pick": "groupMember",
+          "maxLevel": 3
+        },
+        "boss": {
+          "pick": "leader"
+        }
+      },
+      "subject": "critic",
+      "choices": [
+        {
+          "id": "stand",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "dealings",
+              "op": "inform"
+            },
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.df-said-out-loud.outcome.stand"
+            }
+          ]
+        },
+        {
+          "id": "defend",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": -8
+            },
+            {
+              "type": "dealings",
+              "op": "push",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.df-said-out-loud.outcome.defend"
+            }
+          ]
+        },
+        {
+          "id": "silent",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "critic",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.df-said-out-loud.outcome.silent"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "silent"
+    }
+  ]
+}

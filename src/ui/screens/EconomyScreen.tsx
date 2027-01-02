@@ -12,6 +12,7 @@ import { useSimQuery } from '../sim/useSimQuery';
 import { useGameStore } from '../store/gameStore';
 import { uiStore } from '../uiStore';
 import { AccountsPanel } from './economy/AccountsPanel';
+import { DealingsPanel } from './economy/DealingsPanel';
 import { BookTable } from './economy/BookTable';
 import { MerchPanel } from './economy/MerchPanel';
 import { QueryView } from './football/common';
@@ -162,7 +163,12 @@ export function EconomyScreen() {
             <Enter key={tab}>
               {tab !== 'merch' && tab !== 'accounts' && <Book books={books} tab={tab} />}
               {tab === 'merch' && q.data?.merch && <MerchPanel merch={q.data.merch} />}
-              {tab === 'accounts' && q.data?.accounts && <AccountsPanel accounts={q.data.accounts} />}
+              {tab === 'accounts' && q.data?.accounts && (
+                <>
+                  <AccountsPanel accounts={q.data.accounts} />
+                  <DealingsPanel dealings={q.data.dealings} />
+                </>
+              )}
             </Enter>
           </>
         ) : (

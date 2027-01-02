@@ -40,6 +40,9 @@ import { EQUIPMENT_MESSAGES, equipmentNamesKey } from '@/sim/group/equipmentMess
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
 import { BANNED_GESTURES, BANNED_TREATMENTS } from '@/data/schemas/bannedBalance';
 import { SOLIDARITY_KINDS, SOLIDARITY_MEANS } from '@/data/schemas/solidarityBalance';
+import { DEALING_KINDS, TIE_WORDS } from '@/data/schemas/dealingsBalance';
+import { DEALINGS_ERRORS, dealingsErrorKey } from '@/sim/economy/dealingsCommands';
+import { DEALINGS_MESSAGES, DEALINGS_NEWS } from '@/sim/economy/dealingsMoves';
 import { BANNED_ERRORS, bannedErrorKey } from '@/sim/law/banned';
 import { BANNED_MESSAGES } from '@/sim/law/bannedMoves';
 import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES } from '@/data/schemas/movementBalance';
@@ -123,6 +126,13 @@ function m5Keys(): string[] {
   for (const k of SOLIDARITY_MEANS) keys.push(`solidarityUi.means.${k}`);
   for (const k of ['quiet', 'shown']) keys.push(`solidarityUi.how.${k}`);
   for (const k of [...SOLIDARITY_KINDS, 'shown']) titleBody(`news.solidarity.${k}`);
+  // Money from outside the curva (sim/economy/dealings*.ts).
+  for (const k of DEALINGS_ERRORS) keys.push(dealingsErrorKey(k));
+  for (const k of DEALINGS_MESSAGES) titleBody(`dealingsMsg.${k}`);
+  for (const k of DEALINGS_NEWS) titleBody(`news.dealings.${k}`);
+  for (const k of DEALING_KINDS) keys.push(`dealingsUi.kind.${k}`);
+  for (const k of TIE_WORDS) keys.push(`dealingsUi.tie.${k}`);
+  for (const k of ['confirm', 'confirmShort']) keys.push(`dealingsUi.leave.${k}`);
   // Cash movements of the group (GroupScreen).
   for (const k of CASH_KINDS) keys.push(`groupUi.finance.${k}`);
   // Life of the curva and its common decisions (sim/curva).
@@ -171,7 +181,7 @@ function m5Keys(): string[] {
   for (const [k, bodies] of Object.entries(ACCOUNTS_MESSAGES)) keys.push(`accMsg.${k}.title`, ...bodies.map((b) => `accMsg.${k}.${b}`));
   for (const k of ACCOUNTS_NEWS) titleBody(`news.accounts.${k}`);
   for (const k of VOICE_LEVELS) keys.push(`accountsUi.voices.${k}`);
-  for (const k of ['Repaid', 'MergerRepaid']) keys.push(`inbox.monthlyReport.detail${k}`);
+  for (const k of ['Repaid', 'MergerRepaid', 'Dealings', 'MergerDealings', 'RepaidDealings', 'MergerRepaidDealings']) keys.push(`inbox.monthlyReport.detail${k}`);
   // The protagonist's own money (sim/economy/purse*.ts, giving.ts, oddJobs.ts).
   for (const k of GIVE_ERRORS) keys.push(giveErrorKey(k));
   for (const k of ODD_JOB_ERRORS) keys.push(oddJobErrorKey(k));

@@ -32,8 +32,8 @@ export const monthlyReportSystem: SimSystem = {
       kind: 'info',
       titleKey: 'inbox.monthlyReport.title',
       // A group that joined ours this month brought its cash (sim/curva/lifecycle.ts), somebody gave back what he had
-      // taken (accountsMoves.ts): a line of its own for each.
-      bodyKey: `inbox.monthlyReport.detail${net.merger ? 'Merger' : ''}${net.repaid ? 'Repaid' : ''}`,
+      // taken (accountsMoves.ts), money came or went outside the curva (dealingsMoves.ts): a line of its own for each.
+      bodyKey: `inbox.monthlyReport.detail${net.merger ? 'Merger' : ''}${net.repaid ? 'Repaid' : ''}${net.dealingsIn || net.dealingsOut ? 'Dealings' : ''}`,
       params: {
         month: month(world.date),
         year: year(world.date),
@@ -51,12 +51,15 @@ export const monthlyReportSystem: SimSystem = {
         // What goes to the legal fund is for the same costs, paid ahead.
         legal: -(net.legal + net.legalFund),
         choreography: -net.choreography,
+        // For its own people with a DASPO and for who is outside the curva.
+        aid: -(net.banned + net.solidarity),
         merch: signed(net.merchIn + net.merchOut),
         // With what the protagonist put in out of his pocket.
         fundraising: signed(net.fundraising + net.party + net.given),
         events: signed(net.eventsIn + net.eventsOut),
         merger: net.merger,
         repaid: net.repaid,
+        dealings: signed(net.dealingsIn + net.dealingsOut),
       },
       important: true,
     });

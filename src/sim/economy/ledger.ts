@@ -20,6 +20,7 @@ export const CASH_KINDS = [
   'eventsIn',
   'repaid',
   'merger',
+  'dealingsIn',
   'rent',
   'material',
   'noReceipt',
@@ -32,6 +33,7 @@ export const CASH_KINDS = [
   'legalFund',
   'banned',
   'solidarity',
+  'dealingsOut',
   'eventsOut',
 ] as const;
 export type CashKind = (typeof CASH_KINDS)[number];

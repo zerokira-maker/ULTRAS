@@ -164,6 +164,20 @@ export const LOT_SALTS = {
   economy: { choreography: 'economy.choreography', choreographyPick: 'economy.choreography-pick' },
   goals: { dice: 'goals.dice', draw: 'goals.draw' },
   pets: { dice: 'pets.dice' },
+  dealings: {
+    broker: 'dealings.broker',
+    offer: 'dealings.offer',
+    favour: 'dealings.favour',
+    favourKind: 'dealings.favour-kind',
+    door: 'dealings.door',
+    trouble: 'dealings.trouble',
+    troubleKind: 'dealings.trouble-kind',
+    inquiry: 'dealings.inquiry',
+    inquiryRoller: 'dealings.inquiry-',
+    npcOffer: 'dealings.npc-offer',
+    npcFavour: 'dealings.npc-favour',
+    npcOut: 'dealings.npc-out',
+  },
   factions: { demand: 'factions.demand', demandKind: 'factions.demand-kind', answer: 'factions.answer' },
 } as const;
 

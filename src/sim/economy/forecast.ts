@@ -9,7 +9,7 @@
  * Legal costs, events, worn out material (sim/group/equipment.ts), merchandise, collections and parties, and what
  * nobody has chosen yet cannot be known: the screen says so.
  */
-import { month as monthOf, year as yearOf } from '@/core/date';
+import { daysInMonth, month as monthOf, year as yearOf } from '@/core/date';
 import type { World } from '@/core/world';
 import type { GameData } from '@/data/loader';
 import { sectorClosed } from '@/sim/club/sector';
@@ -22,6 +22,7 @@ import { choreographyCost, choreographyDef } from '@/sim/support/choreography';
 import { defaultParticipants, defaultTransport, groupContribution, quote, upcomingAway } from '@/sim/trips/plan';
 import { financeBreakdown } from './groupFinance';
 import { receiptless } from './accounts';
+import { isFrozen, monthlyIncome } from './dealings';
 import type { CashKind, Lines } from './ledger';
 
 export interface ForecastMonth {
@@ -80,7 +81,8 @@ export function cashForecast(world: World, data: GameData, group: Group): Foreca
       return applied;
     };
     for (const c of costs) if (c.date.startsWith(month)) move(c.kind, -c.cost(cash));
-    // Month end, in the order of applyGroupFinance().
+    // Month end: what comes from outside first (dealingsSystem.ts), then in the order of applyGroupFinance().
+    if (!isFrozen(group, `${month}-${daysInMonth(Math.floor(index / 12), number)}`)) move('dealingsIn', monthlyIncome(group));
     const fixed = financeBreakdown(data, group, number);
     move('dues', fixed.dues);
     move('bar', fixed.bar);

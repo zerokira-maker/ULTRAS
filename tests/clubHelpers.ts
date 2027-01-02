@@ -59,6 +59,7 @@ export function clubData(mutate: (d: GameData) => void = () => undefined): GameD
     c.npc.vote.noise = 0;
     c.closure.incident.chance = 0;
     d.balance.matchday.sanctions.repeat.chance = 0;
+    Object.assign(d.balance.dealings.offer, { first: 0, next: 0 });
     mutate(d);
   });
 }

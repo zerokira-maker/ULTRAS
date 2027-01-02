@@ -27,12 +27,14 @@
  * M10: goals between career and events: attendance, tasks and roles of the day are known, and what is reached on
  *     30 June counts at the assembly of that evening (group, onSeasonEnd).
  * M11: movement right after rivals: measures, club and ties of the day are known, and it steps the truces too: trips and
- *     clashes of the day already see them.
+ *     clashes of the day already see them. economy.dealings between law and the monthly report: what comes in is in the
+ *     report and pays the rent of the same month.
  * pet last: the animal of the group, nothing depends on it.
  */
 import type { SimSystem } from './system';
 import { accountsSystem } from '@/sim/economy/accountsSystem';
 import { merchSystem } from '@/sim/economy/merchSystem';
+import { dealingsSystem } from '@/sim/economy/dealingsSystem';
 import { monthlyReportSystem } from '@/sim/economy/monthlyReport';
 import { footballSystem } from '@/sim/football/system';
 import { supportSystem } from '@/sim/support/system';
@@ -70,6 +72,7 @@ export const SYSTEM_ORDER: readonly SimSystem[] = [
   tripsSystem,
   clashesSystem,
   lawSystem,
+  dealingsSystem,
   monthlyReportSystem,
   hqSystem,
   equipmentSystem,

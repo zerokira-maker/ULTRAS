@@ -7,6 +7,7 @@
  *   honourPull(data, group)                    -1..1, 0 when neutral: what the small weights multiply
  *   honourWord(data, value)                    how it is said of the others
  *   changeHonour(world, data, group, kind)     a deed: returns what it really moved (the month has a ceiling)
+ *   inheritHonour(world, data, group, value)   a split, a group born again
  *   recentDeed(world, group, kinds, days)      the last one of these, for the events
  *   clashHonour(data, side)                    the reason of a side of a clash, null = none
  *   driftHonour(world, data)                   monthly (curva system): everybody back towards neutral
@@ -63,7 +64,7 @@ export function changeHonour(
   data: GameData,
   group: WithHonour,
   kind: HonourKind,
-  { clubId, scale = 1 }: { clubId?: string; scale?: number } = {},
+  { clubId, scale = 1, quiet = false }: { clubId?: string; scale?: number; /** Not one of the deeds it is remembered for. */ quiet?: boolean } = {},
 ): number {
   const cfg = data.balance.honour;
   const month = world.date.slice(0, 7);
@@ -75,9 +76,16 @@ export function changeHonour(
   h.value = round1(clamp(before + moved - h.moved, 0, 100));
   const delta = round1(h.value - before);
   h.moved = round1(h.moved + delta);
+  if (quiet) return delta;
   h.reasons.push({ kind, delta, date: world.date, ...(clubId && { clubId }) });
   if (h.reasons.length > cfg.reasonsMax) h.reasons.splice(0, h.reasons.length - cfg.reasonsMax);
   return delta;
+}
+
+/** A group born out of another one: `inherit` of how far that one stood from neutral, none of its deeds. */
+export function inheritHonour(world: World, data: GameData, group: WithHonour, value: number): void {
+  const { neutral, inherit } = data.balance.honour;
+  if (value !== neutral) group.honour = { value: round1(neutral + (value - neutral) * inherit), reasons: [], month: world.date.slice(0, 7), moved: 0 };
 }
 
 export function recentDeed(

@@ -35,6 +35,7 @@ import { deriveGroupIdeology } from '@/sim/ideology/group';
 import { getProtagonist } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import { createGroup } from './create';
+import { honourOf, inheritHonour } from './honour';
 import { moveMemberToGroup } from './membership';
 import { groupLeaderId } from './queries';
 import type { Faction, Group } from './types';
@@ -127,6 +128,7 @@ export function foundGroup(
     const m = world.members[id];
     if (m && id !== founderId && m.roles.length === 0) assignRole(world, data, id, ROLE.cardHolder, group.id);
   }
+  if (parent) inheritHonour(world, data, group, honourOf(data, parent));
   deriveGroupIdeology(world, data, group, { resetHistory: true });
   ctx.bus.emit('group:founded', { groupId: group.id, founderId, splitFrom: group.splitFrom });
   return group;

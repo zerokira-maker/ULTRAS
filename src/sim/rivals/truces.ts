@@ -88,7 +88,9 @@ const paramsOf = (ctx: SimContext, t: Pick<Truce, 'clubId' | 'groupId' | 'until'
 });
 
 function say(ctx: SimContext, t: Pick<Truce, 'clubId' | 'groupId' | 'until'>, name: 'yes' | 'no' | 'ours' | 'over' | 'brokenUs' | 'brokenThem'): void {
-  if (protagonistGroupId(ctx.world) !== t.groupId) return;
+  // The group that made it may be gone: who answers for it now is told.
+  const group = activeGroup(ctx.world, t.groupId) ?? actingGroup(ctx.world);
+  if (!group || protagonistGroupId(ctx.world) !== group.id) return;
   pushMessage(ctx, {
     kind: 'info',
     titleKey: resolveText(ctx, `${MSG}.${name}.title`),

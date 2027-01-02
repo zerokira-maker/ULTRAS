@@ -55,7 +55,8 @@
     "allies": { "direct": ["vice-leader"], "ask": ["external-relations-head"] },
     "movement": { "ask": ["external-relations-head", "communications-head"] },
     "banned": { "direct": ["legal-head", "vice-leader"], "ask": ["treasurer", "hq-manager"] },
-    "solidarity": { "direct": ["vice-leader"], "ask": ["section-head", "communications-head", "recruitment-head"] }
+    "solidarity": { "direct": ["vice-leader"], "ask": ["section-head", "communications-head", "recruitment-head"] },
+    "dealings": {}
   },
   "ask": { "base": 0.4, "relation": 0.35, "respect": 0.3, "min": 0.15, "max": 0.95, "refusedCooldown": 10 },
   "deeds": {

@@ -14,6 +14,7 @@ import { fundedGroup } from '@/sim/law/who';
 import { cashForecast } from './forecast';
 import { financeBreakdown } from './groupFinance';
 import { getAccountsView, type AccountsView } from './accountsViews';
+import { getDealingsView, type DealingsView } from './dealingsCommands';
 import { getMerchView, type MerchView } from './merchViews';
 import { CASH_KINDS, LEGAL_KINDS, sumOf, type CashKind, type LegalKind, type Lines } from './ledger';
 
@@ -69,6 +70,8 @@ export interface EconomyView {
   /** Merchandise, collections and parties of the same group. */
   merch: MerchView | null;
   accounts: AccountsView | null;
+  /** Money from outside the curva, for who sees it and while there is any. */
+  dealings: DealingsView | null;
 }
 
 interface Period<K extends string> {
@@ -192,5 +195,5 @@ function booksOf(world: World, data: GameData, group: Group): GroupBooks {
 
 export function getEconomy(world: World, data: GameData): EconomyView {
   const group = world.groups[protagonistGroupId(world) ?? ''];
-  return { books: group ? booksOf(world, data, group) : null, merch: group ? getMerchView(world, data, group) : null, accounts: group ? getAccountsView(world, data, group) : null };
+  return { books: group ? booksOf(world, data, group) : null, merch: group ? getMerchView(world, data, group) : null, accounts: group ? getAccountsView(world, data, group) : null, dealings: group ? getDealingsView(world, data, group) : null };
 }

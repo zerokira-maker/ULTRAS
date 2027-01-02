@@ -21,6 +21,7 @@ import type { Ideology } from '@/data/schemas/people';
 import type { BannedState } from '@/sim/law/banned';
 import type { HonourState } from './honour';
 import type { SolidarityState } from './solidarity';
+import type { DealingsState } from '@/sim/economy/dealings';
 
 export type { ItemStorage };
 
@@ -238,6 +239,8 @@ export interface Group {
   banned?: BannedState;
   /** People outside the curva it has helped (sim/group/solidarity.ts, its only writer). Missing = never an occasion. */
   solidarity?: SolidarityState;
+  /** Money from people outside the curva (sim/economy/dealingsMoves.ts, its only writer). Missing = nobody was ever answered. */
+  dealings?: DealingsState;
 }
 
 /** Labels: faction.kind.<kind>. */

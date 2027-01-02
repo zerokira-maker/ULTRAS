@@ -16,6 +16,7 @@ import { clubDef, hasClub } from '@/sim/football/defs';
 import { clamp, lot } from '@/sim/football/math';
 import { allTables } from '@/sim/football/state';
 import { seasonStart } from '@/sim/club/agreements';
+import { inheritHonour } from '@/sim/group/honour';
 import { changeRivalry, getRivalry } from '@/sim/rivals/relations';
 import { setFire, theftParams } from './burn';
 import { allThefts, recordTheft } from './store';
@@ -97,6 +98,7 @@ export function rebirths(ctx: SimContext): void {
       ideology: { ...r.ideology },
     });
     born.ideologyPosition = r.ideologyPosition;
+    if (r.honour !== undefined) inheritHonour(world, data, born, r.honour);
     updateHegemony(ctx, r.clubId);
     refreshFanbaseAggregate(world, r.clubId);
     tellBorn(ctx, r.clubId, born.name);

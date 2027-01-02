@@ -29,6 +29,7 @@ import { RIVALS_COMMAND_HANDLERS, RIVALS_COMMAND_SCHEMAS } from '@/sim/rivals/co
 import { BANNERS_COMMAND_HANDLERS, BANNERS_COMMAND_SCHEMAS } from '@/sim/banners/commands';
 import { CURVA_COMMAND_HANDLERS, CURVA_COMMAND_SCHEMAS } from '@/sim/curva/commands';
 import { CLUB_COMMAND_HANDLERS, CLUB_COMMAND_SCHEMAS } from '@/sim/club/commands';
+import { DEALINGS_COMMAND_HANDLERS, DEALINGS_COMMAND_SCHEMAS } from '@/sim/economy/dealingsCommands';
 import { MOVEMENT_COMMAND_HANDLERS, MOVEMENT_COMMAND_SCHEMAS } from '@/sim/movement/commands';
 import { LAW_COMMAND_HANDLERS, LAW_COMMAND_SCHEMAS } from '@/sim/law/commands';
 import { ACCOUNTS_COMMAND_HANDLERS, ACCOUNTS_COMMAND_SCHEMAS } from '@/sim/economy/accountsCommands';
@@ -71,6 +72,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   ...BANNERS_COMMAND_SCHEMAS,
   ...CLUB_COMMAND_SCHEMAS,
   ...MOVEMENT_COMMAND_SCHEMAS,
+  ...DEALINGS_COMMAND_SCHEMAS,
   ...MEDIA_COMMAND_SCHEMAS,
   ...LAW_COMMAND_SCHEMAS,
 ]);
@@ -121,6 +123,7 @@ export const COMMAND_HANDLERS: CommandHandlers = {
   ...BANNERS_COMMAND_HANDLERS,
   ...CLUB_COMMAND_HANDLERS,
   ...MOVEMENT_COMMAND_HANDLERS,
+  ...DEALINGS_COMMAND_HANDLERS,
   ...MEDIA_COMMAND_HANDLERS,
   ...LAW_COMMAND_HANDLERS,
 };

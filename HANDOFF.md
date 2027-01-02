@@ -1107,8 +1107,8 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), **non ancora provato** |
 | 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti (`0c2f700`), **non ancora provato** |
 | 3 | Diffidati | codice e testi fatti (`7479313`), **non ancora provato** |
-| 4 | Solidarietà | codice e testi fatti, **non ancora provato** |
-| 5 | Affari in curva | da iniziare |
+| 4 | Solidarietà | codice e testi fatti (`c06afd6`), **non ancora provato** |
+| 5 | Affari in curva | codice e testi fatti, **non ancora provato** |
 | 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
 | 7 | Chiusura di M9c | da iniziare |
 
@@ -1125,6 +1125,9 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Diffidati:** aiutato = un gesto negli ultimi 60 giorni; dimenticato = niente da 90. Colletta 150 € per uno (riposo 90 giorni), visita 40 €, striscione e incarico gratis. L'aiuto dà al massimo +1 di Onore, sempre meno se si ripete; dimenticarli costa -3, al massimo ogni 180 giorni. Chi non decide può solo andare a trovarli a sue spese (20 €). I capi NPC fanno al massimo un gesto al mese, senza messaggi.
 - **Solidarietà:** una occasione a stagione, due nella metà dei casi, distanti almeno 60 giorni. Un aiuto pieno vale circa +3 di immagine, +2 di Onore, +1/1,5 con la società; il 40% in meno per ogni aiuto già dato nell'ultimo anno. Per farsi vedere: immagine ×1,4, niente Onore. `ld-ward` e `ld-park` ora danno anche Onore e società; il rifiuto consuma l'occasione.
 - **Lutto e tregua: non collegati.** In `st-mourning-meet` il testo dice «Nessuno promette niente»: aprire lì una tregua vera lo renderebbe falso. Per farlo serve una scelta nuova nella storia.
+- **Affari:** quattro offerte in ordine (merce, biglietti, servizi, prestiti), da 60 persone e Rispetto 30; entrate fino a 220 € al mese in tutto. Ogni sì costa 3–7 punti di Onore, rifiutare ne dà 2 (anche se si lascia scadere l'offerta). Uscire costa 200 €, più 10 per punto di dipendenza e 20 per mese; ciò che manca in cassa si paga in Rispetto, coesione e guai. I capi NPC dicono di sì circa una volta su quattro.
+- **Chi vede gli affari:** il riquadro in Economia solo capo, vice, direttivo e tesoriere; la riga «Soldi da fuori» nei movimenti invece la vede ogni membro. Da decidere se nasconderla.
+- **Scissioni e rinascite:** il gruppo nuovo eredita metà dell'Onore del vecchio (la distanza da 50), non i motivi.
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.
@@ -1165,6 +1168,8 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 2. Poi favori, pressioni, fratture, indagini e perdita di Onore. Si esce sempre, più tardi costa di più. Accettano anche i capi NPC poco onesti.
 3. Ai livelli bassi: tacere, parlarne dentro, opporsi, approfittarne. Solo scelte astratte.
 4. Economia, conti. 20 eventi.
+
+**Fatto**, solo `typecheck`, non ancora provato. Corretti tre punti dei blocchi 1–4: spese per diffidati e solidarietà assenti dall'elenco del resoconto mensile, Onore perso in scissioni e rinascite, messaggi delle tregue quando il gruppo finisce. Test nuovo `dealings`; i mondi di prova di `clubHelpers` hanno le offerte spente, come le altre iniziative NPC. **Manca:** vedere a schermo il riquadro in Economia; cassa e decisioni (blocco 6).
 
 #### Cosa chiede ogni blocco
 - **0B.** Stessi semi e 20 stagioni. Per ogni valore: quanti capi diventano capo ultras, dopo quanti anni, per quanto tengono il ruolo, e quale ostacolo pesa davvero. Traguardo 6–9 su 20. Non deve accelerare gli altri ruoli né cambiare gli altri gruppi (`minRespect` conta anche in `discipline.ts`, `appointments.ts`, `motion.ts`). Valore applicato solo dopo il sì di David.

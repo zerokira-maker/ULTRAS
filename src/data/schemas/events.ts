@@ -26,6 +26,7 @@ import { MEASURE_KINDS, type MeasureKind } from './politicsBalance';
 import { GIVE_TO, type GiveTo } from './purseBalance';
 import { BANNED_GESTURES, type BannedGesture } from './bannedBalance';
 import { SOLIDARITY_KINDS, SOLIDARITY_MEANS, type SolidarityKind, type SolidarityMeans } from './solidarityBalance';
+import { DEALING_KINDS, DEALING_OPS, type DealingKind, type DealingOp } from './dealingsBalance';
 import { HONOUR_KINDS, type HonourKind } from './honourBalance';
 import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES, type MovementCause, type MovementOutcome } from './movementBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
@@ -309,6 +310,16 @@ export type Condition =
   | { type: 'solidarity'; open: true }
   /** M11: it did so in the last N days, for one of `kinds` if given; show: to be seen (true) or not (false). A no does not count. */
   | { type: 'solidarityDone'; kinds?: SolidarityKind[]; withinDays: number; show?: boolean }
+  /**
+   * M11: money that comes to the protagonist's (affiliated) group from outside the curva (sim/economy/dealings.ts), {broker},
+   * {offerMonthly} a month, {exitCost} to close. All that is given must hold; false without a group.
+   *   on             something is in force (true) or not (false); kinds: one of these is
+   *   min, max       dependence 0-100, only while something is in force
+   *   offer          this is the kind that can be offered next, today
+   *   favourDue      they can ask for something again
+   *   leftWithin     the group got out of it in the last N days
+   */
+  | { type: 'dealings'; on?: boolean; kinds?: DealingKind[]; min?: number; max?: number; offer?: DealingKind; favourDue?: true; leftWithin?: number }
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /**
@@ -567,6 +578,15 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
     }),
     z.object({ type: z.literal('solidarity'), open: z.literal(true) }),
     z.object({
+      type: z.literal('dealings'),
+      on: z.boolean().optional(),
+      kinds: z.array(z.enum(DEALING_KINDS)).min(1).optional(),
+      ...range,
+      offer: z.enum(DEALING_KINDS).optional(),
+      favourDue: z.literal(true).optional(),
+      leftWithin: z.number().int().min(0).optional(),
+    }),
+    z.object({
       type: z.literal('solidarityDone'),
       kinds: z.array(z.enum(SOLIDARITY_KINDS)).min(1).optional(),
       withinDays: z.number().int().min(0),
@@ -753,6 +773,12 @@ export type Effect =
    * said no, only the occasion is used. show: done to be seen, no honour. scale: how well it went (default 1).
    */
   | { type: 'solidarity'; kind: SolidarityKind; means: SolidarityMeans | 'none'; amount?: number; show?: true; scale?: number }
+  /**
+   * M11: money from outside the curva (sim/economy/dealingsMoves.ts), with {broker} {offerMonthly} {exitCost}. accept (kind) / refuse:
+   * the answer to an offer; favour / refuseFavour: to what they ask; leave: out of it, {exitCost} from the cash and what is
+   * missing in another way; push: dependence +/- delta; inform: the leader hears that it has to end. No message of its own.
+   */
+  | { type: 'dealings'; op: DealingOp; kind?: DealingKind; delta?: number }
   /**
    * M7: private life (sim/career/partner.ts). start: a couple with the {woman} or the {man} of the texts (who,
    * required), nothing if he is with somebody already; marry: nothing unless they are together and not married.
@@ -949,6 +975,10 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       })
       .refine((e) => e.amount === undefined || e.means === 'money' || e.means === 'material', 'only money and material have an amount')
       .refine((e) => e.means !== 'none' || (!e.show && e.scale === undefined), 'who does nothing has nothing to show'),
+    z
+      .object({ type: z.literal('dealings'), op: z.enum(DEALING_OPS), kind: z.enum(DEALING_KINDS).optional(), delta: z.number().min(-50).max(50).optional() })
+      .refine((e) => (e.op === 'accept') === (e.kind !== undefined), 'accept needs a kind, and only it has one')
+      .refine((e) => (e.op === 'push') === (e.delta !== undefined), 'push needs a delta, and only it has one'),
     z.object({ type: z.literal('partner'), op: z.enum(['start', 'marry', 'end']), who: z.enum(['woman', 'man']).optional() }),
     z.object({ type: z.literal('skipMatch'), which: z.enum(['today', 'next']), home: z.boolean().optional() }),
     z.object({

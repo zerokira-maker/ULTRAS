@@ -18,6 +18,7 @@ import { equipmentCondition } from '@/sim/group/equipmentEvents';
 import { honourOf, recentDeed } from '@/sim/group/honour';
 import { hqCondition } from '@/sim/group/hqEvents';
 import { solidarityDone, solidarityOpen } from '@/sim/group/solidarity';
+import { dealingsCondition } from '@/sim/economy/dealings';
 import { stockOf } from '@/sim/group/inventory';
 import { getRelation } from '@/sim/members/relations';
 import { readAttribute } from '@/sim/members/growth';
@@ -172,6 +173,8 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       const ours = affiliatedGroup(world);
       return ours !== null && solidarityOpen(world, data, ours);
     }
+    case 'dealings':
+      return dealingsCondition(world, data, affiliatedGroup(world), c);
     case 'solidarityDone': {
       const ours = affiliatedGroup(world);
       return ours !== null && solidarityDone(world, ours, c);
