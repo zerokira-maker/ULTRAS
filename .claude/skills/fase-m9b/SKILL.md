@@ -10,7 +10,7 @@ effort: medium
 # Fase M9b — Piattaforme e prestazioni (dopo l'MVP)
 
 **Prerequisito aggiuntivo:** M10 completata.
-**Sezioni di CLAUDE.md da leggere:** 5, 26, 29.
+**Da leggere:** `CLAUDE.md` (regole e consumi), `HANDOFF.md` sez. 1 e 2, `docs/DESIGN.md` sez. 5, 26, 29. `HANDOFF-STORICO.md` non si apre, salvo estrema necessità: anche allora si cerca una parola, mai il file intero.
 
 **Carico → `ultras-dev-opus`**
 - Smartphone esclusi (David, 28/12/2026): nessun lavoro sotto 1280×720.
@@ -21,6 +21,6 @@ effort: medium
 
 Se serve un intervento di struttura per le prestazioni, fermati e proponi all'utente di affidarlo a `ultras-dev-opus`.
 
-Segui la procedura della sez. 28.3 di CLAUDE.md (punto 4 non necessario).
+Segui la procedura «Come si lavora» di `CLAUDE.md`.
 
 Note dell'utente: $ARGUMENTS
