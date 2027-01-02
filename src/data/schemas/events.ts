@@ -643,7 +643,8 @@ export type Effect =
   | { type: 'random'; outcomes: { weight: number; effects: Effect[] }[] }
   /** Attribute check: success or failure branch; practices the attributes involved. */
   | ({ type: 'check'; success: Effect[]; failure: Effect[]; target?: string } & AttributeCheck)
-  | { type: 'injury'; days: number }
+  /** `cause`: how it happened, text profile.injuryCause.<cause>. */
+  | { type: 'injury'; days: number; cause?: string }
   /** Assigns a task (src/data/tasks) to the protagonist. */
   | { type: 'task'; taskId: string }
   /** Gives the protagonist a role (bypasses candidacy). */
@@ -869,7 +870,7 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       success: z.array(effectSchema),
       failure: z.array(effectSchema),
     }),
-    z.object({ type: z.literal('injury'), days: z.number().int().min(1) }),
+    z.object({ type: z.literal('injury'), days: z.number().int().min(1), cause: z.string().min(1).optional() }),
     z.object({ type: z.literal('task'), taskId: idSchema }),
     z.object({ type: z.literal('role'), role: idSchema }),
     z.object({ type: z.literal('practice'), key: attributeKeySchema, amount: z.number().positive() }),

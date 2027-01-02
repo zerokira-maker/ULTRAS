@@ -1105,7 +1105,8 @@
             },
             {
               "type": "injury",
-              "days": 2
+              "days": 2,
+              "cause": "fallKnee"
             },
             {
               "type": "message",
@@ -1144,7 +1145,8 @@
                   "effects": [
                     {
                       "type": "injury",
-                      "days": 6
+                      "days": 6,
+                      "cause": "fallLeg"
                     },
                     {
                       "type": "stat",

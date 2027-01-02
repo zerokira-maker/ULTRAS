@@ -479,7 +479,8 @@
                 },
                 {
                   "type": "injury",
-                  "days": 14
+                  "days": 14,
+                  "cause": "twinsCall"
                 },
                 {
                   "type": "message",

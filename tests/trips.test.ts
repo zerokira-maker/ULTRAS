@@ -277,6 +277,18 @@ describe('trip flow on the calendar', () => {
     expect(world.inbox.some((m) => m.bodyKey === 'inbox.career.missedMatch.body.daspo')).toBe(true);
   });
 
+  it('an injury says so in the missed-match message, with its cause', () => {
+    const { engine, world, id } = flow(24);
+    const p = getProtagonist(world);
+    p.career.matchPlan[id] = true;
+    p.status.injuryUntil = '2099-01-01';
+    p.status.injuryCause = { on: world.date, key: 'fallKnee' };
+    runTo(engine, dateOf(world, id));
+    engine.advanceOneDay();
+    const msg = world.inbox.find((m) => m.bodyKey === 'inbox.career.missedMatch.body.injured');
+    expect(msg?.params).toMatchObject({ cause: 'fallKnee', until: '2099-01-01' });
+  });
+
   it('an empty treasury does not stop the trip: the members pay it all', () => {
     const { engine, world, id } = flow(25);
     const group = world.groups[protagonistGroupId(world)!]!;

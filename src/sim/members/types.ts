@@ -11,6 +11,7 @@
  * NPC life state (sim/members/life.ts), historic figures, former members (leftOn),
  * the protagonist's knowledge of hidden attributes (sim/members/knowledge.ts).
  */
+import type { TextParams } from '@/core/world';
 import type { GameDate } from '@/core/date';
 import type { TrialOutcome } from '@/data/schemas/justiceBalance';
 import type { AnyAttributeKey, AttributeKey, Gender, HiddenKey, Ideology } from '@/data/schemas/people';
@@ -28,6 +29,13 @@ export interface Daspo {
   reporting: boolean;
 }
 
+/** How an injury came about. Text: profile.injuryCause.<key>. */
+export interface InjuryCause {
+  on: GameDate;
+  key: string;
+  params?: TextParams;
+}
+
 export interface MemberStatus {
   /** Respect in the curva, 0-100. */
   respect: number;
@@ -39,6 +47,8 @@ export interface MemberStatus {
   /** Physical condition 0-100. */
   condition: number;
   injuryUntil: GameDate | null;
+  /** Protagonist only: the cause of the injury that ends on injuryUntil. Missing in older saves. */
+  injuryCause?: InjuryCause;
   daspo: Daspo | null;
   /**
    * Attachment to the group ("fedeltà", sez. 14.1), 0-100. Low values make the

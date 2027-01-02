@@ -355,11 +355,16 @@
         "body": "Da oggi sei $t(role.{roleId}.name) del gruppo {group}.",
         "bodyLeft": "Da oggi sei $t(role.{roleId}.name) del gruppo {group}. Due incarichi sono il massimo: hai lasciato quello di $t(role.{left}.name), che resta nella tua storia."
       },
+      "injury": {
+        "title": "Infortunio: resti fuori",
+        "body": "$t(profile.injuryCause.{cause}) Non vai allo stadio fino {until, al_day}, e gli obiettivi che si fanno lì restano fermi."
+      },
       "missedMatch": {
         "title": "Partita saltata",
         "body": {
           "daspo": "Hai il DASPO fino {until, al_day}: allo stadio non puoi entrare.",
           "unavailable": "La partita c'era, ma non eri in condizione di andarci. L'hai seguita da casa.",
+          "injured": "L'infortunio ti tiene fuori fino {until, al_day}, e la partita l'hai seguita da casa. $t(profile.injuryCause.{cause})",
           "money": "Il biglietto costava {cost} €, e non li avevi."
         }
       },
@@ -18725,6 +18730,15 @@
     "faceHint": "Il volto nasce da nome e cognome. Se li lasci vuoti lo scopri a partita iniziata."
   },
   "profile": {
+    "injuryCause": {
+      "clash": "Ti hanno fatto male nello scontro con i tifosi {opponent, del}, {place}.",
+      "awayShove": "Una spinta di troppo all'uscita, al ritorno da una trasferta.",
+      "twinsCall": "Eri con i gemellati che avevano chiesto gente: fuori dallo stadio è successo tutto in fretta.",
+      "floodBack": "Spalavi fango nel paese allagato, e un secchio sollevato male ti ha bloccato la schiena.",
+      "fallKnee": "La curva è franata dopo un gol e ci hai rimesso un ginocchio.",
+      "fallLeg": "La curva è franata dopo un gol. Hai tirato dritto, e la mattina dopo la gamba non si piegava.",
+      "unknown": "Come sia successo, non è rimasto scritto."
+    },
     "title": "Profilo",
     "hiddenValue": "Sconosciuto",
     "ageLine": "{age} anni",
@@ -18746,6 +18760,9 @@
     "availability": "Disponibilità",
     "injury": "Infortunio",
     "injuredUntil": "Fino {date, al_day}",
+    "injuryHow": "Come è successo",
+    "injurySpan": "Fuori {on, dal_day} {until, al_day}.",
+    "injuryEnd": "Fuori fino {until, al_day}.",
     "fit": "Nessuno",
     "job": "Lavoro e soldi",
     "occupation": "Occupazione",

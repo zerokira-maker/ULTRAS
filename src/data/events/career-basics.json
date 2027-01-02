@@ -262,7 +262,8 @@
               "effects": [
                 {
                   "type": "injury",
-                  "days": 5
+                  "days": 5,
+                  "cause": "awayShove"
                 },
                 {
                   "type": "stat",

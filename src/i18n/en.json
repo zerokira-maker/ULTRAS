@@ -355,11 +355,16 @@
         "body": "From today you are $t(role.{roleId}.name) of {group}.",
         "bodyLeft": "From today you are $t(role.{roleId}.name) of {group}. Two offices are the most you can hold: you have left $t(role.{left}.name), which stays in your record."
       },
+      "injury": {
+        "title": "Injury: you are out",
+        "body": "$t(profile.injuryCause.{cause}) You do not go to the stadium until {until, day}, and the goals that need it are on hold."
+      },
       "missedMatch": {
         "title": "Match missed",
         "body": {
           "daspo": "You are under DASPO until {until, day}: you cannot enter the stadium.",
           "unavailable": "The match was on, but you were in no condition to go. You followed it from home.",
+          "injured": "Your injury keeps you out until {until, day}, and you followed the match from home. $t(profile.injuryCause.{cause})",
           "money": "The ticket cost {cost} €, and you did not have it."
         }
       },
@@ -18725,6 +18730,15 @@
     "faceHint": "The face comes from the first and last name. Leave them empty and you will see it once the game starts."
   },
   "profile": {
+    "injuryCause": {
+      "clash": "You were hurt in the clash with the {opponent} fans, {place}.",
+      "awayShove": "One shove too many on the way out, coming back from an away match.",
+      "twinsCall": "You were with the twinned fans who had asked for people: outside the stadium it all happened quickly.",
+      "floodBack": "You were shovelling mud in the flooded town, and a bucket lifted the wrong way put your back out.",
+      "fallKnee": "The curva came tumbling down after a goal, and your knee paid for it.",
+      "fallLeg": "The curva came tumbling down after a goal. You carried on, and the next morning your leg would not bend.",
+      "unknown": "How it happened was never written down."
+    },
     "title": "Profile",
     "hiddenValue": "Unknown",
     "ageLine": "{age} years old",
@@ -18746,6 +18760,9 @@
     "availability": "Availability",
     "injury": "Injury",
     "injuredUntil": "Until {date, day}",
+    "injuryHow": "How it happened",
+    "injurySpan": "Out from {on, day} until {until, day}.",
+    "injuryEnd": "Out until {until, day}.",
     "fit": "None",
     "job": "Work and money",
     "occupation": "Occupation",

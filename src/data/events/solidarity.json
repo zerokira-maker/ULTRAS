@@ -104,7 +104,8 @@
                   "effects": [
                     {
                       "type": "injury",
-                      "days": 6
+                      "days": 6,
+                      "cause": "floodBack"
                     },
                     {
                       "type": "message",

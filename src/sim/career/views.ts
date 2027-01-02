@@ -23,6 +23,7 @@ import { clubDef } from '@/sim/football/defs';
 import { allMatches } from '@/sim/football/state';
 import { groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { GroupStats, Headquarters } from '@/sim/group/types';
+import { currentInjury, type InjuryView } from './condition';
 import { canPay, fullName, getMember, getProtagonist, isInjured } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
 import type { Attendance, Job, LegalCase, MemberStatus, PersonalLife, Residence } from '@/sim/members/types';
@@ -56,6 +57,8 @@ export interface ProtagonistView {
   residence: Residence;
   attributes: Record<AttributeKey, number>;
   status: MemberStatus;
+  /** The injury he has now and how it happened. */
+  injury: InjuryView | null;
   job: Job;
   personalMoney: number;
   personalLife: PersonalLife;
@@ -96,6 +99,7 @@ export function getProtagonistView(world: World, data: GameData): ProtagonistVie
     attributes: p.attributes,
     // injuryUntil stays in the save after recovery: only a running injury is shown.
     status: { ...p.status, injuryUntil: isInjured(p, world.date) ? p.status.injuryUntil : null },
+    injury: currentInjury(world, data),
     job: p.job,
     personalMoney: p.personalMoney,
     personalLife: p.personalLife,

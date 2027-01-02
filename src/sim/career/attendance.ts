@@ -26,6 +26,7 @@ import { changeRelation } from '@/sim/members/relations';
 import { easedTicket } from '@/sim/movement/relief';
 import { guestsOut, rulesFor } from '@/sim/politics/measures';
 import type { Protagonist } from '@/sim/members/types';
+import { currentInjury } from './condition';
 import { settleWork } from './work';
 import { refreshLadder } from './level0';
 import { matchDayForTwo } from './partner';
@@ -205,12 +206,15 @@ function tellMissed(
   const { world, data } = ctx;
   const travel = world.matchdayPlans[m.id]?.travel;
   const byMeasure = travel?.status === 'banned' ? travel.prescriptions.bannedBy !== 'questura' : rulesFor(world, data, m).ban !== null;
+  const injury = currentInjury(world, data);
   const texts: Record<typeof reason, [bodyKey: string, params: TextParams]> = {
     daspo: [
       'inbox.career.missedMatch.body.daspo',
       { until: p.status.daspo?.until ?? '', reporting: p.status.daspo?.reporting ? 1 : 0 },
     ],
-    injured: ['inbox.career.missedMatch.body.unavailable', {}],
+    injured: injury
+      ? ['inbox.career.missedMatch.body.injured', { ...injury.params, cause: injury.key, until: injury.until }]
+      : ['inbox.career.missedMatch.body.unavailable', {}],
     banned: [
       `trips.msg.${byMeasure ? 'missedMeasure' : 'missedBanned'}.${refunded > 0 ? 'refunded' : 'body'}`,
       { opponent: clubDef(data, m.home).name, refunded },

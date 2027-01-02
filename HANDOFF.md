@@ -8,7 +8,7 @@
 
 ## 1. Stato
 
-- **Online:** `d94bcdd` «Match tension follows the rivalry» (2027-01-02), su https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404). Dentro ci sono M11, M12 e la tensione legata alla rivalità.
+- **Online:** «Injuries say how they happened» (2027-01-02), su https://zerokira-maker.github.io/ULTRAS/ (maiuscolo obbligatorio: in minuscolo dà 404). Dentro ci sono M11, M12, la tensione legata alla rivalità e la causa degli infortuni.
 - **Repository:** https://github.com/zerokira-maker/ULTRAS, pubblico. `.github/workflows/deploy.yml` pubblica a ogni push su `main`.
 - **Salvataggi:** formato 19, senza migrazioni.
 
@@ -23,7 +23,8 @@
 
 **Ultimi controlli**
 - Codice `9c57bbe` (M12): test veloci 1.998 su 1.999 (il rosso, `determinism`, da solo passa), lenti 207 su 207, Playwright 132 su 134 (i due rossi corretti e ripetuti da soli).
-- **Dopo non c'è più stato un giro completo:** i nove difetti di M12 e la tensione in partita hanno solo i test dei file toccati. Il prossimo blocco parte da un giro completo.
+- Messaggio e riquadro dell'infortunio (2027-01-02): test veloci 2.015 su 2.015, lenti dei sistemi toccati 150 su 150, Playwright su `smoke`, `guide` e `injury`.
+- **Dopo M12 manca ancora un giro completo:** tutti i test lenti e tutto Playwright.
 
 ---
 
@@ -194,6 +195,7 @@ David non ha ancora riferito prove di gran parte delle voci da M7 in poi: l'elen
 - **Mozione di sfiducia** (`motion.ts`): dal livello 4, una a stagione.
 - **Rispetto:** il suo cala verso 60 (`fadeRespect`, 6% al mese); quello degli NPC cresce con gli anni (`earnRespect`).
 - **Condizione fisica** (`condition.ts`): risale di 0,33 al giorno; sotto 100 aumenta i rischi negli scontri.
+- **Infortunio** (`condition.ts`): `injureProtagonist` salva la causa (`status.injuryCause`, facoltativa), `tellInjury` manda il messaggio importante con un id suo. Un effetto `injury` negli eventi vuole `cause`, con il testo `profile.injuryCause.<cause>` in due lingue (lo controlla `tests/injuryCause.test.ts`).
 - **Lavoro** (`work.ts`): orari non salvati, sorteggi fissi; si salva solo `job.leave`. La partita impegna da 3 ore prima, più il viaggio.
 - **Obiettivi** (`sim/goals/`): tre proposti e due seguiti; due a stagione per il gruppo, che a giugno pesano sul consenso del capo.
 

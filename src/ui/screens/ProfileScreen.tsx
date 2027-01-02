@@ -5,6 +5,7 @@ import { HIDDEN_KEYS, type AnyAttributeKey } from '@/data/schemas/people';
 import type { ProtagonistView } from '@/sim/career/views';
 import { OptionGroup } from '../components/OptionGroup';
 import { bandOf } from '../components/bands';
+import { Explain } from '../components/Explain';
 import { Enter } from '../components/Enter';
 import { CellChange, Figure } from '../components/Figure';
 import { OwnMoney } from '../components/Money';
@@ -69,6 +70,25 @@ export function AttributeCell({
   );
 }
 
+/** The day he is back: its box recalls how he got hurt. */
+function InjuryWord({ injury }: { injury: NonNullable<ProtagonistView['injury']> }) {
+  const { t } = useTranslation();
+  const { on, until } = injury;
+  return (
+    <Explain
+      box={() => (
+        <>
+          <strong>{t('profile.injuryHow')}</strong>
+          <p>{t(`profile.injuryCause.${injury.key}`, injury.params)}</p>
+          <p>{on ? t('profile.injurySpan', { on, until }) : t('profile.injuryEnd', { until })}</p>
+        </>
+      )}
+    >
+      {t('profile.injuredUntil', { date: until })}
+    </Explain>
+  );
+}
+
 function ProfileBody({ p }: { p: ProtagonistView }) {
   const { t } = useTranslation();
   const hood = p.residence.neighbourhood;
@@ -108,7 +128,7 @@ function ProfileBody({ p }: { p: ProtagonistView }) {
             <Stat
               topic="word.profile.injury"
               label={t('profile.injury')}
-              value={status.injuryUntil ? t('profile.injuredUntil', { date: formatDate(status.injuryUntil, language, false) }) : t('profile.fit')}
+              value={p.injury ? <InjuryWord injury={p.injury} /> : t('profile.fit')}
             />
           </dl>
         </div>

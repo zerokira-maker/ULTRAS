@@ -13,7 +13,7 @@ import { resolveText } from '@/core/text';
 import { newId } from '@/core/world';
 import type { Effect } from '@/data/schemas/events';
 import { payAhead, payInFull } from '@/sim/career/attendance';
-import { injureProtagonist } from '@/sim/career/condition';
+import { injureProtagonist, tellInjury, UNKNOWN_CAUSE } from '@/sim/career/condition';
 import { applyPartnerEffect, changeSatisfaction } from '@/sim/career/partner';
 import { grantProtagonistRole } from '@/sim/career/promotion';
 import { assignTask } from '@/sim/career/tasks';
@@ -210,9 +210,12 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
       applyEffects(ctx, success ? e.success : e.failure, scope, depth);
       return;
     }
-    case 'injury':
-      injureProtagonist(world, ctx.data, e.days);
+    case 'injury': {
+      const cause = { key: e.cause ?? UNKNOWN_CAUSE };
+      injureProtagonist(world, ctx.data, e.days, cause);
+      tellInjury(ctx, cause);
       return;
+    }
     case 'task':
       assignTask(ctx, e.taskId, { force: true, inherited: scope.actors });
       return;

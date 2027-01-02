@@ -33,7 +33,7 @@ import { resolveText } from '@/core/text';
 import type { ClashResolution } from '@/data/schemas/clashesBalance';
 import type { HonourKind } from '@/data/schemas/honourBalance';
 import type { RivalryEventKind } from '@/data/schemas/rivalsBalance';
-import { clashRiskFactor, injureProtagonist } from '@/sim/career/condition';
+import { clashCauseParams, clashRiskFactor, injureProtagonist, tellInjury } from '@/sim/career/condition';
 import { clubDef } from '@/sim/football/defs';
 import { clamp, round1 } from '@/sim/football/math';
 import { addItems, findItem, hasUse, removeItems } from '@/sim/group/inventory';
@@ -306,6 +306,8 @@ export function applyClash(ctx: SimContext, input: ApplyClashInput, rng: Rng): A
     // The screen reads from the record how it went (sim/clashes/story.ts).
     ...(fight ? { refId: input.id } : {}),
   });
+  // After the result, so that it reads as what came of it.
+  if (protagonist?.injuredUntil) tellInjury(ctx, { key: 'clash', params: clashCauseParams(data, context) });
   if (fight) pushNews(ctx, { key: `${NEWS}.${resolution}`, params: resultParams });
 
   const record: ClashRecord = {
@@ -374,7 +376,8 @@ function protagonistEffects(
   // As fit as he came to the fight: what it costs him does not weigh on the arrest too.
   const worse = clashRiskFactor(data, p);
   if (rng.float() < clamp(fx.injury * st.injury * worse, 0, 1)) {
-    injureProtagonist(world, data, rng.int(cfg.injuryDays.min, cfg.injuryDays.max));
+    const days = rng.int(cfg.injuryDays.min, cfg.injuryDays.max);
+    injureProtagonist(world, data, days, { key: 'clash', params: clashCauseParams(data, input.context) });
     res.injuredUntil = p.status.injuryUntil;
   }
   const u = rng.float();
