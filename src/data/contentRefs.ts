@@ -109,7 +109,8 @@ export function validateContentRefs(data: GameData, issues: string[]): void {
         e.type === 'stat' ||
         e.type === 'check' ||
         e.type === 'trialOdds' ||
-        e.type === 'informer'
+        e.type === 'informer' ||
+        e.type === 'bannedGesture'
       )
         actor(e.target);
       if (e.type === 'item' && !(e.itemType in data.balance.items.types))

@@ -836,6 +836,17 @@
       "checkPause": "The last check is too recent: another one now would only do damage.",
       "feeding": "You are already controlling what one person gets to hear: a check now would ruin everything."
     },
+    "banned": {
+      "notMember": "You are not part of any group.",
+      "role": "It is up to whoever leads the group, with the deputy leader and the head of legal affairs. You can go and see them.",
+      "nobody": "The DASPO is over, or they are no longer one of yours.",
+      "planned": "Already decided: it will be seen at the next home match.",
+      "resting": "It was done not long ago.",
+      "noMoney": "There is not enough money in the group funds.",
+      "refused": "They said no not long ago: wait before raising it again.",
+      "ownResting": "You have already been to see one of them in the last few days.",
+      "noOwnMoney": "You do not have enough money of your own."
+    },
     "hq": {
       "notMember": "You do not belong to a group.",
       "role": "The clubhouse is up to the leader and whoever runs it.",
@@ -1289,6 +1300,56 @@
       "treasury": "Group fund",
       "move": "Move from the group fund to the legal fund:",
       "moveSum": "Move {amount} to the legal fund"
+    }
+  },
+  "bannedUi": {
+    "title": "The banned members",
+    "nobody": "None of yours has a DASPO.",
+    "about": {
+      "direct": "What is done for them is up to you too. The money comes from the group funds.",
+      "ask": "You can propose what to do for them. To go and see one of them you need nobody's permission: you pay.",
+      "own": "What the group does for them is up to others. You can go and see one of them, at your own expense."
+    },
+    "limits": "Helped: something done for them in the last {supported} days. Forgotten: nothing for at least {forgotten} days.",
+    "bannerWaiting": "Chant and banner are decided: waiting for the next home match.",
+    "you": "The group and you",
+    "until": "DASPO until {until, day}",
+    "last": "Last gesture: {gesture}, {date, day}",
+    "lastAll": "Last time: {date, day}.",
+    "never": "No gesture so far",
+    "resting": "Done not long ago: {gestures}.",
+    "treatment": {
+      "supported": "Helped",
+      "waiting": "Waiting",
+      "forgotten": "Forgotten"
+    },
+    "gesture": {
+      "banner": "chant and banner",
+      "collection": "collection",
+      "visit": "visit",
+      "job": "work outside the stadium"
+    },
+    "do": {
+      "banner": "Decide",
+      "collection": "Collection",
+      "visit": "Visit",
+      "job": "Work"
+    },
+    "propose": {
+      "banner": "Propose",
+      "collection": "Propose a collection",
+      "visit": "Propose a visit",
+      "job": "Propose work"
+    },
+    "all": {
+      "banner": {
+        "name": "Chant and banner for the banned members",
+        "hint": "At the next home match. It costs nothing, but the club does not like it and the questura takes note."
+      },
+      "collection": {
+        "name": "Collection for everyone",
+        "hint": "{cost} from the group funds, shared among all those with a DASPO."
+      }
     }
   },
   "inventory": {
@@ -17276,6 +17337,436 @@
           "body": "Some at the table had been hoping for a few quiet weeks, and it shows. {mate}, on the other hand, is already listing what is still missing."
         }
       }
+    },
+    "bn-own-forgotten": {
+      "title": "Nobody calls any more",
+      "body": {
+        "v1": "At first everybody called. Then there was one fewer every week, and now nothing at all comes from {group}: no visit, nothing to do. That leaves {mate}, who answers when you're the one calling.",
+        "v2": "You found out about the meeting from a sheet of paper stuck to a lamp post, two days later. Since the DASPO nobody has asked you how things are. {mate} tells you there's no malice in it: it just didn't occur to anybody."
+      },
+      "choice": {
+        "speak": "Go to the meeting and say it in front of everybody",
+        "mate": "Talk about it with {mate} only",
+        "wait": "Don't call anybody"
+      },
+      "outcome": {
+        "speakOk": {
+          "title": "On the agenda",
+          "body": "You speak for two minutes without raising your voice: you're not asking for money, you're asking for somebody to remember who's missing. They listen. Before closing they give you the phone calls for the next trip, which can be made from home too."
+        },
+        "speakBad": {
+          "title": "Between one item and the next",
+          "body": "You start well, then two names slip out and the meeting turns into a row about who was supposed to call whom. {leader} moves on to the next item. On your way out, people in the corridor step aside to let you through."
+        },
+        "mate": {
+          "title": "An evening on the stairs",
+          "body": "You sit talking on the stairs of your building until midnight. {mate} has no explanation and doesn't make one up. There's a promise to come by on Tuesdays, and the next Tuesday it is kept."
+        },
+        "waitNobody": {
+          "title": "Another week",
+          "body": "You leave the phone on the table with the ringer on full. A phone company calls, and your aunt. At the end of the week you take the scarf off the coat rack, because you look at it every time you come in."
+        },
+        "waitSeen": {
+          "title": "Your place",
+          "body": "You don't go looking for anybody and you don't complain. {mate} notices, and in the curva says so to the people around: nobody talks much about who's missing. That evening you get three messages, one from somebody you barely know."
+        }
+      }
+    },
+    "bn-own-signature": {
+      "title": "Signing in",
+      "body": {
+        "v1": "The team plays today, and you have to go to the questura to sign. {mate} is already holding the car keys: \"I'll wait outside and then we'll head back together.\" Outside, though, there's also somebody who looks at the people waiting.",
+        "v2": "\"Taking the bus as usual?\" {mate} offers to drive you to the questura for today's signature. It's half an hour of company on a day that never ends. It's also one more face the officers get used to seeing."
+      },
+      "choice": {
+        "accept": "Go together",
+        "corner": "Get dropped off two streets away",
+        "alone": "Take the bus"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Twenty-two minutes",
+          "body": "Signing takes thirty seconds, waiting takes twenty-two minutes. {mate} stays on the low wall opposite the whole time, and an officer who has come out to smoke asks questions about the car and the number plate. On the way back you keep the radio low and talk about other things."
+        },
+        "cornerOk": {
+          "title": "Two streets away",
+          "body": "You get out at the corner by the chemist's and walk the last stretch. You sign, you leave, and the car is where you left it. {mate} has bought two coffees, and yours has gone cold."
+        },
+        "cornerLate": {
+          "title": "The clock in the entrance",
+          "body": "Two streets are longer than you remembered, with a broken traffic light in between. You arrive four minutes late. The officer on duty lets you sign, and then writes something too, on another sheet."
+        },
+        "alone": {
+          "title": "The back seat",
+          "body": "You say thanks, and no. On the bus two kids in scarves are talking about the line-up. You sign, take the same route back and make it in time for the second half on the radio. {mate} just writes \"as you like\"."
+        }
+      }
+    },
+    "bn-own-thanks": {
+      "title": "A shaky video",
+      "body": {
+        "v1": "You get a nineteen-second video: the banner for the banned fans, the section holding it up, the chant starting underneath. {mate} has added a single line: \"Watch it with the volume up.\"",
+        "v2": "{mate} sends you photos of the latest banner for the banned fans. Your name isn't on it, and neither is anybody else's: somebody has thought about the people who look at those photos for a living. You enlarge one to see who's holding it."
+      },
+      "choice": {
+        "drinks": "Take drinks to the people who painted it (€20)",
+        "paint": "Ask to paint the next one",
+        "short": "Answer \"seen it, thanks\""
+      },
+      "outcome": {
+        "drinks": {
+          "title": "Two crates",
+          "body": "You turn up with two crates and find five people whose hands are still black. Nobody makes speeches. {mate} shows you where the paint ran, and why the second letter is wider than the others."
+        },
+        "paint": {
+          "title": "Nine metres of cloth",
+          "body": "They give you nine metres of cloth and a paint that doesn't wash off. You spend two evenings on your knees, with the door open because of the smell. On the second a car pulls up outside, switches off its lights and stays there for a quarter of an hour."
+        },
+        "short": {
+          "title": "Seen it, thanks",
+          "body": "You write a few words and put the phone away. Before going to sleep you pick it up and look again. {mate} was perhaps expecting something more, but doesn't tell you so."
+        }
+      }
+    },
+    "bn-own-job": {
+      "title": "Working from home",
+      "body": {
+        "v1": "{boss} comes by with a folder: who has been on the away trips, phone numbers, who has paid and who still has to. \"You can't come to the stadium. But you can look after these.\" It's two evenings a week, and nobody will notice until there's a mistake.",
+        "v2": "\"I'm not doing you a favour. I need somebody careful.\" {boss} has a folder with the group's lists, attendance and phone numbers, and has thought of you, since you're left outside on match days. It takes a drawer that locks."
+      },
+      "choice": {
+        "take": "Take the whole folder",
+        "some": "Just the attendance, not the numbers",
+        "no": "Not now"
+      },
+      "outcome": {
+        "take": {
+          "title": "The drawer",
+          "body": "On the first evening you find two people listed twice and one who doesn't exist. {boss} calls you every Thursday, and after a while the others call too, because they know who has the lists. That's exactly what worries you about the drawer."
+        },
+        "some": {
+          "title": "A single column",
+          "body": "You make a fair copy of the attendance and give the phone numbers back. {boss} understands why and doesn't push. The work is done in an hour, and the rest of the evening is still there to fill."
+        },
+        "no": {
+          "title": "The folder goes back",
+          "body": "You say you haven't got the head for it at the moment. {boss} snaps the elastic shut and says that's fine. There's a pause at the door, as if there were something to add, then a look at the time, and the stairs."
+        }
+      }
+    },
+    "bn-live-call": {
+      "title": "Ninety minutes on the phone",
+      "body": {
+        "v1": "{out} is under a DASPO, and has no idea how to get through today's match. \"I can read the score. I want to hear the curva.\" You're being asked to keep the call open from the first chant to the last.",
+        "v2": "You're looking for your scarf when {out} calls, who isn't allowed into the stadium. The radio has been tried already: they talk over the chants. Could you keep the phone on in the curva, and never mind if the line drops now and then?"
+      },
+      "choice": {
+        "all": "Keep the call open to the end",
+        "goals": "A call at half-time and for every goal",
+        "after": "Tell the whole story tonight"
+      },
+      "outcome": {
+        "all": {
+          "title": "Spare battery",
+          "body": "You get hold of a spare battery and do a test before the gates. {out} wants the waiting too, and the drums warming up. The people next to you see a raised phone where your hands should be, and point it out before kick-off."
+        },
+        "goals": {
+          "title": "A clear deal",
+          "body": "You agree: half-time for certain, goals if there are any. {out} even dictates the questions, so you don't waste time: how many of you there are, who's missing, whether they've opened the away end. You write them on the back of your hand."
+        },
+        "after": {
+          "title": "Tonight, in peace",
+          "body": "You say people go to the curva to sing, and that tonight you'll tell the whole story in peace. {out} answers \"of course\" and hangs up before you've finished saying goodbye."
+        }
+      }
+    },
+    "bn-bread-queue": {
+      "title": "No news",
+      "body": {
+        "v1": "At the baker's, two places ahead of you, is {out}. There's little talk of the DASPO and even less of the group. \"No, nobody's been round. They must be busy.\" {out} pays, asks how the last match went and is already looking at the door.",
+        "v2": "{out} recognises you from across the street and for a moment you both pretend nothing has happened. Then {out} crosses over. Home, work, a bad knee. Not a question about {group}, and when you bring it up the answer is: \"I haven't heard from anyone since the day of the DASPO.\""
+      },
+      "choice": {
+        "raise": "Bring it up at the next meeting",
+        "self": "Go yourself, with some shopping (€30)",
+        "quiet": "It isn't your job"
+      },
+      "outcome": {
+        "raiseOk": {
+          "title": "Any other business",
+          "body": "You wait for any other business and say the name: {out}. There's an awkward moment in the room, then {leader} asks who has a car on Saturday. Three hands go up, and one is yours."
+        },
+        "raiseBad": {
+          "title": "Who sent you",
+          "body": "\"Did {out} send you?\" The question comes straight away, and from then on you're the one on the defensive. Somebody says it was already being looked at. By the end of the meeting nothing has been decided."
+        },
+        "self": {
+          "title": "Second floor",
+          "body": "You ring the bell with two bags and the excuse that you were passing. {out} doesn't believe it and puts the coffee on. You end up talking about a match from three years ago, the one in the fog, and neither of you remembers who scored."
+        },
+        "quiet": {
+          "title": "The long way round",
+          "body": "You say it's a long season and that everybody has a lot on. {out} nods, says goodbye and takes the street that doesn't go near the stadium."
+        }
+      }
+    },
+    "bn-returned-card": {
+      "title": "A card in an envelope",
+      "body": {
+        "v1": "{out} hands you an envelope, badly sealed. Inside is a membership card of {group}. \"Give it to {leader}. No need to say anything.\" Nobody has been in touch since the DASPO, and to {out} this seems a clean way of closing things.",
+        "v2": "\"I can't get into the stadium, and nobody comes to my place. What's the point of keeping it?\" {out} gives you an envelope with a membership card of {group} and asks you to take it to {leader}. On the back you can still see the holes of the drawing pin that held it up."
+      },
+      "choice": {
+        "deliver": "Take it to {leader}",
+        "persuade": "Ask {out} to think again",
+        "drawer": "Keep it yourself, for now"
+      },
+      "outcome": {
+        "deliverOk": {
+          "title": "Sent back",
+          "body": "{leader} turns the card over twice and doesn't put it away. \"Where's the place, exactly?\" The following Saturday three people go and take it back to {out}, and stay for lunch."
+        },
+        "deliverBad": {
+          "title": "In the tin",
+          "body": "{leader} thanks you, opens a tin and puts it in with the others. You hadn't imagined there were others. When you describe the scene to {out}, you leave that part out."
+        },
+        "persuadeOk": {
+          "title": "Pinholes",
+          "body": "You don't defend anybody: you say they got it wrong, and that if {out} leaves they'll even be right to forget. A long silence follows. Then the card goes back into a pocket, and before saying goodbye there's a question about the last away trip."
+        },
+        "persuadeBad": {
+          "title": "Speaking for them",
+          "body": "You talk about patience, about how much the group has on. {out} lets you finish. \"See? You're speaking for them.\" The envelope stays with you, and now it's creased as well."
+        },
+        "drawer": {
+          "title": "Among the bills",
+          "body": "The envelope ends up among the bills. {out} thinks you've delivered it, {leader} doesn't know it exists. Every time you look for a receipt, there it is."
+        }
+      }
+    },
+    "bn-three-rents": {
+      "title": "Three months' rent",
+      "body": {
+        "v1": "On top of the DASPO, {out} has lost a job, and is three months behind with the rent. You haven't heard it from {out}: a neighbour told you. {saver}, on the board, has the objection ready: \"If we pay for one, we'll have to pay for everybody.\"",
+        "v2": "{out} has a landlord who will wait until the end of the month. There are three months of rent owing and no job any more, and in the middle of it came the DASPO. {saver} wants the board to write a rule before anyone opens the group fund."
+      },
+      "choice": {
+        "collect": "A collection in the group, fund included",
+        "pocket": "€100 out of your own pocket",
+        "rule": "First the rule, then the money"
+      },
+      "outcome": {
+        "collect": {
+          "title": "An envelope for the landlord",
+          "body": "An envelope goes round, and the group fund puts in what's missing. {out} gets it all at once and is left standing in the hall, money in hand. {saver} has written the figure on a separate sheet, to have it at hand when somebody else asks."
+        },
+        "pocket": {
+          "title": "Between the two of you",
+          "body": "The others don't know, and you ask {out} to leave it that way. €100 is less than a month's rent, but it's enough to go and see the landlord with something. {saver} asks no questions, which means {saver} knows."
+        },
+        "rule": {
+          "title": "Article one",
+          "body": "{saver} writes half a page: who, how much, for how long. It's a good rule, and it takes two meetings to approve it. In the meantime {out} moves the furniture out in a cousin's van."
+        }
+      }
+    },
+    "bn-banner-sketch": {
+      "title": "A sketch on a napkin",
+      "body": {
+        "v1": "{painter} puts a napkin in front of you with three words and the measurements: it's the banner for the banned fans, to take to the next home match. {slo} heard about it before you did and calls: \"Right now the club would rather you didn't.\"",
+        "v2": "\"Twelve metres, black letters, no names.\" {painter} has drawn the banner for the banned fans on a napkin, and wants it at the next home match. {slo}, from the club, doesn't talk about bans. The word used is timing, and it's only advice, which gets said twice."
+      },
+      "choice": {
+        "hang": "Take it anyway",
+        "talk": "Talk to {slo} before deciding",
+        "no": "No banner this time"
+      },
+      "outcome": {
+        "hang": {
+          "title": "Twelve metres",
+          "body": "The cloth is bought that same morning. {painter} sorts out the shifts, and somebody suggests a chant to start when the banner goes up. You return {slo}'s call in the evening, with the work done, and it doesn't last long."
+        },
+        "talkOk": {
+          "title": "One word fewer",
+          "body": "You argue for half an hour over three words. {slo} asks you to change one, you take one out and the meaning holds. {painter} grumbles about having to redo the measurements, but the banner goes in with the club's piece of paper."
+        },
+        "talkBad": {
+          "title": "Advice",
+          "body": "\"I told you, it's only advice.\" {slo} doesn't budge an inch, and meanwhile passes it on to the security office too. Now they'll be waiting for it at the gates. {painter} folds the napkin and asks why you picked up the phone."
+        },
+        "no": {
+          "title": "The napkin",
+          "body": "You say it isn't the right match. {painter} wants to know which one would be, and you have no date to offer. {slo} thanks you with a polite message, the kind that can be shown to a superior."
+        }
+      }
+    },
+    "bn-store-keys": {
+      "title": "The storeroom keys",
+      "body": {
+        "v1": "{out} isn't allowed into the stadium but comes to the hub all the same, and wanders among the shelves without knowing what to do. There's the storeroom to look after: keys, inventory, loading the vans. {wary} is against it: \"If they come to check, the first face they'll find is somebody with a DASPO.\"",
+        "v2": "\"Give me something to do that isn't the match on the radio.\" {out} is under a DASPO and offers to take on the storeroom at the hub. There's counting to do, and mending, and loading. {wary} would prefer hands that the questura doesn't know."
+      },
+      "choice": {
+        "keys": "The keys go to {out}",
+        "evenings": "Two evenings a week, no keys",
+        "no": "The storeroom stays as it is"
+      },
+      "outcome": {
+        "keys": {
+          "title": "A ring of four",
+          "body": "{out} tries the four keys one by one, and the smallest opens a locker nobody remembered. Within a week the shelves have labels. {wary} asks for a copy of the inventory, with a date on it."
+        },
+        "evenings": {
+          "title": "Tuesdays and Thursdays",
+          "body": "{out} comes on Tuesdays and Thursdays, and waits on the pavement for somebody to open up. Two poles get mended and the cloths are sorted by size. {wary} drops in for a look, finds little to object to and stays to help."
+        },
+        "no": {
+          "title": "Shelves",
+          "body": "You say this isn't the time to attract attention. {out} says that's understood, finishes folding the cloth and puts it on the wrong shelf. In the weeks that follow you see less of {out}."
+        }
+      }
+    },
+    "bn-sister-calls": {
+      "title": "A number you don't know",
+      "body": {
+        "v1": "On the phone is {out}'s sister. \"They told me you're one of the people who look after the banned fans. Nobody's been here.\" She doesn't raise her voice. She has a letter from the lawyer that she doesn't understand, and {out} had put it in a drawer unopened.",
+        "v2": "\"The phone used to ring even at dinner.\" {out}'s sister found your number in an address book. Since the day of the DASPO nobody from the group has been seen, and on the fridge there's a letter from the lawyer waiting for an answer."
+      },
+      "choice": {
+        "go": "Go and see {out}, and not empty-handed",
+        "lawyer": "An hour with the lawyer: €80 from the legal fund",
+        "later": "Call back next week"
+      },
+      "outcome": {
+        "go": {
+          "title": "The letter",
+          "body": "The three of you read it at the kitchen table: it's a deadline, and there's still time. For the first half hour {out} looks at the bags you've brought, not at you. Then it comes out that a form is missing a signature, and from there the rest comes out too."
+        },
+        "lawyer": {
+          "title": "An hour at the office",
+          "body": "The lawyer explains the letter to the sister in plain words, and the case moves on. {out} doesn't turn up for the appointment, but sends word to say thank you, and to ask who paid."
+        },
+        "later": {
+          "title": "Next week",
+          "body": "Next week becomes the week after. When you call back, the sister tells you she took the letter to an advice centre and it's been sorted out. You ask her to say hello to {out}. \"I'll pass it on,\" and she hangs up."
+        }
+      }
+    },
+    "bn-full-hub": {
+      "title": "Who comes and who goes",
+      "body": {
+        "v1": "{wary} heard it from a lawyer: the questura is keeping count of who passes through the hub. The group has {bannedCount} banned fans, and they like coming here. \"There's been a car outside for a week. The list writes itself.\"",
+        "v2": "For a week the same car has been parked outside the hub. {wary} has done the sums: the group has {bannedCount} banned fans, and around dinner time there's always one of them in. Some people would like to ask them to stay away for a while."
+      },
+      "choice": {
+        "stay": "The door stays open to everybody",
+        "turns": "They come in turns, a few at a time",
+        "month": "Banned fans stay at home for a month"
+      },
+      "outcome": {
+        "stay": {
+          "title": "The same car",
+          "body": "The car stays where it is, and so do you. {out} takes the rubbish out every evening and walks past it without hurrying. Sooner or later your name will end up in a report too: the person in charge is usually the first one they write down."
+        },
+        "turns": {
+          "title": "A sheet on the door",
+          "body": "You put up a sheet with the days and shortened surnames. {out} finds the right line and asks if there's a card to punch. The turns hold, the hub is quieter, and {wary} says the work even goes better."
+        },
+        "month": {
+          "title": "A month",
+          "body": "You tell each of them yourself, by phone, and every call is shorter than the one before. {out} asks if the month starts today. After ten days the car goes away, and the hub is left half empty."
+        }
+      }
+    },
+    "bn-one-expense": {
+      "title": "One expense",
+      "body": {
+        "v1": "There's money in the fund for one thing, and there are two proposals. {maker} has cloth samples for the next choreography. {old} has a sheet of names: \"These people can't get into the stadium, and they've got lawyers to pay. I'd start here.\" Then they all look at you.",
+        "v2": "{maker} has brought the colour samples, {old} a sheet with the names of the banned fans. They've put them on the same table, side by side, and the board has to choose where this month's money goes."
+      },
+      "choice": {
+        "banned": "Speak for the banned fans",
+        "apart": "A whip-round among yourselves: you start with €40",
+        "show": "Speak for the choreography"
+      },
+      "outcome": {
+        "bannedOk": {
+          "title": "Raised hands",
+          "body": "You don't make a speech: you read out the names on the sheet, and after each one you say how long it's been since you heard from them. Enough hands go up. {maker} rolls up the samples and asks them at least to put the best colour aside."
+        },
+        "bannedBad": {
+          "title": "Postponed",
+          "body": "They ask you for figures, and you have names. The discussion moves on to how the money would be divided, then to the time. It's postponed. {old} folds the sheet in four, and {maker} has lost a week's work."
+        },
+        "apart": {
+          "title": "The pen pot",
+          "body": "You empty the pen pot on the table and put two banknotes in it. Before coffee there's €120 inside, for the legal fund. It solves neither one thing nor the other, but the meeting ends without a show of hands."
+        },
+        "show": {
+          "title": "The samples",
+          "body": "You say that a curva people can see helps everybody, including those outside. {maker} already has the supplier's number. {old} votes against, has it put in the minutes and stays to the end without another word."
+        }
+      }
+    },
+    "bn-two-columns": {
+      "title": "Two columns",
+      "body": {
+        "v1": "On {stern}'s sheet the people under a DASPO are split into two columns, and the second has only {out} in it. \"Asked for it. Paying for the group is one thing, getting yourself recognised for nothing is another.\" Nobody protests and nobody nods. The board has to say whether help is for everybody.",
+        "v2": "{stern} has split the list of banned fans into two columns: those who paid for the group and those who, according to {stern}, asked for it. The second has a single name in it, {out}. The sheet goes from hand to hand, and now it's in yours."
+      },
+      "choice": {
+        "one": "A single column",
+        "two": "The distinction makes sense",
+        "hear": "Hear {out} first"
+      },
+      "outcome": {
+        "oneOk": {
+          "title": "A stroke of the pen",
+          "body": "You draw a line between the two columns and write the last name under the others: {out}. You explain why in three sentences, and at the third {stern} looks away. The board decides that somebody will call on {out} this very week."
+        },
+        "oneBad": {
+          "title": "In the minority",
+          "body": "You say that you're not a court. \"What are we, then?\" asks {stern}, with the answer ready. When it comes to the count you're in the minority. {out} finds out who voted which way, and sends you a short message."
+        },
+        "two": {
+          "title": "The second column",
+          "body": "The line goes through. On paper it says criteria, out loud everybody says the name. {out} finds out from a friend, and on the phone asks you just one thing: whether you were at the meeting too."
+        },
+        "hearOk": {
+          "title": "An extra chair",
+          "body": "{out} tells the story without apologising and without dressing it up. {stern} asks two questions, then admits to having heard a different version. The sheet with the two columns disappears under a folder."
+        },
+        "hearBad": {
+          "title": "Standing",
+          "body": "Nobody offers {out} a chair, and the meeting starts badly. The answer to the second question is that there's already been one interrogation, at the questura. The board is left looking at the door, with the item still open."
+        }
+      }
+    },
+    "bn-knows-a-lot": {
+      "title": "What {out} knows",
+      "body": {
+        "v1": "\"{out} knows the times, the cars, who keeps what. And we haven't been in touch since the DASPO.\" {nervous} isn't accusing anybody. The point is that a person who's been left aside will talk, given somebody who listens.",
+        "v2": "{out} has been seen in a bar with a man in a jacket who was taking notes. It could have been an insurance man. {nervous} doesn't buy it: since the day of the DASPO nobody in the group has been in touch with {out}, and there would be things to tell."
+      },
+      "choice": {
+        "visit": "Somebody should call on {out}, no questions asked",
+        "cut": "From today {out} isn't told anything",
+        "wait": "Forget the suspicions"
+      },
+      "outcome": {
+        "visit": {
+          "title": "A box of pastries",
+          "body": "Two of you go, with a box of pastries, and nobody mentions times. {out} shows you the kitchen, which is being repainted. On the stairs {nervous} asks whether you picked anything up, and you answer that it needs a second coat."
+        },
+        "cut": {
+          "title": "One number fewer",
+          "body": "In one afternoon {out} is off the list for messages. {nervous} sleeps better. It takes three days of silence for {out} to notice, and nobody gets a call asking for an explanation."
+        },
+        "wait": {
+          "title": "In the minutes",
+          "body": "You say that anything can be said about a person who isn't there. {nervous} has it minuted that the matter was raised. It ends there, and still nobody goes to see {out}."
+        }
+      }
     }
   },
   "newGame": {
@@ -17743,6 +18234,7 @@
       "legal": "Legal costs",
       "choreography": "Choreographies",
       "legalFund": "Paid into the legal fund",
+      "banned": "For the banned members",
       "eventsIn": "Events and tasks, income",
       "eventsOut": "Events and tasks, expenses",
       "merger": "Groups that joined us",
@@ -17855,7 +18347,9 @@
       "wordKept": "Kept their word",
       "wordBroken": "Did not keep their word",
       "truceKept": "Kept a truce to its last day",
-      "truceBroken": "Broke a truce"
+      "truceBroken": "Broke a truce",
+      "bannedHelped": "Did something for the banned members",
+      "bannedForgotten": "Banned members left alone"
     },
     "clash": {
       "outnumbered": "you were at least twice as many. Anybody wins like that, and everybody knows.",
@@ -23625,6 +24119,42 @@
       "body": "The internal check ended with a name and a confirmation: {member} was passing information to the questura. The group decided on expulsion that same evening. Many had shared years of away trips with the person they were throwing out."
     }
   },
+  "bannedMsg": {
+    "ownCollection": {
+      "title": "An envelope for you",
+      "body": "{boss} hands it over without saying how much is inside. “From {group}. Don't count it in front of me.”"
+    },
+    "ownVisit": {
+      "title": "{boss} comes to see you",
+      "body": "A couple of hours, and the last matches told one by one. Before leaving, a reminder: in {group} your place is still yours."
+    },
+    "ownJob": {
+      "title": "There is work outside the stadium too",
+      "body": "{boss} leaves you the keys to the storeroom and a list of things to sort out. “You can't get into the stadium. But {group} isn't only the stadium.”"
+    },
+    "ownBanner": {
+      "title": "A banner for you too",
+      "body": "In the curva they opened the banner for the banned members, and the chant went on longer than usual. They let you hear it over the phone. Among the names of {group} there was yours."
+    },
+    "banner": {
+      "title": "The banner for the banned members",
+      "body": {
+        "v1": "{group} opened the banner for those left outside, and the whole curva sang the chant. Several of them have already seen it in a photo.",
+        "v2": "A chant for those who can't come in, with the banner of {group} open at the front. At the gates somebody in uniform was taking notes."
+      }
+    },
+    "refused": {
+      "title": "Not for now",
+      "body": "{boss} heard you out, then said this is not the time. For the banned members, right now, {group} will do nothing new."
+    },
+    "forgotten": {
+      "title": "Somebody has been left alone",
+      "body": {
+        "v1": "In {group} there are people with a DASPO who have heard from nobody for months. How many: {forgotten}. Word is starting to go round that with you, whoever is left outside is really out.",
+        "v2": "You went over the list of the banned members of {group} again. Those nobody has called for months: {forgotten}. They had done the count before you."
+      }
+    }
+  },
   "weatherUi": {
     "certain": "Weather for the game, in {city}: {weather}",
     "choreography": {
@@ -25170,7 +25700,8 @@
       "hq": "the move to another clubhouse",
       "ties": "the twinnings",
       "allies": "help to friends",
-      "movement": "the national campaign"
+      "movement": "the national campaign",
+      "banned": "help for the banned members"
     },
     "attribute": {
       "voice": "How far the voice carries. With Stamina it makes the volume of the curva, with Chant knowledge it decides how a chant comes out, with Leadership how good the chant leader is. It grows by standing with the group; past forty it may drop.",
@@ -25596,7 +26127,9 @@
         "lawyer": "The court-appointed one is free. The others cost money, but improve the outlook.",
         "outcome": "Dismissal: the case falls before the hearing. Acquittal: innocent. Fine: you pay. Conviction: a DASPO with the duty to sign.",
         "record": "What is on record against you. Those who already have fines or convictions start worse in court.",
-        "leaks": "Somebody may be talking to the questura. You cannot see it: you see the coincidences, like a search that knows where to look or the police already on the spot."
+        "leaks": "Somebody may be talking to the questura. You cannot see it: you see the coincidences, like a search that knows where to look or the police already on the spot.",
+        "banned": "Those with a DASPO stay outside, but they are still yours. The ones who get help grow closer to the group. The ones who hear from nobody for months drift away, and may even end up talking to the questura.",
+        "groupTab": "What is decided inside the group: the banned members, the leaks, the money for legal costs."
       },
       "settings": {
         "motion": "«Reduced» removes the movements between screens and the running numbers.",
@@ -25928,6 +26461,10 @@
     },
     "fund": {
       "hint": "Move money from the group funds to the legal fund."
+    },
+    "banned": {
+      "name": "Help the banned members",
+      "hint": "A chant with the banner, a collection, work outside the stadium. Going to see one of them, though, is open to anyone."
     }
   },
   "joinUi": {

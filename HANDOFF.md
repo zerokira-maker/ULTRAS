@@ -1105,8 +1105,8 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 0B | Capo ultras: resta 90, regola coerente | fatto, `289aab4`; frequenza da rivedere nel blocco 7 |
 | 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, `289aab4` |
 | 1 | Onore (`honour`, 0–100, neutro 50) | codice e testi fatti (`37cb30a`), **non ancora provato** |
-| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti, **non ancora provato** |
-| 3 | Diffidati | da iniziare |
+| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | codice e testi fatti (`0c2f700`), **non ancora provato** |
+| 3 | Diffidati | codice e testi fatti, **non ancora provato** |
 | 4 | Solidarietà | da iniziare |
 | 5 | Affari in curva | da iniziare |
 | 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
@@ -1122,6 +1122,7 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Chi paga l'Onore in uno scontro:** il gruppo che combatte e quello che guida la curva avversaria, non i rinforzi.
 - **Campagna nazionale:** parte da settembre a marzo e finisce entro il 10 giugno. Anche il «no» del direttivo consuma la stagione. Costi: fino a 3 punti di tifo in casa, società -0,5 a settimana, stanchezza. Vinta: resta il 15% della misura vera (a metà: 50%), biglietti -25% (-10%), presenze +4% (+2%).
 - **Tregue:** a ogni incontro 10% che qualcuno la rompa, più un 15% una volta per tregua; nel 60% dei casi sono loro. Se la rompe uno dei nostri di testa sua, -5 di Onore invece di -10. Mantenuta fino in fondo: +3 a tutti e due.
+- **Diffidati:** aiutato = un gesto negli ultimi 60 giorni; dimenticato = niente da 90. Colletta 150 € per uno (riposo 90 giorni), visita 40 €, striscione e incarico gratis. L'aiuto dà al massimo +1 di Onore, sempre meno se si ripete; dimenticarli costa -3, al massimo ogni 180 giorni. Chi non decide può solo andare a trovarli a sue spese (20 €). I capi NPC fanno al massimo un gesto al mese, senza messaggi.
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.
@@ -1147,6 +1148,8 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 2. Sostenuti: lealtà, morale, coesione, Onore. Dimenticati, solo dopo un abbandono prolungato: abbandoni, rancore, più rischio che qualcuno parli.
 3. Costi: soldi, attenzione della questura, società. Se il diffidato è il protagonista si vede come lo tratta il gruppo; i capi NPC fanno i gesti con una regola semplice.
 4. Schermata Questura, scheda del gruppo. 15 eventi.
+
+**Fatto**, solo `typecheck`, non ancora provato. La scheda «Gruppo» della Questura si apre anche a chi non ha poteri, se ci sono diffidati. Test nuovo `banned`; `i18nM5`, `eventContext`, `stadiumEvents` hanno solo aggiunte. **Manca:** un test Playwright del pannello; vederlo a schermo con molti diffidati (tre pulsanti per riga).
 
 ##### Blocco 4, solidarietà: piano breve
 1. `sim/group/solidarity.ts` + `balance/solidarity.json`: una o due occasioni a stagione, `ld-ward` e `ld-park` comprese; soldi, materiale o volontari; resa decrescente.

@@ -24,6 +24,7 @@ import { ACCOUNTS_OPS, type AccountsOp } from './accountsBalance';
 import { MERCH, type Merch } from './merchBalance';
 import { MEASURE_KINDS, type MeasureKind } from './politicsBalance';
 import { GIVE_TO, type GiveTo } from './purseBalance';
+import { BANNED_GESTURES, type BannedGesture } from './bannedBalance';
 import { HONOUR_KINDS, type HonourKind } from './honourBalance';
 import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES, type MovementCause, type MovementOutcome } from './movementBalance';
 import { HQ_LEVELS, type HqLevel } from './hqBalance';
@@ -290,6 +291,15 @@ export type Condition =
   | ({ type: 'trial'; who: 'own' | 'member' } & TrialFilter)
   /** M7: he decides on trials, checks and suspects of his group (sim/law/who.ts judgedGroup). */
   | { type: 'judges'; value: boolean }
+  /**
+   * M11: members of the protagonist's (affiliated) group with a DASPO (sim/law/banned.ts), {bannedCount}. All that is given must hold.
+   *   min, state      at least that many, the protagonist apart / at least one of them treated so. forgotten: out for months,
+   *                   and nobody has ever been in touch; supported: something has been done for him not long ago
+   *   own             the protagonist himself has one and is treated so
+   *   gestureWithin   something (of this kind) was done in the last N days: with `own` for him, else for anybody, and then a
+   *                   banner already decided counts too, before it is shown
+   */
+  | { type: 'banned'; min?: number; state?: 'forgotten' | 'supported'; gestureWithin?: { kind?: BannedGesture; days: number }; own?: 'forgotten' | 'supported' }
   /** M5: state of the protagonist's group pezza. */
   | { type: 'pezza'; state: 'held' | 'lost' | 'captured' }
   /**
@@ -539,6 +549,13 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() =>
       is: z.array(z.enum(WEATHER_TRAITS)).min(1).optional(),
       not: z.array(z.enum(WEATHER_TRAITS)).min(1).optional(),
     }),
+    z.object({
+      type: z.literal('banned'),
+      min: z.number().int().min(1).optional(),
+      state: z.enum(['forgotten', 'supported']).optional(),
+      gestureWithin: z.object({ kind: z.enum(BANNED_GESTURES).optional(), days: z.number().int().min(0) }).optional(),
+      own: z.enum(['forgotten', 'supported']).optional(),
+    }),
     z.object({ type: z.literal('fare') }),
     z.object({ type: z.literal('chance'), p: z.number().min(0).max(1) }),
     z.object({ type: z.literal('any'), conditions: z.array(conditionSchema).min(1) }),
@@ -708,6 +725,12 @@ export type Effect =
   | { type: 'homeSearch'; factor: number; found: Effect[]; clean: Effect[] }
   /** M7: what to do with the name a check has given (sim/law/suspect.ts, which tells how it went). */
   | { type: 'informer'; op: InformerOp; target: string }
+  /**
+   * M11: a gesture of the group for a member with a DASPO (an actor, or 'protagonist'), or without target for all of them: banner
+   * never has one, visit and job always. Takes the money there is, moves who gets it, cohesion, honour and heat; not the
+   * relation with the club: the choice says it with clubRelation. Nothing for who has no DASPO any more.
+   */
+  | { type: 'bannedGesture'; kind: BannedGesture; target?: string }
   /**
    * M7: private life (sim/career/partner.ts). start: a couple with the {woman} or the {man} of the texts (who,
    * required), nothing if he is with somebody already; marry: nothing unless they are together and not married.
@@ -890,6 +913,9 @@ export const effectSchema: z.ZodType<Effect> = z.lazy(() =>
       clean: z.array(effectSchema),
     }),
     z.object({ type: z.literal('informer'), op: z.enum(INFORMER_OPS), target: targetSchema }),
+    z
+      .object({ type: z.literal('bannedGesture'), kind: z.enum(BANNED_GESTURES), target: targetSchema.optional() })
+      .refine((e) => e.kind === 'collection' || (e.kind === 'banner') === (e.target === undefined), 'a banner is for everybody, a visit and a job for one'),
     z.object({ type: z.literal('partner'), op: z.enum(['start', 'marry', 'end']), who: z.enum(['woman', 'man']).optional() }),
     z.object({ type: z.literal('skipMatch'), which: z.enum(['today', 'next']), home: z.boolean().optional() }),
     z.object({
@@ -924,6 +950,9 @@ export const actorSelectorSchema = z.object({
   minYears: z.number().int().min(1).optional(),
   /** 0: come in during this season. */
   maxYears: z.number().int().min(0).optional(),
+  /** M11: with (true) or without (false) a DASPO today, and how the group treats him (condition banned). */
+  banned: z.boolean().optional(),
+  bannedState: z.enum(['forgotten', 'supported']).optional(),
 });
 export type ActorSelector = z.infer<typeof actorSelectorSchema>;
 

@@ -16,7 +16,7 @@ import mstyles from './media/media.module.css';
 const TAB_TOPIC = {
   situation: 'screen.justice',
   trials: 'word.justice.trials',
-  group: 'word.justice.leaks',
+  group: 'word.justice.groupTab',
 } as const;
 
 /** Questura and justice (sez. 19): who is watched, the trials and their lawyers, who may talk to the questura. */

@@ -1,0 +1,1900 @@
+{
+  "events": [
+    {
+      "id": "bn-own-forgotten",
+      "phase": "morning",
+      "weight": 14,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 4
+        },
+        {
+          "type": "banned",
+          "own": "forgotten"
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact",
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "speak",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "courage",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "bannedGesture",
+                  "kind": "job",
+                  "target": "protagonist"
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 3
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-own-forgotten.outcome.speakOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": -2
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-own-forgotten.outcome.speakBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mate",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-forgotten.outcome.mate"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 2,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-own-forgotten.outcome.waitNobody"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "mate",
+                      "delta": 3
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-own-forgotten.outcome.waitSeen"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    },
+    {
+      "id": "bn-own-signature",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 300,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": true,
+          "reporting": true
+        },
+        {
+          "type": "matchday",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact"
+        }
+      },
+      "choices": [
+        {
+          "id": "accept",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 3,
+              "target": "mate"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-signature.outcome.accept"
+            }
+          ]
+        },
+        {
+          "id": "corner",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 2
+            },
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 3,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": 1
+                    },
+                    {
+                      "type": "practice",
+                      "key": "discretion",
+                      "amount": 3
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-own-signature.outcome.cornerOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "stat",
+                      "key": "heat",
+                      "delta": 3
+                    },
+                    {
+                      "type": "stat",
+                      "key": "morale",
+                      "delta": -1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-own-signature.outcome.cornerLate"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alone",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 4
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-signature.outcome.alone"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "alone"
+    },
+    {
+      "id": "bn-own-thanks",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 350,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1
+        },
+        {
+          "type": "banned",
+          "own": "supported",
+          "gestureWithin": {
+            "kind": "banner",
+            "days": 10
+          }
+        }
+      ],
+      "actors": {
+        "mate": {
+          "pick": "contact"
+        }
+      },
+      "choices": [
+        {
+          "id": "drinks",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -20
+            },
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-thanks.outcome.drinks"
+            }
+          ]
+        },
+        {
+          "id": "paint",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-thanks.outcome.paint"
+            }
+          ]
+        },
+        {
+          "id": "short",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "mate",
+              "delta": -1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-thanks.outcome.short"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "short"
+    },
+    {
+      "id": "bn-own-job",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        }
+      ],
+      "actors": {
+        "boss": {
+          "pick": "supervisor"
+        }
+      },
+      "choices": [
+        {
+          "id": "take",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "bannedGesture",
+              "kind": "job",
+              "target": "protagonist"
+            },
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 5
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 2
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-job.outcome.take"
+            }
+          ]
+        },
+        {
+          "id": "some",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 2
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-job.outcome.some"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "boss",
+              "delta": -4
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.bn-own-job.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "some"
+    },
+    {
+      "id": "bn-live-call",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 350,
+      "conditions": [
+        {
+          "type": "matchday",
+          "value": true,
+          "home": true
+        },
+        {
+          "type": "goesToMatch",
+          "value": true
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "banned",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "contact",
+          "banned": true,
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "all",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3,
+              "target": "out"
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.bn-live-call.outcome.all"
+            }
+          ]
+        },
+        {
+          "id": "goals",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 3
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 1,
+              "target": "out"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-live-call.outcome.goals"
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.bn-live-call.outcome.after"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "after"
+    },
+    {
+      "id": "bn-bread-queue",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 350,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "banned",
+          "state": "forgotten"
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "bannedState": "forgotten",
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "raise",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "communication",
+                "courage"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "bannedGesture",
+                  "kind": "visit",
+                  "target": "out"
+                },
+                {
+                  "type": "relation",
+                  "actor": "out",
+                  "delta": 5
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-bread-queue.outcome.raiseOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "out",
+                  "delta": 2
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-bread-queue.outcome.raiseBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "self",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -30
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3,
+              "target": "out"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-bread-queue.outcome.self"
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.bn-bread-queue.outcome.quiet"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "quiet"
+    },
+    {
+      "id": "bn-returned-card",
+      "phase": "morning",
+      "weight": 9,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "daspo",
+          "value": false
+        },
+        {
+          "type": "level",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "type": "banned",
+          "state": "forgotten"
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "bannedState": "forgotten",
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "deliver",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "bannedGesture",
+                      "kind": "visit",
+                      "target": "out"
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "out",
+                      "delta": 3
+                    },
+                    {
+                      "type": "stat",
+                      "key": "respect",
+                      "delta": 0.5
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-returned-card.outcome.deliverOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "out",
+                      "delta": -2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-returned-card.outcome.deliverBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "persuade",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "charisma",
+                "loyalty"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "relation",
+                  "actor": "out",
+                  "delta": 6
+                },
+                {
+                  "type": "stat",
+                  "key": "morale",
+                  "delta": 4,
+                  "target": "out"
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-returned-card.outcome.persuadeOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "out",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-returned-card.outcome.persuadeBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "drawer",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -1
+            },
+            {
+              "type": "message",
+              "key": "event.bn-returned-card.outcome.drawer"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "drawer"
+    },
+    {
+      "id": "bn-three-rents",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "banned",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true
+        },
+        "saver": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        }
+      },
+      "choices": [
+        {
+          "id": "collect",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 250
+            }
+          ],
+          "effects": [
+            {
+              "type": "bannedGesture",
+              "kind": "collection",
+              "target": "out"
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 7
+            },
+            {
+              "type": "relation",
+              "actor": "saver",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.bn-three-rents.outcome.collect"
+            }
+          ]
+        },
+        {
+          "id": "pocket",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -100
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 5
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": 3,
+              "target": "out"
+            },
+            {
+              "type": "relation",
+              "actor": "saver",
+              "delta": 1
+            },
+            {
+              "type": "message",
+              "key": "event.bn-three-rents.outcome.pocket"
+            }
+          ]
+        },
+        {
+          "id": "rule",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "saver",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -5
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-three-rents.outcome.rule"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "rule"
+    },
+    {
+      "id": "bn-banner-sketch",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "banned",
+          "min": 1
+        },
+        {
+          "type": "hasNextMatch",
+          "withinDays": 8,
+          "home": true
+        },
+        {
+          "type": "sectorClosed",
+          "value": false
+        },
+        {
+          "type": "not",
+          "condition": {
+            "type": "banned",
+            "gestureWithin": {
+              "kind": "banner",
+              "days": 45
+            }
+          }
+        }
+      ],
+      "actors": {
+        "painter": {
+          "pick": "groupMember",
+          "minLevel": 1,
+          "maxLevel": 3
+        }
+      },
+      "choices": [
+        {
+          "id": "hang",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "bannedGesture",
+              "kind": "banner"
+            },
+            {
+              "type": "clubRelation",
+              "delta": -4
+            },
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": 5
+            },
+            {
+              "type": "message",
+              "key": "event.bn-banner-sketch.outcome.hang"
+            }
+          ]
+        },
+        {
+          "id": "talk",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "negotiation",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "bannedGesture",
+                  "kind": "banner"
+                },
+                {
+                  "type": "clubRelation",
+                  "delta": 1
+                },
+                {
+                  "type": "relation",
+                  "actor": "painter",
+                  "delta": 2
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-banner-sketch.outcome.talkOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "painter",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-banner-sketch.outcome.talkBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "clubRelation",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "painter",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.bn-banner-sketch.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "no"
+    },
+    {
+      "id": "bn-store-keys",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 450,
+      "conditions": [
+        {
+          "type": "role",
+          "roles": [
+            "legal-head",
+            "vice-leader"
+          ]
+        },
+        {
+          "type": "hq",
+          "value": true
+        },
+        {
+          "type": "banned",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "maxLevel": 3
+        },
+        "wary": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "keys",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "bannedGesture",
+              "kind": "job",
+              "target": "out"
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 6
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": -4
+            },
+            {
+              "type": "message",
+              "key": "event.bn-store-keys.outcome.keys"
+            }
+          ]
+        },
+        {
+          "id": "evenings",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 2
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": 1
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-store-keys.outcome.evenings"
+            }
+          ]
+        },
+        {
+          "id": "no",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -6
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": 3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-store-keys.outcome.no"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "evenings"
+    },
+    {
+      "id": "bn-sister-calls",
+      "phase": "morning",
+      "weight": 12,
+      "repeatable": true,
+      "cooldownDays": 400,
+      "conditions": [
+        {
+          "type": "role",
+          "roles": [
+            "legal-head",
+            "vice-leader"
+          ]
+        },
+        {
+          "type": "banned",
+          "state": "forgotten"
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "bannedState": "forgotten",
+          "maxLevel": 3
+        }
+      },
+      "choices": [
+        {
+          "id": "go",
+          "riskHint": "low",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "bannedGesture",
+              "kind": "visit",
+              "target": "out"
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 6
+            },
+            {
+              "type": "message",
+              "key": "event.bn-sister-calls.outcome.go"
+            }
+          ]
+        },
+        {
+          "id": "lawyer",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "legalFund",
+              "min": 80
+            }
+          ],
+          "effects": [
+            {
+              "type": "legalFund",
+              "delta": -80
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 2
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.bn-sister-calls.outcome.lawyer"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -6
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3,
+              "target": "out"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-sister-calls.outcome.later"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "later"
+    },
+    {
+      "id": "bn-full-hub",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 5
+        },
+        {
+          "type": "hq",
+          "value": true
+        },
+        {
+          "type": "banned",
+          "min": 3,
+          "state": "supported"
+        }
+      ],
+      "actors": {
+        "wary": {
+          "pick": "boardMember",
+          "maxLevel": 4
+        },
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "bannedState": "supported"
+        }
+      },
+      "choices": [
+        {
+          "id": "stay",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 4
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": -3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-full-hub.outcome.stay"
+            }
+          ]
+        },
+        {
+          "id": "turns",
+          "riskHint": "low",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "wary",
+              "delta": 2
+            },
+            {
+              "type": "practice",
+              "key": "organization",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-full-hub.outcome.turns"
+            }
+          ]
+        },
+        {
+          "id": "month",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "stat",
+              "key": "heat",
+              "delta": -3
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": -1
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -3,
+              "target": "out"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-full-hub.outcome.month"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "turns"
+    },
+    {
+      "id": "bn-one-expense",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 450,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "banned",
+          "min": 1
+        },
+        {
+          "type": "stat",
+          "key": "treasury",
+          "min": 300
+        }
+      ],
+      "actors": {
+        "maker": {
+          "pick": "groupMember",
+          "roles": [
+            "choreo-head",
+            "choreo-officer"
+          ]
+        },
+        "old": {
+          "pick": "boardMember",
+          "minYears": 5
+        }
+      },
+      "choices": [
+        {
+          "id": "banned",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "communication"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "bannedGesture",
+                  "kind": "collection"
+                },
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": 5
+                },
+                {
+                  "type": "relation",
+                  "actor": "maker",
+                  "delta": -4
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-one-expense.outcome.bannedOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "old",
+                  "delta": 3
+                },
+                {
+                  "type": "relation",
+                  "actor": "maker",
+                  "delta": -3
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-one-expense.outcome.bannedBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "apart",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "personalMoney",
+              "min": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "money",
+              "delta": -40
+            },
+            {
+              "type": "legalFund",
+              "delta": 120
+            },
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": 1
+            },
+            {
+              "type": "relation",
+              "actor": "maker",
+              "delta": 1
+            },
+            {
+              "type": "stat",
+              "key": "respect",
+              "delta": 0.5
+            },
+            {
+              "type": "message",
+              "key": "event.bn-one-expense.outcome.apart"
+            }
+          ]
+        },
+        {
+          "id": "show",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "maker",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "old",
+              "delta": -5
+            },
+            {
+              "type": "message",
+              "key": "event.bn-one-expense.outcome.show"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "show"
+    },
+    {
+      "id": "bn-two-columns",
+      "phase": "morning",
+      "weight": 10,
+      "repeatable": true,
+      "cooldownDays": 500,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "banned",
+          "min": 1
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "maxLevel": 3
+        },
+        "stern": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "one",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "check",
+              "attributes": [
+                "leadership",
+                "charisma"
+              ],
+              "difficulty": 11,
+              "success": [
+                {
+                  "type": "bannedGesture",
+                  "kind": "visit",
+                  "target": "out"
+                },
+                {
+                  "type": "relation",
+                  "actor": "out",
+                  "delta": 4
+                },
+                {
+                  "type": "relation",
+                  "actor": "stern",
+                  "delta": -3
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": 1
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-two-columns.outcome.oneOk"
+                }
+              ],
+              "failure": [
+                {
+                  "type": "relation",
+                  "actor": "out",
+                  "delta": 2
+                },
+                {
+                  "type": "relation",
+                  "actor": "stern",
+                  "delta": -4
+                },
+                {
+                  "type": "stat",
+                  "key": "respect",
+                  "delta": -1
+                },
+                {
+                  "type": "message",
+                  "key": "event.bn-two-columns.outcome.oneBad"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "two",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "stern",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -7
+            },
+            {
+              "type": "stat",
+              "key": "morale",
+              "delta": -2,
+              "target": "out"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-two-columns.outcome.two"
+            }
+          ]
+        },
+        {
+          "id": "hear",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "random",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "out",
+                      "delta": 3
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "stern",
+                      "delta": 2
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-two-columns.outcome.hearOk"
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "type": "relation",
+                      "actor": "out",
+                      "delta": -3
+                    },
+                    {
+                      "type": "relation",
+                      "actor": "stern",
+                      "delta": 1
+                    },
+                    {
+                      "type": "message",
+                      "key": "event.bn-two-columns.outcome.hearBad"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "hear"
+    },
+    {
+      "id": "bn-knows-a-lot",
+      "phase": "morning",
+      "weight": 11,
+      "repeatable": true,
+      "cooldownDays": 450,
+      "conditions": [
+        {
+          "type": "level",
+          "min": 4,
+          "max": 4
+        },
+        {
+          "type": "banned",
+          "state": "forgotten"
+        }
+      ],
+      "actors": {
+        "out": {
+          "pick": "groupMember",
+          "banned": true,
+          "bannedState": "forgotten",
+          "maxLevel": 3
+        },
+        "nervous": {
+          "pick": "boardMember"
+        }
+      },
+      "choices": [
+        {
+          "id": "visit",
+          "riskHint": "medium",
+          "requires": [
+            {
+              "type": "stat",
+              "key": "treasury",
+              "min": 60
+            }
+          ],
+          "effects": [
+            {
+              "type": "bannedGesture",
+              "kind": "visit",
+              "target": "out"
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": 5
+            },
+            {
+              "type": "relation",
+              "actor": "nervous",
+              "delta": -2
+            },
+            {
+              "type": "message",
+              "key": "event.bn-knows-a-lot.outcome.visit"
+            }
+          ]
+        },
+        {
+          "id": "cut",
+          "riskHint": "high",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "nervous",
+              "delta": 4
+            },
+            {
+              "type": "relation",
+              "actor": "out",
+              "delta": -7
+            },
+            {
+              "type": "attribute",
+              "key": "informantRisk",
+              "delta": 1,
+              "target": "out"
+            },
+            {
+              "type": "message",
+              "key": "event.bn-knows-a-lot.outcome.cut"
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "riskHint": "medium",
+          "effects": [
+            {
+              "type": "relation",
+              "actor": "nervous",
+              "delta": -3
+            },
+            {
+              "type": "practice",
+              "key": "composure",
+              "amount": 3
+            },
+            {
+              "type": "message",
+              "key": "event.bn-knows-a-lot.outcome.wait"
+            }
+          ]
+        }
+      ],
+      "defaultChoice": "wait"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ import { groupLeaderId, groupMembers } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
 import { hasActiveDaspo } from '@/sim/members/people';
 import type { Member } from '@/sim/members/types';
+import { isForgotten } from './banned';
 import { pickWeighted } from './chance';
 import { addGroupHeat, severityFactor } from './heat';
 import { tellGroup } from './messages';
@@ -85,7 +86,8 @@ export function informerWeight(world: World, data: GameData, m: Member): number 
     (openTrialOf(world, m.id) ? pressure.trial : 1) *
     (hasActiveDaspo(m, world.date) ? pressure.daspo : 1) *
     (m.status.morale < lowMorale ? pressure.lowMorale : 1) *
-    (neglected ? pressure.neglected : 1)
+    (neglected ? pressure.neglected : 1) *
+    (isForgotten(world, data, m) ? data.balance.banned.forgotten.informer : 1)
   );
 }
 

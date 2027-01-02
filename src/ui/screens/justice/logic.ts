@@ -7,6 +7,8 @@ import type {
   SuspicionLevel,
   TrialView,
 } from '@/sim/law/views';
+import type { BannedGesture, BannedTreatment } from '@/data/schemas/bannedBalance';
+import type { BannedPersonView, BannedView } from '@/sim/law/bannedViews';
 import { sharedBlock } from '../fanbases/logic';
 
 export const JUSTICE_TABS = ['situation', 'trials', 'group'] as const;
@@ -20,9 +22,22 @@ export interface JusticeUiState {
 
 export const JUSTICE_DEFAULT: JusticeUiState = { tab: 'situation', trialId: null };
 
-/** The group tab is only for who has something to decide there. */
-export function openTabs({ security, fund }: Pick<JusticeView, 'security' | 'fund'>): JusticeTab[] {
-  return JUSTICE_TABS.filter((tab) => tab !== 'group' || security !== null || fund !== null);
+/** Somebody has a DASPO, or it would be up to him to do something about it. */
+export const showsBanned = (banned: BannedView | null | undefined): banned is BannedView =>
+  !!banned && (banned.mode !== 'own' || banned.people.length > 0);
+
+/** The group tab is only for who has something to do there. */
+export function openTabs({ security, fund, banned }: Pick<JusticeView, 'security' | 'fund'> & { banned?: BannedView | null }): JusticeTab[] {
+  return JUSTICE_TABS.filter((tab) => tab !== 'group' || security !== null || fund !== null || showsBanned(banned));
+}
+
+/** What keeps him from a gesture whoever it is for: said once, with the gestures it is about. */
+export function sharedNotes(people: readonly Pick<BannedPersonView, 'gestures'>[]): { key: string; kinds: BannedGesture[] }[] {
+  const notes = new Map<string, Set<BannedGesture>>();
+  for (const { gestures } of people)
+    for (const { kind, blockKey } of gestures)
+      if (blockKey && blockKey !== 'error.banned.resting') notes.set(blockKey, (notes.get(blockKey) ?? new Set()).add(kind));
+  return [...notes].map(([key, kinds]) => ({ key, kinds: [...kinds] }));
 }
 
 /** The tab in use, or the first one when he can no longer open it. */
@@ -63,6 +78,7 @@ export const OUTLOOK_MARK: Record<Outlook, string> = {
   bad: '▼',
   dire: '▼▼',
 };
+export const TREATMENT_MARK: Record<BannedTreatment, string> = { supported: '▲', waiting: '=', forgotten: '▼' };
 export const SUSPICION_MARK: Record<SuspicionLevel, string> = { none: '○', some: '◐', strong: '●' };
 
 /** Who pays what is left (justiceUi.pay.<key>). */

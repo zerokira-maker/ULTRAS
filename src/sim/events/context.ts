@@ -18,8 +18,9 @@ import { equipmentParams } from '@/sim/group/equipmentEvents';
 import { hqParams } from '@/sim/group/hqEvents';
 import { bestContact, boardMemberIds, groupLeaderId, supervisorFor } from '@/sim/group/queries';
 import type { Group } from '@/sim/group/types';
-import { fullName, getProtagonist } from '@/sim/members/people';
+import { fullName, getProtagonist, hasActiveDaspo } from '@/sim/members/people';
 import { getRelation } from '@/sim/members/relations';
+import { bannedParams, neverHelped, treatmentOf } from '@/sim/law/banned';
 import { accusedAmong } from '@/sim/law/eventEffects';
 import { movementParams } from '@/sim/movement/rules';
 import { measureParams } from '@/sim/politics/texts';
@@ -172,6 +173,12 @@ function matchesFilters(ctx: SimContext, p: Protagonist, id: string, sel: ActorS
   if (sel.maxLevel !== undefined && level > sel.maxLevel) return false;
   if (sel.minYears !== undefined && m.yearsInGroup < sel.minYears) return false;
   if (sel.maxYears !== undefined && m.yearsInGroup > sel.maxYears) return false;
+  if (sel.banned !== undefined && hasActiveDaspo(m, ctx.world.date) !== sel.banned) return false;
+  if (sel.bannedState) {
+    const group = affiliatedGroup(ctx.world);
+    if (!group) return false;
+    if (!(sel.bannedState === 'forgotten' ? neverHelped(ctx.world, ctx.data, group, m) : treatmentOf(ctx.world, ctx.data, group, m) === 'supported')) return false;
+  }
   if (sel.roles && !sel.roles.some((r) => holdsOrImplies(ctx.data, m, r))) return false;
   return true;
 }
@@ -267,7 +274,7 @@ export interface ParamOptions {
  * {city} {group} {leader} {opponent} {friend} (closest friendly fanbase), {otherGroup} {otherLeader}
  * {thirdGroup} (condition curvaGroup), {rent} {owed} {newPlace} {newRent} {newCost} (condition hq),
  * {missing} {missingCost} (condition equipment), {scarfCost} {hoodieCost} {tshirtCost} {pieces} {oldPieces} (condition merch),
- * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {measure} (condition measure), {callDay} {callCost} (a fanbase asks for help: sim/rivals/allyCall.ts), {honourClub} (condition honourReason), {president} {coach} {slo} of the followed club, {partner} (first name) while he
+ * {partyDay} (condition fundraiser), {noReceipt} {stolen} (condition accounts), {measure} (condition measure), {callDay} {callCost} (a fanbase asks for help: sim/rivals/allyCall.ts), {honourClub} (condition honourReason), {bannedCount} (condition banned), {president} {coach} {slo} of the followed club, {partner} (first name) while he
  * has one, {former} {former_g} {pastClub} (condition past), {woman} {man} (first names of the strangers), actor params ({name}, {name_g}) and
  * `context` = gender of the subject (default the protagonist).
  * Params that cannot be resolved (no group, no match) are left out: callers check
@@ -299,7 +306,7 @@ export function buildParams(
     const leaderId = groupLeaderId(group);
     const leader = leaderId ? world.members[leaderId] : undefined;
     if (leader) Object.assign(params, personParams('leader', fullName(leader), leader.gender));
-    Object.assign(params, hqParams(data, group, place), equipmentParams(data, group), merchParams(data, group), accountsParams(world, data, group));
+    Object.assign(params, hqParams(data, group, place), equipmentParams(data, group), merchParams(data, group), accountsParams(world, data, group), bannedParams(world, group));
   }
   if (!needs || needs.includes('opponent')) {
     const opp = clubs?.opponent ?? resolveOpponent(world, data, opponent);

@@ -308,6 +308,7 @@ export function applyEffect(ctx: SimContext, e: Effect, scope: EffectScope, dept
     case 'trialOdds':
     case 'legalFund':
     case 'informer':
+    case 'bannedGesture':
       applyLawEffect(ctx, e, scope.actors);
       return;
     case 'homeSearch':

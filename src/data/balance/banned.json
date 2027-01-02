@@ -1,0 +1,24 @@
+{
+  "supportedDays": 60,
+  "forgottenDays": 90,
+  "gestures": {
+    "banner": { "cost": 0, "restDays": 45, "morale": 2, "attachment": 1.5, "relation": 1, "loyalty": 6, "cohesion": 0.5, "heat": 3, "club": -3 },
+    "collection": { "cost": 150, "restDays": 90, "morale": 4, "attachment": 3, "relation": 3, "loyalty": 15, "cohesion": 0.5, "heat": 0, "club": 0 },
+    "visit": { "cost": 40, "restDays": 30, "morale": 5, "attachment": 3, "relation": 4, "loyalty": 15, "cohesion": 0.3, "heat": 0, "club": 0 },
+    "job": { "cost": 0, "restDays": 120, "morale": 4, "attachment": 5, "relation": 3, "loyalty": 20, "cohesion": 0.3, "heat": 1, "club": 0 }
+  },
+  "collectionForAll": { "perHead": 60, "max": 300 },
+  "collectionLeast": 0.5,
+  "caps": { "loyalty": 16, "attachment": 85 },
+  "returns": { "days": 90, "factor": 0.5, "honourFrom": 0.25 },
+  "forgotten": { "morale": -2, "attachment": -4, "leader": -3, "informer": 2, "honourEvery": 180 },
+  "own": { "cost": 20, "restDays": 7, "share": 0.5 },
+  "proposal": { "restDays": 14 },
+  "npc": {
+    "base": 0.35,
+    "care": 0.35,
+    "cashTimes": 4,
+    "favour": 0.5,
+    "weights": { "banner": 0.3, "collection": 0.2, "visit": 0.35, "job": 0.15 }
+  }
+}

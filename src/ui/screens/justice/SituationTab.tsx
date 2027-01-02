@@ -12,6 +12,7 @@ import { uiStore } from '../../uiStore';
 import { useLanguage } from '../shared';
 import { whoCan } from '../../guide/rules';
 import { GroupCan, type GroupPower } from '../group/GroupCan';
+import { Treatment } from './Banned';
 import { Measures } from './Measures';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -22,7 +23,7 @@ const card = `${styles.panel} ${jstyles.card}`;
 function You({ view }: { view: JusticeView }) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const { heat, daspo, personalMoney } = view.protagonist;
+  const { heat, daspo, personalMoney, treatment } = view.protagonist;
   return (
     <FocusStop focusKey="justice-you" className={card} data-testid="justice-protagonist">
       <h2>
@@ -41,6 +42,11 @@ function You({ view }: { view: JusticeView }) {
         </p>
       ) : (
         <p className={cstyles.sub}>{t('justice.daspo.none')}</p>
+      )}
+      {treatment && (
+        <p data-testid="justice-treatment">
+          {t('bannedUi.you')}: <Treatment {...treatment} />
+        </p>
       )}
       {view.lastConvocation && (
         <p className={cstyles.sub}>
@@ -184,6 +190,9 @@ export function SituationTab({ view }: { view: JusticeView }) {
         ...(view.fund
           ? []
           : [{ id: 'fund', name: t('justiceUi.fund.title'), hint: t('groupCan.fund.hint'), roles: whoCan('legalFund') }]),
+        ...(view.banned?.mode === 'own'
+          ? [{ id: 'banned', name: t('groupCan.banned.name'), hint: t('groupCan.banned.hint'), roles: whoCan('banned') }]
+          : []),
       ];
   return (
     <FocusRegion

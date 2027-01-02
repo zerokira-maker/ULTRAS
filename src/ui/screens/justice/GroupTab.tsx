@@ -13,7 +13,8 @@ import { useKeptFocus } from '../curva/useKeptFocus';
 import { Tag } from '../media/Parts';
 import { useLanguage } from '../shared';
 import { ActionRow } from '../society/ActionRow';
-import { SUSPICION_MARK, fundNotes, whenKey } from './logic';
+import { BANNED_INFO_KEY, Banned } from './Banned';
+import { SUSPICION_MARK, fundNotes, showsBanned, whenKey } from './logic';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
 import sstyles from '../society/society.module.css';
@@ -165,10 +166,10 @@ function Fund({
   );
 }
 
-/** What is up to who judges in the group, and to the treasurer for the money. */
+/** What is up to who judges in the group, to the treasurer for the money, and the members with a DASPO. */
 export function GroupTab({ view }: { view: JusticeView }) {
-  const { security, fund, group } = view;
-  const first = security ? SUSPICION_KEY : fund?.[0] ? fundKey(fund[0].amount) : null;
+  const { security, fund, group, banned } = view;
+  const first = security ? SUSPICION_KEY : fund?.[0] ? fundKey(fund[0].amount) : showsBanned(banned) ? BANNED_INFO_KEY : null;
   return (
     <FocusRegion
       focusKey="justice-group-tab"
@@ -177,6 +178,11 @@ export function GroupTab({ view }: { view: JusticeView }) {
     >
       {security && <Security security={security} />}
       {fund && <Fund steps={fund} group={group} />}
+      {showsBanned(banned) && (
+        <div className={jstyles.wide}>
+          <Banned view={banned} />
+        </div>
+      )}
     </FocusRegion>
   );
 }

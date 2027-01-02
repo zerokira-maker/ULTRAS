@@ -350,6 +350,7 @@ describe('shipped texts render without raw placeholders', () => {
       ...(e.conditions.some((c) => c.type === 'fundraiser' && c.partyIn) && { partyDay: '2026-10-08' }),
       ...(e.conditions.some((c) => c.type === 'measure') && { measure: '$t(politics.kind.fanCard.name)' }),
       ...(e.conditions.some((c) => c.type === 'honourReason') && { honourClub: data.world.clubs.clubs[4]?.name ?? 'U' }),
+      ...(e.conditions.some((c) => c.type === 'banned') && { bannedCount: 4 }),
       // The national campaign and the truces: from their conditions, or asked from code (sim/movement/campaign.ts, sim/rivals/truces.ts).
       ...((e.conditions.some((c) => (c.type === 'movement' && c.on) || c.type === 'movementOver') || /^mv-(start|truce)-/.test(e.id)) && { cause: '$t(movementUi.cause.prices)' }),
       ...((e.conditions.some((c) => c.type === 'truce' && (c.on || c.brokenBy)) || e.id.startsWith('mv-truce-')) && {

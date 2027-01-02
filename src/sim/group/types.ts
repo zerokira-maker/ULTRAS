@@ -18,6 +18,7 @@ import type { HqLevel } from '@/data/schemas/hqBalance';
 import type { Merch } from '@/data/schemas/merchBalance';
 import type { ItemStorage } from '@/data/schemas/itemsBalance';
 import type { Ideology } from '@/data/schemas/people';
+import type { BannedState } from '@/sim/law/banned';
 import type { HonourState } from './honour';
 
 export type { ItemStorage };
@@ -232,6 +233,8 @@ export interface Group {
   lastDemandOn?: GameDate;
   /** How it behaves towards the others (sim/group/honour.ts, its only writer). Missing = 50. */
   honour?: HonourState;
+  /** What it does for its members with a DASPO (sim/law/bannedMoves.ts, its only writer). Missing = nothing yet, nobody forgotten. */
+  banned?: BannedState;
 }
 
 /** Labels: faction.kind.<kind>. */

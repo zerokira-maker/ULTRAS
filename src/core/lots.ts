@@ -34,6 +34,9 @@ export const LOT_SALTS = {
     confess: 'law.confess',
     homeSearch: 'law.home-search',
     homeRoller: 'law.home-roller-',
+    bannedNpc: 'law.banned-npc',
+    bannedKind: 'law.banned-kind',
+    bannedAsk: 'law.banned-ask',
   },
   clashes: { participants: 'clashes.participants', contingent: 'clashes.contingent', ambush: 'clashes.ambush', allies: 'clashes.allies' },
   rivals: {

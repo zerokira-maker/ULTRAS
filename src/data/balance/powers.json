@@ -53,7 +53,8 @@
     "hq": { "ask": ["hq-manager"] },
     "ties": { "ask": ["external-relations-head"] },
     "allies": { "direct": ["vice-leader"], "ask": ["external-relations-head"] },
-    "movement": { "ask": ["external-relations-head", "communications-head"] }
+    "movement": { "ask": ["external-relations-head", "communications-head"] },
+    "banned": { "direct": ["legal-head", "vice-leader"], "ask": ["treasurer", "hq-manager"] }
   },
   "ask": { "base": 0.4, "relation": 0.35, "respect": 0.3, "min": 0.15, "max": 0.95, "refusedCooldown": 10 },
   "deeds": {

@@ -836,6 +836,17 @@
       "checkPause": "L'ultima verifica è troppo recente: un'altra adesso farebbe solo danni.",
       "feeding": "State già controllando quello che arriva a una persona: una verifica adesso manderebbe tutto all'aria."
     },
+    "banned": {
+      "notMember": "Non fai parte di nessun gruppo.",
+      "role": "Lo decide chi guida il gruppo, con il vice capo e il responsabile legale. Tu puoi andare a trovarli.",
+      "nobody": "Non ha più il DASPO, o non è più dei vostri.",
+      "planned": "È già deciso: si vedrà alla prossima partita in casa.",
+      "resting": "È stato fatto da poco.",
+      "noMoney": "In cassa non ci sono abbastanza soldi.",
+      "refused": "Ti hanno detto di no da poco: aspetta prima di riparlarne.",
+      "ownResting": "Sei già andato a trovare uno di loro in questi giorni.",
+      "noOwnMoney": "Non hai abbastanza soldi tuoi."
+    },
     "hq": {
       "notMember": "Non fai parte di un gruppo.",
       "role": "Della sede si occupano il capo e il responsabile sede.",
@@ -1289,6 +1300,56 @@
       "treasury": "Cassa del gruppo",
       "move": "Sposta dalla cassa del gruppo alla cassa legale:",
       "moveSum": "Sposta {amount} nella cassa legale"
+    }
+  },
+  "bannedUi": {
+    "title": "I diffidati",
+    "nobody": "Nessuno dei vostri ha un DASPO.",
+    "about": {
+      "direct": "Quello che si fa per loro lo decidi anche tu. I soldi sono quelli della cassa del gruppo.",
+      "ask": "Puoi proporre che cosa fare per loro. Per andare a trovarne uno non serve il permesso di nessuno: paghi tu.",
+      "own": "Che cosa fa il gruppo per loro lo decidono altri. Tu puoi andare a trovarne uno, di tasca tua."
+    },
+    "limits": "Aiutato: qualcosa per lui negli ultimi {supported} giorni. Dimenticato: niente da almeno {forgotten} giorni.",
+    "bannerWaiting": "Coro e striscione sono decisi: si aspetta la prossima partita in casa.",
+    "you": "Il gruppo con te",
+    "until": "DASPO fino {until, al_day}",
+    "last": "Ultimo gesto: {gesture}, {date, day}",
+    "lastAll": "L'ultima volta: {date, day}.",
+    "never": "Finora nessun gesto",
+    "resting": "Fatto da poco: {gestures}.",
+    "treatment": {
+      "supported": "Aiutato",
+      "waiting": "In attesa",
+      "forgotten": "Dimenticato"
+    },
+    "gesture": {
+      "banner": "coro e striscione",
+      "collection": "colletta",
+      "visit": "visita",
+      "job": "lavoro fuori dallo stadio"
+    },
+    "do": {
+      "banner": "Decidi",
+      "collection": "Colletta",
+      "visit": "Visita",
+      "job": "Lavoro"
+    },
+    "propose": {
+      "banner": "Proponi",
+      "collection": "Proponi colletta",
+      "visit": "Proponi visita",
+      "job": "Proponi lavoro"
+    },
+    "all": {
+      "banner": {
+        "name": "Coro e striscione per i diffidati",
+        "hint": "Alla prossima partita in casa. Non costa niente, ma alla società non piace e la questura lo nota."
+      },
+      "collection": {
+        "name": "Colletta per tutti",
+        "hint": "{cost} dalla cassa del gruppo, divisi fra tutti quelli che hanno un DASPO."
+      }
     }
   },
   "inventory": {
@@ -17276,6 +17337,436 @@
           "body": "Al tavolo c'è chi sperava in qualche settimana tranquilla, e si vede. {mate} invece sta già facendo l'elenco di quello che manca."
         }
       }
+    },
+    "bn-own-forgotten": {
+      "title": "Non chiama più nessuno",
+      "body": {
+        "v1": "All'inizio chiamavano tutti. Poi ogni settimana qualcuno in meno, e adesso dal gruppo {group} non arriva più niente: né una visita, né qualcosa da fare. Resta {mate}, che risponde quando sei tu a cercare.",
+        "v2": "Della riunione hai saputo da un foglio attaccato a un palo, due giorni dopo. Da quando c'è il DASPO nessuno ti ha chiesto come va. {mate} ti dice che non è cattiveria: nessuno ci ha pensato."
+      },
+      "choice": {
+        "speak": "Vai alla riunione e lo dici davanti a tutti",
+        "mate": "Ne parli solo con {mate}",
+        "wait": "Non chiami nessuno"
+      },
+      "outcome": {
+        "speakOk": {
+          "title": "All'ordine del giorno",
+          "body": "Parli due minuti, senza alzare la voce: non chiedi soldi, chiedi che qualcuno si ricordi di chi manca. Ti ascoltano. Prima di chiudere ti affidano le telefonate per il prossimo viaggio, che si possono fare anche da casa."
+        },
+        "speakBad": {
+          "title": "Fra un punto e l'altro",
+          "body": "Cominci bene, poi ti scappano due nomi e la riunione diventa una lite su chi doveva chiamare chi. {leader} passa al punto successivo. Quando esci, in corridoio si spostano per farti passare."
+        },
+        "mate": {
+          "title": "Una sera sulle scale",
+          "body": "Restate a parlare sulle scale di casa tua fino a mezzanotte. {mate} non ha una spiegazione e non ne inventa una. Promette di passare il martedì, e il martedì dopo passa."
+        },
+        "waitNobody": {
+          "title": "Un'altra settimana",
+          "body": "Lasci il telefono sul tavolo con la suoneria al massimo. Chiamano un operatore e tua zia. Alla fine della settimana togli la sciarpa dall'attaccapanni, perché ogni volta che entri in casa la guardi."
+        },
+        "waitSeen": {
+          "title": "Il tuo posto",
+          "body": "Non cerchi nessuno e non ti lamenti. {mate} se ne accorge, e in curva lo dice a chi sta intorno: di chi manca si parla poco. La sera ti arrivano tre messaggi, uno da una persona che conosci appena."
+        }
+      }
+    },
+    "bn-own-signature": {
+      "title": "La firma",
+      "body": {
+        "v1": "Oggi la squadra gioca, e tu devi andare in questura a firmare. {mate} ha già le chiavi della macchina in mano: «Ti aspetto fuori e poi torniamo insieme.» Fuori, però, c'è anche chi guarda le persone che aspettano.",
+        "v2": "«Ci vai in autobus come sempre?» {mate} si offre di portarti in questura per la firma di oggi. È mezz'ora di compagnia in una giornata che non passa mai. È anche una faccia in più che gli agenti si abituano a vedere."
+      },
+      "choice": {
+        "accept": "Andate insieme",
+        "corner": "Ti fai lasciare due strade prima",
+        "alone": "Ci vai in autobus"
+      },
+      "outcome": {
+        "accept": {
+          "title": "Ventidue minuti",
+          "body": "La firma dura trenta secondi, l'attesa ventidue minuti. {mate} resta sul muretto di fronte tutto il tempo, e un agente uscito a fumare fa domande sulla macchina e sulla targa. Al ritorno tenete la radio bassa e parlate d'altro."
+        },
+        "cornerOk": {
+          "title": "Due strade prima",
+          "body": "Scendi all'angolo della farmacia e fai a piedi l'ultimo pezzo. Firmi, esci, e la macchina è dove l'avevi lasciata. {mate} ha comprato due caffè, e il tuo è ormai freddo."
+        },
+        "cornerLate": {
+          "title": "L'orologio dell'ingresso",
+          "body": "Due strade sono più lunghe di quanto ricordavi, con un semaforo rotto in mezzo. Arrivi con quattro minuti di ritardo. L'agente di turno ti fa firmare e poi scrive qualcosa di suo, su un altro foglio."
+        },
+        "alone": {
+          "title": "Sedile in fondo",
+          "body": "Ringrazi e dici di no. Sull'autobus due ragazzini con la sciarpa parlano della formazione. Firmi, torni indietro con la stessa corsa e fai in tempo per il secondo tempo alla radio. {mate} ti scrive solo «come vuoi»."
+        }
+      }
+    },
+    "bn-own-thanks": {
+      "title": "Un video mosso",
+      "body": {
+        "v1": "Ti arriva un video di diciannove secondi: lo striscione per i diffidati, il settore che lo tiene alto, il coro che parte da sotto. {mate} ci ha scritto una riga sola: «Guardalo con il volume alto.»",
+        "v2": "{mate} ti manda le foto dell'ultimo striscione per i diffidati. Il tuo nome non c'è, e nemmeno quello degli altri: qualcuno ha pensato a chi quelle foto le guarda per mestiere. Una la ingrandisci per vedere chi lo regge."
+      },
+      "choice": {
+        "drinks": "Porti da bere a chi l'ha dipinto (20 €)",
+        "paint": "Chiedi di dipingere il prossimo",
+        "short": "Rispondi «visto, grazie»"
+      },
+      "outcome": {
+        "drinks": {
+          "title": "Due casse",
+          "body": "Ti presenti con due casse e trovi cinque persone con le mani ancora sporche di nero. Nessuno fa discorsi. {mate} ti mostra dove la vernice è colata, e perché la seconda lettera è più larga delle altre."
+        },
+        "paint": {
+          "title": "Nove metri di stoffa",
+          "body": "Ti danno nove metri di stoffa e una tinta che non si lava. Passi due sere in ginocchio, con la porta aperta per l'odore. La seconda sera una macchina si ferma davanti, spegne i fari e resta lì un quarto d'ora."
+        },
+        "short": {
+          "title": "Visto, grazie",
+          "body": "Scrivi due parole e metti via il telefono. Prima di dormire lo riprendi, e guardi ancora. {mate} si aspettava forse qualcosa di più, ma non te lo dice."
+        }
+      }
+    },
+    "bn-own-job": {
+      "title": "Lavoro da casa",
+      "body": {
+        "v1": "{boss} passa con una cartellina: presenze in trasferta, numeri di telefono, chi ha pagato e chi deve ancora pagare. «Allo stadio non puoi venire. Questi però li puoi tenere tu.» Sono due sere a settimana, e non se ne accorgerà nessuno finché non c'è un errore.",
+        "v2": "«Non è un favore che ti faccio. Mi serve qualcuno di preciso.» {boss} ha una cartellina con gli elenchi del gruppo, presenze e numeri di telefono, e ha pensato a te, che il giorno della partita resti fuori. Ci vuole un cassetto che si chiuda a chiave."
+      },
+      "choice": {
+        "take": "Prendi tutta la cartellina",
+        "some": "Solo le presenze, senza i numeri",
+        "no": "Non adesso"
+      },
+      "outcome": {
+        "take": {
+          "title": "Il cassetto",
+          "body": "La prima sera trovi due persone segnate due volte e una che non esiste. {boss} ti chiama ogni giovedì, e dopo un po' chiamano anche gli altri, perché sanno chi ha gli elenchi. È proprio quello che ti preoccupa del cassetto."
+        },
+        "some": {
+          "title": "Una colonna sola",
+          "body": "Copi le presenze in bella e i numeri di telefono li restituisci. {boss} capisce il motivo e non insiste. Il lavoro finisce in un'ora, e il resto della serata rimane da riempire."
+        },
+        "no": {
+          "title": "La cartellina torna indietro",
+          "body": "Dici che in questo periodo non hai la testa. {boss} richiude l'elastico e risponde che va bene. Sulla porta si volta come per aggiungere qualcosa, poi guarda l'ora e scende."
+        }
+      }
+    },
+    "bn-live-call": {
+      "title": "Novanta minuti al telefono",
+      "body": {
+        "v1": "{out} ha il DASPO, e la partita di oggi non sa come farla passare. «Il risultato me lo leggo. Io voglio sentire la curva.» Ti chiede di tenere la chiamata aperta dal primo coro all'ultimo.",
+        "v2": "Stai cercando la sciarpa quando chiama {out}, che allo stadio non può entrare. Con la radio ha già provato: parlano sopra i cori. Vorrebbe che tu tenessi il telefono acceso in curva, e pazienza se ogni tanto cade la linea."
+      },
+      "choice": {
+        "all": "Chiamata aperta fino alla fine",
+        "goals": "Una chiamata all'intervallo e a ogni gol",
+        "after": "Racconti tutto stasera"
+      },
+      "outcome": {
+        "all": {
+          "title": "Batteria di riserva",
+          "body": "Ti procuri una batteria di riserva e fate la prova prima dei cancelli. {out} vuole anche l'attesa, e i tamburi che si scaldano. Chi sta accanto a te vede il telefono alzato al posto delle mani, e te lo fa notare prima del calcio d'inizio."
+        },
+        "goals": {
+          "title": "Patti chiari",
+          "body": "Vi accordate: intervallo di sicuro, gol se ce ne sono. {out} ti detta anche le domande, così non perdi tempo: quanti siete, chi manca, se hanno aperto il settore ospiti. Le segni sul dorso della mano."
+        },
+        "after": {
+          "title": "Stasera, con calma",
+          "body": "Dici che in curva ci si va per cantare, e che stasera racconti tutto con calma. {out} risponde «certo» e chiude prima che tu abbia finito di salutare."
+        }
+      }
+    },
+    "bn-bread-queue": {
+      "title": "Nessuna notizia",
+      "body": {
+        "v1": "Al forno, due persone davanti a te, c'è {out}. Del DASPO parla poco, del gruppo ancora meno. «No, non si è visto nessuno. Avranno da fare.» Paga, chiede com'è andata l'ultima partita e guarda già la porta.",
+        "v2": "{out} ti riconosce dall'altra parte della strada e per un attimo fate finta di niente, tutti e due. Poi attraversa. Casa, lavoro, il ginocchio. Del gruppo {group} non chiede, e quando ne parli tu risponde: «Dal giorno del DASPO non ho sentito nessuno.»"
+      },
+      "choice": {
+        "raise": "Lo dici alla prossima riunione",
+        "self": "Ci vai tu, con la spesa (30 €)",
+        "quiet": "Non tocca a te"
+      },
+      "outcome": {
+        "raiseOk": {
+          "title": "Varie ed eventuali",
+          "body": "Aspetti le varie ed eventuali e fai il nome di {out}. Nella stanza c'è un momento di imbarazzo, poi {leader} chiede chi ha la macchina sabato. Si alzano tre mani, e una è la tua."
+        },
+        "raiseBad": {
+          "title": "Chi ti ha mandato",
+          "body": "«Ti ha mandato {out}?» La domanda arriva subito, e da lì in poi devi difenderti tu. Qualcuno dice che ci si stava già pensando. Alla fine della riunione non è stato deciso niente."
+        },
+        "self": {
+          "title": "Secondo piano",
+          "body": "Suoni con due borse e la scusa che passavi di lì. {out} non ci crede e mette su il caffè. Restate a parlare della partita di tre anni fa, quella della nebbia, e nessuno dei due ricorda chi aveva segnato."
+        },
+        "quiet": {
+          "title": "La strada più lunga",
+          "body": "Dici che la stagione è lunga e che sono tutti presi. {out} annuisce e saluta. Poi prende la strada che non passa vicino allo stadio."
+        }
+      }
+    },
+    "bn-returned-card": {
+      "title": "Una tessera in una busta",
+      "body": {
+        "v1": "{out} ti allunga una busta, chiusa male. Dentro c'è la tessera del gruppo {group}. «Dalla a {leader}. Non serve che dica niente.» Da quando c'è il DASPO non si è fatto vivo nessuno, e a {out} sembra un modo pulito di chiudere.",
+        "v2": "«Io allo stadio non entro, e a casa mia non viene nessuno. A che serve tenerla?» {out} ti dà una busta con la tessera del gruppo {group} e chiede che tu la porti a {leader}. Sul retro ci sono ancora i buchi della puntina con cui stava appesa."
+      },
+      "choice": {
+        "deliver": "La porti a {leader}",
+        "persuade": "Chiedi a {out} di ripensarci",
+        "drawer": "La tieni tu, per adesso"
+      },
+      "outcome": {
+        "deliverOk": {
+          "title": "Di ritorno",
+          "body": "{leader} gira la tessera due volte e non la mette via. «Dove abita, di preciso?» Il sabato dopo in tre vanno a riportarla a {out}, e restano a pranzo."
+        },
+        "deliverBad": {
+          "title": "Nella scatola",
+          "body": "{leader} ti ringrazia, apre una scatola di latta e ce la mette dentro con le altre. Non immaginavi che ce ne fossero altre. Quando racconti la scena a {out}, salti quella parte."
+        },
+        "persuadeOk": {
+          "title": "Buchi di puntina",
+          "body": "Non difendi nessuno: dici che hanno sbagliato, e che se {out} se ne va avranno anche ragione di dimenticarsene. Segue un lungo silenzio. Poi la tessera torna in tasca, e prima di salutare ti chiede dell'ultima trasferta."
+        },
+        "persuadeBad": {
+          "title": "Parli per loro",
+          "body": "Parli di pazienza, del gruppo che ha tanto da fare. {out} ti lascia finire. «Lo vedi che parli per loro?» La busta resta a te, e adesso è pure sgualcita."
+        },
+        "drawer": {
+          "title": "Fra le bollette",
+          "body": "La busta finisce fra le bollette. {out} crede che tu l'abbia consegnata, {leader} non sa che esiste. Ogni volta che cerchi una ricevuta, te la ritrovi davanti."
+        }
+      }
+    },
+    "bn-three-rents": {
+      "title": "Tre mesi di affitto",
+      "body": {
+        "v1": "Oltre al DASPO, {out} ha perso il lavoro, e con l'affitto è indietro di tre mesi. A te non l'ha detto: lo sai da una vicina. {saver}, in direttivo, ha già pronta l'obiezione: «Se paghiamo per uno, poi dobbiamo pagare per tutti.»",
+        "v2": "Il padrone di casa di {out} aspetta fino a fine mese. Gli affitti arretrati sono tre, il lavoro non c'è più, e in mezzo è arrivato anche il DASPO. {saver} vuole che il direttivo scriva una regola, prima di aprire la cassa."
+      },
+      "choice": {
+        "collect": "Una colletta del gruppo, cassa compresa",
+        "pocket": "100 € di tasca tua",
+        "rule": "Prima la regola, poi i soldi"
+      },
+      "outcome": {
+        "collect": {
+          "title": "Una busta per il padrone di casa",
+          "body": "Gira una busta, e quello che manca lo mette la cassa. {out} riceve tutto in una volta e resta con i soldi in mano, in piedi nell'ingresso. {saver} ha segnato la cifra su un foglio a parte: vuole ritrovarla, quando chiederà qualcun altro."
+        },
+        "pocket": {
+          "title": "Fra voi due",
+          "body": "Gli altri non lo sanno, e chiedi a {out} di lasciare le cose così. 100 € sono meno di un mese d'affitto, ma bastano per presentarsi dal padrone di casa con qualcosa. {saver} non chiede niente, quindi lo sa."
+        },
+        "rule": {
+          "title": "Articolo unico",
+          "body": "{saver} scrive mezza pagina: chi, quanto, per quanto tempo. È una buona regola, e servono due riunioni per approvarla. Nel frattempo {out} porta via i mobili con il furgone di un cugino."
+        }
+      }
+    },
+    "bn-banner-sketch": {
+      "title": "Un bozzetto su un tovagliolo",
+      "body": {
+        "v1": "{painter} ti mette davanti un tovagliolo con tre parole e le misure: è lo striscione per i diffidati, da portare alla prossima in casa. {slo} l'ha saputo prima di te e chiama: «In questo momento la società preferirebbe di no.»",
+        "v2": "«Dodici metri, lettere nere, nessun nome.» {painter} ha disegnato su un tovagliolo lo striscione per i diffidati, e lo vuole alla prossima partita in casa. {slo}, dalla società, non parla di divieti. Parla di opportunità, e ripete due volte che è solo un consiglio."
+      },
+      "choice": {
+        "hang": "Lo portate comunque",
+        "talk": "Ne parli con {slo} prima di decidere",
+        "no": "Questa volta niente striscione"
+      },
+      "outcome": {
+        "hang": {
+          "title": "Dodici metri",
+          "body": "La stoffa si compra la mattina stessa. {painter} organizza i turni, e qualcuno propone un coro da far partire quando lo striscione si alza. Alla telefonata di {slo} rispondi la sera, a lavoro finito, e dura poco."
+        },
+        "talkOk": {
+          "title": "Una parola in meno",
+          "body": "Discutete mezz'ora su tre parole. {slo} chiede di cambiarne una, tu ne togli una e il senso resta. {painter} brontola perché deve rifare le misure, ma lo striscione entra con il foglio della società."
+        },
+        "talkBad": {
+          "title": "Un consiglio",
+          "body": "«Te l'ho detto, è solo un consiglio.» {slo} non si muove di un passo, e intanto lo comunica anche all'ufficio sicurezza. Ormai lo aspettano ai cancelli. {painter} ripiega il tovagliolo e chiede perché hai telefonato."
+        },
+        "no": {
+          "title": "Il tovagliolo",
+          "body": "Dici che non è la partita giusta. {painter} vuole sapere quale sarebbe, e tu una data non ce l'hai. {slo} ringrazia con un messaggio, cortese, di quelli che si possono far leggere a un superiore."
+        }
+      }
+    },
+    "bn-store-keys": {
+      "title": "Le chiavi del magazzino",
+      "body": {
+        "v1": "{out} allo stadio non può entrare, ma in sede viene lo stesso, e gira fra gli scaffali senza sapere dove mettere le mani. Potrebbe tenere il magazzino: chiavi, inventario, carico dei furgoni. {wary} è contro: «Se vengono a controllare, la prima faccia che trovano è quella di chi ha un DASPO.»",
+        "v2": "«Datemi qualcosa da fare, che non sia la partita alla radio.» {out} ha il DASPO e si offre per il magazzino della sede. Ci sarebbe da contare, riparare, caricare. {wary} preferirebbe mani che la questura non conosce."
+      },
+      "choice": {
+        "keys": "Le chiavi a {out}",
+        "evenings": "Due sere a settimana, senza chiavi",
+        "no": "Il magazzino resta com'è"
+      },
+      "outcome": {
+        "keys": {
+          "title": "Un mazzo da quattro",
+          "body": "{out} prova le quattro chiavi una per una, e la più piccola apre un armadietto di cui non si ricordava nessuno. In una settimana gli scaffali hanno le etichette. {wary} chiede una copia dell'inventario, e la vuole datata."
+        },
+        "evenings": {
+          "title": "Martedì e giovedì",
+          "body": "{out} viene il martedì e il giovedì, e aspetta sul marciapiede che qualcuno apra. Ripara due aste e riordina i teli per misura. {wary} passa a dare un'occhiata, trova poco da ridire e resta ad aiutare."
+        },
+        "no": {
+          "title": "Scaffali",
+          "body": "Dici che non è il momento di dare nell'occhio. {out} risponde che ha capito, finisce di piegare il telo che aveva in mano e lo mette sullo scaffale sbagliato. Nelle settimane dopo si fa vedere meno."
+        }
+      }
+    },
+    "bn-sister-calls": {
+      "title": "Un numero che non conosci",
+      "body": {
+        "v1": "Al telefono c'è la sorella di {out}. «Mi hanno detto che dei diffidati si occupa anche lei. Qui non è venuto nessuno.» Non alza la voce. Ha una lettera dell'avvocato che non capisce, e {out} l'ha messa in un cassetto senza aprirla.",
+        "v2": "«Prima il telefono suonava anche a cena.» La sorella di {out} ha trovato il tuo numero in un'agenda. Dal giorno del DASPO non si è visto nessuno del gruppo, e sul frigorifero c'è una lettera dell'avvocato che aspetta una risposta."
+      },
+      "choice": {
+        "go": "Vai a trovare {out}, e non a mani vuote",
+        "lawyer": "Un'ora con l'avvocato: 80 € dalla cassa legale",
+        "later": "Richiami la settimana prossima"
+      },
+      "outcome": {
+        "go": {
+          "title": "La lettera",
+          "body": "La leggete in tre al tavolo della cucina: è una scadenza, e c'è ancora tempo. {out} per la prima mezz'ora guarda le borse che hai portato, non te. Poi racconta della firma che manca su un modulo, e da lì parla anche del resto."
+        },
+        "lawyer": {
+          "title": "Un'ora di studio",
+          "body": "L'avvocato spiega la lettera alla sorella, con parole semplici, e la pratica va avanti. {out} all'appuntamento non si presenta. Manda a dire grazie, e chiede chi ha pagato."
+        },
+        "later": {
+          "title": "La settimana prossima",
+          "body": "La settimana prossima diventa quella dopo. Quando richiami, la sorella ti dice che la lettera l'ha portata a un patronato e che hanno risolto. Le chiedi di salutare {out}. «Glielo dico», e riattacca."
+        }
+      }
+    },
+    "bn-full-hub": {
+      "title": "Chi entra e chi esce",
+      "body": {
+        "v1": "{wary} l'ha saputo da un avvocato: in questura tengono il conto di chi passa dalla sede. I diffidati del gruppo sono {bannedCount}, e qui ci vengono volentieri. «C'è una macchina qui davanti da una settimana. L'elenco si scrive da solo.»",
+        "v2": "Da una settimana c'è sempre la stessa macchina parcheggiata davanti alla sede. {wary} ha fatto due conti: i diffidati del gruppo sono {bannedCount}, e all'ora di cena ce n'è sempre qualcuno. C'è chi vorrebbe chiedere loro di stare alla larga per un po'."
+      },
+      "choice": {
+        "stay": "La porta resta aperta a tutti",
+        "turns": "Si viene a turno, in pochi per volta",
+        "month": "Per un mese i diffidati restano a casa"
+      },
+      "outcome": {
+        "stay": {
+          "title": "La stessa macchina",
+          "body": "La macchina resta dov'è, e voi pure. {out} porta fuori la spazzatura ogni sera e le passa davanti con calma. In un verbale, prima o poi, ci finirà anche il tuo nome: chi comanda, di solito, lo scrivono per primo."
+        },
+        "turns": {
+          "title": "Un foglio alla porta",
+          "body": "Metti un foglio con i giorni e i cognomi abbreviati. {out} legge il suo e chiede se bisogna timbrare. I turni reggono, la sede è più silenziosa, e {wary} dice che si lavora perfino meglio."
+        },
+        "month": {
+          "title": "Un mese",
+          "body": "Lo dici tu a ciascuno, al telefono, e ogni telefonata è più corta della precedente. {out} chiede se quel mese comincia oggi. Dopo dieci giorni la macchina se ne va, e la sede resta mezza vuota."
+        }
+      }
+    },
+    "bn-one-expense": {
+      "title": "Una spesa sola",
+      "body": {
+        "v1": "In cassa ci sono soldi per una cosa, e le proposte sono due. {maker} ha i campioni di stoffa per la prossima coreografia. {old} ha un foglio di nomi: «Questi allo stadio non possono entrare, e hanno avvocati da pagare. Io comincerei da qui.» Poi guardano tutti te.",
+        "v2": "{maker} ha portato i campioni di colore, {old} un foglio con i nomi dei diffidati. Li hanno messi sullo stesso tavolo, uno accanto all'altro, e il direttivo deve scegliere dove vanno i soldi di questo mese."
+      },
+      "choice": {
+        "banned": "Parli per i diffidati",
+        "apart": "Una raccolta fra voi: cominci tu con 40 €",
+        "show": "Parli per la coreografia"
+      },
+      "outcome": {
+        "bannedOk": {
+          "title": "Le mani alzate",
+          "body": "Non fai un discorso: leggi i nomi del foglio, e accanto a ognuno dici da quanto non vi sentite. Le mani che si alzano bastano. {maker} arrotola i campioni e chiede almeno di tenere da parte il colore migliore."
+        },
+        "bannedBad": {
+          "title": "Rinviato",
+          "body": "Ti chiedono cifre, e tu hai nomi. La discussione si sposta su come si dividerebbero i soldi, poi sull'ora. Si rinvia. {old} ripiega il foglio in quattro, e {maker} ha perso una settimana di lavoro."
+        },
+        "apart": {
+          "title": "Il portapenne",
+          "body": "Svuoti il portapenne sul tavolo e ci metti due banconote. Prima del caffè dentro ci sono 120 €, destinati alla cassa legale. Non risolvono né una cosa né l'altra, ma la riunione finisce senza una conta."
+        },
+        "show": {
+          "title": "I campioni",
+          "body": "Dici che una curva che si vede aiuta tutti, anche chi sta fuori. {maker} ha già il numero del fornitore. {old} vota contro, lo fa mettere a verbale e resta fino alla fine senza più parlare."
+        }
+      }
+    },
+    "bn-two-columns": {
+      "title": "Due colonne",
+      "body": {
+        "v1": "Sul foglio di {stern} chi ha il DASPO è diviso in due colonne, e nella seconda c'è solo {out}. «Se l'è cercata. Una cosa è pagare per il gruppo, un'altra è farsi riconoscere per niente.» Nessuno protesta, e nessuno annuisce. Il direttivo deve dire se l'aiuto vale per tutti.",
+        "v2": "{stern} ha diviso l'elenco dei diffidati in due colonne: chi ha pagato per il gruppo e chi, secondo {stern}, se l'è cercata. Nella seconda c'è un nome solo, {out}. Il foglio passa di mano in mano, e adesso ce l'hai tu."
+      },
+      "choice": {
+        "one": "Una colonna sola",
+        "two": "La distinzione ha senso",
+        "hear": "Prima sentite {out}"
+      },
+      "outcome": {
+        "oneOk": {
+          "title": "Un tratto di penna",
+          "body": "Tiri una riga in mezzo alle due colonne e scrivi il nome di {out} sotto gli altri. Spieghi perché in tre frasi, e alla terza {stern} guarda altrove. Il direttivo decide che qualcuno andrà a casa di {out} già questa settimana."
+        },
+        "oneBad": {
+          "title": "In minoranza",
+          "body": "Dici che non siete un tribunale. «Allora che cosa siamo?», chiede {stern}, e ha la risposta pronta. Alla conta siete in minoranza. {out} viene a sapere chi ha votato come, e ti manda un messaggio breve."
+        },
+        "two": {
+          "title": "La seconda colonna",
+          "body": "La linea passa. Per iscritto si parla di criteri, a voce tutti dicono il nome. {out} lo scopre da un amico e al telefono ti chiede soltanto una cosa: se alla riunione c'eri anche tu."
+        },
+        "hearOk": {
+          "title": "Una sedia in più",
+          "body": "{out} racconta com'è andata senza scusarsi e senza abbellire. {stern} fa due domande, poi dice che la versione che conosceva era un'altra. Il foglio con le due colonne sparisce sotto una cartellina."
+        },
+        "hearBad": {
+          "title": "In piedi",
+          "body": "A {out} nessuno offre una sedia, e l'incontro comincia male. Alla seconda domanda risponde che un interrogatorio l'ha già fatto, in questura. Restate in direttivo a guardare la porta, con il punto ancora aperto."
+        }
+      }
+    },
+    "bn-knows-a-lot": {
+      "title": "Quello che sa {out}",
+      "body": {
+        "v1": "«{out} conosce gli orari, le macchine, chi tiene che cosa. E noi non ci facciamo sentire da quando c'è il DASPO.» {nervous} non accusa nessuno. Dice che una persona lasciata da parte, se trova qualcuno che ascolta, parla.",
+        "v2": "Hanno visto {out} al bar con un tizio in giacca che prendeva appunti. Poteva essere un assicuratore. {nervous} non ci crede: dal giorno del DASPO nessuno del gruppo ha più cercato {out}, e di cose da raccontare ce ne sarebbero."
+      },
+      "choice": {
+        "visit": "Qualcuno passi da {out}, senza fare domande",
+        "cut": "Da oggi {out} non deve sapere più niente",
+        "wait": "Lasciate perdere i sospetti"
+      },
+      "outcome": {
+        "visit": {
+          "title": "Dolci in scatola",
+          "body": "Ci andate in due, con una scatola di dolci, e degli orari non parla nessuno. {out} vi fa vedere la cucina che sta ridipingendo. Sulle scale {nervous} ti chiede se hai capito qualcosa, e tu rispondi che manca la seconda mano."
+        },
+        "cut": {
+          "title": "Un numero in meno",
+          "body": "Il numero di {out} esce dal giro dei messaggi in un pomeriggio. {nervous} dorme meglio. {out} se ne accorge dopo tre giorni di silenzio, e non chiama nessuno per chiedere spiegazioni."
+        },
+        "wait": {
+          "title": "A verbale",
+          "body": "Dici che di una persona che non c'è si può dire qualsiasi cosa. {nervous} mette a verbale di averne parlato. La questione si chiude lì, e a casa di {out} continua a non andarci nessuno."
+        }
+      }
     }
   },
   "newGame": {
@@ -17743,6 +18234,7 @@
       "legal": "Spese legali",
       "choreography": "Coreografie",
       "legalFund": "Versati in cassa legale",
+      "banned": "Per i diffidati",
       "eventsIn": "Eventi e compiti, entrate",
       "eventsOut": "Eventi e compiti, uscite",
       "merger": "Gruppi uniti a noi",
@@ -17855,7 +18347,9 @@
       "wordKept": "Mantenuta la parola",
       "wordBroken": "Parola non mantenuta",
       "truceKept": "Tregua rispettata fino in fondo",
-      "truceBroken": "Tregua rotta"
+      "truceBroken": "Tregua rotta",
+      "bannedHelped": "Fatto qualcosa per i diffidati",
+      "bannedForgotten": "Diffidati lasciati soli"
     },
     "clash": {
       "outnumbered": "eravate almeno il doppio. Così vince chiunque, e lo sanno tutti.",
@@ -23625,6 +24119,42 @@
       "body": "La verifica interna si è chiusa con un nome e con una conferma: {member} passava notizie alla questura. Il gruppo ha deciso l'espulsione la sera stessa. In tanti ci avevano diviso anni di trasferte."
     }
   },
+  "bannedMsg": {
+    "ownCollection": {
+      "title": "Una busta per te",
+      "body": "{boss} te la dà senza dire quanto c'è dentro. «È da parte del gruppo {group}. Non contarli davanti a me.»"
+    },
+    "ownVisit": {
+      "title": "{boss} passa a trovarti",
+      "body": "Resta un paio d'ore e ti racconta le ultime partite, una per una. Prima di andare dice che nel gruppo {group} il tuo posto è ancora il tuo."
+    },
+    "ownJob": {
+      "title": "C'è da fare anche fuori dallo stadio",
+      "body": "{boss} ti lascia le chiavi del magazzino e una lista di cose da sistemare. «Allo stadio non puoi entrare. Ma il gruppo {group} non è solo lo stadio.»"
+    },
+    "ownBanner": {
+      "title": "Uno striscione anche per te",
+      "body": "In curva hanno aperto lo striscione per i diffidati, e il coro è durato più del solito. Te l'hanno fatto sentire al telefono. Fra i nomi del gruppo {group} c'era anche il tuo."
+    },
+    "banner": {
+      "title": "Lo striscione per i diffidati",
+      "body": {
+        "v1": "Il gruppo {group} ha aperto lo striscione per chi è rimasto fuori, e il coro l'ha cantato tutta la curva. Diversi di loro lo hanno già visto in fotografia.",
+        "v2": "Un coro per chi non può entrare, con lo striscione del gruppo {group} aperto davanti. Agli ingressi qualcuno in divisa prendeva appunti."
+      }
+    },
+    "refused": {
+      "title": "Per ora no",
+      "body": "{boss} ti ha ascoltato, poi ha detto che non è il momento. Per i diffidati, adesso, il gruppo {group} non fa niente di nuovo."
+    },
+    "forgotten": {
+      "title": "Qualcuno è rimasto solo",
+      "body": {
+        "v1": "Nel gruppo {group} c'è chi ha un DASPO e da mesi non sente nessuno. Persone: {forgotten}. In giro cominciano a dire che da voi, chi resta fuori, è fuori davvero.",
+        "v2": "Hai rifatto il conto dei diffidati del gruppo {group}. Quelli che nessuno cerca da mesi sono {forgotten}. Loro il conto l'hanno fatto prima di te."
+      }
+    }
+  },
   "weatherUi": {
     "certain": "Tempo per la partita, a {city}: {weather}",
     "choreography": {
@@ -25170,7 +25700,8 @@
       "hq": "il cambio di sede",
       "ties": "i gemellaggi",
       "allies": "l'aiuto agli amici",
-      "movement": "la campagna nazionale"
+      "movement": "la campagna nazionale",
+      "banned": "l'aiuto ai diffidati"
     },
     "attribute": {
       "voice": "Quanto arriva lontano la voce. Con la Resistenza fa il volume della curva, con la Conoscenza cori decide come esce un coro, con la Leadership quanto vale il lanciacori. Cresce stando in curva; passati i quarant'anni può calare.",
@@ -25596,7 +26127,9 @@
         "lawyer": "Quello d'ufficio è gratis. Gli altri costano, ma migliorano le prospettive.",
         "outcome": "Archiviazione: il caso cade prima dell'udienza. Assoluzione: innocente. Multa: si paga. Condanna: DASPO con obbligo di firma.",
         "record": "Quello che risulta a tuo carico. Chi ha già multe o condanne, in aula parte peggio.",
-        "leaks": "Qualcuno può parlare con la questura. Non si vede: si vedono le coincidenze, come una perquisizione a colpo sicuro o la polizia già sul posto."
+        "leaks": "Qualcuno può parlare con la questura. Non si vede: si vedono le coincidenze, come una perquisizione a colpo sicuro o la polizia già sul posto.",
+        "banned": "Chi ha un DASPO resta fuori, ma è sempre dei vostri. Chi viene aiutato si lega di più al gruppo. Chi non sente nessuno per mesi si allontana, e può anche finire a parlare con la questura.",
+        "groupTab": "Quello che si decide dentro il gruppo: i diffidati, le fughe di notizie, i soldi per le spese legali."
       },
       "settings": {
         "motion": "«Ridotte» toglie i movimenti fra una schermata e l'altra e i numeri che scorrono.",
@@ -25928,6 +26461,10 @@
     },
     "fund": {
       "hint": "Spostare soldi dalla cassa del gruppo a quella per le spese legali."
+    },
+    "banned": {
+      "name": "Aiutare i diffidati",
+      "hint": "Un coro con lo striscione, una colletta, un lavoro fuori dallo stadio. Andare a trovarne uno, invece, lo può fare chiunque."
     }
   },
   "joinUi": {

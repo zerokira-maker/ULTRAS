@@ -45,6 +45,7 @@ const ELSEWHERE: Record<string, string> = {
   'online-taunt': 'on the phone',
   'matchday-club-call': 'on the phone',
   'matchday-questura-talk': 'at the questura',
+  'bn-own-signature': 'at the questura',
   'cl-hurt-friend': 'at the hospital',
   'cl-legal-fund': 'at the hub',
   'cl-revenge-talk': 'near the hub',

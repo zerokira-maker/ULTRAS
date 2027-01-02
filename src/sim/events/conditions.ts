@@ -199,6 +199,7 @@ export function evaluateCondition(ctx: SimContext, c: Condition, scope: EffectSc
       return mediaCondition(world, data, c);
     case 'trial':
     case 'judges':
+    case 'banned':
       return lawCondition(world, data, c, scope.actors);
     case 'goesToMatch':
       return goesToday(world, data) === c.value;

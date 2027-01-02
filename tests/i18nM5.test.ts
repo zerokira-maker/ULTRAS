@@ -38,6 +38,9 @@ import { MERCH_MESSAGES, MERCH_NEWS } from '@/sim/economy/merchMessages';
 import { EQUIPMENT_ERRORS, unitsOf } from '@/sim/group/equipment';
 import { EQUIPMENT_MESSAGES, equipmentNamesKey } from '@/sim/group/equipmentMessages';
 import { LEGAL_CASE_KINDS } from '@/sim/members/types';
+import { BANNED_GESTURES, BANNED_TREATMENTS } from '@/data/schemas/bannedBalance';
+import { BANNED_ERRORS, bannedErrorKey } from '@/sim/law/banned';
+import { BANNED_MESSAGES } from '@/sim/law/bannedMoves';
 import { MOVEMENT_CAUSES, MOVEMENT_OUTCOMES } from '@/data/schemas/movementBalance';
 import { MOVEMENT_ERRORS, movementErrorKey } from '@/sim/movement/rules';
 import { TIE_ERRORS } from '@/sim/rivals/ties';
@@ -107,6 +110,13 @@ function m5Keys(): string[] {
   for (const k of ['made', 'broken']) titleBody(`news.truce.${k}`);
   keys.push('error.clash.truce');
   for (const k of HONOUR_WORDS) keys.push(`honourUi.word.${k}`);
+  // Members with a DASPO (sim/law/banned.ts, bannedMoves.ts, bannedViews.ts).
+  for (const k of BANNED_ERRORS) keys.push(bannedErrorKey(k));
+  for (const k of BANNED_MESSAGES) titleBody(`bannedMsg.${k}`);
+  for (const k of BANNED_TREATMENTS) keys.push(`bannedUi.treatment.${k}`);
+  for (const k of BANNED_GESTURES) keys.push(`bannedUi.gesture.${k}`, `bannedUi.do.${k}`, `bannedUi.propose.${k}`);
+  for (const k of ['banner', 'collection']) keys.push(`bannedUi.all.${k}.name`, `bannedUi.all.${k}.hint`);
+  for (const k of ['direct', 'ask', 'own']) keys.push(`bannedUi.about.${k}`);
   // Cash movements of the group (GroupScreen).
   for (const k of CASH_KINDS) keys.push(`groupUi.finance.${k}`);
   // Life of the curva and its common decisions (sim/curva).

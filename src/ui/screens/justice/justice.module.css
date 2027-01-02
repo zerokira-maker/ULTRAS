@@ -111,6 +111,10 @@
   align-items: start;
 }
 
+.wide {
+  grid-column: 1 / -1;
+}
+
 .sums {
   display: flex;
   flex-wrap: wrap;

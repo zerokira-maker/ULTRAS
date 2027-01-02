@@ -1,12 +1,14 @@
 /**
  * Law system (sez. 19). Order: ... trips -> clashes -> LAW -> economy -> career -> events.
- *   init         bus: police in a fight of our group raises suspicion
+ *   init         bus: police in a fight of our group raises suspicion; from a DASPO on the group answers for who has it
  *   onDayStart   DASPO past their end are lifted (before career reads attendance); trials (verdict.ts),
  *                lawyers hired by an NPC, security of the group (security.ts).
+ *   onDayEnd     the banner for the banned members, at the home match it was waiting for (bannedMoves.ts)
  *   onWeekEnd    heat decay; questura convocation of the protagonist (heat >= threshold);
  *                searches of the stored material of the followed curva's groups, at the protagonist's
  *                home; what the informer told, check started by an NPC.
- *   onMonthEnd   questore severity drift; suspicion fades, somebody may start talking.
+ *   onMonthEnd   questore severity drift; what the leaders do for their banned members, and those left alone; suspicion
+ *                fades, somebody may start talking.
  * Routine draws are pure lots keyed by (seed, date, ...): they never consume the main
  * RNG stream, so adding/removing law checks does not reshuffle the rest of the game.
  * Flags for events: law.convoked (set on a convocation, cleared next week).
@@ -22,6 +24,7 @@ import { getProtagonist } from '@/sim/members/people';
 import type { SimSystem } from '@/core/system';
 import { decayHeat, driftQuestore, severityFactor } from './heat';
 import { lotRoller, ramp } from './chance';
+import { bannedMonth, noteBan, showBanners } from './bannedMoves';
 import { npcCheck } from './check';
 import { knockAtHome, weeklyHomeSearch } from './homeSearch';
 import { informerMonth, informerWeek, leakFactor, leakOf, noteLeak } from './informer';
@@ -78,12 +81,16 @@ export const lawSystem: SimSystem = {
       const group = world.groups[record?.context.groupId ?? ''];
       if (group) noteLeak(ctx, group, 'byPolice');
     });
+    ctx.bus.on('law:daspo', ({ memberId }) => noteBan(ctx, memberId));
   },
   onDayStart(ctx) {
     expireDaspos(ctx);
     settleTrials(ctx);
     npcLawyers(ctx);
     settleSecurity(ctx);
+  },
+  onDayEnd(ctx) {
+    showBanners(ctx);
   },
   onWeekEnd(ctx) {
     decayHeat(ctx.world, ctx.data);
@@ -95,6 +102,7 @@ export const lawSystem: SimSystem = {
   },
   onMonthEnd(ctx) {
     driftQuestore(ctx.world, ctx.data);
+    bannedMonth(ctx);
     informerMonth(ctx);
   },
 };

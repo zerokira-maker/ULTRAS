@@ -1,7 +1,8 @@
 /**
  * View model of the questura and justice screen (sez. 19). Read-only.
  *   getJusticeView(world, data)   heat of the group and the protagonist, DASPO, record, legal fund, questore,
- *                                 trials and lawyers, checks inside the group, material at home
+ *                                 trials and lawyers, checks inside the group, material at home,
+ *                                 members with a DASPO and what is done for them (bannedViews.ts)
  * Nothing here tells that somebody talks to the questura, let alone who.
  * Labels: law.case.<kind> (protagonist legal record), law.status.<open|closed> are UI keys of the screen.
  */
@@ -13,6 +14,7 @@ import type { Group } from '@/sim/group/types';
 import { fullName, getProtagonist, isProtagonist } from '@/sim/members/people';
 import { getPoliticsView, type PoliticsView } from '@/sim/politics/views';
 import { plannerGroup } from '@/sim/support/planBase';
+import { getBannedView, ownTreatment, type BannedView } from './bannedViews';
 import { checkBlock } from './check';
 import { strictChecks } from './heat';
 import { hireBlock, lawyerBill } from './lawyers';
@@ -104,8 +106,12 @@ export interface JusticeView {
   fund: { amount: number; blockKey: string | null }[] | null;
   security: SecurityView | null;
   home: HomeStockView | null;
+  /** M11: null without a group. */
+  banned: BannedView | null;
   protagonist: {
     heat: number;
+    /** M11: how the group treats him, while he has a DASPO. */
+    treatment: ReturnType<typeof ownTreatment>;
     daspo: { from: GameDate; until: GameDate; reporting: boolean; daysLeft: number } | null;
     record: { id: string; kind: string; openedOn: GameDate; status: 'open' | 'closed'; months: number | null; reporting: boolean | null }[];
     personalMoney: number;
@@ -232,8 +238,10 @@ export function getJusticeView(world: World, data: GameData): JusticeView {
     security: securityView(world, data),
     politics: getPoliticsView(world, data),
     home: group && homeView(world, group),
+    banned: getBannedView(world, data),
     protagonist: {
       heat: Math.round(p.status.heat),
+      treatment: ownTreatment(world, data, p),
       daspo: d && d.until >= world.date ? { from: d.from, until: d.until, reporting: d.reporting, daysLeft: diffDays(world.date, d.until) } : null,
       record: p.legalRecord.map((c) => ({
         id: c.id,
