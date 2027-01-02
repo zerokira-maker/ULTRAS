@@ -27072,7 +27072,7 @@
         "banner": "The group's historic banner. If it ends up in the hands of another fanbase and is burned, the group disbands."
       },
       "match": {
-        "tension": "How heated things are around the curva. It rises with pyro, protest and incidents, then falls by itself. When it is high something is likelier to happen, on the way out too. A heated mood lifts the chants; when it is too tense they give less.",
+        "tension": "How heated things are around the curva. It starts from the relation with the other fans: in a derby it never dies down completely. It rises with goals, cards, penalties, pyro, protest and incidents, then falls by itself. When it is high something is likelier to happen, on the way out too. A heated mood lifts the chants; when it is too tense they give less.",
         "panel": "First what you do in person, then the orders for the whole curva. What is not up to your role is not there, or can only be proposed.",
         "chances": "It runs through the dead moments and slows down when a chance comes.",
         "chant": "The next chant of the setlist starts. It is worth more if the curva knows it and it is not too hard for those who are there. Repeating it soon gives less.",

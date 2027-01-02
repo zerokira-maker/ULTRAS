@@ -13,6 +13,7 @@ import type { RngState } from '@/core/rng';
 import type { ClosureChoice } from '@/sim/club/types';
 import type { Deed, MatchPart } from '@/data/schemas/powersBalance';
 import type { Pace, StandKind, StandMoment } from '@/data/schemas/matchdayBalance';
+import type { RivalryType } from '@/sim/rivals/types';
 import type { TripPlan } from '@/sim/trips/types';
 import type {
   BannerTopic,
@@ -176,6 +177,8 @@ export interface PanelSetup {
   pyroFactor: number;
   /** M8: the away fans are kept out: nobody to answer or to provoke. */
   alone?: true;
+  /** Relation with the other fanbase at kick-off. Missing (saved before it): neutral. */
+  rivalry?: RivalryType;
   /** Orders that are not his to give: the others give them. Missing: none. */
   byOthers?: PanelAction[];
 }
@@ -215,6 +218,8 @@ export interface PanelState {
   /** Last goal, and the score already looked at. */
   goal?: { own: boolean; at: number };
   seen?: [number, number];
+  /** Last event (seq) of the match the tension has already felt. Missing: start from now. */
+  felt?: number;
   /** How the last thing the protagonist did or ordered went, and why. */
   last?: StandResult;
 }

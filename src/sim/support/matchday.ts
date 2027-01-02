@@ -38,6 +38,7 @@ import { clamp, lot } from '@/sim/football/math';
 import { clubState, findMatch } from '@/sim/football/state';
 import type { Match } from '@/sim/football/types';
 import { pushNews } from '@/sim/media/news';
+import { getRivalry } from '@/sim/rivals/relations';
 import { weatherFlags } from '@/sim/weather/effects';
 import { baseSupportTerms } from './index';
 import { topicEffects, confiscationChance } from './banners';
@@ -155,6 +156,7 @@ export function panelSetupFor(world: World, data: GameData, match: Match): Panel
     items: panelItems(data, group, plan.prematch.carried ?? []),
     pyroFactor: rulesFor(world, data, match).pyro,
     ...(guestsOut(world, data, match) && { alone: true }),
+    rivalry: getRivalry(world, data, match.home, match.away).type,
     ...(group && { byOthers: OTHERS_ORDERS.filter((a) => !there || panelRight(world, data, a) !== 'direct') }),
   };
 }

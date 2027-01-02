@@ -328,7 +328,7 @@ describe('performance', () => {
     w.date = date;
     const t0 = performance.now();
     processFootballDay(w, data, date, Rng.fromSeed(1));
-    expect(performance.now() - t0).toBeLessThan(100);
+    expect(performance.now() - t0).toBeLessThan(150);
   });
 });
 

@@ -122,6 +122,15 @@
         "pushDownTo": 10
       }
     },
+    "rivalry": {
+      "twinned": { "floor": 0, "rate": 0.2, "facts": 0.3 },
+      "friendly": { "floor": 0, "rate": 0.5, "facts": 0.4 },
+      "neutral": { "floor": 5, "rate": 1, "facts": 0.6 },
+      "rival": { "floor": 20, "rate": 1.2, "facts": 0.8 },
+      "hatred": { "floor": 32, "rate": 1.3, "facts": 0.9 }
+    },
+    "aloneFloor": 0.5,
+    "facts": { "conceded": 6, "scored": 3, "ownYellow": 1, "rivalYellow": 0, "ownRed": 8, "rivalRed": 4, "penaltyAgainst": 6, "penaltyFor": 2 },
     "tensionDecay": 1,
     "tensionScale": 60,
     "losingFactor": 1.5,
@@ -149,6 +158,6 @@
     "reactionThreshold": 4,
     "keepPlanDays": 30,
     "questuraHeat": 35,
-    "outflowTension": 40
+    "outflowTension": 50
   }
 }

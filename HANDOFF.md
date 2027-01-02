@@ -1388,6 +1388,15 @@ Vinte a caso / con metodo ora: 1/84, 6/67, 7/81, 17/73, 13/58% (storie 1-5). Att
 
 **Resta aperto:** storie in inglese e con un controller vero; rilettura completa dei testi; il crollo di `pisana`.
 
+### 0.31 Tensione in partita legata alla rivalità (David, 2027-01-02; pubblicata lo stesso giorno)
+Prima la tensione partiva da 0 in ogni partita e ci tornava: Iuventas-Taurino valeva come una partita qualsiasi.
+- **Regole** (`support/panel.ts`, numeri in `balance/matchday.json`, `panel.rivalry` / `facts` / `aloneFloor`): parte da una base data dal rapporto fra le tifoserie e torna a quella, anche dal basso; gli episodi con gli ospiti sono più frequenti nelle partite ostili; gol, cartellini e rigori la muovono. Con gli ospiti vietati la base è la metà. `PanelSetup.rivalry` e `PanelState.felt` sono facoltativi: una partita salvata a metà prosegue come neutrale.
+- **`post.outflowTension` da 40 a 50:** con 40 quasi ogni derby avrebbe reso più probabili gli incidenti al deflusso.
+- **Misura** (600 partite per rapporto, nessun ordine): odio storico media 39, picco mediano 52, sopra 50 nel 13% dei minuti; rivalità 26 e 38; neutrali circa 9 e 21.
+- **Equilibrio** (4 squadre, 3 stagioni, prima e dopo): multe 30 e 27, chiusure 2 e 0, scontri 103 e 98, attenzione media della curva 11,2 e 11,0. Nei derby il rischio di sanzione a partita passa dal 6,6% al 9,6%.
+- Strumenti: `tensione.measure.ts`, `tensione-minuti.measure.ts` (`OUT=<file>`). Test: `tests/matchTension.test.ts`.
+- **Limite del test di velocità** in `liveMatch.test.ts` (una giornata di circa 50 partite): da 100 a 150 ms, scelta di David. Nella suite completa superava i 100 (105 ms), da solo no.
+
 ## 1. Stato del progetto
 
 **L'MVP (fasi M0–M6) è completato.** Il gioco è giocabile dall'inizio a più stagioni, in italiano e inglese.

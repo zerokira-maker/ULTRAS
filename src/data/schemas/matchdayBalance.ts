@@ -134,6 +134,12 @@ const incidentSchema = z.object({
   sanctionRisk: prob,
 });
 
+const rivalrySchema = z.object({
+  floor: z.number().min(0).max(100),
+  rate: z.number().min(0),
+  facts: z.number().min(0),
+});
+
 export const matchdayBalanceSchema = z.object({
   plan: z.object({
     /** Plans can be edited for matches within this many days. */
@@ -277,11 +283,29 @@ export const matchdayBalanceSchema = z.object({
     }),
     /** Effect of each protest point (silence / protest actions) on the club and the group at the end. */
     protestPoint: z.object({ clubRelation: num, respect: num, reputation: num }),
-    /** Tension 0-100: points lost per minute; rate multiplier = 1 + tension / tensionScale. */
     /** Share of the flag display boost without assigned flag wavers (the rest scales with their skill). */
     flagBaseShare: prob,
     /** Risk hint shown on each action. */
     actionRisk: z.record(z.enum(PANEL_ACTIONS), z.enum(['low', 'medium', 'high'])),
+    /**
+     * By relation with the other fanbase. floor: where the tension starts and where it goes back to;
+     * rate: factor on the incidents with the other side (tension, objects, rival chant); facts: factor on `facts`.
+     */
+    rivalry: z.object({ twinned: rivalrySchema, friendly: rivalrySchema, neutral: rivalrySchema, rival: rivalrySchema, hatred: rivalrySchema }),
+    /** Factor on the floor when the away fans are kept out. */
+    aloneFloor: prob,
+    /** Tension points of what happens on the pitch, seen from the followed side. */
+    facts: z.object({
+      conceded: num,
+      scored: num,
+      ownYellow: num,
+      rivalYellow: num,
+      ownRed: num,
+      rivalRed: num,
+      penaltyAgainst: num,
+      penaltyFor: num,
+    }),
+    /** Tension 0-100: points per minute back to the floor; rate multiplier = 1 + points over the floor / tensionScale. */
     tensionDecay: num,
     tensionScale: z.number().positive(),
     /** Rates of tension / steward incidents x this when the followed side is losing. */

@@ -19,6 +19,8 @@
  *   pyro          needs a carried pyro item (M5, carried.ts): consumes one unit; boost = delta * item.impact,
  *                 heat = item.heatOnUse; tension, sanction risk, may be stopped by the stewards
  *   banner        improvised message banner (same filter as the plan)
+ * Tension: starts from a floor given by the relation with the other fanbase (balance panel.rivalry) and goes back
+ * to it; incidents, actions and what happens on the pitch (panel.facts) move it. A hostile match has more incidents.
  * How much an action gives also depends on the moment, on what was done just before and on the breath left (stand.ts).
  * Every action costs energy (nudgeCurva), has a cooldown in match minutes and leaves a
  * `curvaAction` event; incidents leave `curvaIncident` events.
@@ -33,7 +35,7 @@ import type { GameData } from '@/data/loader';
 import type { MatchdayBalance, PanelIncident, ProtestEffects } from '@/data/schemas/matchdayBalance';
 import { PANEL_INCIDENTS } from '@/data/schemas/matchdayBalance';
 import { clamp } from '@/sim/football/math';
-import type { LiveMatchState } from '@/sim/football/liveTypes';
+import type { LiveEvent, LiveMatchState } from '@/sim/football/liveTypes';
 import type { NewEvent } from '@/sim/football/liveEngine';
 import { nudgeCurva } from './barometer';
 import { checkBannerText } from './banners';
@@ -63,6 +65,34 @@ export function emptySummary(): LivePanelSummary {
   };
 }
 
+const rivalryOf = (cfg: MatchdayBalance, setup: PanelSetup) => cfg.panel.rivalry[setup.rivalry ?? 'neutral'];
+
+/** Where the tension starts and goes back to. */
+export const tensionFloor = (cfg: MatchdayBalance, setup: PanelSetup): number =>
+  rivalryOf(cfg, setup).floor * (setup.alone ? cfg.panel.aloneFloor : 1);
+
+function factOf(e: LiveEvent, side: PanelState['side']): keyof MatchdayBalance['panel']['facts'] | null {
+  const own = e.side === side;
+  if (e.kind === 'goal') return own ? 'scored' : 'conceded';
+  if (e.kind === 'penaltyAwarded') return own ? 'penaltyFor' : 'penaltyAgainst';
+  if (e.kind === 'card') return e.color === 'yellow' ? (own ? 'ownYellow' : 'rivalYellow') : own ? 'ownRed' : 'rivalRed';
+  return null;
+}
+
+/** Goals, cards and penalties since the last minute. */
+function feelMatch(cfg: MatchdayBalance, s: LiveMatchState, p: PanelState): void {
+  const felt = p.felt ?? s.seq;
+  let points = 0;
+  for (let i = s.events.length - 1; i >= 0; i--) {
+    const e = s.events[i] as LiveEvent;
+    if (e.seq <= felt) break;
+    const fact = factOf(e, p.side);
+    if (fact) points += cfg.panel.facts[fact];
+  }
+  p.felt = s.seq;
+  addTension(p, points * rivalryOf(cfg, p.setup).facts);
+}
+
 export function initPanel(cfg: MatchdayBalance, seed: number, setup: PanelSetup): PanelState {
   const panel: PanelState = {
     rng: Rng.fromSeed((seed ^ 0x9e3779b1) >>> 0).getState(),
@@ -70,12 +100,13 @@ export function initPanel(cfg: MatchdayBalance, seed: number, setup: PanelSetup)
     setup,
     setlistIndex: 0,
     cooldowns: {},
-    tension: 0,
+    tension: tensionFloor(cfg, setup),
+    felt: 0,
     choreographyLaunched: false,
     rivalChantUntil: null,
     answered: false,
     protest: setup.protest ? { type: setup.protest, until: cfg.protests[setup.protest].minutes } : null,
-    summary: emptySummary(),
+    summary: { ...emptySummary(), peakTension: tensionFloor(cfg, setup) },
   };
   return panel;
 }
@@ -86,9 +117,13 @@ const addRisk = (p: PanelState, risk: number): void => {
   if (risk > 0) p.summary.sanctionRisks.push(risk);
 };
 
-function bump(p: PanelState, key: PanelIncident, cfgHeat: number, tension: number, risk: number): void {
-  p.tension = clamp(p.tension + tension, 0, 100);
+function addTension(p: PanelState, points: number): void {
+  p.tension = clamp(p.tension + points, 0, 100);
   p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
+}
+
+function bump(p: PanelState, key: PanelIncident, cfgHeat: number, tension: number, risk: number): void {
+  addTension(p, tension);
   p.summary.heat += cfgHeat;
   addRisk(p, risk);
   p.summary.incidents[key] = (p.summary.incidents[key] ?? 0) + 1;
@@ -114,8 +149,7 @@ function register(
 ): void {
   const a = cfg.panel.actions[action];
   p.cooldowns[action] = s.minutesPlayed + a.cooldown;
-  p.tension = clamp(p.tension + a.tension, 0, 100);
-  p.summary.peakTension = Math.max(p.summary.peakTension, p.tension);
+  addTension(p, a.tension);
   p.summary.heat += heat;
   p.summary.actions[action] = (p.summary.actions[action] ?? 0) + 1;
   emit({ kind: 'curvaAction', side: p.side, action, chantId, outcome, weight: 2 });
@@ -158,7 +192,10 @@ export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: Panel
   const now = s.minutesPlayed;
   standMinute(c.stand, s, p);
   const goalDiff = p.side === 'home' ? s.score[0] - s.score[1] : s.score[1] - s.score[0];
-  p.tension = clamp(p.tension - c.tensionDecay, 0, 100);
+  // Back to the floor, also from below: who calms a derby does it for a while.
+  const floor = tensionFloor(cfg, p.setup);
+  p.tension = p.tension > floor ? Math.max(floor, p.tension - c.tensionDecay) : Math.min(floor, p.tension + c.tensionDecay);
+  feelMatch(cfg, s, p);
 
   // Planned or live protest: the barometer is held down while it lasts.
   if (p.protest) {
@@ -176,15 +213,17 @@ export function panelMinute(cfg: MatchdayBalance, s: LiveMatchState, emit: Panel
     } else if (!p.answered) own.level = clamp(own.level - c.rivalChantPenalty, 0, 100);
   }
 
-  const tensionMult = 1 + p.tension / c.tensionScale;
+  // The floor is already in the rate of the rivalry.
+  const tensionMult = 1 + Math.max(0, p.tension - floor) / c.tensionScale;
+  const { rate } = rivalryOf(cfg, p.setup);
   const losing = goalDiff < 0 ? c.losingFactor : 1;
   const lowEnergy = 1 + ((100 - own.energy) / 100) * c.lowEnergyFactor;
   const rates: Record<PanelIncident, number> = {
-    tension: p.setup.alone ? 0 : c.incidents.tension.rate * losing * tensionMult,
-    objects: c.incidents.objects.rate * tensionMult * (p.setup.stewardCover >= 1 ? 0.7 : 1),
+    tension: p.setup.alone ? 0 : c.incidents.tension.rate * rate * losing * tensionMult,
+    objects: c.incidents.objects.rate * (p.setup.alone ? 1 : rate) * tensionMult * (p.setup.stewardCover >= 1 ? 0.7 : 1),
     steward: c.incidents.steward.rate * tensionMult * (1.4 - 0.4 * p.setup.stewardCover),
     malaise: c.incidents.malaise.rate * lowEnergy,
-    rivalChant: p.rivalChantUntil === null && !p.setup.alone ? c.incidents.rivalChant.rate : 0,
+    rivalChant: p.rivalChantUntil === null && !p.setup.alone ? c.incidents.rivalChant.rate * rate : 0,
   };
   PANEL_INCIDENTS.forEach((kind, i) => {
     if ((u[i] as number) >= rates[kind]) return;
