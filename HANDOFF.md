@@ -14,7 +14,7 @@
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
-- **Prossimo passo: M11, blocco 6 «Equilibrio» (0.29), poi la preparazione del 7.** Blocchi 1–5 e giro unico fatti nella notte del 2027-01-02, solo commit locali: niente è pubblicato. Il lavoro si è fermato lì per il limite di utilizzo.
+- **Prossimo passo: M11, preparazione del blocco 7 (0.29), poi le scelte di David e il blocco 8.** Il 6 è fatto. Blocchi 1–5 e giro unico fatti nella notte del 2027-01-02, solo commit locali: niente è pubblicato. Il lavoro si è fermato lì per il limite di utilizzo.
 - **Da prima di M11:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c si fanno nei blocchi 0 e 7 di M11: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Riquadri ovunque in `9d3afcd`. Pubblicato tutto fino a `9d3afcd` (2026-12-31). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
@@ -1109,8 +1109,9 @@ Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e 
 | 3 | Diffidati | codice e testi fatti (`7479313`), provato nel giro unico |
 | 4 | Solidarietà | codice e testi fatti (`c06afd6`), provato nel giro unico |
 | 5 | Affari in curva | codice e testi fatti (`1fa9a02`), provato nel giro unico |
-| 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
-| 7 | Chiusura di M9c | da iniziare |
+| 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | **fatto**: una correzione, una conferma; traguardi mancati qui sotto |
+| 7 | Preparazione delle ultime scelte di M9c, solo su copie (capo ultras, incarichi vuoti, ritmi di carriera) | da iniziare |
+| 8 | Scelte di David, verifica finale, chiusura di M11 e M9c | da iniziare |
 
 #### Notte fra il 2 e il 3 gennaio 2027: blocchi 1–7 di seguito (David: «non fermarti tra un blocco e l'altro»)
 Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, un solo giro di revisione e test dopo il blocco 5, commit locali uno per blocco, **niente push**. I nomi condivisi fra codice e testi (condizioni, effetti, eventi) sono in `prove.local/contratti/m11.md`; le bozze dei testi in `prove.local/bozze-m11/`.
@@ -1122,7 +1123,7 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Chi paga l'Onore in uno scontro:** il gruppo che combatte e quello che guida la curva avversaria, non i rinforzi.
 - **Campagna nazionale:** parte da settembre a marzo e finisce entro il 10 giugno. Anche il «no» del direttivo consuma la stagione. Costi: fino a 3 punti di tifo in casa, società -0,5 a settimana, stanchezza. Vinta: resta il 15% della misura vera (a metà: 50%), biglietti -25% (-10%), presenze +4% (+2%).
 - **Tregue:** a ogni incontro 10% che qualcuno la rompa, più un 15% una volta per tregua; nel 60% dei casi sono loro. Se la rompe uno dei nostri di testa sua, -5 di Onore invece di -10. Mantenuta fino in fondo: +3 a tutti e due.
-- **Diffidati:** aiutato = un gesto negli ultimi 60 giorni; dimenticato = niente da 90. Colletta 150 € per uno (riposo 90 giorni), visita 40 €, striscione e incarico gratis. L'aiuto dà al massimo +1 di Onore, sempre meno se si ripete; dimenticarli costa -3, al massimo ogni 180 giorni. Chi non decide può solo andare a trovarli a sue spese (20 €). I capi NPC fanno al massimo un gesto al mese, senza messaggi.
+- **Diffidati:** aiutato = un gesto negli ultimi 60 giorni; dimenticato = niente da 90. Colletta 150 € per uno (riposo 90 giorni), visita 40 €, striscione e incarico gratis. L'aiuto dà al massimo +1 di Onore, sempre meno se si ripete; dimenticarli costa -2 (era -3: blocco 6), al massimo ogni 180 giorni. Chi non decide può solo andare a trovarli a sue spese (20 €). I capi NPC fanno al massimo un gesto al mese, senza messaggi.
 - **Solidarietà:** una occasione a stagione, due nella metà dei casi, distanti almeno 60 giorni. Un aiuto pieno vale circa +3 di immagine, +2 di Onore, +1/1,5 con la società; il 40% in meno per ogni aiuto già dato nell'ultimo anno. Per farsi vedere: immagine ×1,4, niente Onore. `ld-ward` e `ld-park` ora danno anche Onore e società; il rifiuto consuma l'occasione.
 - **Lutto e tregua: non collegati.** In `st-mourning-meet` il testo dice «Nessuno promette niente»: aprire lì una tregua vera lo renderebbe falso. Per farlo serve una scelta nuova nella storia.
 - **Affari:** quattro offerte in ordine (merce, biglietti, servizi, prestiti), da 60 persone e Rispetto 30; entrate fino a 220 € al mese in tutto. Ogni sì costa 3–7 punti di Onore, rifiutare ne dà 2 (anche se si lascia scadere l'offerta). Uscire costa 200 €, più 10 per punto di dipendenza e 20 per mese; ciò che manca in cassa si paga in Rispetto, coesione e guai. I capi NPC dicono di sì circa una volta su quattro.
@@ -1149,8 +1150,43 @@ Al posto delle regole di 0.1 e di questa sezione: niente attesa fra i blocchi, u
 - **Test vecchi cambiati, e perché:** `dayNames` (ammesse sei abitudini settimanali dei testi nuovi; gli altri testi coi giorni sono stati riscritti), `weather` (`sl-van-camera`: la neve è in un altro paese, solo d'inverno), `guide` (il tesoriere propone anche per i diffidati), `economyBooks` (campo `dealings`), `stadiumEvents` (nomi di campagna e tregua, un diffidato). In `e2e`, `banners`, `inboxOldest` e `matchday` dipendevano dal giorno in cui il gioco si ferma: gli eventi nuovi lo spostano su un giorno di partita.
 - **Non fatto:** suite completa rilanciata dopo le correzioni; schermate nuove guardate a occhio; controller e touch.
 
-##### Blocco 6: cosa è pronto
-Gli stili `onore` e `affarista` sono in `strategie.measure.ts` (mai lanciati), con i valori nuovi in `m11` per stagione. Restano: copiare `src` in `prove.local`, poi `bash prove.local/strumenti/partenza-m11.sh <TAG> <copia>` e `node prove.local/strumenti/partenza.cjs base11 <TAG>`; per i due stili nuovi lo stesso comando con `STYLES="onore affarista"` davanti. Una sola correzione sui numeri nuovi, una conferma. Il blocco 7 non è iniziato.
+##### Blocco 6, equilibrio: fatto (2027-01-02)
+Sette stili, 28 carriere da 20 stagioni per giro, sempre su copie di `src`: `dopo6` (`prove.local/m11-dopo`) prima della correzione, `conferma6` (`prove.local/m11-conferma`) dopo. Le prime tre colonne usano le stesse 20 carriere dei cinque stili vecchi; fra parentesi lo scarto fra le carriere.
+
+| Misura | Partenza M11 | Prima della correzione | **Dopo il blocco 6** | Traguardo | Esito |
+|---|---|---|---|---|---|
+| Cassa al 10° anno, dal basso / da capo | 1.306 / 608 € | 2.633 / 1.082 € | **2.319 / 833 €** | sotto 8.000 | raggiunto |
+| Persone al 10° anno | 179 (53) | 195 (56) | **179** (55) | circa 210 | **mancato**, come alla partenza |
+| Persone al 20° anno | 243 (87) | 237 (72) | **212** (57) | circa 270 | **mancato**, più basso della partenza |
+| Rispetto del gruppo, capo che concilia | 59,1 | 53,4 | **49,7** | 35–55 | raggiunto |
+| — capo normale / aggressivo | 81,1 / 85,7 | 81,3 / 88,7 | **79,4 / 86,3** | 70–85 / sotto 90 | raggiunto |
+| Rispetto suo, stagioni 6–20 | 89,2 | 87,5 | **88,1** | 75–95 | raggiunto |
+| Obiettivi personali riusciti | 61% | 64% | **65%** | 50–75% | raggiunto |
+| Altri gruppi in curva, 20° anno | 1,8 (0,6) | 1,9 (0,7) | **1,9** (0,7) | almeno 2 | **mancato di poco** (mediana 2) |
+| Decisioni a stagione | 46,5 | 49,5 | **49,9** | al massimo 53,5 | raggiunto; nelle prime 5 stagioni 54,3 (partenza 49,2) |
+| Incarichi vuoti degli altri gruppi, 10° anno | 5,3 | 5,5 | **5,5** | al massimo 5 | **mancato**: blocco 7 |
+| Livello 3 / 4 / capo, dal basso (mediana) | 3,6 / 6,5 / 12 | 2,5 / 4,1 / 10,3 | **2,9 / 3,9 / 11,4 anni** | capo 7–12 | raggiunto; 9 su 10 ci arrivano |
+
+**La sola correzione, due numeri:** `mv-tired` parte da stanchezza 42 invece di 60 (`events/movement.json`; nelle 13 campagne di una prova la punta è stata fra 30 e 62); dimenticare i diffidati costa 2 di Onore invece di 3 (`honour.json`), perché un capo normale scendeva verso 15–20 senza aver fatto niente di grave.
+
+| Stile (4 carriere) | Onore, media (minimo–massimo) | Rispetto del gruppo | Reputazione | Cassa 10° / 20° | Persone 20° | Decisioni |
+|---|---|---|---|---|---|---|
+| `onore` | **69** (42–97,5) | 75 | 78 | 1.030 / 2.228 € | 195 | 48,9 |
+| `affarista` | **32** (2,5–60) | 78 | 82 | 1.546 / 3.014 € | 235 | 50,2 |
+| `apolitica`, per confronto | 44 (12,5–73) | 76 | 82 | 1.497 / 4.600 € | 270 | 50,1 |
+| tutti i sette stili | 46 (2,5–97,5) | 73 | 79 | 1.494 / 2.258 € | 213 | 49,8 |
+
+- **Onore:** mai fermo a 0 o a 100 (0 stagioni su 560 sotto 2 o sopra 98). Non va col Rispetto: correlazione -0,23, e -0,02 fra le variazioni. Un affarista da capo resta però fra 3 e 20 per molti anni.
+- **Nessuno dei due stili nuovi vince sempre.** Chi sta con l'Onore non guadagna quasi niente negli altri valori; l'affarista incassa circa 110 € al mese e al 20° anno non ha più soldi dell'apolitico. Con 4 carriere per stile le differenze di cassa e persone sono rumore.
+- **Tregue rare:** 42 in 560 stagioni, 22 dello stile `onore` (circa una ogni 4 stagioni). Gli scontri non calano (7,1 contro 6,6).
+- **Campagne:** 162 in 560 stagioni; vinte 8, a metà 35, compromesso 78, fallite 39, ritirate 2.
+- **`mv-tired` e `mv-microphone`:** prima 1 e 10 in 560 stagioni, dopo 6 e 13. Restano rari, ma si vedono: 4 e 7 nelle 80 stagioni di `onore`.
+- **Velocità:** una carriera da 20 stagioni passa da 138 a circa 152 secondi, +10%. Parte può essere la macchina. I sistemi nuovi rallentano poco: non spiegano da soli i 240 s di `trips`.
+- **Politica:** specchio identico in tutti i 20 anni su `dopo6` (`bolognia` 1, `atalanda` 2). Non rifatto dopo la correzione: si rifà nel blocco 8.
+- **Strumento corretto, da sapere quando si confrontano i giri:** in `dopo6` lo stile `onore` andava ad aiutare gli amici e poi si ritirava (-8) e non faceva gesti per i diffidati: il suo Onore era 52. Dalla conferma mantiene la promessa e li aiuta, quindi il salto a 69 viene dallo strumento, non dai due numeri. Gli altri stili non sono stati toccati.
+- **Da guardare:** l'Onore degli altri gruppi della nostra curva resta quasi fermo a 50. Le persone calano rispetto alla partenza, ma la differenza (31) è circa quanto ci si aspetta dal caso con 20 carriere; causa non cercata.
+- **Controlli:** typecheck pulito; 310 test veloci in 12 file e 99 lenti in 3 (`stadiumEvents`, `choiceDates`, `blocking`), tutti verdi. Nessun test cambiato. Il resto si prova nel blocco 8.
+- **Strumenti nuovi:** `stili7.cjs <TAG>` (una riga per stile), `stili-m11.cjs <TAG> [stile]` (stagione per stagione con `V=1`).
 
 ##### Blocco 1, Onore: piano breve
 1. `sim/group/honour.ts` + `balance/honour.json`: l'unico che scrive l'Onore (`honour?` su `Group` e `AggregateGroup`), ultimi motivi, tetto di 10 punti netti al mese, ritorno verso 50 del 4% al mese.

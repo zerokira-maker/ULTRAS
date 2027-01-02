@@ -1336,7 +1336,7 @@
         {
           "type": "movement",
           "on": true,
-          "minWear": 60
+          "minWear": 42
         }
       ],
       "actors": {
