@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type FocusEvent } from 'react';
 import { doesFocusableExist, getCurrentFocusKey, setFocus } from '@noriginmedia/norigin-spatial-navigation';
 import { nextFocus } from './logic';
 
@@ -8,7 +8,7 @@ import { nextFocus } from './logic';
  */
 export function useKeptFocus(data: unknown, keys: readonly string[]) {
   const ref = useRef<HTMLElement>(null);
-  /** The focus is inside the section. */
+  /** The focus is inside the section, or was when its control was switched off. */
   const held = useRef(false);
   const others = useRef(keys);
   others.current = keys;
@@ -16,6 +16,8 @@ export function useKeptFocus(data: unknown, keys: readonly string[]) {
   useEffect(() => {
     if (!held.current || ref.current?.contains(document.activeElement)) return;
     held.current = false;
+    // Something else has it by now: the user has moved on.
+    if (document.activeElement !== document.body) return;
     const last = getCurrentFocusKey();
     // After the library has dropped the control, or it would move the focus once more by itself.
     window.setTimeout(() => {
@@ -27,6 +29,8 @@ export function useKeptFocus(data: unknown, keys: readonly string[]) {
   return {
     ref,
     onFocus: () => (held.current = true),
-    onBlur: () => (held.current = false),
+    // The browser takes the focus off a control disabled while its command runs: the user has not left.
+    onBlur: (e: FocusEvent<HTMLElement>) =>
+      (held.current = e.relatedTarget === null && e.target instanceof HTMLButtonElement && e.target.disabled),
   };
 }

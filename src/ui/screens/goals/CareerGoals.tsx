@@ -22,9 +22,9 @@ export function CareerGoals() {
   const q = useSimQuery((c) => c.getGoals(), [snapshot]);
   const [dropping, setDropping] = useState<GoalView | null>(null);
   const v = q.data;
-  // The button just pressed goes away with its goal.
-  const kept = useKeptFocus(v, [...(v?.offered ?? []).map((g) => `goal-accept-${g.id}`), ...(v?.active ?? []).map((g) => `goal-drop-${g.id}`), 'content']);
   const full = v !== null && v.active.length >= v.maxActive;
+  // The button just pressed goes away with its goal. With no room left the other proposals are switched off.
+  const kept = useKeptFocus(v, [...(full ? [] : (v?.offered ?? [])).map((g) => `goal-accept-${g.id}`), ...(v?.active ?? []).map((g) => `goal-drop-${g.id}`), 'content']);
   const name = (g: GoalView): string => t(g.nameKey, g.params);
   return (
     <section {...kept} className={styles.panel} data-testid="career-goals">

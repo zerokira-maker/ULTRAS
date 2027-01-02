@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test, type Page } from '@playwright/test';
-import { playAFewStops } from './helpers';
+import { answerLate, canBeLate, LIBRARY_MS, playAFewStops } from './helpers';
 
 const goTo = (page: Page, name: string) => page.getByRole('navigation').getByRole('button', { name, exact: true }).click();
 
@@ -115,4 +115,21 @@ test('the group ends: every screen opens, and he founds his own', async ({ page 
   await page.getByRole('dialog').getByRole('button', { name: 'Conferma' }).click();
   await expect(page.getByTestId('restart')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vento del Nord');
+});
+
+test('a name already taken is refused, and the focus is still on the button', async ({ page }) => {
+  await canBeLate(page);
+  await open(page, edited({ leads: true, fallen: true }).file);
+  await page.getByRole('button', { name: /^(Continua|Devi decidere)$/ }).click();
+  await goTo(page, 'Gruppo');
+  const panel = page.getByTestId('restart');
+  await expect(panel).toBeVisible({ timeout: 15_000 });
+  await page.getByLabel('Nome del gruppo').fill(await panel.locator('li strong').first().innerText());
+  await answerLate(page);
+  const found = page.getByRole('button', { name: 'Fonda il gruppo' });
+  await found.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Conferma' }).click();
+  await expect(page.getByText("In curva c'è già stato un gruppo con questo nome.")).toBeVisible();
+  await page.waitForTimeout(2 * LIBRARY_MS);
+  await expect(found).toBeFocused();
 });

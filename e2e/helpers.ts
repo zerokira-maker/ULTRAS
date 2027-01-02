@@ -213,3 +213,23 @@ export async function moveTo(page: Page, target: Locator): Promise<void> {
   }
   await expect(target).toBeFocused();
 }
+
+/** Long enough for the browser to take the focus off a button disabled while its command runs. */
+export const LATE_MS = 300;
+/** The navigation library moves a lost focus by itself after 300 ms. */
+export const LIBRARY_MS = 600;
+
+/** To call before the page opens: from answerLate() on, the worker hears everything late. */
+export async function canBeLate(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const post = Worker.prototype.postMessage as (this: Worker, ...args: unknown[]) => void;
+    Worker.prototype.postMessage = function (this: Worker, ...args: unknown[]) {
+      const { lateMs } = window as unknown as { lateMs?: number };
+      if (lateMs) window.setTimeout(() => post.apply(this, args), lateMs);
+      else post.apply(this, args);
+    };
+  });
+}
+
+export const answerLate = (page: Page, ms = LATE_MS): Promise<unknown> =>
+  page.evaluate((lateMs) => Object.assign(window, { lateMs }), ms);

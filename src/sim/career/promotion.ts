@@ -8,7 +8,8 @@
  *       eligibility gate, then runVote among the protagonist and the best
  *       votes.competitors NPCs. The tally is kept in career.votes.
  * One never applies downwards ('below'), and an office held in the past opens the next ones
- * like a present one (roleHistory). With two offices a new one takes the place of the lower.
+ * like a present one (roleHistory), except those of the curva: they ask for what he is today, like the
+ * confirmation of June (sim/curva/confirmation.ts). With two offices a new one takes the place of the lower.
  * NPC proposals: sim/career/proposals.ts. Demotions/expulsions: sim/career/discipline.ts.
  * NPC offices (assembly, vacancies): sim/career/appointments.ts.
  *
@@ -149,7 +150,7 @@ export function applicationBlockers(world: World, data: GameData, roleId: string
   if (holdsOrImplies(data, p, roleId)) out.push('alreadyHeld');
   else if (isBelow(data, p.roles, def)) out.push('below');
   if (def.requires.anyRole.length > 0) {
-    const past = pastOffices(world, data);
+    const past = def.scope === 'curva' ? new Set<string>() : pastOffices(world, data);
     if (!def.requires.anyRole.some((r) => past.has(r) || holdsOrImplies(data, p, r))) out.push('requiresRole');
   }
   if (p.status.respect < def.requires.minRespect) out.push('respect');

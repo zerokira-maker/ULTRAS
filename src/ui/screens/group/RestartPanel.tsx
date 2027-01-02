@@ -7,6 +7,7 @@ import { formatDate } from '../../format';
 import { useSimQuery } from '../../sim/useSimQuery';
 import { useGameActions, useGameStore } from '../../store/gameStore';
 import { uiStore } from '../../uiStore';
+import { useKeptFocus } from '../curva/useKeptFocus';
 import { useLanguage } from '../shared';
 import styles from '../screens.module.css';
 import cstyles from '../curva/curva.module.css';
@@ -21,10 +22,12 @@ export function RestartPanel() {
   const { data: v } = useSimQuery((c) => c.getRestart(), [snapshot]);
   const [name, setName] = useState('');
   const [asking, setAsking] = useState(false);
+  // A refused name leaves everything here, and the button on again.
+  const kept = useKeptFocus(v, ['restart-found', 'content']);
   if (!v) return null;
   const clean = name.trim().replace(/\s+/g, ' ');
   return (
-    <section className={`${styles.panel} ${styles.callout}`} aria-labelledby="restart-title" data-testid="restart">
+    <section {...kept} className={`${styles.panel} ${styles.callout}`} aria-labelledby="restart-title" data-testid="restart">
       <h2 id="restart-title">{t('restartUi.title', { group: v.groupName })}</h2>
       <p>{t('restartUi.intro', { date: formatDate(v.on, language, false) })}</p>
       <h3>{t('restartUi.joinTitle')}</h3>

@@ -16498,7 +16498,7 @@
     },
     "where": "Sei {role}, livello {level}.",
     "whereTwo": "Sei {role} e {second}, livello {level}.",
-    "rule": "L'albero si legge da sinistra a destra: le linee dicono quale ruolo ne apre un altro. Puoi avere al massimo due incarichi: se ne vinci un terzo, lasci il più basso. Un incarico avuto in passato vale ancora per aprire i successivi. Non ci si candida per un gradino più basso.",
+    "rule": "L'albero si legge da sinistra a destra: le linee dicono quale ruolo ne apre un altro. Puoi avere al massimo due incarichi: se ne vinci un terzo, lasci il più basso. Un incarico avuto in passato vale ancora per aprire i successivi, ma non quelli di tutta la curva: lì conta solo quello che sei adesso. Non ci si candida per un gradino più basso.",
     "rows": {
       "0": "Fuori dal gruppo",
       "1": "Tessera",
@@ -23971,6 +23971,8 @@
     "needs": {
       "anyRole": "uno di questi ruoli, ora o in passato: {roles}",
       "oneRole": "essere, o essere stato, {roles}",
+      "anyRoleNow": "uno di questi ruoli, in questo momento: {roles}",
+      "oneRoleNow": "essere, in questo momento, {roles}",
       "respect": "rispetto {respect}",
       "days": "{days} giorni nel gruppo",
       "fee": "{fee} di quota",

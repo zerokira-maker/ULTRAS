@@ -16498,7 +16498,7 @@
     },
     "where": "You are {role}, level {level}.",
     "whereTwo": "You are {role} and {second}, level {level}.",
-    "rule": "The tree reads from left to right: the lines say which role opens another. You can hold two offices at most: if you win a third, you leave the lower one. An office held in the past still opens the next ones. Nobody applies for a lower step.",
+    "rule": "The tree reads from left to right: the lines say which role opens another. You can hold two offices at most: if you win a third, you leave the lower one. An office held in the past still opens the next ones, but not those of the whole curva: there, only what you are now counts. Nobody applies for a lower step.",
     "rows": {
       "0": "Outside the group",
       "1": "Membership",
@@ -23971,6 +23971,8 @@
     "needs": {
       "anyRole": "one of these roles, now or in the past: {roles}",
       "oneRole": "to be, or to have been, {roles}",
+      "anyRoleNow": "one of these roles, right now: {roles}",
+      "oneRoleNow": "to be, right now, {roles}",
       "respect": "respect {respect}",
       "days": "{days} days in the group",
       "fee": "a {fee} fee",

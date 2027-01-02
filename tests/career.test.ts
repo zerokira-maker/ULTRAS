@@ -308,6 +308,20 @@ describe('candidacy and promotion', () => {
     expect(options.filter((r) => r.past).map((r) => r.roleId)).toEqual(['choreo-officer']);
   });
 
+  it('the offices of the whole curva ask for what he is today, as the confirmation of June does', () => {
+    const led = inOffice('group-leader');
+    expect(led.blockers('capo-ultras')).toEqual([]);
+    expect(led.blockers('curva-spokesperson')).toEqual([]);
+    CAREER_COMMAND_HANDLERS.resignRole(led.ctx, { type: 'resignRole', roleId: 'group-leader' });
+    expect(led.blockers('capo-ultras')).toContain('requiresRole');
+    expect(led.blockers('curva-spokesperson')).toContain('requiresRole');
+    // Who still speaks for the curva can go for the top, without a group to lead.
+    const voice = inOffice('group-leader', 'curva-spokesperson');
+    CAREER_COMMAND_HANDLERS.resignRole(voice.ctx, { type: 'resignRole', roleId: 'group-leader' });
+    expect(voice.p.roles).toEqual(['curva-spokesperson']);
+    expect(voice.blockers('capo-ultras')).toEqual([]);
+  });
+
   it('winning a third office leaves the lower one, and the message says which', () => {
     const { ctx, p } = inOffice('drummer', 'choreo-officer');
     expect(getCareerOptions(ctx.world, ctx.data).roles.find((r) => r.roleId === 'choreo-head')!.leaves).toBe('drummer');

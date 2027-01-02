@@ -1,9 +1,9 @@
 # ULTRAS — Handoff per la prossima sessione
 
 > Leggi prima `CLAUDE.md` (fonte di verità, regole di lavoro alla sez. 0), poi questo file.
-> Ultimo aggiornamento: 2027-01-01. Branch `main`.
+> Ultimo aggiornamento: 2027-01-02. Branch `main`.
 > L'utente (David) scrive in italiano: rispondi in italiano. Codice, commenti e commit in inglese.
-> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). **M9c** ha taratura e misure finite e resta «in corso» per quattro punti (0.16, «Cosa manca»); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
+> **M8 e M9a sono completate** (0.13 e 0.14), da provare in gioco. **M10 (obiettivi e carriera)** è completata dal 2026-12-29 (0.15). **M9c** ha taratura e misure finite e resta «in corso» per quattro punti (0.16, «Cosa manca»), che si chiudono dentro **M11 «Codice e curva»** (0.29, aperta il 2027-01-02); **M9b viene dopo**, col suo comando. Gli smartphone sono esclusi dal gioco (David, 2026-12-28). La storia delle parti chiuse è in `HANDOFF-STORICO.md`: aprila solo se serve.
 
 ---
 
@@ -14,7 +14,8 @@
 - **Ultimo giro completo dei controlli:** 2026-12-31, sulla 0.19 (numeri in fondo a quella sezione). Prima, sulla 0.18: typecheck e lint puliti, 1.693 test veloci e 202 lenti, build (file principale 2.993 KB su 4.096), salvataggi 43 su 43, Playwright 103 test (101 nell'ultimo giro intero, due corretti e ripetuti).
 - **Online su https://zerokira-maker.github.io/ULTRAS/:** codice `fcb6f8c` (0.19), con il commit di passaggio che lo segue (2026-12-31, su richiesta di David; prima `9d3afcd`, stesso giorno, `f07aff0`, stesso giorno, e `7f0c0f8`, 2026-12-30). Controllato contro il sito vero: 24 test su 24 (`smoke`, `m6`, `resume`, `matchLayout`, `guide`, e `mia`: tre partite salvate prima dei riquadri si aprono e vanno avanti). Farli girare in tre gruppi insieme, un worker ciascuno: tutti di fila superano i due minuti. Si rifà con `npx playwright test -c prove.local/strumenti/sito/playwright.config.ts` (copie dei test con `goto('./')`: rifarle se i test cambiano). Chi aveva già aperto il sito può vedere ancora la versione vecchia alla prima apertura: basta ricaricare. **Nessun push senza che David lo chieda.**
 - **Fatto e pubblicato il 2026-12-31, su richiesta di David:** intervallo, riquadri che spiegano il gioco, albero dei ruoli, chi fa cosa (0.17); riquadri su tutte le scritte fisse (0.18).
-- **Prossimo passo:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c restano in attesa finché non li chiede: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
+- **Prossimo passo: M11, blocco 1 «Onore» (0.29): prima il piano breve, poi la conferma di David.** Il blocco 0 è chiuso (A, B e C), non committato.
+- **Da prima di M11:** David prova le quattro voci della 0.17 e i riquadri nuovi (0.18) e sceglie fra le proposte sulle schermate poco chiare. I punti di M9c si fanno nei blocchi 0 e 7 di M11: focus e incarichi vuoti (0.16, «Cosa manca», punti 1 e 3), capo ultras e tappe della carriera (punti 2 e 4). Intanto David fa provare il gioco pubblicato. Le proposte del blocco 11 (0.13) sono assorbite da M9c. **M9a:** la prova in gioco dei tre blocchi (elenchi in 0.14). **M10** (0.15) è completata: da provare i salvataggi `m10-*`. M9b viene dopo M9c, col suo comando. I valori agli estremi per gli stili spinti (domanda di M7) sono stati corretti in M9c.
 - **Git:** blocchi 1–5 in `0b69b83`, 6 e 7 in `9c5882f`, 8 (con le due correzioni sulle presenze) in `ce933fe`, 8 bis (eventi allo stadio) in `b0ce301`; 9 (correzioni della revisione, cassa delle fusioni) in `7d304cc`. M8: blocco 1 in `a09de9e`, blocco 2 in `393b826`, blocco 3 in `1b67bd8`, blocco 4 in `7ea5b93`, blocco 5 in `28cb94e`, blocco 6 in `ee25753`, blocco 7 in `5c62937`, blocco 8 in `9ab9400`, blocco 9 in `73565ec`, blocco 10 in `ec037a6`, spese fisse e storico delle trasferte in `bb768ce`, stipendio minimo dell’autonomo in `89b5824`. M9a: blocco A in `5d83a80`, blocco B in `5f69909`, blocco C in `2c972e0`. Riquadri ovunque in `9d3afcd`. Pubblicato tutto fino a `9d3afcd` (2026-12-31). Tutto da provare in gioco. Se intanto David riporta cose viste giocando, si fanno una alla volta (0.1).
 
 - **L'animale del gruppo** (David, 2026-12-30, pubblicato lo stesso giorno su sua richiesta): Puntino, gatto bianco con un punto grigio. Arriva l'11 luglio della prima stagione, poi 2–3 messaggi all'anno nell'inbox (50 frasi, nessuna si ripete finché non sono uscite tutte). Solo colore: dadi e id suoi (`src/sim/group/pet.ts`), il resto della partita è identico con e senza. Per aggiungerne un altro: una voce in `data/content/pets.json` e i testi `pet.<id>`; si pesca a caso all'arrivo. Domande con scelte e altri animali: rimandati da David.
@@ -774,7 +775,7 @@ Quattro richieste di David dopo la prova della versione pubblicata. Per la 1 ha 
 
 **2. Riquadri.** `ui/components/Explain.tsx`: mouse fermo sulla parola, oppure clic, tocco, Invio, A; si chiude con Esc, B, un'altra pressione, uscendo. Se la pagina scorre il riquadro aperto con una pressione segue la parola. Si usa con `<RoleWord roleId>` e `<FactWord topic label>` (`ui/guide/Words.tsx`); testi in `guide.*` (it, en). Cosa fa un ruolo, cosa serve e dove conta un attributo vengono dai file di dati (`ui/guide/rules.ts`), non dai testi: cambiando `powers.json` o `roles.json` i riquadri si aggiornano. I testi dei livelli (`guide.level.*`) sono scritti a mano e legati ai numeri da `tests/guide.test.ts`. **Mai nei riquadri:** rischio e riuscita delle scelte, valori nascosti.
 
-**3. Ruoli: «ciò che hai fatto resta»** (`sim/career/roles.ts`, `promotion.ts`). Il ruolo principale è il più alto. Al massimo due incarichi, ma ci si può candidare anche con due: vincendo il terzo si lascia il più basso, detto prima. Non ci si candida più in basso (`below`). Un incarico avuto in passato apre ancora i successivi. Le regole dei membri non cambiano, salvo l'ordine degli incarichi. In «Carriera» → «Ruoli» c'è l'albero (`ui/screens/career/RoleTree.tsx`; ramo di ogni ruolo in `roles.json`, campo `area`). Soluzioni scartate: solo il divieto di scendere (non risolve il «cosa mi manca»); albero con punti e rami esclusivi (cambia il formato e rallenta la carriera).
+**3. Ruoli: «ciò che hai fatto resta»** (`sim/career/roles.ts`, `promotion.ts`). Il ruolo principale è il più alto. Al massimo due incarichi, ma ci si può candidare anche con due: vincendo il terzo si lascia il più basso, detto prima. Non ci si candida più in basso (`below`). Un incarico avuto in passato apre ancora i successivi, tranne quelli di curva (dal 2027-01-02, 0.29). Le regole dei membri non cambiano, salvo l'ordine degli incarichi. In «Carriera» → «Ruoli» c'è l'albero (`ui/screens/career/RoleTree.tsx`; ramo di ogni ruolo in `roles.json`, campo `area`). Soluzioni scartate: solo il divieto di scendere (non risolve il «cosa mi manca»); albero con punti e rami esclusivi (cambia il formato e rallenta la carriera).
 
 **4. Chi fa cosa.** Una sola fonte, `data/balance/powers.json`, letta da `sim/career/powers.ts`. *Di persona:* un gesto suo, serve essere allo stadio (`sim/support/deeds.ts`; tutti possono cantare). *Dirige:* ordina, anche da casa. *Può solo proporre:* prima della partita si offre una volta per parte e la risposta vale per quella partita; durante, la proposta passa o no, e dopo un no si aspetta 10 minuti.
 
@@ -1091,6 +1092,110 @@ Prima la versione nuova si vedeva solo alla seconda apertura: il service worker 
 - **Corretto dopo la pubblicazione:** allo stadio, a fine partita, per un attimo compariva la TV senza segnale. Il motore chiude la partita prima che lo schermo ne mostri gli ultimi minuti: da quel momento `CurvaPanelView.over` è vero e `there` non vale più, perciò `MatchScreen` tiene l'ultimo valore di prima (`place`).
 - **Regola cambiata:** da casa non arriva più nessun ordine, nemmeno di chi comanda (prima sì, «per telefono»); il motore li rifiuta. Coreografia e risposta ai cori avversari in quel caso le danno gli altri (`matchday.ts`, `byOthers`).
 - Prove: `e2e/tv.spec.ts`, `powers.test.ts`, `matchSound.test.ts`. Nei test chi usa i comandi della curva deve andare alla partita: `goToMatch` in `tests/helpers.ts`.
+
+### 0.29 M11 — Codice e curva, e chiusura di M9c: piano approvato (David: «Confermo, parti», 2027-01-02)
+
+Cinque dinamiche dell'ambiente ultras (blocchi 1–5), il loro equilibrio (6) e la chiusura di M9c (0 e 7). Un blocco alla volta: piano breve, conferma, sviluppo, revisione, controlli, riepilogo, **poi fermarsi**. Nei blocchi 0 e 7 la conferma serve per **ogni punto**. Nessun comando `/fase-m11`: il via è il prompt di David, e vale anche per M9c. Regole di 0.1, commit e push solo su richiesta.
+
+**Regole di tutti i blocchi:** formato dei salvataggi invariato (19), solo campi facoltativi con un valore neutro; sorteggi nuovi con `lot` (`core/lots.ts`); numeri in `data/balance` con schema zod; testi in `it.json` ed `en.json`; prima si cerca cosa c'è già e si dice cosa si riusa; gli altri gruppi e i capi NPC seguono le stesse regole in forma semplificata; ogni scelta ha un prezzo; effetti simmetrici rispetto all'orientamento. I valori di partenza si misurano e si correggono con David.
+
+| Blocco | Contenuto | Stato |
+|---|---|---|
+| 0A | Focus che salta dopo «Segui» (`useKeptFocus`) | fatto, non committato |
+| 0B | Capo ultras: resta 90, regola coerente | fatto, non committato; frequenza da rivedere nel blocco 7 |
+| 0C | Punto di partenza: copia del codice e misure in `prove.local` | fatto (versione ridotta): **blocco 0 chiuso**, non committato |
+| 1 | Onore (`honour`, 0–100, neutro 50) | da iniziare |
+| 2 | Lotta al calcio moderno: campagna nazionale e tregua a tempo | da iniziare |
+| 3 | Diffidati | da iniziare |
+| 4 | Solidarietà | da iniziare |
+| 5 | Affari in curva | da iniziare |
+| 6 | Equilibrio dei sistemi nuovi (stili «d'onore» e «affarista») | da iniziare |
+| 7 | Chiusura di M9c | da iniziare |
+
+#### Cosa chiede ogni blocco
+- **0B.** Stessi semi e 20 stagioni. Per ogni valore: quanti capi diventano capo ultras, dopo quanti anni, per quanto tengono il ruolo, e quale ostacolo pesa davvero. Traguardo 6–9 su 20. Non deve accelerare gli altri ruoli né cambiare gli altri gruppi (`minRespect` conta anche in `discipline.ts`, `appointments.ts`, `motion.ts`). Valore applicato solo dopo il sì di David.
+- **0C.** Sul gioco corretto. Dimostrare quali misure di 0.16 valgono ancora (da allora 133 file cambiati fra `sim`, `core` e `data`).
+- **1, Onore.** Separato dal Rispetto, che negli scontri non cambia. *Scende:* vittoria da 2 a 1 in su contando i rinforzi, imboscata, tregua rotta, gemellati non aiutati, diffidati dimenticati, affari. *Sale:* scontro alla pari o in inferiorità senza fuggire, aiuto ai gemellati, parola mantenuta, rispetto verso un rivale in lutto. Una pezza presa in uno scontro impari ne vale meno. *Pesa su:* gemellaggi e tregue, umore delle fazioni (più la vecchia guardia), coesione, qualità dei nuovi ingressi, reazione degli altri gruppi. Si vede in Gruppo e Tifoserie con riquadro; «Com'è andata» dice il perché.
+- **2, Calcio moderno.** Cause: caro biglietti, orari della TV, tessera obbligatoria, settori ospiti chiusi. Adesione delle altre tifoserie secondo Onore, rapporti e reputazione. La tregua scade, sospende quasi tutti gli scontri fra i due, e romperla costa molto Onore. Costi: meno tifo, rapporto con la società, fazione contraria, stanchezza. Esiti: vittoria parziale, compromesso, fallimento; vittoria piena rara, effetti limitati.
+- **3, Diffidati.** Azioni: striscione e coro, colletta, visita, incarichi fuori dallo stadio. Sostenuti: lealtà, morale, coesione, Onore. Dimenticati: abbandoni, rancore, più rischio che qualcuno parli. Costi: soldi, attenzione della questura, società. Se il diffidato è il protagonista, si vede come lo tratta il gruppo.
+- **4, Solidarietà.** Calamità inventate, una famiglia, un ospedale, un quartiere. Soldi, materiale o volontari. Effetti su immagine, Onore, città e società. Con una tifoseria rivale può aprire una tregua. Per pubblicità: immagine sì, Onore no. Resa decrescente; una o due occasioni a stagione.
+- **5, Affari.** Offerte crescenti (merce, biglietti, servizi attorno allo stadio, «amici» che prestano soldi). Ogni sì porta cassa e dipendenza; poi favori, pressioni, fratture, indagini, perdita di Onore. Si esce sempre, più tardi costa di più. Ai livelli bassi: tacere, parlarne dentro, opporsi, approfittarne. Solo scelte astratte, nessuna spiegazione di come si fa, niente di reale.
+- **6.** Misure di partenza rifatte con gli stessi semi. Oltre ai traguardi di M9c: l'Onore non si ferma a 0 né a 100 e non va di pari passo col Rispetto; nessuno dei due stili nuovi sempre vincente; tregue rare, che non spengono le rivalità; decisioni a stagione al massimo +15%. Si correggono solo i numeri dei sistemi nuovi.
+- **7.** (1) Focus ancora buono, capi ultras ancora 6–9 su 20; (2) incarichi vuoti degli altri gruppi al massimo 5 su 17 al 10° anno, senza rallentare il protagonista; (3) tempi di livello 3, livello 4, capo e capo ultras, con due o tre ritmi fra cui David sceglie. Poi verifica finale: 20 stagioni, semi vecchi e nuovi, tutti gli stili, tabella partenza / dopo il 6 / finale; simmetria; giro completo; elenco di ciò che non è stato provato. Solo dopo il sì di David: M11 e M9c «completata», sez. 30 e questo file. Non iniziare M9b. Le altre proposte di 0.16 restano annotate.
+
+**Testi (italiano, poi inglese):** 15 eventi per il blocco 1, 20 per il 2, 15 per il 3, 12 per il 4, 20 per il 5, più notizie e messaggi. Tono della sez. 26.1, nessuna morale, limiti delle sez. 3 e 4.
+
+#### Le 11 scelte (tutte confermate)
+1. Capo ultras: prima i dati. Togliere il malus di fazione fra gruppi diversi nel voto di curva è una scelta a parte, che decide David.
+2. «6–9 su 20» vale sulle carriere che partono da capo, come in 0.16; quelle dal basso si riportano a parte.
+3. L'Onore torna lentamente verso 50.
+4. L'imboscata costa sempre Onore, meno se si è in inferiorità.
+5. I gemellati possono chiederci aiuto: una o due volte a stagione al massimo.
+6. Tregua: 60–120 giorni, una alla volta, con una piccola probabilità che qualcuno la rompa per conto suo.
+7. Campagna nazionale: al massimo una a stagione, mai insieme a quella contro allenatore o presidente.
+8. Diffidati: singoli gesti con memoria dell'ultimo, nessuna spesa automatica.
+9. Ospedale e quartiere (`ld-ward`, `ld-park`) rientrano nelle una o due occasioni a stagione.
+10. La dipendenza dagli affari si mostra a parole, non con un numero.
+11. Nessun comando `/fase-m11`.
+
+#### Struttura prevista
+- **File nuovi:** `sim/group/honour.ts` (l'unico che scrive l'Onore), `sim/movement/`, `sim/rivals/truces.ts`, `sim/law/banned.ts`, `sim/group/solidarity.ts`, `sim/economy/dealings.ts`, con i loro file in `data/balance`.
+- **Campi facoltativi:** `honour` su `Group` e `AggregateGroup`, variazione e motivi su `ClashRecord`; `world.movement`, `world.truces`; `Group.banned`, `Group.solidarity`, `Group.dealings`.
+- **Poteri** (`powers.json`, aree nuove `movement`, `banned`, `solidarity`, `dealings`; le tregue stanno in `ties`). Il capo decide sempre; ai livelli 0–1 si reagisce da singoli. Aiuto ai gemellati: capo e vice, propone relazioni esterne. Tregua e campagna: capo con voto del direttivo, propongono relazioni esterne e (campagna) comunicazione; per l'intera curva portavoce o capo ultras. Diffidati: responsabile legale e vice, propongono tesoriere e responsabile sede. Solidarietà: vice, propongono responsabili di sezione, comunicazione e reclutamento. Affari: decide il capo, le offerte arrivano da fuori.
+- **Schermate:** nessuna nuova. Gruppo, Tifoserie, Curva, Media, Questura (scheda del gruppo), Economia (conti), Piano partita, «Com'è andata», riquadri dei ruoli.
+- **Freni contro gli effetti a catena:** tetto mensile e un solo punto di scrittura per l'Onore; peso piccolo su coesione e fazioni; sui nuovi ingressi conta la qualità, non il numero; entrate degli affari limitate; i diffidati dimenticati pesano solo dopo un abbandono prolungato; gli 82 eventi restano nel ritmo attuale e non si sommano agli altri.
+
+#### 0A: focus corretto, «Rinuncia» compresa (2027-01-02): chiuso
+- **Riprodotto sempre** ritardando le risposte del worker da 20 ms in su: `prove.local/strumenti/focus/ritardo.spec.ts`. Senza ritardo non succede.
+- **Causa:** il pulsante premuto si disattiva (`disabled={busy}`) e dopo circa 15 ms è **il browser**, non la libreria, a togliergli il focus. `useKeptFocus` lo prende per un'uscita; all'arrivo dei dati non fa nulla e 300 ms dopo la libreria porta il focus sul primo pulsante.
+- **Correzione** in `useKeptFocus.ts`: se il focus è perso da un controllo disattivato e non è andato altrove, il riquadro lo considera ancora suo; se intanto il giocatore si è spostato, non lo riporta indietro. In `CareerGoals.tsx`, con i posti pieni il focus va su «Rinuncia» e non sulle proposte spente (caso trovato dalla revisione). Test fisso: `e2e/keptFocus.spec.ts`.
+- **Provati con 300 ms di ritardo** i cinque riquadri che disattivano il pulsante durante il comando. `HomeGoals` e `CareerGoals` avevano il difetto. In `GroupGoalsPanel`, `MotionPanel` e `TodoPanel` il focus finisce nello stesso punto con e senza ritardo, prima e dopo la correzione. Gli altri 14 componenti non disattivano il pulsante così.
+- **«Rinuncia»** (David: «Correggi», 2027-01-02): alla chiusura `Dialog.tsx` ridava il focus al pulsante che l'ha aperta, spento in quel momento. Ora la libreria resta su quella chiave e `useKeptFocus` fa il resto. **Regola:** un pulsante `disabled={busy}` che apre una finestra deve stare in un riquadro con `useKeptFocus`, altrimenti, se resta a schermo, il focus va perso. Per questo `RestartPanel` («Fonda il gruppo» con un nome rifiutato) ora lo usa. Nei test il ritardo si fa con `canBeLate` e `answerLate` (`e2e/helpers.ts`).
+
+- **Controlli (2027-01-02):** typecheck e lint puliti; Playwright 77 su 77 (avvio, obiettivi e tutte le schermate con finestre o col gancio); veloci 1.748 su 1.749. Il rosso è la velocità di `liveMatch` (limite 100 ms): caduto anche da solo 6 volte su 6, fra 100 e 108 ms, su una simulazione identica a `6b739b0`. Da guardare: il motore è al limite del test (il traguardo del gioco è 200 ms al giorno). Salvataggi e test lenti non rifatti: cambia solo l'interfaccia.
+
+#### 0B: resta 90, regola coerente (David: «90 e regola coerente», 2027-01-02)
+David ha chiesto una misura da 10 minuti: 10 carriere invece di 20 (due per stile, partono da capo), fra 14 e 17 stagioni, codice di oggi. Strumento e risultati in `prove.local/strumenti/capo-ultras/`. 85 e 82 sono candidature provate su copie della partita, non partite intere.
+- **Con 90 ci arrivano 9 su 10**, in mediana dopo 5,7 anni: il ruolo non è più raro, è troppo frequente rispetto al traguardo (6–9 su 20). A 85 e 82 sempre 9 su 10 (mediana 5,6 e 5,7 anni). Senza malus di fazione 10 su 10.
+- **Ostacoli a 90:** rispetto sotto 90 nell'86% dei controlli; delle 132 candidature provate, 92 respinte dal punteggio (75), 34 dal voto, 6 riuscite.
+- **Regola incoerente:** per candidarsi basta essere stati capo in passato (`pastOffices`), ma a giugno `confirmCurvaRoles` toglie il ruolo a chi non è capo o portavoce oggi. In 3 carriere su 10 il ruolo si perde a giugno e si riprende, fino a 9 volte; 2 delle 9 ci arrivano solo così, senza guidare un gruppo.
+
+- **Regola nuova** (`promotion.ts`): per i ruoli di curva, portavoce e capo ultras, conta solo il ruolo che ha oggi, come nella conferma di giugno. Per gli altri ruoli vale ancora il passato. Testi: `guide.needs.anyRoleNow`, `oneRoleNow` e la regola dell'albero.
+- **Rimisurato** sulle stesse 10 carriere (`prima/` e `regola-coerente/`): il va e vieni è sparito (al massimo 2 periodi, prima 10), ma ci arrivano ancora 9 su 10, in mediana dopo 5,9 anni: chi perde il gruppo se lo riprende e ci riprova. **Traguardo 6–9 su 20 non raggiunto:** da rivedere nel blocco 7. Portare il rispetto a 95 non sembra bastare: su copie, 3 candidature riuscite contro 4 a 90.
+- **Controlli:** typecheck e lint puliti; Playwright 19 su 19 (`smoke`, `guide`, `goals`); lenti `m3Curva` e `standing` 19 su 19; veloci 1.749 su 1.750, il rosso è sempre la velocità di `liveMatch` (108 ms). Salvataggi non rifatti: a fine blocco 0.
+
+#### 0C: punto di partenza, versione ridotta (2027-01-02): chiuso
+- **Copia del codice di oggi** (A e B compresi): `prove.local/m11-prima/` (`src`, `COMMIT.txt`, `modifiche.diff`). Codice finale di M9c: `prove.local/m9c-fine/src` (`7d6b8b2`).
+- **Cosa vale ancora di 0.16: nessuna misura sulle carriere è dimostrata.** `impronta.sh` fra il codice di M9c e quello di oggi: 5 partite su 5 diverse. Rifatte 20 carriere delle 40 di M9c (stessi semi, 20 stagioni, 25 minuti): per ogni stile `bolognia:1` e `romula:23` dal basso, `atalanda:12` e `genuense:22` da capo. Comando: `bash prove.local/strumenti/partenza-m11.sh <TAG> <cartella src|->`.
+- **Dove sono:** `prove.local/strumenti/m11-partenza/` (`tabella.txt`, `prima-dopo.txt`, `salita.txt`, `riassunto.txt`, `precisione.txt`, `carriere/`). Confronto nei blocchi 6 e 7: `node prove.local/strumenti/partenza.cjs base11 <TAG nuovo>`. `base11` = oggi; `fine9` = le 40 carriere di M9c, il confronto prende da solo le 20 uguali.
+
+| Misura (media; fra parentesi lo scarto fra le carriere) | M9c, stesse 20 | **Partenza M11** | Traguardo |
+|---|---|---|---|
+| Cassa al 10° anno, dal basso | 3.489 € (2.863) | **1.306 €** (1.008) | sotto 8.000 |
+| Cassa al 20° anno, dal basso | 13.385 € (18.302) | **5.435 €** (5.322) | — |
+| Cassa al 10° / 20° anno, da capo | 1.282 / 4.129 € | **608 / 2.042 €** | — |
+| Persone al 10° anno | 212 (51) | **179** (53) | circa 210 |
+| Persone al 20° anno | 278 (82) | **243** (87) | circa 270 |
+| Rispetto del gruppo, stagioni 11–20 | 72 (14) | **74** (12) | — |
+| — capo che concilia / normale / aggressivo | 52,4 / 79,1 / 84,6 | **59,1 / 81,1 / 85,7** | 35–55 / 70–85 / sotto 90 |
+| Rispetto suo, stagioni 6–20 | 88 (4,7) | **89,2** (3,2) | 75–95 |
+| Scontri a stagione | 7,2 (1,4) | **6,6** (1,4) | — |
+| Obiettivi personali riusciti | 60% (695 su 1.156) | **61%** (726 su 1.182) | 50–75% |
+| Livello 3 / livello 4 / capo, dal basso (mediana) | 4 / 6,1 / 12 anni | **3,6 / 6,5 / 12 anni** | capo 7–12 |
+| Diventano capo, dal basso (fra 7 e 12 anni) | 9 su 10 (3) | **10 su 10** (4) | — |
+| Capo ultras, da capo / dal basso | 1 su 10 / 0 su 10 | **10 su 10 / 8 su 10** | da capo 6–9 su 20 |
+| Incarichi vuoti degli altri gruppi, 10° anno | 5,9 (2,8) | **5,3** (2,3) | al massimo 5 |
+| Altri gruppi in curva, 20° anno | 2 (0,8) | **1,8** (0,6) | almeno 2 |
+| Decisioni a stagione | 45,5 (4,3) | **46,5** (3,7) | nel blocco 6 al massimo +15%: **53,5** |
+
+- **Cosa si perde con metà partite:** l'incertezza delle medie cresce di circa 1,4 volte. Provato sulle 40 carriere di M9c (`precisione.cjs`), la metà peggiore sbaglia al massimo di 3 punti su rispetto del gruppo e reputazione, 1,1 sul rispetto suo, 27 persone al 10° anno e 34 al 20°, 0,8 scontri, 1,2 incarichi vuoti, 1,4 decisioni, 1,7 punti sugli obiettivi. **La cassa resta poco affidabile:** 1.150 € al 10° anno e 3.600 al 20°. I valori per stile da capo sono su 2 carriere e le tappe della carriera su 10, da due soli mondi: solo indicazioni.
+- **Da guardare nei blocchi 6 e 7:** persone e cassa più basse che in M9c (le persone di circa il 15%, poco oltre l'errore stimato qui sopra; causa non cercata); altri gruppi appena sotto 2; capo che concilia appena sopra il traguardo.
+- **Politica: ancora pari.** Lo specchio (`simmetria-diff.measure.ts`, `bolognia` 1 e `atalanda` 2) è identico in tutti i 20 anni. Al primo giro risultava diverso: lo strumento non rovesciava l'orientamento dei gruppi che aspettano di rinascere (`world.banners.rebirths`, nato con 0.24). Corretto lo strumento. **La stessa mancanza c'è in `mirrorWorld` di `tests/ideology.test.ts`**: il test oggi passa, probabilmente perché in un anno non resta nessuna rinascita in attesa (non controllato). Non toccato, da decidere con David.
+- **Non rifatto:** le misure col protagonista passivo (cassa e gruppi della curva, 4 club), i confronti prima e dopo di ogni voce, il dettaglio politico sinistra contro destra con 8 carriere per parte (qui sono 4).
+- **Controlli di fine blocco:** salvataggi 29 su 29 (`verifica-finale`, 120 giorni); test lenti 184 su 184 in 10 file, più `m3Curva` e `standing` già passati dopo il punto B. `src` non è stato toccato nel punto C, quindi typecheck, lint, veloci e Playwright restano quelli del punto B. Resta rossa la velocità di `liveMatch`.
+
+#### Da sapere per 0B
+I «7 su 20» e «2 su 20» di 0.16 sono carriere che **partono da capo**, misurate quando i due posti pieni (capo e portavoce) impedivano al portavoce di candidarsi. Oggi un incarico di curva sostituisce quello inferiore. In una sola partita di prova di 5 stagioni gli ostacoli di oggi sono: rispetto sotto 90 (254 tentativi), punteggio sotto 75 (3), voto degli altri capi (3 votazioni perse, sempre con il malus di fazione di 0,3). È un indizio: si rimisura prima il 90. Gli NPC non occupano mai i ruoli di curva e l'egemonia non è un requisito.
 
 ## 1. Stato del progetto
 

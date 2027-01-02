@@ -51,7 +51,7 @@ export function useRequirements(
       ? [
           {
             key: 'role' as const,
-            text: t(anyRole.length > 1 ? 'guide.needs.anyRole' : 'guide.needs.oneRole', {
+            text: t(`guide.needs.${anyRole.length > 1 ? 'anyRole' : 'oneRole'}${def.scope === 'curva' ? 'Now' : ''}`, {
               roles: roleNames(t, anyRole),
             }),
           },

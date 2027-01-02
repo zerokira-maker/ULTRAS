@@ -40,7 +40,9 @@ export function Dialog({ title, children, onClose, actions, initialFocusKey }: D
         if (previousElement && document.contains(previousElement)) {
           previousElement.focus();
           // Through the library as well, or 300 ms later it moves the focus to the first control of the screen.
-          if (previousKey && document.activeElement === previousElement) void setFocus(previousKey);
+          // A control switched off by the answer just given cannot take it, but the library must still know where it was.
+          const off = document.activeElement === document.body && previousElement instanceof HTMLButtonElement && previousElement.disabled;
+          if (previousKey && (off || document.activeElement === previousElement)) void setFocus(previousKey);
         } else if (previousKey) void setFocus(previousKey);
       }, 0);
     };
