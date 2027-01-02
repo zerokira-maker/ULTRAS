@@ -799,8 +799,8 @@ Le piccole correzioni fuori fase si fanno nella sessione normale (Sonnet), rispe
 | M8 | completata |
 | M9a | completata |
 | M10 | completata |
-| M9c | in corso |
-| M11 | in corso |
+| M9c | completata |
+| M11 | completata |
 | M9b | da iniziare |
 
 Stati ammessi: da iniziare, in corso, completata.
@@ -833,7 +833,7 @@ Definiti in `.claude/agents/`. Gli alias `opus` e `sonnet` puntano sempre all'ul
 
 Da confermare con il proprietario quando si arriva alla fase relativa:
 
-1. **Orientamento politico:** incluso (sez. 14.1). **Verificato in M9c** su 20 stagioni: un mondo e il suo specchio finiscono identici, e fra sinistra e destra le differenze sono più piccole di quelle fra un seme e l'altro (`HANDOFF.md`, 0.16).
+1. **Orientamento politico:** incluso (sez. 14.1). **Verificato in M9c** su 20 stagioni: un mondo e il suo specchio finiscono identici, e fra sinistra e destra le differenze sono più piccole di quelle fra un seme e l'altro (`HANDOFF.md`, 0.16). Lo specchio non è stato rifatto dopo l'ultima correzione di M11.
 2. **Coppe europee:** escluse per ora (solo Italia). Da valutare in futuro come trasferte speciali.
 3. **Grado di personalizzazione futura delle coreografie** (editor visuale): solo predisposizione nel modello dati per ora.
 4. **Monetizzazione F2P:** da definire, nessuna nella prima versione.
@@ -841,8 +841,9 @@ Da confermare con il proprietario quando si arriva alla fase relativa:
 6. **Revisione dei nomi alterati** di club e gruppi prima di qualunque pubblicazione: più un nome è riconoscibile, più aumenta il rischio legale.
 7. **Partner del protagonista:** deciso e fatto in M7, blocco 8 (scelta a inizio partita, oppure evento in gioco; rottura e matrimonio possibili). Restano da decidere i **figli**, rimandati.
 8. **Quartieri** (`/src/data/world/neighbourhoods.json`): nomi veri per le città grandi, voci generiche per le altre. I nomi sono stati scritti senza verifica su fonti: da rivedere prima di pubblicare.
-9. **Rispetto dei membri nel tempo** (trovato alla fine di M8): far crescere più in fretta quello degli NPC è stato provato in M9c e **ritirato**: riempiva anche gli incarichi del nostro gruppo e rallentava la carriera del protagonista. Al 10° anno agli altri gruppi restano vuoti circa 5,5 tipi di incarico su 17 (traguardo: al massimo 5). Serve un modo che tocchi solo gli altri gruppi: da decidere (`HANDOFF.md`, 0.16).
-10. **Cassa e crescita del nostro gruppo:** **bilanciato in M9c.** Con un capo NPC la cassa al 10° anno resta fra 2.000 e 3.300 € (prima fino a 27.000); le persone sono circa 200 al 10° anno e 270 al 20° (prima 246 e 367).
+9. **Rispetto dei membri nel tempo** (trovato alla fine di M8): far crescere più in fretta quello degli NPC è stato provato in M9c e **ritirato**: riempiva anche gli incarichi del nostro gruppo e rallentava la carriera del protagonista. Al 10° anno agli altri gruppi restano vuoti circa 5,5 tipi di incarico su 17 (traguardo: al massimo 5). Serve un modo che tocchi solo gli altri gruppi: da decidere (`HANDOFF.md`, 0.16). M11 si è chiusa senza cambiarlo: ancora 5,5 su 17; una copia di prova è pronta e mai misurata (0.29).
+10. **Cassa e crescita del nostro gruppo:** **bilanciato in M9c.** Con un capo NPC la cassa al 10° anno resta fra 2.000 e 3.300 € (prima fino a 27.000); le persone sono circa 200 al 10° anno e 270 al 20° (prima 246 e 367). Dopo M11 (20 carriere) la cassa resta bassa, ma le persone sono 179 e 212, sotto i traguardi di circa 210 e 270: causa non cercata, da rivedere.
 11. **Compatibilità dei salvataggi:** durante lo sviluppo una partita vecchia viene rifiutata. Prima dell'uscita per tutti le migrazioni vanno rimesse (`HANDOFF.md`, 0.13).
 12. **Scena animata dei tiri e grafica 3D:** la scena dei tiri è **fatta** (31/12/2026): «vista tiro» da dietro chi calcia, in Canvas 2D con prospettiva in codice, solo per la squadra seguita (`HANDOFF.md`, 0.21). La grafica 3D vera resta **rinviata**; se si farà, il livello grafico deve poter essere sostituito senza toccare il motore (sez. 16.5).
 13. **Audio:** per l'MVP suoni generati in codice. Eventuali campioni audio reali da valutare dopo, con licenze verificate.
+14. **Equilibrio lasciato aperto alla chiusura di M11 e M9c** (David, 2027-01-02): il protagonista diventa capo ultras troppo spesso (9 su 10 nell'ultima misura) e gli altri gruppi in curva al 20° anno sono 1,9 invece di almeno 2. Dopo il blocco 6 non sono stati rifatti la misura con semi nuovi, le suite complete, Playwright e la prova dei salvataggi (`HANDOFF.md`, 0.29, «Blocco 8»).
